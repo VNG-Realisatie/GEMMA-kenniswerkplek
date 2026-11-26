@@ -34,9 +34,9 @@ def test_idempotent():
 
 
 def test_bestanden_sluit_bronnen_werkkopie_en_logboek_uit(tmp_path):
-    for pad in ["AGENTS.md", "sources/raw/x.md", "sources/index/x.md", "wikis/w/content/p.md", "wikis/w/log.md",
+    for pad in ["AGENTS.md", "sources/raw/x.md", "sources/index/x.md", "wikis/w/content/p.md", "wikis/w/log.md", "wikis/w/bronnen/github/d/i.md", "wikis/w/bronnen/x.md",
                 "wikis/w/AGENTS.md", ".work/runs/r/x.md", "Prompt en antwoorden/a.md"]:
         (tmp_path / pad).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / pad).write_text("x\n", encoding="utf-8")
     namen = [p.relative_to(tmp_path).as_posix() for p in bestanden(tmp_path)]
-    assert namen == ["AGENTS.md", "sources/index/x.md", "wikis/w/AGENTS.md"]
+    assert namen == ["AGENTS.md", "sources/index/x.md", "wikis/w/AGENTS.md", "wikis/w/bronnen/x.md"]

@@ -42,7 +42,7 @@ Bij tegenstrijdigheid: repository-veiligheidsregels > wiki-Rules > Skill-instruc
 
 ## Schrijfwijze
 
-- Nooit een harde regelovergang binnen een zin of alinea in Markdown of wikitext: een alinea, een lijstitem of een tabelrij staat op één regel; de kolombreedte laat je over aan de viewer. Regelovergangen alleen waar ze betekenis hebben: tussen alinea's, lijstitems, tabelrijen, koppen, frontmatter-velden en in codeblokken. `llmwiki lint` controleert dit; `llmwiki ontvouw --schrijf` herstelt het. Uitgezonderd: `sources/raw/`, werkkopieën van externe sites (`wikis/*/content/`), logboeken en `Prompt en antwoorden/`.
+- Nooit een harde regelovergang binnen een zin of alinea in Markdown of wikitext: een alinea, een lijstitem of een tabelrij staat op één regel; de kolombreedte laat je over aan de viewer. Regelovergangen alleen waar ze betekenis hebben: tussen alinea's, lijstitems, tabelrijen, koppen, frontmatter-velden en in codeblokken. `llmwiki lint` controleert dit; `llmwiki ontvouw --schrijf` herstelt het. Uitgezonderd: `sources/raw/`, werkkopieën van externe sites (`wikis/*/content/`), momentopnames van bronnen in een wiki (`wikis/*/bronnen/github/`), logboeken en `Prompt en antwoorden/`.
 
 ## Grenzen
 

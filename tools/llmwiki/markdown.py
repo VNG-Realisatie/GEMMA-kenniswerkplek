@@ -80,8 +80,15 @@ def ontvouw(tekst: str) -> str:
     return "\n".join(uit)
 
 
+def _wiki_kopie(delen: tuple[str, ...]) -> bool:
+    """Een werkkopie van een externe site (`wikis/*/content/`) of een momentopname van bronnen in een wiki (`wikis/*/bronnen/github/`): letterlijke kopieën."""
+    if len(delen) < 3 or delen[0] != "wikis":
+        return False
+    return delen[2] == "content" or (len(delen) > 4 and delen[2:4] == ("bronnen", "github"))
+
+
 def bestanden(repo_root: Path) -> list[Path]:
-    """Markdown-bestanden waarvoor de regel geldt (zie UITGESLOTEN_*; plus sources/raw, sources/modellen en wikis/*/content)."""
+    """Markdown-bestanden waarvoor de regel geldt (zie UITGESLOTEN_*; plus sources/raw, sources/modellen en de kopieën in een wiki, `_wiki_kopie`)."""
     result = []
     for pad in sorted(repo_root.rglob("*.md")):
         rel = pad.relative_to(repo_root)
@@ -89,7 +96,7 @@ def bestanden(repo_root: Path) -> list[Path]:
         verborgen = any(d.startswith(".") and d != ".agents" for d in rel.parts[:-1])
         if verborgen or delen & UITGESLOTEN_DELEN or pad.name in UITGESLOTEN_NAMEN:
             continue
-        if rel.parts[:2] in (("sources", "raw"), ("sources", "modellen")) or (len(rel.parts) > 2 and rel.parts[0] == "wikis" and rel.parts[2] == "content"):
+        if rel.parts[:2] in (("sources", "raw"), ("sources", "modellen")) or _wiki_kopie(rel.parts):
             continue
         result.append(pad)
     return result
