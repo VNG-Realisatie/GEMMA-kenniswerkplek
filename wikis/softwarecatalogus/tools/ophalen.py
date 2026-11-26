@@ -3,7 +3,7 @@
 Haalt letterlijk op, zonder samenvatting: het programma van eisen (PvE, xlsx met een Markdown-omzetting) van de branch
 `documentation`; de issues die in project 17 (*Realisatie softwarecatalogus*) een PvE-nummer hebben, met hun sub-issues
 (besluit van de redacteur), elk met de projectvelden, reacties en tijdlijn (labels met wie ze zette, sluiten,
-verwijzingen); en de pull requests waarnaar die issues verwijzen. Andere repository-inhoud wordt niet opgehaald: de
+verwijzingen, statuswijzigingen in het project met wie ze deed); en de pull requests waarnaar die issues verwijzen. Andere repository-inhoud wordt niet opgehaald: de
 redacteur wijst later losse bestanden aan. `issues.json` en `prs.json` zijn de ruwe gegevens; `issues/<nr>.md` en
 `prs/<nr>.md` zijn dezelfde gegevens leesbaar. Een bestaande datummap wordt nooit overschreven.
 
@@ -71,7 +71,8 @@ query($owner: String!, $name: String!, $number: Int!) {
         }
         timelineItems(first: 100, itemTypes: [LABELED_EVENT, UNLABELED_EVENT, CLOSED_EVENT, REOPENED_EVENT,
             CROSS_REFERENCED_EVENT, CONNECTED_EVENT, DISCONNECTED_EVENT, MARKED_AS_DUPLICATE_EVENT,
-            MILESTONED_EVENT, DEMILESTONED_EVENT, REFERENCED_EVENT]) {
+            MILESTONED_EVENT, DEMILESTONED_EVENT, REFERENCED_EVENT, ADDED_TO_PROJECT_V2_EVENT,
+            PROJECT_V2_ITEM_STATUS_CHANGED_EVENT]) {
           pageInfo { hasNextPage }
           nodes {
             __typename
@@ -88,6 +89,8 @@ query($owner: String!, $name: String!, $number: Int!) {
             ... on MilestonedEvent { createdAt actor { login } milestoneTitle }
             ... on DemilestonedEvent { createdAt actor { login } milestoneTitle }
             ... on ReferencedEvent { createdAt actor { login } commit { oid url } }
+            ... on AddedToProjectV2Event { createdAt actor { login } project { number } }
+            ... on ProjectV2ItemStatusChangedEvent { createdAt actor { login } previousStatus status project { number } }
           }
         }
     }
@@ -240,6 +243,10 @@ def _ref(obj: dict | None) -> str:
     return f"{soort} {repo}#{obj['number']}"
 
 
+def _projectnummer(g: dict) -> str:
+    return str((g.get("project") or {}).get("number", "(onbekend)"))
+
+
 def gebeurtenis_regel(g: dict) -> str:
     t, wie, wanneer = g["__typename"], _login(g.get("actor")), g.get("createdAt", "")
     tekst = {
@@ -254,6 +261,8 @@ def gebeurtenis_regel(g: dict) -> str:
         "MilestonedEvent": lambda: f"milestone `{g['milestoneTitle']}` toegevoegd",
         "DemilestonedEvent": lambda: f"milestone `{g['milestoneTitle']}` verwijderd",
         "ReferencedEvent": lambda: f"genoemd in {_ref({'__typename': 'Commit', **g['commit']}) if g.get('commit') else '(commit onbekend)'}",
+        "AddedToProjectV2Event": lambda: f"toegevoegd aan project {_projectnummer(g)}",
+        "ProjectV2ItemStatusChangedEvent": lambda: f"status in project {_projectnummer(g)}: `{g.get('previousStatus') or '-'}` → `{g.get('status') or '-'}`",
     }[t]()
     return f"- {wanneer} {wie}: {tekst}"
 
