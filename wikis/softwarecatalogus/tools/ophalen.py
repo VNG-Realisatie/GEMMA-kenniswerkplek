@@ -1,10 +1,11 @@
 """Momentopname van de GitHub-omgeving van de Softwarecatalogus in `bronnen/github/<datum>/` (laag 1 van deze wiki).
 
-Haalt letterlijk op, zonder samenvatting: de Markdown-documentatie en het programma van eisen (PvE, xlsx met een
-Markdown-omzetting) van de branch `documentation`, de issues met het label `PvE eis` (de issues die direct over een eis
-gaan; besluit van de redacteur) met reacties en tijdlijn (labels met wie ze zette, sluiten, verwijzingen), en de pull
-requests waarnaar die issues verwijzen. `issues.json` en `prs.json` zijn de ruwe gegevens; `issues/<nr>.md` en `prs/<nr>.md` zijn dezelfde gegevens
-leesbaar. Een bestaande datummap wordt nooit overschreven: een nieuwe stand is een nieuwe map.
+Haalt letterlijk op, zonder samenvatting: het programma van eisen (PvE, xlsx met een Markdown-omzetting) van de branch
+`documentation`; de issues die in project 17 (*Realisatie softwarecatalogus*) een PvE-nummer hebben, met hun sub-issues
+(besluit van de redacteur), elk met de projectvelden, reacties en tijdlijn (labels met wie ze zette, sluiten,
+verwijzingen); en de pull requests waarnaar die issues verwijzen. Andere repository-inhoud wordt niet opgehaald: de
+redacteur wijst later losse bestanden aan. `issues.json` en `prs.json` zijn de ruwe gegevens; `issues/<nr>.md` en
+`prs/<nr>.md` zijn dezelfde gegevens leesbaar. Een bestaande datummap wordt nooit overschreven.
 
 Gebruik: uv run python wikis/softwarecatalogus/tools/ophalen.py [--datum JJJJ-MM-DD]
 """
@@ -22,20 +23,43 @@ from pathlib import Path
 EIGENAAR = "VNG-Realisatie"
 REPO = "Softwarecatalogus"
 DOCS_BRANCH = "documentation"
-# Wat geen documentatie van de functionaliteit is: tooling, testuitvoer en sjablonen.
-DOCS_UITGESLOTEN = (".claude/", ".github/", "test-results/", "website/docs/Configurations/", "website/node_modules/")
 PVE_PAD = "docs/aanbesteding/Bijlage 1.2 - Programma van eisen.xlsx"
-ISSUE_LABEL = "PvE eis"
+PROJECT = 17
+PVE_VELD = "PvE"
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]
 
-ISSUES_QUERY = """
-query($owner: String!, $name: String!, $label: String!, $cursor: String) {
+PROJECT_QUERY = """
+query($org: String!, $nummer: Int!, $cursor: String) {
+  organization(login: $org) {
+    projectV2(number: $nummer) {
+      title
+      items(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes {
+          content { __typename ... on Issue { number repository { nameWithOwner } } }
+          fieldValues(first: 30) {
+            nodes {
+              ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2FieldCommon { name } } }
+              ... on ProjectV2ItemFieldTextValue { text field { ... on ProjectV2FieldCommon { name } } }
+              ... on ProjectV2ItemFieldNumberValue { number field { ... on ProjectV2FieldCommon { name } } }
+              ... on ProjectV2ItemFieldDateValue { date field { ... on ProjectV2FieldCommon { name } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+ISSUE_QUERY = """
+query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
-    issues(first: 20, after: $cursor, labels: [$label], orderBy: {field: CREATED_AT, direction: ASC}) {
-      pageInfo { hasNextPage endCursor }
-      nodes {
+    issue(number: $number) {
         number title url state stateReason createdAt closedAt body
+        parent { number }
+        subIssues(first: 50) { pageInfo { hasNextPage } nodes { number } }
         author { login } authorAssociation
         labels(first: 30) { nodes { name } }
         milestone { title }
@@ -66,7 +90,6 @@ query($owner: String!, $name: String!, $label: String!, $cursor: String) {
             ... on ReferencedEvent { createdAt actor { login } commit { oid url } }
           }
         }
-      }
     }
   }
 }
@@ -120,25 +143,52 @@ def _graphql(query: str, **variabelen: str | int | None) -> dict:
     return data["data"]
 
 
-def haal_issues() -> list[dict]:
-    issues, cursor = [], None
+def haal_project() -> tuple[str, dict[int, dict]]:
+    """Titel van het project en per issue uit deze repository de ingevulde projectvelden (veldnaam → waarde)."""
+    velden, cursor = {}, None
     while True:
-        pagina = _graphql(ISSUES_QUERY, owner=EIGENAAR, name=REPO, label=ISSUE_LABEL, cursor=cursor)["repository"]["issues"]
-        issues.extend(pagina["nodes"])
+        project = _graphql(PROJECT_QUERY, org=EIGENAAR, nummer=PROJECT, cursor=cursor)["organization"]["projectV2"]
+        for item in project["items"]["nodes"]:
+            inhoud = item["content"] or {}
+            if inhoud.get("__typename") != "Issue" or inhoud["repository"]["nameWithOwner"] != f"{EIGENAAR}/{REPO}":
+                continue
+            velden[inhoud["number"]] = {
+                v["field"]["name"]: next(v[k] for k in ("name", "text", "number", "date") if k in v)
+                for v in item["fieldValues"]["nodes"] if v and v.get("field")
+            }
+        if not project["items"]["pageInfo"]["hasNextPage"]:
+            return project["title"], velden
+        cursor = project["items"]["pageInfo"]["endCursor"]
+
+
+def haal_issue(nummer: int) -> dict:
+    issue = _graphql(ISSUE_QUERY, owner=EIGENAAR, name=REPO, number=nummer)["repository"]["issue"]
+    comments = issue["comments"]
+    while comments["pageInfo"]["hasNextPage"]:
+        meer = _graphql(COMMENTS_QUERY, owner=EIGENAAR, name=REPO, number=nummer,
+                        cursor=comments["pageInfo"]["endCursor"])["repository"]["issue"]["comments"]
+        comments["nodes"].extend(meer["nodes"])
+        comments["pageInfo"] = meer["pageInfo"]
+    for verbinding in ("timelineItems", "subIssues"):
+        if issue[verbinding]["pageInfo"]["hasNextPage"]:
+            raise RuntimeError(f"issue #{nummer}: {verbinding} heeft meer dan één pagina; breid ophalen.py uit")
+    return issue
+
+
+def haal_issues(projectvelden: dict[int, dict]) -> list[dict]:
+    """De issues met een PvE-nummer in het project, plus (recursief) hun sub-issues; elk met `project` (de velden)."""
+    issues: dict[int, dict] = {}
+    te_doen = sorted(n for n, v in projectvelden.items() if PVE_VELD in v)
+    while te_doen:
+        nummer = te_doen.pop(0)
+        if nummer in issues:
+            continue
+        issue = haal_issue(nummer)
+        issue["project"] = projectvelden.get(nummer, {})
+        issues[nummer] = issue
+        te_doen += [s["number"] for s in issue["subIssues"]["nodes"]]
         print(f"  {len(issues)} issues", file=sys.stderr)
-        if not pagina["pageInfo"]["hasNextPage"]:
-            break
-        cursor = pagina["pageInfo"]["endCursor"]
-    for issue in issues:
-        comments = issue["comments"]
-        while comments["pageInfo"]["hasNextPage"]:
-            meer = _graphql(COMMENTS_QUERY, owner=EIGENAAR, name=REPO, number=issue["number"],
-                            cursor=comments["pageInfo"]["endCursor"])["repository"]["issue"]["comments"]
-            comments["nodes"].extend(meer["nodes"])
-            comments["pageInfo"] = meer["pageInfo"]
-        if issue["timelineItems"]["pageInfo"]["hasNextPage"]:
-            raise RuntimeError(f"issue #{issue['number']}: tijdlijn langer dan 100 gebeurtenissen; breid ophalen.py uit")
-    return issues
+    return [issues[n] for n in sorted(issues)]
 
 
 def haal_prs(nummers: list[tuple[str, int]]) -> list[dict]:
@@ -156,25 +206,19 @@ def _blob(boom: dict, pad: str) -> bytes:
     return base64.b64decode(json.loads(_gh("api", f"repos/{EIGENAAR}/{REPO}/git/blobs/{blob['sha']}"))["content"])
 
 
-def haal_docs(doel: Path) -> tuple[str, list[str]]:
-    """De Markdown-documentatie naar `doel/docs/`, het PvE naar `doel/pve/` met een Markdown-omzetting (anydoc)."""
+def haal_pve(doel: Path) -> str:
+    """Het PvE naar `doel/pve/` met een Markdown-omzetting (anydoc); geeft de commit van de branch `documentation`."""
     import anydoc
 
     sha = json.loads(_gh("api", f"repos/{EIGENAAR}/{REPO}/branches/{DOCS_BRANCH}"))["commit"]["sha"]
     boom = json.loads(_gh("api", f"repos/{EIGENAAR}/{REPO}/git/trees/{sha}?recursive=1"))
     if boom.get("truncated"):
-        raise RuntimeError("bestandsboom van de documentatie is afgekapt door GitHub")
-    paden = sorted(e["path"] for e in boom["tree"] if e["type"] == "blob" and e["path"].endswith(".md")
-                   and not e["path"].startswith(DOCS_UITGESLOTEN))
-    for pad in paden:
-        bestand = doel / "docs" / pad
-        bestand.parent.mkdir(parents=True, exist_ok=True)
-        bestand.write_bytes(_blob(boom, pad))
+        raise RuntimeError("bestandsboom van de branch is afgekapt door GitHub")
     pve = doel / "pve" / Path(PVE_PAD).name
     pve.parent.mkdir(parents=True)
     pve.write_bytes(_blob(boom, PVE_PAD))
     pve.with_suffix(".md").write_text(anydoc.to_markdown(pve, ocr="reject"), encoding="utf-8")
-    return sha, paden
+    return sha
 
 
 # --- Leesbare weergave (zuiver) ---
@@ -214,6 +258,11 @@ def gebeurtenis_regel(g: dict) -> str:
     return f"- {wanneer} {wie}: {tekst}"
 
 
+def _waarde(v: object) -> str:
+    """Een getal uit een projectveld zonder overbodige decimalen (PvE 30.0 → 30, 12.1 blijft 12.1)."""
+    return str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)
+
+
 def issue_markdown(issue: dict) -> str:
     labels = ", ".join(f"`{l['name']}`" for l in issue["labels"]["nodes"]) or "-"
     sluiters = ", ".join(_ref({"__typename": "PullRequest", **p}) for p in issue["closedByPullRequestsReferences"]["nodes"]) or "-"
@@ -228,6 +277,9 @@ def issue_markdown(issue: dict) -> str:
         f"- Toegewezen: {', '.join(a['login'] for a in issue['assignees']['nodes']) or '-'}",
         f"- Aangemaakt: {issue['createdAt']}; gesloten: {issue.get('closedAt') or '-'}",
         f"- Gesloten door PR: {sluiters}",
+        f"- Bovenliggend issue: {'#' + str(issue['parent']['number']) if issue.get('parent') else '-'}",
+        f"- Sub-issues: {', '.join('#' + str(s['number']) for s in issue['subIssues']['nodes']) or '-'}",
+        f"- Project {PROJECT}: " + ("; ".join(f"{k}: {_waarde(v)}" for k, v in sorted(issue["project"].items())) or "(niet in het project)"),
     ]
     delen += ["", "## Beschrijving", "", (issue.get("body") or "").strip() or "(leeg)", "", "## Reacties", ""]
     if not issue["comments"]["nodes"]:
@@ -288,10 +340,12 @@ def main() -> None:
     if tijdelijk.exists():
         sys.exit(f"{tijdelijk} staat er nog van een afgebroken poging; verwijder die map eerst")
 
-    print("documentatie", file=sys.stderr)
-    sha, docs = haal_docs(tijdelijk)
+    print("PvE", file=sys.stderr)
+    sha = haal_pve(tijdelijk)
+    print(f"project {PROJECT}", file=sys.stderr)
+    projecttitel, projectvelden = haal_project()
     print("issues", file=sys.stderr)
-    issues = haal_issues()
+    issues = haal_issues(projectvelden)
     paren = gekoppelde_prs(issues)
     print(f"{len(paren)} pull requests", file=sys.stderr)
     prs = haal_prs(paren)
@@ -308,14 +362,14 @@ def main() -> None:
     manifest = {
         "repository": f"{EIGENAAR}/{REPO}",
         "opgehaald": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "docs_branch": DOCS_BRANCH,
-        "docs_commit": sha,
-        "docs_uitgesloten": list(DOCS_UITGESLOTEN),
+        "branch": DOCS_BRANCH,
+        "commit": sha,
         "pve": PVE_PAD,
-        "issue_selectie": f"label '{ISSUE_LABEL}'",
+        "project": f"{EIGENAAR} project {PROJECT}: {projecttitel}",
+        "issue_selectie": f"issues met veld '{PVE_VELD}' in project {PROJECT}, plus hun sub-issues",
         "aantallen": {
-            "docs": len(docs),
             "issues": len(issues),
+            "issues_met_pve": sum(PVE_VELD in i["project"] for i in issues),
             "issues_open": sum(i["state"] == "OPEN" for i in issues),
             "issues_gesloten": sum(i["state"] == "CLOSED" for i in issues),
             "prs": len(prs),
