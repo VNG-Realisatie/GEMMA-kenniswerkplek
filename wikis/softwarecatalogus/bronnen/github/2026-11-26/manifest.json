@@ -1,0 +1,22 @@
+{
+ "repository": "VNG-Realisatie/Softwarecatalogus",
+ "opgehaald": "2026-11-26T06:36:34+00:00",
+ "docs_branch": "documentation",
+ "docs_commit": "a6ad665dbc763c0dff38a641fca790fe45951440",
+ "docs_uitgesloten": [
+  ".claude/",
+  ".github/",
+  "test-results/",
+  "website/docs/Configurations/",
+  "website/node_modules/"
+ ],
+ "pve": "docs/aanbesteding/Bijlage 1.2 - Programma van eisen.xlsx",
+ "issue_selectie": "label 'PvE eis'",
+ "aantallen": {
+  "docs": 90,
+  "issues": 58,
+  "issues_open": 33,
+  "issues_gesloten": 25,
+  "prs": 7
+ }
+}

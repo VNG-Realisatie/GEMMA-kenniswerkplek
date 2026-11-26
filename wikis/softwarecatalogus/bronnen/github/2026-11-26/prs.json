@@ -1,0 +1,153 @@
+[
+ {
+  "number": 146,
+  "title": "contactpersoon en gebruik card",
+  "url": "https://github.com/ConductionNL/tilburg-woo-ui/pull/146",
+  "state": "MERGED",
+  "merged": true,
+  "mergedAt": "2025-10-01T14:06:54Z",
+  "createdAt": "2025-10-01T11:57:55Z",
+  "body": "https://github.com/VNG-Realisatie/Softwarecatalogus/issues/176",
+  "baseRefName": "softwarecatalogus",
+  "headRefName": "feature/module-contactpersoon-card",
+  "author": {
+   "login": "SudoThijn"
+  },
+  "mergedBy": {
+   "login": "SudoThijn"
+  },
+  "reviews": {
+   "nodes": [
+    {
+     "author": {
+      "login": "remko48"
+     },
+     "state": "APPROVED",
+     "submittedAt": "2025-10-01T13:17:34Z",
+     "body": ""
+    }
+   ]
+  },
+  "repository": "ConductionNL/tilburg-woo-ui"
+ },
+ {
+  "number": 424,
+  "title": "fix(#315): Add conditional RBAC for organisatie schema visibility",
+  "url": "https://github.com/VNG-Realisatie/Softwarecatalogus/pull/424",
+  "state": "CLOSED",
+  "merged": false,
+  "mergedAt": null,
+  "createdAt": "2026-02-24T08:30:11Z",
+  "body": "## Summary\n- Add conditional RBAC check for organisatie schema visibility\n- Ensures organization data is only visible to users with appropriate permissions\n\n**Part 4 of 8** — Stacked PR series. Depends on PR #3 (docusaurus-site).\n\nCloses #315\n\n## Files\n1 file changed — RBAC configuration update\n\n## Test plan\n- [ ] Verify organisatie schema is visible to authorized users\n- [ ] Verify organisatie schema is hidden from unauthorized users\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "baseRefName": "docs/docusaurus-site",
+  "headRefName": "docs/rbac-fix",
+  "author": {
+   "login": "rubenvdlinde"
+  },
+  "mergedBy": null,
+  "reviews": {
+   "nodes": []
+  },
+  "repository": "VNG-Realisatie/Softwarecatalogus"
+ },
+ {
+  "number": 425,
+  "title": "test: Add agentic testing infrastructure with 6 persona-based agents",
+  "url": "https://github.com/VNG-Realisatie/Softwarecatalogus/pull/425",
+  "state": "CLOSED",
+  "merged": false,
+  "mergedAt": null,
+  "createdAt": "2026-02-24T08:30:23Z",
+  "body": "## Summary\n- Add Claude Code test agent skill files for 6 personas (leverancier, gemeente, samenwerking, functioneel beheerder, architectuur expert, security officer)\n- Add orchestrator skill for coordinating parallel test agents\n- Add test setup script for user/organization provisioning in local dev environment\n- Add issue tracker (issues.md) with acceptance criteria for all tracked issues\n- Add credential safety warnings (LOCAL TEST ONLY) to all skill files\n- Add test-results README explaining agentic testing as proof of concept\n\n**Part 5 of 8** — Stacked PR series. Depends on PR #4 (rbac-fix).\n\n## Files\n144 files changed — skill files, test setup scripts, issue tracker, test results structure\n\n## Test plan\n- [ ] Verify all skill files have correct persona credentials\n- [ ] Verify LOCAL TEST ONLY warnings are present in all credential sections\n- [ ] Verify test setup script creates users and organizations correctly\n- [ ] Verify issues.md covers all tracked GitHub issues with acceptance criteria\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "baseRefName": "docs/rbac-fix",
+  "headRefName": "docs/test-infrastructure",
+  "author": {
+   "login": "rubenvdlinde"
+  },
+  "mergedBy": null,
+  "reviews": {
+   "nodes": []
+  },
+  "repository": "VNG-Realisatie/Softwarecatalogus"
+ },
+ {
+  "number": 426,
+  "title": "docs: Update handleidingen for applicaties, export/import, and API docs",
+  "url": "https://github.com/VNG-Realisatie/Softwarecatalogus/pull/426",
+  "state": "CLOSED",
+  "merged": false,
+  "mergedAt": null,
+  "createdAt": "2026-02-24T08:30:27Z",
+  "body": "## Summary\n- Add note about table-wizard field consistency ([#376](https://github.com/VNG-Realisatie/Softwarecatalogus/issues/376)) to applicaties handleiding\n- Add explanation of compliancy naming convention (application name vs standard version)\n- Update handleidingen for export/import workflows and CMS pages\n- Refine API documentation pages\n\n**Part 6 of 8** — Stacked PR series. Depends on PR #5 (test-infrastructure).\n\n## Files\n13 files changed — handleidingen markdown files, documentation updates\n\n## Test plan\n- [ ] Verify #376 note renders correctly in applicaties handleiding\n- [ ] Verify compliancy naming explanation is clear and includes recommendation\n- [ ] Verify all handleidingen links are valid\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "baseRefName": "docs/test-infrastructure",
+  "headRefName": "docs/handleidingen-updates",
+  "author": {
+   "login": "rubenvdlinde"
+  },
+  "mergedBy": null,
+  "reviews": {
+   "nodes": []
+  },
+  "repository": "VNG-Realisatie/Softwarecatalogus"
+ },
+ {
+  "number": 427,
+  "title": "docs: Refine issue tracker with ~110 new acceptance criteria",
+  "url": "https://github.com/VNG-Realisatie/Softwarecatalogus/pull/427",
+  "state": "CLOSED",
+  "merged": false,
+  "mergedAt": null,
+  "createdAt": "2026-02-24T08:30:37Z",
+  "body": "## Summary\n- Re-analyzed all 244 open GitHub issues with comments\n- Added ~110 new acceptance criteria across ~57 existing issues\n- Added 6 entirely new issue sections (#342, #411, #412, #413, #414, #417)\n- Updated issues.md from 2676 to 2861 lines (136 → 142 issue sections)\n\n**Part 7 of 8** — Stacked PR series. Depends on PR #6 (handleidingen-updates).\n\n## Files\n1 file changed — issues.md with refined acceptance criteria\n\n## Test plan\n- [ ] Verify all new acceptance criteria are specific and testable\n- [ ] Verify new issue sections match actual GitHub issues\n- [ ] Verify no duplicate criteria were added\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "baseRefName": "docs/handleidingen-updates",
+  "headRefName": "docs/issue-tracker-refinement",
+  "author": {
+   "login": "rubenvdlinde"
+  },
+  "mergedBy": null,
+  "reviews": {
+   "nodes": []
+  },
+  "repository": "VNG-Realisatie/Softwarecatalogus"
+ },
+ {
+  "number": 428,
+  "title": "test: Agentic test results Run #3 (128 instances, 52% PASS)",
+  "url": "https://github.com/VNG-Realisatie/Softwarecatalogus/pull/428",
+  "state": "CLOSED",
+  "merged": false,
+  "mergedAt": null,
+  "createdAt": "2026-02-24T08:30:42Z",
+  "body": "## Summary\n- Add authenticated test results for all 6 personas:\n  - Leverancier (Jan Pietersen)\n  - Gemeente (Maria van der Berg)\n  - Security Officer (Mark Jansen)\n  - Functioneel Beheerder (Peter van Dijk)\n  - Samenwerking (Linda Bakker)\n  - Architectuur Expert (Dr. Sarah de Vries)\n- Update test results summary with Run #3 statistics (128 instances, 52% PASS rate)\n\n**Part 8 of 8** — Final PR in the stacked series. Depends on PR #7 (issue-tracker-refinement).\n\n## Files\n141 files changed — test result markdowns and screenshots per persona\n\n## Test plan\n- [ ] Verify all 6 persona result files are present\n- [ ] Verify summary statistics match individual results\n- [ ] Verify screenshots are included as evidence\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "baseRefName": "docs/issue-tracker-refinement",
+  "headRefName": "docs/test-results-run3",
+  "author": {
+   "login": "rubenvdlinde"
+  },
+  "mergedBy": null,
+  "reviews": {
+   "nodes": []
+  },
+  "repository": "VNG-Realisatie/Softwarecatalogus"
+ },
+ {
+  "number": 429,
+  "title": "docs: Handleidingen levering labels, backlog, en test verbeteringen",
+  "url": "https://github.com/VNG-Realisatie/Softwarecatalogus/pull/429",
+  "state": "OPEN",
+  "merged": false,
+  "mergedAt": null,
+  "createdAt": "2026-02-24T10:03:20Z",
+  "body": "## Summary\n- Markeer 5 originele handleidingen als \"onderdeel van levering 24-02-2026\" met waarschuwing dat ze niet aangepast mogen worden\n- Herstructureer handleidingen index met aparte secties voor levering (vóór maandag 09:00) en nieuw (CI/CD en gebruik)\n- Voeg info box toe die uitlegt dat er één website is met zowel oude als nieuwe content\n- Voeg backlog.md toe voor het verzamelen van suggesties en verbetervoorstellen\n- Verbeter test agent skills (security officer #394 false positive fix, environment variabelen)\n- Update test resultaten met Run #4 screenshots en correcties\n\n## Test plan\n- [ ] Verify Docusaurus build succeeds\n- [ ] Verify caution admonitions render on the 5 levering handleidingen\n- [ ] Verify handleidingen index shows two separate sections\n- [ ] Verify backlog.md renders correctly with suggestion table\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "baseRefName": "main",
+  "headRefName": "documentation",
+  "author": {
+   "login": "rubenvdlinde"
+  },
+  "mergedBy": null,
+  "reviews": {
+   "nodes": []
+  },
+  "repository": "VNG-Realisatie/Softwarecatalogus"
+ }
+]

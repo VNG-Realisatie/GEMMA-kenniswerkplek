@@ -1,0 +1,13 @@
+key: softwarecatalogus
+type: knowledge-base                 # sync | curation | knowledge-base
+
+# Bronnen staan in deze wiki (bronnen/github/<datum>/), niet in de gedeelde sources/: zie AGENTS.md, Bronnen.
+sources:
+  tags: []
+  exclude_tags: []
+
+page_types:
+  specificaties:                     # per functiegebied de goedgekeurde specificaties, plus twijfelgevallen en niet-goedgekeurd
+    dir: specificaties
+  bronduiding:                       # wat een issue of docs-pagina betekent voor het PvE
+    dir: bronduidingen
