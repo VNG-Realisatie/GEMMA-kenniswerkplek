@@ -14,6 +14,9 @@ Doel: per functiegebied een pagina met aantoonbaar goedgekeurde specificaties, g
 - Alleen issues die direct over een PvE-eis gaan (2026-11-26): de issues met een PvE-nummer in project 17, Eis en Wens (106 issues voor 105 eisen), plus hun sub-issues (22). Het PvE heeft 108 eisen; 47, 48 en 96 hebben geen issue, eis 57 heeft er twee, en `12.1` in het project staat voor 12a.
 - De repository-inhoud (docs, website) wordt genegeerd, want veel is achterhaald; de redacteur wijst later losse bestanden aan (2026-11-26).
 - Projectstatus `Accepted` is een sterk signaal, geen bewijs: goedkeuring vraagt een bevestiging in een reactie of PR (2026-11-26).
+- Alleen de inhoud telt (2026-11-26): functionele en niet-functionele eisen, uitwerkingen van PvE-eisen, toegevoegde eisen en acceptatiecriteria. Realisatie valt buiten scope, ook testbevindingen: de software wordt niet hergebruikt, de herstart realiseert opnieuw op een andere stack.
+- De rubriek (2026-11-26): besluitnemers zijn Makkmetp en markbacker; `Accepted` telt alleen als een besluitnemer de status zette; een nieuwe categorie *vervallen*; een PvE-eis zonder goedgekeurd issue blijft als *bestaand* op de specificatiepagina. Uitgewerkt in de AGENTS.md van de wiki, sectie Goedkeuring.
+- De momentopname 2026-11-26 is opnieuw opgehaald met de statusgeschiedenis van project 17 (2026-11-26); er verwees nog geen bronduiding naar.
 - Specificaties volgen de ID's van het PvE (2026-11-25).
 
 ## Opzet
@@ -42,12 +45,39 @@ De vorm van een specificatie en de goedkeuringsrubriek staan in de AGENTS.md van
 | Blok | Wat | Denkniveau / model | Gebruiker |
 |---|---|---|---|
 | 1 | Wiki inrichten, `tools/ophalen.py`, momentopname `2026-11-26` (PvE, project 17), lint en tests groen, commit | middel; Sonnet | klaar |
-| 2 | `signalen.py`: per issue PvE-nummer, projectstatus, wie welk label zette, wie reageerde (rol op GitHub), gesloten met PR of zonder, sleutelwoorden van besluiten; dekking van de 108 eisen. Besluitnemers afleiden en voorleggen; de rubriek toetsen op ±10 issues | hoog; Opus | bevestigt besluitnemers en rubriek; commit `rules:` |
+| 2 | `signalen.py`: per issue PvE-nummer, projectstatus, wie welk label zette, wie reageerde (rol op GitHub), gesloten met PR of zonder, sleutelwoorden van besluiten; dekking van de 108 eisen. Besluitnemers afleiden en voorleggen; de rubriek toetsen op ±10 issues | hoog; Opus | klaar |
 | 3 | De 128 issues beoordelen en per issue een bronduiding schrijven, met het PvE-ID; partijen per functionaliteitgroep | hoog; Opus | navragen bij twijfel; commit `add:` per partij |
 | 4 | Per functiegebied de specificaties met acceptatiecriteria, uitgaande van de PvE-tekst; twijfelgevallen en niet-goedgekeurd; bestanden die de redacteur aanwijst | hoog; Opus | beoordeelt per functiegebied via `git diff` |
 | 5 | `dekking.py`, `llmwiki validate --schema page` op alle pagina's, `llmwiki lint`, `commit-check`; eindadvies | middel; Sonnet | eindreview |
 
 Na elk blok wordt `handoff.md` bijgewerkt.
+
+## Blok 2: signalen en proef van de rubriek
+
+`tools/signalen.py` schrijft per momentopname `.work/softwarecatalogus/<datum>/signalen.json` en `signalen.md` (niet in Git; af te leiden uit de momentopname). Bevindingen (momentopname 2026-11-26, opnieuw opgehaald met de statusgeschiedenis van project 17):
+
+- Dekking: 105 van de 108 eisen hebben een issue; 47, 48 en 96 niet; 57 heeft er twee (#39, #67).
+- `Accepted` zetten: Conduction (rubenvdlinde) 15 keer, de automatisering 13 keer (bij sluiten, ook als het issue niet geaccepteerd is: [#114](../bronnen/github/2026-11-26/issues/114.md) reactie 13, [#154](../bronnen/github/2026-11-26/issues/154.md) reactie 7), Makkmetp 10, markbacker 2, matthiasoliveiro 1. Huidige `Accepted` gezet door een VNG-medewerker: #3, #4, #5, #7, #9, #61, #66, #68, #69, #106, #123.
+- Geen van de zeven gekoppelde PR's is gemerged; een gemergde PR komt als signaal niet voor.
+- Afspraak over testen ([#110](../bronnen/github/2026-11-26/issues/110.md) reactie 5, [#107](../bronnen/github/2026-11-26/issues/107.md) reactie 4): Conduction test en accepteert zelf de *Als ontwikkelaar*-verhalen en sub-issues; VNG test de `(VNGR)`-issues en de bovenliggende issues.
+
+Proef (r = reactienummer in `issues/<nr>.md`):
+
+| Issue | PvE | Signalen | Categorie | Onderbouwing |
+|---|---|---|---|---|
+| [#3](../bronnen/github/2026-11-26/issues/3.md) | 1 | `Accepted` en gesloten door markbacker | goedgekeurd | r3 Makkmetp: de verplichte en aanbevolen standaarden komen via de referentiecomponenten uit de GEMMA. De rest (r8–r24) zijn testbevindingen en realisatie. |
+| [#5](../bronnen/github/2026-11-26/issues/5.md) | 3 | `Accepted` door Makkmetp | goedgekeurd | r3 Makkmetp: contactpersonen mogen gebruikers zijn, zodat zij hun gegevens zelf bijwerken (bij grote aanbieders vaak meerdere personen). De rest zijn testbevindingen en realisatie. |
+| [#66](../bronnen/github/2026-11-26/issues/66.md) | 71 | `Accepted` door Makkmetp | goedgekeurd (gewijzigd) | r18 Makkmetp: "Bij deze getest en goedgekeurd"; KvK-nummer uit het schema, Markdown in de lange beschrijving, tabbladen met applicaties, contactpersonen, diensten en koppelingen. "Etalagepagina" (r11) blijft open. |
+| [#61](../bronnen/github/2026-11-26/issues/61.md) | 82 | `Accepted` en gesloten door Makkmetp | vervallen | r5 Makkmetp: "Na overleg hebben we besloten dat deze niet nodig is." |
+| [#114](../bronnen/github/2026-11-26/issues/114.md) | sub #72 | `Accepted` door automatisering | vervallen | r12 Makkmetp: overlapt #72 en #15, "Daarmee komt deze te vervallen"; r13: niet geaccepteerd. |
+| [#28](../bronnen/github/2026-11-26/issues/28.md) | 24 | `Accepted` en gesloten door rubenvdlinde | geen-specificatie | Alleen realisatie: r4 Makkmetp zijn testbevindingen, r2 (video via YouTube, bestanden via Nextcloud) een keuze van Conduction. Eis 24 blijft zoals in het PvE. |
+| [#29](../bronnen/github/2026-11-26/issues/29.md) | 23 | `Accepted` en gesloten door rubenvdlinde | twijfel | r4 Makkmetp noemt alleen voorbeelden (formulieren, tooltip bij facets), geen besluit; de rest is realisatie. Eis 23 blijft zoals in het PvE. |
+| [#139](../bronnen/github/2026-11-26/issues/139.md) | 63 | `Accepted` en gesloten door rubenvdlinde; sub-issue #447 | goedgekeurd (gewijzigd) | r5 Makkmetp: "Er is besloten geen KVK-koppeling te gaan gebruiken", aanmelding komt als concept binnen en wordt door een beheerder geaccepteerd; r11: toelichtende teksten per organisatietype. |
+| [#447](../bronnen/github/2026-11-26/issues/447.md) | sub #139 | open, auteur Makkmetp | geen-specificatie | Testbevinding. De werking (concept, beoordeling door een beheerder) staat al in #139 r5. |
+| [#6](../bronnen/github/2026-11-26/issues/6.md) | 4 | open, `Review`; markbacker r15 "nog niet akkoord" | goedgekeurd | r3 Makkmetp: de aanbieder kiest standaarden uit die van de gekozen referentiecomponenten en kan testrapporten toevoegen. "Nog niet akkoord" (r15) gaat over openstaande realisatie-issues. |
+| [#94](../bronnen/github/2026-11-26/issues/94.md) | 95 | gesloten door rubenvdlinde, `Accepted` door automatisering | geen-specificatie | Alleen realisatie (r2); de beschrijving herhaalt het PvE. Eis 95 blijft zoals in het PvE. |
+| [#110](../bronnen/github/2026-11-26/issues/110.md) | sub #72 | ontwikkelaarsverhaal, `Accepted` door automatisering | geen-specificatie | Realisatie; Conduction test zelf (r5). |
+| [#24](../bronnen/github/2026-11-26/issues/24.md) | 29 (Wens) | open, `Refinement` | niet-goedgekeurd | Voorstel van Conduction (r3, "laag" 0–5) zonder besluit; r8 Makkmetp: investering gepauzeerd, geen besluit over de inhoud. |
 
 ## Verificatie
 
