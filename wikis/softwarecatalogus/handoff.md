@@ -18,7 +18,13 @@ Blok 3 verder, per functionaliteitgroep een partij met een commit `add:`: Aanbod
 
 Denkniveau hoog: elk oordeel werkt door in de specificaties. Gebruik een sterk model. Een nieuwe Sessie is verstandig: deze context is vol.
 
-## Startprompt
+## Startprompt blok 4 (proef Organisatie)
+
+```text
+Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Specificaties) en het plan (Werkwijze, blok 4). Voer blok 4 uit als proef voor functiegebied Organisatie (PvE 63–71): schrijf specificaties/organisatie.md met PvE als baseline, daarop het document Registratie van organisaties 0.1, aangevuld met de bronduidingen van de issues (partij Organisatie) en de modellen (GIV, Archi-model, GEMMA); vul specificaties/twijfelgevallen.md en specificaties/niet-goedgekeurd.md voor deze partij. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Valideer met llmwiki validate --schema page en lint; commit met prefix add: en commit-check.
+```
+
+## Startprompt blok 3 (partij Aanbod)
 
 ```text
 Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding) en het plan. Volg de vorm van de bronduidingen in bronduidingen/issues/ (partij Organisatie). Voer blok 3 uit voor functionaliteitgroep Aanbod (PvE 1–10, met sub-issues; #3 heeft al een bronduiding). Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit de partij met prefix add: en commit-check.
