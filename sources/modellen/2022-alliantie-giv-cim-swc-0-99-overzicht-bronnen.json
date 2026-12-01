@@ -1,0 +1,485 @@
+{
+ "_gegenereerd": {
+  "hash": "fcad553232e7944f11f81c0ab6ed1fa3b2c3b2ef48eed91309524b8cabe0a8fe",
+  "tool": "llmwiki.modellen",
+  "vorm": "lijst"
+ },
+ "data": {
+  "werkbladen": [
+   {
+    "naam": "Standaard",
+    "rijen": [
+     {
+      "cellen": {
+       "A": "Bronnaam",
+       "B": "Toelichting",
+       "C": "Beheerorganisatie",
+       "D": "Locatie",
+       "E": "CIM relatiesoort (objectype, attribuutgroepen, enumeraties etc)",
+       "F": "API beschikbaarheid",
+       "G": "API Locatie",
+       "H": "API beschrijving beschikbaarheid",
+       "I": "Gegevensstandaard naam",
+       "J": "Gegevensstandaard beschikbaarheid",
+       "K": "Bronkwaliteit"
+      },
+      "rij": 1
+     },
+     {
+      "cellen": {
+       "A": "Forumvoorstandaardisatie",
+       "B": "Forum Standaardisatie adviseert de hele publieke sector over het gebruik van open standaarden. Binnen de overheid geeft het Forum advies aan het Overheidsbreed Beleidsoverleg Digitale Overheid (OBDO). In dat overleg zitten vertegenwoordigers van verschillende ministeries, de vereniging voor gemeenten (VNG), Interprovinciaal Overleg (IPO) en Unie van Waterschappen (UWV). Forum Standaardisatie adviseert hen, maar het OBDO stelt de beslissingen vast.",
+       "C": "Forumvoorstandaardisatie",
+       "D": "www.forumvoorstandaardisatie.nl",
+       "E": "standaard",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 2
+     },
+     {
+      "cellen": {
+       "A": "Edustandaard",
+       "C": "Bureau Edustandaard",
+       "D": "https://www.edustandaard.nl"
+      },
+      "rij": 3
+     },
+     {
+      "cellen": {
+       "A": "Nictiz",
+       "B": "Overzicht Zorgstandaarden",
+       "D": "https://nictiz.nl/standaarden/overzicht-van-standaarden/"
+      },
+      "rij": 4
+     },
+     {
+      "cellen": {
+       "A": "IHE",
+       "B": "Interoperabiliteits profielen en welke leveranciers voldoen aan welke profielen",
+       "D": "https://connectathon-results.ihe.net/ "
+      },
+      "rij": 5
+     },
+     {
+      "cellen": {
+       "A": "GitHub",
+       "B": "Ophalen van open source oplossingen voor overheden"
+      },
+      "rij": 6
+     },
+     {
+      "cellen": {
+       "A": "Developer.api.nl",
+       "B": "Ophalen van API's die gelden voor overheden"
+      },
+      "rij": 7
+     },
+     {
+      "cellen": {
+       "A": "Europese standaarden?"
+      },
+      "rij": 8
+     }
+    ]
+   },
+   {
+    "naam": "Kwetsbaarheden",
+    "rijen": [
+     {
+      "cellen": {
+       "A": "Bronnaam",
+       "B": "Toelichting",
+       "C": "Beheerorganisatie",
+       "D": "Locatie",
+       "E": "CIM relatiesoort (objectype, attribuutgroepen, enumeraties etc)",
+       "F": "API beschikbaarheid",
+       "G": "API Locatie",
+       "H": "API beschrijving beschikbaarheid",
+       "I": "Gegevensstandaard naam",
+       "J": "Gegevensstandaard beschikbaarheid",
+       "K": "Bronkwaliteit"
+      },
+      "rij": 1
+     },
+     {
+      "cellen": {
+       "A": "Common Vulnerabilities and Exposures",
+       "B": "Data Vulnerabilities softwarepakketten, security risico’s:",
+       "C": "MITRE Corporation",
+       "D": "cve.mitre.org/​",
+       "E": "IBP risico",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 2
+     },
+     {
+      "cellen": {
+       "A": "IRPA",
+       "B": "Data privacy en informatiebeveiligingsmaatregelen (IRPA), specifiek voor gemeenten (!):",
+       "C": "VNG",
+       "D": "Irpa.inforing.nl",
+       "E": "IBP risco",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 3
+     },
+     {
+      "cellen": {
+       "A": "NCSC advisories",
+       "B": "Een beveiligingsadvies wordt door het NCSC gepubliceerd naar aanleiding van een recent gevonden kwetsbaarheid of geconstateerde dreiging. In een beveiligingsadvies staat de beschrijving, de mogelijke gevolgen en mogelijke oplossingen van de kwetsbaarheid of dreiging.",
+       "C": "NCSC",
+       "D": "https://advisories.ncsc.nl/advisories",
+       "E": "IBP risico",
+       "F": "RSS-feed",
+       "G": "https://advisories.ncsc.nl/rss/advisories"
+      },
+      "rij": 4
+     }
+    ]
+   },
+   {
+    "naam": "Gebruik",
+    "rijen": [
+     {
+      "cellen": {
+       "A": "Bronnaam",
+       "B": "Toelichting",
+       "C": "Beheerorganisatie",
+       "D": "Locatie",
+       "E": "CIM relatiesoort (objectype, attribuutgroepen, enumeraties etc)",
+       "F": "API beschikbaarheid",
+       "G": "API Locatie",
+       "H": "API beschrijving beschikbaarheid",
+       "I": "Gegevensstandaard naam",
+       "J": "Gegevensstandaard beschikbaarheid",
+       "K": "Bronkwaliteit"
+      },
+      "rij": 1
+     },
+     {
+      "cellen": {
+       "A": "Topdesk",
+       "C": "Topdesk",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 2
+     },
+     {
+      "cellen": {
+       "A": "Service Now"
+      },
+      "rij": 3
+     },
+     {
+      "cellen": {
+       "A": "ZenDesk"
+      },
+      "rij": 4
+     },
+     {
+      "cellen": {
+       "A": "Jira"
+      },
+      "rij": 5
+     }
+    ]
+   },
+   {
+    "naam": "Organisatie",
+    "rijen": [
+     {
+      "cellen": {
+       "A": "Bronnaam",
+       "B": "Toelichting",
+       "C": "Beheerorganisatie",
+       "D": "Locatie",
+       "E": "CIM relatiesoort (objectype, attribuutgroepen, enumeraties etc)",
+       "F": "API beschikbaarheid",
+       "G": "API Locatie",
+       "H": "API beschrijving beschikbaarheid",
+       "I": "Gegevensstandaard naam",
+       "J": "Gegevensstandaard beschikbaarheid",
+       "K": "Bronkwaliteit"
+      },
+      "rij": 1
+     },
+     {
+      "cellen": {
+       "A": "KVK",
+       "B": "Externe bron voor het ophalen relevante gegevens over een organisatie.",
+       "C": "Kamer van Koophandel"
+      },
+      "rij": 2
+     },
+     {
+      "cellen": {
+       "A": "RIO",
+       "B": "Register Instellingen en Opleidingen met organisatorische eenheden onderwijs.",
+       "D": "https://onderwijsdata.duo.nl/datasets",
+       "F": "Ja"
+      },
+      "rij": 3
+     }
+    ]
+   },
+   {
+    "naam": "Contract",
+    "rijen": [
+     {
+      "cellen": {
+       "A": "Bronnaam",
+       "B": "Toelichting",
+       "C": "Beheerorganisatie",
+       "D": "Locatie",
+       "E": "CIM relatiesoort (objectype, attribuutgroepen, enumeraties etc)",
+       "F": "API beschikbaarheid",
+       "G": "API Locatie",
+       "H": "API beschrijving beschikbaarheid",
+       "I": "Gegevensstandaard naam",
+       "J": "Gegevensstandaard beschikbaarheid",
+       "K": "Bronkwaliteit"
+      },
+      "rij": 1
+     },
+     {
+      "cellen": {
+       "A": "Softwarereseller",
+       "C": "Het Waterschapshuis"
+      },
+      "rij": 2
+     },
+     {
+      "cellen": {
+       "A": "AFAS"
+      },
+      "rij": 3
+     },
+     {
+      "cellen": {
+       "A": "In Conto"
+      },
+      "rij": 4
+     },
+     {
+      "cellen": {
+       "A": "Decos Join"
+      },
+      "rij": 5
+     },
+     {
+      "cellen": {
+       "A": "Corsa"
+      },
+      "rij": 6
+     },
+     {
+      "cellen": {
+       "A": "TopDesk"
+      },
+      "rij": 7
+     }
+    ]
+   },
+   {
+    "naam": "Referentiearchitectuur",
+    "rijen": [
+     {
+      "cellen": {
+       "A": "Bronnaam",
+       "B": "Toelichting",
+       "C": "Beheerorganisatie",
+       "D": "Locatie",
+       "E": "CIM relatiesoort (objectype, attribuutgroepen, enumeraties etc)",
+       "F": "API beschikbaarheid",
+       "G": "API Locatie",
+       "H": "API beschrijving beschikbaarheid",
+       "I": "Gegevensstandaard naam",
+       "J": "Gegevensstandaard beschikbaarheid",
+       "K": "Bronkwaliteit"
+      },
+      "rij": 1
+     },
+     {
+      "cellen": {
+       "A": "Archi",
+       "B": " An open source modelling toolkit to create ArchiMate models and sketches. Used by thousands of Enterprise Architects throughout the world.",
+       "C": "Archi",
+       "D": "https://www.archimatetool.com/",
+       "E": "referentiearchitectuur",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 2
+     },
+     {
+      "cellen": {
+       "A": "Mavim",
+       "B": "Mavim biedt inzicht in - en overzicht van - de gemeentelijke informatie-architectuur (o.a. de ‘High Level Architectuur (HLA) – Basisgemeente’), van strategie en principes, (bedrijfs)processen en informatievoorziening tot en met de technische infrastructuur. Het stelt gemeenten in staat om complexiteit te reduceren, te faciliteren in een efficiënte bedrijfsvoering, te ontzorgen op het vlak van ICT en te ondersteunen in de samenwerking tussen organisaties.",
+       "C": "Mavim",
+       "D": "https://www.mavim.com/nl",
+       "E": "referentiearchitectuur",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 3
+     },
+     {
+      "cellen": {
+       "A": "BlueDolpin",
+       "B": "BlueDolphin is een gebruiksvriendelijke webbased/SAAS-architectuurtool die wordt gebruikt om de architectuurrepository te onderhouden en architectuurvisualisaties te maken.",
+       "C": "ValueBlue",
+       "D": "https://valueblue.com/nl/",
+       "E": "referentiearchitectuur",
+       "F": "?",
+       "G": "?",
+       "H": "?",
+       "I": "?",
+       "J": "?",
+       "K": "?"
+      },
+      "rij": 4
+     },
+     {
+      "cellen": {
+       "A": "GEMMAonline",
+       "B": "Semantische media Wiki  waar de archimate repository voor ref.architectuur wordt ingeladen.",
+       "C": "VNG",
+       "D": "www.gemmaonline.nl",
+       "F": "Ja",
+       "G": "https://www.gemmaonline.nl/api.php",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 5
+     },
+     {
+      "cellen": {
+       "A": "WILMAonline",
+       "B": "Semantische media Wiki  waar de archimate repository voor ref.architectuur wordt ingeladen.",
+       "C": "Het waterschapshuis",
+       "D": "www.wilmaonline.nl",
+       "F": "Ja",
+       "G": "https://www.wilmaonline.nl/api.php?action=help&modules=swcquery",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 6
+     },
+     {
+      "cellen": {
+       "A": "VeRAonline",
+       "B": "Semantische media Wiki  waar de archimate repository voor ref.architectuur wordt ingeladen.",
+       "C": "Veiligheidsregios",
+       "D": "www.veraonline.nl",
+       "F": "Ja",
+       "G": "https://www.veraonline.nl/api.php",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 7
+     },
+     {
+      "cellen": {
+       "A": "FORA",
+       "C": "Kennisnet",
+       "D": "https://fora.wikixl.nl",
+       "E": "referentiearchitectuur",
+       "F": "Ja",
+       "G": "https://fora.wikixl.nl/api.php",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 8
+     },
+     {
+      "cellen": {
+       "A": "MORA",
+       "C": "MBO Digitaal",
+       "D": "https://mora.mbodigitaal.nl",
+       "E": "referentiearchitectuur",
+       "F": "Ja",
+       "G": "https://mora.mbodigitaal.nl/api.php",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 9
+     },
+     {
+      "cellen": {
+       "A": "HORA",
+       "C": "Surf",
+       "D": "https://hora.surf.nl",
+       "E": "referentiearchitectuur",
+       "F": "Ja",
+       "G": "https://hora.surf.nl/api.php",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 10
+     },
+     {
+      "cellen": {
+       "A": "ROSA",
+       "C": "Kennisnet",
+       "D": "https://rosa.wikixl.nl",
+       "E": "referentiearchitectuur",
+       "F": "Ja",
+       "G": "https://rosa.wikixl.nl/api.php",
+       "H": "Ja",
+       "I": "AMEFF",
+       "J": "Ja",
+       "K": "Goed"
+      },
+      "rij": 11
+     },
+     {
+      "cellen": {
+       "A": "PURA"
+      },
+      "rij": 12
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,3557 @@
+{
+ "_gegenereerd": {
+  "hash": "c1390de6d49e1008dcb12d7fcb726c34aad75ea73a914533cec97a28d8ec1a40",
+  "tool": "llmwiki.modellen",
+  "vorm": "mim"
+ },
+ "data": {
+  "elementen": {
+   "aanbod-enumeratie-leveranciersroltypelijst-d45215e22": {
+    "definitie": "Lijst met mogelijke organisatierollen die een leverancier kan vervullen.",
+    "enumeratiewaarden": [
+     {
+      "code": "beheerder",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "beheerder"
+     },
+     {
+      "code": "leverancier",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "leverancier"
+     },
+     {
+      "code": "producent",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "producent"
+     }
+    ],
+    "id": "aanbod-enumeratie-leveranciersroltypelijst-d45215e22",
+    "mim_type": "Enumeratie",
+    "naam": "Leveranciersroltypelijst",
+    "package": "Aanbod",
+    "package_soort": "Domein"
+   },
+   "aanbod-enumeratie-voorzieningstypelijst-d45215e56": {
+    "definitie": "Lijst van onderkende typeringen van Voorzieningen binnen het domein van de SWC.",
+    "enumeratiewaarden": [
+     {
+      "code": "dienst",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "dienst"
+     },
+     {
+      "code": "externPakket",
+      "definitie": "Een simpele entiteit om pakketten toe te kunnen voegen die niet door een leverancier zijn opgevoerd. Denkaan MS Office en dergelijke.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "externPakket"
+     },
+     {
+      "code": "infrastructuur",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "infrastructuur"
+     },
+     {
+      "code": "koppeling",
+      "definitie": "Voorziening is een koppeling tussen twee of meer andere voorzieningen.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "koppeling"
+     },
+     {
+      "code": "software",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "software"
+     }
+    ],
+    "id": "aanbod-enumeratie-voorzieningstypelijst-d45215e56",
+    "mim_type": "Enumeratie",
+    "naam": "Voorzieningstypelijst",
+    "package": "Aanbod",
+    "package_soort": "Domein"
+   },
+   "aanbod-objecttype-koppeling-d45215e119": {
+    "attribuutsoorten": [
+     {
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "isIntermediair",
+      "patroon": "De verzameling van waarden die gegevens van dit attribuutsoort kunnen hebben, dat wil zeggen het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220920",
+      "definitie": "Beschrijving van het soort koppeling dat is gebruikt.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "typeKoppeling",
+      "patroon": "vb API, bestandsoverdracht etc.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220920",
+    "definitie": "Een specifieke uitgave van een voorziening van het type koppeling die aan afnemers wordt aangeboden.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-koppeling-d45215e119",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Koppeling",
+    "package": "Aanbod",
+    "package_soort": "Domein",
+    "supertypes": [
+     {
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "GeneralisatieObjecttypes",
+      "supertype": {
+       "id": "aanbod-objecttype-voorzieningversie-d45215e786",
+       "naam": "Voorzieningversie"
+      }
+     }
+    ]
+   },
+   "aanbod-objecttype-kwetsbaarheid-d45215e221": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Beschrijving van een kwetsbaarheid op het gebied van informatie beveiliging.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "kwetsbaarheidbeschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Een algemeen bekende informatiebeveiligingszwakte.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "datumOpname": "20221011",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-kwetsbaarheid-d45215e221",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Kwetsbaarheid",
+    "package": "Aanbod",
+    "package_soort": "Domein"
+   },
+   "aanbod-objecttype-leveranciersorganisatie-d45215e336": {
+    "datumOpname": "20220804",
+    "definitie": "Een organisatie die bekend is bij de SWC als leverancier van een voorziening.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-leveranciersorganisatie-d45215e336",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Leveranciersorganisatie",
+    "package": "Aanbod",
+    "package_soort": "Domein",
+    "supertypes": [
+     {
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "GeneralisatieObjecttypes",
+      "supertype": {
+       "id": "organisatie-objecttype-organisatie-d45215e2969",
+       "naam": "Organisatie"
+      }
+     }
+    ]
+   },
+   "aanbod-objecttype-voorziening-d45215e402": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "URL van productpagina waar de beschrijving van de voorziening te vinden is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "externeURLProductpagina",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van een voorziening beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "objectomschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een voorziening.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "voorzieningnaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220725",
+      "definitie": "Typering van een voorziening.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "true",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "voorzieningstype",
+      "type": {
+       "id": "aanbod-enumeratie-voorzieningstypelijst-d45215e56",
+       "naam": "Voorzieningstypelijst"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Groepering van services die aan afnemers worden aangeboden, met als doel het bevorderen van uniformiteit en efficiëntie.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "NORA",
+    "id": "aanbod-objecttype-voorziening-d45215e402",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Voorziening",
+    "package": "Aanbod",
+    "package_soort": "Domein"
+   },
+   "aanbod-objecttype-voorzieningaanbod-d45215e615": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220905",
+      "definitie": "De rol die een leveranciersorganisatie speelt bij het aanbieden van een voorziening.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "leveranciersorganisatierol",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "aanbod-enumeratie-leveranciersroltypelijst-d45215e22",
+       "naam": "Leveranciersroltypelijst"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een Aanbod.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "naam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van een Aanbod beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "omschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220920",
+    "definitie": "De hoedanigheid waarin een Voorzieningen door een leveranciersorganisatie kan worden geproduceerd, geleverd of beheerd.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-voorzieningaanbod-d45215e615",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Voorzieningaanbod",
+    "package": "Aanbod",
+    "package_soort": "Domein"
+   },
+   "aanbod-objecttype-voorzieningversie-d45215e786": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220902",
+      "definitie": "Datum waarop de voorziening niet meer ondersteund wordt.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "einddatumOndersteuning",
+      "type": {
+       "id": "interface-date-d45215e5437",
+       "naam": "Date"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220902",
+      "definitie": "Datum vanaf waarop de voorzienningsversie uitgebracht is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "productieDatum",
+      "type": {
+       "id": "interface-date-d45215e5437",
+       "naam": "Date"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Beschrijving van wat is veranderd in deze versie van de voorziening.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "releaseNotes",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een voorzieningversie.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "versienaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Volgnummer waarmee een voorzieningversie uitgegeven wordt.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "true",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "versienummer",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van een versie van een Voorziening beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "versieomschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220817",
+    "definitie": "Een specifieke instantie in de tijd van een voorziening.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "datumOpname": "20221011",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Voorzieningversie",
+    "package": "Aanbod",
+    "package_soort": "Domein"
+   },
+   "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175": {
+    "datumOpname": "20221011",
+    "definitie": "Een externe lijst waar alle mogelijke externe bronnen van de SWC worden beheerd.",
+    "herkomst": "CIm SWC",
+    "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+    "locatie": "Overzicht bronnen.xlsx",
+    "mim_type": "Referentielijst",
+    "naam": "Externe Bronnenlijst",
+    "package": "Externe bronnen",
+    "package_soort": "Domein",
+    "referentieElementen": [
+     {
+      "datumOpname": "20221011",
+      "definitie": "Kort tekstueel label van een externe bron.",
+      "formeelPatroon": "CIM SWC",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "bronnaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "definitie": "Langere tekstuele beschrijving over een externe bron.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "toelichting",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Korte aanduiding voor de beheerorganisatie van een externe bron.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "beheerorganisatie",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "definitie": "Locatie waarop documentatie van een externe bron te vinden is.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "bronLocatie",
+      "patroon": "heeft vaak de vorm van een URL",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Indicatie of een API beschikbaar is om de externe bron via te benaderen.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "apiBeschikbaarheid",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Locatie waarop de API van een externe bron kan worden benaderd.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "apiLocatie",
+      "patroon": "heeft de vorm van een URL",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Indicatie of de beschrijving van een API beschikbaar is.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "apiBeschrijvingBeschikbaarheid",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Naam van een gegevensstandaard/uitwisselformaat waarin de bron gegevens uitwisselt.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "gegevensstandaardNaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Indicatie of er een gegevensstandaard/standaard uitwisselformaat beschikbaar is voor de bron.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "gegevensstandaardBeschikbaarheid",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "datumOpname": "20221011",
+      "definitie": "Kwaliteit van een bron beschreven in tekst.",
+      "identificerend": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "ReferentieElement",
+      "naam": "bronkwaliteit",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ]
+   },
+   "gebruik-enumeratie-gebruikstatuslijst-d45215e1415": {
+    "definitie": "Lijst met mogelijke gebruikstatussen.",
+    "enumeratiewaarden": [
+     {
+      "code": "inGebruik",
+      "definitie": "De voorziening wordt actief gebruikt.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "inGebruik"
+     },
+     {
+      "code": "uitgefaseerd",
+      "definitie": "Voorzieninggebruik is niet meer van toepassing of vervangen door een ander voorzieninggebruik.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "uitgefaseerd"
+     }
+    ],
+    "id": "gebruik-enumeratie-gebruikstatuslijst-d45215e1415",
+    "mim_type": "Enumeratie",
+    "naam": "Gebruikstatuslijst",
+    "package": "Gebruik",
+    "package_soort": "Domein"
+   },
+   "gebruik-gegevensgroeptype-bivclassificatiegegevens-d45215e2496": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220905",
+      "definitie": "Classificatie mbt. de van beschikbaarheid van een voorziening.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "beschikbaarheid",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220905",
+      "definitie": "Classificatie mbt. de integriteit van een voorziening.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "integriteit",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Classificatie mbt. de vertrouwelijkheid van gegevens in een voorziening.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "vertrouwelijkheid",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "definitie": "Een verzameling van attribuutsoorten m.b.t. een BIV classificatie.",
+    "id": "gebruik-gegevensgroeptype-bivclassificatiegegevens-d45215e2496",
+    "mim_type": "Gegevensgroeptype",
+    "naam": "BIV-classificatiegegevens",
+    "package": "Gebruik",
+    "package_soort": "Domein"
+   },
+   "gebruik-gegevensgroeptype-risicoanalyse-d45215e2622": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele beschrijving van de maatregel die genomen is om een IBP-ririco te mitigeren, beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "maatregelBeschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele beschrijving van een IBP-ririco beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "risicobeschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220929",
+    "definitie": "Gegevens die een door de gebruiker bepaald IBP risico beschrijven.",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-gegevensgroeptype-risicoanalyse-d45215e2622",
+    "mim_type": "Gegevensgroeptype",
+    "naam": "Risicoanalyse",
+    "package": "Gebruik",
+    "package_soort": "Domein"
+   },
+   "gebruik-objecttype-contract-d45215e1454": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220902",
+      "definitie": "Datum waarop de contactduur afgelopen is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "afloopdatum",
+      "type": {
+       "id": "interface-date-d45215e5437",
+       "naam": "Date"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Identificatiecode waarmee een contract geidentificeerd wordt.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "true",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "contractnummer",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220902",
+      "definitie": "Datum vanaf waarop het contract geldig is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "ingangsdatum",
+      "type": {
+       "id": "interface-date-d45215e5437",
+       "naam": "Date"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een Contract.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "titel",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Een contract vertegenwoordigt een formele of informele specificatie van een overeenkomst tussen een aanbieder en een consument.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "datumOpname": "20221011",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "ArchiMate",
+    "id": "gebruik-objecttype-contract-d45215e1454",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Contract",
+    "package": "Gebruik",
+    "package_soort": "Domein"
+   },
+   "gebruik-objecttype-gebruikersorganisatie-d45215e1803": {
+    "definitie": "Een organisatie die bekend is bij de SWC als gebruiker van een voorziening.",
+    "id": "gebruik-objecttype-gebruikersorganisatie-d45215e1803",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Gebruikersorganisatie",
+    "package": "Gebruik",
+    "package_soort": "Domein",
+    "populatie": "Voor objecttypen die deel uitmaken van een (basis)registratie betreft dit de beschrijving van de exemplaren van het gedefinieerde objecttype die in de desbetreffende (basis)Â­registratie voorhanden zijn.",
+    "supertypes": [
+     {
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "GeneralisatieObjecttypes",
+      "supertype": {
+       "id": "organisatie-objecttype-organisatie-d45215e2969",
+       "naam": "Organisatie"
+      }
+     }
+    ]
+   },
+   "gebruik-objecttype-review-d45215e1871": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele inhoud van een Review.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "reviewtekst",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Verwijzing naar locatie waar het testrapport van de succesvolle test is te downloaden",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "testrapportURL",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een Review.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "titel",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Een kritisch waardeoordeel over het gebruik van een voorziening of dienst.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-review-d45215e1871",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Review",
+    "package": "Gebruik",
+    "package_soort": "Domein",
+    "populatie": "Voor objecttypen die deel uitmaken van een (basis)registratie betreft dit de beschrijving van de exemplaren van het gedefinieerde objecttype die in de desbetreffende (basis)Â­registratie voorhanden zijn."
+   },
+   "gebruik-objecttype-voorzieninggebruik-d45215e2046": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "begrip": "https://www.informatiebeveiligingsdienst.nl/product/baselinetoets-bbn-bio/",
+      "datumOpname": "20220929",
+      "definitie": "Score die uit de baselinetoets komt conform BIO.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "BBN-score",
+      "type": {
+       "id": "interface-integer-d45215e5440",
+       "naam": "Integer"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Naam van de organisatie/afdeling die in naam van de Gebruikersorganisatie het item in de Softwarecatalogus beheerd.",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "beheerder",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Datum waarop de gebruik status van een Voorziening of in gaat of in is gegaan.",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "datumInwerktreding",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220902",
+      "definitie": "Geeft aan als hoe kritiek een Voorzieningen kan worden aangemerkt.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "isBedrijfskritisch",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "definitie": "Indicatie of een Voorziening privacygevoelig is.",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "isPrivacygevoeligeVoorziening",
+      "patroon": "De verzameling van waarden die gegevens van dit attribuutsoort kunnen hebben, dat wil zeggen het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Datum laatste wijziging door de Gebruikersorganisatie van een Voorziening.",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "mutatiedatum",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Indicatie of bij registratie van het pakket een Voorzieningversie geregistreerd is.",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "opgavePakketversie",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Lifecycle status van een door een gemeente geregistreerd Voorzieningversie.",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "status",
+      "type": {
+       "id": "gebruik-enumeratie-gebruikstatuslijst-d45215e1415",
+       "naam": "Gebruikstatuslijst"
+      }
+     }
+    ],
+    "begrip": "https://onderwijsbegrippen.nl/rosa/nl/page/?uri=http%3A%2F%2Fpurl.edustandaard.nl%2Fconcept%2Fc6d592bc-7424-4aee-98e2-0f1ea24e441a",
+    "datumOpname": "20220725",
+    "definitie": "De bekwaamheid om de waarde van \"een voorziening\" te benutten, in bezit te hebben, toe te passen of te exploiteren.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "datumOpname": "20221011",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "gegevensgroepen": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220905",
+      "definitie": "Classificatie op het gebied van beschikbaarheid, integriteit en vertrouwelijkheid volgens het BIV-classificatieraamwerk van een gebruiker.",
+      "gegevensgroeptype": {
+       "id": "gebruik-gegevensgroeptype-bivclassificatiegegevens-d45215e2496",
+       "naam": "BIV-classificatiegegevens"
+      },
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Gegevensgroep",
+      "naam": "biv-classificatie"
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220929",
+      "definitie": "Attribuutsoorten die de optie bieden per voorzieninggebruik meerdere ririco's op het gebied van IBP te onderkennen en om mitigatiemaatregelingen kenbaar te maken.",
+      "gegevensgroeptype": {
+       "id": "gebruik-gegevensgroeptype-risicoanalyse-d45215e2622",
+       "naam": "Risicoanalyse"
+      },
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..*",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Gegevensgroep",
+      "naam": "IBP-risico"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "ROSA",
+    "id": "gebruik-objecttype-voorzieninggebruik-d45215e2046",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Voorzieninggebruik",
+    "package": "Gebruik",
+    "package_soort": "Domein",
+    "populatie": "Voor objecttypen die deel uitmaken van een (basis)registratie betreft dit de beschrijving van de exemplaren van het gedefinieerde objecttype die in de desbetreffende (basis)Â­registratie voorhanden zijn."
+   },
+   "interface-boolean-d45215e5434": {
+    "id": "interface-boolean-d45215e5434",
+    "mim_type": "Interface",
+    "naam": "Boolean",
+    "package": "MIM11",
+    "package_soort": "Extern"
+   },
+   "interface-characterstring-d45215e5443": {
+    "id": "interface-characterstring-d45215e5443",
+    "mim_type": "Interface",
+    "naam": "CharacterString",
+    "package": "MIM11",
+    "package_soort": "Extern"
+   },
+   "interface-date-d45215e5437": {
+    "id": "interface-date-d45215e5437",
+    "mim_type": "Interface",
+    "naam": "Date",
+    "package": "MIM11",
+    "package_soort": "Extern"
+   },
+   "interface-integer-d45215e5440": {
+    "id": "interface-integer-d45215e5440",
+    "mim_type": "Interface",
+    "naam": "Integer",
+    "package": "MIM11",
+    "package_soort": "Extern"
+   },
+   "organisatie-codelijst-organisatietypelijst-d45215e2716": {
+    "datumOpname": "20220921",
+    "definitie": "Externe lijst van onderkende typeringen van Organisatie binnen het domein van de SWC.",
+    "herkomst": "CIM SWC",
+    "id": "organisatie-codelijst-organisatietypelijst-d45215e2716",
+    "mim_type": "Codelijst",
+    "naam": "Organisatietypelijst",
+    "package": "Organisatie",
+    "package_soort": "Domein"
+   },
+   "organisatie-enumeratie-roltypelijst-d45215e2731": {
+    "definitie": "Lijst met door de SWC erkende waarden voor roltype.",
+    "enumeratiewaarden": [
+     {
+      "code": "administrator",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "administrator"
+     },
+     {
+      "code": "beheerder",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "beheerder"
+     },
+     {
+      "code": "raadpleger",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "raadpleger"
+     }
+    ],
+    "id": "organisatie-enumeratie-roltypelijst-d45215e2731",
+    "mim_type": "Enumeratie",
+    "naam": "Roltypelijst",
+    "package": "Organisatie",
+    "package_soort": "Domein"
+   },
+   "organisatie-gegevensgroeptype-contactgegevens-d45215e3477": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Familienaam van een contactpersoon.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "achternaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Persoonlijke emailadres van een persoon die gebruik maakt van een Gebruikersaccount.",
+      "herkomst": "GEMMA Softwarecatalogus",
+      "herkomstDefinitie": "GEMMA Softwarecatalogus",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "email",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tussenvoegsel tussen voornaam en achternaam in.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "tussenvoegsel",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Voornaam van een persoon.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "voornaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220810",
+    "definitie": "Persoonlijke gegevens van een contact van de Softwarecatalogus.",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-gegevensgroeptype-contactgegevens-d45215e3477",
+    "mim_type": "Gegevensgroeptype",
+    "naam": "Contactgegevens",
+    "package": "Organisatie",
+    "package_soort": "Domein"
+   },
+   "organisatie-objecttype-gebruikersaccount-d45215e2766": {
+    "attribuutsoorten": [
+     {
+      "datumOpname": "20220817",
+      "definitie": "Korte unieke aanduiding voor een gebruiker van de SWC.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "gebruikersnaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "wachtwoord",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220804",
+    "definitie": "Digitale identiteit van een persoon die de SWC gebruikt.",
+    "gegevensgroepen": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220810",
+      "definitie": "De persoonsgegevens van een Gebruiker van de softwarecatalogus.",
+      "gegevensgroeptype": {
+       "id": "organisatie-gegevensgroeptype-contactgegevens-d45215e3477",
+       "naam": "Contactgegevens"
+      },
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Gegevensgroep",
+      "naam": "persoonsgegevens"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-gebruikersaccount-d45215e2766",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Gebruikersaccount",
+    "package": "Organisatie",
+    "package_soort": "Domein"
+   },
+   "organisatie-objecttype-organisatie-d45215e2969": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Universele unieke identificatiecode voor een organisatie.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "true",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "kvk-nummer",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een organisatie.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "organisatienaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Een organisatie is een bedrijf, instelling of vereniging die in staat is actief gedrag te vertonen.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "GEMMA en WILMA",
+    "id": "organisatie-objecttype-organisatie-d45215e2969",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Organisatie",
+    "package": "Organisatie",
+    "package_soort": "Domein"
+   },
+   "organisatie-objecttype-organisatietype-d45215e3242": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220725",
+      "definitie": "Een typering van een organisatie, -afdeling of persoon die in staat is bepaald (actief) gedrag te vertonen.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "true",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "organisatietypeNaam",
+      "type": {
+       "id": "organisatie-codelijst-organisatietypelijst-d45215e2716",
+       "naam": "Organisatietypelijst"
+      }
+     }
+    ],
+    "datumOpname": "20220929",
+    "definitie": "Een typering van een organisatie die tot een bepaalde sector behoort.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-organisatietype-d45215e3242",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Organisatietype",
+    "package": "Organisatie",
+    "package_soort": "Domein",
+    "populatie": "Bijvoorbeeld een gemeente of hogeronderijsinstelling"
+   },
+   "organisatie-objecttype-sector-d45215e3341": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van een Standaard beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "omschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een standaard.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "volledigeNaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Inhoudelijk verwante verzameling van publieke dienstverlening.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-sector-d45215e3341",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Sector",
+    "package": "Organisatie",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-enumeratie-grondslaglijst-d45215e3647": {
+    "enumeratiewaarden": [
+     {
+      "code": "aanbevolen",
+      "definitie": "‘Aanbevolen’ betekent dat dit een gangbare of opkomende standaard is waarvan het Forum Standaardisatie het gebruik aanbeveelt.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "aanbevolen"
+     },
+     {
+      "code": "geen",
+      "definitie": "De standaard heeft geen status bij het Forum standaardisatie, maar wel andere statusgegevens.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "geen"
+     },
+     {
+      "code": "verplicht",
+      "definitie": "‘Verplicht (pas toe of leg uit’) betekent dat de standaard verplicht moet worden uitgevraagd en toegepast volgens de Instructie rijksdienst bij aanschaf ICT-diensten of ICT-producten.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "verplicht"
+     }
+    ],
+    "id": "referentiearchitectuur-enumeratie-grondslaglijst-d45215e3647",
+    "mim_type": "Enumeratie",
+    "naam": "Grondslaglijst",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-enumeratie-referentiearchitectuur-namenlijst-d45215e3695": {
+    "definitie": "Lijst met namen van referentiearchitecturen waar de SWC referentieconcepten uit ophaalt.",
+    "enumeratiewaarden": [
+     {
+      "code": "FORA",
+      "definitie": "Funderend Onderwijs Referentie Architectuur",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "FORA"
+     },
+     {
+      "code": "GEMMA",
+      "definitie": "GEMMA staat voor de GEMeentelijke Model Architectuur. Dit is de landelijke referentiearchitectuur voor gemeenten. GEMMA helpt gemeenten om (ICT-)ontwikkelingen in samenhang aan te sturen.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "GEMMA"
+     },
+     {
+      "code": "HORA",
+      "definitie": "HORA (Hoger Onderwijs Referentie Architectuur) is een verzameling van instrumenten voor het inrichten van de organisatie en informatiehuishouding van Nederlandse instellingen voor Hoger Onderwijs.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "HORA"
+     },
+     {
+      "code": "MORA",
+      "definitie": "MORA is de referentie architectuur voor de MBO-sector die duidelijk maakt hoe een MBO-school werkt.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "MORA"
+     },
+     {
+      "code": "NORA",
+      "definitie": "De Nederlandse Overheid Referentie Architectuur biedt principes, definities en modellen voor het ontwerp en de inrichting van de informatievoorziening van de overheid en de dienstverlening aan burgers en bedrijven.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "NORA"
+     },
+     {
+      "code": "PURA",
+      "definitie": "Publieke gezondheid Referentie Architectuur biedt een gedeelde basis om samen te bouwen aan een vraaggerichte informatievoorziening binnen de Publieke Gezondheid.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "PURA"
+     },
+     {
+      "code": "ROSA",
+      "definitie": "ROSA is de ketenreferentiearchitectuur voor het gehele onderwijsdomein.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "ROSA"
+     },
+     {
+      "code": "VeRa",
+      "definitie": "De referentiearchitectuur voor veiligheidsregio’s geeft regio’s een richtlijn voor de inrichting van de integrale informatiehuishouding. Zonder informatiedeling kan de veiligheidsregio haar inwoners niet goed tegen risico’s beschermen.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "VeRa"
+     },
+     {
+      "code": "WILMA",
+      "definitie": "Waterschaps Informatie en Logische Model Architectuur (WILMA). De waterschappen willen beter en efficiënter samenwerken met elkaar en in de keten. Concrete kaders helpen bij het sturen van gemeenschappelijke ontwikkelingen zoals bijvoorbeeld de Omgevingswet. Architectuur is een strategisch hulpmiddel bij het opzetten en (continu) doorontwikkelen van de informatiehuishouding van een organisatie.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "WILMA"
+     }
+    ],
+    "id": "referentiearchitectuur-enumeratie-referentiearchitectuur-namenlijst-d45215e3695",
+    "mim_type": "Enumeratie",
+    "naam": "Referentiearchitectuur Namenlijst",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-enumeratie-referentieconcepttypelijst-d45215e3831": {
+    "definitie": "Lijst met typeringen van referentieconcepten die binnen het domein van de SWC worden gebruikt.",
+    "enumeratiewaarden": [
+     {
+      "code": "applicatiecomponent",
+      "definitie": "Een modulair, zelfstandig inzetbaar en vervangbaar deel van een informatiesysteem dat bepaalde functionaliteit kan leveren.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "applicatiecomponent"
+     },
+     {
+      "code": "applicatiefunctie",
+      "definitie": "Een samenhangende groep interne gedragingen van een applicatiecomponent.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "applicatiefunctie"
+     },
+     {
+      "code": "applicatieinterface",
+      "definitie": "Een API is een door een (Applicatie)component aangeboden interface waar (andere) (Applicatie)componenten, Nodes of Actoren Applicatieservices kunnen gebruiken.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "applicatieinterface"
+     },
+     {
+      "code": "applicatieservice",
+      "definitie": "Functionaliteit gebundeld in een service die gebruikt kan worden middels één of meerdere Applicatie-interfaces.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "applicatieservice"
+     },
+     {
+      "code": "bedrijfsfunctie",
+      "definitie": "Taak of verantwoordelijkheid, waarvoor vergelijkbare kennis, competenties of bedrijfsmiddelen ingezet worden, die door een Organisatie in een bepaalde Organisatierol wordt ingevuld.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "bedrijfsfunctie"
+     },
+     {
+      "code": "bedrijfsobject",
+      "definitie": "Een concept dat binnen een bepaald domein wordt gebruikt en betekenis heeft.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "bedrijfsobject"
+     },
+     {
+      "code": "bedrijfsproces",
+      "definitie": "Een keten van activiteiten om een product of dienst te leveren die bijdraagt aan de doelstellingen of bedrijfsfuncties van de organisatie.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "bedrijfsproces"
+     },
+     {
+      "code": "data-object",
+      "definitie": "Samenhangende set gegevens die geautomatiseerd kan worden verwerkt.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "data-object"
+     },
+     {
+      "code": "referentiecomponent",
+      "definitie": "Een specifieke vorm van een Applicatiecomponent, of daarvan afgeleid, concept die een herkenbare waarde kan leveren, en als zelfstandige, concrete voorziening kan worden afgenomen of toegepast of geïnstalleerd, beheerd en/of gebruikt.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "referentiecomponent"
+     }
+    ],
+    "id": "referentiearchitectuur-enumeratie-referentieconcepttypelijst-d45215e3831",
+    "mim_type": "Enumeratie",
+    "naam": "Referentieconcepttypelijst",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-enumeratie-referentierelatietypelijst-d45215e3967": {
+    "definitie": "Lijst met mogelijke type relaties vertaald uit de ArchiMate specificatie.",
+    "enumeratiewaarden": [
+     {
+      "code": "compositierelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "compositierelatie"
+     },
+     {
+      "code": "aggregatierelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "aggregatierelatie"
+     },
+     {
+      "code": "toewijzingrelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "toewijzingrelatie"
+     },
+     {
+      "code": "realisatierelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "realisatierelatie"
+     },
+     {
+      "code": "diendende relatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "diendende relatie"
+     },
+     {
+      "code": "toegangsrelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "toegangsrelatie"
+     },
+     {
+      "code": "invloedsrelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "invloedsrelatie"
+     },
+     {
+      "code": "associatierelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "associatierelatie"
+     },
+     {
+      "code": "triggerende relatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "triggerende relatie"
+     },
+     {
+      "code": "specialisatierelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "specialisatierelatie"
+     },
+     {
+      "code": "stroomrelatie",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "stroomrelatie"
+     },
+     {
+      "code": "groepering",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "groepering"
+     }
+    ],
+    "id": "referentiearchitectuur-enumeratie-referentierelatietypelijst-d45215e3967",
+    "mim_type": "Enumeratie",
+    "naam": "Referentierelatietypelijst",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-enumeratie-standaardtypelijst-d45215e4074": {
+    "definitie": "Lijst met typeringen van standaarden die binnen het domein van de SWC worden erkend.",
+    "id": "referentiearchitectuur-enumeratie-standaardtypelijst-d45215e4074",
+    "mim_type": "Enumeratie",
+    "naam": "Standaardtypelijst",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-enumeratie-statuslijst-d45215e4084": {
+    "enumeratiewaarden": [
+     {
+      "code": "archief",
+      "definitie": "‘Archief’ betekent in het verleden op de lijst gestaan heeft of in behandeling geweest is en nu niet (meer) verplicht of aanbevolen is.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "archief"
+     },
+     {
+      "code": "geldend",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "geldend"
+     },
+     {
+      "code": "inBehandeling",
+      "definitie": "‘In behandeling’ wil zeggen dat de standaard wordt getoetst voor opname op de lijst.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "inBehandeling"
+     },
+     {
+      "code": "inOntwikkeling",
+      "definitie": "De standaard heeft geen status bij het Forum standaardisatie, maar wel andere statusgegevens.",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Enumeratiewaarde",
+      "naam": "inOntwikkeling"
+     }
+    ],
+    "id": "referentiearchitectuur-enumeratie-statuslijst-d45215e4084",
+    "mim_type": "Enumeratie",
+    "naam": "Statuslijst",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-gegevensgroeptype-statusgegevens-d45215e5260": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "‘Ja’ betekent dat de standaard is erkend door het Multi Stakeholder Platform on ICT Standardisation van de Europese Commissie.",
+      "herkomst": "Forum Standaardisatie",
+      "herkomstDefinitie": "Forum Standaardisatie",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "europeseStatus",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Beschrijft de toepassing(en) waarvoor het gebruik van de standaard verplicht is of aanbevolen wordt (afhankelijk van de lijststatus).",
+      "herkomst": "Forum Standaardisatie",
+      "herkomstDefinitie": "Forum Standaardisatie",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "functioneelToepassingsgebied",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Landelijk kerngegeven",
+      "datumOpname": "20220905",
+      "definitie": "Status toegekend aan een standaard door een autoriteit op het gebied van standaarden.",
+      "herkomst": "Forum Standaardisatie",
+      "herkomstDefinitie": "Forum Standaardisatie",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "lijstStatus",
+      "type": {
+       "id": "referentiearchitectuur-enumeratie-statuslijst-d45215e4084",
+       "naam": "Statuslijst"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Beschrijft de toepassing(en) waarvoor het gebruik van de standaard verplicht is of aanbevolen wordt (afhankelijk van de lijststatus).",
+      "herkomst": "Forum Standaardisatie",
+      "herkomstDefinitie": "Forum Standaardisatie",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "organisatorischWerkingsgebied",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "definitie": "Gegevens met betrekking tot de status van een standaard.",
+    "id": "referentiearchitectuur-gegevensgroeptype-statusgegevens-d45215e5260",
+    "mim_type": "Gegevensgroeptype",
+    "naam": "Statusgegevens",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-objecttype-referentiearchitectuur-d45215e4141": {
+    "attribuutsoorten": [
+     {
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "true",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "referentiearchitectuurNaam",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "referentiearchitectuur-enumeratie-referentiearchitectuur-namenlijst-d45215e3695",
+       "naam": "Referentiearchitectuur Namenlijst"
+      }
+     }
+    ],
+    "begrip": "https://begrippen.archixl.nl/archixl/nl/page/Referentie-architectuur",
+    "datumOpname": "20220725",
+    "definitie": "Herbruikbare architecturen, die gebaseerd zijn op best-practices.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "datumOpname": "20221011",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIm SWC",
+    "id": "referentiearchitectuur-objecttype-referentiearchitectuur-d45215e4141",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Referentiearchitectuur",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein",
+    "populatie": "\"GEMMA\", \"FORA\", \"WILMA\", \"NORA\".",
+    "toelichting": "Zij bieden een sjabloon voor het opstellen van specifieke enterprise-architecturen en oplossingsarchitecturen (''solution architectures'')."
+   },
+   "referentiearchitectuur-objecttype-referentieconcept-d45215e4263": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "datumWijzigingStatus",
+      "type": {
+       "id": "interface-date-d45215e5437",
+       "naam": "Date"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "URL van wikipagina waar de beschrijving van het referentieconcept te vinden is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "externeURL",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een referentieobject.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "naam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van het referentieconcept beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "omschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "definitie": "Een typering van een concept afkomstig uit een referentiearchitectuur.",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "true",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "referentieconcepttype",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "referentiearchitectuur-enumeratie-referentieconcepttypelijst-d45215e3831",
+       "naam": "Referentieconcepttypelijst"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Wel of niet in gebruik bij de referentiearchitectuur.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "status",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Een specifieke vorm van een ArchiMate, of daarvan afgeleid, concept die een binnen de sectorspecifieke informatievoorziening herkenbare waarde kan leveren.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Referentieconcept",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-objecttype-standaard-d45215e4630": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "beheerorganisatie",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Landelijk kerngegeven",
+      "datumOpname": "20220905",
+      "definitie": "Grondslag toegekend aan een standaard door een autoriteit op het gebied van standaarden.",
+      "herkomst": "Forum Standaardisatie",
+      "herkomstDefinitie": "Forum Standaardisatie",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "grondslag",
+      "type": {
+       "id": "referentiearchitectuur-enumeratie-statuslijst-d45215e4084",
+       "naam": "Statuslijst"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Verwijzing naar een URL waar het achterliggende model op te vinden valt.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "modelReferentie",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van een Standaard beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "omschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220725",
+      "definitie": "Een typering van een standaard.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "true",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "standaardtype",
+      "type": {
+       "id": "referentiearchitectuur-enumeratie-standaardtypelijst-d45215e4074",
+       "naam": "Standaardtypelijst"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220725",
+      "definitie": "Een standaardversie geeft de volgorde aan waarin de standaard in de tijd is gewijzigd.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "WILMA",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "standaardversie",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "toelichting": "Een standaardversie is het resultaat van een proces waarin een standaard is gerealiseerd of gewijzigd.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Kort tekstueel label van een standaard.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "volledigeNaam",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "datumOpname": "20220725",
+    "definitie": "Een specifieke vorm van een Beperking, bestaande uit een document dat een set van regels bevat die beschrijven hoe mensen materialen, producten, diensten, technologieën, taken, processen en systemen dienen te ontwikkelen en beheren.",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "NORA en GEMMA",
+    "id": "referentiearchitectuur-objecttype-standaard-d45215e4630",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Standaard",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein"
+   },
+   "referentiearchitectuur-objecttype-standaardversie-d45215e4963": {
+    "attribuutsoorten": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Beschrijving van het instrument waarmee compliancy aan deze standaard wordt getoetst.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "compliancyInstrument",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "URL van webpagina waar de beschrijving van het Compliancy instrument te vinden is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "compliancyInstrumentURL",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Datum waarop de status van de standaardversie is gewijzigd.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "datumWijzigingStatus",
+      "type": {
+       "id": "interface-date-d45215e5437",
+       "naam": "Date"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "URL van wikipagina waar de beschrijving van de standaard te vinden is.",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "externeURL",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "testrapportMoetGecontroleerdWorden*",
+      "patroon": "De verzameling van waarden die gegevens van deze attribuutsoort kunnen hebben, oftewel het waardenbereik, uitgedrukt in een specifieke structuur.",
+      "type": {
+       "id": "interface-boolean-d45215e5434",
+       "naam": "Boolean"
+      }
+     },
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220728",
+      "definitie": "Tekstuele omschrijving van een versie van een standaard beperkt tot de lengte van maximaal een aantal zinnen.",
+      "herkomst": "AMP Rijk Datamodel 2.0",
+      "herkomstDefinitie": "CIM SWC",
+      "identificerend": "false",
+      "indicatieAfleidbaar": "false",
+      "indicatieClassificerend": "false",
+      "indicatieFormeleHistorie": "true",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Attribuutsoort",
+      "mogelijkGeenWaarde": "false",
+      "naam": "versieomschrijving",
+      "type": {
+       "id": "interface-characterstring-d45215e5443",
+       "naam": "CharacterString"
+      }
+     }
+    ],
+    "definitie": "Een specifieke instantie in de tijd van een standaard.",
+    "externeKoppelingen": [
+     {
+      "aggregatietype": "Geen",
+      "datumOpname": "20221011",
+      "doel": {
+       "id": "externe-bronnen-referentielijst-externe-bronnenlijst-d45215e1175",
+       "naam": "Externe Bronnenlijst"
+      },
+      "kenmerken": {
+       "kardinaliteitBron": "1",
+       "positie": "200"
+      },
+      "mim_type": "ExterneKoppeling",
+      "naam": "wordt opgehaald uit",
+      "unidirectioneel": "true"
+     }
+    ],
+    "gegevensgroepen": [
+     {
+      "authentiek": "Overig",
+      "datumOpname": "20220905",
+      "definitie": "Attributen met betrekking tot de gebruiksstatus van een standaardversie, die is toegekend door een autoriteit op het gebied van standaarden.",
+      "gegevensgroeptype": {
+       "id": "referentiearchitectuur-gegevensgroeptype-statusgegevens-d45215e5260",
+       "naam": "Statusgegevens"
+      },
+      "herkomst": "CIM SWC",
+      "herkomstDefinitie": "CIM SWC",
+      "indicatieFormeleHistorie": "false",
+      "indicatieMaterieleHistorie": "false",
+      "kardinaliteit": "0..1",
+      "kenmerken": {
+       "positie": "100"
+      },
+      "mim_type": "Gegevensgroep",
+      "naam": "status"
+     }
+    ],
+    "id": "referentiearchitectuur-objecttype-standaardversie-d45215e4963",
+    "indicatieAbstractObject": "false",
+    "mim_type": "Objecttype",
+    "naam": "Standaardversie",
+    "package": "Referentiearchitectuur",
+    "package_soort": "Domein",
+    "populatie": "Voor objecttypen die deel uitmaken van een (basis)registratie betreft dit de beschrijving van de exemplaren van het gedefinieerde objecttype die in de desbetreffende (basis)Â­registratie voorhanden zijn."
+   }
+  },
+  "model": {
+   "MIMVersie": "1.1",
+   "informatiedomein": "Alliantie SWC",
+   "informatiemodeltype": "Conceptueel",
+   "kenmerken": {
+    "Release": "20220909"
+   },
+   "naam": "SIM-ConceptueelinformatiemodelSWC-0.1-1-20220909-20221011-152657",
+   "relatiemodelleringtype": "Relatiesoort leidend"
+  },
+  "relaties": {
+   "aanbod-objecttype-kwetsbaarheid-d45215e221/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "bron": "aanbod-objecttype-kwetsbaarheid-d45215e221",
+    "bron_naam": "Kwetsbaarheid",
+    "definitie": "Meerdere IBP-Risico's kunnen betrekking hebben op meerdere Voorzieningen.",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "id": "aanbod-objecttype-kwetsbaarheid-d45215e221/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "heeft betrekking op",
+    "unidirectioneel": "true"
+   },
+   "aanbod-objecttype-leveranciersorganisatie-d45215e336/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "aanbod-objecttype-leveranciersorganisatie-d45215e336",
+    "bron_naam": "Leveranciersorganisatie",
+    "datumOpname": "20220920",
+    "definitie": "Leveranciersorganisaties bieden één of meerdere voorzieningen aan.",
+    "doel": "aanbod-objecttype-voorzieningaanbod-d45215e615",
+    "doel_naam": "Voorzieningaanbod",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-leveranciersorganisatie-d45215e336/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "heeft",
+    "unidirectioneel": "true"
+   },
+   "aanbod-objecttype-voorziening-d45215e402/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "bron": "aanbod-objecttype-voorziening-d45215e402",
+    "bron_naam": "Voorziening",
+    "definitie": "Een voorzieningversie is een uitgave van een voorziening.",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "id": "aanbod-objecttype-voorziening-d45215e402/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "wordt uitgegeven als",
+    "unidirectioneel": "true"
+   },
+   "aanbod-objecttype-voorzieningaanbod-d45215e615/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "aanbod-objecttype-voorzieningaanbod-d45215e615",
+    "bron_naam": "Voorzieningaanbod",
+    "datumOpname": "20220920",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-voorzieningaanbod-d45215e615/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "heeft betrekking op",
+    "unidirectioneel": "true"
+   },
+   "aanbod-objecttype-voorzieningversie-d45215e786/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "bron_naam": "Voorzieningversie",
+    "datumOpname": "20220920",
+    "definitie": "Er kunnen meerdere voorzieningen zijn die koppelen met 1 of meerdere andere voorzieningen.",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-voorzieningversie-d45215e786/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "heeft koppeling met",
+    "unidirectioneel": "true"
+   },
+   "aanbod-objecttype-voorzieningversie-d45215e786/relatiesoort-2": {
+    "aggregatietype": "Gedeeld",
+    "authentiek": "Overig",
+    "bron": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "bron_naam": "Voorzieningversie",
+    "datumOpname": "20220725",
+    "definitie": "Een Voorziening kan 1 of meer andere voorzieningen omvatten.",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-voorzieningversie-d45215e786/relatiesoort-2",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "omvat",
+    "unidirectioneel": "true"
+   },
+   "aanbod-objecttype-voorzieningversie-d45215e786/relatiesoort-3": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "bron_naam": "Voorzieningversie",
+    "datumOpname": "20220817",
+    "definitie": "Een versie van een voorziening kan meerdere versies van verschillende standaarden ondersteunen.",
+    "doel": "referentiearchitectuur-objecttype-standaardversie-d45215e4963",
+    "doel_naam": "Standaardversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "aanbod-objecttype-voorzieningversie-d45215e786/relatiesoort-3",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "ondersteunt",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-contract-d45215e1454/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "bron": "gebruik-objecttype-contract-d45215e1454",
+    "bron_naam": "Contract",
+    "definitie": "Een Contract wordt afgesloten door een Leveranciersorganisatie en een Gebruikersorganisatie.",
+    "doel": "aanbod-objecttype-leveranciersorganisatie-d45215e336",
+    "doel_naam": "Leveranciersorganisatie",
+    "id": "gebruik-objecttype-contract-d45215e1454/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "wordt afgesloten door",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-contract-d45215e1454/relatiesoort-2": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "gebruik-objecttype-contract-d45215e1454",
+    "bron_naam": "Contract",
+    "datumOpname": "20220725",
+    "definitie": "Een Contract betreft een Gebruik.",
+    "doel": "gebruik-objecttype-voorzieninggebruik-d45215e2046",
+    "doel_naam": "Voorzieninggebruik",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-contract-d45215e1454/relatiesoort-2",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "0..1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "betreft",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-contract-d45215e1454/relatiesoort-3": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "gebruik-objecttype-contract-d45215e1454",
+    "bron_naam": "Contract",
+    "datumOpname": "20220920",
+    "definitie": "Een Contract betreft een Voorzieningaanbod.",
+    "doel": "aanbod-objecttype-voorzieningaanbod-d45215e615",
+    "doel_naam": "Voorzieningaanbod",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-contract-d45215e1454/relatiesoort-3",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "betreft",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-contract-d45215e1454/relatiesoort-4": {
+    "aggregatietype": "Geen",
+    "bron": "gebruik-objecttype-contract-d45215e1454",
+    "bron_naam": "Contract",
+    "datumOpname": "20220725",
+    "definitie": "Een Contract wordt afgesloten door een Leveranciersorganisatie en een Gebruikersorganisatie.",
+    "doel": "gebruik-objecttype-gebruikersorganisatie-d45215e1803",
+    "doel_naam": "Gebruikersorganisatie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-contract-d45215e1454/relatiesoort-4",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "wordt afgesloten door",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-gebruikersorganisatie-d45215e1803/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "bron": "gebruik-objecttype-gebruikersorganisatie-d45215e1803",
+    "bron_naam": "Gebruikersorganisatie",
+    "datumOpname": "20220810",
+    "definitie": "Een of meerdere gebruikersorganisaties samen registreren, wanneer deze bekend is, één of meerdere Gebruiken in de Softwarecatalogus.",
+    "doel": "gebruik-objecttype-voorzieninggebruik-d45215e2046",
+    "doel_naam": "Voorzieninggebruik",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-gebruikersorganisatie-d45215e1803/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "true",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "registreert",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-review-d45215e1871/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "gebruik-objecttype-review-d45215e1871",
+    "bron_naam": "Review",
+    "datumOpname": "20220725",
+    "definitie": "Een review bevat een beoordeling met betrekking op een Gebruik.",
+    "doel": "gebruik-objecttype-voorzieninggebruik-d45215e2046",
+    "doel_naam": "Voorzieninggebruik",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-review-d45215e1871/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "heeft betrekking op",
+    "unidirectioneel": "true"
+   },
+   "gebruik-objecttype-voorzieninggebruik-d45215e2046/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "gebruik-objecttype-voorzieninggebruik-d45215e2046",
+    "bron_naam": "Voorzieninggebruik",
+    "datumOpname": "20220802",
+    "definitie": "Een voorzieninggebruik heeft betrekking op 1 voorzieningversie.",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "gebruik-objecttype-voorzieninggebruik-d45215e2046/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "heeft betrekking op",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-gebruikersaccount-d45215e2766/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "bron": "organisatie-objecttype-gebruikersaccount-d45215e2766",
+    "bron_naam": "Gebruikersaccount",
+    "definitie": "Een Gebruiker plaatst een review over een specifiek gebruik.",
+    "doel": "gebruik-objecttype-review-d45215e1871",
+    "doel_naam": "Review",
+    "id": "organisatie-objecttype-gebruikersaccount-d45215e2766/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "plaatst",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-gebruikersaccount-d45215e2766/relatiesoort-2": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-gebruikersaccount-d45215e2766",
+    "bron_naam": "Gebruikersaccount",
+    "datumOpname": "20220920",
+    "definitie": "Een Gebruiker plaatst een IBP-Risico over een specifieke Voorziening.",
+    "doel": "aanbod-objecttype-kwetsbaarheid-d45215e221",
+    "doel_naam": "Kwetsbaarheid",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-gebruikersaccount-d45215e2766/relatiesoort-2",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "plaatst",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-organisatie-d45215e2969",
+    "bron_naam": "Organisatie",
+    "datumOpname": "20220920",
+    "definitie": "Een organisatie kan standaardisatieauthoriteit van 1 of meerdere sectoren.",
+    "doel": "organisatie-objecttype-sector-d45215e3341",
+    "doel_naam": "Sector",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "is standaardisatieauthoriteit van",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-2": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-organisatie-d45215e2969",
+    "bron_naam": "Organisatie",
+    "datumOpname": "20220725",
+    "definitie": "Geen of meerdere organisatie horen bij een of meerdere Publieke dienstverleningssector.",
+    "doel": "organisatie-objecttype-sector-d45215e3341",
+    "doel_naam": "Sector",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-2",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "behoort tot",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-3": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-organisatie-d45215e2969",
+    "bron_naam": "Organisatie",
+    "datumOpname": "20220817",
+    "definitie": "Een organisatie kan samenwerken met andere organisaties op het gebied van software.",
+    "doel": "organisatie-objecttype-organisatie-d45215e2969",
+    "doel_naam": "Organisatie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-3",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "is onderdeel van",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-4": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-organisatie-d45215e2969",
+    "bron_naam": "Organisatie",
+    "datumOpname": "20220929",
+    "definitie": "Een organisatie behoort tot een organisatietype.",
+    "doel": "organisatie-objecttype-organisatietype-d45215e3242",
+    "doel_naam": "Organisatietype",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-organisatie-d45215e2969/relatiesoort-4",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "1..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "behoort tot",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-organisatietype-d45215e3242/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-organisatietype-d45215e3242",
+    "bron_naam": "Organisatietype",
+    "datumOpname": "20220929",
+    "definitie": "Meerdere organisatietypes kunnen horen bij een sector, maar er bestaan ook organisatietypes die bij meerdere sectoren horen.",
+    "doel": "organisatie-objecttype-sector-d45215e3341",
+    "doel_naam": "Sector",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-organisatietype-d45215e3242/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "0..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "hoort bij",
+    "unidirectioneel": "true"
+   },
+   "organisatie-objecttype-sector-d45215e3341/relatiesoort-1": {
+    "aggregatietype": "Gedeeld",
+    "authentiek": "Overig",
+    "bron": "organisatie-objecttype-sector-d45215e3341",
+    "bron_naam": "Sector",
+    "datumOpname": "20220725",
+    "definitie": "Een Publieke dienstverleningssector kan 1 of meer andere sectoren omvatten.",
+    "doel": "organisatie-objecttype-sector-d45215e3341",
+    "doel_naam": "Sector",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "organisatie-objecttype-sector-d45215e3341/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "omvat",
+    "unidirectioneel": "true"
+   },
+   "referentiearchitectuur-objecttype-referentiearchitectuur-d45215e4141/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "referentiearchitectuur-objecttype-referentiearchitectuur-d45215e4141",
+    "bron_naam": "Referentiearchitectuur",
+    "datumOpname": "20220725",
+    "doel": "organisatie-objecttype-sector-d45215e3341",
+    "doel_naam": "Sector",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "referentiearchitectuur-objecttype-referentiearchitectuur-d45215e4141/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "behoort tot",
+    "unidirectioneel": "true"
+   },
+   "referentiearchitectuur-objecttype-referentieconcept-d45215e4263/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263",
+    "bron_naam": "Referentieconcept",
+    "datumOpname": "20220725",
+    "definitie": "Meerdere referentie concepten kunnen worden gebruikt om een Voorzieninggebruik te beschrijven.",
+    "doel": "gebruik-objecttype-voorzieninggebruik-d45215e2046",
+    "doel_naam": "Voorzieninggebruik",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "beschrijft",
+    "unidirectioneel": "true"
+   },
+   "referentiearchitectuur-objecttype-referentieconcept-d45215e4263/relatiesoort-2": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263",
+    "bron_naam": "Referentieconcept",
+    "datumOpname": "20220929",
+    "definitie": "Meerdere referentie concepten kunnen worden gebruikt om de inhoud van een Voorzieningversie te beschrijven.",
+    "doel": "aanbod-objecttype-voorzieningversie-d45215e786",
+    "doel_naam": "Voorzieningversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263/relatiesoort-2",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "0..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "beschrijft",
+    "unidirectioneel": "true"
+   },
+   "referentiearchitectuur-objecttype-referentieconcept-d45215e4263/relatiesoort-3": {
+    "aggregatietype": "Geen",
+    "bron": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263",
+    "bron_naam": "Referentieconcept",
+    "datumOpname": "20220725",
+    "definitie": "Een of meerdere Referentieconcepten zijn afkomstig uit een referentiearchitectuur.",
+    "doel": "referentiearchitectuur-objecttype-referentiearchitectuur-d45215e4141",
+    "doel_naam": "Referentiearchitectuur",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "referentiearchitectuur-objecttype-referentieconcept-d45215e4263/relatiesoort-3",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1",
+    "kenmerken": {
+     "kardinaliteitBron": "1..*",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "afkomstig uit",
+    "unidirectioneel": "true"
+   },
+   "referentiearchitectuur-objecttype-standaard-d45215e4630/relatiesoort-1": {
+    "aggregatietype": "Geen",
+    "authentiek": "Overig",
+    "bron": "referentiearchitectuur-objecttype-standaard-d45215e4630",
+    "bron_naam": "Standaard",
+    "datumOpname": "20220728",
+    "definitie": "Een standaardversie is een uitgave van een standaard.",
+    "doel": "referentiearchitectuur-objecttype-standaardversie-d45215e4963",
+    "doel_naam": "Standaardversie",
+    "herkomst": "CIM SWC",
+    "herkomstDefinitie": "CIM SWC",
+    "id": "referentiearchitectuur-objecttype-standaard-d45215e4630/relatiesoort-1",
+    "indicatieAfleidbaar": "false",
+    "indicatieFormeleHistorie": "false",
+    "indicatieMaterieleHistorie": "false",
+    "kardinaliteit": "1..*",
+    "kenmerken": {
+     "kardinaliteitBron": "1",
+     "positie": "200"
+    },
+    "mim_type": "RelatiesoortRelatiesoortLeidend",
+    "mogelijkGeenWaarde": "false",
+    "naam": "wordt uitgegeven als",
+    "unidirectioneel": "true"
+   }
+  }
+ }
+}
