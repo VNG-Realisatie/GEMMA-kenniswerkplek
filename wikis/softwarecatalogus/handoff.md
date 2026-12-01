@@ -93,7 +93,7 @@ Uit API en Informatiemodel:
 
 ## Volgende klus
 
-Blok 3 is af. Overgeslagen (besluiten van de redacteur, 2026-12-01): IBD wensen (PvE 49–61), Management informatie (62) en de overige niet-functionele eisen (87–103 zonder 93; 15 issues); hun issues krijgen nu geen bronduiding. De proef is beoordeeld (punten 1–5, 2026-12-01). Blok 4 (specificaties per functiegebied, in de vorm van de proef zoals nu in AGENTS.md van de wiki, Specificaties): Aanbod, Gebruik, Referentiearchitectuur, Toegangsbeveiliging en de overige groepen met bronduidingen. Referentiearchitectuur krijgt status *vastgesteld* waar het document de inhoud bepaalt. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
+Blok 3 is af. Overgeslagen (besluiten van de redacteur, 2026-12-01): IBD wensen (PvE 49–61), Management informatie (62) en de overige niet-functionele eisen (87–103 zonder 93; 15 issues); hun issues krijgen nu geen bronduiding. De proef is beoordeeld (punten 1–5, 2026-12-01). De beslisronde voor Organisatie is af (2026-12-01): besluiten staan als criteria in [Organisatie](specificaties/organisatie.md); vragen aan de product owner en doorgeschoven vragen staan in [todo.md](todo.md). Daarna blok 4 (specificaties per functiegebied, in de vorm van de proef zoals nu in AGENTS.md van de wiki, Specificaties): Aanbod, Gebruik, Referentiearchitectuur, Toegangsbeveiliging en de overige groepen met bronduidingen. Referentiearchitectuur krijgt status *vastgesteld* waar het document de inhoud bepaalt. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
 
 ## Modeladvies
 

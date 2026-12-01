@@ -32,3 +32,30 @@ Bronduidingen: [document](bronduidingen/documenten/gebruikers-en-autorisatie-202
 - [ ] **Inzage naar organisatietype.** De redacteur legde vast (2026-12-01, [begrippen](specificaties/begrippen.md)): het organisatietype bepaalt de inzage (Gemeente en Samenwerking zien gemeentegegevens, Leverancier en Community niet, behalve de namen van de afnemers van hun eigen aanbod), de deelname de functie, de gebruikersrol de rechten binnen de organisatie; inzage loopt per koppeling, en één account mag aan een leverancier én een gemeente gekoppeld zijn. Het document regelt inzage via een *leveranciersrol* (§2, §6, criterium 9 van §10) en houdt *Statistieken voor aanbieders* en *Samenloop van rollen* open (§11), terwijl de redacteur ze besliste; het Archi-model legt bij Organisatietype geen betekenis voor de inzage vast. Te doen: §2, §6, §10 en §11 van het document herschrijven naar de leidraad en de besluiten; in het Archi-model de documentatie van Organisatietype, Aanbieder en Afnemer aanvullen. Specificaties: 79, 84.
 - [ ] **Stichting als aanbieder.** Het document spreekt van "community of stichting" als aanbieder (§2, §6.1, §6.2); het Archi-model kent geen organisatietype stichting (zie hierboven, *Vereniging of stichting is geen organisatietype*). Te doen: in het document "community of samenwerking" schrijven. Specificatie: 84.
 - [ ] **Laatste inlog en logging van rechten.** Het document laat een beheerder de laatste inlog zien en logt wijzigingen in rechten (§3.5, §8); het Archi-model heeft bij een account geen laatste inlog en geen logging. Te doen: vastleggen of dit gegevens van het model zijn of gedrag van de software (PvE 90). Specificaties: 78, 90.
+
+## Vragen aan de product owner (Organisatie, 2026-12-01)
+
+Uit de beslisronde van [Organisatie](specificaties/organisatie.md); de redacteur legt ze voor aan de product owner, opsteller van het document [Registratie van organisaties 0.1](bronduidingen/documenten/registratie-van-organisaties-0.1.md).
+
+- [ ] **Signaal bij een nieuwe aanmelding.** Krijgt de functioneel beheerder een melding (e-mail naar een functionele mailbox) naast het overzicht van aanmeldingen? Specificatie: 63.
+- [ ] **Afwijzen.** Wat gebeurt er met een aanmelding die niet wordt goedgekeurd: terug naar Concept met toelichting, verwijderen, of een status Afgewezen? Specificatie: 64.
+- [ ] **Verplichte gegevens.** §4, §6 stap 3 en §9 noemen verschillende verplichte gegevens; tot het document dit rechtzet, geldt §4. Specificatie: 63.
+- [ ] **Aanvullende vragen per organisatietype.** "Wordt afzonderlijk vastgesteld" (§4). Specificatie: 63.
+- [ ] **Concept verwijderen.** Wie mag een concept verwijderen (§9)? Specificatie: 63.
+- [ ] **Werking van samenvoegen.** Welke relaties gaan over bij samenvoegen (aanbod, gebruik, koppelingen, diensten, contactpersonen, deelname aan samenwerkingen), en verdwijnt de oude organisatie (met een verwijzing naar de nieuwe) of wordt zij Inactief? Specificatie: 65.
+- [ ] **Register voor gemeenten en samenwerkingen.** Komen gemeenten en samenwerkingen uit een register (CBS, organisaties.overheid.nl, TOOI), met een signaal bij een herindeling, of voert de functioneel beheerder ze met de hand op? Specificaties: 65, 66.
+
+## Doorgeschoven uit Organisatie (2026-12-01)
+
+Open vragen uit [Organisatie](specificaties/organisatie.md) die bij een ander functiegebied horen; ze worden daar opgepakt.
+
+- [ ] **Toegangsbeveiliging:** De e-mail met inloggegevens na goedkeuring veronderstelt een account; gebruikersaccounts vallen buiten het document (§1) en horen bij [66](specificaties/organisatie.md#66-organisaties-opvoeren) en de toegangsbeveiliging.
+- [ ] **Toegangsbeveiliging: Gebruikers en aanspreekpunt bij samenvoegen.** Wat gebeurt er met hun accounts?
+- [ ] **Toegangsbeveiliging: Gebruikersaccounts.** Hoe het eerste account ontstaat, regelt geen bron. *Voorstel:* het aanspreekpunt dat de functioneel beheerder vastlegt, krijgt het eerste account (PvE 80), en dat account geeft collega's toegang (PvE 78). Uit te werken bij de toegangsbeveiliging.
+- [ ] **Aanbod en gebruik: Contact met de aanbieder.** Wie benadert de aanbieder om de registratie over te nemen (gemeente of VNG), en wat als die niet reageert? Hangt samen met PvE 6, 9 en 10 (functionaliteitgroep Aanbod).
+- [ ] **Aanbod en gebruik: Overnemen.** Hoe vindt een aanbieder bij het aanmelden de registratie die een afnemer maakte, en wat gebeurt er met de pakketten die afnemers voor haar registreerden? Uit te werken in het cluster van eisen over aanbod en gebruik (PvE 6, 10).
+- [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) heeft daarvoor de Verklaring met een type.
+- [ ] **Aanbod en gebruik: Organisatie of gebruik als ingang.** Is dit één overzicht van gebruik met een filter op organisatie, of een overzicht van organisaties met per organisatie haar gebruik? Hangt samen met PvE 33 ("gluren bij de buren").
+- [ ] **Toegangsbeveiliging: Overzicht van afnemers voor VNG.** Gebruik is niet zichtbaar voor aanbieders (PvE 84). Zien medewerkers van VNG het overzicht?
+- [ ] **Aanbod en gebruik: Contactpersoon ook bij diensten en gebruik?** Het Archi-model koppelt een contactpersoon ook aan een dienst en aan een gebruik; PvE 70 noemt alleen pakketten.
+- [ ] **Toegangsbeveiliging:** Hoe komt de aanmelder bij zijn concept terug (account of link)? (63)

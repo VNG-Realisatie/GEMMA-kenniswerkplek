@@ -29,7 +29,7 @@ High-level swimlane (BPMN) van het proces rond een organisatie: wie welke stap u
 
 Het PvE is de baseline. Het [Archi-model Softwarecatalogus](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) is leidend voor begrippen, objecten, gegevens en waardenlijsten; het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) geeft wat de catalogus minstens moet kennen. Het [document Registratie van organisaties 0.1](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) (concept) bepaalt het proces en de criteria waar het een eis uitwerkt en het model volgt; waar het afwijkt van het model, volgt de specificatie het model en staat de afwijking in [todo.md](../todo.md). De issues vullen aan waar het document zwijgt. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) kent alleen de actoren Aanbieder en Afnemer, zonder definitie, en bepaalt hier niets. Gegevens en waardenlijsten staan in het informatiemodel (het Archi-model), niet in de specificaties: de rij *Informatiemodel* van een eis noemt de entiteiten die zij uitvraagt, en waar de specificatie van het model afwijkt.
 
-Lezen: de tabel van een eis begint met het PvE-nummer en de PvE-tekst (baseline), daarna de omschrijving en de entiteiten uit het informatiemodel. Elk acceptatiecriterium eindigt met de verwijzing naar de bronduiding die het citaat bevat, of met *(afgeleid: …)* en de redenering. Criteria uit het document staan letterlijk tussen aanhalingstekens, met de paragraaf. Een criterium dat uit de PvE-tekst volgt, eindigt met *(PvE <nr>)* als link naar de [bronduiding van het PvE](../bronduidingen/documenten/pve-bijlage-1-2.md). Conflicten noemen elke bron; een *voorstel* is het oordeel van de AI en blijft een open vraag tot de redacteur beslist.
+Lezen: de tabel van een eis begint met het PvE-nummer en de PvE-tekst (baseline), daarna de omschrijving en de entiteiten uit het informatiemodel. Elk acceptatiecriterium eindigt met de verwijzing naar de bronduiding die het citaat bevat, of met *(afgeleid: …)* en de redenering. Criteria uit het document staan letterlijk tussen aanhalingstekens, met de paragraaf. Een criterium dat uit de PvE-tekst volgt, eindigt met *(PvE <nr>)* als link naar de [bronduiding van het PvE](../bronduidingen/documenten/pve-bijlage-1-2.md). Een criterium zonder verwijzing is een besluit van de redacteur. Conflicten noemen elke bron; een *voorstel* is het oordeel van de AI en blijft een open vraag tot de redacteur beslist.
 
 ## Overzicht
 
@@ -96,30 +96,25 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - "Deze beperking geldt ook voor gemeenten en samenwerkingen die als aanbieder deelnemen." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - "Deze beperking wordt zowel in de interface als bij verwerking van de registratie gecontroleerd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - Vóór het invullen controleert de aanmelder of de organisatie al bestaat; bestaat zij, dan wordt geen nieuwe registratie aangemaakt en wordt het verzoek verwezen naar het bestaande aanspreekpunt of de functioneel beheerder ([document §6](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
+- De aanmelder zoekt vóór het invullen op naam en website van de organisatie.
 - "Onvolledige registraties kunnen als concept worden bewaard maar ook verwijderd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
+- Zolang de registratie Concept is, ziet de aanmelder haar en kan hij haar bijwerken; staat zij Ter beoordeling, dan kan hij haar alleen inzien. Voor anderen is zij in beide statussen onzichtbaar.
 - Een ingediende aanmelding krijgt de status Ter beoordeling ([document §6](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
 - Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen in [Begrippen](begrippen.md).
-- De toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](begrippen.md), Rechtsvorm; besluit van de redacteur, 2026-12-01, zie [todo](../todo.md)). De rechtsvorm wordt niet geregistreerd.
+- De toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](begrippen.md), Rechtsvorm). De rechtsvorm wordt niet geregistreerd.
 - Na indienen ziet de aanmelder dat de aanmelding is ontvangen en door een beheerder wordt beoordeeld, en ontvangt hij een bevestigingsmail; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../bronduidingen/issues/139.md) r11).
-- Een samenwerking die niet in de catalogus staat, wordt verwezen naar de functioneel beheerder; zij kan zich niet via het formulier aanmelden (besluit van de redacteur, 2026-12-01).
+- Een samenwerking die niet in de catalogus staat, wordt verwezen naar de functioneel beheerder; zij kan zich niet via het formulier aanmelden.
 - Statussen en zichtbaarheid vóór beoordeling: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
 
 **Conflicten**
 
-- **Zelfregistratie van gemeenten en samenwerkingen.** PvE 63 (baseline) noemt als organisatie "Leverancier, Gemeente, Samenwerkingsverband", met de reden "Zelfde functionaliteit die nodig is voor gemeenten". Het document sluit Gemeente en Samenwerking uit van zelfregistratie (§5). Besluit (besluit van de redacteur, 2026-12-01): het document geldt; een ontbrekende samenwerking komt alleen via de functioneel beheerder in de catalogus.
-- **Vereniging of stichting — afwijking van het Archi-model.** Het document kent een vijfde organisatietype *Vereniging of stichting* (VNG, Dimpact), dat zichzelf mag aanmelden (§2, §5, §9); het Archi-model (leidend) kent vier typen. Vereniging en stichting zijn rechtsvormen van een community of samenwerking, net als de gemeenschappelijke regeling, en geen organisatietype (redacteur, 2026-12-01). Gevolg voor de voorbeelden van het document (redacteur, 2026-12-01): Dimpact, een coöperatieve vereniging van 45 gemeenten die oplossingen als iBurgerzaken, Open Online en Open Formulieren aanbiedt, is een Samenwerking (ICT-samenwerking) met deelname als aanbieder; de functioneel beheerder voert haar op, zelf aanmelden kan zij niet. VNG is een koepelorganisatie en staat niet als organisatie in de catalogus: zij is opdrachtgever (zie [Begrippen](begrippen.md)). Te doen: zie [todo](../todo.md).
-- **KvK-nummer — bewuste afwijking van het GIV.** Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) maakt `kvk-nummer` de verplichte unieke aanduiding van een organisatie (tekst, regel 325). Het document vraagt geen extern nummer (§4, §9), in lijn met [#139](../bronduidingen/issues/139.md) r5 en [#66](../bronduidingen/issues/66.md) r18; [#142](../bronduidingen/issues/142.md) r5 laat ook het OIN vervallen. Reden (besluit van de redacteur, 2026-12-01): een community is geen rechtspersoon, en de keuze tussen holding en werkmaatschappij verdwijnt.
-- **Verplichte gegevens binnen het document.** §4 maakt website en algemeen e-mailadres verplicht; §6 stap 3 vraagt "minimaal de naam en het aanspreekpunt"; §9 noemt vóór activering naam, type, deelname en aanspreekpunt. *Voorstel:* §4 is de norm en §6 en §9 verwijzen ernaar; tot dan gelden beide criteria hierboven.
-- **Aanspreekpunt — afwijking van het Archi-model.** Het document maakt het aanspreekpunt een gegeven van de registratie (§4); in het Archi-model is het een Contactpersoon met `isAanspreekpunt`, die bij een account hoort. Besluit (besluit van de redacteur, 2026-12-01): het model geldt. Te doen: zie [todo](../todo.md).
+- **Verplichte gegevens binnen het document.** §4 maakt website en algemeen e-mailadres verplicht; §6 stap 3 vraagt "minimaal de naam en het aanspreekpunt"; §9 noemt vóór activering naam, type, deelname en aanspreekpunt. Tot het document dit rechtzet, geldt §4. *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
 
 **Open vragen**
 
-- Welke aanvullende vragen per organisatietype nodig zijn, "wordt afzonderlijk vastgesteld" (§4); voorbeelden zijn de deelnemende gemeenten van een samenwerking en de leden en het doel van een community.
-- Hoe controleert de aanmelder of de organisatie al bestaat, en hoe werkt de verwijzing naar het bestaande aanspreekpunt (§6)? Zonder extern nummer is het herkennen van dubbelen handwerk. *Voorstel:* zoeken op naam en website vóór het formulier, en mogelijke dubbelen tonen aan de functioneel beheerder bij de beoordeling ([64](#64-aanmeldingen-beoordelen-en-activeren)).
-- Krijgt de functioneel beheerder een signaal bij een nieuwe aanmelding ([#139](../bronduidingen/issues/139.md) r5: "bijvoorbeeld een mail naar een mailbox?")?
-- Kan de aanmelder een onvolledig concept later bijwerken ([#139](../bronduidingen/issues/139.md) r5), en wie mag een concept verwijderen (§9)?
-- Het document noemt één beschrijving; [#66](../bronduidingen/issues/66.md) r18 een korte en een lange (zie [71](#71-aanvullende-informatie-over-de-organisatie)).
-- De e-mail met inloggegevens na goedkeuring veronderstelt een account; gebruikersaccounts vallen buiten het document (§1) en horen bij [66](#66-organisaties-opvoeren) en de toegangsbeveiliging.
+- Welke aanvullende vragen per organisatietype nodig zijn, "wordt afzonderlijk vastgesteld" (§4); voorbeelden zijn de deelnemende gemeenten van een samenwerking en de leden en het doel van een community. *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
+- Krijgt de functioneel beheerder een signaal bij een nieuwe aanmelding ([#139](../bronduidingen/issues/139.md) r5: "bijvoorbeeld een mail naar een mailbox?")? *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
+- Wie mag een concept verwijderen (§9)? *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
 
 ### 64 Aanmeldingen beoordelen en activeren
 
@@ -141,12 +136,15 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 - Een organisatieregistratie heeft één van de statussen Concept, Ter beoordeling, Actief en Inactief, met de betekenis uit [Begrippen](begrippen.md) ([document §8](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)).
 - "Een organisatie kan alleen ter beoordeling worden ingediend wanneer de verplichte gegevens, waaronder het aanspreekpunt, zijn ingevuld." ([document §8](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
+- De aanmelder zet een registratie van Concept naar Ter beoordeling (indienen).
+- De functioneel beheerder zet een registratie van Ter beoordeling naar Actief, en van Actief naar Inactief en terug; bij Inactief zetten vraagt de catalogus om bevestiging.
 
 *Beoordelen*
 
 - De functioneel beheerder heeft een overzicht van de aanmeldingen die op beoordeling wachten, en kan een aanmelding daar accepteren ([#139](../bronduidingen/issues/139.md) r5: "Via tables wordt een overzicht gemaakt om de concepten te vinden. Daar kan de concept omgezet worden naar geaccepteerd.").
 - Het overzicht toont de registraties met status Ter beoordeling *(afgeleid: 'concept' in PvE 64 en in #139 r5 is een ingediende aanmelding die op fiattering wacht; het document noemt die status Ter beoordeling en gebruikt Concept voor een nog niet ingediende registratie, §8)*.
 - "Functioneel beheer controleert vóór activering de gegevens, het organisatietype en mogelijke dubbele registraties." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
+- Bij de beoordeling toont de catalogus de functioneel beheerder mogelijke dubbele registraties: organisaties met dezelfde naam of website.
 - "Aanmeldingen van aanbieders worden door functioneel beheer beoordeeld." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
 - Bij goedkeuring wordt de organisatie geactiveerd: de status wordt Actief ([document §6, §8](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)).
 - De functioneel beheerder kan een aanmelding wijzigen, en samenvoegen met een bestaande organisatie ([PvE 64](../bronduidingen/documenten/pve-bijlage-1-2.md)); samenvoegen werkt zoals in [65](#65-organisaties-samenvoegen).
@@ -155,20 +153,16 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 - Een via het aanmeldformulier aangemelde aanbieder is pas zichtbaar en vindbaar voor bezoekers, ingelogd en uitgelogd, nadat VNG de aanmelding heeft beoordeeld ([#447](../bronduidingen/issues/447.md)).
 - Een organisatie met status Concept of Ter beoordeling verschijnt voor bezoekers niet in overzichten, zoekresultaten, detailpagina's, exports of de API *(afgeleid: volgens §8 is zij dan niet beoordeeld; #447 eist dat zij dan niet zichtbaar of vindbaar is, en de reden, geen content publiceren via het formulier, geldt voor elk kanaal)*.
+- Een organisatie met status Inactief is niet zichtbaar voor bezoekers en staat niet in overzichten en zoekresultaten; haar aanbod en gebruik blijven bewaard.
+- Een gemeente die pakketten van een inactieve aanbieder gebruikt, ziet in haar eigen landschap dat de aanbieder inactief is.
 
 **Conflicten**
 
-- **Stap 7 van §6 tegen §8.** Stap 7 regelt herinneringen en automatisch Inactief als bij goedkeuring gegevens ontbreken; volgens §8 kan een aanmelding zonder de verplichte gegevens niet worden ingediend. Besluit (besluit van de redacteur, 2026-12-01): stap 7 vervalt; wat verplicht is, wordt bij het indienen afgedwongen. Te doen: zie [todo](../todo.md).
 - **Wat 'concept' is.** PvE 64 (baseline) gebruikt 'concept' voor een aanmelding die op fiattering wacht; het document noemt dat Ter beoordeling (§8). Het document gaat voor; de PvE-tekst blijft zichtbaar, met de vertaling in de criteria.
-- **Wie registraties in 'concept' maakt.** PvE 64 noemt registraties "door aanbod- of gebruik-beheerders"; het document laat alleen een aanmelder en de functioneel beheerder registreren. Een aanbieder die een gebruik-beheerder registreerde, komt pas bij de functioneel beheerder als de aanbieder de registratie overneemt (zie [67](#67-een-ontbrekende-aanbieder-registreren)).
 
 **Open vragen**
 
-- **Afwijzen.** Het document beschrijft goedkeuren, niet afwijzen. *Voorstel:* een afgewezen aanmelding gaat terug naar Concept, met een toelichting aan de aanmelder, of wordt verwijderd.
-- **Statusovergangen.** Geen bron zegt wie welke overgang maakt. *Voorstel:* Concept → Ter beoordeling (aanmelder); Ter beoordeling → Actief of terug naar Concept (functioneel beheerder); Actief ↔ Inactief (functioneel beheerder); Concept → verwijderd (wie?).
-- **Acties per status.** [#140](../bronduidingen/issues/140.md) r4 stelt voor: bij Concept alleen Activeren en Verwijderen, bij Actief Deactiveren, met een bevestigingsvraag (r5). Niet vastgesteld; zie [Issues als achtergrond](../achtergrond/issues.md).
-- **Zichtbaarheid van een inactieve organisatie.** [#140](../bronduidingen/issues/140.md) r5 vraagt of een gedeactiveerde organisatie nog gepubliceerd kan zijn en vindt "logischer dat deze ook direct niet meer gepubliceerd is"; dat is een vraag, geen besluit. *Voorstel:* een inactieve organisatie is niet openbaar zichtbaar, haar aanbod en gebruik blijven bewaard. Open: zien gemeenten haar nog in hun eigen landschap?
-- **Wat de aanmelder ziet.** Ziet en bewerkt de aanmelder zijn eigen registratie zolang die Concept of Ter beoordeling is ([#447](../bronduidingen/issues/447.md), [#139](../bronduidingen/issues/139.md) r5)?
+- **Afwijzen.** Het document beschrijft goedkeuren, niet afwijzen. *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
 
 ### 65 Organisaties samenvoegen
 
@@ -195,11 +189,8 @@ Geen.
 
 **Open vragen**
 
-- **Werking.** [#141](../bronduidingen/issues/141.md) r3: de functioneel beheerder wil het zelf doen, "met zo min mogelijk handelingen"; r4 (leverancier) stelt kiezen per veld, alle relaties overzetten en de oude organisatie verwijderen voor. Niet vastgesteld; zie [Issues als achtergrond](../achtergrond/issues.md).
-- **Welke relaties.** "Al hun relaties" omvat aanbod en gebruik, maar ook koppelingen, diensten, contactpersonen, accounts en deelname aan samenwerkingen. Gaan ze allemaal over?
-- **De oude organisatie.** Verwijderen (r4) of Inactief ([64](#64-aanmeldingen-beoordelen-en-activeren))? Volgens §8 betekent Inactief niet dat de organisatie is opgeheven. *Voorstel:* de oude organisatie verdwijnt, met een verwijzing naar de nieuwe, en het samenvoegen wordt vastgelegd (welke organisaties, wanneer, door wie).
-- **Gebruikers en aanspreekpunt** van de oude organisatie: wat gebeurt er met hun accounts?
-- **Herindeling uit een register.** Krijgt de functioneel beheerder een signaal als een gemeente uit het register verdwijnt (CBS, genoemd in [#141](../bronduidingen/issues/141.md) r3)?
+- **Werking van samenvoegen.** Welke relaties gaan over (aanbod, gebruik, koppelingen, diensten, contactpersonen, deelname aan samenwerkingen), en verdwijnt de oude organisatie of wordt zij Inactief? *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
+- **Register.** Komen gemeenten en samenwerkingen uit een register (CBS, organisaties.overheid.nl), met een signaal bij een herindeling? *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
 
 ### 66 Organisaties opvoeren
 
@@ -229,8 +220,7 @@ Geen.
 
 **Open vragen**
 
-- **Gebruikersaccounts.** Hoe het eerste account ontstaat, regelt geen bron. *Voorstel:* het aanspreekpunt dat de functioneel beheerder vastlegt, krijgt het eerste account (PvE 80), en dat account geeft collega's toegang (PvE 78). Uit te werken bij de toegangsbeveiliging.
-- **Gemeenten en samenwerkingen uit een register.** [#142](../bronduidingen/issues/142.md) r2 (leverancier) wil overheidsorganisaties ophalen uit TOOI; r3 noemt organisaties.overheid.nl als controle voor samenwerkingen. *Voorstel:* gemeenten en samenwerkingen eenmalig vullen en actueel houden uit een register; de functioneel beheerder vult alleen aan. Open: welk register, en hoe vaak bijwerken.
+- **Register.** Zie [65](#65-organisaties-samenvoegen), Open vragen.
 
 ### 67 Een ontbrekende aanbieder registreren
 
@@ -248,20 +238,17 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan een aanbieder registreren die nog niet in de catalogus bestaat ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een door een afnemer geregistreerde aanbieder is uitdrukkelijk vastgelegd dat een afnemer haar registreerde (besluit van de redacteur, 2026-12-01).
+- Bij een door een afnemer geregistreerde aanbieder is uitdrukkelijk vastgelegd dat een afnemer haar registreerde.
 - Na die registratie kunnen de gebruik-beheerder en andere afnemers pakketten voor die aanbieder registreren ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een gebruik-beheerder kan een open source community als aanbieder registreren ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md), voorbeeld).
-- Een door een afnemer geregistreerde aanbieder en haar pakketten zijn zichtbaar voor gebruikers van gemeenten en samenwerkingen, niet voor gebruikers van leveranciers en communities en niet publiek (besluit van de redacteur, 2026-12-01).
-- Registreert de aanbieder zich later zelf, dan neemt zij de registratie van de afnemer over; die wordt Concept en gaat ter beoordeling naar de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren); besluit van de redacteur, 2026-12-01).
+- Een door een afnemer geregistreerde aanbieder en haar pakketten zijn zichtbaar voor gebruikers van gemeenten en samenwerkingen, niet voor gebruikers van leveranciers en communities en niet publiek.
+- Registreert de aanbieder zich later zelf, dan neemt zij de registratie van de afnemer over; die wordt Concept en gaat ter beoordeling naar de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren)).
 
 **Conflicten**
 
-- **Wie een aanbieder mag registreren.** PvE 67 (baseline) en [#12](../bronduidingen/issues/12.md) r8 laten een gebruik-beheerder een ontbrekende aanbieder registreren; het document (concept) alleen een aanmelder of de functioneel beheerder (§2), zonder PvE 67 te noemen. Besluit (besluit van de redacteur, 2026-12-01): PvE 67 blijft, met de criteria hierboven. Te doen: zie [todo](../todo.md).
 
 **Open vragen**
 
-- **Contact met de aanbieder.** Wie benadert de aanbieder om de registratie over te nemen (gemeente of VNG), en wat als die niet reageert? Hangt samen met PvE 6, 9 en 10 (functionaliteitgroep Aanbod).
-- **Overnemen.** Hoe vindt een aanbieder bij het aanmelden de registratie die een afnemer maakte, en wat gebeurt er met de pakketten die afnemers voor haar registreerden? Uit te werken in het cluster van eisen over aanbod en gebruik (PvE 6, 10).
 
 ## Ontsluiten organisaties
 
@@ -282,9 +269,11 @@ Geen.
 
 - Er is een overzicht van alle organisaties die pakketten of diensten aanbieden, met zoek- en filteropties, beschikbaar voor elke bezoeker ([PvE 68](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Vanuit het overzicht selecteert de bezoeker een aanbieder en bekijkt haar aanbod ([PvE 68](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Het overzicht toont per aanbieder de naam, het logo, het organisatietype en het aantal pakketten en diensten.
 - Het overzicht toont de organisaties met deelname als aanbieder, ongeacht hun organisatietype *(afgeleid: het document definieert deelname als aanbieder als "De organisatie biedt softwareproducten of diensten aan", §3, precies de groep van PvE 68; het type zegt dat niet)*.
 - Gebruikers van een leverancier zien de contactgegevens van gemeenten niet ([#144](../bronduidingen/issues/144.md) r4).
 - Gebruikers van een gemeente zien alle contactgegevens ([#144](../bronduidingen/issues/144.md) r4).
+- De contactgegevens van een aanbieder zijn openbaar; die van een gemeente of samenwerking zien alleen ingelogde gebruikers van gemeenten en samenwerkingen. Dit geldt ook voor de detailpagina, de export en de API.
 - Er is een filter op soort organisatie ([#144](../bronduidingen/issues/144.md) r4), met als waarden de organisatietypen van [63](#63-zelf-een-organisatie-aanmelden).
 - Er is een filter op gedeelde verklaringen, zoals certificaten en verwerkersovereenkomsten, met ja of nee ([#144](../bronduidingen/issues/144.md) r4).
 - Welke organisaties zichtbaar zijn: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
@@ -295,9 +284,6 @@ Geen.
 
 **Open vragen**
 
-- **Contactgegevens voor wie.** Zien bezoekers zonder account de contactgegevens? Zien gemeenten die van leveranciers? *Voorstel:* contactgegevens van een aanbieder zijn openbaar; die van een gemeente of samenwerking zien alleen ingelogde gebruikers van gemeenten, samenwerkingen en VNG. Dezelfde regel geldt dan voor detailpagina, export en API.
-- **Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) heeft daarvoor de Verklaring met een type.
-- **Kenmerken in het overzicht.** Welke kenmerken per organisatie het overzicht toont, is niet vastgesteld ([#144](../bronduidingen/issues/144.md) r8: "We willen dit graag verder verfijnen").
 
 ### 69 Overzicht van afnemers
 
@@ -318,6 +304,7 @@ Geen.
 - Vanuit het overzicht selecteert de gebruik-raadpleger een afnemer en bekijkt haar gebruik ([PvE 69](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Het overzicht is beschikbaar voor de rol gebruik-raadpleger van gemeenten en samenwerkingsverbanden ([PvE 69](../bronduidingen/documenten/pve-bijlage-1-2.md), rol en organisatie).
 - Het overzicht toont de organisaties met deelname als afnemer *(afgeleid: het document definieert deelname als afnemer als "De organisatie registreert softwaregebruik", §3, precies de groep van PvE 69)*.
+- Er zijn filters op organisatietype, referentiecomponent, applicatie, aanbieder en standaard.
 - Welke organisaties zichtbaar zijn: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
 
 **Conflicten**
@@ -326,9 +313,6 @@ Geen.
 
 **Open vragen**
 
-- **Filters.** Welke filters naast organisatietype? [#74](../bronduidingen/issues/74.md) r3 beschrijft filters op organisatie, referentiecomponent en applicatienaam in de huidige catalogus. *Voorstel (open vraag):* referentiecomponent, applicatie en aanbieder, zodat "welke gemeenten gebruiken X voor Y" te beantwoorden is.
-- **Organisatie of gebruik als ingang.** Is dit één overzicht van gebruik met een filter op organisatie, of een overzicht van organisaties met per organisatie haar gebruik? Hangt samen met PvE 33 ("gluren bij de buren").
-- **Wie het niet ziet.** Gebruik is niet zichtbaar voor aanbieders (PvE 84). Zien medewerkers van VNG het overzicht?
 
 ## Registreren extra organisatieinformatie
 
@@ -338,7 +322,7 @@ Geen.
 |---|---|
 | PvE 70 | "Als aanbod-beheerder wil ik meerdere contactpersonen kunnen registreren en deze aan specifieke pakketten kunnen koppelen, zodat gebruikersvragen direct bij de juiste persoon terechtkomen en sneller afgehandeld kunnen worden." |
 | Omschrijving | Een aanbod-beheerder kan voor de aanbieder meerdere contactpersonen registreren en elk aan specifieke pakketten koppelen, zodat vragen van bezoekers bij de juiste persoon terechtkomen. |
-| Informatiemodel | Contactpersoon, bij een Account, gekoppeld aan een Module ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
+| Informatiemodel | Contactpersoon, bij een Account, gekoppeld aan een Module; het aanspreekpunt van [63](#63-zelf-een-organisatie-aanmelden) is een contactpersoon met `isAanspreekpunt` ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | bestaand |
@@ -349,18 +333,14 @@ Geen.
 
 - Een aanbod-beheerder kan meerdere contactpersonen voor de aanbieder registreren ([PvE 70](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een aanbod-beheerder kan een contactpersoon aan één of meer specifieke pakketten van de aanbieder koppelen ([PvE 70](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een pakket ziet een bezoeker de contactpersoon die eraan is gekoppeld *(afgeleid: zonder dat komen gebruikersvragen niet "direct bij de juiste persoon terecht", het doel van PvE 70; wie de contactpersoon mag zien, is een open vraag)*.
+- Verwijdert een aanbod-beheerder een contactpersoon die aan een pakket is gekoppeld, dan waarschuwt de catalogus en noemt hij die pakketten.
+- Bij een pakket ziet elke bezoeker de contactpersoon die eraan is gekoppeld; de contactpersonen van een aanbieder zijn openbaar, net als haar contactgegevens ([68](#68-overzicht-van-aanbieders)).
 
 **Conflicten**
 
-- **Aanspreekpunt en contactpersoon.** Het document gebruikt *aanspreekpunt* voor de persoon die over de registratie kan worden benaderd (§4) en in §6 stap 7 *contactpersoon* voor dezelfde persoon; PvE 70 bedoelt een contactpersoon voor vragen over een pakket. Besluit (besluit van de redacteur, 2026-12-01): het Archi-model geldt; er is één object Contactpersoon, en het aanspreekpunt is een contactpersoon met `isAanspreekpunt` ([Begrippen](begrippen.md)). Te doen: zie [todo](../todo.md), Aanspreekpunt.
 
 **Open vragen**
 
-- **Is een contactpersoon een gebruiker met een account?** [#73](../bronduidingen/issues/73.md) r2 (leverancier) en het Archi-model gaan daarvan uit; issue #5 (PvE 3, functionaliteitgroep Aanbod, nog niet beoordeeld) laat contactpersonen gebruikers zijn. *Voorstel (open vraag):* een contactpersoon is een gebruiker van de organisatie; een algemeen adres (zoals een supportmailbox) mag ook.
-- **Ook bij diensten en gebruik?** Het Archi-model koppelt een contactpersoon ook aan een dienst en aan een gebruik; PvE 70 noemt alleen pakketten.
-- **Zichtbaarheid.** Wie ziet de contactpersoon van een pakket? Zie [68](#68-overzicht-van-aanbieders), Open vragen.
-- **Verwijderen.** Een waarschuwing bij het verwijderen van een contactpersoon die aan een pakket is gekoppeld, "is wel fijn" ([#73](../bronduidingen/issues/73.md) r9); niet vastgesteld.
 
 ### 71 Aanvullende informatie over de organisatie
 
@@ -368,7 +348,7 @@ Geen.
 |---|---|
 | PvE 71 | "Als aanbod-beheerder wil ik aanvullende informatie over mijn organisatie kunnen delen, een overzicht van de diensten, en links naar ondersteunende pagina's (zoals het support-portaal en handleidingen), zodat gebruikers een compleet beeld krijgen van onze organisatie en de kwaliteit van ons aanbod." Organisatie: Leverancier, open source community. |
 | Omschrijving | Een aanbod-beheerder deelt aanvullende informatie over de aanbieder: een korte beschrijving en een lange beschrijving met opmaak, en links naar ondersteunende pagina's. De organisatiepagina toont in tabbladen de applicaties (pakketten), contactpersonen, diensten en koppelingen van de aanbieder, zodat bezoekers een compleet beeld krijgen van de aanbieder en haar aanbod. |
-| Informatiemodel | Organisatie, met haar Modules, Contactpersonen, Diensten en Koppelingen ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: beschrijving en links naar ondersteunende pagina's staan niet in het model. |
+| Informatiemodel | Organisatie, met haar Modules, Contactpersonen, Diensten en Koppelingen en de relatie *is deelnemer van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: beschrijving en links naar ondersteunende pagina's staan niet in het model. |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -378,19 +358,18 @@ Geen.
 **Acceptatiecriteria**
 
 - Een organisatie heeft een korte en een lange beschrijving; in de lange beschrijving kan de aanbod-beheerder opmaak in Markdown gebruiken ([#66](../bronduidingen/issues/66.md) r8, r18).
+- De lange beschrijving mag koppen, vet, cursief, lijsten en links bevatten.
+- De korte beschrijving is platte tekst van ten hoogste 300 tekens en staat in overzichten en zoekresultaten.
 - De organisatiepagina toont in tabbladen de applicaties, contactpersonen, diensten en koppelingen van de organisatie ([#66](../bronduidingen/issues/66.md) r18).
-- Een aanbod-beheerder kan links naar ondersteunende pagina's van de aanbieder delen, zoals het support-portaal en handleidingen ([PvE 71](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De organisatiepagina toont de samenwerkingen en communities waarvan de organisatie deelnemer is.
+- Een aanbod-beheerder kan links naar ondersteunende pagina's van de aanbieder delen, zoals het support-portaal en handleidingen ([PvE 71](../bronduidingen/documenten/pve-bijlage-1-2.md)), als een lijst van links met elk een naam en een URL, getoond op de organisatiepagina.
+- De aanvullende informatie en de organisatiepagina gelden voor elke organisatie met deelname als aanbieder, van elk organisatietype.
 - Geen KvK-nummer: zie [63](#63-zelf-een-organisatie-aanmelden), criteria *Organisatiegegevens en identiteit*.
 
 **Conflicten**
 
-- **Eén of twee beschrijvingen.** Het document (concept) noemt één optionele beschrijving, "Korte toelichting op de organisatie" (§4); [#66](../bronduidingen/issues/66.md) r18 (historisch, goedgekeurd) een korte en een lange. Geen tegenspraak: de beschrijving van het document is de korte; de lange is een aanvulling uit het issue, waarover het document zwijgt.
+Geen.
 
 **Open vragen**
 
-- **Welke opmaak.** "De basiselementen" van Markdown ([#66](../bronduidingen/issues/66.md) r8) is niet toetsbaar. *Voorstel:* koppen, vet en cursief, lijsten en links.
-- **Korte beschrijving.** Maximale lengte en geen opmaak? Niet vastgesteld.
-- **Links.** Een lijst links met naam en URL op de organisatiepagina? Ook per pakket?
-- **Etalage.** De organisatiepagina is "nog niet echt een 'etalage'pagina voor leveranciers" ([#66](../bronduidingen/issues/66.md) r11); wat een etalage inhoudt, staat nergens.
-- **Deelname aan samenwerkingen en communities** op de organisatiepagina ([#66](../bronduidingen/issues/66.md) r14, leverancier): zie [Issues als achtergrond](../achtergrond/issues.md).
-- **Ook voor gemeenten?** Het PvE noemt Leverancier en open source community; met de deelname kan ook een gemeente of samenwerking aanbieder zijn. Geldt de eis voor elke organisatie met deelname als aanbieder?
+Geen.
