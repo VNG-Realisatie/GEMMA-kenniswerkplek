@@ -49,6 +49,8 @@ Besluiten van de redacteur, 2026-12-01. Elke bron heeft een status; de status ze
 | GEMMA-model | **referentie** | Vastgesteld referentiekader voor referentiecomponenten, standaarden en versies; requirements daarover volgen het model. |
 | GitHub-issues | **historisch** | Gezichtspunten, ideeën en eerdere besluiten uit het vorige traject. Ze vullen aan waar een document zwijgt, maar gaan niet boven een document. |
 
+**Bewuste afwijking** — Een concept met de gemeentelijke blik (een document of het Archi-model) mag bewust afwijken van het GIV: de baseline geldt voor alle sectoren, gemeenten maken eigen keuzes. Zo'n afwijking is geen conflict; de bronduiding en de specificatie noemen haar *bewuste afwijking van het GIV*, met de reden (voorbeeld: geen KvK-nummer, besluit van de redacteur 2026-12-01). Alleen een afwijking zonder reden is een open vraag.
+
 **Rangorde bij tegenspraak** — Een document gaat boven een issue; een besluit in een issue (*goedgekeurd*, *vervallen*) gaat boven een ander issue. Elke tegenspraak, ook een die de rangorde oplost, komt in de sectie *Conflicten* van de specificatie, met beide bronnen. Een eis die geen bron uitwerkt of een vraag die een bron openlaat, komt in *Open vragen*.
 
 **Status van een specificatie** — *baseline*: alleen het PvE; *voorgesteld*: een concept-document of een issue bepaalt de inhoud; *vastgesteld*: een vastgesteld document bepaalt de inhoud. Deze namen volgen het gangbare gebruik in requirementsbeheer (baseline, proposed, approved).
