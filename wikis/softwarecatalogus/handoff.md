@@ -6,17 +6,16 @@ Overdracht naar de volgende Sessie (2026-12-01, na de proef van blok 4). Wordt b
 
 - Doel, bronstatussen, rangorde en de vorm van een bronduiding en een specificatie staan in [AGENTS.md](AGENTS.md); het plan is [plannen/2026-11-25-requirements-softwarecatalogus.md](plannen/2026-11-25-requirements-softwarecatalogus.md).
 - Alle bronnen hebben een bronduiding (commit 31ace8bb). Blok 3, partij Organisatie is af (commit 80302f2b).
-- Blok 4, proef functiegebied Organisatie: [specificaties/organisatie.md](specificaties/organisatie.md) (PvE 63–71 en drie nieuwe eisen ORG-N1–N3: organisatietype en deelname, organisatiegegevens en identiteit, registratiestatus en zichtbaarheid), [twijfelgevallen](specificaties/twijfelgevallen.md) en [niet-goedgekeurd](specificaties/niet-goedgekeurd.md) voor deze partij. Status: voorgesteld 63, 64, 66, 68, 71 en ORG-N1–N3; baseline 65, 67, 69, 70.
+- Blok 4, proef functiegebied Organisatie: [specificaties/organisatie.md](specificaties/organisatie.md) (PvE 63–71; geen nieuwe eisen: organisatietype, deelname en organisatiegegevens zijn detaillering van 63, statussen en zichtbaarheid van 64), [twijfelgevallen](specificaties/twijfelgevallen.md) en [niet-goedgekeurd](specificaties/niet-goedgekeurd.md) voor deze partij. Status: voorgesteld 63, 64, 66, 68, 71; baseline 65, 67, 69, 70.
 - `tools/signalen.py` schrijft naar `.work/softwarecatalogus/2026-11-26/` (niet in Git; opnieuw draaien in een nieuwe werkplek).
 
 ## Ter beoordeling door de redacteur
 
 1. **De proef zelf** via `git diff`: vorm (tabel met kenmerken, PvE-tekst, onderbouwing, criteria, conflicten, open vragen) en indeling naar functionaliteit.
-2. **ID's van nieuwe eisen**: ORG-N1, ORG-N2, ORG-N3. Goed zo, of een ander schema?
-3. **Citaat in de bronduiding.** De criteria uit §9 van het document staan letterlijk in de specificatie, maar de bronduiding van het document vat ze samen. De verificatie in het plan eist dat de bronduiding het citaat bevat. Keuze: de 23 criteria letterlijk in de bronduiding opnemen, of de regel aanpassen (de bronduiding wijst de paragraaf aan, het citaat staat in het document).
-4. **PvE zonder bronduiding.** Criteria uit de PvE-tekst linken naar de bronduiding van het issue bij die eis, waar de PvE-tekst geciteerd staat. Een eigen bronduiding voor het PvE is een alternatief.
-5. **#447** is *goedgekeurd*, waar de proef in het plan *geen-specificatie* gaf; ORG-N3 steunt erop. Reden in de Verantwoording van [447](bronduidingen/issues/447.md).
-6. **Open conflicten** die een besluit vragen: zelfregistratie van samenwerkingen (63), een gemeente registreert een ontbrekende aanbieder (67, botst met het document), vier of vijf organisatietypen (Archi-model tegen document, ORG-N1), stap 7 van §6 tegen §8 (64), aanspreekpunt tegen contactpersoon (70).
+2. **Citaat in de bronduiding.** De criteria uit §9 van het document staan letterlijk in de specificatie, maar de bronduiding van het document vat ze samen. De verificatie in het plan eist dat de bronduiding het citaat bevat. Keuze: de 23 criteria letterlijk in de bronduiding opnemen, of de regel aanpassen (de bronduiding wijst de paragraaf aan, het citaat staat in het document).
+3. **PvE zonder bronduiding.** Criteria uit de PvE-tekst linken naar de bronduiding van het issue bij die eis, waar de PvE-tekst geciteerd staat. Een eigen bronduiding voor het PvE is een alternatief.
+4. **#447** is *goedgekeurd*, waar de proef in het plan *geen-specificatie* gaf; de zichtbaarheid in 64 steunt erop. Reden in de Verantwoording van [447](bronduidingen/issues/447.md).
+5. **Open conflicten** die een besluit vragen: zelfregistratie van samenwerkingen (63), een gemeente registreert een ontbrekende aanbieder (67, botst met het document), vier of vijf organisatietypen (Archi-model tegen document, 63), stap 7 van §6 tegen §8 (64), aanspreekpunt tegen contactpersoon (70).
 
 ## Volgende klus
 
