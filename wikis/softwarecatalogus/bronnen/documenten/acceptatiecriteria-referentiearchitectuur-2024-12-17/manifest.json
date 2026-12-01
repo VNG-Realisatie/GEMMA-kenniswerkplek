@@ -1,0 +1,20 @@
+{
+ "titel": "Acceptatiecriteria SWC component referentiearchitectuur",
+ "versie": "2024-12-17",
+ "status": "vastgesteld",
+ "opstellers": "product owner van de vorige realisatie",
+ "bron": "aangeleverd als Word-bestand door de redacteur; vindplaats niet opgegeven",
+ "gemaakt": "2024-12-16",
+ "gewijzigd": "2024-12-17",
+ "ontvangen": "2026-12-01",
+ "aangeleverd_door": "markbacker (redacteur), als Word-document",
+ "pve": [
+  "72",
+  "73",
+  "74",
+  "75",
+  "76",
+  "77"
+ ],
+ "opmerking": "Geen versienummer in het document; de versie is de datum van de laatste wijziging (documenteigenschappen). Titel in de documenteigenschappen: 'acceptatiecriteria Conduction'. Status vastgesteld: de afgesproken acceptatiebasis met de leverancier (besluit van de redacteur, 2026-12-01). De Markdown is een omzetting met anydoc (lokaal), volledig: tekst, tabel en links; het document bevat geen afbeeldingen of opmerkingen."
+}

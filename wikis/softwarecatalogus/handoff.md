@@ -6,6 +6,7 @@ Overdracht naar de volgende Sessie (2026-12-01, na blok 3 partij Gebruik). Wordt
 
 - Doel, bronstatussen, rangorde en de vorm van een bronduiding en een specificatie staan in [AGENTS.md](AGENTS.md); het plan is [plannen/2026-11-25-requirements-softwarecatalogus.md](plannen/2026-11-25-requirements-softwarecatalogus.md).
 - Blok 3: partijen Organisatie (commit 80302f2b), Aanbod (PvE 1–10, commit bccf55ab) en Gebruik (PvE 31–42: #17–#22, #54–#59; geen sub-issues) zijn af. Gebruik: goedgekeurd #19, #20, #54, #55, #56, #59; twijfel #18, #21, #22, #58; niet-goedgekeurd #17, #57. Nieuwe begrippen staan in [specificaties/begrippen.md](specificaties/begrippen.md), secties Aanbod en Gebruik. Er linkte geen pagina naar de ruwe issues van Gebruik.
+- Bron toegevoegd voor Referentiearchitectuur: het document [Acceptatiecriteria SWC component referentiearchitectuur](bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), status **vastgesteld** (besluit van de redacteur, 2026-12-01), met de criteria voor PvE 72–77. Het gaat boven de VNGR-issues (#68–#72, #106), die de criteria overnamen en op enkele punten afwijken (bronduiding, Conflicten). Eén todo: domeinen als filter.
 - Blok 4, proef functiegebied Organisatie: [specificaties/organisatie.md](specificaties/organisatie.md), [begrippen](specificaties/begrippen.md) en [achtergrond/issues.md](achtergrond/issues.md). Status: voorgesteld 63, 64, 66, 68, 71; baseline 65, 67, 69, 70.
 - Het Archi-model is leidend voor begrippen, objecten, gegevens en waardenlijsten; afwijkingen van het document staan in [todo.md](todo.md). Bij Aanbod en Gebruik is geen document; er kwamen geen todo's bij.
 - `tools/signalen.py` schrijft naar `.work/softwarecatalogus/2026-11-26/` (niet in Git; opnieuw draaien in een nieuwe werkplek).
@@ -35,7 +36,7 @@ Nieuw uit Gebruik:
 
 ## Volgende klus
 
-Blok 3 verder, per functionaliteitgroep een partij met een commit `add:`: **Referentiearchitectuur** (PvE 72–77, met sub-issues), daarna Toegangsbeveiliging (78–84) en de rest, met de wensen-groepen bij hun groep (ook Aanbod en gebruik wensen 11–21 en Gebruik wensen 43–46). Blok 4 voor Aanbod en Gebruik volgt na de beoordeling van de proef, in de vorm van de proef. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
+Blok 3 verder, per functionaliteitgroep een partij met een commit `add:`: **Referentiearchitectuur** (PvE 72–77, met sub-issues; het document ligt er al), daarna Toegangsbeveiliging (78–84) en de rest, met de wensen-groepen bij hun groep (ook Aanbod en gebruik wensen 11–21 en Gebruik wensen 43–46). Blok 4 voor Aanbod en Gebruik volgt na de beoordeling van de proef, in de vorm van de proef. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
 
 ## Modeladvies
 
@@ -44,5 +45,5 @@ Denkniveau hoog: elk oordeel werkt door in de specificaties. Gebruik een sterk m
 ## Startprompt blok 3 (partij Referentiearchitectuur)
 
 ```text
-Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding, Specificaties), todo.md en het plan. Volg de vorm van de bronduidingen in bronduidingen/issues/ (partijen Organisatie, Aanbod en Gebruik). Verwerk eerst wat de redacteur besliste over de punten onder "Ter beoordeling" in de handoff. Voer daarna blok 3 uit voor functionaliteitgroep Referentiearchitectuur (PvE 72–77, met sub-issues). Het Archi-model is leidend voor begrippen, objecten, gegevens en waardenlijsten; nieuwe afwijkingen van een document komen in todo.md, nieuwe termen in specificaties/begrippen.md. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit de partij met prefix add: en commit-check.
+Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding, Specificaties), todo.md en het plan. Volg de vorm van de bronduidingen in bronduidingen/issues/ (partijen Organisatie, Aanbod en Gebruik). Verwerk eerst wat de redacteur besliste over de punten onder "Ter beoordeling" in de handoff. Voer daarna blok 3 uit voor functionaliteitgroep Referentiearchitectuur (PvE 72–77, met sub-issues); het vastgestelde document bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md gaat boven de issues. Het Archi-model is leidend voor begrippen, objecten, gegevens en waardenlijsten; nieuwe afwijkingen van een document komen in todo.md, nieuwe termen in specificaties/begrippen.md. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit de partij met prefix add: en commit-check.
 ```
