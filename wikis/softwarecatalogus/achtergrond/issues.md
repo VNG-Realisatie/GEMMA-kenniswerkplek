@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-01
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in [specificaties/](../specificaties/organisatie.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md) en [Aanbod](../specificaties/aanbod.md).
 
 ## Hoe issues worden gebruikt
 
@@ -57,3 +57,62 @@ Specificaties: [Organisatie](../specificaties/organisatie.md).
 | Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
 |---|---|---|---|---|
 | [#143](../bronduidingen/issues/143.md) | 67 | Een ingelogde gemeente of samenwerking registreert een aanbieder *plaatsvervangend*, met het aanmeldformulier en automatisch aanvullen van de naam, als onderdeel van de wizards voor gebruik; geen aparte beheerfunctie (r2, r3, r5). | Alleen voorstellen van de leverancier, zonder reactie van een besluitnemer. | [67](../specificaties/organisatie.md#67-een-ontbrekende-aanbieder-registreren) blijft *bestaand*, met het conflict met het document als open vraag. |
+
+## Aanbod (PvE 1–21)
+
+Specificaties: [Aanbod](../specificaties/aanbod.md).
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#3](../bronduidingen/issues/3.md) | 1 | goedgekeurd | Criteria in [1](../specificaties/aanbod.md#1-zoeken-en-filteren-op-standaarden): de standaarden komen uit de GEMMA en verschijnen bij een referentiecomponent. |
+| [#4](../bronduidingen/issues/4.md) | 2 | goedgekeurd | Criteria in [2](../specificaties/aanbod.md#2-pakketten-registreren-en-classificeren): classificeren met referentiecomponenten (r5), versies naar hosting (r10). r10 en r12: zie hieronder. |
+| [#5](../bronduidingen/issues/5.md) | 3 | goedgekeurd | Criterium in [3](../specificaties/aanbod.md#3-contactpersoon-per-pakket): een contactpersoon mag een gebruiker zijn (r3). r7 en r16: zie hieronder. |
+| [#6](../bronduidingen/issues/6.md) | 4 | goedgekeurd | Criteria in [4](../specificaties/aanbod.md#4-ondersteunde-standaarden-en-testrapporten): standaarden via referentiecomponenten, testrapporten (r3), per standaardversie (r13). |
+| [#7](../bronduidingen/issues/7.md) | 5 | goedgekeurd | Criteria in [5](../specificaties/aanbod.md#5-licentievorm): eigen waardenlijst (r3), volgorde (r8), vijf open source licenties (r11). De voorzet in r3: zie hieronder. |
+| [#8](../bronduidingen/issues/8.md) | 6 | goedgekeurd | Criteria in [6](../specificaties/aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen): signaal en overnemen (r14). |
+| [#9](../bronduidingen/issues/9.md) | 7 | goedgekeurd | Criterium in [7](../specificaties/aanbod.md#7-on-premise-of-cloud): meerdere hostingopties (r11). r4: zie hieronder. |
+| [#10](../bronduidingen/issues/10.md) | 8 | twijfel | Achtergrond, zie hieronder. |
+| [#11](../bronduidingen/issues/11.md) | 9 | twijfel | Achtergrond, zie hieronder. |
+| [#12](../bronduidingen/issues/12.md) | 10 | goedgekeurd | Criteria in [10](../specificaties/aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder): het proces en wat de gebruik-beheerder invult (r8, r12). |
+| [#13](../bronduidingen/issues/13.md) | 11 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#14](../bronduidingen/issues/14.md) | 12 | twijfel | Achtergrond, zie hieronder. |
+| [#15](../bronduidingen/issues/15.md) | 12a | goedgekeurd | Criteria in [12a](../specificaties/aanbod.md#12a-exporteren-naar-een-spreadsheet): aanbod en gebruik (r11), alleen eigen gegevens (r6), naam en id (r13), niets wat de gebruiker niet mag zien (r16). |
+| [#16](../bronduidingen/issues/16.md) | 13 | goedgekeurd | Criteria in [12a](../specificaties/aanbod.md#12a-exporteren-naar-een-spreadsheet) en [13](../specificaties/aanbod.md#13-importeren-uit-een-spreadsheet): Excel (r3). |
+| [#38](../bronduidingen/issues/38.md) | 14 | goedgekeurd | Criteria in [14](../specificaties/aanbod.md#14-hostinglocatie-en-jurisdictie): hostinglocatie en jurisdictie in plaats van de cloudprovider (r13); wizard (r12) in [2](../specificaties/aanbod.md#2-pakketten-registreren-en-classificeren). r9 en r11: zie hieronder. |
+| [#37](../bronduidingen/issues/37.md) | 15 | twijfel | Achtergrond, zie hieronder. |
+| [#36](../bronduidingen/issues/36.md) | 16 | goedgekeurd | Criteria in [16](../specificaties/aanbod.md#16-diensten-bij-een-pakket): diensttype uit een keuzelijst (r3, r8), wizard (r9); r6 in Open vragen. r4: zie hieronder. |
+| [#35](../bronduidingen/issues/35.md) | 17 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#34](../bronduidingen/issues/34.md) | 18 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#33](../bronduidingen/issues/33.md) | 19 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#32](../bronduidingen/issues/32.md) | 20 | twijfel | Achtergrond, zie hieronder. |
+| [#31](../bronduidingen/issues/31.md) | 21 | goedgekeurd | Criteria in [21](../specificaties/aanbod.md#21-pakketten-vergelijken): eigenschappen en aantal afnemers (r3). |
+
+Issues van andere functionaliteitgroepen die hier gebruikt worden: [#54](../bronduidingen/issues/54.md) (PvE 42, goedgekeurd), r6 voor leveranciers in [6](../specificaties/aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen) en [20](../specificaties/aanbod.md#20-statistieken); [#58](../bronduidingen/issues/58.md) (PvE 38, twijfel) en [#114](../bronduidingen/issues/114.md) (PvE 72, vervallen): zie hieronder.
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#4](../bronduidingen/issues/4.md) r10, r12 | 2 | Twee ja/nee-vragen in het formulier: gehost door de leverancier, zelf te hosten door de gemeente (r10). Applicatietype, categorie, functionaliteiten en doelgroepen "op dit moment (nog) overbodig" (r10). Meerdere sectoren "voor nu buiten scope" (r12). | De hostingvragen wijken af van het Archi-model, dat leidend is voor gegevens; "(nog) overbodig" is voorzichtig; r12 is planning van de oplevering van toen. | [2](../specificaties/aanbod.md#2-pakketten-registreren-en-classificeren), Open vragen (meerdere sectoren, zelf hosten); de versieregel van r10 is wel een criterium. |
+| [#5](../bronduidingen/issues/5.md) r7, r16 | 3 | Een contactpersoon tonen met voornaam, tussenvoegsel en achternaam; alleen gebruikers van de eigen organisatie kiezen. | Opmerkingen van een besluitnemer bij een test; de tweede is een "aandachtspunt voor later". | [3](../specificaties/aanbod.md#3-contactpersoon-per-pakket), Open vragen (alleen eigen accounts). |
+| [#7](../bronduidingen/issues/7.md) r3 | 5 | Een indeling van licenties: propriëtair met EULA, maatwerk met overdracht van rechten, open source, dual licensing. | Een voorzet "waarvoor nog herkenbare namen bedacht worden"; het Archi-model kent open source en gesloten. | Niet. |
+| [#9](../bronduidingen/issues/9.md) r4 | 7 | Een keuzelijst *Hosting* met n.v.t., cloud, on-premise, Amazon, Azure, AWS en Anders. | Voorstel van de leverancier; het Archi-model scheidt het dienstverleningsmodel van de provider. | Niet; de provider hoort bij [14](../specificaties/aanbod.md#14-hostinglocatie-en-jurisdictie). |
+| [#10](../bronduidingen/issues/10.md) | 8 | Meerdere klanten tegelijk toevoegen (r11); het issue een duplicaat van #12 (r4, leverancier). | r11 is een open punt bij een test; r4 is tegengesproken in [#12](../bronduidingen/issues/12.md) r8. | Niet; PvE 8 en 10 blijven apart. |
+| [#11](../bronduidingen/issues/11.md) | 9 | Eén overzicht: het zoekscherm voor pakketten met een filter *geregistreerd door*, waarin de functioneel beheerder alle concept-pakketten wijzigt en een gebruik-beheerder alleen de eigen (r3, r10). | "dat kan mogelijk" (r3) is voorwaardelijk; r10 is een aantekening. | [9](../specificaties/aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders), Open vragen (één zoekscherm); [10](../specificaties/aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), Open vragen (wie wijzigt een concept). |
+| [#14](../bronduidingen/issues/14.md) | 12 | Filteren op diensttype, leverancier, applicaties en referentiecomponent (r3). | "Het lijkt me": een voorzichtige formulering. | [12](../specificaties/aanbod.md#12-zoeken-en-filteren-op-diensten), Open vragen (andere filters). |
+| [#32](../bronduidingen/issues/32.md) | 20 | Elf mogelijke statistieken voor gemeenten en samenwerkingen en acht voor leveranciers (r3). | Uitdrukkelijk "meerdere mogelijkheden", geen keuze. | [20](../specificaties/aanbod.md#20-statistieken), Open vragen (welke statistieken). |
+| [#37](../bronduidingen/issues/37.md) | 15 | De aanbieder geeft de hostingopties, de afnemer kiest de afgenomen optie (r3); de opties mogen via de back-end worden aangepast (r10). | "zal wel", met overleg erna; r10 gaat over de bouw. | [15](../specificaties/aanbod.md#15-waar-een-gebruikt-pakket-draait), Open vragen. |
+| [#36](../bronduidingen/issues/36.md) r4 | 16 | Een knop op de pagina van een pakket naar het formulier voor een dienst. | Voorstel van de leverancier. | Niet. |
+| [#38](../bronduidingen/issues/38.md) r9, r11 | 14 | Hosting als voorziening (r9, 2025); jurisdictie Nederland, EU en buiten EU (r11). | r9 is vervangen door het Archi-model (hosting bij de module); de waarden van r11 wijken af van het model (EU, US). | [14](../specificaties/aanbod.md#14-hostinglocatie-en-jurisdictie), Open vragen (waarden). |
+| [#58](../bronduidingen/issues/58.md) | 38 | De leverancier leest PvE 38 als het accepteren van voorgestelde gebruiken (PvE 8), een besluitnemer als snel toevoegen vanuit zoekresultaten. | Geen van beide vastgesteld. | [8](../specificaties/aanbod.md#8-afnemers-van-een-pakket-registreren), Open vragen. |
+| [#114](../bronduidingen/issues/114.md) r6, r12 | 72 | Een export bevat wat op dat moment gefilterd is (r6); "het exporteren van csv-bestanden voor eigen gebruik" (r12). | Het issue is vervallen; r6 ging over de AMEFF-export. | [12a](../specificaties/aanbod.md#12a-exporteren-naar-een-spreadsheet), Open vragen (selectie, Excel of CSV). |
+| [#144](../bronduidingen/issues/144.md) r13 | 68 | Zoekresultaten van applicaties en diensten: naam van de leverancier, korte beschrijving, de twee referentiecomponenten die gemeenten het vaakst opgaven, het aantal gemeenten, iconen. | Een voorstel van een besluitnemer dat openstaat voor aanvullingen. | Niet in [1](../specificaties/aanbod.md#1-zoeken-en-filteren-op-standaarden). |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#13](../bronduidingen/issues/13.md) | 11 | Tests van de leverancier; de prioriteit was voor VNG laag (r2). | Een mededeling over planning, geen besluit over de inhoud. | [11](../specificaties/aanbod.md#11-advies-met-ai) blijft *bestaand*. |
+| [#33](../bronduidingen/issues/33.md) | 19 | Een tabel voor diensten, en de vraag welke opties er zijn voor een prijsmodel (r4). | Alleen de leverancier reageert. | [16](../specificaties/aanbod.md#16-diensten-bij-een-pakket), Open vragen (gegevens van een dienst). |
+| [#34](../bronduidingen/issues/34.md) | 18 | Alleen wie het product gebruikt, mag een beoordeling geven (r2). | Voorstel van de leverancier. | [18](../specificaties/aanbod.md#18-dienstverleners-beoordelen), Open vragen. |
+| [#35](../bronduidingen/issues/35.md) | 17 | De eis is gedekt doordat een gebruik naar een aanbod verwijst (r2). | Een vraag van de leverancier. | [17](../specificaties/aanbod.md#17-afgenomen-diensten-registreren): het informatiemodel kent een gebruik van een dienst. |
