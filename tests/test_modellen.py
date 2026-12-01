@@ -15,6 +15,42 @@ AMEFF = """<?xml version="1.0" encoding="UTF-8"?>
 </model>
 """
 
+MIM = """<?xml version="1.0" encoding="UTF-8"?>
+<Informatiemodel xmlns="http://www.geostandaarden.nl/mim/informatiemodel/v1" xmlns:ref="http://www.geostandaarden.nl/mim-ref/informatiemodel/v1"
+  xmlns:ext="http://www.geostandaarden.nl/mim-ext/informatiemodel/v1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:html="http://www.w3.org/1999/xhtml">
+  <naam>Testmodel</naam>
+  <informatiemodeltype>Conceptueel</informatiemodeltype>
+  <packages>
+    <Domein id="d-org">
+      <naam>Organisatie</naam>
+      <objecttypen>
+        <Objecttype id="ot-org">
+          <naam>Organisatie</naam>
+          <herkomst />
+          <definitie><html:body><html:p>Een organisatie</html:p><html:p>die gedrag vertoont.</html:p></html:body></definitie>
+          <attribuutsoorten>
+            <Attribuutsoort>
+              <naam>kvk-nummer</naam>
+              <type><ref:InterfaceRef xlink:href="#if-string">CharacterString</ref:InterfaceRef></type>
+              <identificerend>true</identificerend>
+              <ext:kenmerken><ext:kenmerk naam="positie">100</ext:kenmerk></ext:kenmerken>
+            </Attribuutsoort>
+          </attribuutsoorten>
+          <relatiesoorten>
+            <RelatiesoortRelatiesoortLeidend>
+              <naam>heeft</naam>
+              <doel><ref:ObjecttypeRef xlink:href="#ot-type">Organisatietype</ref:ObjecttypeRef></doel>
+              <kardinaliteit>1</kardinaliteit>
+            </RelatiesoortRelatiesoortLeidend>
+          </relatiesoorten>
+        </Objecttype>
+        <Objecttype id="ot-type"><naam>Organisatietype</naam></Objecttype>
+      </objecttypen>
+    </Domein>
+  </packages>
+</Informatiemodel>
+"""
+
 XMI_ZONDER_INHOUD = '<?xml version="1.0"?><xmi:XMI xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1"/>'
 
 
@@ -47,8 +83,29 @@ def test_herken_de_vorm_van_een_bestand(tmp_path):
     xmi = tmp_path / "d.xml"
     xmi.write_text(XMI_ZONDER_INHOUD, encoding="utf-8")
     assert modellen.herken(xmi) == "xmi"
+    mim = tmp_path / "g.xml"
+    mim.write_text(MIM, encoding="utf-8")
+    assert modellen.herken(mim) == "mim"
     (tmp_path / "e.xml").write_text("<ander/>", encoding="utf-8")
     assert modellen.herken(tmp_path / "e.xml") is None
+
+
+def test_een_mim_model_wordt_elementen_en_relaties_met_verwijzingen(tmp_path):
+    pad = tmp_path / "model.xml"
+    pad.write_text(MIM, encoding="utf-8")
+    vorm, data = modellen.converteer(pad)
+    assert vorm == "mim"
+    assert data["model"] == {"naam": "Testmodel", "informatiemodeltype": "Conceptueel"}
+    org = data["elementen"]["ot-org"]
+    assert org["package"] == "Organisatie" and org["package_soort"] == "Domein"
+    assert org["definitie"] == "Een organisatie\n\ndie gedrag vertoont."
+    assert "herkomst" not in org and "relatiesoorten" not in org
+    assert org["attribuutsoorten"] == [{"mim_type": "Attribuutsoort", "naam": "kvk-nummer", "identificerend": "true",
+                                       "type": {"id": "if-string", "naam": "CharacterString"},
+                                       "kenmerken": {"positie": "100"}}]
+    assert data["relaties"] == {"ot-org/relatiesoort-1": {
+        "mim_type": "RelatiesoortRelatiesoortLeidend", "id": "ot-org/relatiesoort-1", "naam": "heeft", "kardinaliteit": "1",
+        "bron": "ot-org", "bron_naam": "Organisatie", "doel": "ot-type", "doel_naam": "Organisatietype"}}
 
 
 def test_een_lijst_wordt_per_werkblad_met_niet_lege_cellen_omgezet(tmp_path):

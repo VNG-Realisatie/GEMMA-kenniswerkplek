@@ -10,7 +10,7 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from . import archimate, lijst, xmi
+from . import archimate, lijst, mim, xmi
 from .. import hashing
 
 TOOL = "llmwiki.modellen"
@@ -18,7 +18,7 @@ XMI_NS = "http://schema.omg.org/spec/XMI/2.1"
 
 
 def herken(pad: Path) -> str | None:
-    """De vorm van een modelbestand: `archimate`, `xmi` of `lijst`; None als het geen model of lijst is (dan is het een
+    """De vorm van een modelbestand: `archimate`, `xmi`, `mim` of `lijst`; None als het geen model of lijst is (dan is het een
     document voor `sources/raw/`)."""
     suffix = Path(pad).suffix.lower()
     if suffix == ".archimate":
@@ -34,6 +34,8 @@ def herken(pad: Path) -> str | None:
             return "archimate"
         if root_tag == f"{{{XMI_NS}}}XMI":
             return "xmi"
+        if root_tag == mim.ROOT_TAG:
+            return "mim"
     return None
 
 
@@ -44,9 +46,11 @@ def converteer(pad: Path, vorm: str | None = None) -> tuple[str, dict]:
         return vorm, archimate.parse(pad)
     if vorm == "xmi":
         return vorm, xmi.parse_xmi(pad)
+    if vorm == "mim":
+        return vorm, mim.parse_mim(pad)
     if vorm == "lijst":
         return vorm, lijst.parse_csv(pad) if Path(pad).suffix.lower() == ".csv" else lijst.parse_xlsx(pad)
-    raise ValueError(f"{pad}: geen herkend model of lijst (archimate, xmi, xlsx of csv)")
+    raise ValueError(f"{pad}: geen herkend model of lijst (archimate, xmi, mim, xlsx of csv)")
 
 
 def _inhoud(data: dict) -> str:
