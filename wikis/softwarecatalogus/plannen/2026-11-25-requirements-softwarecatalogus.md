@@ -1,10 +1,10 @@
-# Plan: goedgekeurde specificaties uit GitHub voor de vernieuwing van de Softwarecatalogus
+# Plan: requirements voor de vernieuwing van de Softwarecatalogus
 
 ## Context
 
 VNG vernieuwt de Softwarecatalogus, en het programma van eisen (PvE) moet daarvoor worden bijgewerkt en aangevuld. De GitHub-omgeving `VNG-Realisatie/Softwarecatalogus` bevat het PvE (`docs/aanbesteding/Bijlage 1.2 - Programma van eisen.xlsx`, genummerde eisen met functionaliteitgroep, rol, prioriteit Eis of Wens en een user story) en 441 issues. Project 17 *Realisatie softwarecatalogus* koppelt issues aan eisen via het veld `PvE` en houdt per issue een status bij (Refinement, Todo, In Progress, Review, Accepted). Een label of een gesloten issue bewijst geen goedkeuring.
 
-Doel: per functiegebied een pagina met aantoonbaar goedgekeurde specificaties, gemapt op het PvE, plus overzichten van twijfelgevallen en niet-goedgekeurde voorstellen.
+Doel (bijgesteld 2026-12-01): het PvE uitwerken tot een volledige, bouwbare set requirements, per functiegebied een pagina gemapt op het PvE, op basis van meerdere bronnen: het PvE (baseline), uitwerkingsdocumenten van product owner en architect (concept) en de GitHub-issues (historisch). Conflicten tussen bronnen en ontbrekende punten worden zichtbaar gemaakt. De redacteur verzamelt meer bronnen; ze worden opgenomen zodra ze binnenkomen. Het oorspronkelijke doel was alleen de aantoonbaar goedgekeurde specificaties uit GitHub.
 
 ## Besluiten van de redacteur
 
@@ -18,6 +18,9 @@ Doel: per functiegebied een pagina met aantoonbaar goedgekeurde specificaties, g
 - De rubriek (2026-11-26): besluitnemers zijn Makkmetp en markbacker; `Accepted` telt alleen als een besluitnemer de status zette; een nieuwe categorie *vervallen*; een PvE-eis zonder goedgekeurd issue blijft als *bestaand* op de specificatiepagina. Uitgewerkt in de AGENTS.md van de wiki, sectie Goedkeuring.
 - De momentopname 2026-11-26 is opnieuw opgehaald met de statusgeschiedenis van project 17 (2026-11-26); er verwees nog geen bronduiding naar.
 - Specificaties volgen de ID's van het PvE (2026-11-25).
+- Doel verbreed naar een bouwbare set requirements uit meerdere bronnen (2026-12-01). Bronstatussen *baseline* (PvE), *concept*/*vastgesteld* (documenten) en *historisch* (issues), rangorde document boven issue, conflicten en open vragen per specificatie: zie de AGENTS.md van de wiki, sectie Bronnen wegen.
+- Uitwerkingsdocumenten komen in `bronnen/documenten/<naam>-<versie>/`; het eerste is *Registratie van organisaties* 0.1 (PvE 63 en 66), opgesteld door product owner en architect, status concept; het mag in de openbare repository (2026-12-01).
+- Geen lint-uitzondering voor `bronnen/documenten/` voor nu (2026-12-01).
 
 ## Opzet
 
@@ -29,9 +32,12 @@ wikis/softwarecatalogus/
 │   ├── ophalen.py       momentopname via gh (blok 1, klaar)
 │   ├── signalen.py      signalen per issue → werkbestand; geen oordeel (blok 2)
 │   └── dekking.py       elk issue één categorie, elke goedgekeurde eis in een spec, links heel (blok 5)
-├── bronnen/github/<datum>/   pve/, issues/<nr>.md, prs/, issues.json, prs.json, manifest.json
+├── bronnen/
+│   ├── github/<datum>/            pve/, issues/<nr>.md, prs/, issues.json, prs.json, manifest.json
+│   └── documenten/<naam>-<versie>/  export van het document, manifest.json
 ├── bronduidingen/
-│   └── issues/<nr>.md   categorie, onderbouwing met citaten, PvE-ID('s)
+│   ├── issues/<nr>.md               categorie, onderbouwing met citaten, PvE-ID('s)
+│   └── documenten/<naam>-<versie>.md  per PvE-eis wat het document vastlegt, verhouding tot de issues, open punten
 └── specificaties/
     ├── <functiegebied>.md
     ├── twijfelgevallen.md
@@ -46,8 +52,8 @@ De vorm van een specificatie en de goedkeuringsrubriek staan in de AGENTS.md van
 |---|---|---|---|
 | 1 | Wiki inrichten, `tools/ophalen.py`, momentopname `2026-11-26` (PvE, project 17), lint en tests groen, commit | middel; Sonnet | klaar |
 | 2 | `signalen.py`: per issue PvE-nummer, projectstatus, wie welk label zette, wie reageerde (rol op GitHub), gesloten met PR of zonder, sleutelwoorden van besluiten; dekking van de 108 eisen. Besluitnemers afleiden en voorleggen; de rubriek toetsen op ±10 issues | hoog; Opus | klaar |
-| 3 | De 128 issues beoordelen en per issue een bronduiding schrijven, met het PvE-ID; partijen per functionaliteitgroep | hoog; Opus | navragen bij twijfel; commit `add:` per partij |
-| 4 | Per functiegebied de specificaties met acceptatiecriteria, uitgaande van de PvE-tekst; twijfelgevallen en niet-goedgekeurd; bestanden die de redacteur aanwijst | hoog; Opus | beoordeelt per functiegebied via `git diff` |
+| 3 | De 128 issues beoordelen en per issue een bronduiding schrijven, met het PvE-ID; partijen per functionaliteitgroep. Elk nieuw document krijgt een bronduiding zodra het binnenkomt, te beginnen met *Registratie van organisaties* 0.1 | hoog; Opus | navragen bij twijfel; commit `add:` per partij |
+| 4 | Per functiegebied de specificaties met status, acceptatiecriteria, conflicten en open vragen: PvE als baseline, daarop de documenten, aangevuld met de issues; twijfelgevallen en niet-goedgekeurd. Eerste proef: functiegebied *Organisatie*, waarvoor al een document ligt | hoog; Opus | beoordeelt per functiegebied via `git diff` |
 | 5 | `dekking.py`, `llmwiki validate --schema page` op alle pagina's, `llmwiki lint`, `commit-check`; eindadvies | middel; Sonnet | eindreview |
 
 Na elk blok wordt `handoff.md` bijgewerkt.
@@ -83,5 +89,5 @@ Proef (r = reactienummer in `issues/<nr>.md`):
 
 - `llmwiki workspace-check`, `lint` en de tests zijn groen; `validate --schema page` is foutloos op `specificaties/` en `bronduidingen/`.
 - `manifest.json` noemt de commit van `documentation`, project 17 en 128 issues; elk issue heeft een bestand.
-- `dekking.py`: elk issue heeft precies één categorie. Elk goedgekeurd issue staat in een specificatie. Elke specificatie heeft een bronlink en per aspect van de omschrijving een criterium. Elk **[bron]**-criterium linkt naar een bronduiding die het citaat bevat.
+- `dekking.py`: elk issue heeft precies één categorie; elk document heeft een bronduiding; elke specificatie heeft een status. Elk goedgekeurd issue staat in een specificatie. Elke specificatie heeft een bronlink en per aspect van de omschrijving een criterium. Elk **[bron]**-criterium linkt naar een bronduiding die het citaat bevat.
 - Steekproef door de redacteur: 10 goedgekeurde specificaties en 10 twijfelgevallen tegen GitHub nagelopen.

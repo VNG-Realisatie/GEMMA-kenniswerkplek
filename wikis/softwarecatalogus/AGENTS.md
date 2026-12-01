@@ -1,23 +1,40 @@
 # softwarecatalogus-wiki (knowledge-base)
 
-Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al in de Context staan: lees dat bestand voordat je iets wijzigt. Het lopende werk staat in [plannen/2026-11-25-specificaties-uit-github.md](plannen/2026-11-25-specificaties-uit-github.md), de overdracht in [handoff.md](handoff.md).
+Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al in de Context staan: lees dat bestand voordat je iets wijzigt. Het lopende werk staat in [plannen/2026-11-25-requirements-softwarecatalogus.md](plannen/2026-11-25-requirements-softwarecatalogus.md), de overdracht in [handoff.md](handoff.md).
 
 ## Domein
 
-- De vernieuwing van de Softwarecatalogus van VNG. De wiki leidt uit de GitHub-omgeving `VNG-Realisatie/Softwarecatalogus` de aantoonbaar goedgekeurde specificaties af, om het programma van eisen (PvE, Bijlage 1.2 van de aanbesteding) te actualiseren en aan te vullen.
-- Doelgroep: de opdrachtgever en de inkopers van de vernieuwing. Een specificatie moet zonder de GitHub-discussie te begrijpen en objectief toetsbaar zijn.
+- De vernieuwing van de Softwarecatalogus van VNG. De wiki werkt het programma van eisen (PvE, Bijlage 1.2 van de aanbesteding) uit tot een volledige, bouwbare set requirements, op basis van bronnen die de redacteur verzamelt: uitwerkingen, aanvullingen en de GitHub-omgeving `VNG-Realisatie/Softwarecatalogus`. Er volgen meer bronnen (besluit van de redacteur, 2026-12-01).
+- De wiki maakt zichtbaar waar bronnen elkaar tegenspreken en wat nog ontbreekt.
+- Doelgroep: de opdrachtgever, de inkopers en de bouwers van de vernieuwing. Een specificatie moet zonder de bronnen te begrijpen en objectief toetsbaar zijn.
 - Taal: Nederlands; namen uit het PvE (rollen, functionaliteitgroepen) letterlijk.
 
 ## Bronnen
 
-- **In de wiki** — Op verzoek van de redacteur staan de bronnen in deze wiki, niet in de gedeelde `sources/`: ze zijn alleen voor deze wiki. Laag 1 is een momentopname `bronnen/github/<datum>/`, gemaakt met `tools/ophalen.py`: het PvE (xlsx met Markdown-omzetting), de geselecteerde issues met hun projectvelden en statusgeschiedenis (wie welke status zette) en de gekoppelde PR's (`manifest.json` zegt welke commit en wat er is opgehaald). Een momentopname wordt nooit gewijzigd; een nieuwe stand is een nieuwe datummap. `llmwiki source add` en `sources/index/` worden niet gebruikt; pagina's hebben daarom geen `bronnen:`-veld.
-- **Keten** — Specificatie → bronduiding (`bronduidingen/issues/<nr>.md`) → bestand in de momentopname → GitHub-URL. Een verwijzing op een specificatiepagina is altijd een relatieve link naar een bronduiding.
+- **In de wiki** — Op verzoek van de redacteur staan de bronnen in deze wiki, niet in de gedeelde `sources/`: ze zijn alleen voor deze wiki. `llmwiki source add` en `sources/index/` worden niet gebruikt; pagina's hebben daarom geen `bronnen:`-veld. Een momentopname wordt nooit gewijzigd; een nieuwe stand is een nieuwe map.
+- **Documenten** — Een uitwerkingsdocument staat in `bronnen/documenten/<naam>-<versie>/`: het bestand zoals de redacteur het aanlevert (Markdown-export van een Word-document) en een `manifest.json` met titel, versie, status (zie Bronnen wegen), opstellers, vindplaats, datum van ontvangst en de PvE-ID's die het document noemt. Een nieuwe versie is een nieuwe map; de bronduidingen gaan dan over naar de nieuwe versie. De bronduiding van een document (`bronduidingen/documenten/<naam>-<versie>.md`) zegt per PvE-eis wat het document vastlegt (met de sectie), wat het toevoegt aan het PvE, hoe het zich verhoudt tot de issues over dezelfde eisen (bevestigt, wijkt af, voegt toe) en welke punten het zelf openlaat.
+- **GitHub** — Een momentopname `bronnen/github/<datum>/`, gemaakt met `tools/ophalen.py`: het PvE (xlsx met Markdown-omzetting), de geselecteerde issues met hun projectvelden en statusgeschiedenis (wie welke status zette) en de gekoppelde PR's (`manifest.json` zegt welke commit en wat er is opgehaald).
+- **Keten** — Specificatie → bronduiding (`bronduidingen/issues/<nr>.md` of `bronduidingen/documenten/<naam>-<versie>.md`) → bestand in de momentopname → vindplaats (GitHub- of SharePoint-URL). Een verwijzing op een specificatiepagina is altijd een relatieve link naar een bronduiding.
 - **Selectie** — De issues met een PvE-nummer (veld `PvE`) in project 17 *Realisatie softwarecatalogus*, Eis en Wens, plus hun sub-issues (besluit van de redacteur, 2026-11-26). Het veld `PvE` koppelt een issue aan een eis. Een ander issue komt alleen in beeld als een geselecteerd issue ernaar verwijst, en dan als context, niet als zelfstandige bron.
 - **Repository-inhoud** — Veel inhoud van de repository (docs, website) is achterhaald en wordt genegeerd. Alleen bestanden die de redacteur aanwijst, worden opgehaald (`tools/ophalen.py` uitbreiden) en gebruikt.
 
-## Goedkeuring
+## Bronnen wegen
 
-Besluiten van de redacteur, 2026-11-26; de proef staat in het plan, sectie Blok 2.
+Besluiten van de redacteur, 2026-12-01. Elke bron heeft een status; de status zegt hoe de bron telt.
+
+| Bron | Status | Hoe hij telt |
+|---|---|---|
+| PvE | **baseline** | Vastgesteld aanbestedingsdocument; wijzigt nooit, maar is niet volledig. Elke specificatie gaat ervan uit, en de PvE-tekst blijft zichtbaar, ook als een andere bron hem wijzigt of aanvult. |
+| Uitwerkingsdocument van product owner en architect | **concept** (later **vastgesteld**) | Voortschrijdend inzicht bovenop het PvE. Wordt volledig overgenomen, maar kan nog wijzigen. De nieuwste versie geldt. |
+| GitHub-issues | **historisch** | Gezichtspunten, ideeën en eerdere besluiten uit het vorige traject. Ze vullen aan waar een document zwijgt, maar gaan niet boven een document. |
+
+**Rangorde bij tegenspraak** — Een document gaat boven een issue; een besluit in een issue (*goedgekeurd*, *vervallen*) gaat boven een ander issue. Elke tegenspraak, ook een die de rangorde oplost, komt in de sectie *Conflicten* van de specificatie, met beide bronnen. Een eis die geen bron uitwerkt of een vraag die een bron openlaat, komt in *Open vragen*.
+
+**Status van een specificatie** — *baseline*: alleen het PvE; *voorgesteld*: een concept-document of een issue bepaalt de inhoud; *vastgesteld*: een vastgesteld document bepaalt de inhoud. Deze namen volgen het gangbare gebruik in requirementsbeheer (baseline, proposed, approved).
+
+## Issues beoordelen
+
+Besluiten van de redacteur, 2026-11-26; de proef staat in het plan, sectie Blok 2. De categorie zegt hoe sterk een issue als historische bron is.
 
 **Scope** — Alleen de inhoud telt: functionele en niet-functionele eisen, uitwerkingen van PvE-eisen, toegevoegde eisen en acceptatiecriteria. Wat over de realisatie gaat, valt buiten scope: bugs, testbevindingen (ook als ze verwacht gedrag beschrijven), deploys, testomgevingen, technische keuzes van de leverancier en ontwikkelaarsverhalen. De gerealiseerde software wordt niet hergebruikt; de herstart realiseert opnieuw, op een andere stack.
 
@@ -27,17 +44,17 @@ Besluiten van de redacteur, 2026-11-26; de proef staat in het plan, sectie Blok 
 
 Per issue één categorie, met citaten als onderbouwing:
 
-- **goedgekeurd** — een besluitnemer stelt in een reactie of in een issue dat hij schreef de inhoud vast: een besluit, een akkoord of een uitwerking van de gewenste werking, zonder latere tegenspraak van een besluitnemer. De specificatie neemt alleen over wat de besluitnemer vaststelde; andere voorstellen uit hetzelfde issue gaan naar de twijfelgevallen.
+- **goedgekeurd** — een besluitnemer stelt in een reactie of in een issue dat hij schreef de inhoud vast: een besluit, een akkoord of een uitwerking van de gewenste werking, zonder latere tegenspraak van een besluitnemer. De specificatie neemt over wat de besluitnemer vaststelde, voor zover een document het niet anders regelt; andere voorstellen uit hetzelfde issue gaan naar de twijfelgevallen.
 - **vervallen** — een besluitnemer besluit dat de eis niet nodig is of opgaat in een ander issue. De specificatiepagina noemt de eis als vervallen, met het besluit als bron.
 - **twijfel** — er is inhoud (een uitwerking, een voorbeeld, een voorstel), maar de besluitnemer stelde die niet vast, of signalen spreken elkaar tegen.
 - **niet-goedgekeurd** — een vraag, een discussie of een voorstel zonder besluit van een besluitnemer; `wontfix`, `duplicate`, `invalid`, *not planned*, `Buiten scope oplevering`.
 - **geen-specificatie** — het issue gaat alleen over de realisatie (zie Scope) en voegt niets toe aan de eis.
 
-Een PvE-eis waarvan het issue niet *goedgekeurd* of *vervallen* is, blijft als *bestaand* op de specificatiepagina, met de tekst uit het PvE: het PvE is een vastgesteld aanbestedingsdocument.
+Een PvE-eis die geen document uitwerkt en waarvan het issue niet *goedgekeurd* of *vervallen* is, blijft als *bestaand* op de specificatiepagina, met de tekst uit het PvE en status *baseline*.
 
 ## Specificaties
 
-Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naar de functionaliteitgroepen van het PvE. Elke specificatie heeft: ID (het PvE-ID; een nieuwe eis, bijvoorbeeld uit een sub-issue, krijgt een ID gemarkeerd als *nieuw*), titel, omschrijving, type (functioneel of niet-functioneel, met subtype), prioriteit (Eis of Wens, uit het PvE), herkomst (*bestaand*: zoals in het PvE; *gewijzigd*; *aanvullend*; *vervallen*), onderbouwing van de goedkeuring, bronnen (links naar bronduidingen) en acceptatiecriteria. Elk criterium is **[bron]**, met een link naar de bronduiding met het citaat, of **[afgeleid]**, met de redenering. Verzin geen functionaliteit en geen besluiten: wat niet in een bron staat, komt in een open vraag. Daarnaast komen er `specificaties/twijfelgevallen.md` en `specificaties/niet-goedgekeurd.md`.
+Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naar de functionaliteitgroepen van het PvE. Elke specificatie heeft: ID (het PvE-ID; een nieuwe eis, bijvoorbeeld uit een sub-issue, krijgt een ID gemarkeerd als *nieuw*), titel, omschrijving, type (functioneel of niet-functioneel, met subtype), prioriteit (Eis of Wens, uit het PvE), herkomst (*bestaand*: zoals in het PvE; *gewijzigd*; *aanvullend*; *vervallen*), status (zie Bronnen wegen), onderbouwing, bronnen (links naar bronduidingen), acceptatiecriteria, conflicten en open vragen. Elk criterium is **[bron]**, met een link naar de bronduiding met het citaat, of **[afgeleid]**, met de redenering. Verzin geen functionaliteit en geen besluiten: wat niet in een bron staat, komt in een open vraag. Acceptatiecriteria uit een document worden letterlijk overgenomen, als **[bron]**. Daarnaast komen er `specificaties/twijfelgevallen.md` en `specificaties/niet-goedgekeurd.md`.
 
 ## Standaard Workflow
 
