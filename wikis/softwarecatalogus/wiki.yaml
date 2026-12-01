@@ -7,7 +7,9 @@ sources:
   exclude_tags: []
 
 page_types:
-  specificaties:                     # per functiegebied de goedgekeurde specificaties, plus twijfelgevallen en niet-goedgekeurd
+  specificaties:                     # per functiegebied de specificaties, plus de begrippen
     dir: specificaties
+  achtergrond:                       # issues die geen specificatie bepalen, en hoe issues als achtergrond worden gebruikt
+    dir: achtergrond
   bronduiding:                       # wat een issue of docs-pagina betekent voor het PvE
     dir: bronduidingen

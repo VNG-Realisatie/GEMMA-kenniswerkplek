@@ -21,55 +21,16 @@ Specificaties voor functionaliteitgroep *Organisatie* van het PvE (eisen 63–71
 
 ## Proces
 
-Wie wat doet bij het aanmelden, beoordelen, activeren (en daarmee publiceren), opvoeren, samenvoegen en raadplegen van organisaties, met de PvE-eis bij elke stap. Een stippellijn is een stap die nog open is (een open vraag of een open conflict).
+Swimlane van het proces rond een organisatie: elke rij is een actor, de kolommen zijn de stappen in volgorde, en een cel zegt wat die actor in die stap doet, met de PvE-eis. Een lege cel (—) betekent dat de actor in die stap niets doet. *Open* is een stap die een bron openlaat of waarover een conflict open is. De termen staan in [Begrippen](begrippen.md).
 
-```mermaid
-flowchart TB
-    subgraph AM["Aanmelder, later aanbod-beheerder · aanbieder"]
-        direction LR
-        A1["Zoekt of de organisatie al bestaat · 63"] --> A2["Vult registratieformulier in · Concept · 63"]
-        A2 --> A3["Dient in · Ter beoordeling · 63"]
-        A4["Vult ontbrekende gegevens aan · 64"]
-        A5["Deelt aanvullende informatie · 71<br/>Koppelt contactpersonen aan pakketten · 70"]
-    end
-    subgraph GB["Gebruik-beheerder · afnemer"]
-        direction LR
-        G1["Registreert ontbrekende aanbieder · 67"]
-    end
-    subgraph FB["Functioneel beheerder · VNG"]
-        direction LR
-        F1["Overzicht Ter beoordeling · 64"] --> F2{"Beoordeelt gegevens,<br/>type en dubbelen · 64"}
-        F3["Activeert · Actief · 64"]
-        F4["Wijzigt of voegt samen · 64, 65"]
-        F5["Wijst af"]
-        F6["Voert gemeente of samenwerking op,<br/>met accounts · 66"]
-        F7["Voegt samen na herindeling<br/>of overname · 65"]
-    end
-    subgraph SC["Softwarecatalogus"]
-        direction LR
-        S1["Herinnert bij ontbrekende gegevens;<br/>na termijn Inactief · 64"]
-        S2["Publiceert: alleen Actief is<br/>zichtbaar en vindbaar · 64"]
-    end
-    subgraph RA["Raadplegers"]
-        direction LR
-        R1["Overzicht aanbieders · alle gebruikers · 68"]
-        R2["Overzicht afnemers · gebruik-raadpleger · 69"]
-    end
-    A3 --> F1
-    F2 -->|goedgekeurd| F3
-    F2 -->|dubbel| F4
-    F2 -.->|afgekeurd| F5
-    G1 -.->|open conflict| F1
-    F3 --> S2
-    F3 -.->|gegevens ontbreken| S1
-    S1 -.-> A4
-    F4 --> S2
-    F6 --> S2
-    F7 --> S2
-    S2 --> R1
-    S2 --> R2
-    S2 --> A5
-```
+| Actor | 1. Controleren | 2. Registreren | 3. Indienen | 4. Beoordelen | 5. Activeren en publiceren | 6. Bijhouden | 7. Raadplegen | 8. Samenvoegen of beëindigen |
+|---|---|---|---|---|---|---|---|---|
+| **Aanmelder**, na activering aanbod-beheerder (aanbieder) | Zoekt of de organisatie al bestaat; zo ja, geen nieuwe registratie (63) | Vult het registratieformulier in als Leverancier of Community; bewaart als Concept of verwijdert (63) | Dient in met de verplichte gegevens (63, 64) | — | Ontvangt bevestiging en inloggegevens (63) | Vult ontbrekende gegevens aan (64); deelt aanvullende informatie (71); koppelt contactpersonen aan pakketten (70) | — | — |
+| **Gebruik-beheerder** (afnemer) | — | Registreert een ontbrekende aanbieder (67, *open*: conflict met het document) | — | — | — | — | — | — |
+| **Functioneel beheerder** (VNG) | Controleert of de gemeente of samenwerking al bestaat (66) | Voert een organisatie van elk type op, met deelname en accounts; gemeenten en samenwerkingen alleen hier (66) | — | Bekijkt het overzicht Ter beoordeling; controleert gegevens, type en dubbelen; wijzigt of voegt samen (64); wijst af (*open*) | Activeert: Actief (64, 66) | Voegt deelname als aanbieder toe aan een gemeente of samenwerking (66) | — | Voegt samen na herindeling of overname (65); zet Inactief (64, *open*: wie) |
+| **Softwarecatalogus** | — | Weigert Gemeente en Samenwerking bij zelfregistratie, ook bij verwerking (63) | Zet de status op Ter beoordeling (63, 64) | Toont Concept en Ter beoordeling niet aan bezoekers (64) | Maakt de organisatie zichtbaar en vindbaar (64) | Herinnert bij ontbrekende gegevens; na de termijn Inactief (64, *open*: termijn) | — | — |
+| **Bezoeker** | — | — | — | — | — | — | Raadpleegt het overzicht van aanbieders (68) en de organisatiepagina (71) | — |
+| **Gebruik-raadpleger** (gemeente, samenwerking) | — | — | — | — | — | — | Raadpleegt het overzicht van afnemers (69) | — |
 
 ## Bronnen
 
@@ -91,7 +52,7 @@ Lezen: de tabel van een eis begint met de PvE-tekst (baseline), daarna de omschr
 | [70](#70-contactpersonen-per-pakket) | Contactpersonen per pakket | Registreren extra organisatieinformatie | bestaand | baseline |
 | [71](#71-aanvullende-informatie-over-de-organisatie) | Aanvullende informatie over de organisatie | Registreren extra organisatieinformatie | gewijzigd | voorgesteld |
 
-Issues van deze functionaliteitgroep die geen specificatie bepalen: [twijfelgevallen](twijfelgevallen.md) (#73, #74, #140, #141, #142 en delen van #66 en #144) en [niet-goedgekeurd](niet-goedgekeurd.md) (#143).
+Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Beheren organisaties
 
@@ -257,7 +218,7 @@ Issues van deze functionaliteitgroep die geen specificatie bepalen: [twijfelgeva
 - **Stap 7 en §8.** Als indienen alleen kan met alle verplichte gegevens (§8), welke gegevens ontbreken dan nog bij goedkeuring? En hoe lang is de "x-periode"? *Voorstel:* stap 7 alleen laten gelden voor de aanvullende vragen per type, of schrappen; de termijn invullen.
 - **Afwijzen.** Het document beschrijft goedkeuren, niet afwijzen. *Voorstel:* een afgewezen aanmelding gaat terug naar Concept, met een toelichting aan de aanmelder, of wordt verwijderd.
 - **Statusovergangen.** Geen bron zegt wie welke overgang maakt. *Voorstel:* Concept → Ter beoordeling (aanmelder); Ter beoordeling → Actief of terug naar Concept (functioneel beheerder); Actief ↔ Inactief (functioneel beheerder, of automatisch volgens stap 7); Concept → verwijderd (wie?).
-- **Acties per status.** [#140](../bronduidingen/issues/140.md) r4 stelt voor: bij Concept alleen Activeren en Verwijderen, bij Actief Deactiveren, met een bevestigingsvraag (r5). Niet vastgesteld; zie [twijfelgevallen](twijfelgevallen.md).
+- **Acties per status.** [#140](../bronduidingen/issues/140.md) r4 stelt voor: bij Concept alleen Activeren en Verwijderen, bij Actief Deactiveren, met een bevestigingsvraag (r5). Niet vastgesteld; zie [Issues als achtergrond](../achtergrond/issues.md).
 - **Zichtbaarheid van een inactieve organisatie.** [#140](../bronduidingen/issues/140.md) r5 vraagt of een gedeactiveerde organisatie nog gepubliceerd kan zijn en vindt "logischer dat deze ook direct niet meer gepubliceerd is"; dat is een vraag, geen besluit. *Voorstel:* een inactieve organisatie is niet openbaar zichtbaar, haar aanbod en gebruik blijven bewaard. Open: zien gemeenten haar nog in hun eigen landschap?
 - **Wat de aanmelder ziet.** Ziet en bewerkt de aanmelder zijn eigen registratie zolang die Concept of Ter beoordeling is ([#447](../bronduidingen/issues/447.md), [#139](../bronduidingen/issues/139.md) r5)?
 - **Door een gemeente geregistreerde aanbieder.** Is die zichtbaar voor andere gemeenten vóór beoordeling? Zie [67](#67-een-ontbrekende-aanbieder-registreren).
@@ -289,7 +250,7 @@ Geen.
 
 **Open vragen**
 
-- **Werking.** [#141](../bronduidingen/issues/141.md) r3: de functioneel beheerder wil het zelf doen, "met zo min mogelijk handelingen"; r4 (leverancier) stelt kiezen per veld, alle relaties overzetten en de oude organisatie verwijderen voor. Niet vastgesteld; zie [twijfelgevallen](twijfelgevallen.md).
+- **Werking.** [#141](../bronduidingen/issues/141.md) r3: de functioneel beheerder wil het zelf doen, "met zo min mogelijk handelingen"; r4 (leverancier) stelt kiezen per veld, alle relaties overzetten en de oude organisatie verwijderen voor. Niet vastgesteld; zie [Issues als achtergrond](../achtergrond/issues.md).
 - **Welke relaties.** "Al hun relaties" omvat aanbod en gebruik, maar ook koppelingen, diensten, contactpersonen, accounts en deelname aan samenwerkingen. Gaan ze allemaal over?
 - **De oude organisatie.** Verwijderen (r4) of Inactief ([64](#64-aanmeldingen-beoordelen-en-activeren))? Volgens §8 betekent Inactief niet dat de organisatie is opgeheven. *Voorstel:* de oude organisatie verdwijnt, met een verwijzing naar de nieuwe, en het samenvoegen wordt vastgelegd (welke organisaties, wanneer, door wie).
 - **Gebruikers en aanspreekpunt** van de oude organisatie: wat gebeurt er met hun accounts?
@@ -373,7 +334,7 @@ Geen.
 | Status | voorgesteld |
 | Bronnen | [#144](../bronduidingen/issues/144.md) (goedgekeurd); [Registratie van organisaties 0.1](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3 |
 
-**Onderbouwing** — [#144](../bronduidingen/issues/144.md) r4 (goedgekeurd) legt vast wie welke contactgegevens ziet en welke filters er zijn. Met de deelname uit het document (§3) is "organisaties die aanbieden" een deelname, geen type: ook gemeenten en communities kunnen aanbieder zijn. De lijst met kenmerken per organisatie (r8) en het voorstel voor zoekresultaten (r13) zijn niet vastgesteld en staan bij de [twijfelgevallen](twijfelgevallen.md).
+**Onderbouwing** — [#144](../bronduidingen/issues/144.md) r4 (goedgekeurd) legt vast wie welke contactgegevens ziet en welke filters er zijn. Met de deelname uit het document (§3) is "organisaties die aanbieden" een deelname, geen type: ook gemeenten en communities kunnen aanbieder zijn. De lijst met kenmerken per organisatie (r8) en het voorstel voor zoekresultaten (r13) zijn niet vastgesteld en staan bij de [Issues als achtergrond](../achtergrond/issues.md).
 
 **Acceptatiecriteria**
 
@@ -495,5 +456,5 @@ Geen.
 - **Korte beschrijving.** Maximale lengte en geen opmaak? Niet vastgesteld.
 - **Links.** Een lijst links met naam en URL op de organisatiepagina? Ook per pakket?
 - **Etalage.** De organisatiepagina is "nog niet echt een 'etalage'pagina voor leveranciers" ([#66](../bronduidingen/issues/66.md) r11); wat een etalage inhoudt, staat nergens.
-- **Deelname aan samenwerkingen en communities** op de organisatiepagina ([#66](../bronduidingen/issues/66.md) r14, leverancier): zie [twijfelgevallen](twijfelgevallen.md).
+- **Deelname aan samenwerkingen en communities** op de organisatiepagina ([#66](../bronduidingen/issues/66.md) r14, leverancier): zie [Issues als achtergrond](../achtergrond/issues.md).
 - **Ook voor gemeenten?** Het PvE noemt Leverancier en open source community; met de deelname kan ook een gemeente of samenwerking aanbieder zijn. Geldt de eis voor elke organisatie met deelname als aanbieder?

@@ -42,10 +42,11 @@ wikis/softwarecatalogus/
 ├── bronduidingen/
 │   ├── issues/<nr>.md               categorie, onderbouwing met citaten, PvE-ID('s)
 │   └── documenten/<naam>-<versie>.md  per PvE-eis wat het document vastlegt, verhouding tot de issues, open punten
-└── specificaties/
-    ├── <functiegebied>.md
-    ├── twijfelgevallen.md
-    └── niet-goedgekeurd.md
+├── specificaties/
+│   ├── <functiegebied>.md
+│   └── begrippen.md
+└── achtergrond/
+    └── issues.md                  issues die geen specificatie bepalen, per functiegebied
 ```
 
 De vorm van een specificatie en de goedkeuringsrubriek staan in de AGENTS.md van de wiki.
@@ -57,7 +58,7 @@ De vorm van een specificatie en de goedkeuringsrubriek staan in de AGENTS.md van
 | 1 | Wiki inrichten, `tools/ophalen.py`, momentopname `2026-11-26` (PvE, project 17), lint en tests groen, commit | middel; Sonnet | klaar |
 | 2 | `signalen.py`: per issue PvE-nummer, projectstatus, wie welk label zette, wie reageerde (rol op GitHub), gesloten met PR of zonder, sleutelwoorden van besluiten; dekking van de 108 eisen. Besluitnemers afleiden en voorleggen; de rubriek toetsen op ±10 issues | hoog; Opus | klaar |
 | 3 | De 128 issues beoordelen en per issue een bronduiding schrijven, met het PvE-ID; partijen per functionaliteitgroep. Elk nieuw document krijgt een bronduiding zodra het binnenkomt, te beginnen met *Registratie van organisaties* 0.1 | hoog; Opus | navragen bij twijfel; commit `add:` per partij |
-| 4 | Per functiegebied de specificaties met status, acceptatiecriteria, conflicten en open vragen: PvE als baseline, daarop de documenten, aangevuld met de issues; twijfelgevallen en niet-goedgekeurd. Eerste proef: functiegebied *Organisatie*, waarvoor al een document ligt | hoog; Opus | beoordeelt per functiegebied via `git diff` |
+| 4 | Per functiegebied de specificaties met status, acceptatiecriteria, conflicten en open vragen: PvE als baseline, daarop de documenten, aangevuld met de issues; de issues die geen specificatie bepalen in `achtergrond/issues.md`. Eerste proef: functiegebied *Organisatie*, waarvoor al een document ligt | hoog; Opus | beoordeelt per functiegebied via `git diff` |
 | 5 | `dekking.py`, `llmwiki validate --schema page` op alle pagina's, `llmwiki lint`, `commit-check`; eindadvies | middel; Sonnet | eindreview |
 
 Na elk blok wordt `handoff.md` bijgewerkt.
