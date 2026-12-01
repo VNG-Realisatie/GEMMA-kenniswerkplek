@@ -12,12 +12,11 @@ Overdracht naar de volgende Sessie (2026-12-01, na de proef van blok 4). Wordt b
 
 ## Ter beoordeling door de redacteur
 
-1. **De proef zelf** via `git diff`: de BPMN-swimlane (bron `specificaties/platen/organisatie-proces.bpmn`, SVG via `tools/bpmn_svg.py`), de begrippenlijst, de achtergrondpagina over issues, de vorm van een eis en de todo's.
+1. **De proef zelf**: de BPMN-swimlane (bron `specificaties/platen/organisatie-proces.bpmn`, SVG via `tools/bpmn_svg.py`), de begrippenlijst, de achtergrondpagina over issues, de vorm van een eis en de todo's.
 2. **Citaat in de bronduiding.** De criteria uit §9 van het document staan letterlijk in de specificatie, maar de bronduiding van het document vat ze samen. De verificatie in het plan eist dat de bronduiding het citaat bevat. Keuze: de 23 criteria letterlijk in de bronduiding opnemen, of de regel aanpassen (de bronduiding wijst de paragraaf aan, het citaat staat in het document).
 3. **PvE zonder bronduiding.** Criteria uit de PvE-tekst linken naar de bronduiding van het issue bij die eis, waar de PvE-tekst geciteerd staat. Een eigen bronduiding voor het PvE is een alternatief.
 4. **#447** is *goedgekeurd*, waar de proef in het plan *geen-specificatie* gaf; de zichtbaarheid in 64 steunt erop. Reden in de Verantwoording van [447](bronduidingen/issues/447.md).
-5. **Rechtsvorm van Dimpact**: vereniging, of coöperatie (juridisch een bijzondere vereniging)? Alleen voor de toelichting in [Begrippen](specificaties/begrippen.md).
-6. **Open conflicten** die een besluit vragen: zelfregistratie van samenwerkingen (63), een gemeente registreert een ontbrekende aanbieder (67, botst met het document), stap 7 van §6 tegen §8 (64), aanspreekpunt tegen contactpersoon (70).
+5. **Open conflicten** die een besluit vragen: zelfregistratie van samenwerkingen (63), een gemeente registreert een ontbrekende aanbieder (67, botst met het document), stap 7 van §6 tegen §8 (64), aanspreekpunt tegen contactpersoon (70).
 
 ## Volgende klus
 
