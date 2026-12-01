@@ -21,16 +21,9 @@ Specificaties voor functionaliteitgroep *Organisatie* van het PvE (eisen 63–71
 
 ## Proces
 
-Swimlane van het proces rond een organisatie: elke rij is een actor, de kolommen zijn de stappen in volgorde, en een cel zegt wat die actor in die stap doet, met de PvE-eis. Een lege cel (—) betekent dat de actor in die stap niets doet. *Open* is een stap die een bron openlaat of waarover een conflict open is. De termen staan in [Begrippen](begrippen.md).
+High-level swimlane (BPMN) van het proces rond een organisatie: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [organisatie-proces.bpmn](platen/organisatie-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* (67) is een open conflict met het document; *Niet geactiveerd* (afwijzen) is nog niet uitgewerkt (zie [64](#64-aanmeldingen-beoordelen-en-activeren)).
 
-| Actor | 1. Controleren | 2. Registreren | 3. Indienen | 4. Beoordelen | 5. Activeren en publiceren | 6. Bijhouden | 7. Raadplegen | 8. Samenvoegen of beëindigen |
-|---|---|---|---|---|---|---|---|---|
-| **Aanmelder**, na activering aanbod-beheerder (aanbieder) | Zoekt of de organisatie al bestaat; zo ja, geen nieuwe registratie (63) | Vult het registratieformulier in als Leverancier of Community; bewaart als Concept of verwijdert (63) | Dient in met de verplichte gegevens (63, 64) | — | Ontvangt bevestiging en inloggegevens (63) | Vult ontbrekende gegevens aan (64); deelt aanvullende informatie (71); koppelt contactpersonen aan pakketten (70) | — | — |
-| **Gebruik-beheerder** (afnemer) | — | Registreert een ontbrekende aanbieder (67, *open*: conflict met het document) | — | — | — | — | — | — |
-| **Functioneel beheerder** (VNG) | Controleert of de gemeente of samenwerking al bestaat (66) | Voert een organisatie van elk type op, met deelname en accounts; gemeenten en samenwerkingen alleen hier (66) | — | Bekijkt het overzicht Ter beoordeling; controleert gegevens, type en dubbelen; wijzigt of voegt samen (64); wijst af (*open*) | Activeert: Actief (64, 66) | Voegt deelname als aanbieder toe aan een gemeente of samenwerking (66) | — | Voegt samen na herindeling of overname (65); zet Inactief (64, *open*: wie) |
-| **Softwarecatalogus** | — | Weigert Gemeente en Samenwerking bij zelfregistratie, ook bij verwerking (63) | Zet de status op Ter beoordeling (63, 64) | Toont Concept en Ter beoordeling niet aan bezoekers (64) | Maakt de organisatie zichtbaar en vindbaar (64) | Herinnert bij ontbrekende gegevens; na de termijn Inactief (64, *open*: termijn) | — | — |
-| **Bezoeker** | — | — | — | — | — | — | Raadpleegt het overzicht van aanbieders (68) en de organisatiepagina (71) | — |
-| **Gebruik-raadpleger** (gemeente, samenwerking) | — | — | — | — | — | — | Raadpleegt het overzicht van afnemers (69) | — |
+![Swimlane: registratie van organisaties](platen/organisatie-proces.svg)
 
 ## Bronnen
 
@@ -138,6 +131,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - "Onvolledige registraties kunnen als concept worden bewaard maar ook verwijderd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - Een ingediende aanmelding krijgt de status Ter beoordeling ([document §6](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
 - Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen hierboven (zie Conflicten).
+- De toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](begrippen.md), Rechtsvorm; besluit van de redacteur, 2026-12-01, zie [todo](../todo.md)). De rechtsvorm wordt niet geregistreerd.
 - Na indienen ziet de aanmelder dat de aanmelding is ontvangen en door een beheerder wordt beoordeeld, en ontvangt hij een bevestigingsmail; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../bronduidingen/issues/139.md) r11).
 - Statussen en zichtbaarheid vóór beoordeling: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
 
