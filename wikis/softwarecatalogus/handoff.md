@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht naar de volgende Sessie (2026-12-01, na blok 3 partij API en Informatiemodel). Wordt bij elke overdracht overschreven.
+Overdracht naar de volgende Sessie (2026-12-01, blok 3 af na partij API en Informatiemodel). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -93,14 +93,14 @@ Uit API en Informatiemodel:
 
 ## Volgende klus
 
-Blok 3 verder, per functionaliteitgroep een partij met een commit `add:`. IBD wensen (PvE 49–61) en Management informatie (62) slaan we over (besluit van de redacteur, 2026-12-01). Volgende partij, de laatste van blok 3: **de overige niet-functionele eisen** (PvE 87–103 zonder 93; 96 heeft geen issue), 15 issues zonder sub-issues: Betrouwbaarheid (87: #102), Bruikbaarheid (88: #101, 89: #100), Informatiebeveiliging (90: #99, 91: #98, 92: #97), Mail (94: #95), Onderhoudbaarheid (95: #94, 97: #92, 98: #91), Overdraagbaarheid (99: #90, 100: #89, 101: #88), Toegankelijkheid (102: #87) en Werkwijze (103: #86). Project 17 zet #97 en #99 onder Toegangsbeveiliging en #101 en #87 onder Gebruik; het PvE geldt. #94 (PvE 95) is in de proef al *geen-specificatie* (plan, Blok 2), maar heeft nog geen bronduiding. Daarna blok 4 voor Aanbod, Gebruik, Referentiearchitectuur, Toegangsbeveiliging en de overige groepen, na de beoordeling van de proef, in de vorm van de proef; Referentiearchitectuur krijgt dan status *vastgesteld* waar het document de inhoud bepaalt. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
+Blok 3 is af. Overgeslagen (besluiten van de redacteur, 2026-12-01): IBD wensen (PvE 49–61), Management informatie (62) en de overige niet-functionele eisen (87–103 zonder 93; 15 issues); hun issues krijgen nu geen bronduiding. Blok 4 (specificaties per functiegebied, in de vorm van de proef) begint na de beoordeling van de proef door de redacteur (punten 1–5 hierboven); daarna Aanbod, Gebruik, Referentiearchitectuur, Toegangsbeveiliging en de overige groepen met bronduidingen. Referentiearchitectuur krijgt status *vastgesteld* waar het document de inhoud bepaalt. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
 
 ## Modeladvies
 
-Denkniveau hoog: elk oordeel werkt door in de specificaties. Gebruik een sterk model. Een nieuwe Sessie is verstandig: een nieuwe partij met eigen issues.
+Denkniveau hoog: elk oordeel werkt door in de specificaties. Gebruik een sterk model. Een nieuwe Sessie is verstandig: een nieuw blok.
 
-## Startprompt blok 3 (partij overige niet-functionele eisen)
+## Startprompt blok 4 (na de beoordeling van de proef)
 
 ```text
-Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding, Specificaties), todo.md en het plan (ook de proef in Blok 2). Volg de vorm van de bronduidingen in bronduidingen/issues/ (eerdere partijen, laatst API en Informatiemodel). Verwerk eerst wat de redacteur besliste over de punten onder "Ter beoordeling" in de handoff. IBD wensen en Management informatie zijn overgeslagen (besluit van de redacteur). Voer daarna blok 3 uit voor de overige niet-functionele eisen (PvE 87–103 zonder 93; 96 heeft geen issue), met sub-issues; zoek de issues op via het veld PvE in bronnen/github/2026-11-26/issues.json en controleer de groep in het PvE. #94 (PvE 95) staat als geen-specificatie in de proef (plan, Blok 2) en krijgt nu een bronduiding. Let op de grens met de realisatie (AGENTS.md, Scope): eisen aan de leverancier, de OTAP-straat en het platform zijn eisen aan de bouw, testbevindingen niet. Verwijs waar het past naar het document Gebruikers en autorisatie (tweefactorauthenticatie en logging, PvE 90 en 92; punt 23 van de handoff), de bronduiding van #103 (API-first, standaarden) en het GEMMA-model (referentie voor standaarden; het kent onder meer DKIM, SPF, STARTTLS en DANE, IPv6 en IPv4 en Digitoegankelijk, maar geen DMARC). Het Archi-model is leidend voor begrippen, objecten, gegevens en waardenlijsten; nieuwe afwijkingen van een document komen in todo.md, nieuwe termen in specificaties/begrippen.md. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit de partij met prefix add: en commit-check.
+Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding, Specificaties), todo.md en het plan. Verwerk eerst wat de redacteur besliste over de punten onder "Ter beoordeling" in de handoff, te beginnen met de proef (punten 1–5). Voer daarna blok 4 uit voor het volgende functiegebied in de vorm van de proef (specificaties/organisatie.md, BPMN-swimlane, achtergrond/issues.md), te beginnen met Aanbod (PvE 1–21): PvE als baseline, daarop de documenten en het Archi-model (leidend voor begrippen, objecten, gegevens en waardenlijsten), aangevuld met de bronduidingen van de issues. Functionaliteitgroepen zonder bronduidingen (IBD wensen, Management informatie, overige niet-functionele eisen) zijn overgeslagen. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit per functiegebied met commit-check.
 ```
