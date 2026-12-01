@@ -21,6 +21,8 @@ Doel (bijgesteld 2026-12-01): het PvE uitwerken tot een volledige, bouwbare set 
 - Doel verbreed naar een bouwbare set requirements uit meerdere bronnen (2026-12-01). Bronstatussen *baseline* (PvE), *concept*/*vastgesteld* (documenten) en *historisch* (issues), rangorde document boven issue, conflicten en open vragen per specificatie: zie de AGENTS.md van de wiki, sectie Bronnen wegen.
 - Uitwerkingsdocumenten komen in `bronnen/documenten/<naam>-<versie>/`; het eerste is *Registratie van organisaties* 0.1 (PvE 63 en 66), opgesteld door product owner en architect, status concept; het mag in de openbare repository (2026-12-01).
 - Geen lint-uitzondering voor `bronnen/documenten/` voor nu (2026-12-01).
+- Bronduiding: inhoud eerst, status daarna; geen namen van personen; de realisatie van toen (testbevindingen, fouten, werking van de opgeleverde software) blijft weg (2026-12-01). Zie de AGENTS.md van de wiki, sectie Bronduiding.
+- Het GEMMA-model uit de gedeelde bronnen is de referentie voor referentiecomponenten, standaarden en versies, met een bronduiding in `bronduidingen/modellen/` (2026-12-01).
 
 ## Opzet
 

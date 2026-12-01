@@ -12,11 +12,27 @@ Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al i
 ## Bronnen
 
 - **In de wiki** — Op verzoek van de redacteur staan de bronnen in deze wiki, niet in de gedeelde `sources/`: ze zijn alleen voor deze wiki. `llmwiki source add` en `sources/index/` worden niet gebruikt; pagina's hebben daarom geen `bronnen:`-veld. Een momentopname wordt nooit gewijzigd; een nieuwe stand is een nieuwe map.
-- **Documenten** — Een uitwerkingsdocument staat in `bronnen/documenten/<naam>-<versie>/`: het bestand zoals de redacteur het aanlevert (Markdown-export van een Word-document) en een `manifest.json` met titel, versie, status (zie Bronnen wegen), opstellers, vindplaats, datum van ontvangst en de PvE-ID's die het document noemt. Een nieuwe versie is een nieuwe map; de bronduidingen gaan dan over naar de nieuwe versie. De bronduiding van een document (`bronduidingen/documenten/<naam>-<versie>.md`) zegt per PvE-eis wat het document vastlegt (met de sectie), wat het toevoegt aan het PvE, hoe het zich verhoudt tot de issues over dezelfde eisen (bevestigt, wijkt af, voegt toe) en welke punten het zelf openlaat.
+- **Documenten** — Een uitwerkingsdocument staat in `bronnen/documenten/<naam>-<versie>/`: het bestand zoals de redacteur het aanlevert (Markdown-export van een Word-document) en een `manifest.json` met titel, versie, status (zie Bronnen wegen), opstellers, vindplaats, datum van ontvangst en de PvE-ID's die het document noemt. Een nieuwe versie is een nieuwe map; de bronduidingen gaan dan over naar de nieuwe versie.
+- **GEMMA-model** — Het GEMMA-architectuurmodel uit de gedeelde bronnen (`sources/modellen/`, de nieuwste release; nu `2026-vng-gemma-2026-10-02`) is de referentie voor referentiecomponenten, standaarden en standaardversies (besluit van de redacteur, 2026-12-01). De bronduiding staat in `bronduidingen/modellen/<bron-id>.md`, met een `bronnen:`-veld en de bronregel van `llmwiki source bronregel --schrijf`; een vindplaats is een eigenschap of type in de omzetting (json). Andere gedeelde bronnen alleen op aanwijzing van de redacteur.
 - **GitHub** — Een momentopname `bronnen/github/<datum>/`, gemaakt met `tools/ophalen.py`: het PvE (xlsx met Markdown-omzetting), de geselecteerde issues met hun projectvelden en statusgeschiedenis (wie welke status zette) en de gekoppelde PR's (`manifest.json` zegt welke commit en wat er is opgehaald).
-- **Keten** — Specificatie → bronduiding (`bronduidingen/issues/<nr>.md` of `bronduidingen/documenten/<naam>-<versie>.md`) → bestand in de momentopname → vindplaats (GitHub- of SharePoint-URL). Een verwijzing op een specificatiepagina is altijd een relatieve link naar een bronduiding.
+- **Keten** — Specificatie → bronduiding (`bronduidingen/issues/<nr>.md` of `bronduidingen/documenten/<naam>-<versie>.md`, `bronduidingen/modellen/<bron-id>.md`) → bestand in de momentopname of in `sources/modellen/` → vindplaats (GitHub- of SharePoint-URL). Een verwijzing op een specificatiepagina is altijd een relatieve link naar een bronduiding.
 - **Selectie** — De issues met een PvE-nummer (veld `PvE`) in project 17 *Realisatie softwarecatalogus*, Eis en Wens, plus hun sub-issues (besluit van de redacteur, 2026-11-26). Het veld `PvE` koppelt een issue aan een eis. Een ander issue komt alleen in beeld als een geselecteerd issue ernaar verwijst, en dan als context, niet als zelfstandige bron.
 - **Repository-inhoud** — Veel inhoud van de repository (docs, website) is achterhaald en wordt genegeerd. Alleen bestanden die de redacteur aanwijst, worden opgehaald (`tools/ophalen.py` uitbreiden) en gebruikt.
+
+## Bronduiding
+
+Inhoud eerst, status daarna (besluit van de redacteur, 2026-12-01). Een bronduiding van een document of een issue heeft deze secties, in deze volgorde:
+
+1. **Kern** — wat de bron betekent voor de requirements, in een paar zinnen.
+2. **Inhoud** — per PvE-eis of onderwerp de eisen die uit de bron volgen, concreet en toetsbaar, met de vindplaats (sectie of reactienummer) en waar nodig een citaat; per onderwerp de herkomst (*gewijzigd*, *aanvullend*, *vervallen*).
+3. **Inzichten** — wat de bron toevoegt aan het begrip: begrippen, onderscheidingen, keuzes en hun reden, en wat dat betekent voor de bouw (gemarkeerd als *afgeleid*).
+4. **Conflicten** — per conflict wat elke bron zegt, het gevolg en een voorstel.
+5. **Ontbrekend en verbeteringen** — wat de bron openlaat of tegenstrijdig zegt, met een voorstel om de bron of de eisen te verbeteren.
+6. **Verantwoording** — status van de bron, bij een issue de categorie en de signalen, de rangorde, en wat niet is overgenomen en waarom.
+
+Een voorstel is het oordeel van de AI, geen besluit: het blijft een open vraag tot de redacteur beslist.
+
+Alleen inhoud (2026-12-01): geen namen van personen of accounts, alleen het reactienummer; een besluit heet *besluit*, zonder naam van de besluitnemer. De realisatie van toen (testbevindingen, fouten in software of gegevens, de werking van de opgeleverde software, technische keuzes en planning) komt niet in een bronduiding; de Verantwoording zegt alleen dat die reacties niet zijn overgenomen.
 
 ## Bronnen wegen
 
@@ -26,6 +42,7 @@ Besluiten van de redacteur, 2026-12-01. Elke bron heeft een status; de status ze
 |---|---|---|
 | PvE | **baseline** | Vastgesteld aanbestedingsdocument; wijzigt nooit, maar is niet volledig. Elke specificatie gaat ervan uit, en de PvE-tekst blijft zichtbaar, ook als een andere bron hem wijzigt of aanvult. |
 | Uitwerkingsdocument van product owner en architect | **concept** (later **vastgesteld**) | Voortschrijdend inzicht bovenop het PvE. Wordt volledig overgenomen, maar kan nog wijzigen. De nieuwste versie geldt. |
+| GEMMA-model | **referentie** | Vastgesteld referentiekader voor referentiecomponenten, standaarden en versies; requirements daarover volgen het model. |
 | GitHub-issues | **historisch** | Gezichtspunten, ideeën en eerdere besluiten uit het vorige traject. Ze vullen aan waar een document zwijgt, maar gaan niet boven een document. |
 
 **Rangorde bij tegenspraak** — Een document gaat boven een issue; een besluit in een issue (*goedgekeurd*, *vervallen*) gaat boven een ander issue. Elke tegenspraak, ook een die de rangorde oplost, komt in de sectie *Conflicten* van de specificatie, met beide bronnen. Een eis die geen bron uitwerkt of een vraag die een bron openlaat, komt in *Open vragen*.
@@ -36,7 +53,7 @@ Besluiten van de redacteur, 2026-12-01. Elke bron heeft een status; de status ze
 
 Besluiten van de redacteur, 2026-11-26; de proef staat in het plan, sectie Blok 2. De categorie zegt hoe sterk een issue als historische bron is.
 
-**Scope** — Alleen de inhoud telt: functionele en niet-functionele eisen, uitwerkingen van PvE-eisen, toegevoegde eisen en acceptatiecriteria. Wat over de realisatie gaat, valt buiten scope: bugs, testbevindingen (ook als ze verwacht gedrag beschrijven), deploys, testomgevingen, technische keuzes van de leverancier en ontwikkelaarsverhalen. De gerealiseerde software wordt niet hergebruikt; de herstart realiseert opnieuw, op een andere stack.
+**Scope** — Alleen de inhoud telt: functionele en niet-functionele eisen, uitwerkingen van PvE-eisen, toegevoegde eisen en acceptatiecriteria. Wat over de realisatie gaat, valt buiten scope: bugs, testbevindingen, deploys, testomgevingen, technische keuzes van de leverancier en ontwikkelaarsverhalen. De gerealiseerde software wordt niet hergebruikt; de herstart realiseert opnieuw, op een andere stack.
 
 **Besluitnemers** — `Makkmetp` (Peter Makkes) en `markbacker` (Mark Backer), VNG Realisatie. Geen besluitnemer: de leverancier Conduction (`rubenvdlinde`, `remko48`, `WilcoLouwerse`, `Rem-Dam`, `SudoThijn`, `rjzondervan`), `matthiasoliveiro`, `jderuig1968` en de automatisering (`github-project-automation`, `github-actions`). Een besluit dat een ander meldt ("besloten", "afgesproken", "zoals besproken"), telt alleen als een besluitnemer het bevestigt.
 
