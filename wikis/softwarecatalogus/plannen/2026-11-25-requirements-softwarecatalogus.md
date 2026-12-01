@@ -23,6 +23,7 @@ Doel (bijgesteld 2026-12-01): het PvE uitwerken tot een volledige, bouwbare set 
 - Geen lint-uitzondering voor `bronnen/documenten/` voor nu (2026-12-01).
 - Bronduiding: inhoud eerst, status daarna; geen namen van personen; de realisatie van toen (testbevindingen, fouten, werking van de opgeleverde software) blijft weg (2026-12-01). Zie de AGENTS.md van de wiki, sectie Bronduiding.
 - Het GEMMA-model uit de gedeelde bronnen is de referentie voor referentiecomponenten, standaarden en versies, met een bronduiding in `bronduidingen/modellen/` (2026-12-01).
+- Bronnen toegevoegd vóór de beoordeling van de issues (2026-12-01): het GIV (CIM SWC 0.99, ReSpec-publicatie, status baseline; geen XMI gepubliceerd) in de gedeelde bronnen, en het Archi-model Softwarecatalogus (werkbestand van 2026-11-26, status concept, informatiemodel met de gemeentelijke blik) in `bronnen/modellen/`. Hun bronduidingen volgen voor blok 3.
 
 ## Opzet
 
@@ -36,7 +37,8 @@ wikis/softwarecatalogus/
 │   └── dekking.py       elk issue één categorie, elke goedgekeurde eis in een spec, links heel (blok 5)
 ├── bronnen/
 │   ├── github/<datum>/            pve/, issues/<nr>.md, prs/, issues.json, prs.json, manifest.json
-│   └── documenten/<naam>-<versie>/  export van het document, manifest.json
+│   ├── documenten/<naam>-<versie>/  export van het document, manifest.json
+│   └── modellen/<naam>-<datum>/     .archimate, omzetting (json), manifest.json
 ├── bronduidingen/
 │   ├── issues/<nr>.md               categorie, onderbouwing met citaten, PvE-ID('s)
 │   └── documenten/<naam>-<versie>.md  per PvE-eis wat het document vastlegt, verhouding tot de issues, open punten
