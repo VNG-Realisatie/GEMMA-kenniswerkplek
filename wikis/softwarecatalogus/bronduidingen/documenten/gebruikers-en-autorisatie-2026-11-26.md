@@ -26,6 +26,10 @@ raakt_ook:
 - '85'
 - '90'
 - '92'
+- '104'
+- '105'
+- '106'
+- '107'
 functionaliteitgroep: Toegangsbeveiliging
 bijgewerkt: 2026-12-01
 ---
@@ -204,7 +208,7 @@ Gevolg: een regel als "een leveranciersrol verleent geen toegang" (§10) treft l
 - **Account verwijderen of blokkeren.** Het document onderscheidt intrekken van verwijderen of blokkeren (§7.2), maar zegt niet wie het account verwijdert of blokkeert, en hoe lang een account zonder koppeling blijft bestaan. *Voorstel:* de functioneel beheerder blokkeert en verwijdert; de gebruiker kan zijn eigen account verwijderen (AVG); een bewaartermijn voor accounts zonder koppeling vastleggen.
 - **Logging (PvE 90).** Het document logt alleen wijzigingen in rechten (§8). PvE 90 (Wens) vraagt logging van alle activiteiten, met onder meer het resultaat van de handeling en waar mogelijk het werkstation of de locatie, en beveiligd tegen inzien en wijzigen door onbevoegden. Wie de logging mag inzien en hoe lang die wordt bewaard, is open (§8, §11). *Voorstel:* de logging van rechten maakt deel uit van PvE 90. Raadplegen mogen de functioneel beheerder, en voor de eigen organisatie de beheerder. De bewaartermijn volgt de BIO.
 - **Impersonatie (PvE 85, Wens).** Het document noemt de wens niet. De leverancier verving haar door een beheeraccount dat naar elke organisatie kan wisselen ([#104](../issues/104.md) r5, niet-goedgekeurd); dat strijdt met §3.4 en §5 (wisselen alleen tussen gekoppelde organisaties, zonder extra rechten). Als zij er komt, raakt zij de logging (wie handelde namens wie) en de afscherming (een functioneel beheerder die meekijkt als aanbieder). *Voorstel:* in het document opnemen dat een functioneel beheerder bij impersonatie alleen de rechten van het nagebootste account heeft en dat de logging beide accounts vastlegt.
-- **API van het aanbod.** De matrix geeft "Raadplegen aanbod API" alleen aan de functioneel beheerder (§12). Het aanbod is openbaar (PvE 1), en de catalogus wordt API-first ontwikkeld (PvE 86). *Voorstel:* lezen van het openbare aanbod via de API is open voor iedereen; schrijven volgt de rollen. Open vraag aan de redacteur.
+- **API van het aanbod.** De matrix geeft "Raadplegen aanbod API" alleen aan de functioneel beheerder (§12). Het aanbod is openbaar (PvE 1), PvE 104 vraagt een "publieke API" ([#85](../issues/85.md), Conflicten), en de catalogus wordt API-first ontwikkeld (PvE 86, [#103](../issues/103.md)). *Voorstel:* lezen van het openbare aanbod via de API is open voor iedereen; schrijven volgt de rollen (PvE 106, 107: [#83](../issues/83.md), [#151](../issues/151.md)). Een API van het gebruik (PvE 105, [#84](../issues/84.md)) staat niet in de matrix. Open vraag aan de redacteur.
 - **Ongelijke reikwijdte in de matrix.** "Beheren organisaties" geeft de aanbod-beheerder "Ja (eigen aanbod)", "Registreren extra organisatie informatie" geeft "Ja (eigen organisatie)". Bij gebruik-beheerder staat soms "Ja" zonder reikwijdte (Registreren gebruikte pakketten). *Voorstel:* overal de reikwijdte noemen (eigen organisatie, alles).
 - **Niet-toetsbare woorden.** "duidelijk zichtbaar" en "eenvoudig" (§3.4, §10) zijn niet objectief te toetsen. *Voorstel:* de naam van de actieve organisatie staat op elk scherm in de kopregel, en wisselen kost hoogstens twee handelingen.
 
