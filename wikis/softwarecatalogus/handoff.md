@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht naar de volgende Sessie (2026-12-01, blok 3 af na partij API en Informatiemodel). Wordt bij elke overdracht overschreven.
+Overdracht naar de volgende Sessie (2026-12-01, proef Organisatie beoordeeld; blok 4 kan beginnen). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -20,11 +20,11 @@ Overdracht naar de volgende Sessie (2026-12-01, blok 3 af na partij API en Infor
 
 Nog open uit de proef (Organisatie):
 
-1. **De proef zelf**: de BPMN-swimlane, de begrippenlijst, de achtergrondpagina over issues, de vorm van een eis en de todo's.
-2. **Citaat in de bronduiding** van een document: de criteria letterlijk in de bronduiding, of de regel aanpassen.
-3. **PvE zonder bronduiding**: criteria uit de PvE-tekst linken naar de bronduiding van het issue, of een eigen bronduiding voor het PvE.
-4. **Een besluitnemer beschrijft de gewenste werking = goedgekeurd.** [#447](bronduidingen/issues/447.md) kreeg zo *goedgekeurd*; [#8](bronduidingen/issues/8.md) (PvE 6), [#12](bronduidingen/issues/12.md) (PvE 10), en uit Referentiearchitectuur [#71](bronduidingen/issues/71.md) r7, [#72](bronduidingen/issues/72.md) (criteria in de beschrijving) en [#148](bronduidingen/issues/148.md) (*verbetervoorstellen* van een besluitnemer), en uit Data-migratie [#23](bronduidingen/issues/23.md) (migratieregels van een besluitnemer in de dataset die hij samenstelde) volgen dezelfde lijn. Wordt het *twijfel*, dan ook voor deze.
-5. **Open conflicten**: zelfregistratie van samenwerkingen (63), een gemeente registreert een ontbrekende aanbieder (67 en nu ook 10, zie [#12](bronduidingen/issues/12.md) Conflicten), stap 7 van §6 tegen §8 (64), aanspreekpunt tegen contactpersoon (70).
+1. **De proef zelf**: de vorm van een eis is beslist en verwerkt (2026-12-01, AGENTS.md van de wiki, Specificaties: eerste rij `PvE <nr>`, geen onderbouwing, geen gegevenstabellen maar een rij *Informatiemodel* met de entiteiten). De BPMN-swimlane, de begrippenlijst, de achtergrondpagina over issues en de todo's: akkoord (2026-12-01).
+2. **Citaat in de bronduiding** van een document: beslist (2026-12-01): de regel is aangepast; bij een document staat het citaat met de paragraaf in het criterium, niet in de bronduiding (AGENTS.md van de wiki, Specificaties).
+3. **PvE zonder bronduiding**: beslist (2026-12-01): een eigen [bronduiding van het PvE](bronduidingen/documenten/pve-bijlage-1-2.md); criteria uit de PvE-tekst eindigen met *(PvE <nr>)* als link daarheen (AGENTS.md van de wiki, Specificaties).
+4. **Een besluitnemer beschrijft de gewenste werking = goedgekeurd.** Beslist (2026-12-01): ja, als de beschrijving stellig is; een voorzichtige formulering is *twijfel*, een opmerking bij een test telt alleen voor zover zij zegt hoe het moet werken (AGENTS.md van de wiki, Issues beoordelen). De bronduidingen van #447, #8, #12, #15, #19, #20, #31, #54, #71, #72, #96 en #148 zijn bijgewerkt.
+5. **Open conflicten**: beslist (2026-12-01) en verwerkt in [Organisatie](specificaties/organisatie.md), [Begrippen](specificaties/begrippen.md), de bronduiding van het document en [todo.md](todo.md). Samenwerkingen alleen via de functioneel beheerder (63); een gebruik-beheerder registreert een ontbrekende aanbieder, gemarkeerd als geregistreerd door een afnemer, alleen zichtbaar voor afnemers, over te nemen door de aanbieder en dan Concept en ter beoordeling; onderdeel van gebruik (67; geldt ook voor PvE 10, [#12](bronduidingen/issues/12.md), bij blok 4 Aanbod); stap 7 van §6 vervalt (64); aanspreekpunt volgt het Archi-model (70).
 
 Uit Aanbod:
 
@@ -58,7 +58,7 @@ Uit het document Gebruikers en autorisatie ([bronduiding](bronduidingen/document
 
 Uit de partij Toegangsbeveiliging:
 
-24. **Opmerkingen bij een test als gewenste werking ([#65](bronduidingen/issues/65.md)).** Besluitnemers schrijven bij tests: de gebruikersnaam is het e-mailadres (r6), de gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie (r6), de rollen hangen af van het organisatietype (r5), en een beheerder voegt eerst een gebruiker toe en bepaalt daarna of die contactpersoon is (r13). Nu *twijfel*; volgt de redacteur de lijn van punt 4, dan *goedgekeurd* voor die punten.
+24. **Opmerkingen bij een test als gewenste werking ([#65](bronduidingen/issues/65.md)).** Besluitnemers schrijven bij tests: de gebruikersnaam is het e-mailadres (r6), de gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie (r6), de rollen hangen af van het organisatietype (r5), en een beheerder voegt eerst een gebruiker toe en bepaalt daarna of die contactpersoon is (r13). Nu *twijfel*; volgt de redacteur de lijn van punt 4, dan *goedgekeurd* voor die punten. Volgt nu de grens van punt 4: per opmerking beoordelen bij blok 4 (Toegangsbeveiliging); de genoemde punten zeggen hoe het moet werken en worden dan *goedgekeurd*.
 25. **Gegevens van een account in het Archi-model.** Het model noemt bij Account en Contactpersoon geen gegevens; #65 r6 wel. Voorstel: in het model vastleggen. Beslissen of dit een todo wordt.
 26. **De matrix als vaststelling ([#64](bronduidingen/issues/64.md)).** Een besluitnemer wijst de autorisatiematrix aan als de plek van rollen en rechten (r6), maar noemde haar eerder "een eerste versie" (r3). Nu *goedgekeurd*, met de conflicten van punt 20. Bevestigen.
 27. **"Alles" en de interne notitie ([#105](bronduidingen/issues/105.md)).** r5 laat gemeenten en samenwerkingen alles van elkaar zien; #59 r3 houdt de interne notitie voor de eigen organisatie. Voorstel: "alles" is de regel, de notitie de uitzondering.
@@ -71,7 +71,7 @@ Uit de wensen van Aanbod en Gebruik:
 31. **Wat het Archi-model nog meer mist** (aanvulling op punt 7): de gekozen hostingoptie bij een gebruik (PvE 15, [#37](bronduidingen/issues/37.md) r3), een prijsmodel of andere gegevens van een dienst ([#33](bronduidingen/issues/33.md) r4), en waarom de laatste drie van de negen diensttypen apart staan ([#36](bronduidingen/issues/36.md), Ontbrekend). Beslissen of dit todo's worden.
 32. **Formaat van export en import.** Excel ([#16](bronduidingen/issues/16.md) r3) tegen CSV ([#114](bronduidingen/issues/114.md) r12). Voorstel: Excel voor export en import, CSV als extra exportformaat.
 33. **Reikwijdte van de export ([#15](bronduidingen/issues/15.md)).** Alleen de eigen gegevens (r6), ook al mag een gebruik-beheerder het landschap van andere gemeenten zien. Voorstel: PvE 12a gaat over de eigen gegevens; een aanbieder exporteert ook de namen van de afnemers van het eigen aanbod.
-34. **Voorzichtige formuleringen als twijfel.** [#14](bronduidingen/issues/14.md) ("Het lijkt me"), [#32](bronduidingen/issues/32.md) ("meerdere mogelijkheden") en [#37](bronduidingen/issues/37.md) ("zal wel", met overleg erna) zijn *twijfel*, zoals #29 in de proef. Volgt de redacteur de lijn van punt 4, dan *goedgekeurd*.
+34. **Voorzichtige formuleringen als twijfel.** [#14](bronduidingen/issues/14.md) ("Het lijkt me"), [#32](bronduidingen/issues/32.md) ("meerdere mogelijkheden") en [#37](bronduidingen/issues/37.md) ("zal wel", met overleg erna) zijn *twijfel*, zoals #29 in de proef. Volgt de redacteur de lijn van punt 4, dan *goedgekeurd*. Beslist met punt 4 (2026-12-01): voorzichtige formuleringen blijven *twijfel*.
 35. **Beoordelingen in scope (PvE 18, 46)?** Het Archi-model laat reviews weg ("kan extern gemodelleerd worden"), het GIV en het PvE niet ([#34](bronduidingen/issues/34.md), Conflicten; Archi-model, Conflicten 4). Zo niet in scope, dan vervallen wens 18 en 46 met dat besluit.
 
 Uit Beheren content en configuratie, Commen Ground en Data-migratie:
@@ -93,7 +93,7 @@ Uit API en Informatiemodel:
 
 ## Volgende klus
 
-Blok 3 is af. Overgeslagen (besluiten van de redacteur, 2026-12-01): IBD wensen (PvE 49–61), Management informatie (62) en de overige niet-functionele eisen (87–103 zonder 93; 15 issues); hun issues krijgen nu geen bronduiding. Blok 4 (specificaties per functiegebied, in de vorm van de proef) begint na de beoordeling van de proef door de redacteur (punten 1–5 hierboven); daarna Aanbod, Gebruik, Referentiearchitectuur, Toegangsbeveiliging en de overige groepen met bronduidingen. Referentiearchitectuur krijgt status *vastgesteld* waar het document de inhoud bepaalt. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
+Blok 3 is af. Overgeslagen (besluiten van de redacteur, 2026-12-01): IBD wensen (PvE 49–61), Management informatie (62) en de overige niet-functionele eisen (87–103 zonder 93; 15 issues); hun issues krijgen nu geen bronduiding. De proef is beoordeeld (punten 1–5, 2026-12-01). Blok 4 (specificaties per functiegebied, in de vorm van de proef zoals nu in AGENTS.md van de wiki, Specificaties): Aanbod, Gebruik, Referentiearchitectuur, Toegangsbeveiliging en de overige groepen met bronduidingen. Referentiearchitectuur krijgt status *vastgesteld* waar het document de inhoud bepaalt. Nieuwe documenten van de redacteur krijgen direct een momentopname en een bronduiding.
 
 ## Modeladvies
 
@@ -102,5 +102,5 @@ Denkniveau hoog: elk oordeel werkt door in de specificaties. Gebruik een sterk m
 ## Startprompt blok 4 (na de beoordeling van de proef)
 
 ```text
-Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding, Specificaties), todo.md en het plan. Verwerk eerst wat de redacteur besliste over de punten onder "Ter beoordeling" in de handoff, te beginnen met de proef (punten 1–5). Voer daarna blok 4 uit voor het volgende functiegebied in de vorm van de proef (specificaties/organisatie.md, BPMN-swimlane, achtergrond/issues.md), te beginnen met Aanbod (PvE 1–21): PvE als baseline, daarop de documenten en het Archi-model (leidend voor begrippen, objecten, gegevens en waardenlijsten), aangevuld met de bronduidingen van de issues. Functionaliteitgroepen zonder bronduidingen (IBD wensen, Management informatie, overige niet-functionele eisen) zijn overgeslagen. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit per functiegebied met commit-check.
+Lees wikis/softwarecatalogus/handoff.md, AGENTS.md van die wiki (Bronnen wegen, Issues beoordelen, Bronduiding, Specificaties), todo.md en het plan. De proef (punten 1–5) is beoordeeld en verwerkt; leg de overige punten onder "Ter beoordeling" voor waar het functiegebied ze raakt. Voer blok 4 uit voor het volgende functiegebied in de vorm van de proef (specificaties/organisatie.md, BPMN-swimlane, achtergrond/issues.md), te beginnen met Aanbod (PvE 1–21): PvE als baseline, daarop de documenten en het Archi-model (leidend voor begrippen, objecten, gegevens en waardenlijsten), aangevuld met de bronduidingen van de issues. Functionaliteitgroepen zonder bronduidingen (IBD wensen, Management informatie, overige niet-functionele eisen) zijn overgeslagen. Besluiten in het plan en in AGENTS.md gelden en worden niet opnieuw gevraagd. Commit per functiegebied met commit-check.
 ```

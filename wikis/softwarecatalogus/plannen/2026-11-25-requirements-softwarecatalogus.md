@@ -99,5 +99,5 @@ Proef (r = reactienummer in `issues/<nr>.md`):
 
 - `llmwiki workspace-check`, `lint` en de tests zijn groen; `validate --schema page` is foutloos op `specificaties/` en `bronduidingen/`.
 - `manifest.json` noemt de commit van `documentation`, project 17 en 128 issues; elk issue heeft een bestand.
-- `dekking.py`: elk issue heeft precies één categorie; elk document heeft een bronduiding; elke specificatie heeft een status. Elk goedgekeurd issue staat in een specificatie. Elke specificatie heeft een bronlink en per aspect van de omschrijving een criterium. Elk criterium dat niet *afgeleid* is, linkt naar een bronduiding die het citaat bevat.
+- `dekking.py`: elk issue heeft precies één categorie; elk document heeft een bronduiding; elke specificatie heeft een status. Elk goedgekeurd issue staat in een specificatie. Elke specificatie heeft een bronlink en per aspect van de omschrijving een criterium. Elk criterium dat niet *afgeleid* is, linkt naar een bronduiding; bij een issue bevat die het citaat, bij een document staat het citaat met de paragraaf in het criterium (besluit van de redacteur, 2026-12-01).
 - Steekproef door de redacteur: 10 goedgekeurde specificaties en 10 twijfelgevallen tegen GitHub nagelopen.

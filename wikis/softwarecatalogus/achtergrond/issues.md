@@ -29,7 +29,7 @@ Specificaties: [Organisatie](../specificaties/organisatie.md).
 | Issue | PvE | Categorie | Gebruik |
 |---|---|---|---|
 | [#139](../bronduidingen/issues/139.md) | 63 | goedgekeurd | Criteria in [63](../specificaties/organisatie.md#63-zelf-een-organisatie-aanmelden): geen KvK-koppeling, toelichting per organisatietype, melding na indienen. |
-| [#447](../bronduidingen/issues/447.md) | sub-issue van #139 | goedgekeurd (ter beoordeling bij de redacteur) | Criterium zichtbaarheid in [64](../specificaties/organisatie.md#64-aanmeldingen-beoordelen-en-activeren). |
+| [#447](../bronduidingen/issues/447.md) | sub-issue van #139 | goedgekeurd | Criterium zichtbaarheid in [64](../specificaties/organisatie.md#64-aanmeldingen-beoordelen-en-activeren). |
 | [#140](../bronduidingen/issues/140.md) | 64 | twijfel | Achtergrond, zie hieronder. |
 | [#141](../bronduidingen/issues/141.md) | 65 | twijfel | Achtergrond, zie hieronder. |
 | [#142](../bronduidingen/issues/142.md) | 66 | twijfel | Achtergrond, zie hieronder. |
