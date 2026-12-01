@@ -126,7 +126,7 @@ Een voorstel is het oordeel van de AI, geen besluit; het blijft een open vraag t
 - **Verwijderen.** §9 staat verwijderen van concepten toe; wie mag dat?
 - **Gebruikersaccounts** (PvE 66) en **aanvullende vragen per type** (§4) worden afzonderlijk uitgewerkt; tot dan open.
 - **Aanspreekpunt en contactpersonen.** Het aanspreekpunt gaat over de registratie; PvE 70 vraagt contactpersonen per pakket. Het document legt de verhouding niet vast, en §6 stap 7 spreekt van *contactpersoon* waar de rest *aanspreekpunt* zegt.
-- **Informatiemodel.** Het document verwijst naar het informatiedomein organisatie in de Softwarecatalogus-Archi-repository; dat staat niet in de momentopname.
+- **Informatiemodel.** Het document verwijst naar de view *Informatiedomein organisatie* van het [Archi-model](../modellen/softwarecatalogus-archi-2026-11-26.md). Dat model kent vier organisatietypen, zonder *Vereniging of stichting*, en noemt een telefoonnummer bij de contactgegevens; zie daar, Conflicten 1 en 2.
 
 ## Verantwoording
 
