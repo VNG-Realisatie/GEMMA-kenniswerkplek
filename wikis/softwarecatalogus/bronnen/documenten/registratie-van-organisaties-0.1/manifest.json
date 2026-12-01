@@ -1,7 +1,8 @@
 {
  "titel": "Registratie van organisaties",
  "versie": "0.1",
- "status": "concept, niet vastgesteld",
+ "status": "concept",
+ "opstellers": "product owner en architect van de vernieuwing",
  "bron": "https://vvng.sharepoint.com/:w:/r/sites/SoftwareCatalogus/_layouts/15/Doc.aspx?sourcedoc=%7B51291E88-AF69-4B4A-8232-91BA9800E168%7D&file=Registratie_van_organisaties_0.1.docx",
  "ontvangen": "2026-12-01",
  "aangeleverd_door": "markbacker (redacteur), als Markdown-export van het Word-document",
@@ -9,9 +10,9 @@
   "63",
   "66"
  ],
- "opmerking": "Het document noemt zelf PVE-063 en PVE-066; de beoordeling bij registratie (64) en het registreren van een aanbieder door een gebruik-beheerder (67) komen ook ter sprake. Letterlijke export; het Word-origineel staat niet in de repository. De afbeelding (informatiemodel) staat als data-URI in het bestand.",
  "raakt_ook": [
   "64",
   "67"
- ]
+ ],
+ "opmerking": "Letterlijke export; het Word-origineel staat niet in de repository. De afbeelding (informatiemodel) staat als data-URI in het bestand."
 }
