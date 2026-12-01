@@ -98,7 +98,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - Vóór het invullen controleert de aanmelder of de organisatie al bestaat; bestaat zij, dan wordt geen nieuwe registratie aangemaakt en wordt het verzoek verwezen naar het bestaande aanspreekpunt of de functioneel beheerder ([document §6](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
 - "Onvolledige registraties kunnen als concept worden bewaard maar ook verwijderd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - Een ingediende aanmelding krijgt de status Ter beoordeling ([document §6](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
-- Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen hierboven (zie Conflicten).
+- Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen in [Begrippen](begrippen.md).
 - De toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](begrippen.md), Rechtsvorm; besluit van de redacteur, 2026-12-01, zie [todo](../todo.md)). De rechtsvorm wordt niet geregistreerd.
 - Na indienen ziet de aanmelder dat de aanmelding is ontvangen en door een beheerder wordt beoordeeld, en ontvangt hij een bevestigingsmail; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../bronduidingen/issues/139.md) r11).
 - Een samenwerking die niet in de catalogus staat, wordt verwezen naar de functioneel beheerder; zij kan zich niet via het formulier aanmelden (besluit van de redacteur, 2026-12-01).
@@ -106,10 +106,8 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 **Conflicten**
 
-- **Zelfregistratie van gemeenten en samenwerkingen.** PvE 63 (baseline) noemt als organisatie "Leverancier, Gemeente, Samenwerkingsverband", met de reden "Zelfde functionaliteit die nodig is voor gemeenten". Het document sluit Gemeente en Samenwerking uit van zelfregistratie (§5); [#139](../bronduidingen/issues/139.md) r11 laat een samenwerking die niet in de lijst staat het aanmeldformulier invullen. Besluit (besluit van de redacteur, 2026-12-01): het document geldt; een ontbrekende samenwerking komt alleen via de functioneel beheerder in de catalogus, en de tekst van r11 vervalt voor samenwerkingen.
-- **Definitie van community.** [#139](../bronduidingen/issues/139.md) r11 beperkt een community tot "een samenwerkingsverband van gemeenten die gezamenlijk applicaties (door)ontwikkelen"; het document laat ook leveranciers en anderen deelnemen (§2). Het document gaat voor; de toelichtende tekst van r11 wordt aangepast.
+- **Zelfregistratie van gemeenten en samenwerkingen.** PvE 63 (baseline) noemt als organisatie "Leverancier, Gemeente, Samenwerkingsverband", met de reden "Zelfde functionaliteit die nodig is voor gemeenten". Het document sluit Gemeente en Samenwerking uit van zelfregistratie (§5). Besluit (besluit van de redacteur, 2026-12-01): het document geldt; een ontbrekende samenwerking komt alleen via de functioneel beheerder in de catalogus.
 - **Vereniging of stichting — afwijking van het Archi-model.** Het document kent een vijfde organisatietype *Vereniging of stichting* (VNG, Dimpact), dat zichzelf mag aanmelden (§2, §5, §9); het Archi-model (leidend) kent vier typen. Vereniging en stichting zijn rechtsvormen van een community of samenwerking, net als de gemeenschappelijke regeling, en geen organisatietype (redacteur, 2026-12-01). Gevolg voor de voorbeelden van het document (redacteur, 2026-12-01): Dimpact, een coöperatieve vereniging van 45 gemeenten die oplossingen als iBurgerzaken, Open Online en Open Formulieren aanbiedt, is een Samenwerking (ICT-samenwerking) met deelname als aanbieder; de functioneel beheerder voert haar op, zelf aanmelden kan zij niet. VNG is een koepelorganisatie en staat niet als organisatie in de catalogus: zij is opdrachtgever (zie [Begrippen](begrippen.md)). Te doen: zie [todo](../todo.md).
-- **Typen in de issues.** [#142](../bronduidingen/issues/142.md) r5 noemt dezelfde vier typen als het Archi-model; [#144](../bronduidingen/issues/144.md) r4 filtert ook op *dienstverlener*. Het Archi-model gaat voor. Een dienstverlener is geen type, maar een aanbieder die diensten aanbiedt (zie [68](#68-overzicht-van-aanbieders)).
 - **KvK-nummer — bewuste afwijking van het GIV.** Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) maakt `kvk-nummer` de verplichte unieke aanduiding van een organisatie (tekst, regel 325). Het document vraagt geen extern nummer (§4, §9), in lijn met [#139](../bronduidingen/issues/139.md) r5 en [#66](../bronduidingen/issues/66.md) r18; [#142](../bronduidingen/issues/142.md) r5 laat ook het OIN vervallen. Reden (besluit van de redacteur, 2026-12-01): een community is geen rechtspersoon, en de keuze tussen holding en werkmaatschappij verdwijnt.
 - **Verplichte gegevens binnen het document.** §4 maakt website en algemeen e-mailadres verplicht; §6 stap 3 vraagt "minimaal de naam en het aanspreekpunt"; §9 noemt vóór activering naam, type, deelname en aanspreekpunt. *Voorstel:* §4 is de norm en §6 en §9 verwijzen ernaar; tot dan gelden beide criteria hierboven.
 - **Aanspreekpunt — afwijking van het Archi-model.** Het document maakt het aanspreekpunt een gegeven van de registratie (§4); in het Archi-model is het een Contactpersoon met `isAanspreekpunt`, die bij een account hoort. Besluit (besluit van de redacteur, 2026-12-01): het model geldt. Te doen: zie [todo](../todo.md).
@@ -161,10 +159,8 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 **Conflicten**
 
 - **Stap 7 van §6 tegen §8.** Stap 7 regelt herinneringen en automatisch Inactief als bij goedkeuring gegevens ontbreken; volgens §8 kan een aanmelding zonder de verplichte gegevens niet worden ingediend. Besluit (besluit van de redacteur, 2026-12-01): stap 7 vervalt; wat verplicht is, wordt bij het indienen afgedwongen. Te doen: zie [todo](../todo.md).
-- **Wat 'concept' is.** PvE 64 (baseline), [#139](../bronduidingen/issues/139.md) r5 en [#140](../bronduidingen/issues/140.md) gebruiken 'concept' voor een aanmelding die op fiattering wacht; het document noemt dat Ter beoordeling (§8). Het document gaat voor; de PvE-tekst blijft zichtbaar, met de vertaling in de criteria.
+- **Wat 'concept' is.** PvE 64 (baseline) gebruikt 'concept' voor een aanmelding die op fiattering wacht; het document noemt dat Ter beoordeling (§8). Het document gaat voor; de PvE-tekst blijft zichtbaar, met de vertaling in de criteria.
 - **Wie registraties in 'concept' maakt.** PvE 64 noemt registraties "door aanbod- of gebruik-beheerders"; het document laat alleen een aanmelder en de functioneel beheerder registreren. Een aanbieder die een gebruik-beheerder registreerde, komt pas bij de functioneel beheerder als de aanbieder de registratie overneemt (zie [67](#67-een-ontbrekende-aanbieder-registreren)).
-- **Naam van de status.** [#140](../bronduidingen/issues/140.md) r4 (leverancier, twijfel) stelt *Deactief* voor; het document noemt die status *Inactief*. Het document gaat voor.
-- **Aantal statussen.** [#142](../bronduidingen/issues/142.md) r5 (leverancier, twijfel) kent alleen Concept en Actief. Het document gaat voor.
 
 **Open vragen**
 
@@ -229,7 +225,7 @@ Geen.
 
 **Conflicten**
 
-- **Statussen.** [#142](../bronduidingen/issues/142.md) r5 (leverancier, twijfel) kent de statussen Concept en Actief; het document vier (zie [64](#64-aanmeldingen-beoordelen-en-activeren)). Het document gaat voor. De vier organisatietypen van r5 zijn die van het Archi-model (zie [63](#63-zelf-een-organisatie-aanmelden)).
+Geen.
 
 **Open vragen**
 
@@ -241,7 +237,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 67 | "Als gebruik-beheerder wil ik een aanbieder kunnen registreren die nog niet in de softwarecatalogus bestaat, zodat ik en andere gemeenten voor deze aanbieder pakketten kunnen registreren. Voorbeeld: een gemeente voert een open source community op als aanbieder en voert daarna de door deze community onderhouden open source oplossingen op." |
-| Omschrijving | Een gebruik-beheerder van een gemeente of samenwerking kan een aanbieder registreren die nog niet in de catalogus bestaat, zodat hij en andere afnemers voor die aanbieder pakketten kunnen registreren; bij de aanbieder staat dat een afnemer haar registreerde. Zo'n aanbieder is alleen zichtbaar voor afnemers. Registreert de aanbieder zich later zelf, dan neemt zij de registratie over en volgt die de beoordeling van [64](#64-aanmeldingen-beoordelen-en-activeren). Dit is onderdeel van het registreren van gebruik. |
+| Omschrijving | Een gebruik-beheerder van een gemeente of samenwerking kan een aanbieder registreren die nog niet in de catalogus bestaat, zodat hij en andere afnemers voor die aanbieder pakketten kunnen registreren; bij de aanbieder staat dat een afnemer haar registreerde. Zo'n aanbieder is alleen zichtbaar voor afnemers. Registreert de aanbieder zich later zelf, dan neemt zij de registratie over en volgt die de beoordeling van [64](#64-aanmeldingen-beoordelen-en-activeren). Dit hoort bij het cluster van eisen over aanbod en gebruik; de uitwerking volgt daar. |
 | Informatiemodel | Organisatie als Aanbieder; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent *geregistreerd door* alleen bij Module, Dienst en Koppeling, niet bij een Organisatie ([todo](../todo.md)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
@@ -265,7 +261,7 @@ Geen.
 **Open vragen**
 
 - **Contact met de aanbieder.** Wie benadert de aanbieder om de registratie over te nemen (gemeente of VNG), en wat als die niet reageert? Hangt samen met PvE 6, 9 en 10 (functionaliteitgroep Aanbod).
-- **Overnemen.** Hoe vindt een aanbieder bij het aanmelden de registratie die een afnemer maakte, en wat gebeurt er met de pakketten die afnemers voor haar registreerden? Uit te werken bij Gebruik en Aanbod (PvE 6, 10).
+- **Overnemen.** Hoe vindt een aanbieder bij het aanmelden de registratie die een afnemer maakte, en wat gebeurt er met de pakketten die afnemers voor haar registreerden? Uit te werken in het cluster van eisen over aanbod en gebruik (PvE 6, 10).
 
 ## Ontsluiten organisaties
 
@@ -289,13 +285,13 @@ Geen.
 - Het overzicht toont de organisaties met deelname als aanbieder, ongeacht hun organisatietype *(afgeleid: het document definieert deelname als aanbieder als "De organisatie biedt softwareproducten of diensten aan", §3, precies de groep van PvE 68; het type zegt dat niet)*.
 - Gebruikers van een leverancier zien de contactgegevens van gemeenten niet ([#144](../bronduidingen/issues/144.md) r4).
 - Gebruikers van een gemeente zien alle contactgegevens ([#144](../bronduidingen/issues/144.md) r4).
-- Er is een filter op soort organisatie ([#144](../bronduidingen/issues/144.md) r4), met als waarden de organisatietypen van [63](#63-zelf-een-organisatie-aanmelden) (zie Conflicten).
+- Er is een filter op soort organisatie ([#144](../bronduidingen/issues/144.md) r4), met als waarden de organisatietypen van [63](#63-zelf-een-organisatie-aanmelden).
 - Er is een filter op gedeelde verklaringen, zoals certificaten en verwerkersovereenkomsten, met ja of nee ([#144](../bronduidingen/issues/144.md) r4).
 - Welke organisaties zichtbaar zijn: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
 
 **Conflicten**
 
-- **Soorten organisatie.** [#144](../bronduidingen/issues/144.md) r4 (historisch) filtert op leverancier, dienstverlener, gemeente en samenwerking; het Archi-model (leidend) kent de organisatietypen Gemeente, Leverancier, Samenwerking en Community, en geen *dienstverlener*. Het Archi-model gaat voor. *Voorstel:* filteren op organisatietype en op wat een aanbieder aanbiedt (pakketten, diensten).
+Geen.
 
 **Open vragen**
 
@@ -357,7 +353,7 @@ Geen.
 
 **Conflicten**
 
-- **Aanspreekpunt en contactpersoon.** Het document gebruikt *aanspreekpunt* voor de persoon die over de registratie kan worden benaderd (§4) en in §6 stap 7 *contactpersoon* voor dezelfde persoon; PvE 70 bedoelt een contactpersoon voor vragen over een pakket. [#73](../bronduidingen/issues/73.md) r9 noemt de term "Is aanspreekpunt" onduidelijk. Besluit (besluit van de redacteur, 2026-12-01): het Archi-model geldt; er is één object Contactpersoon, en het aanspreekpunt is een contactpersoon met `isAanspreekpunt` ([Begrippen](begrippen.md)). Te doen: zie [todo](../todo.md), Aanspreekpunt.
+- **Aanspreekpunt en contactpersoon.** Het document gebruikt *aanspreekpunt* voor de persoon die over de registratie kan worden benaderd (§4) en in §6 stap 7 *contactpersoon* voor dezelfde persoon; PvE 70 bedoelt een contactpersoon voor vragen over een pakket. Besluit (besluit van de redacteur, 2026-12-01): het Archi-model geldt; er is één object Contactpersoon, en het aanspreekpunt is een contactpersoon met `isAanspreekpunt` ([Begrippen](begrippen.md)). Te doen: zie [todo](../todo.md), Aanspreekpunt.
 
 **Open vragen**
 

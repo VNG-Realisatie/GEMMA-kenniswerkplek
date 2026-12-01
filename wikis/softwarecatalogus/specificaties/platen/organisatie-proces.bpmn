@@ -7,13 +7,16 @@
     <bpmn:laneSet id="Banen">
       <bpmn:lane id="Baan_aanmelder" name="Aanmelder, daarna aanbod-beheerder">
         <bpmn:flowNodeRef>Start_aanbieder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Keuze_geregistreerd</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Taak_aanmelden</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_overnemen</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Taak_bijhouden</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Einde_bijgehouden</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Baan_gebruikbeheerder" name="Gebruik-beheerder">
         <bpmn:flowNodeRef>Start_ontbrekend</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Taak_ontbrekend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Einde_afnemers</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Baan_functioneelbeheerder" name="Functioneel beheerder (VNG)">
         <bpmn:flowNodeRef>Taak_beoordelen</bpmn:flowNodeRef>
@@ -35,9 +38,12 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_aanbieder" name="Aanbieder wil deelnemen" />
+    <bpmn:exclusiveGateway id="Keuze_geregistreerd" name="Door afnemer geregistreerd?" />
     <bpmn:task id="Taak_aanmelden" name="Organisatie aanmelden (63)" />
+    <bpmn:task id="Taak_overnemen" name="Registratie van afnemer overnemen (67)" />
     <bpmn:startEvent id="Start_ontbrekend" name="Aanbieder ontbreekt" />
     <bpmn:task id="Taak_ontbrekend" name="Ontbrekende aanbieder registreren (67)" />
+    <bpmn:endEvent id="Einde_afnemers" name="Zichtbaar voor afnemers" />
     <bpmn:startEvent id="Start_gemeente" name="Gemeente of samenwerking ontbreekt" />
     <bpmn:task id="Taak_opvoeren" name="Gemeente of samenwerking opvoeren (66)" />
     <bpmn:task id="Taak_beoordelen" name="Aanmelding beoordelen (64)" />
@@ -52,10 +58,13 @@
     <bpmn:startEvent id="Start_herindeling" name="Herindeling of overname" />
     <bpmn:task id="Taak_samenvoegen" name="Organisaties samenvoegen (65)" />
     <bpmn:endEvent id="Einde_samengevoegd" name="Samengevoegd" />
-    <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_aanbieder" targetRef="Taak_aanmelden" />
+    <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_aanbieder" targetRef="Keuze_geregistreerd" />
+    <bpmn:sequenceFlow id="Stroom_17" name="nee" sourceRef="Keuze_geregistreerd" targetRef="Taak_aanmelden" />
+    <bpmn:sequenceFlow id="Stroom_18" name="ja" sourceRef="Keuze_geregistreerd" targetRef="Taak_overnemen" />
+    <bpmn:sequenceFlow id="Stroom_19" sourceRef="Taak_overnemen" targetRef="Taak_beoordelen" />
     <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_aanmelden" targetRef="Taak_beoordelen" />
     <bpmn:sequenceFlow id="Stroom_3" sourceRef="Start_ontbrekend" targetRef="Taak_ontbrekend" />
-    <bpmn:sequenceFlow id="Stroom_4" sourceRef="Taak_ontbrekend" targetRef="Taak_beoordelen" />
+    <bpmn:sequenceFlow id="Stroom_4" sourceRef="Taak_ontbrekend" targetRef="Einde_afnemers" />
     <bpmn:sequenceFlow id="Stroom_5" sourceRef="Taak_beoordelen" targetRef="Keuze_akkoord" />
     <bpmn:sequenceFlow id="Stroom_6" name="ja" sourceRef="Keuze_akkoord" targetRef="Taak_activeren" />
     <bpmn:sequenceFlow id="Stroom_7" name="nee" sourceRef="Keuze_akkoord" targetRef="Einde_afgewezen" />
@@ -72,78 +81,89 @@
   <bpmndi:BPMNDiagram id="Diagram_organisatie">
     <bpmndi:BPMNPlane id="Vlak_organisatie" bpmnElement="Samenwerking_organisatie">
       <bpmndi:BPMNShape id="Pool_organisatie_di" bpmnElement="Pool_organisatie" isHorizontal="true">
-        <dc:Bounds x="0" y="0" width="1320" height="720" />
+        <dc:Bounds x="0" y="0" width="1320" height="790" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_aanmelder_di" bpmnElement="Baan_aanmelder" isHorizontal="true">
-        <dc:Bounds x="30" y="0" width="1290" height="130" />
+        <dc:Bounds x="30" y="0" width="1290" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_gebruikbeheerder_di" bpmnElement="Baan_gebruikbeheerder" isHorizontal="true">
-        <dc:Bounds x="30" y="130" width="1290" height="130" />
+        <dc:Bounds x="30" y="200" width="1290" height="130" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_functioneelbeheerder_di" bpmnElement="Baan_functioneelbeheerder" isHorizontal="true">
-        <dc:Bounds x="30" y="260" width="1290" height="200" />
+        <dc:Bounds x="30" y="330" width="1290" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_catalogus_di" bpmnElement="Baan_catalogus" isHorizontal="true">
-        <dc:Bounds x="30" y="460" width="1290" height="130" />
+        <dc:Bounds x="30" y="530" width="1290" height="130" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_raadpleger_di" bpmnElement="Baan_raadpleger" isHorizontal="true">
-        <dc:Bounds x="30" y="590" width="1290" height="130" />
+        <dc:Bounds x="30" y="660" width="1290" height="130" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_aanbieder_di" bpmnElement="Start_aanbieder">
-        <dc:Bounds x="92" y="47" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="65" y="88" width="90" height="28" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="82" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="66" y="88" width="70" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Keuze_geregistreerd_di" bpmnElement="Keuze_geregistreerd" isMarkerVisible="true">
+        <dc:Bounds x="150" y="40" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="115" y="6" width="120" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_aanmelden_di" bpmnElement="Taak_aanmelden">
-        <dc:Bounds x="180" y="30" width="130" height="70" />
+        <dc:Bounds x="250" y="30" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_overnemen_di" bpmnElement="Taak_overnemen">
+        <dc:Bounds x="250" y="115" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_ontbrekend_di" bpmnElement="Start_ontbrekend">
-        <dc:Bounds x="92" y="177" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="65" y="218" width="90" height="28" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="92" y="247" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="65" y="288" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_ontbrekend_di" bpmnElement="Taak_ontbrekend">
-        <dc:Bounds x="180" y="160" width="130" height="70" />
+        <dc:Bounds x="180" y="230" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_afnemers_di" bpmnElement="Einde_afnemers">
+        <dc:Bounds x="352" y="247" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="325" y="288" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_beoordelen_di" bpmnElement="Taak_beoordelen">
-        <dc:Bounds x="360" y="285" width="130" height="70" />
+        <dc:Bounds x="360" y="355" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Keuze_akkoord_di" bpmnElement="Keuze_akkoord" isMarkerVisible="true">
-        <dc:Bounds x="550" y="295" width="50" height="50" />
-        <bpmndi:BPMNLabel><dc:Bounds x="545" y="272" width="60" height="16" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="550" y="365" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="545" y="342" width="60" height="16" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Einde_afgewezen_di" bpmnElement="Einde_afgewezen">
-        <dc:Bounds x="557" y="387" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="600" y="397" width="70" height="16" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="557" y="457" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="600" y="467" width="70" height="16" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_activeren_di" bpmnElement="Taak_activeren">
-        <dc:Bounds x="660" y="285" width="130" height="70" />
+        <dc:Bounds x="660" y="355" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_gemeente_di" bpmnElement="Start_gemeente">
-        <dc:Bounds x="92" y="387" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="55" y="426" width="110" height="28" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="92" y="457" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="55" y="496" width="110" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_opvoeren_di" bpmnElement="Taak_opvoeren">
-        <dc:Bounds x="180" y="370" width="130" height="70" />
+        <dc:Bounds x="180" y="440" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_herindeling_di" bpmnElement="Start_herindeling">
-        <dc:Bounds x="1022" y="387" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="1008" y="426" width="70" height="28" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="1022" y="457" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1008" y="496" width="70" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_samenvoegen_di" bpmnElement="Taak_samenvoegen">
-        <dc:Bounds x="1080" y="370" width="130" height="70" />
+        <dc:Bounds x="1080" y="440" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Einde_samengevoegd_di" bpmnElement="Einde_samengevoegd">
-        <dc:Bounds x="1232" y="387" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="1205" y="426" width="90" height="16" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="1232" y="457" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1205" y="496" width="90" height="16" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_publiceren_di" bpmnElement="Taak_publiceren">
-        <dc:Bounds x="840" y="490" width="130" height="70" />
+        <dc:Bounds x="840" y="560" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_raadplegen_di" bpmnElement="Taak_raadplegen">
-        <dc:Bounds x="1020" y="620" width="130" height="70" />
+        <dc:Bounds x="1020" y="690" width="130" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Einde_geraadpleegd_di" bpmnElement="Einde_geraadpleegd">
-        <dc:Bounds x="1212" y="637" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="1185" y="676" width="90" height="16" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="1212" y="707" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1185" y="746" width="90" height="16" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_bijhouden_di" bpmnElement="Taak_bijhouden">
         <dc:Bounds x="1020" y="30" width="130" height="70" />
@@ -153,54 +173,65 @@
         <bpmndi:BPMNLabel><dc:Bounds x="1185" y="86" width="90" height="16" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Stroom_1_di" bpmnElement="Stroom_1">
-        <di:waypoint x="128" y="65" /><di:waypoint x="180" y="65" />
+        <di:waypoint x="118" y="65" /><di:waypoint x="150" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_2_di" bpmnElement="Stroom_2">
-        <di:waypoint x="310" y="65" /><di:waypoint x="450" y="65" /><di:waypoint x="450" y="285" />
+        <di:waypoint x="380" y="65" /><di:waypoint x="465" y="65" /><di:waypoint x="465" y="355" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_3_di" bpmnElement="Stroom_3">
-        <di:waypoint x="128" y="195" /><di:waypoint x="180" y="195" />
+        <di:waypoint x="128" y="265" /><di:waypoint x="180" y="265" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_4_di" bpmnElement="Stroom_4">
-        <di:waypoint x="310" y="195" /><di:waypoint x="400" y="195" /><di:waypoint x="400" y="285" />
+        <di:waypoint x="310" y="265" /><di:waypoint x="352" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_17_di" bpmnElement="Stroom_17">
+        <di:waypoint x="200" y="65" /><di:waypoint x="250" y="65" />
+        <bpmndi:BPMNLabel><dc:Bounds x="208" y="47" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_18_di" bpmnElement="Stroom_18">
+        <di:waypoint x="175" y="90" /><di:waypoint x="175" y="150" /><di:waypoint x="250" y="150" />
+        <bpmndi:BPMNLabel><dc:Bounds x="181" y="104" width="20" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_19_di" bpmnElement="Stroom_19">
+        <di:waypoint x="380" y="150" /><di:waypoint x="425" y="150" /><di:waypoint x="425" y="355" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_5_di" bpmnElement="Stroom_5">
-        <di:waypoint x="490" y="320" /><di:waypoint x="550" y="320" />
+        <di:waypoint x="490" y="390" /><di:waypoint x="550" y="390" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_6_di" bpmnElement="Stroom_6">
-        <di:waypoint x="600" y="320" /><di:waypoint x="660" y="320" />
-        <bpmndi:BPMNLabel><dc:Bounds x="618" y="302" width="20" height="14" /></bpmndi:BPMNLabel>
+        <di:waypoint x="600" y="390" /><di:waypoint x="660" y="390" />
+        <bpmndi:BPMNLabel><dc:Bounds x="618" y="372" width="20" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_7_di" bpmnElement="Stroom_7">
-        <di:waypoint x="575" y="345" /><di:waypoint x="575" y="387" />
-        <bpmndi:BPMNLabel><dc:Bounds x="582" y="356" width="24" height="14" /></bpmndi:BPMNLabel>
+        <di:waypoint x="575" y="415" /><di:waypoint x="575" y="457" />
+        <bpmndi:BPMNLabel><dc:Bounds x="582" y="426" width="24" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_8_di" bpmnElement="Stroom_8">
-        <di:waypoint x="128" y="405" /><di:waypoint x="180" y="405" />
+        <di:waypoint x="128" y="475" /><di:waypoint x="180" y="475" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_9_di" bpmnElement="Stroom_9">
-        <di:waypoint x="310" y="405" /><di:waypoint x="520" y="405" /><di:waypoint x="520" y="450" /><di:waypoint x="700" y="450" /><di:waypoint x="700" y="355" />
+        <di:waypoint x="310" y="475" /><di:waypoint x="520" y="475" /><di:waypoint x="520" y="520" /><di:waypoint x="700" y="520" /><di:waypoint x="700" y="425" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_10_di" bpmnElement="Stroom_10">
-        <di:waypoint x="790" y="320" /><di:waypoint x="905" y="320" /><di:waypoint x="905" y="490" />
+        <di:waypoint x="790" y="390" /><di:waypoint x="905" y="390" /><di:waypoint x="905" y="560" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_11_di" bpmnElement="Stroom_11">
-        <di:waypoint x="905" y="560" /><di:waypoint x="905" y="655" /><di:waypoint x="1020" y="655" />
+        <di:waypoint x="905" y="630" /><di:waypoint x="905" y="725" /><di:waypoint x="1020" y="725" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_12_di" bpmnElement="Stroom_12">
-        <di:waypoint x="1150" y="655" /><di:waypoint x="1212" y="655" />
+        <di:waypoint x="1150" y="725" /><di:waypoint x="1212" y="725" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_13_di" bpmnElement="Stroom_13">
-        <di:waypoint x="970" y="525" /><di:waypoint x="1000" y="525" /><di:waypoint x="1000" y="65" /><di:waypoint x="1020" y="65" />
+        <di:waypoint x="970" y="595" /><di:waypoint x="1000" y="595" /><di:waypoint x="1000" y="65" /><di:waypoint x="1020" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_14_di" bpmnElement="Stroom_14">
         <di:waypoint x="1150" y="65" /><di:waypoint x="1212" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_15_di" bpmnElement="Stroom_15">
-        <di:waypoint x="1058" y="405" /><di:waypoint x="1080" y="405" />
+        <di:waypoint x="1058" y="475" /><di:waypoint x="1080" y="475" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_16_di" bpmnElement="Stroom_16">
-        <di:waypoint x="1210" y="405" /><di:waypoint x="1232" y="405" />
+        <di:waypoint x="1210" y="475" /><di:waypoint x="1232" y="475" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
