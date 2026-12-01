@@ -128,9 +128,9 @@ De views *Softwarecatalogus modellering pakketten* en *Softwarecatalogus modelle
 
 Een voorstel is het oordeel van de AI, geen besluit; het blijft een open vraag tot de redacteur beslist.
 
-**1. Organisatietypen.** Het Archi-model kent vier typen (Gemeente, Leverancier, Samenwerking, Community); het [document Registratie van organisaties](../documenten/registratie-van-organisaties-0.1.md) vijf, met *Vereniging of stichting* (§2). Beide zijn concept; het document is uitgewerkter en noemt het model als bron. *Voorstel:* het document volgen en het model bijwerken.
+**1. Organisatietypen.** Het Archi-model kent vier typen (Gemeente, Leverancier, Samenwerking, Community); het [document Registratie van organisaties](../documenten/registratie-van-organisaties-0.1.md) vijf, met *Vereniging of stichting* (§2). Besluit van de redacteur (2026-12-01): het Archi-model is leidend; vereniging en stichting zijn rechtsvormen van een community of samenwerking, net als de gemeenschappelijke regeling, en geen organisatietype. Het document moet worden aangepast; zie [todo](../../todo.md).
 
-**2. Contactgegevens van een organisatie.** Het model noemt website, e-mail en telefoonnummer; het document maakt website en algemeen e-mailadres verplicht en noemt geen telefoonnummer (§4). *Voorstel:* het document volgen; telefoonnummer is een open vraag.
+**2. Contactgegevens van een organisatie.** Het model noemt website, e-mail en telefoonnummer; het document maakt website en algemeen e-mailadres verplicht en noemt geen telefoonnummer (§4). Het Archi-model is leidend (besluit van de redacteur, 2026-12-01): het telefoonnummer is een contactgegeven; de verplichtheid is open. Zie [todo](../../todo.md).
 
 **3. Rollen.** Het model noemt Aanbodbeheerder, Gebruikbeheerder en CISO, "en meer"; het PvE onderscheidt ook raadplegers, functioneel beheerder en IBD-beheerder (PvE 79), het [GIV](2022-alliantie-giv-cim-swc-0-99.md) administrator, beheerder en raadpleger. In het model hoort een rol bij het account; in het GIV bij de koppeling tussen account en organisatie. Gevolg: met een rol per account kan één account niet bij verschillende organisaties een verschillende rol hebben (PvE 83). *Voorstel:* de GIV-structuur aanhouden (rol per account per organisatie) met de rollen van het PvE als waardenlijst.
 
