@@ -8,7 +8,7 @@ Doel (bijgesteld 2026-12-01): het PvE uitwerken tot een volledige, bouwbare set 
 
 ## Besluiten van de redacteur
 
-- Wiki-soort `knowledge-base`; review via `git diff` (2026-11-25).
+- Wiki-soort `knowledge-base` (2026-11-25). De redacteur beoordeelt de pagina's zelf, niet via `git diff` (2026-12-01).
 - Eén pagina per functiegebied (2026-11-25).
 - De bronnen staan in de wiki, niet in de gedeelde `sources/` (2026-11-25). Gevolgen staan in de AGENTS.md van de wiki, sectie Bronnen.
 - Alleen issues die direct over een PvE-eis gaan (2026-11-26): de issues met een PvE-nummer in project 17, Eis en Wens (106 issues voor 105 eisen), plus hun sub-issues (22). Het PvE heeft 108 eisen; 47, 48 en 96 hebben geen issue, eis 57 heeft er twee, en `12.1` in het project staat voor 12a.
@@ -58,7 +58,7 @@ De vorm van een specificatie en de goedkeuringsrubriek staan in de AGENTS.md van
 | 1 | Wiki inrichten, `tools/ophalen.py`, momentopname `2026-11-26` (PvE, project 17), lint en tests groen, commit | middel; Sonnet | klaar |
 | 2 | `signalen.py`: per issue PvE-nummer, projectstatus, wie welk label zette, wie reageerde (rol op GitHub), gesloten met PR of zonder, sleutelwoorden van besluiten; dekking van de 108 eisen. Besluitnemers afleiden en voorleggen; de rubriek toetsen op ±10 issues | hoog; Opus | klaar |
 | 3 | De 128 issues beoordelen en per issue een bronduiding schrijven, met het PvE-ID; partijen per functionaliteitgroep. Elk nieuw document krijgt een bronduiding zodra het binnenkomt, te beginnen met *Registratie van organisaties* 0.1 | hoog; Opus | navragen bij twijfel; commit `add:` per partij |
-| 4 | Per functiegebied de specificaties met status, acceptatiecriteria, conflicten en open vragen: PvE als baseline, daarop de documenten, aangevuld met de issues; de issues die geen specificatie bepalen in `achtergrond/issues.md`. Eerste proef: functiegebied *Organisatie*, waarvoor al een document ligt | hoog; Opus | beoordeelt per functiegebied via `git diff` |
+| 4 | Per functiegebied de specificaties met status, acceptatiecriteria, conflicten en open vragen: PvE als baseline, daarop de documenten, aangevuld met de issues; de issues die geen specificatie bepalen in `achtergrond/issues.md`. Eerste proef: functiegebied *Organisatie*, waarvoor al een document ligt | hoog; Opus | beoordeelt per functiegebied de pagina's |
 | 5 | `dekking.py`, `llmwiki validate --schema page` op alle pagina's, `llmwiki lint`, `commit-check`; eindadvies | middel; Sonnet | eindreview |
 
 Na elk blok wordt `handoff.md` bijgewerkt.

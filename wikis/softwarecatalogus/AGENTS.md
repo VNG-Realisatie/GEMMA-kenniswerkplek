@@ -81,4 +81,4 @@ Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naa
 
 ## Standaard Workflow
 
-Er is nog geen skill. Werk volgens het plan, met skill `wiki-kennis-ingest` als basis. Een pagina wordt gecontroleerd met `uv run python -m llmwiki validate --schema page <bestand>`. De redacteur beoordeelt via `git diff`.
+Er is nog geen skill. Werk volgens het plan, met skill `wiki-kennis-ingest` als basis. Een pagina wordt gecontroleerd met `uv run python -m llmwiki validate --schema page <bestand>`. De redacteur beoordeelt de pagina's zelf, niet via `git diff` (2026-12-01).
