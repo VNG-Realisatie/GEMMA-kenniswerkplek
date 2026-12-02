@@ -539,6 +539,7 @@ Geen.
 
 - Een gebruik-beheerder kan gegevens over en weer bijwerken tussen de catalogus en externe bronnen, zoals een CMDB ([PvE 44](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De uitwisseling loopt via de besloten API's voor het raadplegen (PvE 105) en registreren (PvE 107) van gebruiksinformatie, met de rechten van de gebruik-beheerder; een spreadsheet heen en terug is [Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet) en [13](aanbod.md#13-importeren-uit-een-spreadsheet) *(afgeleid: [#52](../bronduidingen/issues/52.md), Inzichten)*.
+- Welke kant leidt: de bron voor de gegevens die zij levert, de catalogus voor de rest; de bron haalt wijzigingen op met de mutatiedatum, en een gebruik zonder verplicht gegeven komt binnen als onvolledig ([API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api)).
 
 **Conflicten**
 

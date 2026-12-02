@@ -281,18 +281,19 @@ Specificaties: [API en informatiemodel](../specificaties/api-en-informatiemodel.
 | [#96](../bronduidingen/issues/96.md) | 93 | goedgekeurd | Criterium in [93](../specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel): het Archi-model als basis voor formulieren en API's (r6). |
 | [#85](../bronduidingen/issues/85.md) | 104 | geen-specificatie | Alleen realisatie (documentatie en testomgeving van toen); het conflict met de autorisatiematrix en de afgeleide inhoud staan in [104](../specificaties/api-en-informatiemodel.md#104-het-aanbod-lezen-via-een-publieke-api). |
 | [#84](../bronduidingen/issues/84.md) | 105 | twijfel | Achtergrond, zie hieronder. |
-| [#83](../bronduidingen/issues/83.md) | 106 | goedgekeurd | Criterium in [106](../specificaties/api-en-informatiemodel.md#106-aanbod-registreren-via-een-besloten-api): bijwerken van aanbod via een API, could have (r6). |
+| [#83](../bronduidingen/issues/83.md) | 106 | goedgekeurd | Achtergrond, zie hieronder: de API's zijn een eis (besluit van de redacteur, [86](../specificaties/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie)). |
 | [#151](../bronduidingen/issues/151.md) | 107 | niet-goedgekeurd | Achtergrond, zie hieronder. |
 
 ### Twijfel en niet-vastgestelde voorstellen
 
 | Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
 |---|---|---|---|---|
-| [#84](../bronduidingen/issues/84.md) r3 | 105 | De besloten gebruik-API moet met een geldige autorisatie te benaderen en te testen zijn. | Een voornemen voor een test, geen vastgestelde werking. | [105](../specificaties/api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api): zonder geldige autorisatie geen gebruiksinformatie volgt al uit het PvE; wie de autorisatie geeft, is een open vraag. |
+| [#83](../bronduidingen/issues/83.md) r6 | 106 | Bijwerken van aanbod via een API, "een could have, geen eis". | Vastgesteld, maar een besluit van de redacteur maakt de API's een eis; registreren omvat ook toevoegen. | [106](../specificaties/api-en-informatiemodel.md#106-aanbod-registreren-via-een-besloten-api): prioriteit Eis. |
+| [#84](../bronduidingen/issues/84.md) r3 | 105 | De besloten gebruik-API moet met een geldige autorisatie te benaderen en te testen zijn. | Een voornemen voor een test, geen vastgestelde werking. | [105](../specificaties/api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api): zonder geldige autorisatie geen gebruiksinformatie volgt al uit het PvE; wie de autorisatie geeft, is later te beslissen ([todo](../todo.md)). |
 
 ### Niet-goedgekeurd
 
 | Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
 |---|---|---|---|---|
-| [#103](../bronduidingen/issues/103.md) | 86 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [86](../specificaties/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie): de voorstellen uit Ontbrekend (versies, toetsbare criteria) zijn open vragen. |
-| [#151](../bronduidingen/issues/151.md) | 107 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [107](../specificaties/api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api): welke kant leidt en gegevens die de bron niet kent zijn open vragen. |
+| [#103](../bronduidingen/issues/103.md) | 86 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [86](../specificaties/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie): versies en toetsbare criteria zijn besluiten van de redacteur (de actuele versie op de lijst, openbare beschrijving en toetsing). |
+| [#151](../bronduidingen/issues/151.md) | 107 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [107](../specificaties/api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api): welke kant leidt en gegevens die de bron niet kent zijn besluiten van de redacteur, in lijn met het voorstel uit Ontbrekend. |

@@ -115,12 +115,6 @@ Uit de beslisronde van [Gebruik](specificaties/gebruik.md).
 - [ ] **Wie de deelname aan een samenwerking vastlegt.** Wie registreert dat een gemeente deelnemer van een samenwerking is: de samenwerking, de gemeente, of de een met bevestiging door de ander? Dat bepaalt voor wie een samenwerking gebruik mag registreren. Hangt samen met *Deelnemers en onderdelen* hierboven. Specificatie: 39.
 - [ ] **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope, maar alleen Gemeente en Samenwerking kunnen afnemer zijn. Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? Hangt samen met *Andere referentiearchitecturen* (Aanbod). Specificatie: 32.
 
-## Doorgeschoven uit Gebruik (2026-12-02)
-
-Open vragen uit [Gebruik](specificaties/gebruik.md) die bij een ander functiegebied horen.
-
-- [ ] **API's: Welke kant leidt bij uitwisseling met een CMDB.** "Over en weer" (PvE 44) zegt niet welke bron wint als beide zijn gewijzigd. *Voorstel ([#151](bronduidingen/issues/151.md), Ontbrekend):* per gebruik vastleggen of het via de API wordt bijgehouden; zo ja, dan toont het scherm dat, en overschrijft een volgende levering een handmatige wijziging. Uit te werken met PvE 105 en 107. Specificatie: 44.
-
 ## Archi-model tegen PvE en besluiten (Beheren content en configuratie, 2026-12-02)
 
 Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Beheren content en configuratie](specificaties/beheren-content-en-configuratie.md).
@@ -185,3 +179,20 @@ Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-1
 Uit de beslisronde van [Data-migratie](specificaties/data-migratie.md).
 
 - [ ] **Gebruikers en rollen migreren.** [Bijlage 1.1](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) laat gebruikers en rollen meegaan, niet hoe. Met welke rollen, hoe activeert een gebruiker zijn account, en wie is het eerste beheeraccount van een gemigreerde organisatie? Suggestie: alle accounts gaan mee met hun organisatiekoppeling; de rol volgt de huidige rol, of anders de deelname (aanbieder: aanbod-beheerder, afnemer: gebruik-beheerder); de contactpersoon wordt aanspreekpunt en beheerder ([Toegangsbeveiliging](specificaties/toegangsbeveiliging.md) 80); bij de overgang krijgt elk account een uitnodiging waarmee de gebruiker de tweede factor instelt (78), en een verlopen link stuurt de beheerder of de functioneel beheerder opnieuw. Daarna: opnemen in het document Gebruikers en autorisatie. Specificatie: 30.
+
+## Archi-model tegen PvE en besluiten (API en informatiemodel, 2026-12-02)
+
+Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [API en informatiemodel](specificaties/api-en-informatiemodel.md).
+
+- [ ] **Eisen 104–107 in het model.** Het model heeft de vier API's als interfaces, maar niet de eisen; de registreer-API's bedienen er geen toepassing ([#85](bronduidingen/issues/85.md), Ontbrekend). Besluit (besluit van de redacteur, 2026-12-02): de API's zijn een eis en scheiden de datalaag van de serviceslaag; de applicatie Softwarecatalogus gebruikt ze, en eventueel andere toepassingen. Te doen: de eisen 104–107 opnemen met prioriteit Eis, gekoppeld aan hun API's, en de registreer-API's de *Externe toepassing* laten bedienen; de scheiding van datalaag en serviceslaag in een view vastleggen. Specificaties: 86, 104–107.
+- [ ] **Rol van een aanbieder.** Het GIV kent de rol van een aanbieder (producent, leverancier, beheerder); het model niet, en zonder reden ([#96](bronduidingen/issues/96.md), Conflicten). Te doen: een reden vastleggen (bewuste afwijking van het GIV, bijvoorbeeld omdat een dienst met een diensttype die rol overneemt) of de rol opnemen. Specificatie: 93.
+- [ ] **Bron en onvolledig bij een gebruik.** Besluit (besluit van de redacteur, 2026-12-02): een gebruik dat via de API wordt bijgehouden, toont de naam van de bron; een gebruik zonder verplicht gegeven komt binnen als onvolledig, zoals een gemigreerd object. Te doen: vastleggen of de bron en de markering onvolledig gegevens van het model zijn (bij Gebruik, en voor de migratie bij elk object) of gedrag van de software. Specificaties: 107; [Data-migratie](specificaties/data-migratie.md) 30.
+- [ ] **Stand vaststellen bij de gunning.** Besluit (besluit van de redacteur, 2026-12-02): de leverancier leidt in de bouw een logisch informatiemodel af uit een stand van het Archi-model die VNG vaststelt en bij de gunning meelevert; een latere wijziging is een nieuwe stand met een wijzigingslijst. Te doen: bij de voorbereiding van de aanbesteding de stand vaststellen en een wijzigingslijst bijhouden. Specificatie: 93.
+
+## Later te beslissen (API en informatiemodel, 2026-12-02)
+
+- [ ] **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang tot de besloten API's (PvE 105–107), namens welke organisatie en met welke rechten, en hoe authenticeert zij zich, nu elk account met twee factoren inlogt (PvE 92)? Opties uit de beslisronde: (1) de beheerder van een organisatie registreert een toepassing met één rol van die organisatie, OAuth 2.0 volgens het NL GOV Assurance profile (pas toe of leg uit), een geheim met vervaldatum, direct in te trekken, elke aanroep vastgelegd; (2) een persoonlijk token van een account, met de rechten bij de actieve organisatie; (3) toegang per toepassing via de functioneel beheerder. Daarna: de matrix bijwerken (*Autorisatiematrix tegen het PvE (API)*) en het Archi-model aanvullen. Specificaties: [API en informatiemodel](specificaties/api-en-informatiemodel.md) 105–107.
+
+## Doorgeschoven uit API en informatiemodel (2026-12-02)
+
+- [ ] **IBD-wensen (overgeslagen): Kwetsbaarheid.** Het GIV heeft een Kwetsbaarheid (op te halen uit een externe bron, zoals CVE); het Archi-model niet, en zonder reden ([#96](bronduidingen/issues/96.md), Conflicten). Bij het uitwerken van PvE 59–61 vastleggen of zij terugkomt of een bewuste afwijking is. Specificatie: 93.
