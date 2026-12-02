@@ -10,17 +10,7 @@ Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/
 
 ## Hoe issues worden gebruikt
 
-Issues hebben de status **historisch**: gezichtspunten, ideeën en eerdere besluiten. Ze vullen een specificatie aan waar het document en het Archi-model zwijgen, maar gaan daar nooit boven. Elk issue met een PvE-nummer, en elk sub-issue daarvan, heeft een bronduiding in `bronduidingen/issues/<nr>.md`, met de citaten en de onderbouwing. Per issue is één categorie bepaald (AGENTS.md van de wiki, Issues beoordelen); die bepaalt wat er met de inhoud gebeurt:
-
-| Categorie | Wat het betekent | Wat er met de inhoud gebeurt |
-|---|---|---|
-| goedgekeurd | Een besluitnemer stelde de inhoud vast (besluit, akkoord, uitwerking van de gewenste werking). | Wat de besluitnemer vaststelde, wordt een acceptatiecriterium in de specificatie, met een verwijzing naar de bronduiding. Andere voorstellen uit hetzelfde issue staan op deze pagina. |
-| vervallen | Een besluitnemer besloot dat de eis niet nodig is. | De specificatie noemt de eis als vervallen, met het besluit als bron. |
-| twijfel | Er is inhoud, maar een besluitnemer stelde die niet vast, of signalen spreken elkaar tegen. | Staat op deze pagina. De specificatie noemt het hooguit als open vraag. |
-| niet-goedgekeurd | Een vraag, discussie of voorstel zonder besluit. | Staat op deze pagina. De eis blijft zoals in het PvE, tenzij een document haar uitwerkt. |
-| geen-specificatie | Gaat alleen over de realisatie van toen. | Alleen in de bronduiding. |
-
-Een punt van deze pagina wordt pas een specificatie als de redacteur het vaststelt, of als een document of het Archi-model het overneemt.
+Issues hebben de status **historisch**: ze vullen een specificatie aan waar het document en het Archi-model zwijgen, maar gaan daar nooit boven. Hoe ze worden geselecteerd en gelezen, en wat elke categorie met de inhoud doet, staat in [Bronnen](../bronnen.md#issues-lezen-en-filteren). Elk geselecteerd issue heeft een bronduiding in `bronduidingen/issues/<nr>.md`, met de citaten en de onderbouwing. Een punt van deze pagina wordt pas een specificatie als de redacteur het vaststelt, of als een document of het Archi-model het overneemt.
 
 ## Organisatie (PvE 63–71)
 
