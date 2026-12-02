@@ -173,6 +173,9 @@ Toegangsrechten worden primair bepaald door het organisatietype van de organisat
 | Toelichtende tekst | Uitleg bij een veld, stap, filter of knop, bijvoorbeeld als tooltip, die de functioneel beheerder maakt en wijzigt. Niet de uitleg bij een GEMMA-concept: die komt uit de GEMMA (PvE 75). | PvE 23; [#29](../bronduidingen/issues/29.md) r4 (voorbeelden) | Tooltip, helptekst |
 | Filteroptie | Filter in een overzicht op een eigenschap of relatie van een object, met de waarden uit de waardenlijst van het Archi-model (afgeleid: [#27](../bronduidingen/issues/27.md), Inzichten). | PvE 25 | Leverancier: facet |
 | Beginscherm | Het scherm waarop een gebruiker begint, met de belangrijkste informatie voor zijn gebruikersrol. | PvE 26 (geciteerd in [#26](../bronduidingen/issues/26.md)) | PvE: startpagina doelgroep; [#26](../bronduidingen/issues/26.md) r7 en Archi-model: dashboard |
+| Menustructuur | De indeling van de menu's waarmee een bezoeker de pagina's en functies van de catalogus bereikt; de functioneel beheerder past haar aan. | PvE 22 (geciteerd in [#30](../bronduidingen/issues/30.md)) | Autorisatiematrix: Beheren configuratie |
+| Foutmelding | Melding bij een controle in een wizard of formulier, zoals een verplicht veld dat niet is ingevuld; zegt wat er misging en wat de oorzaak is. De functioneel beheerder bepaalt de tekst. | PvE 23, PvE 102; [#29](../bronduidingen/issues/29.md) r4 (voorbeeld) | |
+| Waarderen (zoeken) | Invloed uitoefenen op de volgorde van zoekresultaten, naast het aangeven over welke velden gezocht wordt. | PvE 27 (geciteerd in [#25](../bronduidingen/issues/25.md)) | Gewicht, ranking |
 
 ## Common Ground
 

@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-02
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md) en [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md) en [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md).
 
 ## Hoe issues worden gebruikt
 
@@ -234,3 +234,31 @@ Specificaties: [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md). H
 | [#62](../bronduidingen/issues/62.md) | 81 | Wat er gebeurt met gebruikers bij het verwijderen of fuseren van een organisatie (r2). | Vraag van de leverancier, zonder reactie van een besluitnemer. | [81](../specificaties/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie): koppelingen bij samenvoegen en Inactief zijn een besluit van de redacteur. |
 | [#60](../bronduidingen/issues/60.md) | 83 | Het gaat om gebruikers die in meerdere gemeenten actief zijn; een samenwerking registreert voor deelnemers op een andere manier (r2). | Uitleg van de leverancier; een besluitnemer vroeg om uitleg (r6). | [83](../specificaties/toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account): het onderscheid met registreren voor deelnemers, afgeleid uit het Archi-model. |
 | [#104](../bronduidingen/issues/104.md) | 85 | Impersonatie "opgelost" door met een beheeraccount naar elke organisatie te kunnen wisselen (r5). | Oplossing van de leverancier; een besluitnemer schreef dat onduidelijk is hoe het werkt (r6). Het strijdt met het document: wisselen alleen naar gekoppelde organisaties, zonder extra rechten (§3.4, §5). | Niet; [85](../specificaties/toegangsbeveiliging.md#85-voordoen-als-een-ander-account) is uitgewerkt met besluiten van de redacteur. |
+
+## Beheren content en configuratie (PvE 22–27)
+
+Specificaties: [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md). Geen document werkt deze eisen uit; de autorisatiematrix (document Gebruikers en autorisatie, §12) bepaalt wie ze uitvoert, het Archi-model kent het dashboard en de wizards. Geen issue is goedgekeurd.
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#30](../bronduidingen/issues/30.md) | 22 | geen-specificatie | Alleen realisatie (planning, testbevindingen); het voorstel uit Ontbrekend staat als open vraag in [22](../specificaties/beheren-content-en-configuratie.md#22-de-menustructuur-aanpassen). |
+| [#29](../bronduidingen/issues/29.md) | 23 | twijfel | Achtergrond, zie hieronder. |
+| [#28](../bronduidingen/issues/28.md) | 24 | geen-specificatie | Alleen realisatie (keuze van de leverancier, testbevindingen); de voorstellen uit Ontbrekend staan als open vragen in [24](../specificaties/beheren-content-en-configuratie.md#24-content-publiceren). |
+| [#27](../bronduidingen/issues/27.md) | 25 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#26](../bronduidingen/issues/26.md) | 26 | twijfel | Achtergrond, zie hieronder. |
+| [#25](../bronduidingen/issues/25.md) | 27 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#29](../bronduidingen/issues/29.md) r4 | 23 | Voorbeelden van plekken voor teksten: de formulieren van de huidige catalogus, tooltips bij filters en bij de knop om een pakket toe te voegen, toelichting in het formulier van de aanbieder, foutmeldingen bij verplichte velden. | Antwoord op een vraag om voorbeelden, geen vaststelling. | [23](../specificaties/beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen), open vraag *Welke teksten*. |
+| [#26](../bronduidingen/issues/26.md) r3, r4 | 26 | Een "eerste aanzet" voor beginschermen per rol (CISO, inkoop, beheerders van gemeenten en samenwerkingen) en een "voorzet" voor de rollen CISO, inkoper en IBD. | Zelf voorlopig genoemd. CISO en IBD-beheerder komen bij de IBD-wensen; een inkoper is geen rol. | [26](../specificaties/beheren-content-en-configuratie.md#26-beginschermen-per-rol), open vraag *Wat een beginscherm toont*. |
+| [#26](../bronduidingen/issues/26.md) r6, r7, r8 | 26 | Openen op gebruik of op applicaties (r6); altijd openen op een dashboard met een tekstuele instructie (r7); de tekst moet nog komen "voor de verschillende gebruikersgroepen" (r8). | r6 en r7 zijn van de leverancier; geen besluitnemer bevestigde het gemelde besluit. | [26](../specificaties/beheren-content-en-configuratie.md#26-beginschermen-per-rol), open vraag *Eén dashboard of een beginscherm per rol*. |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#27](../bronduidingen/issues/27.md) | 25 | Filters (facets) aan en uit te zetten per eigenschap (r2, r3). | Lezing van de leverancier zonder besluit; de reacties van een besluitnemer zijn testbevindingen. | [25](../specificaties/beheren-content-en-configuratie.md#25-filteropties-in-overzichten-beheren): het filter als eigenschap van het model is afgeleid; per overzicht en voorgeschreven filters zijn open vragen. |
+| [#25](../bronduidingen/issues/25.md) | 27 | Herhaalt het PvE; indeling als wens en planning (r3). | Geen inhoud vastgesteld. | [27](../specificaties/beheren-content-en-configuratie.md#27-zoeken-instellen), open vraag *Wat waarderen is*. |
