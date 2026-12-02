@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-02
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md) en [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md) en [Data-migratie](../specificaties/data-migratie.md).
 
 ## Hoe issues worden gebruikt
 
@@ -262,3 +262,17 @@ Specificaties: [Beheren content en configuratie](../specificaties/beheren-conten
 |---|---|---|---|---|
 | [#27](../bronduidingen/issues/27.md) | 25 | Filters (facets) aan en uit te zetten per eigenschap (r2, r3). | Lezing van de leverancier zonder besluit; de reacties van een besluitnemer zijn testbevindingen. | [25](../specificaties/beheren-content-en-configuratie.md#25-filteropties-in-overzichten-beheren): het filter als eigenschap van het model is afgeleid; per overzicht en voorgeschreven filters zijn besluiten van de redacteur. |
 | [#25](../bronduidingen/issues/25.md) | 27 | Herhaalt het PvE; indeling als wens en planning (r3). | Geen inhoud vastgesteld. | [27](../specificaties/beheren-content-en-configuratie.md#27-zoeken-instellen): een gewicht per veld is een besluit van de redacteur. |
+
+## Data-migratie (PvE 30)
+
+Specificaties: [Data-migratie](../specificaties/data-migratie.md). Geen document werkt deze eis uit; het Archi-model beschrijft de export van de huidige catalogus.
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#23](../bronduidingen/issues/23.md) | 30 | goedgekeurd | Criteria in [30](../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): wat meegaat (r10, r19), de omzetting naar de termen van het model (r19), dubbele versies (r23), verouderde GEMMA-verwijzingen (r24), lege velden (r7), koppelingen als voorwaarde voor acceptatie (r25). r27: zie hieronder. |
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#23](../bronduidingen/issues/23.md) r27 | 30 | "Elk gebruik object dient altijd een **afnemer** te hebben"; 545 gebruiksobjecten (2,2%) in de dataset hebben er geen, alle bij een koppeling. | Bevinding en stelling van de leverancier; geen besluitnemer reageerde. Wel volgt de stelling het model: een afnemer registreert een gebruik. | [30](../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), Open vragen (gebruik zonder afnemer). |

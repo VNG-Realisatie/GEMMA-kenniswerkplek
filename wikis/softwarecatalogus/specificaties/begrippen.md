@@ -192,6 +192,9 @@ Toegangsrechten worden primair bepaald door het organisatietype van de organisat
 |---|---|---|---|
 | Huidige catalogus | De Softwarecatalogus die nu in gebruik is; haar ArchiMate-export beschrijft welke gegevens er zijn. | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md), AMEFF-export van de huidige catalogus | PvE: huidige SWC |
 | Data-migratie | Het overzetten van de gegevens van de huidige catalogus naar de nieuwe, omgezet naar de termen van het Archi-model, zodat aanbieders en afnemers ze niet opnieuw invoeren: organisaties met hun relaties, pakketten en versies, koppelingen, gebruik en (afgeleid) accounts. | PvE 30; [#23](../bronduidingen/issues/23.md) r10, r19, r23 | |
+| Dataset (migratie) | De gegevens van de huidige catalogus, per objecttype een bestand (organisaties, modules en moduleversies, koppelingen), waarin besluitnemers de gegevens al omzetten naar de termen van het Archi-model; de bron van de migratie. | [#23](../bronduidingen/issues/23.md) r19, r20 | Import, importbestand |
+| Versie vanuit gebruik | Pakketversie die een gemeente of samenwerking in de huidige catalogus opvoerde; zij vervalt bij de migratie als de leverancier dezelfde versie registreerde. | [#23](../bronduidingen/issues/23.md) r23 | Dubbeling |
+| Verouderde GEMMA-verwijzing | Relatie van een pakket, versie of gebruik met een referentiecomponent of standaard die niet meer in de GEMMA staat. | [#23](../bronduidingen/issues/23.md) r24 | |
 
 ## API en informatiemodel
 
