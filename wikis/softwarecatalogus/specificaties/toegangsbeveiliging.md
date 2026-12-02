@@ -41,7 +41,7 @@ Lezen: de tabel van een eis begint met het PvE-nummer en de PvE-tekst (baseline)
 | [82](#82-toegang-vragen-bij-een-bestaande-organisatie) | Toegang vragen bij een bestaande organisatie | Beheren gebruikers en rollen | Eis | gewijzigd | voorgesteld |
 | [83](#83-meerdere-organisaties-met-één-account) | Meerdere organisaties met één account | Beheren gebruikers en rollen | Eis | aanvullend | voorgesteld |
 | [84](#84-afscherming-voor-aanbieders) | Afscherming voor aanbieders | Beheren gebruikers en rollen | Eis | gewijzigd | voorgesteld |
-| [85](#85-voordoen-als-een-ander-account) | Voordoen als een ander account | Impersonatie | Wens | bestaand | baseline |
+| [85](#85-voordoen-als-een-ander-account) | Voordoen als een ander account | Impersonatie | Wens | aanvullend | voorgesteld |
 
 Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
 
@@ -52,13 +52,13 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 | Kenmerk | Waarde |
 |---|---|
 | PvE 78 | "Als aanbod- en gebruik-beheerder van een organisatie wil ik mijn collega's toegang kunnen geven tot de softwarecatalogus, opdat ik dit onafhankelijk van VNGR kan beheren" Rol: Aanbod- en gebruik-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | De beheerder van een organisatie (een aanbod-beheerder of gebruik-beheerder) geeft collega's zelf toegang: hij maakt een gebruiker aan, of koppelt een bestaand account aan de eigen organisatie, met een rol. Hij ziet wanneer gebruikers van de eigen organisatie het laatst inlogden en trekt rollen en koppelingen direct in, ook in een lopende sessie, zonder de koppelingen met andere organisaties te raken. Elke wijziging in rechten wordt vastgelegd. De organisatie is zelf verantwoordelijk voor de continuïteit van het beheer. Hier staan ook het intrekken en de logging, die alle eisen van deze functionaliteitgroep raken. |
-| Informatiemodel | Account, Rol met Roltype, Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de organisatiekoppeling die de rollen draagt ([79](#79-gebruikersrollen-en-rechten)), de laatste inlog en de logging van rechten ontbreken in het model ([todo](../todo.md)). |
+| Omschrijving | De beheerder van een organisatie (een aanbod-beheerder of gebruik-beheerder) geeft collega's zelf toegang: hij maakt een gebruiker aan, of koppelt een bestaand account aan de eigen organisatie, met een rol. Een nieuwe gebruiker krijgt een uitnodiging, een bestaand account een melding; elk account logt in met twee factoren. De beheerder ziet wanneer gebruikers van de eigen organisatie het laatst inlogden en namens zijn organisatie werkten, en trekt rollen en koppelingen direct in, ook in een lopende sessie, zonder de koppelingen met andere organisaties te raken. Elke wijziging in rechten wordt vastgelegd. De organisatie is zelf verantwoordelijk voor de continuïteit van het beheer. Hier staan ook het intrekken en de logging, die alle eisen van deze functionaliteitgroep raken. |
+| Informatiemodel | Account, Rol met Roltype, Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de organisatiekoppeling die de rollen draagt ([79](#79-gebruikersrollen-en-rechten)), de gegevens van Account en Contactpersoon, de laatste inlog en de logging van rechten ontbreken in het model ([todo](../todo.md)). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging (intrekken, logging) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.1, §3.5, §4.1, §7, §8, §10, §12; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) |
+| Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.1, §3.5, §4.1, §7, §8, §10, §12; [#65](../bronduidingen/issues/65.md) (goedgekeurd, r5, r6, r13); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md); [PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
@@ -73,13 +73,27 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - "Beheerders beheren uitsluitend de organisatiekoppelingen waarvoor zij bevoegd zijn." ([document §3.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
 - "Een organisatiebeheerder kan geen rechten wijzigen voor organisaties waarvoor deze geen beheerrechten heeft." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
 - "Er kunnen meerdere beheerders van een organisatie zijn." ([document §3.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
+- Een beheerder kan alleen rollen kiezen die bij zijn organisatie passen: "De rollen dienen nog gekoppeld te worden het type organisatie" ([#65](../bronduidingen/issues/65.md) r5).
+- Dat zijn de gebruikersrollen die passen bij de deelname van de eigen organisatie: aanbod-beheerder bij een aanbieder; gebruik-beheerder en gebruik-raadpleger bij een afnemer. Voorzieningsbrede rollen kent alleen de functioneel beheerder toe.
+- Toegang geven en een contactpersoon aanwijzen ([Organisatie 70](organisatie.md#70-contactpersonen-per-pakket)) zijn twee handelingen: de beheerder voegt eerst een gebruiker toe en bepaalt daarna of die contactpersoon is: "Is het eigenlijk 'Gebruiker toevoegen', waarna je daarna pas bepaald of het een contactpersoon is" ([#65](../bronduidingen/issues/65.md) r13).
 - De autorisatiematrix geeft bij "Beheren gebruikers en rollen" "Ja (eigen organisatie)" aan de aanbod-beheerder en de gebruik-beheerder, "Ja (alles)" aan de functioneel beheerder, en "Nee" aan de gebruik-raadpleger, de VNG-raadpleger en de bezoeker ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
+
+*Uitnodigen en inloggen*
+
+- Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen.
+- Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
+- "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
+- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie ([#65](../bronduidingen/issues/65.md) r6); het Archi-model neemt ze op bij Account en Contactpersoon ([todo](../todo.md)).
+- Elk account logt in met twee factoren, ook een raadpleger.
+- De twee factoren zijn "Een username, password (iets weten)" en "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 *Continuïteit en inactiviteit*
 
 - "Een organisatie is zelf verantwoordelijk voor continuïteit van het beheer, bijvoorbeeld bij vertrek of afwezigheid van een beheerder." ([document §3.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
 - "Langdurige inactiviteit leidt niet automatisch tot het intrekken van rechten." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
 - "De beheerder kan voor gebruikers van de eigen organisatie de laatste inlog zien." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
+- Naast de laatste inlog van het account ziet de beheerder wanneer de gebruiker het laatst met de eigen organisatie als actieve organisatie werkte.
+- De laatste beheerdersrol van een organisatie kan niet worden ingetrokken. Is er toch geen beheerder meer, dan wijst de functioneel beheerder een nieuwe aan langs de route van [80](#80-het-eerste-beheeraccount).
 - "De organisatie bepaalt zelf of bestaande rechten moeten worden aangepast of ingetrokken." ([document §3.5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
 
 *Intrekken*
@@ -89,12 +103,26 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - "Het intrekken van rechten werkt direct, ook binnen een bestaande sessie." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
 - "Het intrekken van één rol laat alleen de overige, nog geldige rechten bestaan." ([document §7.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
 - "Verwijdering van een organisatiekoppeling laat de rechten bij andere organisaties intact." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)) Voorbeeld: "een gebruiker beheert gemeente A, gemeente B en samenwerking C. De beheerder van gemeente A trekt de toegang tot A in. De gebruiker kan daarna nog werken voor B en C, volgens de daar toegekende rechten" ([document §7.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)).
+- Bij het intrekken toont de catalogus waar de gebruiker contactpersoon of aanspreekpunt is. Het laatste aanspreekpunt van een organisatie kan niet worden ingetrokken zonder opvolger.
 - "Het verwijderen van organisatierechten is een andere handeling dan het verwijderen of blokkeren van het gehele account." ([document §7.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
+- De functioneel beheerder blokkeert en verwijdert accounts; een gebruiker kan zijn eigen account verwijderen.
+
+*Eigen gegevens*
+
+- Naam en e-mailadres beheert de gebruiker zelf; een nieuw e-mailadres geldt pas na bevestiging. Een beheerder beheert alleen de koppeling en de rollen bij de eigen organisatie.
+- Trekt een beheerder de laatste koppeling in van een account met een e-mailadres van zijn organisatie, dan krijgt de gebruiker een melding dat hij zijn e-mailadres moet wijzigen. Aanleiding: wie vertrekt, heeft geen e-mailadres van die organisatie meer ([document §7.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)).
 
 *Logging*
 
 - "Wijzigingen in gebruikersrechten worden gelogd." ([document §8](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
 - "Toekenning, wijziging en intrekking van rollen en organisatiekoppelingen zijn herleidbaar in de logging." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
+- De logging legt per gebeurtenis vast ([document §8](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend)):
+  - "Gebruiker toegevoegd aan organisatie": "Tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie en toegekende rollen."
+  - "Rol toegekend of gewijzigd": "Tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie, oude en nieuwe rollen."
+  - "Rol of organisatiekoppeling ingetrokken": "Tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie en ingetrokken rechten."
+  - "Eerste beheeraccount aangemaakt of gefiatteerd": "Tijdstip, uitvoerende functioneel beheerder, betrokken gebruiker en organisatie."
+- "Bewaar de herleidbaarheid van een wijziging ook nadat de bijbehorende organisatiekoppeling is verwijderd." ([document §8](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
+- De functioneel beheerder raadpleegt alle logging van rechten, een beheerder die van de eigen organisatie.
 
 **Conflicten**
 
@@ -102,36 +130,29 @@ Geen.
 
 **Open vragen**
 
-- **Uitnodigen en activeren.** Hoe krijgt een nieuwe gebruiker toegang nadat de beheerder hem heeft toegevoegd? Het document zegt het niet. *Voorstel ([document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#ontbrekend-en-verbeteringen), Ontbrekend):* de nieuwe gebruiker krijgt een uitnodiging met een activatielink die beperkt geldig is, zonder wachtwoord in de e-mail; de gebruikersnaam is het e-mailadres; een bestaand account krijgt een melding van de nieuwe koppeling.
-- **Inloggen met twee factoren.** PvE 92 (Eis, niet-functioneel) vraagt voor het beheren van gegevens inloggen met een wachtwoord en een TOTP-token; het document noemt authenticatie niet. *Voorstel:* elk account logt in met twee factoren, ook een raadpleger, want ook die ziet gemeentegegevens.
-- **Opmerkingen bij een test als gewenste werking ([#65](../bronduidingen/issues/65.md), twijfel).** Besluitnemers merkten bij tests op: de gebruikersnaam is het e-mailadres (r6); de gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie (r6); de rollen die een beheerder kan kiezen, hangen af van het type organisatie (r5); een beheerder voegt eerst een gebruiker toe en bepaalt daarna of die contactpersoon is (r13). *Voorstel:* deze vier punten gelden als vastgestelde gewenste werking, en de gegevens van Account en Contactpersoon komen in het Archi-model, dat ze nu niet noemt.
-- **Wat een beheerder mag toekennen.** "Rollen toekennen: vastleggen welke organisatiegebonden rollen een aanbod- of gebruik-beheerder mag toekennen; voorzieningsbrede rollen blijven apart afgebakend." (document §11) *Voorstel:* een beheerder kent alleen gebruikersrollen toe die passen bij de deelname van de eigen organisatie: aanbod-beheerder bij een aanbieder; gebruik-beheerder en gebruik-raadpleger bij een afnemer. Voorzieningsbrede rollen kent alleen de functioneel beheerder toe.
-- **De laatste beheerder.** Het document sluit automatische vervanging uit (§11), maar zegt niet of de catalogus verhindert dat de laatste beheerder van een organisatie verdwijnt. *Voorstel:* de catalogus staat het intrekken van de laatste beheerdersrol van een organisatie niet toe; is er toch geen beheerder meer, dan wijst de functioneel beheerder een nieuwe aan langs de route van [80](#80-het-eerste-beheeraccount).
-- **Contactpersoon en aanspreekpunt bij intrekken.** Een contactpersoon hoort bij een account ([Organisatie 70](organisatie.md#70-contactpersonen-per-pakket)); wat er gebeurt als zijn koppeling wordt ingetrokken, zegt geen bron. *Voorstel:* bij het intrekken toont de catalogus waar de gebruiker contactpersoon of aanspreekpunt is; het laatste aanspreekpunt van een organisatie kan niet worden ingetrokken zonder opvolger.
-- **E-mailadres na vertrek.** "Een belangrijk detail is wel dat het mailadres van de gebruiker niet meer van de organisatie kan zijn waar deze 'vertrekt'." (document §7.1) Wie het adres wijzigt, zegt het document niet. *Voorstel:* naam en e-mailadres beheert de gebruiker zelf, met bevestiging van een nieuw adres; een beheerder beheert alleen de koppeling en de rollen bij de eigen organisatie. Trekt een beheerder de laatste koppeling in van een account met een adres van zijn organisatie, dan krijgt de gebruiker een melding dat hij zijn adres moet wijzigen.
-- **Laatste inlog per account of per organisatie.** "De laatste inlog toont accountactiviteit. [...] Bepaal bij de uitwerking of naast de laatste inlog ook activiteit per organisatie gewenst is." (document §8) *Voorstel:* de beheerder ziet per gebruiker wanneer die het laatst met zijn organisatie als actieve organisatie werkte; zo ziet hij geen activiteit bij andere organisaties.
-- **Inhoud en inzage van de logging.** Het document stelt per gebeurtenis vast te leggen gegevens voor (toegevoegd, rol toegekend of gewijzigd, ingetrokken, eerste beheeraccount, aanvraag afgehandeld: tijdstip, uitvoerder, betrokken gebruiker, organisatie, rollen), met "Bewaar de herleidbaarheid van een wijziging ook nadat de bijbehorende organisatiekoppeling is verwijderd" (§8); wie de logging raadpleegt en hoe lang zij wordt bewaard, is open (§8, §11). PvE 90 (Wens) vraagt logging van alle activiteiten. *Voorstel:* de tabel van §8 overnemen; de functioneel beheerder raadpleegt alle logging, een beheerder die van de eigen organisatie; de bewaartermijn als vraag aan de product owner.
-- **Account verwijderen of blokkeren.** Het document onderscheidt het van intrekken (§7.2), maar zegt niet wie het doet en hoe lang een account zonder koppeling blijft bestaan. *Voorstel:* de functioneel beheerder blokkeert en verwijdert accounts; een gebruiker kan zijn eigen account verwijderen; de bewaartermijn van een account zonder koppeling als vraag aan de product owner.
+- **Bewaartermijnen.** Hoe lang wordt de logging van rechten bewaard (document §8, §11), en hoe lang blijft een account zonder organisatiekoppeling bestaan? *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 79 Gebruikersrollen en rechten
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 79 | "Als functioneel beheerder wil ik dat er meerdere type gebruikersrollen komen met bijbehorende rechten, zodat ieder in zijn rol de juiste werkzaamheden kan uitvoeren (zie ook informatiemodel voorzieningencatalogus)." Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | De catalogus kent gebruikersrollen met elk hun rechten, volgens de autorisatiematrix; waar die het PvE tegenspreekt, gaat het PvE voor. Organisatiegebonden rollen (aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger) worden per organisatie toegekend; voorzieningsbrede rollen (functioneel beheerder, VNG-raadpleger) horen bij de voorziening. Drie onderscheidingen bepalen samen wat iemand mag: het organisatietype de inzage, de deelname de functie, de gebruikersrol de rechten binnen de organisatie. |
-| Informatiemodel | Account, Rol met Roltype, Organisatie met Organisatietype, Aanbieder, Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de rol hoort bij de organisatiekoppeling, niet bij het account, en de waardenlijst Roltype is niet af (zie Conflicten). |
+| Omschrijving | De catalogus kent zes gebruikersrollen met elk hun rechten, volgens de autorisatiematrix, die voorlopig is; waar die het PvE tegenspreekt, gaat het PvE voor. Organisatiegebonden rollen (aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger) worden per organisatie toegekend; voorzieningsbrede rollen (functioneel beheerder, VNG-raadpleger) horen bij de voorziening. Drie onderscheidingen bepalen samen wat iemand mag: het organisatietype de inzage, de deelname de functie, de gebruikersrol de rechten binnen de organisatie. |
+| Informatiemodel | Account, Rol met Roltype, Organisatie met Organisatietype, Aanbieder, Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de rol hoort bij de organisatiekoppeling, niet bij het account, en de waardenlijst Roltype heeft de zes rollen van het document ([todo](../todo.md)). |
 | Type | Functioneel — beheer (autorisatie); niet-functioneel — beveiliging |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §1, §2, §3.3, §9, §11, §12; [#64](../bronduidingen/issues/64.md) (goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) |
+| Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §1, §2, §3.3, §9, §11, §12; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) |
 
 **Acceptatiecriteria**
 
 *Rollen*
 
 - Er zijn meerdere typen gebruikersrollen met bijbehorende rechten, zodat ieder in zijn rol de juiste werkzaamheden kan uitvoeren ([PvE 79](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De rollen zijn aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger, functioneel beheerder, VNG-raadpleger en bezoeker, met de betekenis uit [Begrippen](begrippen.md) ([document §2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); de aanbod-raadpleger van het PvE is de bezoeker: "Bezoeker (was aanbod-raadpleger)" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)). Of CISO en IBD-beheerder rollen zijn, is open (Conflicten).
+- De rollen zijn aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger, functioneel beheerder, VNG-raadpleger en bezoeker, met de betekenis uit [Begrippen](begrippen.md) ([document §2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); de aanbod-raadpleger van het PvE is de bezoeker: "Bezoeker (was aanbod-raadpleger)" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
+- Een rol wordt toegekend in de organisatiekoppeling, niet aan het account; het Archi-model wordt daarop aangepast ([todo](../todo.md), *Rol per organisatiekoppeling*). Dat maakt verschillende rollen bij verschillende organisaties mogelijk ([83](#83-meerdere-organisaties-met-één-account)).
+- CISO en IBD-beheerder, die het PvE noemt (PvE 50, 52, 59, 92) en het Archi-model deels (CISO), zijn nu geen rol; ze komen bij het uitwerken van de IBD-wensen ([todo](../todo.md), Doorgeschoven).
 - "Organisatiegebonden rollen worden per organisatie toegekend." ([document §9](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend))
 - "Rollen worden per organisatie toegekend. Rechten bij organisatie A geven geen bewerkrechten bij organisatie B." ([document §3.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend))
 - Aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger zijn organisatiegebonden ([document §3.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt)); functioneel beheerder en VNG-raadpleger zijn voorzieningsbreed: ze hebben geen organisatiekoppeling, en alleen de functioneel beheerder kent ze toe *(afgeleid: §11 houdt "voorzieningsbrede rollen [...] apart afgebakend", en VNG staat niet als organisatie in de catalogus, [Begrippen](begrippen.md), Koepelorganisatie)*.
@@ -143,26 +164,25 @@ Geen.
 
 *Autorisatiematrix*
 
-- "De autorisatiematrix vormt de basis voor de rechten per rol." ([document §1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); "Op https://vng-realisatie.github.io/Softwarecatalogus/docs/AutorisatieMatrix staan de rechten en de rollen." ([#64](../bronduidingen/issues/64.md) r6). De matrix staat in §12 van het document; de regel per functionaliteit staat bij de eisen van elk functiegebied.
+- "De autorisatiematrix vormt de basis voor de rechten per rol." ([document §1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); de matrix staat in §12 van het document, de regel per functionaliteit bij de eisen van elk functiegebied.
+- De matrix is voorlopig, niet vastgesteld: haar regels gelden als inhoud van een concept-document, met status *voorgesteld*, tot de opsteller haar bijwerkt en zij wordt vastgesteld ([todo](../todo.md), *Autorisatiematrix vaststellen*).
 - "Een Ja zonder verdere toelichting in de bron bepaalt niet zelfstandig de reikwijdte voor andere organisaties." ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md))
 - Waar de matrix het PvE tegenspreekt, gaat het PvE voor: *Raadplegen aanbod* ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)), *Tonen statistieken gebruik* ([Aanbod 20](aanbod.md#20-statistieken)), *Filteren pakketoverzicht* ([Gebruik 31](gebruik.md#31-het-eigen-pakketoverzicht-filteren)), *Raadplegen gebruik* ([Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik)), *Ontsluiten architectuur concepten* ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)) en *Plotten op views* ([Referentiearchitectuur 77](referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view)). Zo ook *Ontsluiten organisaties*, waar de matrix de gebruik-raadpleger en de bezoeker "Nee" geeft: het overzicht van aanbieders is er voor elke bezoeker ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders), PvE 68 rol *Alle*), dat van afnemers voor de gebruik-raadpleger (PvE 69). De matrix in het document wordt op deze regels bijgewerkt ([todo](../todo.md)).
 
 **Conflicten**
 
-- **Rol per account of per organisatiekoppeling.** In het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie) *behoort* een account *tot* een organisatie en *heeft* het een rol; het [document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#conflicten) (§2, §3.3) en het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) leggen de rollen bij de koppeling tussen account en organisatie. Met een rol per account kan één account niet bij twee organisaties een verschillende rol hebben, wat PvE 83 (baseline) vraagt. Het model is leidend voor objecten, maar spreekt hier het PvE tegen. *Voorstel:* het model aanpassen naar het document: een organisatiekoppeling die de rollen draagt ([todo](../todo.md), *Rol per organisatiekoppeling*).
-- **Welke rollen.** Het document noemt zes rollen (§2); het Archi-model Aanbodbeheerder, Gebruikbeheerder en CISO, "..", en mist de raadplegers, de functioneel beheerder en de VNG-raadpleger; het PvE noemt ook de CISO (PvE 50, 59; PvE 92 "Mogelijke rollen zijn bijvoorbeeld: Aanbod- en gebruik-beheerder, Ciso") en de IBD-beheerder (PvE 52, 56, 57, 60, 61), die beide alleen in de overgeslagen IBD-wensen rechten krijgen; de VNG-raadpleger staat niet in het PvE. *Voorstel:* de waardenlijst Roltype in het model wordt de zes rollen van het document plus de CISO (in het model, organisatiegebonden bij een afnemer); de rechten van de CISO en de IBD-beheerder volgen met de IBD-wensen ([todo](../todo.md), *Roltype*).
+Geen.
 
 **Open vragen**
 
-- **De matrix als vaststelling ([#64](../bronduidingen/issues/64.md)).** r6 wijst de matrix aan als de plek van rollen en rechten, r3 noemde haar "een eerste versie", en het document neemt haar over "als basis" (§1). *Voorstel:* de matrix geldt als vastgestelde verdeling van rechten, met de correcties naar het PvE hierboven en de besluiten van de functiegebieden.
-- **Reikwijdte in de matrix.** "Beheren organisaties" geeft de aanbod-beheerder "Ja (eigen aanbod)", andere regels "Ja (eigen organisatie)", en bij de gebruik-beheerder staat soms "Ja" zonder reikwijdte (Registreren gebruikte pakketten). *Voorstel:* de opsteller noemt in elke cel de reikwijdte (eigen organisatie, alles).
+- **Reikwijdte en vaststelling van de matrix.** Bij sommige regels ontbreekt de reikwijdte (eigen organisatie, eigen aanbod, alles), en de matrix moet worden bijgewerkt en vastgesteld. *Vraag aan de opsteller* ([todo](../todo.md), *Autorisatiematrix vaststellen*).
 
 ### 80 Het eerste beheeraccount
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 80 | "Als functioneel beheerder wil ik het eerste (beheer)account aanmaken of fiateren voor een organisatie, opdat de relevante gebruikers de juiste toegangsrechten hebben tot de softwarecatalogus" Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | De functioneel beheerder maakt voor een organisatie het eerste account met een beheerdersrol aan, of fiatteert het. Hij controleert minimaal dat het e-mailadres van de aanvrager het domein van de website van de organisatie heeft; die controle geeft niet vanzelf beheerdersrechten. Daarna voegt de organisatie zelf collega's toe ([78](#78-collegas-toegang-geven)). |
+| Omschrijving | De functioneel beheerder maakt voor een organisatie het eerste account met een beheerdersrol aan, of fiatteert het: bij een aangemelde organisatie het account van de aanmelder, bij een organisatie die hij zelf opvoert dat van het aanspreekpunt. Hij controleert of het e-mailadres van de aanvrager het domein van de website van de organisatie heeft; een afwijking legt hij vast met een reden, en de controle geeft niet vanzelf beheerdersrechten. Daarna voegt de organisatie zelf collega's toe ([78](#78-collegas-toegang-geven)). |
 | Informatiemodel | Account, Rol, Organisatie met Contactgegevens (website) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging |
 | Prioriteit | Eis |
@@ -174,11 +194,17 @@ Geen.
 
 - De functioneel beheerder kan het eerste beheeraccount voor een organisatie aanmaken of fiatteren, zodat de relevante gebruikers de juiste toegangsrechten krijgen ([PvE 80](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - "De functioneel beheerder maakt het eerste beheeraccount voor een organisatie aan of fiatteert dit." ([document §3.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend))
-- "De aanvrager beschikt minimaal over een e-mailadres met het domein van de website van de organisatie." ([document §3.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend))
 - "Deze eis is een minimale controle; zij geeft de aanvrager niet automatisch beheerdersrechten." ([document §3.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend)); en bij een valkuil: "geef nooit automatisch rechten op basis van alleen een e-maildomein" ([document §4.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend)).
 - "Het eerste beheeraccount wordt pas actief met beheerdersrechten na aanmaak of fiattering door functioneel beheer en de afgesproken domeincontrole." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend))
 - "Na goedkeuring kan de organisatie zelf collega's toevoegen en beheren." ([document §3.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend)); zie [78](#78-collegas-toegang-geven).
 - De functioneel beheerder kan bij een organisatie die hij opvoert de bijbehorende accounts aanmaken: zie [Organisatie 66](organisatie.md#66-organisaties-opvoeren).
+- De domeincontrole is een signaal voor de functioneel beheerder, geen harde voorwaarde: het e-maildomein van de aanvrager is gelijk aan het domein van de website van de organisatie, of de functioneel beheerder heeft een afwijking met een reden vastgelegd. Aanleiding: een community heeft vaak geen eigen e-maildomein, en medewerkers van een samenwerking hebben soms een adres van een deelnemende gemeente. Het document eist het domein als minimum ("De aanvrager beschikt minimaal over een e-mailadres met het domein van de website van de organisatie.", §3.2); dat wordt aangepast ([todo](../todo.md), *Besluiten van Toegangsbeveiliging in het document*).
+
+*Eerste beheeraccount en registratie van de organisatie*
+
+- De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de koppeling.
+- Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), krijgt het aanspreekpunt dat hij vastlegt het eerste beheeraccount.
+- De aanmelder bevestigt zijn e-mailadres bij het begin van de aanmelding; tot het activeren komt hij bij zijn concept via een beperkt geldige link, zonder account.
 
 **Conflicten**
 
@@ -186,9 +212,7 @@ Geen.
 
 **Open vragen**
 
-- **Het eerste beheeraccount en de registratie van de organisatie.** Het document en [Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) verwijzen niet naar elkaar. Na goedkeuring van een aanmelding krijgt de aanmelder "een e-mail met inloggegevens en instructies" ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)), maar welk account dat is, en hoe het eerste account van een gemeente of samenwerking ontstaat, regelt geen bron; een besluitnemer verwachtte bij een test dat het aanmelden van een organisatie ook een account "om te fiatteren" oplevert ([#63](../bronduidingen/issues/63.md) r6, twijfel). *Voorstel:* de aanmelder van een organisatie (Organisatie 63) wordt bij het activeren (Organisatie 64) het eerste beheeraccount, na de domeincontrole; zijn uitnodiging is de e-mail met inloggegevens. Bij een organisatie die de functioneel beheerder opvoert (Organisatie 66), krijgt het aanspreekpunt dat hij vastlegt het eerste beheeraccount.
-- **Terugkomen bij een concept.** Hoe komt de aanmelder, die nog geen account heeft, bij zijn concept terug ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden))? *Voorstel:* de aanmelder bevestigt zijn e-mailadres bij het begin van de aanmelding en krijgt een beperkt geldige link naar zijn concept; een account krijgt hij pas bij het activeren. Dat dekt ook het bevestigen van het e-mailadres dat [#63](../bronduidingen/issues/63.md) r2 voorstelt.
-- **De domeincontrole past niet overal.** Een community heeft vaak geen eigen e-maildomein, en medewerkers van een samenwerking hebben soms een adres van een deelnemende gemeente. *Voorstel ([document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#ontbrekend-en-verbeteringen), Ontbrekend):* de domeincontrole is een signaal voor de functioneel beheerder, geen harde voorwaarde; een afwijking legt hij vast met een reden. Getoetst: het e-maildomein is gelijk aan het domein van de website, of de functioneel beheerder heeft een afwijking met reden vastgelegd.
+Geen.
 
 ### 81 Altijd gekoppeld aan een organisatie
 
@@ -210,6 +234,8 @@ Geen.
 - "Een account zonder organisatiekoppeling heeft dezelfde toegang als een bezoeker." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt))
 - "Na verwijdering van de laatste organisatiekoppeling heeft het account dezelfde toegang als een bezoeker." ([document §7.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt))
 - Een account met een voorzieningsbrede rol (functioneel beheerder, VNG-raadpleger) heeft geen organisatiekoppeling nodig en is geen ongekoppeld account in de zin van PvE 81 *(afgeleid: PvE 81 noemt alleen de organisatiegebonden rollen; zie [79](#79-gebruikersrollen-en-rechten))*.
+- Bij samenvoegen ([Organisatie 65](organisatie.md#65-organisaties-samenvoegen)) gaan de organisatiekoppelingen, met hun rollen, mee naar de organisatie die blijft.
+- Wordt een organisatie Inactief ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), dan geeft een koppeling met haar geen rechten meer; de koppeling blijft bewaard en geldt weer als de organisatie opnieuw Actief wordt.
 
 **Conflicten**
 
@@ -217,7 +243,7 @@ Geen.
 
 **Open vragen**
 
-- **Koppelingen bij een inactieve of samengevoegde organisatie.** Wat er met de koppelingen gebeurt als een organisatie Inactief wordt of wordt samengevoegd ([Organisatie 64, 65](organisatie.md#65-organisaties-samenvoegen)), zegt geen bron; de leverancier vroeg het al ([#62](../bronduidingen/issues/62.md) r2). Zonder regel worden gebruikers bij samenvoegen ongemerkt bezoeker. *Voorstel ([document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#ontbrekend-en-verbeteringen), Ontbrekend):* bij samenvoegen gaan de koppelingen, met hun rollen, mee naar de organisatie die blijft; bij Inactief vervallen de bewerkrechten en blijven de koppelingen bestaan.
+Geen.
 
 ### 82 Toegang vragen bij een bestaande organisatie
 
@@ -239,11 +265,11 @@ Geen.
 
 **Conflicten**
 
-- **Zelf aanmelden.** PvE 82 (baseline, Eis) wil dat nieuwe gebruikers zich bij een bestaande organisatie aanmelden en dat de beheerder dat fiatteert. Een besluitnemer besloot: "Na overleg hebben we besloten dat deze niet nodig is." ([#61](../bronduidingen/issues/61.md) r5). Het [document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd) bevestigt alleen de route per e-mail en laat een formulier open: "Registratieformulier: besluiten of dit naast de route via e-mail en handmatige toevoeging wordt ingevoerd." (§11), met voorgestelde stappen en valkuilen (§4.2, §4.3), en "Bevestigd voor deze eventuele route: alle beheerders van de organisatie krijgen een melding; zij kunnen deze melding aan- of uitzetten." (§4.2). Het document gaat boven het issue, maar beslist niet. *Voorstel:* PvE 82 is vervuld door de route via de beheerder, met het besluit van #61 als onderbouwing; het formulier wordt een wens, met de stappen en maatregelen van §4.2 en §4.3.
+- **Zelf aanmelden.** PvE 82 (baseline, Eis) wil dat nieuwe gebruikers zich bij een bestaande organisatie aanmelden en dat de beheerder dat fiatteert. Een besluitnemer besloot: "Na overleg hebben we besloten dat deze niet nodig is." ([#61](../bronduidingen/issues/61.md) r5). Het [document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd) bevestigt alleen de route per e-mail en laat een registratieformulier open (§4.2, §11). *Vraag aan de product owner* ([todo](../todo.md)).
 
 **Open vragen**
 
-- **Hoe vindt een nieuwe gebruiker de beheerder?** De route van §4.1 werkt alleen als iemand weet wie de beheerder is; de contactgegevens van een gemeente ziet een bezoeker niet ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)). *Voorstel:* de catalogus legt op een openbare pagina uit dat toegang via de beheerder van de eigen organisatie loopt; wie die niet kent, vraagt het de functioneel beheerder, die de beheerders van elke organisatie kan zien.
+- **Hoe vindt een nieuwe gebruiker de beheerder?** De route per e-mail werkt alleen als iemand weet wie de beheerder is, en de contactgegevens van een gemeente ziet een bezoeker niet ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)). *Vraag aan de product owner*, met het zelf aanmelden ([todo](../todo.md)).
 
 ### 83 Meerdere organisaties met één account
 
@@ -274,6 +300,15 @@ Geen.
 - "Het wisselen van organisatie verleent geen aanvullende rechten." ([document §5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
 - "Een wijziging wordt uitsluitend uitgevoerd voor de bedoelde organisatie en binnen de daar toegekende rechten." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
 - Wisselen kan alleen naar een organisatie waaraan het account gekoppeld is *(afgeleid: het account bevat "afzonderlijke rollen en rechten per organisatie", §5, en wisselen geeft geen extra rechten)*. Een samenwerking die gebruik registreert voor haar deelnemers, doet dat als organisatie, niet door te wisselen: zie [Gebruik 39](gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten).
+- Ook de inzage volgt de actieve organisatie: zie [84](#84-afscherming-voor-aanbieders).
+
+*Bediening*
+
+- "Toon de naam van de actieve organisatie voortdurend op een herkenbare plek." ([document §5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend)); getoetst: de naam staat op elk scherm in de kopregel.
+- "Bied een organisatiekiezer met uitsluitend organisaties waaraan het account is gekoppeld." ([document §5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend)); wisselen kost hoogstens twee handelingen.
+- "Toon waar nodig de rol bij de geselecteerde organisatie." ([document §5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
+- "Handel niet-opgeslagen wijzigingen af voordat de gebruiker van organisatie wisselt." ([document §5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
+- "Toon bij het raadplegen van een andere gemeente duidelijk van welke organisatie de gegevens zijn en dat deze niet namens die gemeente worden bewerkt." ([document §5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
 
 **Conflicten**
 
@@ -281,8 +316,7 @@ Geen.
 
 **Open vragen**
 
-- **Bediening van het wisselen.** Het document stelt voor (§5): "Toon de naam van de actieve organisatie voortdurend op een herkenbare plek", "Bied een organisatiekiezer met uitsluitend organisaties waaraan het account is gekoppeld", "Toon waar nodig de rol bij de geselecteerde organisatie", "Handel niet-opgeslagen wijzigingen af voordat de gebruiker van organisatie wisselt" en "Toon bij het raadplegen van een andere gemeente duidelijk van welke organisatie de gegevens zijn en dat deze niet namens die gemeente worden bewerkt". "Duidelijk zichtbaar" en "eenvoudig" zijn niet toetsbaar. *Voorstel:* de voorstellen overnemen, getoetst als: de naam van de actieve organisatie staat op elk scherm in de kopregel, en wisselen kost hoogstens twee handelingen.
-- **Inzage met de actieve organisatie:** zie [84](#84-afscherming-voor-aanbieders).
+Geen.
 
 ### 84 Afscherming voor aanbieders
 
@@ -303,8 +337,9 @@ Geen.
 - Een koppeling met een organisatie van type Leverancier of Community geeft geen toegang tot gemeentelijke applicatielandschappen ([Begrippen](begrippen.md), besluit van de redacteur 2026-12-01). Het document spreekt van een *leveranciersrol*: "Een leveranciersrol verleent geen toegang tot gemeentelijke applicatielandschappen." (§10); dat wordt herschreven naar het organisatietype ([todo](../todo.md), *Inzage naar organisatietype*).
 - "Een gemeente of samenwerking kan zelf ook aanbieder zijn." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); een koppeling met zo'n organisatie houdt de inzage van een gemeente of samenwerking ([Begrippen](begrippen.md)).
 - Het optreden als aanbieder, of het deelnemen aan een community of samenwerking die als aanbieder optreedt, geeft op zichzelf geen toegang tot gemeentelijke applicatielandschappen ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd), met "community of samenwerking" waar het document "community of stichting" schrijft, [todo](../todo.md), *Stichting als aanbieder*).
-- "De combinatie van gemeentelijke betrokkenheid en aanbodbeheer is uitsluitend bedoeld voor deze situaties. Dit is geen algemene mogelijkheid voor commerciële leveranciers om gemeentelijke gebruiksrechten te krijgen." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Een gemeente die een account van een leverancier aan zich koppelt (een ingehuurde consultant, [83](#83-meerdere-organisaties-met-één-account)), geeft dat account haar inzage via haar eigen koppeling, op haar eigen verantwoordelijkheid.
+- "De combinatie van gemeentelijke betrokkenheid en aanbodbeheer is uitsluitend bedoeld voor deze situaties. Dit is geen algemene mogelijkheid voor commerciële leveranciers om gemeentelijke gebruiksrechten te krijgen." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Een gemeente die een account van een leverancier aan zich koppelt (een ingehuurde consultant, [83](#83-meerdere-organisaties-met-één-account)), geeft dat account haar inzage via haar eigen koppeling, alleen zolang het namens haar werkt, en op haar eigen verantwoordelijkheid.
 - Een aanbieder ziet per eigen module, dienst en koppeling welke afnemers die gebruiken: "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien. Verdere informatie over het applicatielandschap is niet beschikbaar over het applicatieschap van de afnemers." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); zie [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren).
+- De inzage volgt de actieve organisatie ([83](#83-meerdere-organisaties-met-één-account)): wie namens een leverancier of community werkt, ziet geen gemeentegegevens, ook als zijn account ook aan een gemeente of samenwerking gekoppeld is; na wisselen naar die gemeente of samenwerking ziet hij ze wel. Zo werkt niemand namens een leverancier met gemeentegegevens in beeld, zoals het document vraagt: "Alleen de actieve organisatie wisselen mag geen onbedoelde toegang opleveren." ([document §6.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - Gemeenten en samenwerkingen zien alles van elkaars gebruik, met de uitzonderingen van [Gebruik 36 en 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties); de afscherming geldt ook voor exports en API's: zie [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik).
 
 **Conflicten**
@@ -313,7 +348,7 @@ Geen. Dat een aanbieder de namen van zijn afnemers ziet (document §6.1, §6.3),
 
 **Open vragen**
 
-- **Inzage met de actieve organisatie (samenloop van rollen).** "Nog te preciseren is hoe de uitsluiting voor de leveranciersrol werkt wanneer een gemeentelijke gebruiker óók aanbod beheert [...]. Blijven afzonderlijk toegekende gemeentelijke gebruiksrechten dan beschikbaar, of sluit de leveranciersrol deze op accountniveau uit? Alleen de actieve organisatie wisselen mag geen onbedoelde toegang opleveren." (document §6.2) Met het organisatietype als maat ([Begrippen](begrippen.md)) blijft één vraag: geldt de inzage van de actieve organisatie, of die van alle koppelingen samen? *Voorstel:* de inzage volgt de actieve organisatie: wie namens een leverancier werkt, ziet geen gemeentegegevens, ook als zijn account ook aan een gemeente gekoppeld is; na wisselen naar de gemeente ziet hij ze wel. Zo kan niemand namens een leverancier met gemeentegegevens werken.
+Geen.
 
 ## Toegangsbeveiliging wensen
 
@@ -322,17 +357,20 @@ Geen. Dat een aanbieder de namen van zijn afnemers ziet (document §6.1, §6.3),
 | Kenmerk | Waarde |
 |---|---|
 | PvE 85 | "Als functioneel beheerder wil ik me kunnen voordoen als een ander account, opdat ik ondersteuning kan bieden aan een organisatie, zonder te hoeven uit -en in te loggen. (Impersonation)" Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | De functioneel beheerder doet zich voor als een ander account, om een organisatie te ondersteunen zonder uit- en in te loggen. Dat is iets anders dan wisselen van organisatie ([83](#83-meerdere-organisaties-met-één-account)). |
+| Omschrijving | De functioneel beheerder doet zich voor als een ander account, om een organisatie te ondersteunen zonder uit- en in te loggen, met alleen de rechten van dat account; de logging legt beide accounts vast, en de organisatie ziet achteraf dat er is meegekeken. Dat is iets anders dan wisselen van organisatie ([83](#83-meerdere-organisaties-met-één-account)). |
 | Informatiemodel | Account ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — beheer (ondersteuning) |
 | Prioriteit | Wens |
-| Herkomst | bestaand |
-| Status | baseline |
+| Herkomst | aanvullend |
+| Status | voorgesteld |
 | Bronnen | PvE 85 ([bronduiding van het PvE](../bronduidingen/documenten/pve-bijlage-1-2.md)) |
 
 **Acceptatiecriteria**
 
 - Een functioneel beheerder kan zich voordoen als een ander account, om een organisatie te ondersteunen zonder uit- en in te loggen ([PvE 85](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Bij impersonatie heeft de functioneel beheerder alleen de rechten van het nagebootste account.
+- De logging legt bij elke handeling beide accounts vast: de functioneel beheerder en het nagebootste account.
+- De organisatie van het nagebootste account ziet achteraf dat er is meegekeken.
 
 **Conflicten**
 
@@ -340,4 +378,4 @@ Geen.
 
 **Open vragen**
 
-- **Uitwerking.** Het document noemt de wens niet. *Voorstel ([document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#ontbrekend-en-verbeteringen), Ontbrekend; [#104](../bronduidingen/issues/104.md), Ontbrekend):* bij impersonatie heeft de functioneel beheerder alleen de rechten van het nagebootste account; de logging legt beide accounts vast; de organisatie van het nagebootste account ziet achteraf dat er is meegekeken.
+Geen.

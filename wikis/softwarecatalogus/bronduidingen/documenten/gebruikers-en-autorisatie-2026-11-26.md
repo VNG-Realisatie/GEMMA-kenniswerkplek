@@ -31,7 +31,7 @@ raakt_ook:
 - '106'
 - '107'
 functionaliteitgroep: Toegangsbeveiliging
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-02
 ---
 
 # Gebruikers en autorisatie (2026-11-26)
@@ -214,7 +214,7 @@ Gevolg: een regel als "een leveranciersrol verleent geen toegang" (§10) treft l
 
 ## Verantwoording
 
-Status **concept**. Het document heeft geen versienummer en noemt geen opstellers. De versie is de datum op het titelblad ("Concept • 26 november 2026"). Het werkt PvE 78–84 uit en gaat boven de issues van de functionaliteitgroep: [#60](../issues/60.md) (PvE 83, niet-goedgekeurd), [#61](../issues/61.md) (82, vervallen), [#62](../issues/62.md) (81, niet-goedgekeurd), [#63](../issues/63.md) (80, twijfel), [#64](../issues/64.md) (79, goedgekeurd), [#65](../issues/65.md) (78, twijfel), [#105](../issues/105.md) (84, goedgekeurd) en [#104](../issues/104.md) (wens 85, niet-goedgekeurd). De PvE-tekst blijft als baseline zichtbaar.
+Status **concept**. Het document heeft geen versienummer en noemt geen opstellers. De versie is de datum op het titelblad ("Concept • 26 november 2026"). Het werkt PvE 78–84 uit en gaat boven de issues van de functionaliteitgroep: [#60](../issues/60.md) (PvE 83, niet-goedgekeurd), [#61](../issues/61.md) (82, vervallen), [#62](../issues/62.md) (81, niet-goedgekeurd), [#63](../issues/63.md) (80, twijfel), [#64](../issues/64.md) (79, twijfel), [#65](../issues/65.md) (78, goedgekeurd), [#105](../issues/105.md) (84, goedgekeurd) en [#104](../issues/104.md) (wens 85, niet-goedgekeurd). De PvE-tekst blijft als baseline zichtbaar.
 
 Wat overgenomen is:
 

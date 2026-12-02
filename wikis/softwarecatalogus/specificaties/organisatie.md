@@ -37,7 +37,7 @@ Lezen: de tabel van een eis begint met het PvE-nummer en de PvE-tekst (baseline)
 |---|---|---|---|---|
 | [63](#63-zelf-een-organisatie-aanmelden) | Zelf een organisatie aanmelden | Beheren organisaties | gewijzigd | voorgesteld |
 | [64](#64-aanmeldingen-beoordelen-en-activeren) | Aanmeldingen beoordelen en activeren | Beheren organisaties | gewijzigd | voorgesteld |
-| [65](#65-organisaties-samenvoegen) | Organisaties samenvoegen | Beheren organisaties | bestaand | baseline |
+| [65](#65-organisaties-samenvoegen) | Organisaties samenvoegen | Beheren organisaties | aanvullend | voorgesteld |
 | [66](#66-organisaties-opvoeren) | Organisaties opvoeren | Beheren organisaties | gewijzigd | voorgesteld |
 | [67](#67-een-ontbrekende-aanbieder-registreren) | Een ontbrekende aanbieder registreren | Beheren organisaties | gewijzigd | voorgesteld |
 | [68](#68-overzicht-van-aanbieders) | Overzicht van aanbieders | Ontsluiten organisaties | aanvullend | voorgesteld |
@@ -173,8 +173,8 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 | Informatiemodel | Organisatie, met wat zij aanbiedt (Module, Dienst, Koppeling) en gebruikt (Gebruik) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — beheer |
 | Prioriteit | Eis |
-| Herkomst | bestaand |
-| Status | baseline |
+| Herkomst | aanvullend |
+| Status | voorgesteld |
 | Bronnen | [#141](../bronduidingen/issues/141.md) (twijfel) |
 
 **Acceptatiecriteria**
@@ -182,6 +182,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - De functioneel beheerder kan een organisatie samenvoegen met een bestaande organisatie ([PvE 65](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De functioneel beheerder kan organisaties samenvoegen tot een nieuwe organisatie ([PvE 65](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Na samenvoegen horen het aanbod en het gebruik van de samengevoegde organisaties bij de resulterende organisatie, zonder dat ze opnieuw worden ingevoerd ([PvE 65](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De accountkoppelingen gaan, met hun rollen, mee: zie [Toegangsbeveiliging 81](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie).
 
 **Conflicten**
 
