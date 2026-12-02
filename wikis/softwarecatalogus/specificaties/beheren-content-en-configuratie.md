@@ -14,7 +14,7 @@ bijgewerkt: 2026-12-02
 
 # Beheren content en configuratie
 
-Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
+Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
 
 ## Proces
 
@@ -78,7 +78,7 @@ Geen.
 |---|---|
 | PvE 23 | "Als functioneel beheerder wil ik toelichtende teksten en foutmeldingen kunnen maken en wijzigen, zodat formulieren en andere functionaliteiten zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder maakt en wijzigt toelichtende teksten en foutmeldingen bij formulieren en andere functies, zonder ontwikkelaar. In de nieuwe catalogus zijn de formulieren de wizards voor applicatie, koppeling en dienst, het aanmeldformulier van organisaties en het gebruikersbeheer. Alle meldingen staan in de catalogus, zijn onderling consistent en door de functioneel beheerder te wijzigen; een melding zegt wat er misging en waarom, de controles volgen het informatiemodel. Hij beheert ook de waardenlijsten die niet uit de GEMMA komen. De uitleg bij GEMMA-concepten komt uit de GEMMA en is geen tekst van de functioneel beheerder. |
-| Informatiemodel | Geen object. De wizards in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#overige-inhoud) bepalen de stappen en velden waarbij teksten staan; de eis *Beheren toelichtingen en meldingen* wordt gerealiseerd door *Beheren configuratie*. De waardenlijsten en hun beginwaarden staan in het model; welke uit de GEMMA komen, legt het model nog vast ([todo](../todo.md)). |
+| Informatiemodel | Geen object. De wizards in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#overige-inhoud) bepalen de stappen en velden waarbij teksten staan; de eis *Beheren toelichtingen en meldingen* wordt gerealiseerd door *Beheren configuratie*. De waardenlijsten en hun beginwaarden staan in het model; welke uit de GEMMA komen, legt het model nog vast ([informatiemodel](informatiemodel.md#waardenlijsten)). |
 | Type | Functioneel — beheer (configuratie); niet-functioneel — bruikbaarheid |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -94,7 +94,7 @@ Geen.
 - Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
 - De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
 - Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
-- De functioneel beheerder beheert in de catalogus elke waardenlijst die niet uit de GEMMA komt, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); het Archi-model legt de beginwaarden vast ([todo](../todo.md)). Een waardenlijst uit de GEMMA, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
+- De functioneel beheerder beheert in de catalogus elke waardenlijst die niet uit de GEMMA komt, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); het Archi-model legt de beginwaarden vast ([informatiemodel](informatiemodel.md#waardenlijsten)). Een waardenlijst uit de GEMMA, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
 - De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
 
 **Conflicten**
@@ -199,7 +199,7 @@ Geen.
 - Na de migratie toont het blok *Aan te vullen* de beheerder de gemigreerde objecten van zijn organisatie waaraan een verplicht gegeven ontbreekt: zie [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 - De aanbod-beheerder krijgt het signaal van een pakket dat een afnemer onder zijn organisatie opvoerde "op dashboard of iets dergelijks" ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), [#8](../bronduidingen/issues/8.md) r14).
 - De gebruik-beheerder start vanaf het dashboard de wizards om een applicatie, een dienst of een koppeling toe te voegen ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#overige-inhoud): *Dashboard Applicatie toevoegen*, *Dashboard Dienst toevoegen*, *Dashboard Koppeling toevoegen*).
-- De rollen zijn de zes gebruikersrollen van [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); CISO en inkoper zijn geen rol *(afgeleid: besluit van de redacteur bij Toegangsbeveiliging 79)*.
+- De rollen zijn de vijf gebruikersrollen van [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); CISO en inkoper zijn geen rol *(afgeleid: besluit van de redacteur bij Toegangsbeveiliging 79)*.
 
 **Conflicten**
 

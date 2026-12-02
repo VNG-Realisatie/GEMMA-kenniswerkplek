@@ -17,7 +17,7 @@ bijgewerkt: 2026-12-01
 
 # Organisatie
 
-Specificaties voor functionaliteitgroep *Organisatie* van het PvE (eisen 63–71). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md).
+Specificaties voor functionaliteitgroep *Organisatie* van het PvE (eisen 63–71). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md).
 
 ## Proces
 
@@ -69,7 +69,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 - "Er is één formulier voor het registreren van alle organisatietypen." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
 - "Bij registratie wordt één organisatietype geselecteerd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- De selecteerbare organisatietypen zijn Gemeente, Leverancier, Samenwerking en Community, met de omschrijvingen in [Begrippen](begrippen.md) ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [document §2](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend), zonder *Vereniging of stichting*, zie [todo](../todo.md)).
+- De selecteerbare organisatietypen zijn Gemeente, Leverancier, Samenwerking, Community en Koepelorganisatie (besluit van de redacteur, 2026-12-02), met de omschrijvingen in [Informatiemodel](informatiemodel.md#organisatie) ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [document §2](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend), zonder *Vereniging of stichting*, zie [todo](../todo.md)).
 - "De definities van community en samenwerking worden in het formulier toegelicht." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend)) De toets (§2): wat vertegenwoordigt de registratie? Een groep rond softwareontwikkeling en -beheer is een community; een gezamenlijke gemeentelijke uitvoerings- of bedrijfsvoeringsorganisatie is een samenwerking.
 - "Een community die uitsluitend uit gemeenten bestaat, kan als community worden geregistreerd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
 - "Deelname als aanbieder en afnemer wordt afzonderlijk van het organisatietype vastgelegd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
@@ -79,7 +79,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 *Organisatiegegevens en identiteit*
 
-- De registratie legt de gegevens van een Organisatie uit het [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie) vast; verplicht zijn naam, organisatietype, deelname, website, algemeen e-mailadres en aanspreekpunt ([document §4](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend)). De verplichtheid van de overige gegevens is niet vastgesteld ([todo](../todo.md)).
+- De registratie legt de gegevens van een Organisatie uit het [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie) vast; verplicht zijn naam, organisatietype, deelname, website, algemeen e-mailadres en aanspreekpunt ([document §4](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend)). De verplichtheid van de overige gegevens is niet vastgesteld ([informatiemodel](informatiemodel.md#organisatie)).
 - Een gemigreerde organisatie zonder een verplicht gegeven gaat mee als onvolledig en vult het aan bij de eerstvolgende wijziging; bij een gemeente gaat het CBS-nummer mee: zie [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 - "Iedere organisatie heeft vóór activering minimaal een naam, organisatietype, deelnamekeuze en aanspreekpunt met naam en e-mailadres." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
 - "Iedere organisatie krijgt automatisch een intern, uniek ID." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
@@ -101,7 +101,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - "Onvolledige registraties kunnen als concept worden bewaard maar ook verwijderd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - Zolang de registratie Concept is, ziet de aanmelder haar en kan hij haar bijwerken; staat zij Ter beoordeling, dan kan hij haar alleen inzien. Voor anderen is zij in beide statussen onzichtbaar.
 - Een ingediende aanmelding krijgt de status Ter beoordeling ([document §6](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
-- Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen in [Begrippen](begrippen.md).
+- Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen in [Informatiemodel](informatiemodel.md#organisatie).
 - De toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](begrippen.md), Rechtsvorm). De rechtsvorm wordt niet geregistreerd.
 - Na indienen ziet de aanmelder dat de aanmelding is ontvangen en door een beheerder wordt beoordeeld, en ontvangt hij een bevestigingsmail; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../bronduidingen/issues/139.md) r11).
 - Een samenwerking die niet in de catalogus staat, wordt verwezen naar de functioneel beheerder; zij kan zich niet via het formulier aanmelden.
@@ -123,7 +123,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 |---|---|
 | PvE 64 | "Als functioneel beheerder wil ik een overzicht hebben van organisaties met de status 'concept' (geregistreerd door aanbod- of gebruik-beheerders), zodat ik deze kan fiatteren, wijzigen of samenvoegen met bestaande organisaties." |
 | Omschrijving | Een organisatieregistratie heeft een registratiestatus: Concept, Ter beoordeling, Actief of Inactief; de status beschrijft de deelname aan de catalogus, niet het bestaan van de organisatie. De functioneel beheerder heeft een overzicht van aanmeldingen met status Ter beoordeling (in het PvE: 'concept'), controleert per aanmelding de gegevens, het organisatietype en mogelijke dubbele registraties, en activeert de organisatie bij goedkeuring (in het PvE: fiatteren). De functioneel beheerder kan een aanmelding wijzigen of samenvoegen met een bestaande organisatie. Activeren is publiceren: een aangemelde organisatie is pas zichtbaar en vindbaar voor bezoekers als zij Actief is. |
-| Informatiemodel | Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de registratiestatus (Concept, Ter beoordeling, Actief, Inactief; document §8) ontbreekt in het model ([todo](../todo.md)). |
+| Informatiemodel | Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de registratiestatus (Concept, Ter beoordeling, Actief, Inactief; document §8) ontbreekt in het model ([informatiemodel](informatiemodel.md#organisatie)). |
 | Type | Functioneel — beheer; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -135,7 +135,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 *Statussen*
 
-- Een organisatieregistratie heeft één van de statussen Concept, Ter beoordeling, Actief en Inactief, met de betekenis uit [Begrippen](begrippen.md) ([document §8](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)).
+- Een organisatieregistratie heeft één van de statussen Concept, Ter beoordeling, Actief en Inactief, met de betekenis uit [Informatiemodel](informatiemodel.md#organisatie) ([document §8](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)).
 - "Een organisatie kan alleen ter beoordeling worden ingediend wanneer de verplichte gegevens, waaronder het aanspreekpunt, zijn ingevuld." ([document §8](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
 - De aanmelder zet een registratie van Concept naar Ter beoordeling (indienen).
 - De functioneel beheerder zet een registratie van Ter beoordeling naar Actief, en van Actief naar Inactief en terug; bij Inactief zetten vraagt de catalogus om bevestiging.

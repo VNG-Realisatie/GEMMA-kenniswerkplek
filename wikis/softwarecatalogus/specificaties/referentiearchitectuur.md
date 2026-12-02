@@ -14,7 +14,7 @@ bijgewerkt: 2026-12-02
 
 # Referentiearchitectuur
 
-Specificaties voor de functionaliteitgroep *Referentiearchitectuur* (eisen 72–77) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md); het classificeren van pakketten aan referentieconcepten staat in [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren), het pakketoverzicht dat wordt geplot en geëxporteerd in [Gebruik 31](gebruik.md#31-het-eigen-pakketoverzicht-filteren).
+Specificaties voor de functionaliteitgroep *Referentiearchitectuur* (eisen 72–77) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md); het classificeren van pakketten aan referentieconcepten staat in [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren), het pakketoverzicht dat wordt geplot en geëxporteerd in [Gebruik 31](gebruik.md#31-het-eigen-pakketoverzicht-filteren).
 
 ## Proces
 
@@ -105,7 +105,7 @@ Geen.
 |---|---|
 | PvE 73 | "Als functioneel beheerder wil ik dat een nieuwe release van het GEMMA ArchiMate-model gebruiksvriendelijk ingelezen kan worden in de softwarecatalogus, waarbij de relaties die al zijn gemaakt tussen pakketten en de GEMMA blijven bestaan, opdat gemeenten overal dezelfde GEMMA versie zien. Ga naar https://www.gemmaonline.nl/wiki/Download_GEMMA_ArchiMate-repository voor meer informatie over het AMEFF bestand." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder leest een nieuwe release van het GEMMA-model in als AMEFF-bestand of Archi-model dat hij zelf kiest. De catalogus valideert het bestand, werkt alle elementen, relaties en views bij, ook verwijderingen, en houdt de relaties van pakketten, gebruik en koppelingen met de GEMMA vast op het Object ID. Na afloop ziet hij wat er is gewijzigd; mislukt de import, dan blijft de vorige release staan. Iedereen ziet dezelfde release, met haar versie. |
-| Informatiemodel | Referentieconcept uit een referentiearchitectuur, met Referentiecomponent en Technologiecomponent; Standaard, Standaardversie, Cloud dienstverleningsmodel en Buitengemeentelijke voorziening ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)); de elementen van het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud). Uitzondering: de release van een referentiearchitectuur en het Object ID van een referentieconcept ontbreken in het model ([todo](../todo.md)). |
+| Informatiemodel | Referentieconcept uit een referentiearchitectuur, met Referentiecomponent en Technologiecomponent; Standaard, Standaardversie, Cloud dienstverleningsmodel en Buitengemeentelijke voorziening ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)); de elementen van het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud). Uitzondering: de release van een referentiearchitectuur en het Object ID van een referentieconcept ontbreken in het model ([informatiemodel](informatiemodel.md#referentiearchitectuur)). |
 | Type | Functioneel — import (beheer); niet-functioneel — performance |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -250,7 +250,7 @@ Geen.
 |---|---|
 | PvE 76 | "Als gebruiker van de Softwarecatalogus wil ik vanuit de GEMMA architectuurconcepten (referentiecomponenten, standaarden, etc) worden doorverwezen naar GEMMA online, opdat ik direct toegang heb tot de detail architectuurinformatie" Rol: Alle; organisatie: Alle. |
 | Omschrijving | Elk GEMMA-concept dat de catalogus toont, linkt naar zijn pagina op GEMMA Online, die opent in een nieuw tabblad. De link is de basis-URL van GEMMA Online, die de functioneel beheerder per omgeving instelt, met het Object ID van het concept. In een plaat zit de link op een icoon, zodat slepen en klikken elkaar niet hinderen. |
-| Informatiemodel | Referentieconcept, Standaard en Standaardversie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)), met het Object ID uit het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud). Uitzondering: het Object ID ontbreekt in het model ([todo](../todo.md)). |
+| Informatiemodel | Referentieconcept, Standaard en Standaardversie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)), met het Object ID uit het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud). Uitzondering: het Object ID ontbreekt in het model ([informatiemodel](informatiemodel.md#referentiearchitectuur)). |
 | Type | Functioneel — raadplegen; configuratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |

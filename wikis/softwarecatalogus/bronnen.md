@@ -29,7 +29,7 @@ Wat de statussen betekenen:
 - **baseline**: wijzigt nooit, maar is niet volledig. De PvE-tekst blijft zichtbaar, ook als een andere bron hem wijzigt of aanvult. Het GIV is conceptueel, niet bouwbaar.
 - **concept**: voortschrijdend inzicht bovenop het PvE, volledig overgenomen, kan nog wijzigen.
 - **vastgesteld**: als concept, maar wijzigt niet meer.
-- **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten.
+- **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten. Het Archi-model is conceptueel: het moet kloppen en compleet zijn in entiteiten, relaties en hun namen, en toont een deel van de gegevens; de gegevens, waarden en kardinaliteiten die de specificaties vragen, staan in [Informatiemodel](specificaties/informatiemodel.md) (besluit van de redacteur, 2026-12-02).
 - **referentie**: vastgesteld kader voor referentiecomponenten, standaarden en versies.
 - **historisch**: vult aan waar documenten en modellen zwijgen; nooit boven een document.
 

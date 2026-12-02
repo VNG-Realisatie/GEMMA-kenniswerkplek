@@ -24,7 +24,7 @@ bijgewerkt: 2026-12-02
 
 # Gebruik
 
-Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md); organisaties en hun deelname als afnemer staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
+Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md); organisaties en hun deelname als afnemer staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
 
 ## Proces
 
@@ -121,7 +121,7 @@ Geen.
 - "Gebruikers met de juiste gebruiksrechten kunnen het applicatielandschap van de eigen organisatie en dat van andere gemeenten en samenwerkingen raadplegen." ([document §6.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - "Samenwerkingen en gemeenten mogen alles van elkaar zien." ([#105](../bronduidingen/issues/105.md) r5)
 - Uitzonderingen op "alles" (de interne notitie, de IBP-risicoanalyse, interne bijlagen): zie [37](#37-alle-informatie-over-de-eigen-applicaties); contractinformatie: zie [36](#36-contractinformatie).
-- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een koppeling met een organisatie van type Gemeente of Samenwerking; een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Begrippen](begrippen.md), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); dat wordt herschreven naar het organisatietype ([todo](../todo.md), *Inzage naar organisatietype*). Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
+- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een koppeling met een organisatie van type Gemeente, Samenwerking of Koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Informatiemodel](informatiemodel.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); dat wordt herschreven naar het organisatietype ([todo](../todo.md), *Inzage naar organisatietype*). Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
 - Binnen zo'n organisatie bepaalt de gebruikersrol of hij het gebruik raadpleegt: in §6.2 "Raadplegen met bevoegde gebruiksrol", in de autorisatiematrix bij "Raadplegen gebruik" "Ja" voor de gebruik-beheerder en de gebruik-raadpleger ([document §6.2, §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - De functioneel beheerder raadpleegt al het gebruik: "Raadplegen gebruik" "Ja" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Ook de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie ([PvE 32](../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), wordt daarop bijgewerkt ([todo](../todo.md)).
@@ -136,7 +136,7 @@ Geen.
 
 **Open vragen**
 
-- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([Begrippen](begrippen.md)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../todo.md)).
+- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([Informatiemodel](informatiemodel.md#organisatie)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 33 Gluren bij de buren
 
@@ -232,7 +232,7 @@ Geen.
 - Andere afnemers zien het pakketoverzicht volgens de regels van [32](#32-zoeken-en-filteren-in-al-het-gebruik) ([PvE 35](../bronduidingen/documenten/pve-bijlage-1-2.md): "dit kan delen met andere afnemers").
 - Toevoegen is een gebruik registreren: een afnemer registreert een gebruik van een module, een dienst of een koppeling, en kan er een moduleversie bij opgeven ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)).
 - Een gebruik gaat over de module; de versie is optioneel, zodat een afnemer bij een upgrade niets hoeft te wijzigen *(afgeleid: PvE 40 "registreren op versies geeft veel beheer en weinig extra inzicht"; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#inzichten))*.
-- Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([Begrippen](begrippen.md), Deelname).
+- Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([Informatiemodel](informatiemodel.md#organisatie), Deelname).
 - De autorisatiematrix geeft bij "Registreren gebruikte pakketten" de gebruik-beheerder en de functioneel beheerder "Ja", en de aanbod-beheerder en de gebruik-raadpleger "Nee" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - De gebruik-beheerder voegt een pakket toe in stappen: applicatie selecteren of toevoegen, leverancier selecteren of nieuw toevoegen, gebruiksinformatie, deelnemers (alleen voor samenwerkingen), controleren en publiceren; de wizard begint op zijn dashboard ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#overige-inhoud), wizard applicatie).
 - Vindt hij het pakket niet, dan voert hij het op namens de aanbieder: zie [Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder).
@@ -254,7 +254,7 @@ Geen.
 |---|---|
 | PvE 36 | "Als gebruik-beheerder wil ik contractinformatie zoals looptijd, prijs en verlengingsopties kunnen toevoegen, zodat er meer markttransparantie is en gezamenlijke inkooptrajecten makkelijker te organiseren zijn. Deze informatie is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder legt bij een gebruik de overeenkomst met de aanbieder vast, met contractinformatie zoals looptijd, prijs en verlengingsopties, zodat er meer markttransparantie is en gezamenlijke inkoop makkelijker wordt. Alleen gemeenten, samenwerkingen en VNG zien die informatie; aanbieders niet. |
-| Informatiemodel | Overeenkomst met Overeenkomsttype, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: looptijd, prijs en verlengingsopties ontbreken in het model ([todo](../todo.md)). |
+| Informatiemodel | Overeenkomst met Overeenkomsttype, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: looptijd, prijs en verlengingsopties ontbreken in het model ([informatiemodel](informatiemodel.md#gebruik)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -286,7 +286,7 @@ Geen.
 |---|---|
 | PvE 37 | "Als gebruik-beheerder wil ik alle informatie over mijn applicaties in de softwarecatalogus kunnen invoeren, zodat ik een volledig overzicht heb van mijn applicatielandschap, dat ik kan gebruiken voor marktoriëntatie, architectuur, inkoop en leveranciersvraagstukken." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder legt bij elk gebruik de gegevens van het informatiemodel vast: status met datum, versie, de referentiecomponenten waarvoor zijn organisatie het pakket gebruikt, BIV-classificatie, risico's en maatregelen, contactpersoon, overeenkomsten, verklaringen en bijlagen. Wat daarin niet past, schrijft hij in een interne notitie. Andere gemeenten en samenwerkingen zien alles, behalve de notitie, de risico's en maatregelen en de bijlagen die hij intern houdt. |
-| Informatiemodel | Gebruik met status, Moduleversie, *gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse, Contactpersoon ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)); Overeenkomst en Verklaring bij een Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de interne notitie en bijlagen met hun zichtbaarheid ontbreken in het model ([todo](../todo.md)). |
+| Informatiemodel | Gebruik met status, Moduleversie, *gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse, Contactpersoon ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)); Overeenkomst en Verklaring bij een Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de interne notitie en bijlagen met hun zichtbaarheid ontbreken in het model ([informatiemodel](informatiemodel.md#gebruik)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -332,7 +332,7 @@ Geen.
 |---|---|
 | PvE 38 | "Als gebruik-beheerder wil ik ingevoerde pakketten door aanbod-beheerders eenvoudig kunnen koppelen aan mijn applicatielandschap, zodat ik niet veel tijd kwijt ben aan registratie." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder kan registreren dat een afnemer zijn pakket gebruikt ([Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren)). Zo'n voorgesteld gebruik komt in de werkvoorraad van de gebruik-beheerder van de afnemer, die het met één handeling bevestigt of afwijst. Bij bevestigen zijn module en aanbieder al ingevuld, en vult hij alleen de gebruiksinformatie aan. |
-| Informatiemodel | Gebruik van een Module door een Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: een bevestigingsstatus en *geregistreerd door* bij een gebruik ontbreken in het model ([todo](../todo.md), Aanbod). |
+| Informatiemodel | Gebruik van een Module door een Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: een bevestigingsstatus en *geregistreerd door* bij een gebruik ontbreken in het model ([todo](../todo.md), [informatiemodel](informatiemodel.md#gebruik), Aanbod). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -436,7 +436,7 @@ Geen.
 |---|---|
 | PvE 41 | "Als gebruik-beheerder wil ik bij een koppeling kunnen aangeven of er gebruik wordt gemaakt van een standaard en een toelichting kunnen toevoegen, zodat ik kennis over de koppeling kan delen met collega's en andere gemeenten." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder geeft bij een koppeling aan of zij een standaard gebruikt, en welke standaardversie, gekozen uit de standaarden die de gekoppelde applicaties ondersteunen; hij kan een toelichting toevoegen. Collega's en andere gemeenten zien die kennis. |
-| Informatiemodel | Standaardversie *implementeert* Koppeling; Compliancy van een Module met een Standaardversie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#koppelingen); [aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: een toelichting bij een koppeling ontbreekt in het model, en het model laat alleen de leverancier de standaardversie vastleggen ([todo](../todo.md)). |
+| Informatiemodel | Standaardversie *implementeert* Koppeling; Compliancy van een Module met een Standaardversie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#koppelingen); [aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: een toelichting bij een koppeling ontbreekt in het model, en het model laat alleen de leverancier de standaardversie vastleggen ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
