@@ -103,7 +103,7 @@ Geen.
 
 **Open vragen**
 
-- **Welke teksten.** PvE 23 noemt "formulieren en andere functionaliteiten"; een besluitnemer gaf voorbeelden ([#29](../bronduidingen/issues/29.md) r4, twijfel). Zijn ook labels te wijzigen, of alleen toelichtingen en foutmeldingen? Suggestie: elk label, elke toelichting (als tooltip of helptekst) en elke foutmelding van wizards, formulieren, filters en knoppen, zonder nieuwe release, en een toelichting toevoegen waar er nog geen is. *Vraag aan de product owner* ([todo](../todo.md)).
+- **Welke teksten.** PvE 23 noemt "formulieren en andere functionaliteiten"; een besluitnemer gaf voorbeelden ([#29](../bronduidingen/issues/29.md) r4, twijfel). Zijn ook labels te wijzigen, of alleen toelichtingen en foutmeldingen? Suggestie: elk label, elke toelichting (als tooltip of helptekst) en elke foutmelding van wizards, formulieren, filters en knoppen, zonder nieuwe softwareversie van de catalogus, en een toelichting toevoegen waar er nog geen is. *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 24 Content publiceren
 

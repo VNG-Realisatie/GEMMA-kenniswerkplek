@@ -20,6 +20,7 @@ Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naa
 - Een specificatie bevat geen onderdelen van het informatiemodel (gegevenstabellen, waardenlijsten). Gegevens, waarden en kardinaliteiten die een bron of besluit vraagt, staan per entiteit in `specificaties/informatiemodel.md`; wat het Archi-model aan entiteiten, relaties of namen mist, staat in `todo.md`, sectie *Archi-model aanpassen*.
 - De rij *Informatiemodel* noemt de entiteiten die de eis uitvraagt, met een link naar de bronduiding van het Archi-model, en waar relevant de uitzonderingen op het model, met een link naar `informatiemodel.md` of de todo.
 - Een verschil tussen een document en het model dat alleen gegevens betreft, staat in `informatiemodel.md`, niet bij Conflicten.
+- Namen: neem de korte naam, tenzij die in het hele model of de specificaties meer betekenissen heeft; neem dan de specifieke naam, bij voorkeur de term die PvE, GIV of de specificaties al gebruiken. Een naam "Kort (GIV-naam)" in het Archi-model is een synoniem, geen specifiekere naam. Wijkt de naam af van het Archi-model, dan staat de Archi-naam op `informatiemodel.md` onder *Andere termen* en de hernoeming in `todo.md`, en noemt de rij *Informatiemodel* van een eis de nieuwe naam (besluit van de redacteur, 2026-12-02).
 
 ## Voorrang
 

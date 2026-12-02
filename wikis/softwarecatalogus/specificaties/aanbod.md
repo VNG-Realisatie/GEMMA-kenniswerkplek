@@ -30,11 +30,11 @@ bijgewerkt: 2026-12-01
 
 # Aanbod
 
-Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en gebruik wensen* (11–20, met 12a) en *Aanbod wensen* (21) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md); organisaties en hun deelname als aanbieder of afnemer staan in [Organisatie](organisatie.md).
+Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en gebruik wensen* (11–20, met 12a) en *Aanbod wensen* (21) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md); organisaties en hun organisatierol (aanbieder, afnemer) staan in [Organisatie](organisatie.md).
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [aanbod-proces.bpmn](platen/aanbod-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een concept-pakket, dan gaat het naar de functioneel beheerder ([6](#6-door-afnemers-toegevoegde-pakketten-overnemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
+High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [aanbod-proces.bpmn](platen/aanbod-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een niet overgenomen pakket, dan gaat het naar de functioneel beheerder ([6](#6-door-afnemers-toegevoegde-pakketten-overnemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
 
 ![Swimlane: aanbod](platen/aanbod-proces.svg)
 
@@ -190,7 +190,7 @@ Geen.
 |---|---|
 | PvE 4 | "Als aanbod-beheerder wil ik kunnen registreren welke standaarden door mijn pakket worden ondersteund en eventueel testrapporten beschikbaar stellen, zodat gebruikers deze informatie kunnen inzien en erop kunnen zoeken en filteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder legt per pakket vast welke standaardversies het ondersteunt, en kan per standaardversie een testrapport beschikbaar stellen. Hij kiest uit de standaarden die in de GEMMA gekoppeld zijn aan de referentiecomponenten waarop hij het pakket classificeerde ([2](#2-pakketten-registreren-en-classificeren)). Bezoekers zien de ondersteunde standaarden bij het pakket en zoeken en filteren erop ([1](#1-zoeken-en-filteren-op-standaarden)). |
-| Informatiemodel | Compliancy van een Module met een Standaardversie, met Testrapport en `ondersteuningIndicatie`; Verklaring met Verklaringtype testrapport ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent het testrapport twee keer, als link en als verklaring; de specificatie volgt de verklaring ([todo](../todo.md)). |
+| Informatiemodel | Compliancy van een Module met een Standaardversie, met Testrapport en `ondersteuningIndicatie`; Document (in het model: Verklaring) met Documenttype testrapport ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent het testrapport twee keer, als link en als verklaring; de specificatie volgt het document ([todo](../todo.md)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -206,7 +206,7 @@ Geen.
 - De aanbod-beheerder kan ook een standaard opgeven die niet aan een gekozen referentiecomponent hangt, als zij in de GEMMA-release in de catalogus staat.
 - De aanbod-beheerder legt de ondersteuning vast per standaardversie, niet per standaard ([#6](../bronduidingen/issues/6.md) r13; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik): compliancy met een standaardversie).
 - Bij een ondersteunde standaardversie kan de aanbod-beheerder een testrapport toevoegen om aan te tonen dat het pakket eraan voldoet ([#6](../bronduidingen/issues/6.md) r3).
-- Een testrapport is een verklaring van het type testrapport, als link of als bestand, gekoppeld aan de ondersteuning van een standaardversie.
+- Een testrapport is een document van het type testrapport, als link of als bestand, gekoppeld aan de ondersteuning van een standaardversie.
 - Testrapporten worden niet gecontroleerd: de aanbieder is ervoor verantwoordelijk, en de catalogus toont het rapport met de datum en de aanbieder.
 - Bezoekers zien bij een pakket de ondersteunde standaardversies en de testrapporten ([PvE 4](../bronduidingen/documenten/pve-bijlage-1-2.md)); zoeken en filteren: zie [1](#1-zoeken-en-filteren-op-standaarden).
 
@@ -257,7 +257,7 @@ Geen.
 |---|---|
 | PvE 6 | "Als aanbod-beheerder zie ik de door gebruik-beheerders onder mijn organisatie toegevoegde pakketten, opdat ik het beheer van deze registratie kan overnemen, aanvullen en verbeteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder ziet de pakketten die gebruik-beheerders van afnemers onder zijn organisatie opvoerden ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan ze overnemen in zijn eigen aanbod; daarna doet de aanbieder de verdere registratie en het beheer. Wie het pakket registreerde, blijft vastgelegd, los van wie eigenaar is. |
-| Informatiemodel | Module met *geregistreerd door* en *is eigenaar van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de concept-status ontbreekt in het model (zie [10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)). |
+| Informatiemodel | Module met *geregistreerd door* en *is eigenaar van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus ontbreekt in het model (zie [10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -269,7 +269,7 @@ Geen.
 - Een aanbod-beheerder ziet de pakketten die gebruik-beheerders onder zijn organisatie hebben toegevoegd ([PvE 6](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De aanbod-beheerder krijgt een signaal, op zijn dashboard of iets dergelijks, van een pakket dat een afnemer voor zijn organisatie toevoegde, en kan het overnemen en toevoegen aan zijn lijst van applicaties ([#8](../bronduidingen/issues/8.md) r14).
 - Na overname neemt de aanbieder de verdere registratie en het beheer van het pakket over ([#8](../bronduidingen/issues/8.md) r14), en kan de aanbod-beheerder de registratie aanvullen en verbeteren ([PvE 6](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Na overname heeft het pakket geen concept-status meer *(afgeleid: volgens PvE 10 heeft het pakket een concept-status tot de echte aanbieder het overneemt)*.
+- Na overname heeft het pakket de overnamestatus overgenomen *(afgeleid: volgens PvE 10 heeft het pakket een concept-status tot de echte aanbieder het overneemt)*.
 - Een pakket houdt vast welke organisatie het registreerde, los van de aanbieder die er eigenaar van is ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - Na overname beheert alleen de aanbieder het pakket; de afnemer die het registreerde, kan het niet meer wijzigen. Het gebruik van de afnemer blijft staan *(afgeleid: het gebruik is van het pakket, niet van de registratie, [#8](../bronduidingen/issues/8.md))*.
 - De aanbod-beheerder kan een pakket dat een afnemer onder zijn organisatie opvoerde, weigeren, met een reden; de registratie gaat dan naar de functioneel beheerder ([9](#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)).
@@ -324,7 +324,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 8 | "Als aanbod-beheerder wil ik kunnen registreren welke organisaties mijn pakket gebruiken, zodat het pakket als concept verschijnt in hun pakketoverzicht. Dit stelt hen in staat om het gebruik te bevestigen of af te wijzen, waardoor inzichtelijk wordt hoeveel gemeenten daadwerkelijk gebruikmaken van mijn pakket." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder registreert welke afnemers zijn pakket gebruiken. Het pakket verschijnt dan als concept in hun pakketoverzicht; de afnemer bevestigt of wijst het gebruik af. Alleen bevestigd gebruik telt. Een aanbieder ziet per eigen pakket, dienst en koppeling hoeveel en welke afnemers die gebruiken, en verder niets van hun landschap. |
+| Omschrijving | Een aanbod-beheerder registreert welke afnemers zijn pakket gebruiken. Het gebruik verschijnt dan met bevestigingsstatus Voorgesteld in hun pakketoverzicht; de afnemer bevestigt of wijst het gebruik af. Alleen bevestigd gebruik telt. Een aanbieder ziet per eigen pakket, dienst en koppeling hoeveel en welke afnemers die gebruiken, en verder niets van hun landschap. |
 | Informatiemodel | Gebruik van een Module, door een Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: in het model registreert alleen een afnemer een gebruik; een bevestigingsstatus en *geregistreerd door* bij een gebruik ontbreken ([todo](../todo.md), [informatiemodel](informatiemodel.md#gebruik)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage van aanbieders) |
 | Prioriteit | Eis |
@@ -335,7 +335,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan registreren welke organisaties zijn pakket gebruiken ([PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het pakket verschijnt dan als concept in het pakketoverzicht van die organisaties ([PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Het gebruik verschijnt dan met bevestigingsstatus Voorgesteld (in het PvE: "als concept") in het pakketoverzicht van die organisaties ([PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De afnemer kan het gebruik bevestigen of afwijzen ([PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md)); dat is uitgewerkt bij PvE 38 (Gebruik, [todo](../todo.md)).
 - Een voorgesteld gebruik verschijnt in een werkvoorraad van de gebruik-beheerder van de afnemer.
 - De organisatie bij wie het gebruik is voorgesteld, bevestigt of wijst af; een samenwerking kan dat ook doen voor haar deelnemers.
@@ -359,8 +359,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 9 | "Als functioneel beheerder wil ik een overzicht kunnen opvragen van alle door gebruik-beheerders geregistreerde pakketten en/of aanbieders, opdat ik deze kan wijzigen en eventueel samenvoegen met een andere concept-pakket of bestaand leveranciers pakket." Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | De functioneel beheerder heeft een overzicht van alle pakketten en aanbieders die gebruik-beheerders van afnemers registreerden ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), en kan ze wijzigen en samenvoegen met een ander concept-pakket of met een bestaand pakket van de aanbieder. |
-| Informatiemodel | Module en Organisatie, met *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de concept-status ontbreekt in het model, en *geregistreerd door* staat er niet bij een organisatie ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
+| Omschrijving | De functioneel beheerder heeft een overzicht van alle pakketten en aanbieders die gebruik-beheerders van afnemers registreerden ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), en kan ze wijzigen en samenvoegen met een ander niet overgenomen pakket of met een bestaand pakket van de aanbieder. |
+| Informatiemodel | Module en Organisatie, met *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus ontbreekt in het model, en *geregistreerd door* staat er niet bij een organisatie ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — beheer |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -371,10 +371,10 @@ Geen.
 
 - De functioneel beheerder kan een overzicht opvragen van alle door gebruik-beheerders geregistreerde pakketten en aanbieders ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Hij kan die pakketten en aanbieders wijzigen ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Hij kan een door een gebruik-beheerder geregistreerd pakket samenvoegen met een ander concept-pakket of met een bestaand pakket van de aanbieder ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het overzicht toont de pakketten die een andere organisatie dan de eigenaar registreerde en die de eigenaar nog niet overnam *(afgeleid: "geregistreerd door" staat in het informatiemodel los van "is eigenaar van"; overnemen beëindigt de concept-status, [6](#6-door-afnemers-toegevoegde-pakketten-overnemen))*.
+- Hij kan een door een gebruik-beheerder geregistreerd pakket samenvoegen met een ander niet overgenomen pakket of met een bestaand pakket van de aanbieder ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Het overzicht toont de pakketten die een andere organisatie dan de eigenaar registreerde en die de eigenaar nog niet overnam *(afgeleid: "geregistreerd door" staat in het informatiemodel los van "is eigenaar van"; overnemen maakt de overnamestatus overgenomen, [6](#6-door-afnemers-toegevoegde-pakketten-overnemen))*.
 - Bij samenvoegen gaan het gebruik, de koppelingen, de diensten en de contactpersonen over naar het blijvende pakket; de functioneel beheerder kiest de blijvende gegevens en versies; het opgeheven pakket verwijst naar het blijvende, en de betrokken afnemers krijgen een melding.
-- Het filter *geregistreerd door* is alleen beschikbaar voor gebruikers van afnemers en voor de functioneel beheerder; concept-pakketten zijn niet publiek ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)).
+- Het filter *geregistreerd door* is alleen beschikbaar voor gebruikers van afnemers en voor de functioneel beheerder; niet overgenomen pakketten zijn niet publiek ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)).
 
 **Conflicten**
 
@@ -389,8 +389,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 10 | "Als gebruik-beheerder wil ik namens een geregistreerde aanbieder pakketten kunnen opvoeren die ontbreken, opdat ik en andere gemeenten en samenwerkingen deze kunnen opnemen in ons landschap. Door gebruik-beheerders toegevoegde pakketten (en organisaties) krijgen een 'concept-status' en een vermelding wie het pakket geregistreerd heeft. Dit kan later door de echte aanbieder worden overgenomen. Dat een pakket een 'concept-status' heeft is altijd expliciet zichtbaar." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband, VNGR. |
-| Omschrijving | Een gebruik-beheerder van een afnemer voert een pakket dat ontbreekt op namens de aanbieder, zodat hij en andere afnemers het in hun pakketoverzicht kunnen opnemen. Hij zoekt eerst of het pakket al bestaat. Staat de aanbieder niet in de catalogus, dan registreert hij haar eerst ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)). Het pakket heeft een concept-status, die altijd zichtbaar is, en een vermelding wie het registreerde; tot de aanbieder het overneemt, zien alleen afnemers en de aanbieder zelf het. De aanbieder neemt het over ([6](#6-door-afnemers-toegevoegde-pakketten-overnemen)). Het doel is één registratie per pakket, zonder vervuiling en dubbelen. |
-| Informatiemodel | Module met Moduleversie; Aanbieder *is eigenaar van* Module; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de concept-status van een pakket ontbreekt in het model ([informatiemodel](informatiemodel.md#aanbod)). |
+| Omschrijving | Een gebruik-beheerder van een afnemer voert een pakket dat ontbreekt op namens de aanbieder, zodat hij en andere afnemers het in hun pakketoverzicht kunnen opnemen. Hij zoekt eerst of het pakket al bestaat. Staat de aanbieder niet in de catalogus, dan registreert hij haar eerst ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)). Het pakket heeft de overnamestatus niet overgenomen, die altijd zichtbaar is, en een vermelding wie het registreerde; tot de aanbieder het overneemt, zien alleen afnemers en de aanbieder zelf het. De aanbieder neemt het over ([6](#6-door-afnemers-toegevoegde-pakketten-overnemen)). Het doel is één registratie per pakket, zonder vervuiling en dubbelen. |
+| Informatiemodel | Module met Moduleversie; Aanbieder *is eigenaar van* Module; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus van een pakket ontbreekt in het model ([informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -401,14 +401,14 @@ Geen.
 
 - Een gebruik-beheerder kan namens een geregistreerde aanbieder pakketten opvoeren die ontbreken ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Hij en andere gemeenten en samenwerkingen kunnen zo'n pakket opnemen in hun pakketoverzicht ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een door een gebruik-beheerder opgevoerd pakket krijgt een concept-status en een vermelding wie het registreerde; dat het een concept-status heeft, is altijd expliciet zichtbaar ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Een door een gebruik-beheerder opgevoerd pakket krijgt de overnamestatus niet overgenomen (in het PvE: concept-status) en een vermelding wie het registreerde; dat het niet is overgenomen, is altijd expliciet zichtbaar ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De gebruik-beheerder zoekt eerst het pakket; alleen als het niet wordt gevonden, kiest hij de aanbieder of voegt hij een nieuwe toe, en voert hij het pakket op namens die aanbieder ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#overige-inhoud), wizard applicatie: "Applicatie namens leverancier publiceren"; [#12](../bronduidingen/issues/12.md) r8, r12).
 - Staat de aanbieder niet in de catalogus, dan registreert de gebruik-beheerder haar eerst; zo'n aanbieder en haar pakketten zijn alleen zichtbaar voor gemeenten en samenwerkingen ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)).
 - De gebruik-beheerder kiest de aanbieder door te typen en te kiezen uit de bestaande organisaties, of maakt een nieuwe aan; hij vult de naam en de versie van het pakket in als vrije tekst, en kiest de referentiecomponenten en de gekoppelde standaarden ([#12](../bronduidingen/issues/12.md) r8).
 - De gebruik-beheerder vult geen contactpersoon in; dat is aan de aanbieder ([#12](../bronduidingen/issues/12.md) r8).
 - Bestaat de aanbieder, dan krijgt zij een signaal en kan zij het pakket direct overnemen ([#12](../bronduidingen/issues/12.md) r8; [6](#6-door-afnemers-toegevoegde-pakketten-overnemen)).
 - Bestaat de aanbieder niet, dan komt het pakket beschikbaar in een overzicht en is het aan gemeenten en/of VNG om de aanbieder te benaderen om toe te treden; ook als zij niet toetreedt, kunnen andere afnemers het pakket gebruiken ([#12](../bronduidingen/issues/12.md) r8).
-- Een concept-pakket is zichtbaar voor gebruikers van gemeenten en samenwerkingen en voor de aanbieder zelf, met de concept-status; voor anderen pas na overname. Dit geldt ook als de aanbieder actief is.
+- Een niet overgenomen pakket is zichtbaar voor gebruikers van gemeenten en samenwerkingen en voor de aanbieder zelf, met de overnamestatus; voor anderen pas na overname. Dit geldt ook als de aanbieder actief is.
 - Zolang de aanbieder het pakket niet heeft overgenomen, wijzigen alleen de afnemer die het opvoerde en de functioneel beheerder het.
 
 **Conflicten**
