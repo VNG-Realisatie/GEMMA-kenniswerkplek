@@ -118,8 +118,20 @@ Uit de beslisronde van [Gebruik](specificaties/gebruik.md).
 
 Open vragen uit [Gebruik](specificaties/gebruik.md) die bij een ander functiegebied horen.
 
-- [ ] **Beheren content en configuratie: Melding van een voorgesteld gebruik.** Hoe merkt de gebruik-beheerder een nieuw voorgesteld gebruik op? *Voorstel:* de werkvoorraad is een blok op zijn beginscherm (PvE 26, [#26](bronduidingen/issues/26.md)), zonder e-mail. Hangt samen met punt 40 van de handoff (één dashboard of een beginscherm per rol). Specificatie: 38.
 - [ ] **API's: Welke kant leidt bij uitwisseling met een CMDB.** "Over en weer" (PvE 44) zegt niet welke bron wint als beide zijn gewijzigd. *Voorstel ([#151](bronduidingen/issues/151.md), Ontbrekend):* per gebruik vastleggen of het via de API wordt bijgehouden; zo ja, dan toont het scherm dat, en overschrijft een volgende levering een handmatige wijziging. Uit te werken met PvE 105 en 107. Specificatie: 44.
+
+## Archi-model tegen PvE en besluiten (Beheren content en configuratie, 2026-12-02)
+
+Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Beheren content en configuratie](specificaties/beheren-content-en-configuratie.md).
+
+- [ ] **Beheerde waardenlijsten.** Het model laat diverse waardenlijsten open ("..."; Roltype, Verklaringtype, Overeenkomsttype, Protocol, Samenwerkingtype) en zegt niet welke uit de GEMMA komen. Besluit (besluit van de redacteur, 2026-12-02): de functioneel beheerder beheert in de catalogus elke waardenlijst die niet uit de GEMMA komt; een lijst uit de GEMMA volgt de GEMMA. Te doen: per waardenlijst de beginwaarden afmaken en aangeven of zij uit de GEMMA komt. Specificaties: 23; [Aanbod](specificaties/aanbod.md) 16.
+
+## Vragen aan de product owner (Beheren content en configuratie, 2026-12-02)
+
+Uit de beslisronde van [Beheren content en configuratie](specificaties/beheren-content-en-configuratie.md).
+
+- [ ] **Beginschermen per rol (PvE 26, Wens).** Voorlopig is er één dashboard voor iedereen, met de blokken van de rollen van het account bij de actieve organisatie (besluit van de redacteur, 2026-12-02). Komen er beginschermen per rol, zoals PvE 26 vraagt, en welke blokken zijn er? Suggestie: de functioneel beheerder stelt per gebruikersrol een beginscherm samen uit een tekst en blokken uit een vaste set: de werkvoorraad (signalen, Aanbod 6; voorgestelde gebruiken, Aanbod 8 en Gebruik 38), nieuw opgevoerde pakketten en aflopende overeenkomsten (Gebruik 36); voor de functioneel beheerder de aanmeldingen (Organisatie 64) en de door afnemers geregistreerde pakketten en aanbieders (Aanbod 9); een bezoeker krijgt een algemene startpagina ([#26](bronduidingen/issues/26.md) r3, r7, r8). Specificatie: 26.
+- [ ] **Welke teksten (PvE 23).** Zijn ook labels te wijzigen, of alleen toelichtingen en foutmeldingen? Suggestie: elk label, elke toelichting (als tooltip of helptekst) en elke foutmelding van wizards, formulieren, filters en knoppen, zonder nieuwe release, en een toelichting toevoegen waar er nog geen is ([#29](bronduidingen/issues/29.md) r4). Specificatie: 23.
 
 ## Doorgeschoven uit Referentiearchitectuur (2026-12-02)
 

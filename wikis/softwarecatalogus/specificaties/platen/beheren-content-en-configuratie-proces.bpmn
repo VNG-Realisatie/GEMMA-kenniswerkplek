@@ -29,12 +29,12 @@
     <bpmn:task id="Taak_content" name="Content maken en publiceren (24)" />
     <bpmn:task id="Taak_menu" name="Menustructuur aanpassen (22)" />
     <bpmn:task id="Taak_teksten" name="Teksten, foutmeldingen en filters instellen (23, 25)" />
-    <bpmn:task id="Taak_beginschermen" name="Beginschermen en zoeken instellen (26, 27, wensen)" />
-    <bpmn:task id="Taak_vullen" name="Beginscherm vullen voor rol en actieve organisatie (26)" />
+    <bpmn:task id="Taak_beginschermen" name="Dashboardtekst en zoeken instellen (26, 27, wensen)" />
+    <bpmn:task id="Taak_vullen" name="Dashboard vullen met blokken van de rollen (26)" />
     <bpmn:task id="Taak_toepassen" name="Direct toepassen, zonder ontwikkelaar (22–27)" />
     <bpmn:endEvent id="Einde_ingericht" name="Ingericht" />
     <bpmn:startEvent id="Start_bezoek" name="Bezoeken of inloggen" />
-    <bpmn:task id="Taak_beginscherm" name="Beginscherm lezen, werkvoorraad oppakken (26)" />
+    <bpmn:task id="Taak_beginscherm" name="Dashboard lezen, werkvoorraad oppakken (26)" />
     <bpmn:task id="Taak_zoeken" name="Navigeren, zoeken en filteren (22, 25, 27)" />
     <bpmn:task id="Taak_invullen" name="Wizard of formulier met toelichting invullen (23)" />
     <bpmn:endEvent id="Einde_werk" name="Geïnformeerd en aan het werk" />
