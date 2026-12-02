@@ -265,14 +265,8 @@ Specificaties: [Beheren content en configuratie](../specificaties/beheren-conten
 
 ## Data-migratie (PvE 30)
 
-Specificaties: [Data-migratie](../specificaties/data-migratie.md). Geen document werkt deze eis uit; het Archi-model beschrijft de export van de huidige catalogus.
+Specificaties: [Data-migratie](../specificaties/data-migratie.md). [Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) van de aanbesteding (baseline) werkt de eis uit; het Archi-model beschrijft de export van de huidige catalogus.
 
 | Issue | PvE | Categorie | Gebruik |
 |---|---|---|---|
-| [#23](../bronduidingen/issues/23.md) | 30 | goedgekeurd | Criteria in [30](../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): wat meegaat (r10, r19), de omzetting naar de termen van het model (r19), dubbele versies (r23), verouderde GEMMA-verwijzingen (r24), lege velden (r7), koppelingen als voorwaarde voor acceptatie (r25). r27: zie hieronder. |
-
-### Twijfel en niet-vastgestelde voorstellen
-
-| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
-|---|---|---|---|---|
-| [#23](../bronduidingen/issues/23.md) r27 | 30 | "Elk gebruik object dient altijd een **afnemer** te hebben"; 545 gebruiksobjecten (2,2%) in de dataset hebben er geen, alle bij een koppeling. | Bevinding en stelling van de leverancier; geen besluitnemer reageerde. Wel volgt de stelling het model: een afnemer registreert een gebruik. | [30](../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), Open vragen (gebruik zonder afnemer). |
+| [#23](../bronduidingen/issues/23.md) | 30 | goedgekeurd | Criteria in [30](../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): welke organisaties meegaan (r10), geen diensten (r19), dubbele versies (r23), verouderde GEMMA-verwijzingen (r24), lege velden en de contactpersoon (r7, r10), koppelingen als voorwaarde voor acceptatie (r25). De omzetting naar het uitvoerformaat (r19) en de gebruiksobjecten zonder afnemer (r27) gaan over de dataset van de vorige realisatie en tellen niet (besluit van de redacteur). |

@@ -80,6 +80,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 *Organisatiegegevens en identiteit*
 
 - De registratie legt de gegevens van een Organisatie uit het [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie) vast; verplicht zijn naam, organisatietype, deelname, website, algemeen e-mailadres en aanspreekpunt ([document §4](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend)). De verplichtheid van de overige gegevens is niet vastgesteld ([todo](../todo.md)).
+- Een gemigreerde organisatie zonder een verplicht gegeven gaat mee als onvolledig en vult het aan bij de eerstvolgende wijziging; bij een gemeente gaat het CBS-nummer mee: zie [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 - "Iedere organisatie heeft vóór activering minimaal een naam, organisatietype, deelnamekeuze en aanspreekpunt met naam en e-mailadres." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
 - "Iedere organisatie krijgt automatisch een intern, uniek ID." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
 - "Er wordt geen KvK-nummer of ander extern registratienummer gevraagd." ([document §9](../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))

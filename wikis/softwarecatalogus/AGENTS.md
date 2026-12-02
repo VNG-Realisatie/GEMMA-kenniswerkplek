@@ -42,7 +42,7 @@ Besluiten van de redacteur, 2026-12-01. Elke bron heeft een status; de status ze
 
 | Bron | Status | Hoe hij telt |
 |---|---|---|
-| PvE | **baseline** | Vastgesteld aanbestedingsdocument; wijzigt nooit, maar is niet volledig. Elke specificatie gaat ervan uit, en de PvE-tekst blijft zichtbaar, ook als een andere bron hem wijzigt of aanvult. |
+| PvE (Bijlage 1.2, met de tekst in Bijlage 1.1) | **baseline** | Vastgesteld aanbestedingsdocument; wijzigt nooit, maar is niet volledig. Bijlage 1.1 werkt de data-migratie uit; haar mapping gebruikt de termen van het GIV en gaat niet boven het Archi-model (besluit van de redacteur, 2026-12-02). Elke specificatie gaat ervan uit, en de PvE-tekst blijft zichtbaar, ook als een andere bron hem wijzigt of aanvult. |
 | Uitwerkingsdocument van product owner en architect | **concept** (later **vastgesteld**) | Voortschrijdend inzicht bovenop het PvE. Wordt volledig overgenomen, maar kan nog wijzigen. De nieuwste versie geldt. |
 | GIV (CIM SWC) | **baseline** | Gemeenschappelijk informatiemodel van de Alliantie voor alle sectoren; begrippen en gegevens die de catalogus minstens moet kennen. Conceptueel, niet volledig en niet bouwbaar. |
 | Archi-model Softwarecatalogus | **leidend** (concept) | Informatiemodel met de gemeentelijke blik bovenop het GIV. Leidend voor begrippen, objecten, gegevens en waardenlijsten (besluit van de redacteur, 2026-12-01): een specificatie volgt het model, ook waar een document afwijkt. Het model kan nog wijzigen. |

@@ -50,7 +50,7 @@ Uit de beslisronde van [Organisatie](specificaties/organisatie.md); de redacteur
 - [ ] **Aanvullende vragen per organisatietype.** "Wordt afzonderlijk vastgesteld" (§4). Specificatie: 63.
 - [ ] **Concept verwijderen.** Wie mag een concept verwijderen (§9)? Specificatie: 63.
 - [ ] **Werking van samenvoegen.** Welke relaties gaan over bij samenvoegen (aanbod, gebruik, koppelingen, diensten, contactpersonen, deelname aan samenwerkingen; de accountkoppelingen gaan mee, besluit van de redacteur 2026-12-02, [Toegangsbeveiliging](specificaties/toegangsbeveiliging.md) 81), en verdwijnt de oude organisatie (met een verwijzing naar de nieuwe) of wordt zij Inactief? Specificatie: 65.
-- [ ] **Register voor gemeenten en samenwerkingen.** Komen gemeenten en samenwerkingen uit een register (CBS, organisaties.overheid.nl, TOOI), met een signaal bij een herindeling, of voert de functioneel beheerder ze met de hand op? Specificaties: 65, 66.
+- [ ] **Register voor gemeenten en samenwerkingen.** Komen gemeenten en samenwerkingen uit een register (CBS, organisaties.overheid.nl, TOOI), met een signaal bij een herindeling, of voert de functioneel beheerder ze met de hand op? Specificaties: 65, 66. Het CBS-nummer van een gemeente gaat bij de migratie mee (besluit van de redacteur, 2026-12-02, [Data-migratie](specificaties/data-migratie.md) 30).
 
 ## Doorgeschoven uit Organisatie (2026-12-01)
 
@@ -161,3 +161,26 @@ Open vragen uit [Toegangsbeveiliging](specificaties/toegangsbeveiliging.md) die 
 ## Bronnen aanvullen (2026-12-02)
 
 - [ ] **#160 ophalen als context.** [#154](bronduidingen/issues/154.md) (plotten, performance) ging op in #160 (performance van views), dat geen PvE-nummer heeft en niet in de momentopname staat. Besluit (besluit van de redacteur, 2026-12-02): ophalen als context. Te doen: `tools/ophalen.py` uitbreiden, een nieuwe momentopname maken, een bronduiding schrijven en de norm van 3 seconden in 77 ertegen toetsen. Specificatie: [Referentiearchitectuur](specificaties/referentiearchitectuur.md) 77.
+
+## Data-migratie: bijlage met omzettingstabellen (2026-12-02)
+
+Besluit (besluit van de redacteur, 2026-12-02): de migratie wordt "tot op attribuutniveau" uitgewerkt in een aparte bijlage naast de specificatie [Data-migratie](specificaties/data-migratie.md) 30. Bron: [Bijlage 1.1](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) (datamodel en mapping) en de invoerkant van de privérepository `VNG-Realisatie/Softwarecatalogus-datamigratie`: de huidige waarden uit de catalogus (de SQL op de exportdatabase), niet het uitvoerformaat van de vorige realisatie. Die repository bevat privacygevoelige gegevens: in deze openbare wiki komen alleen waarden en waardenlijsten, geen persoonsgegevens.
+
+- [ ] **Plek en vorm van de bijlage.** Kiezen waar de bijlage staat (bijvoorbeeld naast de specificatie in `specificaties/`) en of zij een tabel per objecttype is. Specificatie: 30.
+- [ ] **Omzetting per gegeven.** Per node en relatie van de huidige catalogus (Bijlage 1.1, datamodel) het gegeven in het Archi-model, ook: de beschrijving van de oplossing bij *Gemma uses reference component*, wat *gemma product reference component* betekent, de velden van *supports* (compliancy en testrapport), het addendum, *extern pakket*, en wat historische gegevens zijn ("inclusief historische en actuele gegevens"). Specificatie: 30.
+- [ ] **Omzetting per waarde.** Per waardenlijst de huidige waarden en hun tegenhanger in het model: status van een pakketversie (in ontwikkeling, in test, distributie, einde ondersteuning; suggestie: in test naar in ontwikkeling, distributie naar in gebruik), gebruiksstatus, transportprotocol naar Protocol (8 waarden naar file-transfer, API, webservice; Message Queue en Database koppeling hebben geen tegenhanger), richting van een koppeling, type van een koppeling (norm, custom, unknown; suggestie: niet migreren, de standaardversie bepaalt of een koppeling maatwerk is, [Gebruik](specificaties/gebruik.md) 41) en gebruikte technologie naar cloud dienstverleningsmodel. Specificatie: 30.
+- [ ] **Opvolgers van verouderde GEMMA-concepten.** Per referentiecomponent of standaard die niet meer in de GEMMA staat, de opvolger, of geen; zonder opvolger vervalt de verwijzing (besluit van de redacteur, 2026-12-02). Specificatie: 30.
+- [ ] **Samenvoegtabel.** De functioneel beheerder legt vóór de definitieve migratie vast welke namen van leveranciers en pakketten uit externe producten één organisatie of één module worden (besluit van de redacteur, 2026-12-02). Specificatie: 30.
+
+## Archi-model tegen PvE en besluiten (Data-migratie, 2026-12-02)
+
+Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Data-migratie](specificaties/data-migratie.md).
+
+- [ ] **CBS-nummer van een gemeente.** [Bijlage 1.1](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md): "CBS nummer wordt toegevoegd"; besluit (besluit van de redacteur, 2026-12-02): het gaat mee. Het model zegt "geen KvK-nummer of ander extern nummer". Te doen: het CBS-nummer opnemen als gegeven van Organisatie (bij een gemeente), als bewuste uitzondering; de KvK blijft uitgesloten. Specificatie: 30.
+- [ ] **Verklaringtype voor het addendum.** Het addendum dat een leverancier tekende, gaat mee als verklaring of overeenkomst van de organisatie ([Bijlage 1.1](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md), *Mapping overig*); het Verklaringtype kent geen addendum. Te doen: een type kiezen of toevoegen. Specificatie: 30.
+
+## Vragen aan de product owner (Data-migratie, 2026-12-02)
+
+Uit de beslisronde van [Data-migratie](specificaties/data-migratie.md).
+
+- [ ] **Gebruikers en rollen migreren.** [Bijlage 1.1](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) laat gebruikers en rollen meegaan, niet hoe. Met welke rollen, hoe activeert een gebruiker zijn account, en wie is het eerste beheeraccount van een gemigreerde organisatie? Suggestie: alle accounts gaan mee met hun organisatiekoppeling; de rol volgt de huidige rol, of anders de deelname (aanbieder: aanbod-beheerder, afnemer: gebruik-beheerder); de contactpersoon wordt aanspreekpunt en beheerder ([Toegangsbeveiliging](specificaties/toegangsbeveiliging.md) 80); bij de overgang krijgt elk account een uitnodiging waarmee de gebruiker de tweede factor instelt (78), en een verlopen link stuurt de beheerder of de functioneel beheerder opnieuw. Daarna: opnemen in het document Gebruikers en autorisatie. Specificatie: 30.

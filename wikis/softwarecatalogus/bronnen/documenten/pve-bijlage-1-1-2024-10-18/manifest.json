@@ -1,0 +1,28 @@
+{
+ "titel": "Bijlage 1.1 Programma van eisen softwarecatalogus",
+ "versie": "2024-10-18",
+ "status": "baseline",
+ "opstellers": "niet opgegeven in het document",
+ "bron": "https://github.com/VNG-Realisatie/Softwarecatalogus/blob/a6ad665dbc763c0dff38a641fca790fe45951440/docs/aanbesteding/Bijlage%201.1%20Programma%20van%20eisen%20softwarecatalogus.docx",
+ "commit": "a6ad665dbc763c0dff38a641fca790fe45951440",
+ "gemaakt": "2024-08-29",
+ "laatst_gewijzigd": "2024-10-18",
+ "ontvangen": "2026-12-02",
+ "aangeleverd_door": "markbacker (redacteur), aangewezen in de repository VNG-Realisatie/Softwarecatalogus, map docs/aanbesteding; opgehaald met gh api op dezelfde commit als het PvE (Bijlage 1.2) in de momentopname 2026-11-26",
+ "pve": [
+  "30"
+ ],
+ "raakt_ook": [
+  "1",
+  "4",
+  "7",
+  "10",
+  "37",
+  "40",
+  "63",
+  "72",
+  "73",
+  "78"
+ ],
+ "opmerking": "Aanbestedingsdocument: 'Het Programma van Eisen is uitgewerkt in dit document (Bijlage 1.1) en in het spreadsheet (Bijlage 1.2).' Dit is het 'Word-document Programma van Eisen Softwarecatalogus' waarnaar PvE 30 verwijst. Geen versienummer; de versie is de datum van de laatste wijziging in de documenteigenschappen. De Markdown is een omzetting van document.xml met een eigen script (zipfile en ElementTree): koppen, alinea's, opsommingen, tabellen en afbeeldingen; regelovergangen binnen een alinea zijn ' · ', alinea's binnen een tabelcel '<br>', een '<' in de tekst is '&lt;'. De drie afbeeldingen staan als image1.png (plaat met eisen en wensen), image2.png (datamodel huidige SWC) en image3.png (informatiemodel voorzieningencatalogus) naast het document. De inhoudsopgave is weggelaten. Het document bevat drie opmerkingen van reviewers bij de afbeeldingen (redactioneel: leesbaarheid en vindplaats); die zijn niet in de Markdown overgenomen."
+}

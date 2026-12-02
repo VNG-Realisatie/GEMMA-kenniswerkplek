@@ -7,13 +7,14 @@
     <bpmn:laneSet id="Banen">
       <bpmn:lane id="Baan_functioneelbeheerder" name="Functioneel beheerder">
         <bpmn:flowNodeRef>Start_overgang</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Taak_dataset</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Taak_opschonen</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Taak_controleren</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_bijlage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_verslag</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_bevriezen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_goedkeuren</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Baan_catalogus" name="Softwarecatalogus">
-        <bpmn:flowNodeRef>Taak_omzetten</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Taak_inlezen</bpmn:flowNodeRef>
+      <bpmn:lane id="Baan_catalogus" name="Softwarecatalogus (migratie)">
+        <bpmn:flowNodeRef>Taak_proef</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_definitief</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Baan_beheerder" name="Aanbod- of gebruik-beheerder">
         <bpmn:flowNodeRef>Taak_inloggen</bpmn:flowNodeRef>
@@ -22,89 +23,97 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_overgang" name="Overgang gepland" />
-    <bpmn:task id="Taak_dataset" name="Dataset uit de huidige catalogus samenstellen (30)" />
-    <bpmn:task id="Taak_opschonen" name="Dubbele versies en verouderde verwijzingen opschonen (30)" />
-    <bpmn:task id="Taak_omzetten" name="Omzetten naar het informatiemodel (30)" />
-    <bpmn:task id="Taak_inlezen" name="Gegevens en accounts inlezen (30)" />
-    <bpmn:task id="Taak_controleren" name="Resultaat controleren (30)" />
+    <bpmn:task id="Taak_bijlage" name="Bijlage en samenvoegtabel vaststellen (30)" />
+    <bpmn:task id="Taak_proef" name="Proefmigratie met verslag (30)" />
+    <bpmn:task id="Taak_verslag" name="Verslag controleren (30)" />
+    <bpmn:task id="Taak_bevriezen" name="Huidige catalogus bevriezen (30)" />
+    <bpmn:task id="Taak_definitief" name="Definitief migreren, binnen 2 dagen (30)" />
+    <bpmn:task id="Taak_goedkeuren" name="Verslag goedkeuren, catalogus openen (30)" />
     <bpmn:task id="Taak_inloggen" name="Inloggen met het gemigreerde account (30, 78)" />
-    <bpmn:task id="Taak_aanvullen" name="Eigen gegevens terugzien en aanvullen (30, 37, 71)" />
+    <bpmn:task id="Taak_aanvullen" name="Gegevens terugzien, onvolledige aanvullen (30, 26)" />
     <bpmn:endEvent id="Einde_gemigreerd" name="Niet opnieuw ingevoerd" />
-    <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_overgang" targetRef="Taak_dataset" />
-    <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_dataset" targetRef="Taak_opschonen" />
-    <bpmn:sequenceFlow id="Stroom_3" sourceRef="Taak_opschonen" targetRef="Taak_omzetten" />
-    <bpmn:sequenceFlow id="Stroom_4" sourceRef="Taak_omzetten" targetRef="Taak_inlezen" />
-    <bpmn:sequenceFlow id="Stroom_5" sourceRef="Taak_inlezen" targetRef="Taak_controleren" />
-    <bpmn:sequenceFlow id="Stroom_6" sourceRef="Taak_controleren" targetRef="Taak_inloggen" />
-    <bpmn:sequenceFlow id="Stroom_7" sourceRef="Taak_inloggen" targetRef="Taak_aanvullen" />
-    <bpmn:sequenceFlow id="Stroom_8" sourceRef="Taak_aanvullen" targetRef="Einde_gemigreerd" />
+    <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_overgang" targetRef="Taak_bijlage" />
+    <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_bijlage" targetRef="Taak_proef" />
+    <bpmn:sequenceFlow id="Stroom_3" sourceRef="Taak_proef" targetRef="Taak_verslag" />
+    <bpmn:sequenceFlow id="Stroom_4" sourceRef="Taak_verslag" targetRef="Taak_bevriezen" />
+    <bpmn:sequenceFlow id="Stroom_5" sourceRef="Taak_bevriezen" targetRef="Taak_definitief" />
+    <bpmn:sequenceFlow id="Stroom_6" sourceRef="Taak_definitief" targetRef="Taak_goedkeuren" />
+    <bpmn:sequenceFlow id="Stroom_7" sourceRef="Taak_goedkeuren" targetRef="Taak_inloggen" />
+    <bpmn:sequenceFlow id="Stroom_8" sourceRef="Taak_inloggen" targetRef="Taak_aanvullen" />
+    <bpmn:sequenceFlow id="Stroom_9" sourceRef="Taak_aanvullen" targetRef="Einde_gemigreerd" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_data_migratie">
     <bpmndi:BPMNPlane id="Vlak_data_migratie" bpmnElement="Samenwerking_data_migratie">
       <bpmndi:BPMNShape id="Pool_data_migratie_di" bpmnElement="Pool_data_migratie" isHorizontal="true">
-        <dc:Bounds x="0" y="0" width="1320" height="410" />
+        <dc:Bounds x="0" y="0" width="1340" height="410" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_functioneelbeheerder_di" bpmnElement="Baan_functioneelbeheerder" isHorizontal="true">
-        <dc:Bounds x="30" y="0" width="1290" height="130" />
+        <dc:Bounds x="30" y="0" width="1310" height="130" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_catalogus_di" bpmnElement="Baan_catalogus" isHorizontal="true">
-        <dc:Bounds x="30" y="130" width="1290" height="140" />
+        <dc:Bounds x="30" y="130" width="1310" height="140" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Baan_beheerder_di" bpmnElement="Baan_beheerder" isHorizontal="true">
-        <dc:Bounds x="30" y="270" width="1290" height="140" />
+        <dc:Bounds x="30" y="270" width="1310" height="140" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_overgang_di" bpmnElement="Start_overgang">
         <dc:Bounds x="82" y="47" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="55" y="88" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_dataset_di" bpmnElement="Taak_dataset">
-        <dc:Bounds x="140" y="30" width="130" height="70" />
+      <bpmndi:BPMNShape id="Taak_bijlage_di" bpmnElement="Taak_bijlage">
+        <dc:Bounds x="140" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_opschonen_di" bpmnElement="Taak_opschonen">
-        <dc:Bounds x="295" y="30" width="130" height="70" />
+      <bpmndi:BPMNShape id="Taak_proef_di" bpmnElement="Taak_proef">
+        <dc:Bounds x="280" y="170" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_omzetten_di" bpmnElement="Taak_omzetten">
-        <dc:Bounds x="450" y="170" width="130" height="70" />
+      <bpmndi:BPMNShape id="Taak_verslag_di" bpmnElement="Taak_verslag">
+        <dc:Bounds x="420" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_inlezen_di" bpmnElement="Taak_inlezen">
-        <dc:Bounds x="605" y="170" width="140" height="70" />
+      <bpmndi:BPMNShape id="Taak_bevriezen_di" bpmnElement="Taak_bevriezen">
+        <dc:Bounds x="560" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_controleren_di" bpmnElement="Taak_controleren">
-        <dc:Bounds x="770" y="30" width="130" height="70" />
+      <bpmndi:BPMNShape id="Taak_definitief_di" bpmnElement="Taak_definitief">
+        <dc:Bounds x="700" y="170" width="120" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_goedkeuren_di" bpmnElement="Taak_goedkeuren">
+        <dc:Bounds x="840" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_inloggen_di" bpmnElement="Taak_inloggen">
-        <dc:Bounds x="925" y="300" width="130" height="70" />
+        <dc:Bounds x="980" y="300" width="120" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Taak_aanvullen_di" bpmnElement="Taak_aanvullen">
-        <dc:Bounds x="1080" y="300" width="130" height="70" />
+        <dc:Bounds x="1120" y="300" width="120" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Einde_gemigreerd_di" bpmnElement="Einde_gemigreerd">
-        <dc:Bounds x="1240" y="317" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="1213" y="358" width="90" height="28" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="1262" y="317" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1235" y="358" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Stroom_1_di" bpmnElement="Stroom_1">
         <di:waypoint x="118" y="65" /><di:waypoint x="140" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_2_di" bpmnElement="Stroom_2">
-        <di:waypoint x="270" y="65" /><di:waypoint x="295" y="65" />
+        <di:waypoint x="260" y="65" /><di:waypoint x="270" y="65" /><di:waypoint x="270" y="205" /><di:waypoint x="280" y="205" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_3_di" bpmnElement="Stroom_3">
-        <di:waypoint x="425" y="65" /><di:waypoint x="437" y="65" /><di:waypoint x="437" y="205" /><di:waypoint x="450" y="205" />
+        <di:waypoint x="400" y="205" /><di:waypoint x="410" y="205" /><di:waypoint x="410" y="65" /><di:waypoint x="420" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_4_di" bpmnElement="Stroom_4">
-        <di:waypoint x="580" y="205" /><di:waypoint x="605" y="205" />
+        <di:waypoint x="540" y="65" /><di:waypoint x="560" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_5_di" bpmnElement="Stroom_5">
-        <di:waypoint x="745" y="205" /><di:waypoint x="757" y="205" /><di:waypoint x="757" y="65" /><di:waypoint x="770" y="65" />
+        <di:waypoint x="680" y="65" /><di:waypoint x="690" y="65" /><di:waypoint x="690" y="205" /><di:waypoint x="700" y="205" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_6_di" bpmnElement="Stroom_6">
-        <di:waypoint x="900" y="65" /><di:waypoint x="912" y="65" /><di:waypoint x="912" y="335" /><di:waypoint x="925" y="335" />
+        <di:waypoint x="820" y="205" /><di:waypoint x="830" y="205" /><di:waypoint x="830" y="65" /><di:waypoint x="840" y="65" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_7_di" bpmnElement="Stroom_7">
-        <di:waypoint x="1055" y="335" /><di:waypoint x="1080" y="335" />
+        <di:waypoint x="960" y="65" /><di:waypoint x="970" y="65" /><di:waypoint x="970" y="335" /><di:waypoint x="980" y="335" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_8_di" bpmnElement="Stroom_8">
-        <di:waypoint x="1210" y="335" /><di:waypoint x="1240" y="335" />
+        <di:waypoint x="1100" y="335" /><di:waypoint x="1120" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_9_di" bpmnElement="Stroom_9">
+        <di:waypoint x="1240" y="335" /><di:waypoint x="1262" y="335" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
