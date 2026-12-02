@@ -52,14 +52,14 @@
     <bpmn:task id="Taak_aanbieder" name="Ontbrekende aanbieder registreren (67)" />
     <bpmn:task id="Taak_opvoeren" name="Pakket opvoeren namens aanbieder (10)" />
     <bpmn:task id="Taak_concept" name="Concept tonen, aanbieder signaleren (6, 10)" />
-    <bpmn:task id="Taak_overnemen" name="Concept-pakket overnemen (6)" />
+    <bpmn:task id="Taak_overnemen" name="Concept-pakket overnemen of weigeren (6)" />
     <bpmn:task id="Taak_samenvoegen" name="Geregistreerde pakketten wijzigen of samenvoegen (9)" />
     <bpmn:endEvent id="Einde_opgeschoond" name="Opgeschoond" />
     <bpmn:task id="Taak_bevestigen" name="Voorgesteld gebruik bevestigen of afwijzen (8)" />
     <bpmn:task id="Taak_gebruik" name="Hosting, diensten en beoordeling registreren (15, 17, 18)" />
     <bpmn:endEvent id="Einde_gebruik" name="Gebruik geregistreerd" />
     <bpmn:task id="Taak_zoeken" name="Aanbod zoeken en filteren (1, 12)" />
-    <bpmn:task id="Taak_vergelijken" name="Pakketten vergelijken (21)" />
+    <bpmn:task id="Taak_vergelijken" name="Pakketten of diensten vergelijken (21)" />
     <bpmn:endEvent id="Einde_gekozen" name="Pakket gekozen" />
     <bpmn:startEvent id="Start_inzicht" name="Inzicht gevraagd" />
     <bpmn:task id="Taak_inzicht" name="Statistieken en advies raadplegen (11, 20)" />
@@ -81,6 +81,7 @@
     <bpmn:sequenceFlow id="Stroom_15" sourceRef="Taak_concept" targetRef="Taak_overnemen" />
     <bpmn:sequenceFlow id="Stroom_16" sourceRef="Taak_overnemen" targetRef="Taak_publiceren" />
     <bpmn:sequenceFlow id="Stroom_17" sourceRef="Taak_concept" targetRef="Taak_samenvoegen" />
+    <bpmn:sequenceFlow id="Stroom_24" name="geweigerd" sourceRef="Taak_overnemen" targetRef="Taak_samenvoegen" />
     <bpmn:sequenceFlow id="Stroom_18" sourceRef="Taak_samenvoegen" targetRef="Einde_opgeschoond" />
     <bpmn:sequenceFlow id="Stroom_19" sourceRef="Taak_publiceren" targetRef="Taak_zoeken" />
     <bpmn:sequenceFlow id="Stroom_20" sourceRef="Taak_zoeken" targetRef="Taak_vergelijken" />
@@ -241,6 +242,10 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_17_di" bpmnElement="Stroom_17">
         <di:waypoint x="150" y="265" /><di:waypoint x="130" y="265" /><di:waypoint x="130" y="595" /><di:waypoint x="150" y="595" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_24_di" bpmnElement="Stroom_24">
+        <di:waypoint x="490" y="170" /><di:waypoint x="465" y="170" /><di:waypoint x="465" y="322" /><di:waypoint x="520" y="322" /><di:waypoint x="520" y="545" /><di:waypoint x="250" y="545" /><di:waypoint x="250" y="560" />
+        <bpmndi:BPMNLabel><dc:Bounds x="440" y="527" width="60" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Stroom_18_di" bpmnElement="Stroom_18">
         <di:waypoint x="280" y="595" /><di:waypoint x="322" y="595" />
