@@ -6,11 +6,11 @@ Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naa
 
 ## Opbouw van een eis
 
-- ID en titel in de kop, een tabel met PvE-nummer en PvE-tekst, omschrijving, informatiemodel, type (functioneel of niet-functioneel, met subtype), prioriteit (Eis of Wens, uit het PvE), herkomst, status (zie [bronnen wegen](bronnen-wegen.md)) en bronnen (links naar bronduidingen); daarna acceptatiecriteria, conflicten en open vragen.
+- ID en titel in de kop, een tabel met PvE-nummer en PvE-tekst, omschrijving, informatiemodel, type (functioneel of niet-functioneel, met subtype), prioriteit (Eis of Wens, uit het PvE), herkomst, status (zie Voorrang) en bronnen (links naar bronduidingen); daarna acceptatiecriteria, conflicten en open vragen.
 - Herkomst: *bestaand* (zoals in het PvE), *gewijzigd*, *aanvullend* of *vervallen*.
 - De eerste rij van de tabel is `PvE <nr>` met de PvE-tekst (baseline); een nieuwe eis krijgt een ID gemarkeerd als *nieuw*.
 - Geen onderbouwing: de verwijzingen in de criteria en de conflicten dragen haar (besluiten van de redacteur, 2026-12-01).
-- Verzin geen functionaliteit en geen besluiten: wat niet in een bron staat, komt in een open vraag.
+- Verzin geen functionaliteit en geen besluiten: wat geen bron uitwerkt, komt in *Open vragen*.
 - Voortschrijdend inzicht op een bestaande eis, ook detaillering, wordt onderdeel van die eis. Een eis is alleen nieuw als hij functioneel nieuw is: de bestaande eisen zijn zonder hem te realiseren (besluit van de redacteur, 2026-12-01). Detaillering die meerdere eisen raakt, staat bij één eis; de andere verwijzen ernaar.
 - Een specificatie gebruikt de termen uit `specificaties/begrippen.md`; daar staat per begrip de definitie, de bron en de term die andere bronnen gebruiken (bijvoorbeeld *aanbod-beheerder* in het PvE als rol van een persoon, *aanbieder* als deelname van een organisatie).
 
@@ -20,12 +20,24 @@ Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naa
 - De rij *Informatiemodel* noemt de entiteiten die de eis uitvraagt, met een link naar de bronduiding van het Archi-model, en waar relevant de uitzonderingen op het model.
 - Een verschil tussen een document en het model dat alleen gegevens betreft, staat in de todo, niet bij Conflicten.
 
+## Voorrang
+
+De rangorde van de bronnen staat in de plaat in [Bronnen, Voorrang](../bronnen.md#voorrang).
+
+- Status van een specificatie: *baseline* als alleen het PvE de inhoud bepaalt, *voorgesteld* als een concept-document of issue haar bepaalt, *vastgesteld* als een vastgesteld document haar bepaalt (naar het gangbare baseline, proposed, approved).
+- Een besluit van de redacteur beslist een conflict of open vraag (zie Beslisronde).
+- Een *voorstel* in een bronduiding of specificatie is het oordeel van de AI en blijft een open vraag tot de redacteur beslist.
+- Archi-model en document verschillen: het criterium volgt het model, zonder aanhalingstekens; de afwijking en elk begrip dat het model mist, zijn een todo; het conflict verwijst naar die todo.
+- Bewuste afwijking van het GIV door het Archi-model of een document (gemeentelijke blik): geen conflict; specificatie en bronduiding noemen haar *bewuste afwijking van het GIV*, met de reden. Zonder reden: open vraag.
+- Tegenspraak tussen PvE, documenten en modellen: bij *Conflicten*, met beide bronnen, ook als de voorrang haar oplost.
+- Issue dat ongelijk krijgt of niet wordt overgenomen: niet noemen; bevat het verder niets voor de eis, dan ook niet bij de bronnen van de eis. Het blijft in zijn bronduiding en in `achtergrond/issues.md`.
+
 ## Acceptatiecriteria
 
-- Elk criterium eindigt met de verwijzing naar de bronduiding met het citaat, of met *(afgeleid: …)* en de redenering.
-- Bij een document staat het citaat letterlijk in het criterium, met de paragraaf, en bevat de bronduiding het niet: zij duidt, en linkt onder de titel naar het document (besluit van de redacteur, 2026-12-01).
-- Een criterium uit de PvE-tekst eindigt met *(PvE <nr>)* als link naar de bronduiding van het PvE, `bronduidingen/documenten/pve-bijlage-1-2.md`, niet naar die van een issue; een label ervoor is niet nodig (besluiten van de redacteur, 2026-12-01).
-- Acceptatiecriteria uit een document worden letterlijk overgenomen, tussen aanhalingstekens, behalve waar het document afwijkt van het Archi-model: dan volgt het criterium het model, zonder aanhalingstekens, en staat de afwijking als todo.
+- Elk criterium eindigt met de verwijzing (relatieve link) naar de bronduiding met het citaat, of met *(afgeleid: …)* en de redenering.
+- Uit een document: letterlijk, tussen aanhalingstekens, met de paragraaf; de bronduiding van het document duidt en bevat het citaat niet (besluit van de redacteur, 2026-12-01). Uitzondering: afwijking van het Archi-model (zie Voorrang).
+- Uit de PvE-tekst: eindigt met *(PvE <nr>)* als link naar `bronduidingen/documenten/pve-bijlage-1-2.md`, niet naar de bronduiding van een issue; geen label ervoor (besluiten van de redacteur, 2026-12-01).
+- Zonder verwijzing: een besluit van de redacteur.
 
 ## Swimlane
 
@@ -35,7 +47,7 @@ Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naa
 ## Beslisronde en wijzigingen
 
 - Na een specificatiepagina volgt een beslisronde (plan, Blok 4).
-- In de eerste ronde wordt een besluit direct een acceptatiecriterium, zonder verwijzing (een criterium zonder verwijzing is een besluit van de redacteur), en verdwijnt het conflict of de open vraag; er komt geen log van wat wanneer is besloten: de pagina blijft compact zolang zij geen status heeft.
+- In de eerste ronde wordt een besluit direct een acceptatiecriterium, zonder verwijzing, en verdwijnt het conflict of de open vraag; er komt geen log van wat wanneer is besloten: de pagina blijft compact zolang zij geen status heeft.
 - Een vraag voor de opsteller van een document staat in `todo.md` en op de pagina alleen als korte open vraag; een vraag voor een ander functiegebied gaat naar `todo.md`, sectie Doorgeschoven.
 - Vanaf de volgende review- en bijstelronde krijgt elke wijziging een regel in de sectie *Wijzigingen* onderaan de pagina: datum, eis, wat er veranderde en waarom (besluiten van de redacteur, 2026-12-01).
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Voorrang van bronnen</title>
+<desc id="d">Van hoog naar laag: besluit van de redacteur; Archi-model en GEMMA-model; document; PvE; issue.</desc>
+<rect width="720" height="420" fill="#ffffff"/>
+<defs><marker id="p" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0,0 L4,8 L8,0 z" fill="#555"/></marker></defs>
+<line x1="34" y1="36" x2="34" y2="392" stroke="#555" stroke-width="2" marker-end="url(#p)"/>
+<text x="46" y="20" font-size="13" fill="#555">gaat voor</text>
+<g font-size="15" fill="#1a1a1a">
+<rect x="60" y="30" width="640" height="56" rx="8" fill="#fde9c8" stroke="#b9770e"/>
+<text x="76" y="54" font-weight="bold">1  Besluit van de redacteur</text><text x="76" y="74" font-size="13">boven elke bron; raakt het een bron, dan komt de aanpassing in de todo</text>
+<rect x="60" y="100" width="312" height="70" rx="8" fill="#d6eaf8" stroke="#2874a6"/>
+<text x="76" y="124" font-weight="bold">2  Archi-model (leidend)</text><text x="76" y="144" font-size="13">begrippen, objecten, gegevens,</text><text x="76" y="160" font-size="13">waardenlijsten</text>
+<rect x="388" y="100" width="312" height="70" rx="8" fill="#d6eaf8" stroke="#2874a6"/>
+<text x="404" y="124" font-weight="bold">2  GEMMA-model (referentie)</text><text x="404" y="144" font-size="13">referentiecomponenten, standaarden,</text><text x="404" y="160" font-size="13">standaardversies</text>
+<rect x="60" y="184" width="640" height="56" rx="8" fill="#d5f5e3" stroke="#1e8449"/>
+<text x="76" y="208" font-weight="bold">3  Document (concept of vastgesteld)</text><text x="76" y="228" font-size="13">waar het een eis wijzigt of aanvult; de PvE-tekst blijft zichtbaar</text>
+<rect x="60" y="254" width="640" height="56" rx="8" fill="#eeeeee" stroke="#707070"/>
+<text x="76" y="278" font-weight="bold">4  PvE en GIV (baseline)</text><text x="76" y="298" font-size="13">het PvE wijzigt nooit; het GIV wijkt het Archi-model bewust, met reden, af</text>
+<rect x="60" y="324" width="640" height="56" rx="8" fill="#f5eef8" stroke="#7d3c98"/>
+<text x="76" y="348" font-weight="bold">5  GitHub-issue (historisch)</text><text x="76" y="368" font-size="13">vult aan waar de rest zwijgt; een besluit in een issue gaat boven een ander issue</text>
+</g>
+</svg>

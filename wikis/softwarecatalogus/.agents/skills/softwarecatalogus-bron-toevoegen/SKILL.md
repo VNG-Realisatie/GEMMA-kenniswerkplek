@@ -11,7 +11,7 @@ metadata:
 
 # Bron toevoegen
 
-Regels: [bronnen](../../../docs/bronnen.md), [bronnen wegen](../../../docs/bronnen-wegen.md), [bronduiding](../../../docs/bronduiding.md). Een momentopname wordt nooit gewijzigd; een nieuwe stand is een nieuwe map. Gebruik `llmwiki source add` en `sources/index/` niet.
+Regels: [opslag](../../../docs/bronnen.md), [Bronnen](../../../bronnen.md), [bronduiding](../../../docs/bronduiding.md). Een momentopname wordt nooit gewijzigd; een nieuwe stand is een nieuwe map. Gebruik `llmwiki source add` en `sources/index/` niet.
 
 ## Stappen
 
@@ -21,7 +21,7 @@ Regels: [bronnen](../../../docs/bronnen.md), [bronnen wegen](../../../docs/bronn
    - Archi-model: `bronnen/modellen/softwarecatalogus-archi-<datum>/` met het `.archimate`-bestand, de omzetting met `llmwiki.modellen.archimate` en een `manifest.json`.
    - GIV of GEMMA: bestaande bron in `sources/modellen/`; alleen de bronduiding en de bronregel (`llmwiki source bronregel --schrijf`).
    - GitHub: `tools/ophalen.py`; breid het uit voor bestanden die de redacteur aanwijst.
-3. **Status kiezen** (middel): volgens [bronnen wegen](../../../docs/bronnen-wegen.md). Nieuw brontype of twijfel: vraag de redacteur.
+3. **Status kiezen** (middel): volgens [Bronnen, Gebruikte bronnen](../../../bronnen.md#gebruikte-bronnen); voeg de bron daar aan de tabel toe. Nieuw brontype of twijfel: vraag de redacteur.
 4. **Bronduiding schrijven** (hoog): `bronduidingen/<documenten|modellen|issues>/<id>.md` met de zes secties en de links naar de bron onder de titel. Alleen inhoud, geen personen; realisatie van toen komt er niet in.
 5. **Afwijkingen vastleggen** (hoog), bij een document of model: elke afwijking van het Archi-model en elk begrip dat het model mist wordt een todo in `todo.md` (kop *Document … tegen het Archi-model*, bronduidingen en specificaties linken); een vraag voor de opsteller ook; bij een conflict in een specificatie verwijst die naar de todo. Geef een besluit nooit zelf.
 6. **Controleren** (laag): `uv run python -m llmwiki validate --schema page <bronduiding>`, `uv run python -m llmwiki lint` en `uv run python tools/dekking.py`; los de meldingen op.

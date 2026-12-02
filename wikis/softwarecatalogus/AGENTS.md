@@ -13,8 +13,8 @@ Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al i
 
 | Onderwerp | Bestand |
 |---|---|
-| Bronnen en hun vindplaats | [docs/bronnen.md](docs/bronnen.md) |
-| Status en rangorde van bronnen | [docs/bronnen-wegen.md](docs/bronnen-wegen.md) |
+| Bronnen: status, voorrang, issues lezen, verwijzen (ook voor collega's) | [bronnen.md](bronnen.md) |
+| Opslag van bronnen | [docs/bronnen.md](docs/bronnen.md) |
 | Issues beoordelen | [docs/issues-beoordelen.md](docs/issues-beoordelen.md) |
 | Bronduiding | [docs/bronduiding.md](docs/bronduiding.md) |
 | Specificaties | [docs/specificaties.md](docs/specificaties.md) |
