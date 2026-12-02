@@ -34,6 +34,11 @@ raakt_ook:
 - '78'
 - '79'
 - '83'
+- '86'
+- '104'
+- '105'
+- '106'
+- '107'
 bijgewerkt: 2026-12-02
 ---
 
@@ -98,6 +103,15 @@ De documentatie van de view *Informatiemodel Softwarecatalogus gemeenten* noemt 
 - Standaard en Standaardversie (een specialisatie), Cloud dienstverleningsmodel en Buitengemeentelijke voorziening horen bij de referentiearchitectuur: ze komen uit de GEMMA.
 - De view *Cloud dienstverleningsmodel* legt per model vast welke lagen de aanbieder beheert en welke de gemeente, met een toelichting per keuze (bijvoorbeeld "Kies SaaS als je snel en efficiënt gebruik wilt maken van standaardoplossingen met minimale beheerlast").
 
+### API's
+
+Vindplaats: de views *Softwarecatalogus Pakket van Eisen*, *Aanbod*, *Gebruik* en *Softwarecatalogus Non-functionals*.
+
+- **Vier API's naast de schermen.** De view *Softwarecatalogus Pakket van Eisen* (documentatie: "Overzicht van eisen en wensen voor vernieuwing Softwarecatalogus") heeft de applicatie-interfaces *Raadplegen aanbod API*, *Raadplegen gebruik API*, *Registreren aanbod API* en *Registreren gebruik API*, en het applicatiecomponent *Externe toepassing*. De applicatieservice *Raadplegen aanbod* bedient de *Raadplegen aanbod API*, *Raadplegen gebruik* de *Raadplegen gebruik API*; beide API's bedienen de *Externe toepassing*, die met de rol *Ontwikkelaar* is verbonden. De registreer-API's bedienen in het model (nog) geen toepassing. In de views *Aanbod* en *Gebruik* staat dezelfde relatie voor het raadplegen.
+- **Ontwikkelaar van een geïnteresseerde organisatie.** De actor *Geïnteresseerde organisatie* is toegewezen aan de rol *Ontwikkelaar*, zoals in de kolommen Rol en Organisatie van PvE 104–107.
+- **Eén Softwarecatalogus API.** De *Softwarecatalogus API* omvat de vier API's, gegroepeerd in een *Aanbod API* en een *Gebruik API*, en een *Organisatie API*; de *ArchiMate API* voor de referentiearchitectuur (PvE 74) staat ernaast. Beide realiseren de beperking *Open API standaard*.
+- **Eisen 86 en 93.** De view *Softwarecatalogus Non-functionals* heeft de eisen *NL API strategie standaarden* (ReqID 86, groep API) en *Gebruik informatiemodel voorzieningencatalogus* (ReqID 93, groep Informatiemodel), met de tekst van het PvE. De eisen 104–107 staan niet in het model; de map met eisen houdt op bij 103.
+
 ### AMEFF-export van de huidige catalogus (PvE 72)
 
 De views *Softwarecatalogus modellering pakketten* en *Softwarecatalogus modellering koppelingen* beschrijven de ArchiMate-export van de huidige catalogus, per element met de eigenschappen in het exportbestand:
@@ -161,4 +175,4 @@ Een voorstel is het oordeel van de AI, geen besluit; het blijft een open vraag t
 
 ## Verantwoording
 
-Status **concept**: informatiemodel met de gemeentelijke blik bovenop het GIV, telt als een uitwerkingsdocument. Werkbestand van 2026-11-26, nieuwer dan de laatste commit in de Archi-repository (manifest); modeleigenschap *Publiceren: Niet*. Overgenomen: de informatiemodelviews (*Informatiemodel Softwarecatalogus gemeenten*, de drie views *Informatiedomein*), de wizards, de *Cloud dienstverleningsmodel*, *Definitie intermediaircomponenten* de beschrijving van de huidige AMEFF-export en de map *5. AMEFF export* (in ontwikkeling; besluit van de redacteur, 2026-12-02: die map bepaalt de inhoud van de nieuwe export, niet de pagina op GEMMA Online, die de export van de huidige catalogus beschrijft). Kort genoemd: het Alliantiemodel (voorloper van het GIV, dat zelf baseline is), de PvE-eisen (gelijk aan het PvE) en de GEMMA-elementen (het [GEMMA-model](2026-vng-gemma-2026-10-02.md) is daarvoor de referentie). Niet overgenomen: de realisatie van toen (de views over hosting, DevOps, Nextcloud, Open Registers, OpenCatalogi, de technische architectuur en de eigenaren), conform de regels voor de bronduiding. Persoonsnamen in de documentatie van het Alliantiemodel zijn weggelaten. Van de GitHub-issues die naar het model verwijzen, zijn [#4](../issues/4.md), [#14](../issues/14.md), [#36](../issues/36.md), [#37](../issues/37.md), [#38](../issues/38.md) en [#96](../issues/96.md) beoordeeld; [#114](../issues/114.md) is vervallen.
+Status **concept**: informatiemodel met de gemeentelijke blik bovenop het GIV, telt als een uitwerkingsdocument. Werkbestand van 2026-11-26, nieuwer dan de laatste commit in de Archi-repository (manifest); modeleigenschap *Publiceren: Niet*. Overgenomen: de informatiemodelviews (*Informatiemodel Softwarecatalogus gemeenten*, de drie views *Informatiedomein*), de API's in de views over het PvE (de interfaces, niet hun uitwerking in de realisatie), de wizards, de *Cloud dienstverleningsmodel*, *Definitie intermediaircomponenten* de beschrijving van de huidige AMEFF-export en de map *5. AMEFF export* (in ontwikkeling; besluit van de redacteur, 2026-12-02: die map bepaalt de inhoud van de nieuwe export, niet de pagina op GEMMA Online, die de export van de huidige catalogus beschrijft). Kort genoemd: het Alliantiemodel (voorloper van het GIV, dat zelf baseline is), de PvE-eisen (gelijk aan het PvE) en de GEMMA-elementen (het [GEMMA-model](2026-vng-gemma-2026-10-02.md) is daarvoor de referentie). Niet overgenomen: de realisatie van toen (de views over hosting, DevOps, Nextcloud, Open Registers, OpenCatalogi, de technische architectuur en de eigenaren), conform de regels voor de bronduiding. Persoonsnamen in de documentatie van het Alliantiemodel zijn weggelaten. Van de GitHub-issues die naar het model verwijzen, zijn [#4](../issues/4.md), [#14](../issues/14.md), [#36](../issues/36.md), [#37](../issues/37.md), [#38](../issues/38.md) en [#96](../issues/96.md) beoordeeld; [#114](../issues/114.md) is vervallen.

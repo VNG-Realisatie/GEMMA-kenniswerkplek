@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-02
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md) en [Data-migratie](../specificaties/data-migratie.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md) [Data-migratie](../specificaties/data-migratie.md) en [API en informatiemodel](../specificaties/api-en-informatiemodel.md).
 
 ## Hoe issues worden gebruikt
 
@@ -270,3 +270,29 @@ Specificaties: [Data-migratie](../specificaties/data-migratie.md). [Bijlage 1.1]
 | Issue | PvE | Categorie | Gebruik |
 |---|---|---|---|
 | [#23](../bronduidingen/issues/23.md) | 30 | goedgekeurd | Criteria in [30](../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): welke organisaties meegaan (r10), geen diensten (r19), dubbele versies (r23), verouderde GEMMA-verwijzingen (r24), lege velden en de contactpersoon (r7, r10), koppelingen als voorwaarde voor acceptatie (r25). De omzetting naar het uitvoerformaat (r19) en de gebruiksobjecten zonder afnemer (r27) gaan over de dataset van de vorige realisatie en tellen niet (besluit van de redacteur). |
+
+## API en informatiemodel (PvE 86, 93, 104–107)
+
+Specificaties: [API en informatiemodel](../specificaties/api-en-informatiemodel.md). Geen document werkt de API's uit; het Archi-model heeft de vier API's als interfaces.
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#103](../bronduidingen/issues/103.md) | 86 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#96](../bronduidingen/issues/96.md) | 93 | goedgekeurd | Criterium in [93](../specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel): het Archi-model als basis voor formulieren en API's (r6). |
+| [#85](../bronduidingen/issues/85.md) | 104 | geen-specificatie | Alleen realisatie (documentatie en testomgeving van toen); het conflict met de autorisatiematrix en de afgeleide inhoud staan in [104](../specificaties/api-en-informatiemodel.md#104-het-aanbod-lezen-via-een-publieke-api). |
+| [#84](../bronduidingen/issues/84.md) | 105 | twijfel | Achtergrond, zie hieronder. |
+| [#83](../bronduidingen/issues/83.md) | 106 | goedgekeurd | Criterium in [106](../specificaties/api-en-informatiemodel.md#106-aanbod-registreren-via-een-besloten-api): bijwerken van aanbod via een API, could have (r6). |
+| [#151](../bronduidingen/issues/151.md) | 107 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#84](../bronduidingen/issues/84.md) r3 | 105 | De besloten gebruik-API moet met een geldige autorisatie te benaderen en te testen zijn. | Een voornemen voor een test, geen vastgestelde werking. | [105](../specificaties/api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api): zonder geldige autorisatie geen gebruiksinformatie volgt al uit het PvE; wie de autorisatie geeft, is een open vraag. |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#103](../bronduidingen/issues/103.md) | 86 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [86](../specificaties/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie): de voorstellen uit Ontbrekend (versies, toetsbare criteria) zijn open vragen. |
+| [#151](../bronduidingen/issues/151.md) | 107 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [107](../specificaties/api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api): welke kant leidt en gegevens die de bron niet kent zijn open vragen. |

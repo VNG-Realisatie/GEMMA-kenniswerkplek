@@ -3,7 +3,7 @@ id: pve-bijlage-1-2
 type: bronduiding
 document: Bijlage 1.2 - Programma van eisen
 status: baseline
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-02
 ---
 
 # Programma van eisen (Bijlage 1.2)
@@ -46,7 +46,7 @@ Totaal: 90 functioneel en 18 niet-functioneel; 66 Eis, 40 Wens, 2 Could have (10
 - Rol en organisatie zijn in het PvE met elkaar verweven (aanbod-beheerder bij Leverancier, Gemeente, Samenwerkingsverband); de specificaties scheiden organisatietype, deelname en gebruikersrol ([Begrippen](../../specificaties/begrippen.md)).
 - De kolom Organisatie is vrije tekst ("Gemeenten, publiek", "Geïnteresseerde organisatie"), geen waardenlijst.
 - De namen van functionaliteitgroepen worden letterlijk overgenomen, ook *Commen Ground*.
-- De API's (104–107) staan na de niet-functionele eisen en zijn functioneel; het Archi-model kent ze niet ([#85](../issues/85.md)).
+- De API's (104–107) staan na de niet-functionele eisen en zijn functioneel; het Archi-model kent de vier API's, maar niet de eisen 104–107 ([#85](../issues/85.md); [Archi-model](../modellen/softwarecatalogus-archi-2026-11-26.md#apis)).
 
 ## Conflicten
 

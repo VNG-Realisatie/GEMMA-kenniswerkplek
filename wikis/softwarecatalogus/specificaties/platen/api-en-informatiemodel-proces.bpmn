@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definities_api" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/api-en-informatiemodel">
+  <bpmn:collaboration id="Samenwerking_api">
+    <bpmn:participant id="Pool_api" name="API en informatiemodel (PvE 86, 93, 104–107)" processRef="Proces_api" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_api" isExecutable="false">
+    <bpmn:laneSet id="Banen">
+      <bpmn:lane id="Baan_ontwikkelaar" name="Ontwikkelaar (externe toepassing)">
+        <bpmn:flowNodeRef>Start_toepassing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_beschrijving</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Keuze_gegevens</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_aanbod</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_autorisatie</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_besloten</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Baan_catalogus" name="Softwarecatalogus (API)">
+        <bpmn:flowNodeRef>Taak_bezoeker</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Einde_aanbod</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Taak_rechten</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Einde_besloten</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_toepassing" name="Toepassing heeft gegevens nodig" />
+    <bpmn:task id="Taak_beschrijving" name="OpenAPI-beschrijving lezen (86, 93)" />
+    <bpmn:exclusiveGateway id="Keuze_gegevens" name="Welke API?" />
+    <bpmn:task id="Taak_aanbod" name="Aanbod lezen, zonder account (104)" />
+    <bpmn:task id="Taak_bezoeker" name="Leveren wat een bezoeker ziet (104)" />
+    <bpmn:endEvent id="Einde_aanbod" name="Aanbod geleverd" />
+    <bpmn:task id="Taak_autorisatie" name="Autorisatie verkrijgen (105–107)" />
+    <bpmn:task id="Taak_besloten" name="Gebruik lezen (105), aanbod of gebruik registreren (106, 107)" />
+    <bpmn:task id="Taak_rechten" name="Rechten, afscherming en controles toepassen (105–107, 93)" />
+    <bpmn:endEvent id="Einde_besloten" name="Gegevens uitgewisseld" />
+    <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_toepassing" targetRef="Taak_beschrijving" />
+    <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_beschrijving" targetRef="Keuze_gegevens" />
+    <bpmn:sequenceFlow id="Stroom_3" name="besloten" sourceRef="Keuze_gegevens" targetRef="Taak_autorisatie" />
+    <bpmn:sequenceFlow id="Stroom_4" name="publiek" sourceRef="Keuze_gegevens" targetRef="Taak_aanbod" />
+    <bpmn:sequenceFlow id="Stroom_5" sourceRef="Taak_aanbod" targetRef="Taak_bezoeker" />
+    <bpmn:sequenceFlow id="Stroom_6" sourceRef="Taak_bezoeker" targetRef="Einde_aanbod" />
+    <bpmn:sequenceFlow id="Stroom_7" sourceRef="Taak_autorisatie" targetRef="Taak_besloten" />
+    <bpmn:sequenceFlow id="Stroom_8" sourceRef="Taak_besloten" targetRef="Taak_rechten" />
+    <bpmn:sequenceFlow id="Stroom_9" sourceRef="Taak_rechten" targetRef="Einde_besloten" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_api">
+    <bpmndi:BPMNPlane id="Vlak_api" bpmnElement="Samenwerking_api">
+      <bpmndi:BPMNShape id="Pool_api_di" bpmnElement="Pool_api" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="980" height="330" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_ontwikkelaar_di" bpmnElement="Baan_ontwikkelaar" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="950" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_catalogus_di" bpmnElement="Baan_catalogus" isHorizontal="true">
+        <dc:Bounds x="30" y="200" width="950" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_toepassing_di" bpmnElement="Start_toepassing">
+        <dc:Bounds x="82" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="50" y="122" width="100" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_beschrijving_di" bpmnElement="Taak_beschrijving">
+        <dc:Bounds x="140" y="65" width="120" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Keuze_gegevens_di" bpmnElement="Keuze_gegevens" isMarkerVisible="true">
+        <dc:Bounds x="290" y="75" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="232" y="152" width="70" height="16" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_autorisatie_di" bpmnElement="Taak_autorisatie">
+        <dc:Bounds x="380" y="20" width="120" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_besloten_di" bpmnElement="Taak_besloten">
+        <dc:Bounds x="540" y="20" width="140" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_aanbod_di" bpmnElement="Taak_aanbod">
+        <dc:Bounds x="380" y="110" width="120" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_bezoeker_di" bpmnElement="Taak_bezoeker">
+        <dc:Bounds x="380" y="230" width="120" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_aanbod_di" bpmnElement="Einde_aanbod">
+        <dc:Bounds x="542" y="247" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="515" y="288" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Taak_rechten_di" bpmnElement="Taak_rechten">
+        <dc:Bounds x="720" y="230" width="140" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_besloten_di" bpmnElement="Einde_besloten">
+        <dc:Bounds x="902" y="247" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="875" y="288" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Stroom_1_di" bpmnElement="Stroom_1">
+        <di:waypoint x="118" y="100" /><di:waypoint x="140" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_2_di" bpmnElement="Stroom_2">
+        <di:waypoint x="260" y="100" /><di:waypoint x="290" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_3_di" bpmnElement="Stroom_3">
+        <di:waypoint x="315" y="75" /><di:waypoint x="315" y="55" /><di:waypoint x="380" y="55" />
+        <bpmndi:BPMNLabel><dc:Bounds x="320" y="38" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_4_di" bpmnElement="Stroom_4">
+        <di:waypoint x="315" y="125" /><di:waypoint x="315" y="145" /><di:waypoint x="380" y="145" />
+        <bpmndi:BPMNLabel><dc:Bounds x="320" y="148" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_5_di" bpmnElement="Stroom_5">
+        <di:waypoint x="440" y="180" /><di:waypoint x="440" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_6_di" bpmnElement="Stroom_6">
+        <di:waypoint x="500" y="265" /><di:waypoint x="542" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_7_di" bpmnElement="Stroom_7">
+        <di:waypoint x="500" y="55" /><di:waypoint x="540" y="55" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_8_di" bpmnElement="Stroom_8">
+        <di:waypoint x="680" y="55" /><di:waypoint x="700" y="55" /><di:waypoint x="700" y="265" /><di:waypoint x="720" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_9_di" bpmnElement="Stroom_9">
+        <di:waypoint x="860" y="265" /><di:waypoint x="902" y="265" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
