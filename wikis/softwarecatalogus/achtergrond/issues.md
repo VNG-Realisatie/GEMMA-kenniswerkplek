@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-02
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md) en [Referentiearchitectuur](../specificaties/referentiearchitectuur.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md) en [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md).
 
 ## Hoe issues worden gebruikt
 
@@ -203,3 +203,33 @@ Specificaties: [Referentiearchitectuur](../specificaties/referentiearchitectuur.
 | [#124](../bronduidingen/issues/124.md) | 75, 76 | Criteria van de leverancier voor een tooltip met definitie en links in een plaat; in 2026 een "afspraak" om niet vanuit de plaat naar GEMMA Online te linken, maar een lijst onder de plaat te tonen (r14). | Vraag en voorstel van de leverancier; de gemelde afspraak bevestigt geen besluitnemer, en het document en [#69](../bronduidingen/issues/69.md) r12 (link op een icoon) zeggen anders. | Niet; [76](../specificaties/referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online) volgt het document en #69. |
 | [#113](../bronduidingen/issues/113.md) | 72 | Een knop, een wizard, voortgang, foutmeldingen en WCAG bij de export. | Voorstel van de leverancier zonder besluit. | Niet; het document eist "een duidelijke call-to-action" ([72](../specificaties/referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand)). |
 | [#115](../bronduidingen/issues/115.md) | 72 | Voortgang, annuleren en een e-mail bij een gereedgekomen export. | Voorstel van de leverancier, door hem geparkeerd. | Niet. |
+
+## Toegangsbeveiliging (PvE 78–85)
+
+Specificaties: [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md). Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (concept) werkt eisen 78–84 uit en gaat boven elk issue.
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#65](../bronduidingen/issues/65.md) | 78 | twijfel | Achtergrond, zie hieronder. |
+| [#64](../bronduidingen/issues/64.md) | 79 | goedgekeurd | Criterium in [79](../specificaties/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten): de matrix is de plek van rollen en rechten (r6); "eerste versie" (r3) in Open vragen. |
+| [#63](../bronduidingen/issues/63.md) | 80 | twijfel | Achtergrond, zie hieronder. |
+| [#62](../bronduidingen/issues/62.md) | 81 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#61](../bronduidingen/issues/61.md) | 82 | vervallen | In Conflicten van [82](../specificaties/toegangsbeveiliging.md#82-toegang-vragen-bij-een-bestaande-organisatie): het besluit (r5) tegen het open formulier van het document. |
+| [#60](../bronduidingen/issues/60.md) | 83 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#105](../bronduidingen/issues/105.md) | 84 | goedgekeurd | Via [Gebruik 32](../specificaties/gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik): gemeenten en samenwerkingen zien alles van elkaar (r5); [84](../specificaties/toegangsbeveiliging.md#84-afscherming-voor-aanbieders) verwijst ernaar. |
+| [#104](../bronduidingen/issues/104.md) | 85 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#65](../bronduidingen/issues/65.md) | 78 | De gebruikersnaam is het e-mailadres en de gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie (r6); rollen naar het type organisatie (r5); eerst een gebruiker toevoegen, daarna bepalen of die contactpersoon is (r13); bij een aanbieder in het overzicht van gebruikers zien welke pakketten zij beheren (r2); notificaties als keuzelijst (r6); de vraag hoe een nieuwe gebruiker toegang krijgt (r16). | Opmerkingen van besluitnemers bij tests van de opgeleverde software, zonder vaststelling; r16 vraagt nog hoe het moet werken. | [78](../specificaties/toegangsbeveiliging.md#78-collegas-toegang-geven), Open vragen: r5, r6 en r13 als gewenste werking (handoff punt 24); uitnodigen en activeren (r16). |
+| [#63](../bronduidingen/issues/63.md) | 80 | Het eerste account bevestigt zijn e-mailadres en wordt aangemaakt maar niet geactiveerd (r2); het aanmelden van een organisatie levert een account op "om te fiatteren" (r6). | r2 is een voorstel van de leverancier, r6 een testbevinding waaruit een verwachting blijkt. | [80](../specificaties/toegangsbeveiliging.md#80-het-eerste-beheeraccount), Open vragen: het eerste beheeraccount en de registratie, terugkomen bij een concept. |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#62](../bronduidingen/issues/62.md) | 81 | Wat er gebeurt met gebruikers bij het verwijderen of fuseren van een organisatie (r2). | Vraag van de leverancier, zonder reactie van een besluitnemer. | [81](../specificaties/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie), Open vragen. |
+| [#60](../bronduidingen/issues/60.md) | 83 | Het gaat om gebruikers die in meerdere gemeenten actief zijn; een samenwerking registreert voor deelnemers op een andere manier (r2). | Uitleg van de leverancier; een besluitnemer vroeg om uitleg (r6). | [83](../specificaties/toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account): het onderscheid met registreren voor deelnemers, afgeleid uit het Archi-model. |
+| [#104](../bronduidingen/issues/104.md) | 85 | Impersonatie "opgelost" door met een beheeraccount naar elke organisatie te kunnen wisselen (r5). | Oplossing van de leverancier; een besluitnemer schreef dat onduidelijk is hoe het werkt (r6). Het strijdt met het document: wisselen alleen naar gekoppelde organisaties, zonder extra rechten (§3.4, §5). | Niet; [85](../specificaties/toegangsbeveiliging.md#85-voordoen-als-een-ander-account) blijft de wens van het PvE. |
