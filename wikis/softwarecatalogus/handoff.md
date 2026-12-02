@@ -9,6 +9,7 @@ Overdracht naar de volgende Sessie (2026-12-02, blok 4: Aanbod af, met beslisron
 - Blok 4, Organisatie (PvE 63–71): [specificaties/organisatie.md](specificaties/organisatie.md), met beslisronde (commit 66d1112c).
 - Blok 4, Aanbod (PvE 1–21): [specificaties/aanbod.md](specificaties/aanbod.md), met swimlane, begrippen (sectie Aanbod) en een sectie in [achtergrond/issues.md](achtergrond/issues.md) (commit 15a625d8). De beslisronde is af (2026-12-02): besluiten staan als criteria op de pagina; nieuwe todo's in [todo.md](todo.md): *Archi-model tegen PvE en besluiten (Aanbod)*, de autorisatiematrix (bij het document Gebruikers en autorisatie), *Vragen aan de product owner (Aanbod)* en *Doorgeschoven uit Aanbod*. Status: baseline 18 (beoordelingen, vraag aan de product owner); de rest voorgesteld.
 - Besluiten met gevolgen buiten Aanbod: meerdere sectoren zijn in scope, de GEMMA eerst; de cloudprovider is in scope (PvE 14, ook bij een gebruik, PvE 15); het accepteren van een voorgesteld gebruik (PvE 8) is uitgewerkt bij PvE 38 (Gebruik); export en import in Excel, CSV als extra exportformaat.
+- Blok 4, Gebruik (PvE 31–46): [specificaties/gebruik.md](specificaties/gebruik.md), met swimlane, begrippen (sectie Gebruik), een sectie in [achtergrond/issues.md](achtergrond/issues.md) en drie todo's voor het Archi-model; de beslisronde volgt.
 - `tools/signalen.py` schrijft naar `.work/softwarecatalogus/2026-11-26/` (niet in Git; opnieuw draaien in een nieuwe werkplek).
 
 ## Ter beoordeling door de redacteur

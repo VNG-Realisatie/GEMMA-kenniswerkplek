@@ -73,6 +73,14 @@ Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-1
 - [ ] **Diensttypen.** [#36](bronduidingen/issues/36.md) r6 beperkte de keuze tot "de eerste zes"; het model noemt er negen, met een witregel na de eerste zes. Besluit van de redacteur: de functioneel beheerder beheert de lijst in de catalogus. Te doen: in het model vastleggen welke diensttypen de beginlijst vormen. Specificatie: 16.
 - [ ] **Gegevens van een dienst.** Besluit van de redacteur: een dienst heeft ook een omschrijving en een prijsmodel. Te doen: opnemen bij Dienst, met een waardenlijst voor het prijsmodel. Specificatie: 16.
 
+## Archi-model tegen PvE en besluiten (Gebruik, 2026-12-02)
+
+Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Gebruik](specificaties/gebruik.md). Wat het PvE of een goedgekeurd issue vraagt en het model mist.
+
+- [ ] **Contractinformatie bij een overeenkomst.** PvE 36 vraagt looptijd, prijs en verlengingsopties; het model geeft een overeenkomst alleen een overeenkomsttype, het [GIV](bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) een contractnummer, titel, ingangsdatum en afloopdatum. Te doen: opnemen bij Overeenkomst. Specificatie: 36.
+- [ ] **Interne notitie bij een gebruik.** [#59](bronduidingen/issues/59.md) r3 (goedgekeurd) vraagt een notitie die alleen de eigen organisatie ziet; het model kent haar niet. Te doen: opnemen bij Gebruik, met de zichtbaarheid. Specificatie: 37.
+- [ ] **Toelichting bij een koppeling.** PvE 41 vraagt een toelichting; de huidige export heeft er een, het model niet. Te doen: opnemen bij Koppeling. Specificatie: 41.
+
 ## Vragen aan de product owner (Aanbod, 2026-12-02)
 
 Uit de beslisronde van [Aanbod](specificaties/aanbod.md).

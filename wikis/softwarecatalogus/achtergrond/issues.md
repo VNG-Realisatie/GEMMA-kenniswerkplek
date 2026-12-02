@@ -1,12 +1,12 @@
 ---
 id: issues
 type: achtergrond
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-02
 ---
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md) en [Aanbod](../specificaties/aanbod.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md) en [Gebruik](../specificaties/gebruik.md).
 
 ## Hoe issues worden gebruikt
 
@@ -116,3 +116,50 @@ Issues van andere functionaliteitgroepen die hier gebruikt worden: [#54](../bron
 | [#33](../bronduidingen/issues/33.md) | 19 | Een tabel voor diensten, en de vraag welke opties er zijn voor een prijsmodel (r4). | Alleen de leverancier reageert. | [16](../specificaties/aanbod.md#16-diensten-bij-een-pakket): een dienst heeft een prijsmodel, besluit van de redacteur. |
 | [#34](../bronduidingen/issues/34.md) | 18 | Alleen wie het product gebruikt, mag een beoordeling geven (r2). | Voorstel van de leverancier. | [18](../specificaties/aanbod.md#18-dienstverleners-beoordelen): vraag aan de product owner ([todo](../todo.md)). |
 | [#35](../bronduidingen/issues/35.md) | 17 | De eis is gedekt doordat een gebruik naar een aanbod verwijst (r2). | Een vraag van de leverancier. | [17](../specificaties/aanbod.md#17-afgenomen-diensten-registreren): het informatiemodel kent een gebruik van een dienst. |
+
+## Gebruik (PvE 31–46)
+
+Specificaties: [Gebruik](../specificaties/gebruik.md).
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#22](../bronduidingen/issues/22.md) | 31 | twijfel | Achtergrond, zie hieronder. |
+| [#21](../bronduidingen/issues/21.md) | 32 | twijfel | Achtergrond, zie hieronder. |
+| [#20](../bronduidingen/issues/20.md) | 33 | goedgekeurd | Criteria in [33](../specificaties/gebruik.md#33-gluren-bij-de-buren) (gemeenten en samenwerkingen kijken bij elkaar) en [32](../specificaties/gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik) (overige overheden), r3. |
+| [#19](../bronduidingen/issues/19.md) | 34 | goedgekeurd | Criteria in [34](../specificaties/gebruik.md#34-afnemers-en-vergelijkbare-pakketten-bij-een-pakket): het doel (r3), het aantal en de namen van de afnemers, doorklikken (r6). r5 en r7: zie hieronder. |
+| [#18](../bronduidingen/issues/18.md) | 35 | twijfel | Achtergrond, zie hieronder. |
+| [#17](../bronduidingen/issues/17.md) | 36 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#59](../bronduidingen/issues/59.md) | 37 | goedgekeurd | Criteria in [37](../specificaties/gebruik.md#37-alle-informatie-over-de-eigen-applicaties): de interne notitie, alleen voor de eigen organisatie (r3). |
+| [#58](../bronduidingen/issues/58.md) | 38 | twijfel | Achtergrond, zie hieronder. |
+| [#57](../bronduidingen/issues/57.md) | 39 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#56](../bronduidingen/issues/56.md) | 40 | goedgekeurd | Criterium in [40](../specificaties/gebruik.md#40-koppelingen-registreren): de buitengemeentelijke voorzieningen komen uit de GEMMA (r4). |
+| [#55](../bronduidingen/issues/55.md) | 41 | goedgekeurd | Criterium in [41](../specificaties/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling): kiezen uit de standaarden van de gekoppelde applicaties (r3). |
+| [#54](../bronduidingen/issues/54.md) | 42 | goedgekeurd | Criteria in [42](../specificaties/gebruik.md#42-statistieken-over-het-eigen-pakketoverzicht): vier statistieken voor gemeenten en samenwerkingen (r6); die voor leveranciers in [Aanbod 20](../specificaties/aanbod.md#20-statistieken). r4: zie hieronder. |
+| [#53](../bronduidingen/issues/53.md) | 43 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#52](../bronduidingen/issues/52.md) | 44 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#51](../bronduidingen/issues/51.md) | 45 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#49](../bronduidingen/issues/49.md) | 46 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+
+Issues van andere functionaliteitgroepen die hier gebruikt worden: [#105](../bronduidingen/issues/105.md) (PvE 84, goedgekeurd), r5 in [32](../specificaties/gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik) en [39](../specificaties/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten), r3 in [39](../specificaties/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten).
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#22](../bronduidingen/issues/22.md) | 31 | PvE 31 gaat over de pakketten van één gemeente of samenwerking, PvE 32 over die van allen (r3). | Bevestigt alleen het PvE. | [31](../specificaties/gebruik.md#31-het-eigen-pakketoverzicht-filteren): afgeleid uit de PvE-tekst. |
+| [#21](../bronduidingen/issues/21.md) | 32 | Het overzicht gaat over alle door gemeenten en samenwerkingen opgevoerde applicaties (r3). | Bevestigt alleen het PvE. | [32](../specificaties/gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik): als PvE-tekst. |
+| [#19](../bronduidingen/issues/19.md) r5, r7 | 34 | Vergelijkbare pakketten bepalen via dezelfde referentiecomponenten, gesorteerd op overlap (r5); het vergelijken is van eis naar wens gegaan (r7). | Voorstellen van de leverancier; een besluitnemer kon r5 "niet helemaal volgen" (r6), en bevestigde r7 niet. | [34](../specificaties/gebruik.md#34-afnemers-en-vergelijkbare-pakketten-bij-een-pakket): r5 als voorstel in Open vragen; het vergelijken blijft deel van de eis. |
+| [#18](../bronduidingen/issues/18.md) | 35 | Een plus-icoon in het pakket- en leveranciersoverzicht om een pakket aan het eigen landschap toe te voegen (r3); actieknoppen bij de zoekresultaten (r4). | r3 beschrijft de huidige catalogus; r4 is een voorstel van de leverancier. | [35](../specificaties/gebruik.md#35-pakketten-toevoegen-aan-het-pakketoverzicht), Open vragen. |
+| [#54](../bronduidingen/issues/54.md) r4 | 42 | Het vergelijken met andere gemeenten gaat later naar een wens. | Voorstel van de leverancier. | Niet; het vergelijken blijft deel van [42](../specificaties/gebruik.md#42-statistieken-over-het-eigen-pakketoverzicht). |
+| [#58](../bronduidingen/issues/58.md) | 38 | Een pakket direct vanuit de zoekresultaten toevoegen met een plus-teken (r3); de leverancier leest de eis als het accepteren van voorgestelde gebruiken (r2, r4). | "Het zou mooi zijn": een wens; de lezing van de leverancier heeft geen besluit. | [38](../specificaties/gebruik.md#38-voorgestelde-gebruiken-bevestigen): het accepteren is er uitgewerkt (besluit van de redacteur, [Aanbod 8](../specificaties/aanbod.md#8-afnemers-van-een-pakket-registreren)); snel toevoegen in [35](../specificaties/gebruik.md#35-pakketten-toevoegen-aan-het-pakketoverzicht) en [38](../specificaties/gebruik.md#38-voorgestelde-gebruiken-bevestigen), Open vragen. |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#17](../bronduidingen/issues/17.md) | 36 | "vooralsnog is het alleen gemeenten"; vergelijken op contractwaarde is lastig (r3). Het label `Buiten scope oplevering`; de leverancier stelde voor er een wens van te maken (r5). | Geen besluit over de inhoud ("We gaan het verder uitwerken"); het label is planning van toen. | [36](../specificaties/gebruik.md#36-contractinformatie), Open vragen: eis of wens, wat prijs is. |
+| [#57](../bronduidingen/issues/57.md) | 39 | Een organisatie meldt zich zelf aan als deelnemer van een samenwerking; een gebruik legt vast welke samenwerking het registreerde (r3). | Alleen de leverancier reageert. | [39](../specificaties/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten), Open vragen: wie de deelname vastlegt. |
+| [#53](../bronduidingen/issues/53.md) | 43 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [43](../specificaties/gebruik.md#43-advies-met-ai-over-het-eigen-landschap): alleen het PvE. |
+| [#52](../bronduidingen/issues/52.md) | 44 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [44](../specificaties/gebruik.md#44-gegevens-uitwisselen-met-externe-bronnen): alleen het PvE. |
+| [#51](../bronduidingen/issues/51.md) | 45 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [45](../specificaties/gebruik.md#45-koppelingendiagram): alleen het PvE. |
+| [#49](../bronduidingen/issues/49.md) | 46 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [46](../specificaties/gebruik.md#46-pakketten-beoordelen): vraag aan de product owner ([todo](../todo.md)). |

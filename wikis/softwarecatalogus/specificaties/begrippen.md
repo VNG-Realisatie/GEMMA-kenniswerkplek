@@ -1,7 +1,7 @@
 ---
 id: begrippen
 type: specificaties
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-02
 ---
 
 # Begrippen
@@ -112,6 +112,12 @@ Toegangsrechten worden primair bepaald door het organisatietype van de organisat
 | Interne notitie | Vrije tekst bij een gebruik, alleen zichtbaar voor de eigen organisatie. | [#59](../bronduidingen/issues/59.md) r3 | Archi-model: ontbreekt ([#59](../bronduidingen/issues/59.md), Ontbrekend) |
 | Buitengemeentelijke voorziening | Voorziening buiten de gemeente, zoals BAG of BRP, waarmee een module een externe koppeling heeft; de lijst komt uit de GEMMA. | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md), Buitengemeentelijke voorziening; [#56](../bronduidingen/issues/56.md) r4; [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) | [#56](../bronduidingen/issues/56.md) r3: landelijke voorziening |
 | Maatwerk (koppeling) | Koppeling die geen standaard gebruikt (afgeleid: PvE 41 vraagt "of er gebruik wordt gemaakt van een standaard"; [#54](../bronduidingen/issues/54.md) r6 zet maatwerk tegenover standaarden). | Afgeleid ([#55](../bronduidingen/issues/55.md)) | Huidige export: type *custom* (naast *norm* en *unknown*) |
+| Gebruikt voor | Relatie van een gebruik met de referentieconcepten waarvoor de afnemer het pakket gebruikt; naast *geschikt voor*, de opgave van de aanbieder bij de module. | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md), Gebruik; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt" | Huidige export: *wordt gebruikt voor* |
+| Contractinformatie | Gegevens van een overeenkomst die een gebruik betreft, zoals looptijd, prijs en verlengingsopties; alleen zichtbaar voor gemeenten, samenwerkingen en VNG. | PvE 36 (geciteerd in [#17](../bronduidingen/issues/17.md)); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md), Overeenkomst | GIV: Contract, met ingangs- en afloopdatum |
+| Werkvoorraad | Overzicht van wat een gebruiker moet afhandelen: voor de gebruik-beheerder de voorgestelde gebruiken, voor de aanbod-beheerder de signalen. | [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren) (besluit van de redacteur, 2026-12-02); [#8](../bronduidingen/issues/8.md) r14 | [#58](../bronduidingen/issues/58.md) r4: lijst met suggesties op het dashboard |
+| Interne koppeling, externe koppeling | Een interne koppeling verbindt twee modules, een externe een module met een buitengemeentelijke voorziening. | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md), Koppelingtype | PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk |
+| Intermediair | Module waarlangs een koppeling loopt, met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten* | |
+| Informatiestroom | Een koppeling met haar richting, gezien als stroom van gegevens; de gegevenskenmerken zijn de uitgewisselde bedrijfsobjecten (afgeleid: [#51](../bronduidingen/issues/51.md), Inzichten). | PvE 45 (geciteerd in [#51](../bronduidingen/issues/51.md)) | PvE 45: koppelingendiagram |
 
 ## Aanbod en gebruik
 
