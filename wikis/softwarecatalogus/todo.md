@@ -33,6 +33,8 @@ Bronduidingen: [document](bronduidingen/documenten/gebruikers-en-autorisatie-202
 - [ ] **Stichting als aanbieder.** Het document spreekt van "community of stichting" als aanbieder (§2, §6.1, §6.2); het Archi-model kent geen organisatietype stichting (zie hierboven, *Vereniging of stichting is geen organisatietype*). Te doen: in het document "community of samenwerking" schrijven. Specificatie: 84.
 - [ ] **Laatste inlog en logging van rechten.** Het document laat een beheerder de laatste inlog zien en logt wijzigingen in rechten (§3.5, §8); het Archi-model heeft bij een account geen laatste inlog en geen logging. Te doen: vastleggen of dit gegevens van het model zijn of gedrag van de software (PvE 90). Specificaties: 78, 90.
 - [ ] **Autorisatiematrix tegen het PvE (Aanbod).** De matrix (§12, versie 2025) geeft bij *Raadplegen aanbod* "Nee" aan de bezoeker en de gebruik-raadpleger, en bij *Tonen statistieken gebruik* "Nee" aan de VNG-raadpleger en de bezoeker. Besluit (besluit van de redacteur, 2026-12-02): het PvE gaat voor; iedereen raadpleegt het aanbod, ook zonder account; de VNG-raadpleger ziet statistieken, een bezoeker landelijke aantallen zonder gemeente-specifieke informatie. Te doen: de matrix in het document bijwerken. Specificaties: [Aanbod](specificaties/aanbod.md) 1, 12, 20, 21.
+- [ ] **Autorisatiematrix tegen het PvE (Gebruik).** De matrix geeft bij *Filteren pakketoverzicht* "Nee" aan de gebruik-raadpleger, en bij *Raadplegen gebruik* "Nee" aan de VNG-raadpleger. Besluit (besluit van de redacteur, 2026-12-02): het PvE gaat voor; de gebruik-raadpleger filtert het pakketoverzicht van zijn organisatie (PvE 31), de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie (PvE 32, 36). Te doen: de matrix in het document bijwerken. Specificaties: [Gebruik](specificaties/gebruik.md) 31, 32, 36.
+- [ ] **Detailinformatie van andere gemeenten.** Het document laat open welke gegevens alleen binnen de eigen organisatie zichtbaar zijn (§6.2, §11 *Detailinformatie*). Besluit (besluit van de redacteur, 2026-12-02): gemeenten en samenwerkingen zien alles van elkaars gebruik, behalve de interne notitie, de IBP-risicoanalyse en interne bijlagen; die ziet alleen de eigen organisatie, en bij een gebruik dat een samenwerking voor haar deelnemers registreerde de samenwerking en die deelnemers. De BIV-classificatie is zichtbaar; contractinformatie zien gemeenten, samenwerkingen en VNG, geen aanbieders (PvE 36). Te doen: §6.2, §11 en de matrix daarop aanpassen. Specificaties: [Gebruik](specificaties/gebruik.md) 32, 36, 37.
 
 ## Vragen aan de product owner (Organisatie, 2026-12-01)
 
@@ -54,9 +56,6 @@ Open vragen uit [Organisatie](specificaties/organisatie.md) die bij een ander fu
 - [ ] **Toegangsbeveiliging: Gebruikers en aanspreekpunt bij samenvoegen.** Wat gebeurt er met hun accounts?
 - [ ] **Toegangsbeveiliging: Gebruikersaccounts.** Hoe het eerste account ontstaat, regelt geen bron. *Voorstel:* het aanspreekpunt dat de functioneel beheerder vastlegt, krijgt het eerste account (PvE 80), en dat account geeft collega's toegang (PvE 78). Uit te werken bij de toegangsbeveiliging.
 - [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) heeft daarvoor de Verklaring met een type.
-- [ ] **Gebruik: Organisatie of gebruik als ingang.** Is dit één overzicht van gebruik met een filter op organisatie, of een overzicht van organisaties met per organisatie haar gebruik? Hangt samen met PvE 33 ("gluren bij de buren").
-- [ ] **Toegangsbeveiliging: Overzicht van afnemers voor VNG.** Gebruik is niet zichtbaar voor aanbieders (PvE 84). Zien medewerkers van VNG het overzicht?
-- [ ] **Gebruik: Contactpersoon bij een gebruik?** Het Archi-model koppelt een contactpersoon ook aan een gebruik; PvE 70 noemt alleen pakketten. Bij een dienst is het geregeld ([Aanbod 16](specificaties/aanbod.md#16-diensten-bij-een-pakket)).
 - [ ] **Toegangsbeveiliging:** Hoe komt de aanmelder bij zijn concept terug (account of link)? (63)
 
 ## Archi-model tegen PvE en besluiten (Aanbod, 2026-12-02)
@@ -77,9 +76,11 @@ Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-1
 
 Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Gebruik](specificaties/gebruik.md). Wat het PvE of een goedgekeurd issue vraagt en het model mist.
 
-- [ ] **Contractinformatie bij een overeenkomst.** PvE 36 vraagt looptijd, prijs en verlengingsopties; het model geeft een overeenkomst alleen een overeenkomsttype, het [GIV](bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) een contractnummer, titel, ingangsdatum en afloopdatum. Te doen: opnemen bij Overeenkomst. Specificatie: 36.
-- [ ] **Interne notitie bij een gebruik.** [#59](bronduidingen/issues/59.md) r3 (goedgekeurd) vraagt een notitie die alleen de eigen organisatie ziet; het model kent haar niet. Te doen: opnemen bij Gebruik, met de zichtbaarheid. Specificatie: 37.
+- [ ] **Contractinformatie bij een overeenkomst.** PvE 36 vraagt looptijd, prijs en verlengingsopties; het model geeft een overeenkomst alleen een overeenkomsttype, het [GIV](bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) een contractnummer, titel, ingangsdatum en afloopdatum. Besluit van de redacteur (2026-12-02): de prijs is een bedrag voor de eenmalige en een voor de jaarlijkse kosten; één overeenkomst kan meer gebruiken van dezelfde afnemer betreffen. Te doen: opnemen bij Overeenkomst, met de kardinaliteit. Specificatie: 36.
+- [ ] **Interne notitie en bijlagen bij een gebruik.** [#59](bronduidingen/issues/59.md) r3 (goedgekeurd) vraagt een notitie die alleen de eigen organisatie ziet; besluit van de redacteur (2026-12-02): bij een gebruik kunnen bijlagen, elk gedeeld met andere afnemers of intern. Het model kent geen van beide. Te doen: opnemen bij Gebruik (een bijlage eventueel als verklaring), met de zichtbaarheid. Specificatie: 37.
 - [ ] **Toelichting bij een koppeling.** PvE 41 vraagt een toelichting; de huidige export heeft er een, het model niet. Te doen: opnemen bij Koppeling. Specificatie: 41.
+- [ ] **Wie de standaardversie van een koppeling vastlegt.** Het model documenteert Standaardversie *implementeert* Koppeling als "Leverancier registreert op welke standaard een koppeling is gerealiseerd"; PvE 41 laat de gebruik-beheerder het aangeven. Besluit van de redacteur (2026-12-02): wie de koppeling registreerde of er eigenaar van is. Te doen: de documentatie aanpassen. Specificatie: 41.
+- [ ] **Eigenaar van een koppeling.** In het model is alleen een aanbieder eigenaar van een koppeling. Besluit van de redacteur (2026-12-02): koppelingen gaan zoals pakketten; een afnemer kan een koppeling registreren namens een aanbieder, en een afnemer die een koppeling zelf realiseerde, is de eigenaar. Te doen: een afnemer als eigenaar van een koppeling toestaan, en de concept-status van een pakket ook voor een koppeling (zie Aanbod). Specificatie: 40.
 
 ## Vragen aan de product owner (Aanbod, 2026-12-02)
 
@@ -95,6 +96,19 @@ Uit de beslisronde van [Aanbod](specificaties/aanbod.md).
 Open vragen uit [Aanbod](specificaties/aanbod.md) die bij een ander functiegebied horen.
 
 - [ ] **Referentiearchitectuur: Nieuwe GEMMA-release.** Wat gebeurt er met de opgaven van aanbieders (classificatie, ondersteunde standaardversies) als een referentiecomponent, standaard of standaardversie uit de GEMMA verdwijnt of wordt teruggetrokken? Hoort bij het inlezen van de GEMMA (PvE 73).
-- [ ] **Gebruik: Voorgesteld gebruik accepteren (PvE 38).** Besluit van de redacteur (2026-12-02): het bevestigen of afwijzen van een gebruik dat een aanbieder voorstelde (PvE 8), is uitgewerkt bij PvE 38; het voorgestelde gebruik staat in een werkvoorraad van de gebruik-beheerder. Hoe dat zich verhoudt tot snel toevoegen vanuit zoekresultaten ([#58](bronduidingen/issues/58.md)), wordt bij Gebruik uitgewerkt.
-- [ ] **Gebruik: Vergelijkbare gemeenten vinden.** Om pakketten te vinden die goed samenwerken met de eigen pakketten, kan een gebruiker vergelijkbare gemeenten vinden en daar ervaringen opvragen (Aanbod 1). Hangt samen met PvE 33 en 43.
 - [ ] **Niet-functioneel (overgeslagen): Gebeurtenissen vastleggen.** De statistieken van PvE 20 vragen dat de catalogus exports, geladen views, zoekopdrachten, vergelijkingen, bekeken pakketten, bewerkingen en inloggen vastlegt; dat raakt logging (PvE 90) en webstatistieken (PvE 97).
+
+## Vragen aan de product owner (Gebruik, 2026-12-02)
+
+Uit de beslisronde van [Gebruik](specificaties/gebruik.md).
+
+- [ ] **PvE 36 eis of wens.** Een besluitnemer gaf [#17](bronduidingen/issues/17.md) (contractinformatie) het label `Buiten scope oplevering`, en de leverancier stelde voor er een wens van te maken; niemand liet de eis vervallen. Blijft PvE 36 een eis? Specificatie: 36.
+- [ ] **Wie de deelname aan een samenwerking vastlegt.** Wie registreert dat een gemeente deelnemer van een samenwerking is: de samenwerking, de gemeente, of de een met bevestiging door de ander? Dat bepaalt voor wie een samenwerking gebruik mag registreren. Hangt samen met *Deelnemers en onderdelen* hierboven. Specificatie: 39.
+- [ ] **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope, maar alleen Gemeente en Samenwerking kunnen afnemer zijn. Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? Hangt samen met *Andere referentiearchitecturen* (Aanbod). Specificatie: 32.
+
+## Doorgeschoven uit Gebruik (2026-12-02)
+
+Open vragen uit [Gebruik](specificaties/gebruik.md) die bij een ander functiegebied horen.
+
+- [ ] **Beheren content en configuratie: Melding van een voorgesteld gebruik.** Hoe merkt de gebruik-beheerder een nieuw voorgesteld gebruik op? *Voorstel:* de werkvoorraad is een blok op zijn beginscherm (PvE 26, [#26](bronduidingen/issues/26.md)), zonder e-mail. Hangt samen met punt 40 van de handoff (één dashboard of een beginscherm per rol). Specificatie: 38.
+- [ ] **API's: Welke kant leidt bij uitwisseling met een CMDB.** "Over en weer" (PvE 44) zegt niet welke bron wint als beide zijn gewijzigd. *Voorstel ([#151](bronduidingen/issues/151.md), Ontbrekend):* per gebruik vastleggen of het via de API wordt bijgehouden; zo ja, dan toont het scherm dat, en overschrijft een volgende levering een handmatige wijziging. Uit te werken met PvE 105 en 107. Specificatie: 44.
