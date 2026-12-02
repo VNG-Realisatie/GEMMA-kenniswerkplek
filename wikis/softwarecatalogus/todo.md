@@ -19,7 +19,7 @@ Bronduidingen: [document](bronduidingen/documenten/registratie-van-organisaties-
 
 ## Document Acceptatiecriteria referentiearchitectuur 2024-12-17 tegen het Archi-model (2026-12-01)
 
-Bronduidingen: [document](bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: nog niet (blok 4, Referentiearchitectuur).
+Bronduidingen: [document](bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Referentiearchitectuur](specificaties/referentiearchitectuur.md).
 
 - [ ] **Domeinen als filter.** Het document laat zoeken en filteren op "referentiecomponenten, standaarden, applicatieservices en/of domeinen" (PvE 74); het Archi-model deelt een referentieconcept in naar applicatieservices en bedrijfsfuncties en kent geen domein. De GEMMA kent domeinen als groepering. Een besluitnemer schreef in 2026 dat het filter domeinen weinig wordt gebruikt en "voorlopig" kan worden weggelaten ([#146](bronduidingen/issues/146.md) r11). Te doen: domein uit het document halen (voorstel, met #146 r11 als reden), of het opnemen in het Archi-model (informatiedomein referentiearchitectuur). Specificatie: 74.
 
@@ -81,6 +81,13 @@ Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-1
 - [ ] **Toelichting bij een koppeling.** PvE 41 vraagt een toelichting; de huidige export heeft er een, het model niet. Te doen: opnemen bij Koppeling. Specificatie: 41.
 - [ ] **Wie de standaardversie van een koppeling vastlegt.** Het model documenteert Standaardversie *implementeert* Koppeling als "Leverancier registreert op welke standaard een koppeling is gerealiseerd"; PvE 41 laat de gebruik-beheerder het aangeven. Besluit van de redacteur (2026-12-02): wie de koppeling registreerde of er eigenaar van is. Te doen: de documentatie aanpassen. Specificatie: 41.
 - [ ] **Eigenaar van een koppeling.** In het model is alleen een aanbieder eigenaar van een koppeling. Besluit van de redacteur (2026-12-02): koppelingen gaan zoals pakketten; een afnemer kan een koppeling registreren namens een aanbieder, en een afnemer die een koppeling zelf realiseerde, is de eigenaar. Te doen: een afnemer als eigenaar van een koppeling toestaan, en de concept-status van een pakket ook voor een koppeling (zie Aanbod). Specificatie: 40.
+
+## Archi-model tegen PvE en besluiten (Referentiearchitectuur, 2026-12-02)
+
+Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md). Specificaties: [Referentiearchitectuur](specificaties/referentiearchitectuur.md). Wat het PvE, het vastgestelde document of een goedgekeurd issue vraagt en het model mist.
+
+- [ ] **Release van een referentiearchitectuur.** PvE 73 en het document vragen dat de GEMMA-versie zichtbaar is, ook in de export (PvE 72); [#148](bronduidingen/issues/148.md) leest haar uit de eigenschap *Release* van het model. Het model kent een referentiearchitectuur bij een sector, zonder release. Te doen: een release (versie, datum) bij de referentiearchitectuur opnemen, met één actuele release per referentiearchitectuur. Specificaties: 72, 73.
+- [ ] **Object ID van een referentieconcept.** Het document en [#148](bronduidingen/issues/148.md) maken het Object ID de stabiele sleutel van een referentieconcept: voor de relaties met pakketten, gebruik en koppelingen over releases heen (PvE 73) en voor de link naar GEMMA Online (PvE 76); het [GIV](bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) geeft een referentieconcept een `externeURL`. Het model noemt geen identificatie. Te doen: het Object ID (en de externe URL) opnemen bij Referentieconcept, Standaard en Standaardversie. Specificaties: 73, 76.
 
 ## Vragen aan de product owner (Aanbod, 2026-12-02)
 

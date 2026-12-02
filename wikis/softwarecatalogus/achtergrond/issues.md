@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-02
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md) en [Gebruik](../specificaties/gebruik.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md) en [Referentiearchitectuur](../specificaties/referentiearchitectuur.md).
 
 ## Hoe issues worden gebruikt
 
@@ -163,3 +163,43 @@ Issues van andere functionaliteitgroepen die hier gebruikt worden: [#105](../bro
 | [#52](../bronduidingen/issues/52.md) | 44 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [44](../specificaties/gebruik.md#44-gegevens-uitwisselen-met-externe-bronnen): alleen het PvE. |
 | [#51](../bronduidingen/issues/51.md) | 45 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [45](../specificaties/gebruik.md#45-koppelingendiagram): alleen het PvE. |
 | [#49](../bronduidingen/issues/49.md) | 46 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [46](../specificaties/gebruik.md#46-pakketten-beoordelen): vraag aan de product owner ([todo](../todo.md)). |
+
+## Referentiearchitectuur (PvE 72–77)
+
+Specificaties: [Referentiearchitectuur](../specificaties/referentiearchitectuur.md). Het vastgestelde [document Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) gaat boven elk issue; de issues van 2025 nemen zijn criteria over en vullen ze aan.
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#72](../bronduidingen/issues/72.md) | 72 | goedgekeurd | Criteria in [72](../specificaties/referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand): inhoud van fase 1, mappen, Object ID, plotten (r21), `Bron=Softwarecatalogus` (r34), bestandsnaam; eigenschappen op naam (r27) in [73](../specificaties/referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren). De doorhaling van het criterium "lijst van in te voegen pakketten" en r23: zie hieronder. |
+| [#114](../bronduidingen/issues/114.md) | sub-issue van #72 | vervallen | r6 als uitleg in [72](../specificaties/referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand): de export bevat het gefilterde pakketoverzicht. |
+| [#113](../bronduidingen/issues/113.md), [#115](../bronduidingen/issues/115.md) | sub-issues van #72 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#107](../bronduidingen/issues/107.md)–[#112](../bronduidingen/issues/112.md) | sub-issues van #72 | geen-specificatie | Alleen realisatie; de eisen staan in het document. |
+| [#71](../bronduidingen/issues/71.md) | 73 | goedgekeurd | Criteria in [73](../specificaties/referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren): bestand kiezen, alleen geldige bestanden, resultaat (r7, r13); de basis-URL in de configuratie (r13) in [76](../specificaties/referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online). |
+| [#116](../bronduidingen/issues/116.md)–[#121](../bronduidingen/issues/121.md) | sub-issues van #71 | geen-specificatie | Alleen realisatie; de eisen staan in het document. |
+| [#122](../bronduidingen/issues/122.md) | sub-issue van #71 | goedgekeurd | Criteria in [77](../specificaties/referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view): korte titel en toelichting (r8), dubbele titel (r14); de link met het Object ID (r14) in [76](../specificaties/referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online). |
+| [#123](../bronduidingen/issues/123.md) | sub-issue van #71 | goedgekeurd | Criteria in [77](../specificaties/referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view): zoomen en navigeren (r11, r12), uitleg (r11). Het toetsenbord (r7): zie hieronder. |
+| [#124](../bronduidingen/issues/124.md) | sub-issue van #71 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#70](../bronduidingen/issues/70.md) | 74 | goedgekeurd | Criteria in [74](../specificaties/referentiearchitectuur.md#74-gemma-concepten-ontsluiten): alleen lezen (r14), testbaar is gedocumenteerd (r18). |
+| [#146](../bronduidingen/issues/146.md) | sub-issue van #70 | goedgekeurd | Criteria in [74](../specificaties/referentiearchitectuur.md#74-gemma-concepten-ontsluiten): de filters (r3, r4); domeinen (r11) in Conflicten. |
+| [#148](../bronduidingen/issues/148.md) | sub-issue van #70 | goedgekeurd | Criteria in [74](../specificaties/referentiearchitectuur.md#74-gemma-concepten-ontsluiten) (de API) en [73](../specificaties/referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren) (Object ID, release, meerdere modellen). |
+| [#106](../bronduidingen/issues/106.md) | 75 | goedgekeurd | Criterium in [75](../specificaties/referentiearchitectuur.md#75-uitleg-bij-gemma-concepten): de API, ook in de views. |
+| [#69](../bronduidingen/issues/69.md) | 76 | goedgekeurd | Criteria in [76](../specificaties/referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online): links bij standaarden en in views (r5), de URL (r8), de link op een icoon (r12). |
+| [#68](../bronduidingen/issues/68.md) | 77 | goedgekeurd | Criteria in [77](../specificaties/referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view): welke views (r4, r10), lettertype (r16), browsers (r19), notes (r23). De laadtijd (r11): zie hieronder. |
+| [#154](../bronduidingen/issues/154.md) | sub-issue van #68 | vervallen | Het criterium dat het bevatte, staat in het document en blijft gelden in [77](../specificaties/referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view). |
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#72](../bronduidingen/issues/72.md) r19 | 72 | Het criterium "De exportfunctionaliteit kan worden aangeroepen met als parameter een lijst van in te voegen pakketten en koppelingen" is in het issue doorgehaald, nadat de leverancier het "niet relevant/toerijkend met de nieuwe API" noemde. | Geen besluitnemer bevestigde de doorhaling; het document (vastgesteld) gaat boven het issue. | [72](../specificaties/referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand): het criterium van het document geldt, met [#114](../bronduidingen/issues/114.md) r6 als uitleg. |
+| [#72](../bronduidingen/issues/72.md) r23 | 72 | Wat er bij aanbod en gebruik in de export hoort: de leverancier als actor, de standaarden van een pakket, koppelingen tussen gebruik en met landelijke voorzieningen. | Voorstel van de leverancier; een besluitnemer was het eens met de afbakening van fase 1, niet met deze lijst. | [72](../specificaties/referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand), Open vragen (inhoud van de export). |
+| [#68](../bronduidingen/issues/68.md) r11 | 77 | 30 seconden voor de grootste view is "te lang", 3 seconden "heel mooi". | Een oordeel bij een test, geen norm. | [77](../specificaties/referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view), Open vragen (laadtijd). |
+| [#123](../bronduidingen/issues/123.md) r7, r12 | 77 | Bediening met het toetsenbord is "vermoedelijk" nodig voor toegankelijkheid (r7); een groter kijkvenster of de view in een nieuw tabblad, "later te bepalen" (r12). | Geen besluit; de criteria halen *Keyboard shortcuts* door. | [77](../specificaties/referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view): het toetsenbord volgt uit PvE 89 (afgeleid); groter bekijken in Open vragen. |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#124](../bronduidingen/issues/124.md) | 75, 76 | Criteria van de leverancier voor een tooltip met definitie en links in een plaat; in 2026 een "afspraak" om niet vanuit de plaat naar GEMMA Online te linken, maar een lijst onder de plaat te tonen (r14). | Vraag en voorstel van de leverancier; de gemelde afspraak bevestigt geen besluitnemer, en het document en [#69](../bronduidingen/issues/69.md) r12 (link op een icoon) zeggen anders. | Niet; [76](../specificaties/referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online) volgt het document en #69. |
+| [#113](../bronduidingen/issues/113.md) | 72 | Een knop, een wizard, voortgang, foutmeldingen en WCAG bij de export. | Voorstel van de leverancier zonder besluit. | Niet; het document eist "een duidelijke call-to-action" ([72](../specificaties/referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand)). |
+| [#115](../bronduidingen/issues/115.md) | 72 | Voortgang, annuleren en een e-mail bij een gereedgekomen export. | Voorstel van de leverancier, door hem geparkeerd. | Niet. |
