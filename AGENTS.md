@@ -29,6 +29,7 @@ Bij tegenstrijdigheid: repository-veiligheidsregels > wiki-Rules > Skill-instruc
 
 ## Werkwijze
 
+- Gaat de Vraag over een wiki, lees dan eerst `wikis/<key>/AGENTS.md`, vóór ander werk in die wiki. Dat bestand wordt niet vanzelf ingeladen. In Claude Code maakt het lezen ervan ook de skills van die wiki beschikbaar.
 - Workflows zijn Skills (`.agents/skills/`), niet losse instructies in het gesprek.
 - Tussenresultaten staan nooit alleen in het gesprek. Bij een curatie-wiki met beoordelingen (`curation.beoordelingen`) staan ze in de werkboom en zijn ze te zien in Git: het oordeel van de AI in de beoordelingen, de pagina's gegenereerd door de scripts van de wiki (skill `wiki-curatie-update`). Bij een sync-wiki gaan ze via `llmwiki run start|status|complete|resume|close|abandon`; een fase is pas afgerond na `llmwiki run complete <fase>`, dat het artefact tegen een schema valideert.
 - Run-state staat in `.work/runs/<run-id>/` (gitignored). Dat is het kladblok; het wordt na afronding automatisch opgeruimd (`llmwiki workspace-check --fix`), nooit door het Model.
