@@ -48,6 +48,8 @@ De rangorde van de bronnen staat in de plaat in [Bronnen, Voorrang](../bronnen.m
 
 - Bovenaan een specificatiepagina staat een high-level BPMN-swimlane van het proces, die de volgorde en de verantwoordelijkheden laat zien, geen details: een baan per actor, de taken in volgorde, met het PvE-ID bij elke taak. Uitzondering: [Niet-functionele eisen](../specificaties/niet-functioneel.md) beschrijft geen proces en heeft geen swimlane (besluit van de redacteur, 2026-12-03).
 - De bron is BPMN 2.0 XML in `specificaties/platen/<functiegebied>-proces.bpmn` (te openen in een BPMN-editor); de pagina toont de SVG die `tools/bpmn_svg.py` daaruit maakt (besluiten van de redacteur, 2026-12-01).
+- Elk functiegebied heeft een eigen kleur (`KLEUREN` in `tools/bpmn_svg.py`), vastgelegd per vorm in het BPMN-bestand (BPMN in Color). Een taak, gebeurtenis of keuze krijgt de kleur van het functiegebied waar zij hoort, ook op de plaat van een ander functiegebied (*Gebruik voorstellen* op de plaat van Gebruik is Aanbod); een plaat met meer dan één kleur krijgt een legenda.
+- [Procesoverzicht](../specificaties/procesoverzicht.md) is de overkoepelende plaat (`specificaties/platen/procesoverzicht.bpmn`): per functiegebied de processen als ingeklapte subprocessen in hun kleur, met de PvE-eisen, zonder zijpaden; daaronder staan alle swimlanes, elk met een kop en een korte toelichting. Een wijziging in een swimlane die de hoofdlijn raakt, gaat ook in het overzicht.
 
 ## Beslisronde en wijzigingen
 

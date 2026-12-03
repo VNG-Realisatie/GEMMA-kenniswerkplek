@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definities_data_migratie" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/data-migratie">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definities_data_migratie" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/data-migratie">
   <bpmn:collaboration id="Samenwerking_data_migratie">
     <bpmn:participant id="Pool_data_migratie" name="Data-migratie (PvE 30)" processRef="Proces_data_migratie" />
   </bpmn:collaboration>
@@ -56,35 +56,35 @@
       <bpmndi:BPMNShape id="Baan_beheerder_di" bpmnElement="Baan_beheerder" isHorizontal="true">
         <dc:Bounds x="30" y="270" width="1310" height="140" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_overgang_di" bpmnElement="Start_overgang">
+      <bpmndi:BPMNShape id="Start_overgang_di" bpmnElement="Start_overgang" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="82" y="47" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="55" y="88" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_bijlage_di" bpmnElement="Taak_bijlage">
+      <bpmndi:BPMNShape id="Taak_bijlage_di" bpmnElement="Taak_bijlage" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="140" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_proef_di" bpmnElement="Taak_proef">
+      <bpmndi:BPMNShape id="Taak_proef_di" bpmnElement="Taak_proef" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="280" y="170" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_verslag_di" bpmnElement="Taak_verslag">
+      <bpmndi:BPMNShape id="Taak_verslag_di" bpmnElement="Taak_verslag" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="420" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_bevriezen_di" bpmnElement="Taak_bevriezen">
+      <bpmndi:BPMNShape id="Taak_bevriezen_di" bpmnElement="Taak_bevriezen" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="560" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_definitief_di" bpmnElement="Taak_definitief">
+      <bpmndi:BPMNShape id="Taak_definitief_di" bpmnElement="Taak_definitief" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="700" y="170" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_goedkeuren_di" bpmnElement="Taak_goedkeuren">
+      <bpmndi:BPMNShape id="Taak_goedkeuren_di" bpmnElement="Taak_goedkeuren" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="840" y="30" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_inloggen_di" bpmnElement="Taak_inloggen">
+      <bpmndi:BPMNShape id="Taak_inloggen_di" bpmnElement="Taak_inloggen" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="980" y="300" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_aanvullen_di" bpmnElement="Taak_aanvullen">
+      <bpmndi:BPMNShape id="Taak_aanvullen_di" bpmnElement="Taak_aanvullen" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="1120" y="300" width="120" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Einde_gemigreerd_di" bpmnElement="Einde_gemigreerd">
+      <bpmndi:BPMNShape id="Einde_gemigreerd_di" bpmnElement="Einde_gemigreerd" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
         <dc:Bounds x="1262" y="317" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="1235" y="358" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>

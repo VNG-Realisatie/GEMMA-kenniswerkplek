@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definities_toegangsbeveiliging" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/toegangsbeveiliging">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definities_toegangsbeveiliging" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/toegangsbeveiliging">
   <bpmn:collaboration id="Samenwerking_toegangsbeveiliging">
     <bpmn:participant id="Pool_toegangsbeveiliging" name="Toegangsbeveiliging (PvE 78–85)" processRef="Proces_toegangsbeveiliging" />
   </bpmn:collaboration>
@@ -80,61 +80,61 @@
       <bpmndi:BPMNShape id="Baan_gebruiker_di" bpmnElement="Baan_gebruiker" isHorizontal="true">
         <dc:Bounds x="30" y="400" width="1080" height="140" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_organisatie_di" bpmnElement="Start_organisatie">
+      <bpmndi:BPMNShape id="Start_organisatie_di" bpmnElement="Start_organisatie" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="82" y="47" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="55" y="88" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_eerste_di" bpmnElement="Taak_eerste">
+      <bpmndi:BPMNShape id="Taak_eerste_di" bpmnElement="Taak_eerste" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="150" y="30" width="150" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_steun_di" bpmnElement="Start_steun">
+      <bpmndi:BPMNShape id="Start_steun_di" bpmnElement="Start_steun" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="812" y="47" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="780" y="88" width="100" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_voordoen_di" bpmnElement="Taak_voordoen">
+      <bpmndi:BPMNShape id="Taak_voordoen_di" bpmnElement="Taak_voordoen" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="870" y="30" width="130" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Einde_steun_di" bpmnElement="Einde_steun">
+      <bpmndi:BPMNShape id="Einde_steun_di" bpmnElement="Einde_steun" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="1032" y="47" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="1010" y="88" width="80" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_uitnodigen_di" bpmnElement="Taak_uitnodigen">
+      <bpmndi:BPMNShape id="Taak_uitnodigen_di" bpmnElement="Taak_uitnodigen" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="330" y="170" width="150" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_intrekken_di" bpmnElement="Taak_intrekken">
+      <bpmndi:BPMNShape id="Taak_intrekken_di" bpmnElement="Taak_intrekken" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="870" y="170" width="130" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Einde_ingetrokken_di" bpmnElement="Einde_ingetrokken">
+      <bpmndi:BPMNShape id="Einde_ingetrokken_di" bpmnElement="Einde_ingetrokken" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="1032" y="187" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="1010" y="228" width="80" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_toevoegen_di" bpmnElement="Taak_toevoegen">
+      <bpmndi:BPMNShape id="Taak_toevoegen_di" bpmnElement="Taak_toevoegen" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="150" y="300" width="150" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_vertrek_di" bpmnElement="Start_vertrek">
+      <bpmndi:BPMNShape id="Start_vertrek_di" bpmnElement="Start_vertrek" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="812" y="317" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="790" y="358" width="80" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_rechten_di" bpmnElement="Taak_rechten">
+      <bpmndi:BPMNShape id="Taak_rechten_di" bpmnElement="Taak_rechten" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="870" y="300" width="130" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Start_nieuw_di" bpmnElement="Start_nieuw">
+      <bpmndi:BPMNShape id="Start_nieuw_di" bpmnElement="Start_nieuw" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="82" y="457" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="55" y="498" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_vragen_di" bpmnElement="Taak_vragen">
+      <bpmndi:BPMNShape id="Taak_vragen_di" bpmnElement="Taak_vragen" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="150" y="440" width="150" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_activeren_di" bpmnElement="Taak_activeren">
+      <bpmndi:BPMNShape id="Taak_activeren_di" bpmnElement="Taak_activeren" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="330" y="440" width="150" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_wisselen_di" bpmnElement="Taak_wisselen">
+      <bpmndi:BPMNShape id="Taak_wisselen_di" bpmnElement="Taak_wisselen" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="510" y="440" width="130" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Taak_werken_di" bpmnElement="Taak_werken">
+      <bpmndi:BPMNShape id="Taak_werken_di" bpmnElement="Taak_werken" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="670" y="440" width="140" height="70" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Einde_werk_di" bpmnElement="Einde_werk">
+      <bpmndi:BPMNShape id="Einde_werk_di" bpmnElement="Einde_werk" color:background-color="#f9d2d6" color:border-color="#b2323f">
         <dc:Bounds x="842" y="457" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="815" y="498" width="90" height="28" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>

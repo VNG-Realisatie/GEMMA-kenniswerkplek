@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definities_procesoverzicht" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/procesoverzicht">
+  <bpmn:collaboration id="Samenwerking_procesoverzicht">
+    <bpmn:participant id="Pool_procesoverzicht" name="Softwarecatalogus: procesoverzicht (PvE 1–107)" processRef="Proces_procesoverzicht" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_procesoverzicht" isExecutable="false">
+    <bpmn:laneSet id="Banen">
+      <bpmn:lane id="Baan_functioneelbeheerder" name="Functioneel beheerder (VNG)">
+        <bpmn:flowNodeRef>Start_overgang</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_migreren</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_inrichten</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_gemma</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Einde_open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_activeren</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_eerste</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Baan_beheerder" name="Beheerder van de organisatie">
+        <bpmn:flowNodeRef>Start_deelnemen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_aanmelden</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_gebruikers</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Baan_aanbodbeheerder" name="Aanbod-beheerder">
+        <bpmn:flowNodeRef>Sub_aanbod</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Baan_gebruikbeheerder" name="Gebruik-beheerder">
+        <bpmn:flowNodeRef>Sub_gebruik</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Baan_gebruiker" name="Gebruiker, raadpleger of bezoeker">
+        <bpmn:flowNodeRef>Sub_inloggen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Keuze_rol</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_bezoeker</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_zoeken</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_raadplegen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_architectuur</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Einde_inzicht</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Baan_toepassing" name="Externe toepassing">
+        <bpmn:flowNodeRef>Start_toepassing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_api</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Einde_api</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_overgang" name="Overgang gepland"><bpmn:outgoing>Stroom_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:subProcess id="Sub_migreren" name="Catalogus migreren (30)"><bpmn:incoming>Stroom_1</bpmn:incoming><bpmn:outgoing>Stroom_2</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_inrichten" name="Content en configuratie inrichten (22–27)"><bpmn:incoming>Stroom_2</bpmn:incoming><bpmn:outgoing>Stroom_3</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_gemma" name="GEMMA-release importeren (73, 76)"><bpmn:incoming>Stroom_3</bpmn:incoming><bpmn:outgoing>Stroom_4</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:endEvent id="Einde_open" name="Catalogus open"><bpmn:incoming>Stroom_4</bpmn:incoming></bpmn:endEvent>
+    <bpmn:startEvent id="Start_deelnemen" name="Organisatie wil deelnemen"><bpmn:outgoing>Stroom_5</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:subProcess id="Sub_aanmelden" name="Organisatie aanmelden of overnemen (63, 67)"><bpmn:incoming>Stroom_5</bpmn:incoming><bpmn:outgoing>Stroom_6</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_activeren" name="Organisatie beoordelen en activeren (64–66)"><bpmn:incoming>Stroom_6</bpmn:incoming><bpmn:outgoing>Stroom_7</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_eerste" name="Eerste beheeraccount aanmaken (80)"><bpmn:incoming>Stroom_7</bpmn:incoming><bpmn:outgoing>Stroom_8</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_gebruikers" name="Gebruikers toevoegen, rol kiezen (78, 79, 82)"><bpmn:incoming>Stroom_8</bpmn:incoming><bpmn:outgoing>Stroom_9</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_inloggen" name="Account activeren, organisatie kiezen (78, 83)"><bpmn:incoming>Stroom_9</bpmn:incoming><bpmn:outgoing>Stroom_10</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:exclusiveGateway id="Keuze_rol" name="Rol?"><bpmn:incoming>Stroom_10</bpmn:incoming><bpmn:outgoing>Stroom_11</bpmn:outgoing><bpmn:outgoing>Stroom_12</bpmn:outgoing><bpmn:outgoing>Stroom_13</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:startEvent id="Start_bezoeker" name="Bezoeker zonder account"><bpmn:outgoing>Stroom_14</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:subProcess id="Sub_aanbod" name="Aanbod registreren en publiceren (2–19)"><bpmn:incoming>Stroom_11</bpmn:incoming><bpmn:outgoing>Stroom_15</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_gebruik" name="Gebruik registreren en bijhouden (35–41, 44, 46)"><bpmn:incoming>Stroom_12</bpmn:incoming><bpmn:incoming>Stroom_15</bpmn:incoming><bpmn:outgoing>Stroom_16</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_zoeken" name="Aanbod zoeken en vergelijken (1, 12, 21)"><bpmn:incoming>Stroom_13</bpmn:incoming><bpmn:incoming>Stroom_14</bpmn:incoming><bpmn:outgoing>Stroom_17</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_raadplegen" name="Gebruik en statistieken raadplegen (31–34, 42–45)"><bpmn:incoming>Stroom_16</bpmn:incoming><bpmn:incoming>Stroom_17</bpmn:incoming><bpmn:outgoing>Stroom_18</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_architectuur" name="Architectuur plotten of exporteren (72, 74–77)"><bpmn:incoming>Stroom_18</bpmn:incoming><bpmn:outgoing>Stroom_19</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:endEvent id="Einde_inzicht" name="Inzicht"><bpmn:incoming>Stroom_19</bpmn:incoming></bpmn:endEvent>
+    <bpmn:startEvent id="Start_toepassing" name="Toepassing heeft gegevens nodig"><bpmn:outgoing>Stroom_20</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:subProcess id="Sub_api" name="Lezen of registreren via de API's (86, 93, 104–107)"><bpmn:incoming>Stroom_20</bpmn:incoming><bpmn:outgoing>Stroom_21</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:endEvent id="Einde_api" name="Gegevens uitgewisseld"><bpmn:incoming>Stroom_21</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_overgang" targetRef="Sub_migreren" />
+    <bpmn:sequenceFlow id="Stroom_2" sourceRef="Sub_migreren" targetRef="Sub_inrichten" />
+    <bpmn:sequenceFlow id="Stroom_3" sourceRef="Sub_inrichten" targetRef="Sub_gemma" />
+    <bpmn:sequenceFlow id="Stroom_4" sourceRef="Sub_gemma" targetRef="Einde_open" />
+    <bpmn:sequenceFlow id="Stroom_5" sourceRef="Start_deelnemen" targetRef="Sub_aanmelden" />
+    <bpmn:sequenceFlow id="Stroom_6" sourceRef="Sub_aanmelden" targetRef="Sub_activeren" />
+    <bpmn:sequenceFlow id="Stroom_7" sourceRef="Sub_activeren" targetRef="Sub_eerste" />
+    <bpmn:sequenceFlow id="Stroom_8" sourceRef="Sub_eerste" targetRef="Sub_gebruikers" />
+    <bpmn:sequenceFlow id="Stroom_9" sourceRef="Sub_gebruikers" targetRef="Sub_inloggen" />
+    <bpmn:sequenceFlow id="Stroom_10" sourceRef="Sub_inloggen" targetRef="Keuze_rol" />
+    <bpmn:sequenceFlow id="Stroom_11" name="aanbod" sourceRef="Keuze_rol" targetRef="Sub_aanbod" />
+    <bpmn:sequenceFlow id="Stroom_12" name="gebruik" sourceRef="Keuze_rol" targetRef="Sub_gebruik" />
+    <bpmn:sequenceFlow id="Stroom_13" name="raadpleger" sourceRef="Keuze_rol" targetRef="Sub_zoeken" />
+    <bpmn:sequenceFlow id="Stroom_14" sourceRef="Start_bezoeker" targetRef="Sub_zoeken" />
+    <bpmn:sequenceFlow id="Stroom_15" name="afnemer voorgesteld (8)" sourceRef="Sub_aanbod" targetRef="Sub_gebruik" />
+    <bpmn:sequenceFlow id="Stroom_16" sourceRef="Sub_gebruik" targetRef="Sub_raadplegen" />
+    <bpmn:sequenceFlow id="Stroom_17" sourceRef="Sub_zoeken" targetRef="Sub_raadplegen" />
+    <bpmn:sequenceFlow id="Stroom_18" sourceRef="Sub_raadplegen" targetRef="Sub_architectuur" />
+    <bpmn:sequenceFlow id="Stroom_19" sourceRef="Sub_architectuur" targetRef="Einde_inzicht" />
+    <bpmn:sequenceFlow id="Stroom_20" sourceRef="Start_toepassing" targetRef="Sub_api" />
+    <bpmn:sequenceFlow id="Stroom_21" sourceRef="Sub_api" targetRef="Einde_api" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_procesoverzicht">
+    <bpmndi:BPMNPlane id="Vlak_procesoverzicht" bpmnElement="Samenwerking_procesoverzicht">
+      <bpmndi:BPMNShape id="Pool_procesoverzicht_di" bpmnElement="Pool_procesoverzicht" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="2020" height="860" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_functioneelbeheerder_di" bpmnElement="Baan_functioneelbeheerder" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="1990" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_beheerder_di" bpmnElement="Baan_beheerder" isHorizontal="true">
+        <dc:Bounds x="30" y="130" width="1990" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_aanbodbeheerder_di" bpmnElement="Baan_aanbodbeheerder" isHorizontal="true">
+        <dc:Bounds x="30" y="260" width="1990" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_gebruikbeheerder_di" bpmnElement="Baan_gebruikbeheerder" isHorizontal="true">
+        <dc:Bounds x="30" y="410" width="1990" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_gebruiker_di" bpmnElement="Baan_gebruiker" isHorizontal="true">
+        <dc:Bounds x="30" y="560" width="1990" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Baan_toepassing_di" bpmnElement="Baan_toepassing" isHorizontal="true">
+        <dc:Bounds x="30" y="730" width="1990" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_overgang_di" bpmnElement="Start_overgang" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
+        <dc:Bounds x="112" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="75" y="87" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_migreren_di" bpmnElement="Sub_migreren" isExpanded="false" color:background-color="#e4d8f3" color:border-color="#6a4a9e">
+        <dc:Bounds x="212" y="15" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_inrichten_di" bpmnElement="Sub_inrichten" isExpanded="false" color:background-color="#d7e5f6" color:border-color="#2f62a1">
+        <dc:Bounds x="352" y="15" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_gemma_di" bpmnElement="Sub_gemma" isExpanded="false" color:background-color="#d2eee8" color:border-color="#1d7c70">
+        <dc:Bounds x="492" y="15" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_open_di" bpmnElement="Einde_open" color:background-color="#d2eee8" color:border-color="#1d7c70">
+        <dc:Bounds x="672" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="635" y="87" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_deelnemen_di" bpmnElement="Start_deelnemen" color:background-color="#fde0c5" color:border-color="#bf5f1c">
+        <dc:Bounds x="532" y="177" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="495" y="217" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_aanmelden_di" bpmnElement="Sub_aanmelden" isExpanded="false" color:background-color="#fde0c5" color:border-color="#bf5f1c">
+        <dc:Bounds x="632" y="145" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_activeren_di" bpmnElement="Sub_activeren" isExpanded="false" color:background-color="#fde0c5" color:border-color="#bf5f1c">
+        <dc:Bounds x="772" y="15" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_eerste_di" bpmnElement="Sub_eerste" isExpanded="false" color:background-color="#f9d2d6" color:border-color="#b2323f">
+        <dc:Bounds x="912" y="15" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_gebruikers_di" bpmnElement="Sub_gebruikers" isExpanded="false" color:background-color="#f9d2d6" color:border-color="#b2323f">
+        <dc:Bounds x="1052" y="145" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_inloggen_di" bpmnElement="Sub_inloggen" isExpanded="false" color:background-color="#f9d2d6" color:border-color="#b2323f">
+        <dc:Bounds x="1192" y="575" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Keuze_rol_di" bpmnElement="Keuze_rol" isMarkerVisible="true" color:background-color="#f9d2d6" color:border-color="#b2323f">
+        <dc:Bounds x="1365" y="600" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1360" y="652" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_bezoeker_di" bpmnElement="Start_bezoeker" color:background-color="#dbefcd" color:border-color="#3d7d28">
+        <dc:Bounds x="1372" y="677" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1335" y="717" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_aanbod_di" bpmnElement="Sub_aanbod" isExpanded="false" color:background-color="#dbefcd" color:border-color="#3d7d28">
+        <dc:Bounds x="1472" y="275" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_gebruik_di" bpmnElement="Sub_gebruik" isExpanded="false" color:background-color="#fbeeb5" color:border-color="#9a7700">
+        <dc:Bounds x="1472" y="425" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_zoeken_di" bpmnElement="Sub_zoeken" isExpanded="false" color:background-color="#dbefcd" color:border-color="#3d7d28">
+        <dc:Bounds x="1472" y="575" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_raadplegen_di" bpmnElement="Sub_raadplegen" isExpanded="false" color:background-color="#fbeeb5" color:border-color="#9a7700">
+        <dc:Bounds x="1612" y="575" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_architectuur_di" bpmnElement="Sub_architectuur" isExpanded="false" color:background-color="#d2eee8" color:border-color="#1d7c70">
+        <dc:Bounds x="1752" y="575" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_inzicht_di" bpmnElement="Einde_inzicht" color:background-color="#d2eee8" color:border-color="#1d7c70">
+        <dc:Bounds x="1932" y="607" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1895" y="647" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_toepassing_di" bpmnElement="Start_toepassing" color:background-color="#e5e0d9" color:border-color="#6b5c4d">
+        <dc:Bounds x="1512" y="777" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1475" y="817" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_api_di" bpmnElement="Sub_api" isExpanded="false" color:background-color="#e5e0d9" color:border-color="#6b5c4d">
+        <dc:Bounds x="1612" y="745" width="116" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_api_di" bpmnElement="Einde_api" color:background-color="#e5e0d9" color:border-color="#6b5c4d">
+        <dc:Bounds x="1792" y="777" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1755" y="817" width="110" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Stroom_1_di" bpmnElement="Stroom_1">
+        <di:waypoint x="148" y="65" />
+        <di:waypoint x="212" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_2_di" bpmnElement="Stroom_2">
+        <di:waypoint x="328" y="65" />
+        <di:waypoint x="352" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_3_di" bpmnElement="Stroom_3">
+        <di:waypoint x="468" y="65" />
+        <di:waypoint x="492" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_4_di" bpmnElement="Stroom_4">
+        <di:waypoint x="608" y="65" />
+        <di:waypoint x="672" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_5_di" bpmnElement="Stroom_5">
+        <di:waypoint x="568" y="195" />
+        <di:waypoint x="632" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_6_di" bpmnElement="Stroom_6">
+        <di:waypoint x="748" y="195" />
+        <di:waypoint x="830" y="195" />
+        <di:waypoint x="830" y="115" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_7_di" bpmnElement="Stroom_7">
+        <di:waypoint x="888" y="65" />
+        <di:waypoint x="912" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_8_di" bpmnElement="Stroom_8">
+        <di:waypoint x="1028" y="65" />
+        <di:waypoint x="1110" y="65" />
+        <di:waypoint x="1110" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_9_di" bpmnElement="Stroom_9">
+        <di:waypoint x="1168" y="195" />
+        <di:waypoint x="1250" y="195" />
+        <di:waypoint x="1250" y="575" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_10_di" bpmnElement="Stroom_10">
+        <di:waypoint x="1308" y="625" />
+        <di:waypoint x="1365" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_11_di" bpmnElement="Stroom_11">
+        <di:waypoint x="1384" y="606" />
+        <di:waypoint x="1384" y="325" />
+        <di:waypoint x="1472" y="325" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1394" y="307" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_12_di" bpmnElement="Stroom_12">
+        <di:waypoint x="1396" y="606" />
+        <di:waypoint x="1396" y="475" />
+        <di:waypoint x="1472" y="475" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1402" y="457" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_13_di" bpmnElement="Stroom_13">
+        <di:waypoint x="1415" y="625" />
+        <di:waypoint x="1472" y="625" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1416" y="607" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_14_di" bpmnElement="Stroom_14">
+        <di:waypoint x="1408" y="695" />
+        <di:waypoint x="1530" y="695" />
+        <di:waypoint x="1530" y="675" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_15_di" bpmnElement="Stroom_15">
+        <di:waypoint x="1530" y="375" />
+        <di:waypoint x="1530" y="425" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1536" y="385" width="130" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_16_di" bpmnElement="Stroom_16">
+        <di:waypoint x="1588" y="475" />
+        <di:waypoint x="1670" y="475" />
+        <di:waypoint x="1670" y="575" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_17_di" bpmnElement="Stroom_17">
+        <di:waypoint x="1588" y="625" />
+        <di:waypoint x="1612" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_18_di" bpmnElement="Stroom_18">
+        <di:waypoint x="1728" y="625" />
+        <di:waypoint x="1752" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_19_di" bpmnElement="Stroom_19">
+        <di:waypoint x="1868" y="625" />
+        <di:waypoint x="1932" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_20_di" bpmnElement="Stroom_20">
+        <di:waypoint x="1548" y="795" />
+        <di:waypoint x="1612" y="795" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Stroom_21_di" bpmnElement="Stroom_21">
+        <di:waypoint x="1728" y="795" />
+        <di:waypoint x="1792" y="795" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -32,3 +32,31 @@ def test_svg_actueel():
 
 def test_regels_afbreken():
     assert bpmn_svg._regels("Organisatie aanmelden (63)", 100) == ["Organisatie", "aanmelden (63)"]
+
+
+PLATEN = sorted(BPMN.parent.glob("*.bpmn"))
+
+
+def test_alle_platen_actueel_en_in_de_kleuren_van_een_functiegebied():
+    for plaat in PLATEN:
+        assert plaat.with_suffix(".svg").read_text(encoding="utf-8") == bpmn_svg.svg(plaat), plaat.name
+        for vorm in ET.parse(plaat).getroot().iter(f"{{{bpmn_svg.NS['bpmndi']}}}BPMNShape"):
+            if not vorm.get("bpmnElement").startswith(("Pool_", "Baan_")):
+                kleur = (vorm.get(f"{{{bpmn_svg.KLEUR_NS}}}background-color"), vorm.get(f"{{{bpmn_svg.KLEUR_NS}}}border-color"))
+                assert kleur in bpmn_svg.KLEUREN.values(), f"{plaat.name}: {vorm.get('bpmnElement')}"
+
+
+def test_overzicht_heeft_elk_functiegebied_en_een_legenda():
+    plaat = BPMN.parent / "procesoverzicht.bpmn"
+    uitvoer = bpmn_svg.svg(plaat)
+    for gebied in bpmn_svg.KLEUREN:
+        assert f">{gebied}</text>" in uitvoer.replace("&amp;", "&")
+    assert "<bpmn:subProcess" in plaat.read_text(encoding="utf-8")
+
+
+def test_kleur_buiten_het_palet_is_een_fout(tmp_path):
+    plaat = tmp_path / "x.bpmn"
+    plaat.write_text(BPMN.read_text(encoding="utf-8").replace(bpmn_svg.KLEUREN["Organisatie"][0], "#123456", 1), encoding="utf-8")
+    import pytest
+    with pytest.raises(ValueError, match="KLEUREN"):
+        bpmn_svg.svg(plaat)
