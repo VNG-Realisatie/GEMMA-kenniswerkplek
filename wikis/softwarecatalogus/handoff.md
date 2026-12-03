@@ -16,10 +16,11 @@ Overdracht (2026-12-03, open vragen in de specificaties doorgelopen). Wordt bij 
 
 ## Volgende klus
 
-1. De redacteur: de vragen aan de product owner in de [todo](todo.md) voorleggen en de antwoorden teruggeven.
-2. De antwoorden verwerken in de specificaties en het informatiemodel (beslisronde, docs/specificaties.md).
-3. Daarna de stand vaststellen bij de gunning, met een wijzigingslijst ([API en informatiemodel 93](specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)).
+1. De overgeslagen niet-functionele eisen (PvE 87–103, zonder 93) uitwerken tot specificaties: eerst de bronduidingen van hun 15 issues, dan de specificaties, met de todo *Gebeurtenissen vastleggen*. De product owner is nu niet beschikbaar; nieuwe vragen aan hem komen in de [todo](todo.md).
+2. Daarna de overige overgeslagen groepen, als wensen: IBD-wensen (49–61, met de doorgeschoven todo's), Management informatie (62), Common Ground-wensen (28–29; programma's zijn geen entiteit) en GT inkoop-wensen (47–48).
+3. Zodra de product owner beschikbaar is: de vragen in de [todo](todo.md) voorleggen, de antwoorden verwerken (beslisronde, docs/specificaties.md) en daarna de stand vaststellen bij de gunning, met een wijzigingslijst ([API en informatiemodel 93](specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)).
+4. Klein, in Archi: bekijken of de view *Informatiemodel Softwarecatalogus gemeenten (copy)* weg kan.
 
 ## Modeladvies
 
-Verwerken van de antwoorden is hoog (afwegen in samenhang, de gevolgen over eisen en model heen): Opus 5.5, of Sonnet 5.5 met hoge redeneerinspanning. Nieuwe Sessie, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; verwerk de antwoorden van de product owner in de specificaties en het informatiemodel."
+Uitwerken van de eisen is hoog (bronnen en issues per eis afwegen): Opus 5.5, of Sonnet 5.5 met hoge redeneerinspanning. Nieuwe Sessie. De redacteur wil besluiten één voor één voorgelegd krijgen, kort, met context en advies. Startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; werk de overgeslagen niet-functionele eisen (PvE 87–103, zonder 93) uit tot specificaties: eerst de bronduidingen van hun 15 issues, dan de specificaties, en neem de todo *Gebeurtenissen vastleggen* mee. Leg mij besluiten één voor één voor, kort, met context en advies."
