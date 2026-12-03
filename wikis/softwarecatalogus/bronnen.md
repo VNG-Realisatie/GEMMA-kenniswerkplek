@@ -1,7 +1,7 @@
 ---
 id: bronnen
 type: specificaties
-bijgewerkt: 2026-12-02
+bijgewerkt: 2026-12-03
 ---
 
 # Bronnen
@@ -16,7 +16,7 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 |---|---|---|---|---|
 | [PvE (Bijlage 1.2)](bronduidingen/documenten/pve-bijlage-1-2.md) | 2026-11-26 | baseline | 108 eisen (1–107 en 12a) als user story van een rol | alle |
 | [PvE (Bijlage 1.1)](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) | 2024-10-18 | baseline | De tekst bij het PvE; werkt de data-migratie uit (PvE 30); de mapping gebruikt de termen van het GIV en gaat niet boven het Archi-model | Data-migratie |
-| [Registratie van organisaties](bronduidingen/documenten/registratie-van-organisaties-0.1.md) | 0.1 | concept | Aanmelden, beoordelen en beheren van organisaties | Organisatie |
+| [Registratie van organisaties](bronduidingen/documenten/registratie-van-organisaties-0.1.md) | 0.1 | vervangen | Aanmelden, beoordelen en beheren van organisaties; vervangen door de specificatie [Organisatie](specificaties/organisatie.md) | Organisatie |
 | [Gebruikers en autorisatie](bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) | 2026-11-26 | concept | PvE 78–84: accounts, rollen, inzage, logging; autorisatiematrix (§12, voorlopig) | Toegangsbeveiliging; de matrix ook elders |
 | [Acceptatiecriteria referentiearchitectuur](bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) | 2024-12-17 | vastgesteld | Acceptatiecriteria per eis, de acceptatiebasis met de leverancier van de vorige realisatie | Referentiearchitectuur |
 | [Archi-model Softwarecatalogus](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) | 2026-12-03 | leidend (concept) | Informatiemodel met de gemeentelijke blik: begrippen, objecten, gegevens, waardenlijsten, applicatieservices, interfaces | alle |
@@ -29,6 +29,7 @@ Wat de statussen betekenen:
 - **baseline**: wijzigt nooit, maar is niet volledig. De PvE-tekst blijft zichtbaar, ook als een andere bron hem wijzigt of aanvult. Het GIV is conceptueel, niet bouwbaar.
 - **concept**: voortschrijdend inzicht bovenop het PvE, volledig overgenomen, kan nog wijzigen.
 - **vastgesteld**: als concept, maar wijzigt niet meer.
+- **vervangen**: een specificatie heeft de plaats van het document ingenomen; het wordt niet meer bijgewerkt. Een criterium dat het citeert, houdt het als herkomst; waar het afwijkt, geldt de specificatie (besluit van de redacteur, 2026-12-03, bij Registratie van organisaties).
 - **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten. Het Archi-model is conceptueel: het moet kloppen en compleet zijn in entiteiten, relaties en hun namen, en toont een deel van de gegevens; de gegevens, waarden en kardinaliteiten die de specificaties vragen, staan in [Informatiemodel](specificaties/informatiemodel.md) (besluit van de redacteur, 2026-12-02).
 - **referentie**: vastgesteld kader voor referentiecomponenten, standaarden en versies.
 - **historisch**: vult aan waar documenten en modellen zwijgen; nooit boven een document.

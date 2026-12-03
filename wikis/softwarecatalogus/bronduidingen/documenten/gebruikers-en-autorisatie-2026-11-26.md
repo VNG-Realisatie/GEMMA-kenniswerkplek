@@ -184,7 +184,7 @@ Het document gaat boven het issue en is voortschrijdend inzicht op het PvE; de P
 
 - Het document gebruikt *leveranciersrol* voor de aanbod-beheerder (§2), en *community of stichting* voor een aanbieder (§2, §6.1, §6.2).
 - In de [begrippen](../../specificaties/begrippen.md) is de aanbod-beheerder een rol van een persoon en Leverancier een organisatietype.
-- Het Archi-model kent als organisatietypen Gemeente, Leverancier, Samenwerking en Community. Stichting is een rechtsvorm ([todo](../../todo.md), *Vereniging of stichting is geen organisatietype*).
+- Het Archi-model kent als organisatietypen Gemeente, Leverancier, Samenwerking en Community. Stichting is een rechtsvorm ([Begrippen](../../specificaties/begrippen.md), Rechtsvorm).
 
 Gevolg: een regel als "een leveranciersrol verleent geen toegang" (§10) treft letterlijk ook de aanbod-beheerder van een gemeente. Precies die samenloop laat het document open (§6.2, §11). De leidraad van de redacteur (2026-12-01, Inzichten) lost haar op: niet de gebruikersrol maar het organisatietype bepaalt de inzage. *Voorstel:*
 
