@@ -22,3 +22,6 @@ __pycache__/
 
 # Reservekopie die Archi maakt bij opslaan
 *.archimate.bak
+
+# Vergrendelbestand van LibreOffice bij een geopend document
+.~lock.*#
