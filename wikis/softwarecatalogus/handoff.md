@@ -18,7 +18,7 @@ Overdracht (2026-12-03, open vragen in de specificaties doorgelopen). Wordt bij 
 
 1. De redacteur: de vragen aan de product owner in de [todo](todo.md) voorleggen en de antwoorden teruggeven.
 2. De antwoorden verwerken in de specificaties en het informatiemodel (beslisronde, docs/specificaties.md).
-3. Daarna de stand vaststellen bij de gunning ([todo](todo.md)).
+3. Daarna de stand vaststellen bij de gunning, met een wijzigingslijst ([API en informatiemodel 93](specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)).
 
 ## Modeladvies
 

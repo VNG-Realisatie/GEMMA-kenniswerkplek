@@ -38,7 +38,7 @@ Voorstel voor de velden (in blok 1 voor te leggen):
 | 3 | Beslisronde: de vier gegevens die nu "gegeven of gedrag" heten (Laatste inlog, Logging van rechten, Bronsysteem, Onvolledig); zichtbaarheidsregels in de huidige definities (IBP-risicoanalyse, Interne notitie, Overeenkomst) naar [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md) volgens de grensregel; verplichtheid en hoeveel waar geen bron iets zegt; de waardenlijsten die niet af zijn; de attributen met *Open: overnemen?* (alleen GIV); de kardinaliteiten met `?` en *open*; wie de statuslijsten beheert (Registratiestatus, Overnamestatus, Bevestigingsstatus hebben een vaste werking, terwijl de functioneel beheerder elke lijst buiten de GEMMA beheert) | hoog | beslist; vragen voor de product owner in `todo.md` |
 | 4 | Toets: elk gegeven in een acceptatiecriterium, in de API's 104–107 en in de AMEFF-export heeft een tegenhanger met dezelfde naam; het model is klaar om vast te stellen | hoog | eindreview |
 
-Daarna: de stand vaststellen ([todo](../todo.md), *Stand vaststellen bij de gunning*) en de bijlage met omzettingstabellen voor Data-migratie ([todo](../todo.md)). Na elk blok wordt `handoff.md` bijgewerkt.
+Daarna: de stand vaststellen bij de gunning ([API en informatiemodel 93](../specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)) en de bijlage met omzettingstabellen voor Data-migratie ([todo](../todo.md)). Na elk blok wordt `handoff.md` bijgewerkt.
 
 ## Blok 3: beslisronde (2026-12-03)
 
