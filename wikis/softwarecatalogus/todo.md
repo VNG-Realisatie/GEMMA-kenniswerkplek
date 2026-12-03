@@ -36,7 +36,7 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 
 - [ ] **Gebruikers en rollen migreren.** Hoe activeert een gebruiker zijn account na de migratie, en wie is het eerste beheeraccount van een gemigreerde organisatie? Voorstel: de contactpersoon wordt aanspreekpunt en beheerder; elk account krijgt een uitnodiging waarmee de gebruiker de tweede factor instelt, en een verlopen link stuurt de beheerder of de functioneel beheerder opnieuw. PvE 30, 78, 80.
 - [ ] **Notificaties.** De huidige catalogus kent een notificatievoorkeur per gebruiker. Kent de nieuwe catalogus notificaties? Zo ja, dan gaat de voorkeur mee; zo nee, dan vervalt zij. PvE 30.
-- [ ] **Bewaartermijnen.** Hoe lang wordt de logging van rechten bewaard (Gebruikers en autorisatie §8, §11), en hoe lang blijft een account zonder accountkoppeling bestaan? PvE 78.
+- [ ] **Bewaartermijnen.** Hoe lang worden de audit-logging (met de logging van rechten, Gebruikers en autorisatie §8, §11), de technische logging en de gebruiksgebeurtenissen bewaard, en hoe lang blijft een account zonder accountkoppeling bestaan? PvE 78, 90.
 
 ### Besloten API's
 
@@ -55,7 +55,6 @@ Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worde
 - [ ] **IBD-wensen (overgeslagen): Rollen CISO en IBD-beheerder.** Het PvE noemt de CISO (PvE 50, 59, 92) en de IBD-beheerder (PvE 52, 56, 57, 60, 61), het Archi-model de CISO; besluit van de redacteur (2026-12-02): ze komen bij het uitwerken van de wensen. Dan vastleggen: hun rechten, of ze organisatiegebonden (CISO bij een afnemer) of voorzieningsbreed (IBD-beheerder) zijn, en wie ze toekent. Specificatie: 79.
 - [ ] **IBD-wensen (overgeslagen): Privacygevoelig, Bedrijfskritisch, BBN-score.** Het GIV kent ze bij het voorzieninggebruik, de huidige catalogus niet; besluit van de redacteur (2026-12-03): ze komen bij het uitwerken van PvE 50 (de CISO classificeert de pakketten in het eigen overzicht), en dan in [Informatiemodel](specificaties/informatiemodel.md#gebruik) als attributen van Gebruik.
 - [ ] **IBD-wensen (overgeslagen): Kwetsbaarheid.** Het GIV heeft een Kwetsbaarheid (op te halen uit een externe bron, zoals CVE); het Archi-model niet, en zonder reden ([#96](bronduidingen/issues/96.md), Conflicten). Bij het uitwerken van PvE 59–61 vastleggen of zij terugkomt of een bewuste afwijking is. Specificatie: 93.
-- [ ] **Niet-functioneel (overgeslagen): Gebeurtenissen vastleggen.** De statistieken van PvE 20 vragen dat de catalogus exports, geladen views, zoekopdrachten, vergelijkingen, bekeken pakketten, bewerkingen en inloggen vastlegt; dat raakt logging (PvE 90) en webstatistieken (PvE 97).
 
 ## Archi-model aanpassen
 

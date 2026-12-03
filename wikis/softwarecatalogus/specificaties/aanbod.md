@@ -746,7 +746,7 @@ Geen.
 *Landelijk*
 
 - Marktverdeling: per referentiecomponent het aandeel van elke aanbieder in het aantal gebruiken, als aantal, zonder namen van afnemers.
-- De catalogus legt de gebeurtenissen vast die deze statistieken vragen: exports, geladen views, zoekopdrachten, vergelijkingen, bekeken pakketten, bewerkingen en inloggen *(afgeleid: zonder die gebeurtenissen zijn de statistieken niet te tonen)*.
+- De catalogus legt de gebeurtenissen vast die deze statistieken vragen: exports, geladen views, zoekopdrachten, vergelijkingen, bekeken pakketten, bewerkingen en inloggen. De statistieken komen uit de audit-logging en de gebruiksgebeurtenissen van [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten), niet uit het webstatistiekenpakket ([97](niet-functioneel.md#97-webstatistieken)).
 
 **Conflicten**
 

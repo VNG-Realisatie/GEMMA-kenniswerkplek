@@ -6,7 +6,7 @@ bijgewerkt: 2026-12-03
 
 # Issues als achtergrond
 
-Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md) [Data-migratie](../specificaties/data-migratie.md) en [API en informatiemodel](../specificaties/api-en-informatiemodel.md).
+Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md), [Data-migratie](../specificaties/data-migratie.md), [API en informatiemodel](../specificaties/api-en-informatiemodel.md) en [Niet-functionele eisen](../specificaties/niet-functioneel.md).
 
 ## Hoe issues worden gebruikt
 
@@ -291,3 +291,39 @@ Specificaties: [API en informatiemodel](../specificaties/api-en-informatiemodel.
 |---|---|---|---|---|
 | [#103](../bronduidingen/issues/103.md) | 86 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [86](../specificaties/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie): versies en toetsbare criteria zijn besluiten van de redacteur (de actuele versie op de lijst, openbare beschrijving en toetsing). |
 | [#151](../bronduidingen/issues/151.md) | 107 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [107](../specificaties/api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api): welke kant leidt en gegevens die de bron niet kent zijn besluiten van de redacteur, in lijn met het voorstel uit Ontbrekend. |
+
+## Niet-functionele eisen (PvE 87–103, zonder 93)
+
+Specificaties: [Niet-functionele eisen](../specificaties/niet-functioneel.md). Geen document werkt deze eisen uit; de toetsbare criteria zonder issue zijn besluiten van de redacteur.
+
+| Issue | PvE | Categorie | Gebruik |
+|---|---|---|---|
+| [#102](../bronduidingen/issues/102.md) | 87 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#101](../bronduidingen/issues/101.md) | 88 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#100](../bronduidingen/issues/100.md) | 89 | goedgekeurd | Criteria in [89](../specificaties/niet-functioneel.md#89-digitale-toegankelijkheid): minimaal niveau B, acht pagina's, Axe en WAVE (r5), technisch en inhoudelijk toetsen, contrast (r3). |
+| [#99](../bronduidingen/issues/99.md) | 90 | goedgekeurd | Criteria in [90](../specificaties/niet-functioneel.md#90-logging-van-activiteiten): de vragen die de audit-logging beantwoordt (r10). |
+| [#98](../bronduidingen/issues/98.md) | 91 | geen-specificatie | Alleen realisatie (score en hosting van toen). |
+| [#97](../bronduidingen/issues/97.md) | 92 | goedgekeurd | Criteria in [92](../specificaties/niet-functioneel.md#92-inloggen-met-twee-factoren): MFA, bij voorkeur TOTP (r5). r7: zie hieronder. |
+| [#95](../bronduidingen/issues/95.md) | 94 | geen-specificatie | Alleen planning. |
+| [#94](../bronduidingen/issues/94.md) | 95 | geen-specificatie | Alleen realisatie. |
+| [#92](../bronduidingen/issues/92.md) | 97 | goedgekeurd | Criteria in [97](../specificaties/niet-functioneel.md#97-webstatistieken): het doel (r3) en het pakket van VNG (r4). |
+| [#91](../bronduidingen/issues/91.md) | 98 | niet-goedgekeurd | Achtergrond, zie hieronder. |
+| [#90](../bronduidingen/issues/90.md) | 99 | geen-specificatie | Alleen realisatie; de wens vervalt (besluit van de redacteur). |
+| [#89](../bronduidingen/issues/89.md) | 100 | geen-specificatie | Alleen planning en realisatie. |
+| [#88](../bronduidingen/issues/88.md) | 101 | geen-specificatie | Alleen realisatie (omgevingen van toen). |
+| [#87](../bronduidingen/issues/87.md) | 102 | goedgekeurd | Criteria in [102](../specificaties/niet-functioneel.md#102-informeren-bij-een-fout): meldingen aan de voorkant, een teken dat het systeem bezig is (r3). |
+| [#86](../bronduidingen/issues/86.md) | 103 | geen-specificatie | Alleen planning. |
+
+### Twijfel en niet-vastgestelde voorstellen
+
+| Issue | PvE | Inhoud | Waarom niet vastgesteld | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#97](../bronduidingen/issues/97.md) r7 | 92 | De tweede factor per e-mail en voorlopig niet via een authenticator. | Een voorzichtige beschrijving van de keuze van toen ("Volgens mij"). | [92](../specificaties/niet-functioneel.md#92-inloggen-met-twee-factoren): TOTP is de standaard, een andere tweede factor zoals een code per e-mail is er als terugval (besluit van de redacteur). |
+
+### Niet-goedgekeurd
+
+| Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
+|---|---|---|---|---|
+| [#102](../bronduidingen/issues/102.md) | 87 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [87](../specificaties/niet-functioneel.md#87-expertise-binnen-twee-kalenderdagen) blijft bij de PvE-tekst. |
+| [#101](../bronduidingen/issues/101.md) | 88 | Acceptatie door een testgroep van aanbieders en gebruikers (r3). | Een voorstel van de leverancier, zonder reactie van een besluitnemer. | [88](../specificaties/niet-functioneel.md#88-intuïtief-en-eenvoudig-te-gebruiken): een gebruikerstest per groep (besluit van de redacteur). |
+| [#91](../bronduidingen/issues/91.md) | 98 | Hoe VNG de eis kan beoordelen (r2); toetsen met de documentatie (r3). | Een vraag van een besluitnemer en een antwoord van de leverancier, zonder besluit. | [98](../specificaties/niet-functioneel.md#98-toekomstvaste-techniek) blijft bij de PvE-tekst. |

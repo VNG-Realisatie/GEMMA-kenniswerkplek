@@ -58,7 +58,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.1, §3.5, §4.1, §7, §8, §10, §12; [#65](../bronduidingen/issues/65.md) (goedgekeurd, r5, r6, r13); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md); [PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.1, §3.5, §4.1, §7, §8, §10, §12; [#65](../bronduidingen/issues/65.md) (goedgekeurd, r5, r6, r13); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) |
 
 **Acceptatiecriteria**
 
@@ -84,8 +84,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
 - "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
 - De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie ([#65](../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Account; een contactpersoon heeft geen eigen gegevens ([informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)).
-- Elk account logt in met twee factoren, ook een raadpleger.
-- De twee factoren zijn "Een username, password (iets weten)" en "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Elk account logt in met twee factoren, ook een raadpleger; welke factoren, staat in [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
 
 *Continuïteit en inactiviteit*
 
@@ -123,6 +122,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
   - "Eerste beheeraccount aangemaakt of gefiatteerd": "Tijdstip, uitvoerende functioneel beheerder, betrokken gebruiker en organisatie."
 - "Bewaar de herleidbaarheid van een wijziging ook nadat de bijbehorende organisatiekoppeling is verwijderd." ([document §8](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
 - De functioneel beheerder raadpleegt alle logging van rechten, een beheerder die van de eigen organisatie.
+- De logging van rechten is een deel van de audit-logging van [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten).
 
 **Conflicten**
 
@@ -130,7 +130,7 @@ Geen.
 
 **Open vragen**
 
-- **Bewaartermijnen.** Hoe lang wordt de logging van rechten bewaard (document §8, §11), en hoe lang blijft een account zonder accountkoppeling bestaan? *Vraag aan de product owner* ([todo](../todo.md)).
+- **Bewaartermijnen.** Hoe lang wordt de logging van rechten bewaard (document §8, §11; voor alle logging: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten)), en hoe lang blijft een account zonder accountkoppeling bestaan? *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 79 Gebruikersrollen en rechten
 

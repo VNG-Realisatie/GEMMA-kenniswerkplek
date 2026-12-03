@@ -22,7 +22,7 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 | [Acceptatiecriteria referentiearchitectuur](bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) | 2024-12-17 | vastgesteld | Acceptatiecriteria per eis, de acceptatiebasis met de leverancier van de vorige realisatie | Referentiearchitectuur |
 | [Archi-model Softwarecatalogus](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) | 2026-12-03 (tweede stand) | leidend (concept) | Informatiemodel met de gemeentelijke blik: begrippen, objecten, gegevens, waardenlijsten, applicatieservices, interfaces | alle |
 | [GIV (CIM SWC 0.99)](bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) | 2022-10-11 | baseline | Informatiemodel voor alle sectoren: wat de catalogus minstens moet kennen | alle |
-| [GEMMA-model](bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) | 2026-10-02 | referentie | Referentiecomponenten, standaarden, standaardversies | Aanbod, Gebruik, Referentiearchitectuur, API |
+| [GEMMA-model](bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) | 2026-10-02 | referentie | Referentiecomponenten, standaarden, standaardversies | Aanbod, Gebruik, Referentiearchitectuur, API, Niet-functioneel |
 | GitHub-issues ([overzicht](achtergrond/issues.md)) | 2026-12-03: 129 issues (waarvan 1 contextissue), 7 PR's | historisch | Gezichtspunten, ideeën en eerdere besluiten | alle |
 
 Wat de statussen betekenen:

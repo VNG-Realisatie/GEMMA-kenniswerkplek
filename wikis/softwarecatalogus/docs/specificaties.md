@@ -46,7 +46,7 @@ De rangorde van de bronnen staat in de plaat in [Bronnen, Voorrang](../bronnen.m
 
 ## Swimlane
 
-- Bovenaan een specificatiepagina staat een high-level BPMN-swimlane van het proces, die de volgorde en de verantwoordelijkheden laat zien, geen details: een baan per actor, de taken in volgorde, met het PvE-ID bij elke taak.
+- Bovenaan een specificatiepagina staat een high-level BPMN-swimlane van het proces, die de volgorde en de verantwoordelijkheden laat zien, geen details: een baan per actor, de taken in volgorde, met het PvE-ID bij elke taak. Uitzondering: [Niet-functionele eisen](../specificaties/niet-functioneel.md) beschrijft geen proces en heeft geen swimlane (besluit van de redacteur, 2026-12-03).
 - De bron is BPMN 2.0 XML in `specificaties/platen/<functiegebied>-proces.bpmn` (te openen in een BPMN-editor); de pagina toont de SVG die `tools/bpmn_svg.py` daaruit maakt (besluiten van de redacteur, 2026-12-01).
 
 ## Beslisronde en wijzigingen

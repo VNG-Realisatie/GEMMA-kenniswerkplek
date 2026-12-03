@@ -2,7 +2,7 @@
 
 Controles (fout = exitcode 1):
   1. Elk issue van de momentopname heeft precies één bronduiding met precies één geldige categorie, of valt in een
-     overgeslagen functionaliteitgroep (plan: IBD wensen, Management informatie, overige niet-functionele eisen).
+     overgeslagen functionaliteitgroep (plan: IBD wensen, Management informatie).
   2. Elk document en elk model in `bronnen/` heeft een bronduiding.
   3. Elke specificatie heeft per eis een status; elke eis van het PvE staat in een specificatie of is overgeslagen.
   4. Elk goedgekeurd issue (en elk vervallen issue) staat in een specificatie, of in `achtergrond/issues.md`.
@@ -35,7 +35,9 @@ STATUSSEN = {"baseline", "voorgesteld", "vastgesteld"}
 # PvE-nummers. Voor issues: IBD wensen, Management informatie en de overige niet-functionele eisen (93 hoort bij
 # API en informatiemodel). GT inkoop wensen en Commen Ground wensen hebben geen specificatie (blok 4), wel (Commen
 # Ground) bronduidingen.
-OVERGESLAGEN_ISSUES = set(range(49, 63)) | (set(range(87, 104)) - {93})
+OVERGESLAGEN_ISSUES = set(range(49, 63))
+# Pagina's zonder proces, dus zonder swimlane (besluit van de redacteur, 2026-12-03).
+ZONDER_SWIMLANE = {"niet-functioneel"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen.
 GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting"}
@@ -246,7 +248,7 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
         genoemd[pad.stem] = {int(n) for n in ISSUE_LINK_RE.findall(tekst)}
         if "bronduidingen/modellen/softwarecatalogus-archi" not in tekst and "bronduidingen/documenten/" not in tekst:
             res.fout(f"{rel}: geen enkele bronlink naar een bronduiding")
-        if not re.search(r"!\[[^\]]*\]\(platen/[^)]+\.svg\)", tekst):
+        if pad.stem not in ZONDER_SWIMLANE and not re.search(r"!\[[^\]]*\]\(platen/[^)]+\.svg\)", tekst):
             res.fout(f"{rel}: geen swimlane (SVG uit platen/)")
         eisen = secties(tekst)
         if not eisen:
