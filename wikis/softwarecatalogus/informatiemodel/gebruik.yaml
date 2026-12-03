@@ -3,9 +3,9 @@ begrippen:
   naam: Gebruik
   soort: entiteit
   archi: id-339668af997f442290e485a73a5c72f2
-  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het is van software, een dienst of een koppeling, met nul of meer versies van die software (een gebruik van software kan ook van een hostingdienst zijn, zie Hosting), en heeft een gebruiksstatus met datum.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), Gebruik (voorzieninggebruik); besluit van de redacteur, 2026-12-03 (nul of meer versies)'
-  andere_termen: 'GIV: Voorzieninggebruik, over één versie (bewuste afwijking, zie [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). PvE: gebruikte pakketten. GIV: ook `beheerder`, niet overgenomen (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../todo.md)) (besluit van de redacteur, 2026-12-03)'
+  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het is van software, een dienst of een koppeling, met nul of meer versies van die software (een gebruik van software kan ook van een hostingdienst zijn, zie Hosting), en heeft een gebruiksstatus met datum. Een afnemer heeft één gebruik per softwarepakket, dienst of koppeling ([Gebruik 35](gebruik.md#35-pakketten-toevoegen-aan-het-pakketoverzicht)).'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), Gebruik (voorzieninggebruik); besluit van de redacteur, 2026-12-03 (nul of meer versies; één gebruik per afnemer)'
+  andere_termen: 'GIV: Voorzieninggebruik, over één versie (bewuste afwijking, zie [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). PvE: gebruikte pakketten. AMEFF-export: *is afnemer van*, afgeleid uit het gebruik. GIV: ook `beheerder`, niet overgenomen (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../todo.md)) (besluit van de redacteur, 2026-12-03)'
   attributen:
   - id: gebruiksstatus
     naam: Gebruiksstatus
@@ -90,13 +90,13 @@ begrippen:
     bron: besluiten van de redacteur, 2026-12-02 ([API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api); naam); besluit van de redacteur, 2026-12-03 (gegeven)
     andere_termen: 'PvE 44: externe bron, CMDB'
     afgeleid: uit de toepassing die het gebruik via de API levert; wordt een relatie als een toepassing een eigen object wordt ([todo](../todo.md), *Autorisatie van een toepassing*).
-  - id: mutatiedatum
-    naam: Mutatiedatum
-    definitie: Datum van de laatste wijziging.
-    afgeleid: uit de laatste wijziging.
-    type: datum
-    kardinaliteit: '1'
-    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api)'
+  - id: eigen-gebruik
+    naam: Eigen gebruik
+    definitie: Of de samenwerking die het gebruik voor haar deelnemers registreert, het softwarepakket, de dienst of de koppeling ook zelf gebruikt.
+    regel: Precies één bij een gebruik met *registreert voor deelnemer*.
+    type: ja/nee
+    kardinaliteit: 0..1
+    bron: '[#105](../bronduidingen/issues/105.md) r5; [Gebruik 39](gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten); besluit van de redacteur, 2026-12-03'
 - id: gebruiksstatus
   naam: Gebruiksstatus
   soort: waardenlijst
@@ -115,8 +115,8 @@ begrippen:
 - id: registreert-voor-deelnemer
   naam: Registreert voor deelnemer
   soort: relatie
-  definitie: Een samenwerking registreert gebruik voor de gemeenten die deelnemer van haar zijn.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), *registreert voor deelnemer*; PvE 39 (geciteerd in [#57](../bronduidingen/issues/57.md))'
+  definitie: 'Een samenwerking registreert een gebruik voor de gemeenten die deelnemer van haar zijn: een relatie van het gebruik met elke gekozen deelnemer, nul of meer per gebruik. Beëindigt een deelnemer haar deelname, dan vervalt haar relatie ([Gebruik 39](gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten)); of de samenwerking het zelf gebruikt, zegt Eigen gebruik.'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), *registreert voor deelnemer*; PvE 39 (geciteerd in [#57](../bronduidingen/issues/57.md)); besluit van de redacteur, 2026-12-03 (per deelnemer)'
   andere_termen: '[#57](../bronduidingen/issues/57.md) r3: deelneming'
 - id: bevestigingsstatus
   naam: Bevestigingsstatus
@@ -130,13 +130,13 @@ begrippen:
   soort: relatie
   definitie: De referentieconcepten waarvoor de afnemer het softwarepakket gebruikt, minstens één per gebruik (1..*); naast *geschikt voor*, de opgave van de aanbieder.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), Gebruik; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"; besluit van de redacteur, 2026-12-02 ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
-  andere_termen: 'Huidige export: *wordt gebruikt voor*'
+  andere_termen: 'Huidige export en AMEFF-export: *wordt gebruikt voor*'
 - id: hostingoptie
   naam: Hostingoptie
   soort: relatie
   definitie: Precies één cloud dienstverleningsmodel, uit die van de software; bij IaaS, PaaS of SaaS ook de hostingdienst (zie Hosting).
   bron: '[PvE 15](../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), *wordt afgenomen als*; besluit van de redacteur, 2026-12-02 ([Aanbod 15](aanbod.md#15-waar-een-gebruikt-pakket-draait))'
-  andere_termen: 'AMEFF-variant: *wordt afgenomen als*'
+  andere_termen: 'AMEFF-export: *wordt afgenomen als*'
 - id: overeenkomst
   naam: Overeenkomst
   soort: entiteit

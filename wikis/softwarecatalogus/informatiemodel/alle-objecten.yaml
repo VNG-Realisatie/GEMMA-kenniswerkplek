@@ -1,10 +1,10 @@
 attributen:
 - id: object-id
   naam: Object ID
-  definitie: 'Stabiele sleutel van een object. Bij een GEMMA-object (referentieconcept, standaard, standaardversie, cloud dienstverleningsmodel, buitengemeentelijke voorziening) een GUID die de GEMMA beheert: de sleutel voor de relatie van een softwarepakket met een referentieconcept over releases heen, voor de link naar GEMMA Online en voor deeplinks. Bij een object van de catalogus een sleutel die de catalogus toekent en die bij roundtrippen gelijk blijft.'
+  definitie: 'Stabiele sleutel van een object. Bij een GEMMA-object (referentieconcept, standaard, standaardversie, cloud dienstverleningsmodel, buitengemeentelijke voorziening) een GUID die de GEMMA beheert: de sleutel voor de relatie van een softwarepakket met een referentieconcept over releases heen, voor de link naar GEMMA Online en voor deeplinks. Bij een object van de catalogus een sleutel die de catalogus toekent en die bij roundtrippen gelijk blijft. Ook een relatie heeft een Object ID als de catalogus haar als eigen object uitwisselt: in de AMEFF-export, zoals *gebruikt voor* en *geschikt voor*, en in de spreadsheet ([Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet)).'
   type: tekst
   kardinaliteit: '1'
-  bron: '[#148](../bronduidingen/issues/148.md); [#69](../bronduidingen/issues/69.md) r8; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 73; besluit van de redacteur, 2026-12-02 (roundtrippen, [Referentiearchitectuur 72](referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand))'
+  bron: '[#148](../bronduidingen/issues/148.md); [#69](../bronduidingen/issues/69.md) r8; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 73; besluit van de redacteur, 2026-12-02 (roundtrippen, [Referentiearchitectuur 72](referentiearchitectuur.md#72-pakketoverzicht-exporteren-als-ameff-bestand)); besluit van de redacteur, 2026-12-03 (relaties)'
   andere_termen: Niet te verwarren met het ArchiMate-ID (*identifier* in AMEFF), dat Archi genereert ([#148](../bronduidingen/issues/148.md))
 - id: onvolledig
   naam: Onvolledig
@@ -13,3 +13,11 @@ attributen:
   type: ja/nee
   kardinaliteit: '1'
   bron: besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api)); besluit van de redacteur, 2026-12-03 (gegeven)
+- id: mutatiedatum
+  naam: Mutatiedatum
+  definitie: Datum van de laatste wijziging van het object in de catalogus; met haar haalt een bronsysteem de wijzigingen op ([API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api)).
+  afgeleid: uit de laatste wijziging.
+  type: datum
+  kardinaliteit: '1'
+  bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api); [Aanbod 20](aanbod.md#20-statistieken); besluit van de redacteur, 2026-12-03 (alle objecten)'
+  andere_termen: 'GIV: `mutatiedatum`, bij Voorzieninggebruik'

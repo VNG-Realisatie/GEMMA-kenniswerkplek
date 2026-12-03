@@ -180,8 +180,8 @@ begrippen:
 - id: overnamestatus
   naam: Overnamestatus
   soort: waardenlijst
-  definitie: Niet overgenomen of overgenomen. Niet overgenomen is software of een koppeling die een gebruik-beheerder namens een aanbieder opvoerde en die de aanbieder nog niet heeft overgenomen.
-  bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
+  definitie: 'Niet overgenomen, overgenomen of geweigerd. Niet overgenomen is software of een koppeling die een gebruik-beheerder namens een aanbieder opvoerde en die de aanbieder nog niet heeft overgenomen; geweigerd is wat de aanbieder weigerde, en dat de functioneel beheerder afhandelt ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), [9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)).'
+  bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam); besluit van de redacteur, 2026-12-03 (geweigerd)
   andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. Archi-model: ontbreekt'
   beheer: vast
 - id: licentie
@@ -233,7 +233,12 @@ begrippen:
   soort: relatie
   definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per softwarepakket.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../bronduidingen/issues/4.md) r5'
-  andere_termen: 'PvE 2: classificeren'
+  andere_termen: 'PvE 2: classificeren. AMEFF-export: *is geschikt voor*'
+- id: beheerd-of-geraadpleegd
+  naam: Beheerd of geraadpleegd
+  soort: relatie
+  definitie: De bedrijfsobjecten die een applicatie beheert of raadpleegt; de opgave van de aanbieder, nul of meer per softwarepakket.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), *wordt beheerd of geraadpleegd*; [Aanbod 21](aanbod.md#21-pakketten-vergelijken); besluit van de redacteur, 2026-12-03'
 - id: dienst
   naam: Dienst
   soort: entiteit
@@ -377,7 +382,7 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, en kan *gerealiseerd zijn met intermediair*.'
+  definitie: 'Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'GIV: subtype van Voorziening. PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   attributen:
@@ -430,13 +435,6 @@ begrippen:
     waardenlijst: overnamestatus
     kardinaliteit: '1'
     bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
-  - id: mutatiedatum
-    naam: Mutatiedatum
-    definitie: Datum van de laatste wijziging.
-    afgeleid: uit de laatste wijziging.
-    type: datum
-    kardinaliteit: '1'
-    bron: '[API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api)'
 - id: koppelingtype
   naam: Koppelingtype
   soort: waardenlijst
@@ -466,6 +464,11 @@ begrippen:
   soort: relatie
   definitie: Software waarlangs een koppeling loopt, met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*'
+- id: gegevensuitwisseling-van
+  naam: Gegevensuitwisseling van
+  soort: relatie
+  definitie: De bedrijfsobjecten die een koppeling uitwisselt, nul of meer per koppeling; met de richting en het protocol de gegevenskenmerken van een informatiestroom ([Gebruik 45](gebruik.md#45-koppelingendiagram)).
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), *gegevensuitwisseling van*; [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03'
 - id: implementeert-standaardversie
   naam: Implementeert (standaardversie)
   soort: relatie

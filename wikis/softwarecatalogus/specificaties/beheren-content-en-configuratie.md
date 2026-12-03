@@ -78,7 +78,7 @@ Geen.
 |---|---|
 | PvE 23 | "Als functioneel beheerder wil ik toelichtende teksten en foutmeldingen kunnen maken en wijzigen, zodat formulieren en andere functionaliteiten zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder maakt en wijzigt toelichtende teksten en foutmeldingen bij formulieren en andere functies, zonder ontwikkelaar. In de nieuwe catalogus zijn de formulieren de wizards voor applicatie, koppeling en dienst, het aanmeldformulier van organisaties en het gebruikersbeheer. Alle meldingen staan in de catalogus, zijn onderling consistent en door de functioneel beheerder te wijzigen; een melding zegt wat er misging en waarom, de controles volgen het informatiemodel. Hij beheert ook de waardenlijsten die niet uit de GEMMA komen. De uitleg bij GEMMA-concepten komt uit de GEMMA en is geen tekst van de functioneel beheerder. |
-| Informatiemodel | Geen object. De wizards in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#overige-inhoud) bepalen de stappen en velden waarbij teksten staan; de eis *Beheren toelichtingen en meldingen* wordt gerealiseerd door *Beheren configuratie*. De waardenlijsten en hun beginwaarden staan in het model; welke uit de GEMMA komen, legt het model nog vast ([informatiemodel](informatiemodel.md#waardenlijsten)). |
+| Informatiemodel | Geen object. De wizards in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#overige-inhoud) bepalen de stappen en velden waarbij teksten staan; de eis *Beheren toelichtingen en meldingen* wordt gerealiseerd door *Beheren configuratie*. De waardenlijsten, hun beginwaarden en hun beheer staan in het [informatiemodel](informatiemodel.md#waardenlijsten). |
 | Type | Functioneel — beheer (configuratie); niet-functioneel — bruikbaarheid |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -94,7 +94,7 @@ Geen.
 - Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
 - De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
 - Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
-- De functioneel beheerder beheert in de catalogus elke waardenlijst die niet uit de GEMMA komt, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); het Archi-model legt de beginwaarden vast ([informatiemodel](informatiemodel.md#waardenlijsten)). Een waardenlijst uit de GEMMA, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
+- De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)), uitgaande van de beginwaarden in het [informatiemodel](informatiemodel.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
 - De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
 
 **Conflicten**
@@ -144,7 +144,7 @@ Geen.
 |---|---|
 | PvE 25 | "Als functioneel beheerder wil ik filteropties in overzichten kunnen toevoegen, aanpassen, of verwijderen, evenals de volgorde hiervan kunnen bepalen, zodat ik de gebruikerservaring kan verbeteren." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder voegt filteropties in overzichten toe, past ze aan, verwijdert ze en bepaalt hun volgorde. Een filteroptie filtert op een eigenschap of relatie van een object uit het informatiemodel, met de waarden uit de waardenlijst; welke filters een overzicht minstens heeft, bepalen de eisen van dat overzicht. Hij stelt de filters per overzicht in, met label en toelichting; een voorgeschreven filter kan hij niet verwijderen. |
-| Informatiemodel | De eigenschappen, relaties en waardenlijsten van de objecten in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md); de eis *Beheren filters* wordt gerealiseerd door *Beheren configuratie*. |
+| Informatiemodel | De attributen, relaties en waardenlijsten van het [informatiemodel](informatiemodel.md); de eis *Beheren filters* wordt gerealiseerd door *Beheren configuratie*. |
 | Type | Functioneel — beheer (configuratie) |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -155,7 +155,7 @@ Geen.
 
 - De functioneel beheerder kan filteropties in overzichten toevoegen, aanpassen en verwijderen, en hun volgorde bepalen ([PvE 25](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: het Archi-model is leidend voor gegevens en waardenlijsten; [#27](../bronduidingen/issues/27.md), Inzichten)*.
+- Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [informatiemodel](informatiemodel.md); [#27](../bronduidingen/issues/27.md), Inzichten)*.
 - De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-pakketoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../bronduidingen/issues/27.md), Inzichten)*.
 - Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *geregistreerd door* alleen voor gebruikers van afnemers en de functioneel beheerder ([Aanbod 9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
 
@@ -215,7 +215,7 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 |---|---|
 | PvE 27 | "Als functioneel-beheerder wil ik een zoekmachine die zoekt over de door mij aangegeven velden en waarin ik invloed kan uitoefenen op de zoekresultaten door deze te waarderen, zodat ik de zoekervaring kan afstemmen op de behoeften van de gebruikers." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder bepaalt over welke velden de zoekmachine zoekt en waardeert de zoekresultaten, zodat hij de zoekervaring afstemt op de behoeften van de gebruikers. Waarderen is een gewicht per veld; een object bovenaan zetten kan niet. Het zoeken toont alleen wat de zoekende gebruiker mag zien. Filteren na het zoeken is [25](#25-filteropties-in-overzichten-beheren). |
-| Informatiemodel | De eigenschappen van de objecten in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md); het model kent de applicatieservice *Zoeken configureren*. |
+| Informatiemodel | De attributen van het [informatiemodel](informatiemodel.md); het model kent de applicatieservice *Zoeken configureren*. |
 | Type | Functioneel — beheer (configuratie) |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |

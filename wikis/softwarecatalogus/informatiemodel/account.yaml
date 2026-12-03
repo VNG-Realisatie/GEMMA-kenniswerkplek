@@ -47,6 +47,13 @@ begrippen:
     type: tekst
     kardinaliteit: 0..1
     bron: '[#65](../bronduidingen/issues/65.md) r6; besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+  - id: accountstatus
+    naam: Accountstatus
+    definitie: Status van het account.
+    type: waardenlijst
+    waardenlijst: accountstatus
+    kardinaliteit: '1'
+    bron: '[Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven); besluit van de redacteur, 2026-12-03'
   - id: laatste-inlog
     naam: Laatste inlog
     definitie: 'Moment van de laatste inlog; wie het ziet: [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).'
@@ -85,6 +92,13 @@ begrippen:
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
   andere_termen: 'GIV: Roltypelijst (administrator, beheerder, raadpleger). Document (vervangen): zes rollen, met bezoeker. PvE: ook aanbod-raadpleger (de bezoeker), CISO en IBD-beheerder'
   beheer: vast
+- id: accountstatus
+  naam: Accountstatus
+  soort: waardenlijst
+  beheer: vast
+  definitie: 'Uitgenodigd (het account is aangemaakt, de activatielink is nog niet gebruikt), actief, geblokkeerd (door de functioneel beheerder). Wat bij elke status mag: [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).'
+  bron: '[Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven); besluit van de redacteur, 2026-12-03'
+  andere_termen: 'Archi-model: ontbreekt'
 - id: contactpersoon
   naam: Contactpersoon
   soort: entiteit

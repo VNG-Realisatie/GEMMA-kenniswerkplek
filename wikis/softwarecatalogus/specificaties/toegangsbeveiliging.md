@@ -53,7 +53,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 |---|---|
 | PvE 78 | "Als aanbod- en gebruik-beheerder van een organisatie wil ik mijn collega's toegang kunnen geven tot de softwarecatalogus, opdat ik dit onafhankelijk van VNGR kan beheren" Rol: Aanbod- en gebruik-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | De beheerder van een organisatie (een aanbod-beheerder of gebruik-beheerder) geeft collega's zelf toegang: hij maakt een gebruiker aan, of koppelt een bestaand account aan de eigen organisatie, met een rol. Een nieuwe gebruiker krijgt een uitnodiging, een bestaand account een melding; elk account logt in met twee factoren. De beheerder ziet wanneer gebruikers van de eigen organisatie het laatst inlogden en namens zijn organisatie werkten, en trekt rollen en koppelingen direct in, ook in een lopende sessie, zonder de koppelingen met andere organisaties te raken. Elke wijziging in rechten wordt vastgelegd. De organisatie is zelf verantwoordelijk voor de continuïteit van het beheer. Hier staan ook het intrekken en de logging, die alle eisen van deze functionaliteitgroep raken. |
-| Informatiemodel | Account, Accountkoppeling, Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)). Uitzondering: de gegevens van Account en Contactpersoon en de laatste inlog ontbreken in het model ([informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). De logging van rechten is gedrag, geen gegeven van het informatiemodel (besluit van de redacteur, 2026-12-03). |
+| Informatiemodel | Account met Accountstatus en Laatste inlog, Accountkoppeling met Laatste activiteit, Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). De logging van rechten is gedrag, geen gegeven van het informatiemodel (besluit van de redacteur, 2026-12-03). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging (intrekken, logging) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -80,10 +80,10 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 *Uitnodigen en inloggen*
 
-- Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen.
+- Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen. Tot de activering heeft het account de accountstatus uitgenodigd.
 - Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
 - "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
-- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie ([#65](../bronduidingen/issues/65.md) r6); het Archi-model neemt ze op bij Account en Contactpersoon ([informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)).
+- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie ([#65](../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Account; een contactpersoon heeft geen eigen gegevens ([informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)).
 - Elk account logt in met twee factoren, ook een raadpleger.
 - De twee factoren zijn "Een username, password (iets weten)" en "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
@@ -92,7 +92,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - "Een organisatie is zelf verantwoordelijk voor continuïteit van het beheer, bijvoorbeeld bij vertrek of afwezigheid van een beheerder." ([document §3.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
 - "Langdurige inactiviteit leidt niet automatisch tot het intrekken van rechten." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
 - "De beheerder kan voor gebruikers van de eigen organisatie de laatste inlog zien." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-- Naast de laatste inlog van het account ziet de beheerder wanneer de gebruiker het laatst met de eigen organisatie als actieve organisatie werkte.
+- Naast de laatste inlog van het account ziet de beheerder de laatste activiteit van de accountkoppeling: wanneer de gebruiker het laatst met de eigen organisatie als actieve organisatie werkte.
 - De laatste beheerdersrol van een organisatie kan niet worden ingetrokken. Is er toch geen beheerder meer, dan wijst de functioneel beheerder een nieuwe aan langs de route van [80](#80-het-eerste-beheeraccount).
 - "De organisatie bepaalt zelf of bestaande rechten moeten worden aangepast of ingetrokken." ([document §3.5](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
 
@@ -105,7 +105,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - "Verwijdering van een organisatiekoppeling laat de rechten bij andere organisaties intact." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)) Voorbeeld: "een gebruiker beheert gemeente A, gemeente B en samenwerking C. De beheerder van gemeente A trekt de toegang tot A in. De gebruiker kan daarna nog werken voor B en C, volgens de daar toegekende rechten" ([document §7.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)).
 - Bij het intrekken toont de catalogus waar de gebruiker contactpersoon of aanspreekpunt is. Het laatste aanspreekpunt van een organisatie kan niet worden ingetrokken zonder opvolger.
 - "Het verwijderen van organisatierechten is een andere handeling dan het verwijderen of blokkeren van het gehele account." ([document §7.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
-- De functioneel beheerder blokkeert en verwijdert accounts; een gebruiker kan zijn eigen account verwijderen.
+- De functioneel beheerder blokkeert (accountstatus geblokkeerd) en verwijdert accounts; een gebruiker kan zijn eigen account verwijderen.
 
 *Eigen gegevens*
 
@@ -211,7 +211,7 @@ Geen.
 |---|---|
 | PvE 80 | "Als functioneel beheerder wil ik het eerste (beheer)account aanmaken of fiateren voor een organisatie, opdat de relevante gebruikers de juiste toegangsrechten hebben tot de softwarecatalogus" Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder maakt voor een organisatie het eerste account met een beheerdersrol aan, of fiatteert het: bij een aangemelde organisatie het account van de aanmelder, bij een organisatie die hij zelf opvoert dat van het aanspreekpunt. Hij controleert of het e-mailadres van de aanvrager het domein van de website van de organisatie heeft; een afwijking legt hij vast met een reden, en de controle geeft niet vanzelf beheerdersrechten. Daarna voegt de organisatie zelf collega's toe ([78](#78-collegas-toegang-geven)). |
-| Informatiemodel | Account, Accountkoppeling met Gebruikersrol, Organisatie met Contactgegevens organisatie (website) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). |
+| Informatiemodel | Account, Accountkoppeling met Gebruikersrol, Organisatie met Contactgegevens (website) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -232,7 +232,7 @@ Geen.
 
 - De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling.
 - Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), krijgt het aanspreekpunt dat hij vastlegt het eerste beheeraccount.
-- De aanmelder bevestigt zijn e-mailadres bij het begin van de aanmelding; tot het activeren komt hij bij zijn concept via een beperkt geldige link, zonder account.
+- De aanmelder bevestigt zijn e-mailadres bij het begin van de aanmelding; tot het activeren komt hij bij zijn registratie via een beperkt geldige link, zonder account.
 
 **Conflicten**
 
@@ -248,7 +248,7 @@ Geen.
 |---|---|
 | PvE 81 | "Als functioneel beheerder wil ik dat aanbod, gebruik-beheerder en gebruik-raadpleger altijd gekoppeld zijn aan een organisatie, zodat duidelijk is waar deze gebruiker van is. Een ongekoppelde gebruiker heeft dezelfde toegang als een bezoeker zonder gebruikersaccount." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | Een organisatiegebonden rol bestaat alleen in een accountkoppeling met een organisatie, zodat altijd duidelijk is van welke organisatie een gebruiker is. Een account zonder accountkoppeling, ook na het intrekken van de laatste, heeft dezelfde toegang als een bezoeker zonder account. |
-| Informatiemodel | Account *behoort tot* Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)); de accountkoppeling: zie [79](#79-gebruikersrollen-en-rechten). |
+| Informatiemodel | Account *heeft* Accountkoppeling, die *behoort tot* Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)); zie [79](#79-gebruikersrollen-en-rechten). |
 | Type | Functioneel — autorisatie; niet-functioneel — beveiliging |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |

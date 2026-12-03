@@ -33,9 +33,7 @@ begrippen:
 - id: referentieconcept
   naam: Referentieconcept
   soort: entiteit
-  archi:
-  - id-9ef04e6a8c384c5e944032d4fab51817
-  - id-08d001aa0cc94927b5ce2a0d2628663e
+  archi: id-9ef04e6a8c384c5e944032d4fab51817
   definitie: 'Concept uit een referentiearchitectuur waaraan softwarepakketten worden gekoppeld, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Specialisaties: referentiecomponent, technologiecomponent, bedrijfsobject. De catalogus is voorbereid op meer soorten dan de referentiecomponent.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md)'
   andere_termen: 'GIV: Referentieconcept. PvE 74: GEMMA architectuurconcepten. GIV: ook `status`, niet overgenomen: de catalogus leest alleen de actuele release (besluit van de redacteur, 2026-12-03)'
@@ -102,6 +100,13 @@ begrippen:
   archi: id-8592e61a74634c8cac67815909d186a3
   definitie: Referentieconcept waarvoor systeemsoftware *geschikt* is.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)'
+- id: bedrijfsobject
+  naam: Bedrijfsobject
+  soort: specialisatie
+  archi: id-08d001aa0cc94927b5ce2a0d2628663e
+  definitie: 'Referentieconcept voor een soort gegevens, zoals Zaak, Natuurlijk persoon of AdresseerbaarObject, afgeleid van het GGM; een applicatie beheert of raadpleegt het (*beheerd of geraadpleegd*), een koppeling wisselt het uit (*gegevensuitwisseling van*). Open: komt de lijst uit de GEMMA-release of uit het GGM ([todo](../todo.md))?'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), Bedrijfsobject (afgeleid van GGM); besluit van de redacteur, 2026-12-03'
+  andere_termen: 'Archi-model: Bedrijfsobject (afgeleid van GGM)'
 - id: applicatieservice
   naam: Applicatieservice
   soort: waardenlijst
@@ -141,7 +146,7 @@ begrippen:
   archi:
   - id-87a1095a49534dca88494de5c825ea98
   - id-4c9adc668f714a8ebb10567f66ffa5ef
-  definitie: Standaard uit de GEMMA, met versies die elk een eigen status hebben. Software ondersteunt een standaardversie (Compliancy); verplicht of aanbevolen is een eigenschap van de koppeling tussen referentiecomponent en standaard.
+  definitie: Standaard uit de GEMMA, met versies die elk een eigen status hebben. Software ondersteunt een standaardversie (Compliancy); verplicht of aanbevolen is een eigenschap van de relatie tussen referentiecomponent en standaard (*Standaard van referentiecomponent*).
   bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Standaardversie'
   andere_termen: 'PvE 1, 4: standaarden. GIV: ook beheerorganisatie, standaardtype, grondslag, modelverwijzing, compliancy-instrument en de statusgegevens van Forum Standaardisatie, niet overgenomen: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03)'
   attributen:
@@ -178,6 +183,26 @@ begrippen:
     waardenlijst: status-standaardversie
     kardinaliteit: '1'
     bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03 (waardenlijst)'
+- id: standaard-van-referentiecomponent
+  naam: Standaard van referentiecomponent
+  soort: relatie
+  definitie: Een referentiecomponent vraagt een standaard, verplicht of aanbevolen; dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn. Uit de GEMMA.
+  bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03'
+  andere_termen: 'Archi-model: ontbreekt ([todo](../todo.md))'
+  attributen:
+  - id: verbindingsrol
+    naam: Verbindingsrol
+    definitie: Of de standaard bij de referentiecomponent verplicht of aanbevolen is.
+    type: waardenlijst
+    waardenlijst: verbindingsrol
+    kardinaliteit: '1'
+    bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (`Verbindingsrol`); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden), [4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
+- id: verbindingsrol
+  naam: Verbindingsrol
+  soort: waardenlijst
+  beheer: GEMMA
+  definitie: Verplicht, aanbevolen.
+  bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (`Verbindingsrol`)'
 - id: status-standaardversie
   naam: Status standaardversie
   soort: waardenlijst
