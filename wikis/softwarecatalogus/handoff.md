@@ -10,14 +10,13 @@ Overdracht (2026-12-03, beslisronde over de omzettingstabellen gedaan). Wordt bi
 - Ongewijzigd open: de overige vragen aan de product owner in [todo.md](todo.md), de steekproef uit het eerste plan, en *wat een grote view is* in [#160](bronduidingen/issues/160.md).
 
 - De [omzettingstabellen](specificaties/data-migratie-omzetting.md) voor Data-migratie zijn beslist: volgt een keuze van de SQL-scripts het model en de eisen, dan geldt zij; anders besliste de redacteur. Open: V4 (notificaties, vraag aan de product owner) en V18 (na te gaan in de exportdatabase). Waar de scripts afwijken: todo *SQL-scripts aanvullen*. De status *historisch* van de SQL-bron is een voorstel.
-- Gevolg voor het model, nog niet verwerkt: de beginlijsten van Samenwerkingtype en Protocol krijgen de huidige waarden erbij (V2, V20), en de definitie van Protocol zegt nog dat elke huidige waarde een tegenhanger heeft; bij een extern pakket komt *geschikt voor* van de afnemer, niet van de aanbieder (V13).
+- Het model is aangepast aan de omzetting: Samenwerkingtype en Protocol nemen de huidige waarden op, en *geschikt voor* van een nog niet overgenomen extern pakket is de opgave van de afnemer (V2, V13, V20).
 
 ## Volgende klus
 
-1. De redacteur: beslissen of het model de gevolgen van V2, V13 en V20 overneemt (definities van Samenwerkingtype, Protocol en *geschikt voor*).
-2. De redacteur: de vragen aan de product owner voorleggen, nu met *Notificaties*.
-3. Daarna de stand vaststellen bij de gunning ([todo](todo.md)).
+1. De redacteur: de vragen aan de product owner voorleggen, met *Notificaties* (V4).
+2. Daarna de stand vaststellen bij de gunning ([todo](todo.md)).
 
 ## Modeladvies
 
-De modelaanpassing is middel (nauwkeurig vastleggen, `informatiemodel/*.yaml` en `tools/informatiemodel.py render`); kan in dezelfde Sessie. Nieuwe Sessie alleen bij een volle context, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; verwerk de gevolgen van V2, V13 en V20 in het informatiemodel na besluit van de redacteur."
+Geen nieuwe Sessie nodig; de volgende stappen zijn gesprekken met de product owner.

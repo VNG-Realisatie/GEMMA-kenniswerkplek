@@ -153,7 +153,7 @@ begrippen:
   naam: Samenwerkingtype
   soort: waardenlijst
   archi: id-3636bf7f0d7548e39787e207017c104c
-  definitie: 'Alleen bij een Samenwerking: belastingsamenwerking, ICT-samenwerking (zoals Dimpact), omgevingsdienst; een beginlijst, die de functioneel beheerder aanvult.'
+  definitie: 'Alleen bij een Samenwerking: belastingsamenwerking, ICT-samenwerking (zoals Dimpact), omgevingsdienst; een beginlijst, die de functioneel beheerder aanvult. De migratie voegt de huidige typen toe die er niet in staan ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [omzetting](data-migratie-omzetting.md#waarden-samenwerkingstype)).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
   beheer: functioneel beheerder
 - id: sector

@@ -231,7 +231,7 @@ begrippen:
 - id: geschikt-voor
   naam: Geschikt voor
   soort: relatie
-  definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per softwarepakket.
+  definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per softwarepakket; bij een door een gemeente of samenwerking opgevoerd pakket dat de aanbieder nog niet overnam, de opgave van die afnemer, tot de aanbieder het overneemt ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../bronduidingen/issues/4.md) r5'
   andere_termen: 'PvE 2: classificeren. AMEFF-export: *is geschikt voor*'
 - id: beheerd-of-geraadpleegd
@@ -455,7 +455,7 @@ begrippen:
   naam: Protocol
   soort: waardenlijst
   archi: id-de97b06de2cb470182c5b052763ee366
-  definitie: File-transfer, API, webservice, message queue, databasekoppeling; zo heeft elk transportprotocol van de huidige export een tegenhanger. De omzetting staat bij de migratie.
+  definitie: File-transfer, API, webservice, message queue, databasekoppeling; de migratie voegt de transportprotocollen van de huidige export toe die er niet in staan ([omzetting](data-migratie-omzetting.md#waarden-transportprotocol)).
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
   andere_termen: 'Huidige export: transportprotocol'
   beheer: functioneel beheerder
