@@ -196,7 +196,7 @@ begrippen:
   soort: relatie
   definitie: 'Relaties tussen organisaties: een gemeente is deelnemer van een samenwerking, een organisatie is lid van een community (een community heeft leden). Niet te verwarren met de *organisatierol* (aanbieder, afnemer).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-03 (lid en leden bij een community)'
-  andere_termen: 'Archi-model: *is onderdeel van* ([todo](../todo.md)). AMEFF-export: *heeft deelnemers*, *is lid van*. GIV: *onderdeel zijn van*, samenwerken op het gebied van software. Document (vervangen): deelnemende gemeenten als aanvullende vraag'
+  andere_termen: 'AMEFF-export: *heeft deelnemers*, *is lid van*. GIV: *onderdeel zijn van*, samenwerken op het gebied van software. Document (vervangen): deelnemende gemeenten als aanvullende vraag'
 - id: geregistreerd-door
   naam: Geregistreerd door
   soort: relatie
