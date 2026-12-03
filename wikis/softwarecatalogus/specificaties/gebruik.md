@@ -476,7 +476,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 42 | "Als gebruik-raadpleger wil ik statistieken kunnen zien over mijn pakketoverzicht en hoe dit zich verhoudt tot andere gemeenten, zodat ik mijn informatievoorziening kan verbeteren. Suggesties voor statistieken zijn: aantal pakketten met einde ondersteuning, pakketoverzichten die op het mijne lijken, voortgang van de cloudtransitie, aantal sterren, etc." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruiker van een gemeente of samenwerking ziet statistieken over het applicatieoverzicht van zijn organisatie en hoe het zich verhoudt tot andere gemeenten: onder meer het aantal gebruikte versies met einde ondersteuning, koppelingen met maatwerk tegenover standaarden, het aantal applicaties, diensten en koppelingen, en hosting in de VS tegenover Europa. Statistieken over de hele catalogus en voor aanbieders staan bij [Aanbod 20](aanbod.md#20-statistieken). |
+| Omschrijving | Een gebruiker van een gemeente of samenwerking ziet statistieken over het applicatieoverzicht van zijn organisatie en hoe het zich verhoudt tot andere gemeenten: onder meer het aantal gebruikte versies met einde ondersteuning en met de status teruggetrokken, koppelingen met maatwerk tegenover standaarden, het aantal applicaties, diensten en koppelingen, en hosting in de VS tegenover Europa. Statistieken over de hele catalogus en voor aanbieders staan bij [Aanbod 20](aanbod.md#20-statistieken). |
 | Informatiemodel | Gebruik met Softwareversie en haar status; Koppeling met Standaardversie; Software met Hostinglocatie en Cloud dienstverleningsmodel ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik); [aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
@@ -494,6 +494,7 @@ Geen.
 - Andere statistieken voor gemeenten en samenwerkingen, en die voor aanbieders: zie [Aanbod 20](aanbod.md#20-statistieken).
 - Per statistiek toont de catalogus de eigen waarde naast het landelijk gemiddelde en naast het gemiddelde van de vergelijkbare gemeenten ([33](#33-gluren-bij-de-buren)); de applicatieoverzichten die op het eigen lijken, zijn die van de vergelijkbare gemeenten.
 - Een gebruik zonder versie telt niet mee bij einde ondersteuning; de statistiek toont daarnaast het aantal gebruiken zonder versie.
+- Naast einde ondersteuning toont de statistiek apart het aantal gebruiken met een teruggetrokken versie, en van een teruggetrokken applicatie ook zonder versie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)). Argument: de aanbieder levert en ondersteunt die applicatie niet meer, en dat is voor een gemeente minstens zo'n groot risico als einde ondersteuning.
 
 **Conflicten**
 
