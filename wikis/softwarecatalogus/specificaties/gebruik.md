@@ -395,8 +395,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 40 | "Als gebruik-beheerder wil ik koppelingen kunnen registreren tussen applicaties en/of buitengemeentelijke voorzieningen, zodat ik kan zien over welke koppelingen data wordt gedeeld en de kennis over bestaande koppelingen kan worden gedeeld. Let op! Op dit moment worden koppelingen geregistreerd tussen pakketversie, registreren op versies geeft veel beheer en weinig extra inzicht" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder registreert koppelingen tussen pakketten, of tussen een pakket en een buitengemeentelijke voorziening uit de GEMMA, niet tussen versies. Per koppeling legt hij vast in welke richting gegevens gaan, met welk protocol, via welke intermediair en welke gegevens (bedrijfsobjecten). Een koppeling is één object dat meer afnemers gebruiken, zodat de kennis erover wordt gedeeld. |
-| Informatiemodel | Koppeling (intern, extern) met Richting gegevensuitwisseling, Protocol, status, *gerealiseerd met intermediair* Software, Bedrijfsobject als *gegevensuitwisseling van*; Buitengemeentelijke voorziening; Gebruik *van* een Koppeling; Aanbieder of Afnemer *is eigenaar van* Koppeling, *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)). Een koppeling tussen softwarepakketten is een *bewuste afwijking van het GIV* ([GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
+| Omschrijving | Een gebruik-beheerder registreert koppelingen tussen pakketten, of tussen een pakket en een buitengemeentelijke voorziening uit de GEMMA, niet tussen versies. Per koppeling legt hij vast in welke richting gegevens gaan, met welk protocol, via welke intermediair en welke gegevens (bedrijfsobjecten). Een koppeling is één object dat meer afnemers gebruiken, zodat de kennis erover wordt gedeeld. Een aanbieder registreert zo de koppelingen die zij aanbiedt, ook met pakketten van andere aanbieders; die aanbieders kunnen zo'n koppeling afwijzen. |
+| Informatiemodel | Koppeling (intern, extern) met Richting gegevensuitwisseling, Protocol, status, *gerealiseerd met intermediair* Software, Bedrijfsobject als *gegevensuitwisseling van*; Buitengemeentelijke voorziening; Gebruik *van* een Koppeling; Aanbieder of Afnemer *is eigenaar van* Koppeling, *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)); Koppeling met Afgewezen ([informatiemodel](informatiemodel.md#aanbod)). Een koppeling tussen softwarepakketten is een *bewuste afwijking van het GIV* ([GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -417,9 +417,18 @@ Geen.
 
 *Eigenaar*
 
-- Koppelingen gaan zoals pakketten: een aanbieder registreert de koppelingen die hij aanbiedt, en is er eigenaar van.
+- Koppelingen gaan zoals pakketten: een aanbod-beheerder registreert de koppelingen die zijn organisatie aanbiedt, en zij is er eigenaar van.
+- Hij registreert koppelingen tussen eigen pakketten, tussen een eigen pakket en een pakket van een andere aanbieder, en tussen een eigen pakket en een buitengemeentelijke voorziening.
+- Een koppeling tussen pakketten van andere aanbieders registreert hij alleen als zij is gerealiseerd met een intermediair van zijn organisatie.
 - Staat een koppeling van een aanbieder nog niet in de catalogus, dan kan de gebruik-beheerder haar registreren namens die aanbieder, zoals een pakket ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)).
 - Heeft de afnemer de koppeling zelf gerealiseerd, dan is de afnemer de eigenaar.
+
+*Een koppeling met het pakket van een andere aanbieder*
+
+- Registreert een aanbieder een koppeling met een pakket van een andere aanbieder, dan krijgt de aanbod-beheerder van die andere aanbieder een signaal in zijn werkvoorraad.
+- Hij kan de koppeling afwijzen; tot dan is zij te zien en te gebruiken zoals elke koppeling.
+- Een afgewezen koppeling gaat naar de functioneel beheerder, die haar afhandelt, zoals een geweigerd pakket ([Aanbod 9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)).
+- Registreert iemand een koppeling tussen pakketten, of tussen een pakket en een buitengemeentelijke voorziening, waartussen al een koppeling bestaat, dan toont de catalogus de bestaande koppelingen en kan hij in plaats daarvan het gebruik van een bestaande registreren.
 
 **Conflicten**
 

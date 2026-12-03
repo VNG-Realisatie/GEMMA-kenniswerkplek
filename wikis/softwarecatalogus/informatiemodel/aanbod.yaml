@@ -376,7 +376,7 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
+  definitie: 'Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, of zij is afgewezen, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'GIV: subtype van Voorziening. PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   attributen:
@@ -429,6 +429,12 @@ begrippen:
     waardenlijst: overnamestatus
     kardinaliteit: '1'
     bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
+  - id: afgewezen
+    naam: Afgewezen
+    definitie: 'Of de koppeling is afgewezen door de aanbieder van een gekoppeld softwarepakket die niet de eigenaar van de koppeling is. Voorbeeld: aanbieder A registreert een koppeling tussen haar softwarepakket A en softwarepakket B van aanbieder B; aanbieder A is eigenaar van de koppeling, en aanbieder B wijst haar af. Wat er daarna gebeurt, staat in [Gebruik 40](gebruik.md#40-koppelingen-registreren).'
+    type: ja/nee
+    kardinaliteit: '1'
+    bron: besluit van de redacteur, 2026-12-03 ([Gebruik 40](gebruik.md#40-koppelingen-registreren))
 - id: koppelingtype
   naam: Koppelingtype
   soort: waardenlijst

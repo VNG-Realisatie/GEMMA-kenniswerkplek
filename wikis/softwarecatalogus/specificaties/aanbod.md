@@ -452,7 +452,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 12 | "Als aanbod-raadpleger wil ik kunnen zoeken en filteren op aangeboden diensten, zodat ik dienstverleners kan selecteren die passen bij mijn wensen" Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
-| Omschrijving | Elke bezoeker zoekt en filtert op aangeboden diensten, zodat hij dienstverleners kan kiezen die passen bij zijn wensen. Een dienst heeft een diensttype en wordt aangeboden voor een pakket of een koppeling, ook door een andere aanbieder dan die van het pakket ([16](#16-diensten-bij-een-pakket)). |
+| Omschrijving | Elke bezoeker zoekt en filtert op aangeboden diensten, zodat hij dienstverleners kan kiezen die passen bij zijn wensen. Een dienst heeft een diensttype en wordt aangeboden voor een pakket of een koppeling, ook door een andere organisatie dan de eigenaar van het pakket of de koppeling ([16](#16-diensten-bij-een-pakket)). |
 | Informatiemodel | Dienst met Diensttype, *aangeboden voor* Software of Koppeling; Aanbieder *is eigenaar van* Dienst ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
@@ -603,7 +603,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 16 | "Als aanbod-beheerder wil ik voor een pakket, van mezelf of een andere aanbieder, kunnen vastleggen welke diensten ik bied voor dit pakket, zodat aan gebruikers per pakket een overzicht kan worden getoond van beschikbare diensten en dienstverleners" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder legt voor een pakket, van zijn eigen organisatie of van een andere aanbieder, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, een prijsmodel en een contactpersoon. Bij elk pakket ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
+| Omschrijving | Een aanbod-beheerder legt voor een pakket of een koppeling, van zijn eigen organisatie of van een andere, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, een prijsmodel en een contactpersoon. Bij elk pakket en elke koppeling ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
 | Informatiemodel | Dienst met Diensttype en Contactpersoon, *aangeboden voor* Software of Koppeling; Aanbieder *is eigenaar van* Dienst ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Wens |
@@ -614,8 +614,9 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan voor een pakket, van zijn eigen organisatie of van een andere aanbieder, vastleggen welke diensten hij ervoor biedt ([PvE 16](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een pakket toont de catalogus een overzicht van de beschikbare diensten en dienstverleners ([PvE 16](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een dienst wordt aangeboden voor een pakket of een koppeling; de aanbieder van de dienst is er eigenaar van, los van de eigenaar van het pakket ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
+- Zo legt hij ook diensten vast voor een koppeling: van zijn eigen organisatie, van een andere aanbieder of van een afnemer die haar zelf realiseerde.
+- Bij een pakket toont de catalogus een overzicht van de beschikbare diensten en dienstverleners ([PvE 16](../bronduidingen/documenten/pve-bijlage-1-2.md)); bij een koppeling ook.
+- Een dienst wordt aangeboden voor een pakket of een koppeling; de aanbieder van de dienst is er eigenaar van, los van de eigenaar van het pakket of de koppeling ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../bronduidingen/issues/36.md) r3, r8).
 - Een dienst heeft een contactpersoon ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - Een dienst heeft een omschrijving en een prijsmodel.

@@ -233,7 +233,7 @@ Andere termen: Archi-model tot 2026-12-03: Verklaring, "Eenzijdige formele meded
 
 ### Koppeling
 
-*Entiteit.* Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).
+*Entiteit.* Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, of zij is afgewezen, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).
 
 Bron: [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))
 
@@ -242,6 +242,7 @@ Andere termen: GIV: subtype van Voorziening. PvE 40: koppelingen tussen applicat
 | Attribuut | Definitie en regels | Type en kardinaliteit | Bron |
 |---|---|---|---|
 | Aanbodstatus | Status volgens de eigenaar. | waardenlijst Aanbodstatus, 1 | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren) |
+| Afgewezen | Of de koppeling is afgewezen door de aanbieder van een gekoppeld softwarepakket die niet de eigenaar van de koppeling is. Voorbeeld: aanbieder A registreert een koppeling tussen haar softwarepakket A en softwarepakket B van aanbieder B; aanbieder A is eigenaar van de koppeling, en aanbieder B wijst haar af. Wat er daarna gebeurt, staat in [Gebruik 40](gebruik.md#40-koppelingen-registreren). | ja/nee, 1 | besluit van de redacteur, 2026-12-03 ([Gebruik 40](gebruik.md#40-koppelingen-registreren)) |
 | Datum aanbodstatus | Datum waarop de status inging. | datum, 0..1 | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (kardinaliteit) |
 | Koppelingtype | Intern of extern. Afgeleid: uit wat de koppeling verbindt: twee softwarepakketten, of een softwarepakket en een buitengemeentelijke voorziening. *Andere termen:* GIV: `typeKoppeling` (API, bestandsoverdracht) | waardenlijst Koppelingtype, 1 | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren) |
 | Overnamestatus | Of de aanbieder de door een ander opgevoerde koppeling heeft overgenomen. | waardenlijst Overnamestatus, 1 | PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam) |
