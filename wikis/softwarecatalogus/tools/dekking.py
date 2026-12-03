@@ -178,10 +178,14 @@ def controleer_issues(wiki: Path, datum: str, res: Resultaat) -> dict[int, dict]
 
 
 def controleer_bronnen(wiki: Path, res: Resultaat) -> None:
-    """Controle 2: een bronduiding per document en per model in `bronnen/`."""
+    """Controle 2: een bronduiding per document en per model in `bronnen/`, behalve bij een opgevolgde versie: een map
+    die een nieuwere versie in het veld `vorige` van haar manifest noemt (de bronduiding ging over naar de nieuwe map)."""
     for soort in ("documenten", "modellen"):
-        for map_ in sorted((wiki / "bronnen" / soort).iterdir()):
-            if map_.is_dir() and not (wiki / "bronduidingen" / soort / f"{map_.name}.md").is_file():
+        mappen = [m for m in sorted((wiki / "bronnen" / soort).iterdir()) if m.is_dir()]
+        opgevolgd = {json.loads((m / "manifest.json").read_text(encoding="utf-8")).get("vorige")
+                     for m in mappen if (m / "manifest.json").is_file()}
+        for map_ in mappen:
+            if map_.name not in opgevolgd and not (wiki / "bronduidingen" / soort / f"{map_.name}.md").is_file():
                 res.fout(f"bronnen/{soort}/{map_.name}: geen bronduiding in bronduidingen/{soort}/")
     # Het GEMMA-model en het GIV staan in de gedeelde bronnen; hun bronduiding hoort bij `bronnen:` en heeft geen map.
     if not (wiki / "bronduidingen/documenten/pve-bijlage-1-2.md").is_file():

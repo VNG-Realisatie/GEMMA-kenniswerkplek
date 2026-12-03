@@ -109,6 +109,15 @@ def test_document_zonder_bronduiding(tmp_path):
     assert any("bronnen/documenten/doc-1" in f for f in _run(w).fouten)
 
 
+def test_opgevolgde_versie_heeft_geen_bronduiding_nodig(tmp_path):
+    w = _wiki(tmp_path)
+    (w / "bronnen/modellen/m-2").mkdir()
+    (w / "bronnen/modellen/m-2/manifest.json").write_text(json.dumps({"vorige": "m"}))
+    (w / "bronduidingen/modellen/m.md").rename(w / "bronduidingen/modellen/m-2.md")
+    assert not any("bronnen/modellen" in f for f in _run(w).fouten)
+    (w / "bronnen/modellen/m-2/manifest.json").write_text("{}")
+    assert any("bronnen/modellen/m:" in f for f in _run(w).fouten)
+
 def test_status_toelichting_mag_maar_onbekende_status_niet(tmp_path):
     w = _wiki(tmp_path)
     assert not any("status" in f for f in _run(w).fouten)
