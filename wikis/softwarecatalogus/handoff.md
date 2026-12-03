@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht (2026-12-03, informatiemodel klaar: blok 4 en de eindreview). Wordt bij elke overdracht overschreven.
+Overdracht (2026-12-03, bijlage met omzettingstabellen geschreven). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -9,11 +9,14 @@ Overdracht (2026-12-03, informatiemodel klaar: blok 4 en de eindreview). Wordt b
 - Nog open in het model: de herkomst van de bedrijfsobjecten, het telefoonnummer van een organisatie, de beginwaarden van Prijsmodel en de bevestiging van BIV-niveau (vragen aan de product owner in [todo.md](todo.md)); Programma (wens 28). In het Archi-model nog te doen: *Standaard van referentiecomponent* en de namen in de AMEFF-export (todo, *Archi-model aanpassen*).
 - Ongewijzigd open: de overige vragen aan de product owner in [todo.md](todo.md), de steekproef uit het eerste plan, en *wat een grote view is* in [#160](bronduidingen/issues/160.md).
 
+- De [omzettingstabellen](specificaties/data-migratie-omzetting.md) voor Data-migratie zijn geschreven, met [bronduiding van de SQL-scripts](bronduidingen/documenten/datamigratie-sql.md) (GitHub-commit 5109415; de lokale kloon loopt achter). De status *historisch* van die bron is een voorstel.
+
 ## Volgende klus
 
-1. De redacteur, los daarvan: de vragen aan de product owner voorleggen. De eindreview van [Informatiemodel](specificaties/informatiemodel.md) is akkoord (2026-12-03).
-2. De bijlage met omzettingstabellen voor Data-migratie ([todo.md](todo.md)): omzetting per gegeven en per waarde, en de opvolgers van verouderde GEMMA-concepten; de samenvoegtabel is vervallen, het ontdubbelen staat in [Data-migratie 30](specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren). Daarna de stand vaststellen bij de gunning.
+1. De redacteur: de bijlage nalezen en beslissen over V1–V22 in [Open vragen](specificaties/data-migratie-omzetting.md#open-vragen); eerst V8, V11 en V16, die raken het meest aan gegevensverlies en model.
+2. De redacteur, los daarvan: de vragen aan de product owner voorleggen.
+3. Daarna de stand vaststellen bij de gunning ([todo](todo.md)).
 
 ## Modeladvies
 
-De bijlage met omzettingstabellen is middel (nauwkeurig vastleggen per gegeven en waarde): een sneller model of een gemiddelde redeneerinspanning volstaat. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en todo.md, sectie *Data-migratie: bijlage met omzettingstabellen*; maak de bijlage."
+De beslisronde is hoog (afwegen in samenhang): een sterker model of hogere redeneerinspanning. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en specificaties/data-migratie-omzetting.md; doe de beslisronde over de open vragen V1–V22, te beginnen met V8, V11 en V16."

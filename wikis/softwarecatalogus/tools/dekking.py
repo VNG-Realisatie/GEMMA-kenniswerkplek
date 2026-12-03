@@ -38,7 +38,7 @@ STATUSSEN = {"baseline", "voorgesteld", "vastgesteld"}
 OVERGESLAGEN_ISSUES = set(range(49, 63)) | (set(range(87, 104)) - {93})
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen.
-GEEN_EISEN = {"begrippen", "informatiemodel"}
+GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 KOP_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 EIS_KOP_RE = re.compile(r"^###\s+(\S+)\s+(.+?)\s*$")
