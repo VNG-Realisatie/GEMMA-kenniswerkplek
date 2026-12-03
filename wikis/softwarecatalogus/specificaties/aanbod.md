@@ -621,7 +621,7 @@ Geen.
 - Een dienst heeft een contactpersoon ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - Een dienst heeft een omschrijving en een prijsmodel.
 - De functioneel beheerder beheert de lijst van diensttypen in de catalogus.
-- Het vastleggen van een dienst is onderdeel van de wizard voor het publiceren van een dienst ([#36](../bronduidingen/issues/36.md) r9; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud), wizard dienst).
+- Het vastleggen van een dienst is onderdeel van de wizard voor het publiceren van een dienst ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud), wizard dienst).
 
 **Conflicten**
 

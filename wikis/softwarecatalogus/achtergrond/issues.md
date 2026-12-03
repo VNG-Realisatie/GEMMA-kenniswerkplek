@@ -68,9 +68,9 @@ Specificaties: [Aanbod](../specificaties/aanbod.md).
 | [#14](../bronduidingen/issues/14.md) | 12 | twijfel | Achtergrond, zie hieronder. |
 | [#15](../bronduidingen/issues/15.md) | 12a | goedgekeurd | Criteria in [12a](../specificaties/aanbod.md#12a-exporteren-naar-een-spreadsheet): aanbod en gebruik (r11), alleen eigen gegevens (r6), naam en id (r13), niets wat de gebruiker niet mag zien (r16). |
 | [#16](../bronduidingen/issues/16.md) | 13 | goedgekeurd | Criteria in [12a](../specificaties/aanbod.md#12a-exporteren-naar-een-spreadsheet) en [13](../specificaties/aanbod.md#13-importeren-uit-een-spreadsheet): Excel (r3). |
-| [#38](../bronduidingen/issues/38.md) | 14 | goedgekeurd | Criteria in [14](../specificaties/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie): hostinglocatie en jurisdictie in plaats van de cloudprovider (r13); wizard (r12) in [2](../specificaties/aanbod.md#2-pakketten-registreren-en-classificeren). r9 en r11: zie hieronder. |
+| [#38](../bronduidingen/issues/38.md) | 14 | goedgekeurd | Criteria in [14](../specificaties/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie): hostinglocatie en jurisdictie in plaats van de cloudprovider (r13). r9 en r11: zie hieronder. |
 | [#37](../bronduidingen/issues/37.md) | 15 | twijfel | Achtergrond, zie hieronder. |
-| [#36](../bronduidingen/issues/36.md) | 16 | goedgekeurd | Criteria in [16](../specificaties/aanbod.md#16-diensten-bij-een-pakket): diensttype uit een keuzelijst (r3, r8), wizard (r9); r6 in Open vragen. r4: zie hieronder. |
+| [#36](../bronduidingen/issues/36.md) | 16 | goedgekeurd | Criteria in [16](../specificaties/aanbod.md#16-diensten-bij-een-pakket): diensttype uit een keuzelijst (r3, r8); r6 in Open vragen. r4: zie hieronder. |
 | [#35](../bronduidingen/issues/35.md) | 17 | niet-goedgekeurd | Achtergrond, zie hieronder. |
 | [#34](../bronduidingen/issues/34.md) | 18 | niet-goedgekeurd | Achtergrond, zie hieronder. |
 | [#33](../bronduidingen/issues/33.md) | 19 | niet-goedgekeurd | Achtergrond, zie hieronder. |
@@ -300,13 +300,13 @@ Specificaties: [Niet-functionele eisen](../specificaties/niet-functioneel.md). G
 |---|---|---|---|
 | [#102](../bronduidingen/issues/102.md) | 87 | niet-goedgekeurd | Achtergrond, zie hieronder. |
 | [#101](../bronduidingen/issues/101.md) | 88 | niet-goedgekeurd | Achtergrond, zie hieronder. |
-| [#100](../bronduidingen/issues/100.md) | 89 | goedgekeurd | Criteria in [89](../specificaties/niet-functioneel.md#89-digitale-toegankelijkheid): minimaal niveau B, acht pagina's, Axe en WAVE (r5), technisch en inhoudelijk toetsen, contrast (r3). |
+| [#100](../bronduidingen/issues/100.md) | 89 | goedgekeurd | Criteria in [89](../specificaties/niet-functioneel.md#89-digitale-toegankelijkheid): minimaal niveau B, Axe en WAVE (r5), technisch en inhoudelijk toetsen, contrast (r3). De lijst van pagina's van toen (r5) is realisatie. |
 | [#99](../bronduidingen/issues/99.md) | 90 | goedgekeurd | Criteria in [90](../specificaties/niet-functioneel.md#90-logging-van-activiteiten): de vragen die de audit-logging beantwoordt (r10). |
 | [#98](../bronduidingen/issues/98.md) | 91 | geen-specificatie | Alleen realisatie (score en hosting van toen). |
 | [#97](../bronduidingen/issues/97.md) | 92 | goedgekeurd | Criteria in [92](../specificaties/niet-functioneel.md#92-inloggen-met-twee-factoren): MFA, bij voorkeur TOTP (r5). r7: zie hieronder. |
 | [#95](../bronduidingen/issues/95.md) | 94 | geen-specificatie | Alleen planning. |
 | [#94](../bronduidingen/issues/94.md) | 95 | geen-specificatie | Alleen realisatie. |
-| [#92](../bronduidingen/issues/92.md) | 97 | goedgekeurd | Criteria in [97](../specificaties/niet-functioneel.md#97-webstatistieken): het doel (r3) en het pakket van VNG (r4). |
+| [#92](../bronduidingen/issues/92.md) | 97 | goedgekeurd | Criteria in [97](../specificaties/niet-functioneel.md#97-webstatistieken): het doel (r3). Het pakket van toen (r4) is realisatie. |
 | [#91](../bronduidingen/issues/91.md) | 98 | niet-goedgekeurd | Achtergrond, zie hieronder. |
 | [#90](../bronduidingen/issues/90.md) | 99 | geen-specificatie | Alleen realisatie; de wens vervalt (besluit van de redacteur). |
 | [#89](../bronduidingen/issues/89.md) | 100 | geen-specificatie | Alleen planning en realisatie. |

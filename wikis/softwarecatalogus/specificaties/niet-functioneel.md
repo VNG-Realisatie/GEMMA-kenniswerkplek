@@ -103,7 +103,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 89 | "De softwarecatalogus voldoet aan de eisen van digitoegankelijk (https://www.digitoegankelijk.nl/)" Rol en organisatie: geen; reden: wettelijke eis. |
-| Omschrijving | De catalogus is digitaal toegankelijk volgens de wet, minstens met status B van Digitoegankelijk. De leverancier toont aan dat acht pagina's technisch foutloos zijn in de checkers Axe en WAVE; de inhoudelijke toets doet VNG. |
+| Omschrijving | De catalogus is digitaal toegankelijk volgens de wet, minstens met status B van Digitoegankelijk. De leverancier toont aan dat pagina's technisch foutloos zijn in de checkers Axe en WAVE; de inhoudelijke toets doet VNG. |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — bruikbaarheid (toegankelijkheid), wettelijke eis |
 | Prioriteit | Eis |
@@ -114,8 +114,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 **Acceptatiecriteria**
 
 - De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
-- Deze pagina's voldoen technisch aan WCAG: de homepage, een pagina met meerdere zoekresultaten, het dashboard van een leverancier, een applicatiepagina via een kaart uit de zoekresultaten, de organisatiepagina van een leverancier, het applicatielandschap van een gemeente en een view daarvan (ingelogd als gemeente), en de wizard om een applicatie te publiceren (ingelogd als leverancier) ([#100](../bronduidingen/issues/100.md) r5). In de vernieuwing gaat het om de pagina's met dezelfde functie.
-- De technische toets gebruikt de Axe accessibility checker en WAVE ([#100](../bronduidingen/issues/100.md) r5), met een score van 100% op die pagina's: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../bronduidingen/issues/100.md) r3).
+- Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../bronduidingen/issues/100.md) r5), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../bronduidingen/issues/100.md) r3).
 - De huisstijl wordt toegepast met kleuren die voldoen aan het contrastcriterium van WCAG: "er zijn meer opties qua kleuren mogelijk waardoor de contrastratio verbeterd" ([#100](../bronduidingen/issues/100.md) r3).
 - Gepubliceerde content: zie [Beheren content en configuratie 24](beheren-content-en-configuratie.md#24-content-publiceren); bediening van views met het toetsenbord: zie [Referentiearchitectuur 77](referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view).
 
@@ -273,18 +272,18 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 97 | "Als functioneel beheerder wil ik inzicht in het gebruik van de softwarecatalogus door middel van een open source en confrom privacy omgeving ingericht webstatistiekenpakket, zoals Matomo." Rol: Functioneel beheerder. |
-| Omschrijving | De functioneel beheerder krijgt inzicht in het bezoek en het gebruik van de catalogus, om verbeteringen te kiezen, met het webstatistiekenpakket dat VNG aanwijst (nu Piwik PRO), privacyvriendelijk ingericht. De statistieken voor raadplegers komen niet uit dit pakket ([90](#90-logging-van-activiteiten)). |
+| Omschrijving | De functioneel beheerder krijgt inzicht in het bezoek en het gebruik van de catalogus, om verbeteringen te kiezen, met het webstatistiekenpakket dat VNG aanwijst, privacyvriendelijk ingericht. De statistieken voor raadplegers komen niet uit dit pakket ([90](#90-logging-van-activiteiten)). |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — onderhoudbaarheid (inzicht in gebruik), privacy |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md); [#92](../bronduidingen/issues/92.md) (goedgekeurd, r3, r4) |
+| Bronnen | [PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md); [#92](../bronduidingen/issues/92.md) (goedgekeurd, r3) |
 
 **Acceptatiecriteria**
 
 - De functioneel beheerder heeft inzicht in het gebruik van de catalogus met een webstatistiekenpakket dat conform privacy is ingericht ([PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md)), "zodat ik inzicht krijg in het bezoek en gebruik van de softwarecatalogus en op basis daarvan keuzes kan maken voor verbeteringen" ([#92](../bronduidingen/issues/92.md) r3).
-- "Binnen VNG.nl wordt gebruik gemaakt van Piwik Pro. Er is bevestigd dat de softwarecatalogus er ook gebruik van kan maken." ([#92](../bronduidingen/issues/92.md) r4) De catalogus gebruikt het webstatistiekenpakket dat VNG aanwijst; het hoeft geen open source te zijn.
+- De catalogus gebruikt het webstatistiekenpakket dat VNG aanwijst; het hoeft geen open source te zijn.
 - Conform privacy betekent: geen toestemming van de bezoeker nodig, IP-adressen ingekort, geen koppeling met accounts, en de gegevens blijven in de EU.
 
 ### 98 Toekomstvaste techniek
