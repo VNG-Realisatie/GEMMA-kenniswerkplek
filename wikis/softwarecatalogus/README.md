@@ -22,5 +22,5 @@ Per functiegebied staat er één pagina, ingedeeld zoals het PvE: [Aanbod](speci
 | [todo.md](todo.md) | lezers | Vragen aan de product owner en wat in een bron moet worden aangepast. |
 | [bronduidingen/](bronduidingen) | lezers | Wat elke bron betekent voor de eisen; de specificaties verwijzen hierheen. |
 | [bronnen/](bronnen) | herleiding | De bronnen zelf, als momentopname. Wijzigt nooit. |
-| [werkwijze/](werkwijze) | redactie | De werkregels in [regels/](werkwijze/regels) en de bron van het informatiemodel in [informatiemodel/](werkwijze/informatiemodel) (YAML; de leesbare pagina staat in specificaties). |
-| [plannen/](plannen), [handoff.md](handoff.md), [tools/](tools), [AGENTS.md](AGENTS.md) | redactie | Lopend werk, overdracht, scripts en de regels voor de AI-assistent. |
+| [werkwijze/](werkwijze) | redactie | De werkregels in [regels/](werkwijze/regels), de [plannen](werkwijze/plannen) en de bron van het informatiemodel in [informatiemodel/](werkwijze/informatiemodel) (YAML; de leesbare pagina staat in specificaties). |
+| [handoff.md](handoff.md), [tools/](tools), [AGENTS.md](AGENTS.md) | redactie | Lopend werk, overdracht, scripts en de regels voor de AI-assistent. |
