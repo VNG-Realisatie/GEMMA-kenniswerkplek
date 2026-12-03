@@ -60,4 +60,4 @@ Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worde
 
 Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md). Wat het model nog moet aanpassen in entiteiten, relaties en namen, opdat het klopt en compleet is. Werkwijze (besluit van de redacteur, 2026-12-02): eerst per punt het besluit hier vastleggen; daarna verwerkt één jArchi-script alle besloten punten in het werkbestand van de coArchi-repository, dat de redacteur in Archi draait, nakijkt en via coArchi commit; het gewijzigde model wordt een nieuwe momentopname (skill `softwarecatalogus-bron-toevoegen`) en pas dan gaan de punten af.
 
-Geen open punten (2026-12-03).
+- [ ] **Wizards verwijderen.** De views *Wizard applicatie*, *Wizard koppeling* en *Wizard dienst* en de gebeurtenissen *Dashboard Applicatie toevoegen*, *Dashboard Dienst toevoegen* en *Dashboard Koppeling toevoegen* zijn schermen van de vorige ronde, geen informatiemodel; ze gaan uit het model (besluit van de redacteur, 2026-12-03).

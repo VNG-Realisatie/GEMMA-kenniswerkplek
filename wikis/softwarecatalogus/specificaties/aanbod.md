@@ -144,7 +144,6 @@ Geen.
 - Kan de afnemer het pakket zelf hosten, dan kan de aanbod-beheerder meerdere versies met elk een status opvoeren, eventueel naast de actuele versie; anders heeft het pakket één versie, de actuele, met de status In gebruik ([#4](../bronduidingen/issues/4.md) r10).
 - De afnemer kan een pakket zelf hosten als het wordt geleverd als On-premises/self managed, IaaS of PaaS ([7](#7-on-premise-of-cloud)).
 - Een pakket kan een logo hebben ([#4](../bronduidingen/issues/4.md) r10).
-- De aanbod-beheerder registreert een pakket in stappen: applicatie-informatie, versie, hosting en licentie, referentiecomponenten, standaarden, koppelingen, controleren en publiceren ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud), wizard applicatie; [#38](../bronduidingen/issues/38.md) r12: wizard *Applicatie publiceren*).
 
 **Conflicten**
 
@@ -402,7 +401,7 @@ Geen.
 - Een gebruik-beheerder kan namens een geregistreerde aanbieder pakketten opvoeren die ontbreken ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Hij en andere gemeenten en samenwerkingen kunnen zo'n pakket opnemen in hun pakketoverzicht ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een door een gebruik-beheerder opgevoerd pakket krijgt de overnamestatus niet overgenomen (in het PvE: concept-status) en een vermelding wie het registreerde; dat het niet is overgenomen, is altijd expliciet zichtbaar ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De gebruik-beheerder zoekt eerst het pakket; alleen als het niet wordt gevonden, kiest hij de aanbieder of voegt hij een nieuwe toe, en voert hij het pakket op namens die aanbieder ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud), wizard applicatie: "Applicatie namens leverancier publiceren"; [#12](../bronduidingen/issues/12.md) r8, r12).
+- De gebruik-beheerder zoekt eerst het pakket; alleen als het niet wordt gevonden, kiest hij de aanbieder of voegt hij een nieuwe toe, en voert hij het pakket op namens die aanbieder ([#12](../bronduidingen/issues/12.md) r8).
 - Staat de aanbieder niet in de catalogus, dan registreert de gebruik-beheerder haar eerst; zo'n aanbieder en haar pakketten zijn alleen zichtbaar voor gemeenten en samenwerkingen ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)).
 - De gebruik-beheerder kiest de aanbieder door te typen en te kiezen uit de bestaande organisaties, of maakt een nieuwe aan; hij vult de naam en de versie van het pakket in als vrije tekst, en kiest de referentiecomponenten en de gekoppelde standaarden ([#12](../bronduidingen/issues/12.md) r8).
 - De gebruik-beheerder vult geen contactpersoon in; dat is aan de aanbieder ([#12](../bronduidingen/issues/12.md) r8).
@@ -621,7 +620,6 @@ Geen.
 - Een dienst heeft een contactpersoon ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - Een dienst heeft een omschrijving en een prijsmodel.
 - De functioneel beheerder beheert de lijst van diensttypen in de catalogus.
-- Het vastleggen van een dienst is onderdeel van de wizard voor het publiceren van een dienst ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud), wizard dienst).
 
 **Conflicten**
 

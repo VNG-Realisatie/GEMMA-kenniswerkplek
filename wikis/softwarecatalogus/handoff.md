@@ -14,6 +14,7 @@ Overdracht (2026-12-03, niet-functionele eisen uitgewerkt). Wordt bij elke overd
 
 - De open vragen in de specificaties zijn doorgelopen (2026-12-03): besloten zijn het vergelijken van diensten (Aanbod 21; een dienst is er voor een of meer pakketten en koppelingen), het filter op technologiecomponent (74), de doorverwijzing alleen voor de GEMMA (76), leesbare pakketnamen bij veel pakketten met suggesties voor de leverancier (77) en de rollen bij de migratie (30, via de omzettingstabellen). De autorisatie van externe toepassingen (105–107) is een vraag aan de product owner geworden. Wat nog open staat in de specificaties, zijn vragen aan de product owner, alle in de [todo](todo.md).
 
+- De wizards en hun start op het dashboard zijn schermen van de vorige ronde, ook in het Archi-model: ze staan niet meer in specificaties en bronduidingen, en de todo *Archi-model aanpassen* heeft het punt *Wizards verwijderen* (besluit van de redacteur, 2026-12-03). Pakketten en webstatistieken van VNG zelf (Piwik PRO) zijn geen realisatie van toen.
 - De niet-functionele eisen zijn uitgewerkt (2026-12-03): de 15 issues hebben een bronduiding, en [Niet-functionele eisen](specificaties/niet-functioneel.md) specificeert 87–103 zonder swimlane en verwijst naar 86 en 93. Besloten: drie registraties (audit-logging, technische logging, gebruiksgebeurtenissen) bij 90, waaruit de statistieken van Aanbod 20 komen (de todo *Gebeurtenissen vastleggen* is daarmee af); TOTP als standaard met een terugval (92, advies van de IBD); het webstatistiekenpakket van VNG (97); toegankelijkheid minimaal status B (89); de open source eis vervalt (95 houdt alleen documentatie, 99 vervalt), omdat de leverancier bouwt op een platform dat geen open source is; per eis besloten welke toetsbare criteria erbij komen. De tweefactor-criteria staan nu bij 92; 78 verwijst. Nieuw voor de product owner: de bewaartermijnen gelden voor alle logging.
 
 ## Volgende klus
@@ -21,7 +22,7 @@ Overdracht (2026-12-03, niet-functionele eisen uitgewerkt). Wordt bij elke overd
 1. De redacteur beoordeelt [Niet-functionele eisen](specificaties/niet-functioneel.md).
 2. De overige overgeslagen groepen, als wensen: IBD-wensen (49–61, met de doorgeschoven todo's), Management informatie (62), Common Ground-wensen (28–29; programma's zijn geen entiteit) en GT inkoop-wensen (47–48).
 3. Zodra de product owner beschikbaar is: de vragen in de [todo](todo.md) voorleggen, de antwoorden verwerken (beslisronde, docs/specificaties.md) en daarna de stand vaststellen bij de gunning, met een wijzigingslijst ([API en informatiemodel 93](specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)).
-4. Klein, in Archi: bekijken of de view *Informatiemodel Softwarecatalogus gemeenten (copy)* weg kan.
+4. Klein, in Archi: de wizards verwijderen ([todo](todo.md)) en bekijken of de view *Informatiemodel Softwarecatalogus gemeenten (copy)* weg kan; daarna een nieuwe momentopname.
 
 ## Modeladvies
 

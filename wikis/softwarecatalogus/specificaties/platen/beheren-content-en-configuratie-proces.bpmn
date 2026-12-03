@@ -36,7 +36,7 @@
     <bpmn:startEvent id="Start_bezoek" name="Bezoeken of inloggen" />
     <bpmn:task id="Taak_beginscherm" name="Dashboard lezen, werkvoorraad oppakken (26)" />
     <bpmn:task id="Taak_zoeken" name="Navigeren, zoeken en filteren (22, 25, 27)" />
-    <bpmn:task id="Taak_invullen" name="Wizard of formulier met toelichting invullen (23)" />
+    <bpmn:task id="Taak_invullen" name="Formulier met toelichting invullen (23)" />
     <bpmn:endEvent id="Einde_werk" name="Geïnformeerd en aan het werk" />
     <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_inrichten" targetRef="Taak_content" />
     <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_content" targetRef="Taak_menu" />
