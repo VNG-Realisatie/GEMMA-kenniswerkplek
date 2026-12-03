@@ -4,7 +4,7 @@ begrippen:
   soort: entiteit
   archi: id-2dfaa33875934cfc95d82bcffa193bee
   definitie: Applicatie of systeemsoftware die een aanbieder als eenheid aanbiedt; kan andere software omvatten (suite). Wat het PvE een *pakket* noemt; in teksten over het informatiemodel heet het softwarepakket (besluit van de redacteur, 2026-12-03). Heeft een optioneel logo ([#4](../bronduidingen/issues/4.md) r10).
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Software; besluiten van de redacteur, 2026-12-03 (naam, definitie; Product vervalt)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Software; besluiten van de redacteur, 2026-12-03 (naam, definitie; Product vervalt)'
   andere_termen: 'Archi-model tot 2026-12-03: Module, naast *Product (voorziening)*. PvE: pakket. GIV: Voorziening. #66, #73: applicatie'
   attributen:
   - id: naam
@@ -40,7 +40,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: softwaretype
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
     andere_termen: 'GIV: `voorzieningstype`'
   - id: cloud-dienstverleningsmodel
     naam: Cloud dienstverleningsmodel
@@ -48,14 +48,14 @@ begrippen:
     type: waardenlijst
     waardenlijst: cloud-dienstverleningsmodel
     kardinaliteit: 1..*
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [#9](../bronduidingen/issues/9.md) r11'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [#9](../bronduidingen/issues/9.md) r11'
   - id: hostinglocatie
     naam: Hostinglocatie
     definitie: Waar het softwarepakket wordt gehost.
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
     kardinaliteit: 0..*
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     archi: id-2c50cde9641a4f828b8d3769fbf86b1c
     regel: Minstens één bij cloud dienstverleningsmodel IaaS, PaaS of SaaS ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)).
   - id: jurisdictie
@@ -64,7 +64,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
     kardinaliteit: 0..*
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     archi: id-99219d94c7cc4495aba58d85013173bc
     regel: Minstens één bij cloud dienstverleningsmodel IaaS, PaaS of SaaS ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)).
   - id: licentievorm
@@ -74,7 +74,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: licentievorm
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm)'
   - id: licentienaam
     naam: Naam
     groep: Licentie
@@ -82,7 +82,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: licentie
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     regel: Verplicht bij licentievorm open source.
   - id: licentieverwijzing
     naam: Verwijzing
@@ -90,7 +90,7 @@ begrippen:
     definitie: Verwijzing naar de licentietekst.
     type: URL
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: overnamestatus
     naam: Overnamestatus
     definitie: Of de aanbieder het door een ander opgevoerde softwarepakket heeft overgenomen.
@@ -105,7 +105,7 @@ begrippen:
   - id-bd2eda99206b479d938a60a601a40e7e
   - id-13f25d787d2b46118f702a72d127bcca
   definitie: Applicatie, systeemsoftware; in het Archi-model de specialisaties Applicatie en Systeemsoftware van Software.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03'
   andere_termen: 'Archi-model tot 2026-12-03: waardenlijst Moduletype. [#4](../bronduidingen/issues/4.md) r10: applicatietype (overbodig genoemd)'
   beheer: vast
 - id: softwareversie
@@ -113,7 +113,7 @@ begrippen:
   soort: entiteit
   archi: id-0ab3738b82734d5ab67d224344c60f43
   definitie: 'Versie van software, met een aanbodstatus en een datum per aanbodstatus. "Software heeft minimaal één versie (default de ''actuele versie'')"; meer versies alleen als de afnemer het softwarepakket zelf kan hosten (afgeleid: [#4](../bronduidingen/issues/4.md) r10). De omzetting van de huidige statussen staat bij de migratie.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Softwareversie, Conflicten 5; besluit van de redacteur, 2026-12-03 (naam)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Softwareversie, Conflicten 5; besluit van de redacteur, 2026-12-03 (naam)'
   andere_termen: 'Archi-model tot 2026-12-03: Moduleversie. GIV: Voorzieningversie. PvE: versie. Bewuste afwijking van het GIV: daar staat de voorzieningversie centraal en is een gebruik van precies één versie; hier staat software centraal, heeft software in het aanbod minstens één versie, en heeft een gebruik nul of meer versies (besluit van de redacteur, 2026-12-03)'
   attributen:
   - id: versienaam
@@ -137,14 +137,14 @@ begrippen:
     type: waardenlijst
     waardenlijst: aanbodstatus
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
   - id: datum-in-ontwikkeling
     naam: In ontwikkeling
     groep: Datum per aanbodstatus
     definitie: Datum waarop de versie de aanbodstatus *in ontwikkeling* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
     andere_termen: 'Huidige catalogus: `start_ontwikkeling`; `start_test` gaat naar in ontwikkeling'
   - id: datum-in-gebruik
     naam: In gebruik
@@ -152,7 +152,7 @@ begrippen:
     definitie: Datum waarop de versie de aanbodstatus *in gebruik* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
     andere_termen: 'GIV: `productieDatum`. Huidige catalogus: `start_distributie`'
   - id: datum-einde-ondersteuning
     naam: Einde ondersteuning
@@ -160,7 +160,7 @@ begrippen:
     definitie: Datum waarop de versie de aanbodstatus *einde ondersteuning* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
     andere_termen: 'GIV: `einddatumOndersteuning`. Eerder in de wiki: Einddatum ondersteuning'
   - id: datum-teruggetrokken
     naam: Teruggetrokken
@@ -168,13 +168,13 @@ begrippen:
     definitie: Datum waarop de versie de aanbodstatus *teruggetrokken* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
 - id: aanbodstatus
   naam: Aanbodstatus
   soort: waardenlijst
   archi: id-cca3207b126640e38a8cb5ecd5f6aa4b
   definitie: 'Status van een softwareversie of een koppeling volgens de aanbieder, met de datum waarop zij inging (bij een softwareversie een datum per status): in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie of koppeling levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam)'
   andere_termen: 'Archi-model tot 2026-12-03: Status en datum aanbod'
   beheer: vast
 - id: overnamestatus
@@ -189,21 +189,21 @@ begrippen:
   soort: waardenlijst
   archi: id-90581e4b66644f6a9dadbce44a2e3829
   definitie: '"Een toestemming om onder voorwaarden gebruik te maken van een recht, vaak eigendom of intellectueel eigendom". De lijst noemt licentiefamilies zonder versie; open source minstens: MIT, GPL, Apache, BSD, EUPL.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../bronduidingen/issues/7.md) r11'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../bronduidingen/issues/7.md) r11'
   andere_termen: 'PvE 5: licentievorm. [#4](../bronduidingen/issues/4.md) r10: Open Source, Closed Source'
   beheer: functioneel beheerder
 - id: licentievorm
   naam: Licentievorm
   soort: waardenlijst
   definitie: Open source, gesloten.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm)'
   beheer: vast
 - id: cloud-dienstverleningsmodel
   naam: Cloud dienstverleningsmodel
   soort: waardenlijst
   archi: id-0354d89a32ec4af68aae4f21931fe84b
   definitie: 'Hoe een softwarepakket wordt geleverd: On-premises (self managed), IaaS, PaaS, SaaS; één of meer per softwarepakket. Waarden uit de GEMMA.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../bronduidingen/issues/9.md) r11 (meerdere)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../bronduidingen/issues/9.md) r11 (meerdere)'
   andere_termen: 'PvE 7: on-premise of cloud. [#9](../bronduidingen/issues/9.md) r4: hosting. [#38](../bronduidingen/issues/38.md) r11: opties voor hosting'
   beheer: GEMMA
 - id: hostinglocatie-jurisdictie
@@ -213,32 +213,32 @@ begrippen:
   - id-2c50cde9641a4f828b8d3769fbf86b1c
   - id-99219d94c7cc4495aba58d85013173bc
   definitie: 'Waar een softwarepakket wordt gehost en onder welk recht; elk: Nederland, overige EU, VS, overig buiten EU.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../bronduidingen/issues/38.md) r11, [#54](../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../bronduidingen/issues/38.md) r11, [#54](../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
   beheer: functioneel beheerder
 - id: hosting
   naam: Hosting
   soort: waarde
   van: diensttype
   definitie: 'Diensttype van een dienst die de infrastructuur levert waarop software draait. De aanbieder van een hostingdienst is de *cloudprovider*: een rol, geen organisatietype en geen eigen begrip; elke organisatie kan het zijn, zoals een leverancier (Azure), een gemeente of een samenwerking. Bestaande relaties, semantisch minder zuiver maar eenvoudiger: de hostingdienst wordt *aangeboden voor* software (PvE 14, ook vast te leggen door de aanbieder van de software), en een gebruik van software kan ook *van* de hostingdienst zijn (PvE 15). Alleen bij IaaS, PaaS of SaaS.'
-  bron: '[#38](../bronduidingen/issues/38.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst)'
+  bron: '[#38](../bronduidingen/issues/38.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst)'
   andere_termen: 'PvE 14: cloud-provider'
 - id: geschikt-voor
   naam: Geschikt voor
   soort: relatie
   definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per softwarepakket; bij een door een gemeente of samenwerking opgevoerd pakket dat de aanbieder nog niet overnam, de opgave van die afnemer, tot de aanbieder het overneemt ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../bronduidingen/issues/4.md) r5'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../bronduidingen/issues/4.md) r5'
   andere_termen: 'PvE 2: classificeren. AMEFF-export: *is geschikt voor*'
 - id: beheerd-of-geraadpleegd
   naam: Beheerd of geraadpleegd
   soort: relatie
   definitie: De bedrijfsobjecten die een applicatie beheert of raadpleegt; de opgave van de aanbieder, nul of meer per softwarepakket.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), *wordt beheerd of geraadpleegd*; [Aanbod 21](aanbod.md#21-pakketten-vergelijken); besluit van de redacteur, 2026-12-03'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *wordt beheerd of geraadpleegd*; [Aanbod 21](aanbod.md#21-pakketten-vergelijken); besluit van de redacteur, 2026-12-03'
 - id: dienst
   naam: Dienst
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
   definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer softwarepakketten en koppelingen, met een diensttype, een omschrijving en een prijsmodel.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](aanbod.md#21-pakketten-vergelijken))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](aanbod.md#21-pakketten-vergelijken))'
   andere_termen: 'GIV: Voorzieningaanbod. #144 r4: dienstverlener (geen organisatietype)'
   attributen:
   - id: naam
@@ -254,7 +254,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: diensttype
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)'
   - id: omschrijving
     naam: Omschrijving
     definitie: Beschrijving van de dienst in een aantal zinnen.
@@ -273,7 +273,7 @@ begrippen:
   soort: waardenlijst
   archi: id-921fa0969a124034811f3213216ac761
   definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, consultancy/advies, informatiebeveiliging, helpdesk en support, en hosting; alle tien vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting is een vaste waarde: de cloudprovider hangt ervan af.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst, vaste waarde)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst, vaste waarde)'
   andere_termen: '[#36](../bronduidingen/issues/36.md) r8: type ondersteuning, ondersteunende diensten (voor het label in het formulier). [#36](../bronduidingen/issues/36.md) r6: "de eerste zes" als beginlijst'
   beheer: functioneel beheerder
 - id: prijsmodel
@@ -287,7 +287,7 @@ begrippen:
   soort: relatie
   archi: id-8532b652793d4f36846d32dd585fd2c8
   definitie: Software ondersteunt een standaardversie, met een ondersteuningsindicatie (true, false) en een testrapport als document.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Compliancy; besluit van de redacteur, 2026-12-02 ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Compliancy; besluit van de redacteur, 2026-12-02 ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten))'
   andere_termen: '[#6](../bronduidingen/issues/6.md): ondersteunde standaarden'
   attributen:
   - id: ondersteuningsindicatie
@@ -295,7 +295,7 @@ begrippen:
     definitie: Of het softwarepakket de standaardversie ondersteunt.
     type: ja/nee
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
     archi: id-f333c64d53bd4efa81537cbadde5b368
     andere_termen: 'Archi-model: `ondersteuningIndicatie`'
 - id: document
@@ -303,7 +303,7 @@ begrippen:
   soort: entiteit
   archi: id-e9725554f12e4486acc1b75935ebdee6
   definitie: 'Document over een organisatie, software, dienst, compliancy of gebruik, met documenteigenschappen (naam, toelichting, datum, auteur), als link of als bestand, en een documenttype; nul of meer per object. Bij een gebruik gedeeld met andere afnemers of intern. Breder dan een verklaring: "zoals een verklaring, certificaat, testrapport of architectuurplaat".'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Document; besluiten van de redacteur, 2026-12-02 (naam; bijlagen bij een gebruik, [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Document; besluiten van de redacteur, 2026-12-02 (naam; bijlagen bij een gebruik, [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
   andere_termen: 'Archi-model tot 2026-12-03: Verklaring, "Eenzijdige formele mededeling gerelateerd aan gebruik of levering". #144 r4: gedeelde verklaringen, certificaten, verwerkersovereenkomsten. Eerder in de wiki: bijlage (bij een gebruik). Niet: een document als bron van de wiki'
   attributen:
   - id: documenttype
@@ -312,57 +312,57 @@ begrippen:
     type: waardenlijst
     waardenlijst: documenttype
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)'
   - id: naam
     naam: Naam
     definitie: Naam van het document.
     type: tekst
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: toelichting
     naam: Toelichting
     definitie: Toelichting op het document.
     type: tekst
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: datum
     naam: Datum
     definitie: Datum van het document.
     type: datum
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: auteur
     naam: Auteur
     definitie: Wie het document opstelde.
     type: tekst
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: link
     naam: Link
     definitie: Adres waar het document staat.
     regel: Een document is een link of een bestand.
     type: URL
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
   - id: bestand
     naam: Bestand
     definitie: Het document als bestand.
     type: document
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
   - id: gedeeld
     naam: Gedeeld
     definitie: Of het document met andere afnemers wordt gedeeld of intern is.
     regel: 'Precies één bij een document over een gebruik; wie een intern document ziet: [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
     type: ja/nee
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
 - id: documenttype
   naam: Documenttype
   soort: waardenlijst
   archi: id-d0e843a48b314fb08e2a5eb57eef701e
   definitie: 'ISO-certificering, DPIA, AI-verklaring, testrapport, leveringsvoorwaarden, addendum (het addendum dat een leverancier tekende) en overig. Testrapport is een vaste waarde: de compliancy hangt ervan af.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Documenttype; [Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md), *Mapping overig* ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-02 (naam, overig); besluit van de redacteur, 2026-12-03 (addendum, vaste waarde)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Documenttype; [Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md), *Mapping overig* ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-02 (naam, overig); besluit van de redacteur, 2026-12-03 (addendum, vaste waarde)'
   andere_termen: 'Archi-model tot 2026-12-03: Verklaringtype'
   beheer: functioneel beheerder
 - id: testrapport
@@ -370,14 +370,14 @@ begrippen:
   soort: waarde
   van: documenttype
   definitie: Document van het type testrapport, als bewijs dat software een standaardversie ondersteunt, gekoppeld aan de compliancy; geen los gegeven van de compliancy.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Compliancy, Documenttype; besluit van de redacteur, 2026-12-02 ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Compliancy, Documenttype; besluit van de redacteur, 2026-12-02 ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten))'
   andere_termen: PvE 4
 - id: koppeling
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
   definitie: 'Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'GIV: subtype van Voorziening. PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   attributen:
   - id: koppelingtype
@@ -387,7 +387,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: koppelingtype
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren)'
     andere_termen: 'GIV: `typeKoppeling` (API, bestandsoverdracht)'
   - id: richting
     naam: Richting
@@ -395,14 +395,14 @@ begrippen:
     type: waardenlijst
     waardenlijst: richting-gegevensuitwisseling
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: protocol
     naam: Protocol
     definitie: Protocol van de gegevensuitwisseling.
     type: waardenlijst
     waardenlijst: protocol
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: toelichting
     naam: Toelichting
     definitie: Vrije tekst bij de koppeling.
@@ -415,13 +415,13 @@ begrippen:
     type: waardenlijst
     waardenlijst: aanbodstatus
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](gebruik.md#40-koppelingen-registreren)'
   - id: datum-aanbodstatus
     naam: Datum aanbodstatus
     definitie: Datum waarop de status inging.
     type: datum
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: overnamestatus
     naam: Overnamestatus
     definitie: Of de aanbieder de door een ander opgevoerde koppeling heeft overgenomen.
@@ -434,7 +434,7 @@ begrippen:
   soort: waardenlijst
   archi: id-71abd2f9d9994bfabecf146eadf51582
   definitie: Intern, extern.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), Koppelingtype'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppelingtype'
   andere_termen: 'Huidige export: type norm, custom, unknown (wordt niet gemigreerd)'
   beheer: vast
 - id: richting-gegevensuitwisseling
@@ -442,7 +442,7 @@ begrippen:
   soort: waardenlijst
   archi: id-655ab859f4624f23b62f0ad1f803366e
   definitie: Links, rechts, links en rechts.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)'
   andere_termen: 'Huidige export: left_to_right, right_to_left, bidirection'
   beheer: vast
 - id: protocol
@@ -450,22 +450,22 @@ begrippen:
   soort: waardenlijst
   archi: id-de97b06de2cb470182c5b052763ee366
   definitie: File-transfer, API, webservice, message queue, databasekoppeling; de migratie voegt de transportprotocollen van de huidige export toe die er niet in staan ([omzetting](data-migratie-omzetting.md#waarden-transportprotocol)).
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
   andere_termen: 'Huidige export: transportprotocol'
   beheer: functioneel beheerder
 - id: intermediair
   naam: Intermediair
   soort: relatie
   definitie: Software waarlangs een koppeling loopt, met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*'
 - id: gegevensuitwisseling-van
   naam: Gegevensuitwisseling van
   soort: relatie
   definitie: De bedrijfsobjecten die een koppeling uitwisselt, nul of meer per koppeling; met de richting en het protocol de gegevenskenmerken van een informatiestroom ([Gebruik 45](gebruik.md#45-koppelingendiagram)).
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), *gegevensuitwisseling van*; [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gegevensuitwisseling van*; [Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03'
 - id: implementeert-standaardversie
   naam: Implementeert (standaardversie)
   soort: relatie
   definitie: Een standaardversie *implementeert* een koppeling; wie de koppeling registreerde of er eigenaar van is, legt haar vast. Zonder standaardversie is een koppeling maatwerk ([Begrippen](begrippen.md)).
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen); besluit van de redacteur, 2026-12-02 ([Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-02 ([Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
   andere_termen: 'Archi-model tot 2026-12-03: "Leverancier registreert"'

@@ -51,7 +51,7 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 
 Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worden daar opgepakt.
 
-- [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) heeft daarvoor de Verklaring met een type.
+- [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) heeft daarvoor de Verklaring met een type.
 - [ ] **IBD-wensen (overgeslagen): Rollen CISO en IBD-beheerder.** Het PvE noemt de CISO (PvE 50, 59, 92) en de IBD-beheerder (PvE 52, 56, 57, 60, 61), het Archi-model de CISO; besluit van de redacteur (2026-12-02): ze komen bij het uitwerken van de wensen. Dan vastleggen: hun rechten, of ze organisatiegebonden (CISO bij een afnemer) of voorzieningsbreed (IBD-beheerder) zijn, en wie ze toekent. Specificatie: 79.
 - [ ] **IBD-wensen (overgeslagen): Privacygevoelig, Bedrijfskritisch, BBN-score.** Het GIV kent ze bij het voorzieninggebruik, de huidige catalogus niet; besluit van de redacteur (2026-12-03): ze komen bij het uitwerken van PvE 50 (de CISO classificeert de pakketten in het eigen overzicht), en dan in [Informatiemodel](specificaties/informatiemodel.md#gebruik) als attributen van Gebruik.
 - [ ] **IBD-wensen (overgeslagen): Kwetsbaarheid.** Het GIV heeft een Kwetsbaarheid (op te halen uit een externe bron, zoals CVE); het Archi-model niet, en zonder reden ([#96](bronduidingen/issues/96.md), Conflicten). Bij het uitwerken van PvE 59–61 vastleggen of zij terugkomt of een bewuste afwijking is. Specificatie: 93.
@@ -59,6 +59,6 @@ Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worde
 
 ## Archi-model aanpassen
 
-Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md). Wat het model nog moet aanpassen in entiteiten, relaties en namen, opdat het klopt en compleet is. Werkwijze (besluit van de redacteur, 2026-12-02): eerst per punt het besluit hier vastleggen; daarna verwerkt één jArchi-script alle besloten punten in het werkbestand van de coArchi-repository, dat de redacteur in Archi draait, nakijkt en via coArchi commit; het gewijzigde model wordt een nieuwe momentopname (skill `softwarecatalogus-bron-toevoegen`) en pas dan gaan de punten af.
+Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md). Wat het model nog moet aanpassen in entiteiten, relaties en namen, opdat het klopt en compleet is. Werkwijze (besluit van de redacteur, 2026-12-02): eerst per punt het besluit hier vastleggen; daarna verwerkt één jArchi-script alle besloten punten in het werkbestand van de coArchi-repository, dat de redacteur in Archi draait, nakijkt en via coArchi commit; het gewijzigde model wordt een nieuwe momentopname (skill `softwarecatalogus-bron-toevoegen`) en pas dan gaan de punten af.
 
 Geen open punten (2026-12-03).

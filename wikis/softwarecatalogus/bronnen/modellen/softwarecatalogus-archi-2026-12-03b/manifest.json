@@ -1,0 +1,23 @@
+{
+ "titel": "Softwarecatalogus (Archi-model)",
+ "status": "concept",
+ "rol": "informatiemodel: de gemeentelijke blik bovenop het Gemeenschappelijk Informatiemodel voor Voorzieningen; voortschrijdend inzicht in scope, termen en benodigde informatie",
+ "beheerder": "VNG Realisatie, Kennis Centrum Architectuur Markt & Overheid",
+ "bron": "https://github.com/VNG-Realisatie/Softwarecatalogus-Archi-repository",
+ "werkbestand": ".git/temp.archimate van de lokale coArchi-repository, opgeslagen 2026-12-03 18:15; gelijk aan commit 861699db (2026-12-03 18:17, 'update: informatiemodel voor spec reqXL'), gepusht",
+ "wijziging": "de laatste punten van de todo Archi-model aanpassen, in Archi uitgevoerd door de redacteur (Standaard van referentiecomponent als associatie Aanbevolen/verplicht, namen in de AMEFF-export, is lid van, documentatie van Gebruik van Dienst), en Accountkoppeling als relatie behoort tot van Account naar Organisatie in plaats van een data-object",
+ "vorige": "softwarecatalogus-archi-2026-12-03",
+ "modeleigenschappen": {
+  "Publiceren": "Niet",
+  "Architectuurtool": "Archi",
+  "Release": "2025-02-11",
+  "Type model": "Projectmodel"
+ },
+ "ontvangen": "2026-12-03",
+ "aangeleverd_door": "markbacker (redacteur)",
+ "omzetting": "softwarecatalogus.json: llmwiki.modellen.archimate op model.xml uit het archief (het .archimate-bestand is een zip met afbeeldingen)",
+ "aantallen": {
+  "elementen": 926,
+  "relaties": 1628
+ }
+}

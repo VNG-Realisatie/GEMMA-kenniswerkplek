@@ -6,7 +6,7 @@ begrippen:
   soort: entiteit
   archi: id-c45378e3b8014377a90da8344f7d6fca
   definitie: '"Rechtspersoon die diensten of applicaties aanbiedt of gebruikt. Uitzondering is de community, dit hoeft geen rechtspersoon". Krijgt automatisch een intern, uniek ID (zie Object ID); geen KvK-nummer.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatie; [document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; [document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4'
   andere_termen: 'GIV: "een bedrijf, instelling of vereniging die in staat is actief gedrag te vertonen", met `kvk-nummer` (bewuste afwijking)'
   attributen:
   - id: naam
@@ -30,7 +30,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: samenwerkingtype
     kardinaliteit: 0..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: registratiestatus
     naam: Registratiestatus
     definitie: Status van de deelname aan de catalogus.
@@ -45,7 +45,7 @@ begrippen:
     definitie: Website van de organisatie.
     type: URL
     kardinaliteit: '1'
-    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)'
     archi: id-627e6b1b413646cf90617b8368138065
   - id: algemeen-e-mailadres
     naam: Algemeen e-mailadres
@@ -53,7 +53,7 @@ begrippen:
     definitie: Algemeen contactadres; vervangt het aanspreekpunt niet. De contactgegevens van de organisatie zijn niet de contactpersoon van software, een dienst of een gebruik.
     type: e-mailadres
     kardinaliteit: '1'
-    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)'
     archi: id-627e6b1b413646cf90617b8368138065
     andere_termen: 'GIV: Contactgegevens horen bij het gebruikersaccount (naam, e-mail). Archi-model: Contactgegevens organisatie'
   - id: telefoonnummer
@@ -62,7 +62,7 @@ begrippen:
     definitie: Algemeen telefoonnummer.
     type: telefoonnummer
     kardinaliteit: ?..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)'
     archi: id-627e6b1b413646cf90617b8368138065
     andere_termen: 'Document Registratie: geen telefoonnummer'
   - id: korte-beschrijving
@@ -112,7 +112,7 @@ begrippen:
   soort: waardenlijst
   archi: id-c5af756b36a34135a23a9dc7620e2faa
   definitie: 'Wat een organisatie is; precies één per organisatie: Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie. Bepaalt de inzage; welke: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). De rechtsvorm ([Begrippen](begrippen.md)) is een toelichting bij de keuze, geen gegeven.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatietype; [document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2 (één type); besluiten van de redacteur, 2026-12-01 (inzage, rechtsvorm) en 2026-12-02 (Koepelorganisatie)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatietype; [document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2 (één type); besluiten van de redacteur, 2026-12-01 (inzage, rechtsvorm) en 2026-12-02 (Koepelorganisatie)'
   andere_termen: 'GIV: Organisatietype, codelijst zonder waarden. Document (vervangen): ook *Vereniging of stichting*. PvE: kolom Organisatie (Leverancier, Gemeente, Samenwerkingsverband, VNGR)'
   beheer: vast
 - id: gemeente
@@ -140,7 +140,7 @@ begrippen:
   soort: waarde
   van: organisatietype
   definitie: 'Groep organisaties en betrokkenen die gezamenlijk werkt aan de ontwikkeling, het beheer of de beschikbaarstelling van software, ook als die alleen uit gemeenten bestaat; hoeft geen rechtspersoon te zijn. Toets tegen samenwerking: wat vertegenwoordigt de registratie?'
-  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md), Organisatie'
+  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Organisatie'
   andere_termen: 'PvE 71: open source community. [#139](../bronduidingen/issues/139.md) r11: beperkt tot gemeenten (vervangen door het document)'
 - id: koepelorganisatie
   naam: Koepelorganisatie
@@ -154,14 +154,14 @@ begrippen:
   soort: waardenlijst
   archi: id-3636bf7f0d7548e39787e207017c104c
   definitie: 'Alleen bij een Samenwerking: belastingsamenwerking, ICT-samenwerking (zoals Dimpact), omgevingsdienst; een beginlijst, die de functioneel beheerder aanvult. De migratie voegt de huidige typen toe die er niet in staan ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [omzetting](data-migratie-omzetting.md#waarden-samenwerkingstype)).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
   beheer: functioneel beheerder
 - id: sector
   naam: Sector
   soort: entiteit
   archi: id-7b69faf9e5f54ca88255d9587e02c6ce
   definitie: Sector van een organisatie; een referentiearchitectuur hoort bij een sector (voor gemeenten de GEMMA). Een afnemer behoort tot precies één sector, die bepaalt welke referentiearchitectuur haar export bevat; een aanbieder kan voor meer sectoren aanbieden.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Sector, en map *AMEFF export*; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-02 (kardinaliteit)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Sector, en map *AMEFF export*; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-02 (kardinaliteit)'
   attributen:
   - id: naam
     naam: Naam
@@ -175,33 +175,33 @@ begrippen:
   naam: Organisatierol
   soort: specialisatie
   definitie: 'Welke functie een organisatie in de catalogus vervult: aanbieder, afnemer of beide (1..2), los van het organisatietype; verplicht, behalve bij een koepelorganisatie (0..1). Elk organisatietype kan aanbieder zijn; alleen Gemeente en Samenwerking kunnen afnemer zijn. In het model de specialisaties Aanbieder en Afnemer van Organisatie.'
-  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3, §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); besluiten van de redacteur, 2026-12-01 (regel), 2026-12-02 (koepelorganisatie, naam)'
+  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3, §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); besluiten van de redacteur, 2026-12-01 (regel), 2026-12-02 (koepelorganisatie, naam)'
   andere_termen: 'Eerder in de wiki: *deelname* (2026-12-01). Document: deelname. [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): een organisatie "kan opereren als Leveranciersorganisatie of Gebruikersorganisatie" (subtypen). Niet: de rol van een aanbieder (GIV: producent, leverancier, beheerder), de gebruikersrol, en *is deelnemer van* (relatie tussen organisaties)'
 - id: aanbieder
   naam: Aanbieder
   soort: specialisatie
   archi: id-03b6d5a76eec4683b85b89073a34ed99
   definitie: 'Organisatie met organisatierol aanbieder: "De organisatie biedt softwareproducten of diensten aan". Is eigenaar van software, diensten en koppelingen. Haar rol (in het GIV producent, leverancier of beheerder) volgt uit *is eigenaar van* en uit het diensttype van de diensten die zij aanbiedt, zoals hosting; een bewuste afwijking van het GIV (besluit van de redacteur, 2026-12-03).'
-  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md), Aanbieder (leveranciersorganisatie)'
+  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Aanbieder (leveranciersorganisatie)'
   andere_termen: 'GIV: Leveranciersorganisatie, met een leveranciersrol ([todo](../todo.md), *Rol van een aanbieder*). PvE: "organisaties die pakketten of diensten aanbieden" (68)'
 - id: afnemer
   naam: Afnemer
   soort: specialisatie
   archi: id-2ecc186344de4ca19c45508ea66329f9
   definitie: 'Organisatie met organisatierol afnemer; alleen een gemeente of samenwerking: "De organisatie registreert softwaregebruik". Registreert gebruik, ook voor deelnemers (een samenwerking voor haar gemeenten).'
-  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md), Afnemer (gebruikersorganisatie)'
+  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Afnemer (gebruikersorganisatie)'
   andere_termen: 'GIV: Gebruikersorganisatie. PvE: "organisaties die pakketten of diensten gebruiken" (69); vaak "gemeente"'
 - id: is-deelnemer-van-is-lid-van
   naam: Is deelnemer van, is lid van
   soort: relatie
   definitie: 'Relaties tussen organisaties: een gemeente is deelnemer van een samenwerking, een organisatie is lid van een community (een community heeft leden). Niet te verwarren met de *organisatierol* (aanbieder, afnemer).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-03 (lid en leden bij een community)'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-03 (lid en leden bij een community)'
   andere_termen: 'AMEFF-export: *heeft deelnemers*, *is lid van*. GIV: *onderdeel zijn van*, samenwerken op het gebied van software. Document (vervangen): deelnemende gemeenten als aanvullende vraag'
 - id: geregistreerd-door
   naam: Geregistreerd door
   soort: relatie
   definitie: 'De organisatie die software, een dienst of een koppeling registreerde; staat los van wie er eigenaar van is. Ook bij een aanbieder die een afnemer registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); wie zo''n aanbieder ziet: [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*; besluit van de redacteur, 2026-12-01 ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*; besluit van de redacteur, 2026-12-01 ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   andere_termen: '#143: plaatsvervangend registreren'
 - id: registratiestatus
   naam: Registratiestatus

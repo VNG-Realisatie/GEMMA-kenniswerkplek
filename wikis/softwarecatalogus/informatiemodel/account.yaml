@@ -4,7 +4,7 @@ begrippen:
   soort: entiteit
   archi: id-69bbb559622b4095a33936cc66b047f6
   definitie: 'Digitale identiteit van een persoon die de catalogus gebruikt; is via nul of meer accountkoppelingen met organisaties verbonden. Wat een account zonder accountkoppeling mag: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
-  bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
+  bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
   andere_termen: 'PvE: gebruikersaccount'
   attributen:
   - id: voornaam
@@ -63,11 +63,10 @@ begrippen:
     bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)); besluit van de redacteur, 2026-12-03 (gegeven)'
 - id: accountkoppeling
   naam: Accountkoppeling
-  soort: entiteit
-  archi: id-455a364857624322b3dc8ea400ed522c
+  soort: relatie
   definitie: De verbinding tussen een account en een organisatie, met de gebruikersrollen die voor die organisatie zijn toegekend (één of meer). Eén account kan aan meer organisaties gekoppeld zijn, ook aan een leverancier en een gemeente tegelijk; elke organisatie besluit zelf of zij een bestaand account koppelt of een nieuw account aanmaakt. In tekst altijd voluit, niet *koppeling*.
-  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Accountkoppeling; besluiten van de redacteur, 2026-12-01 en 2026-12-02 (naam; [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
-  andere_termen: 'Document: organisatiekoppeling. GIV: Gebruikersrol, de relatieklasse tussen gebruikersaccount en organisatie, met `roltype` en `isAanspreekpunt`'
+  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), *behoort tot* (Account naar Organisatie); besluiten van de redacteur, 2026-12-01 en 2026-12-02 (naam; [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)); besluit van de redacteur, 2026-12-03 (relatie, geen entiteit)'
+  andere_termen: 'Archi-model: *behoort tot*, sinds 2026-12-03 een relatie in plaats van een data-object. Document: organisatiekoppeling. GIV: Gebruikersrol, de relatieklasse tussen gebruikersaccount en organisatie, met `roltype` en `isAanspreekpunt`'
   attributen:
   - id: gebruikersrollen
     naam: Gebruikersrol
@@ -75,7 +74,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: gebruikersrol
     kardinaliteit: 1..*
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)'
     andere_termen: 'GIV: `roltype`'
   - id: laatste-activiteit
     naam: Laatste activiteit
@@ -89,7 +88,7 @@ begrippen:
   soort: waardenlijst
   archi: id-1d834a1587dd498399d3c3bf94289616
   definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie; wie ze toekent: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Bezoeker is geen gebruikersrol: het is de toegang zonder rol, zonder account of met een account zonder accountkoppeling. CISO en IBD-beheerder komen bij de IBD-wensen.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
   andere_termen: 'GIV: Roltypelijst (administrator, beheerder, raadpleger). Document (vervangen): zes rollen, met bezoeker. PvE: ook aanbod-raadpleger (de bezoeker), CISO en IBD-beheerder'
   beheer: vast
 - id: accountstatus
@@ -104,7 +103,7 @@ begrippen:
   soort: entiteit
   archi: id-97b24d81b8334c3097e9895b13684958
   definitie: 'Persoon die vragen beantwoordt over software, een dienst of een gebruik; hoort bij een account en heeft geen eigen gegevens: naam, e-mailadres, telefoonnummer en functie komen van het account (besluit van de redacteur, 2026-12-03).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
   andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
   attributen:
   - id: is-aanspreekpunt
@@ -113,6 +112,6 @@ begrippen:
     regel: Elke organisatie heeft minstens één aanspreekpunt.
     type: ja/nee
     kardinaliteit: '1'
-    bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; besluit van de redacteur, 2026-12-01'
+    bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; besluit van de redacteur, 2026-12-01'
     archi: id-7431027ad59c42f4a72711407757c5fe
     andere_termen: 'GIV: `isAanspreekpunt`, "contactpersoon die een Organisatie vertegenwoordigd". Document §6 stap 7: contactpersoon. [#73](../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../todo.md))'

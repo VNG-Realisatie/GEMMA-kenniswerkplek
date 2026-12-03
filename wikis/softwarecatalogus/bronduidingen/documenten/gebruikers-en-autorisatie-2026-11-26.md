@@ -146,7 +146,7 @@ Het document gaat boven het issue, maar beslist niet. Gevolg: zolang het open bl
 
 **2. Rol per account of per organisatie.** Wat de bronnen zeggen:
 
-- In het [Archi-model](../modellen/softwarecatalogus-archi-2026-12-03.md) *behoort* een account *tot* een organisatie en *heeft* het een rol.
+- In het [Archi-model](../modellen/softwarecatalogus-archi-2026-12-03b.md) *behoort* een account *tot* een organisatie en *heeft* het een rol.
 - Het document geeft per organisatiekoppeling eigen rollen, en één account heeft meerdere koppelingen (§2, §3.3). Het GIV en PvE 83 (baseline) zeggen hetzelfde.
 
 Het Archi-model is leidend voor objecten, maar met een rol per account kan één persoon niet bij twee organisaties een verschillende rol hebben. *Voorstel:* het Archi-model aanpassen naar het document: een organisatiekoppeling (account–organisatie) met rollen. Dat was al het voorstel bij Conflicten 3 van het Archi-model. Zie [todo](../../todo.md).
