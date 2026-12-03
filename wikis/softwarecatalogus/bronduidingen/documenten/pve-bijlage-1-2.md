@@ -8,7 +8,7 @@ bijgewerkt: 2026-12-03
 
 # Programma van eisen (Bijlage 1.2)
 
-Bron: [PvE in de momentopname](../../bronnen/github/2026-11-26/pve/Bijlage%201.2%20-%20Programma%20van%20eisen.md) · [xlsx](../../bronnen/github/2026-11-26/pve/Bijlage%201.2%20-%20Programma%20van%20eisen.xlsx) · [manifest](../../bronnen/github/2026-11-26/manifest.json) · [GitHub](https://github.com/VNG-Realisatie/Softwarecatalogus/blob/a6ad665dbc763c0dff38a641fca790fe45951440/docs/aanbesteding/Bijlage%201.2%20-%20Programma%20van%20eisen.xlsx)
+Bron: [PvE in de momentopname](../../bronnen/github/2026-12-03/pve/Bijlage%201.2%20-%20Programma%20van%20eisen.md) · [xlsx](../../bronnen/github/2026-12-03/pve/Bijlage%201.2%20-%20Programma%20van%20eisen.xlsx) · [manifest](../../bronnen/github/2026-12-03/manifest.json) · [GitHub](https://github.com/VNG-Realisatie/Softwarecatalogus/blob/a6ad665dbc763c0dff38a641fca790fe45951440/docs/aanbesteding/Bijlage%201.2%20-%20Programma%20van%20eisen.xlsx)
 
 ## Kern
 

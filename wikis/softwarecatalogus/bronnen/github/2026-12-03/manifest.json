@@ -1,0 +1,21 @@
+{
+ "vorige": "2026-11-26",
+ "repository": "VNG-Realisatie/Softwarecatalogus",
+ "opgehaald": "2026-12-03T09:35:13+00:00",
+ "branch": "documentation",
+ "commit": "a6ad665dbc763c0dff38a641fca790fe45951440",
+ "pve": "docs/aanbesteding/Bijlage 1.2 - Programma van eisen.xlsx",
+ "project": "VNG-Realisatie project 17: Realisatie softwarecatalogus",
+ "issue_selectie": "issues met veld 'PvE' in project 17, plus hun sub-issues, plus de contextissues",
+ "context_issues": {
+  "160": "performance van views; #154 (PvE 77) ging erin op (besluit van de redacteur, 2026-12-02)"
+ },
+ "aantallen": {
+  "issues": 129,
+  "issues_met_pve": 106,
+  "contextissues": 1,
+  "issues_open": 89,
+  "issues_gesloten": 40,
+  "prs": 7
+ }
+}

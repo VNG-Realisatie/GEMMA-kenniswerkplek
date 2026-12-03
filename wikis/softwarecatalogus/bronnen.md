@@ -22,7 +22,7 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 | [Archi-model Softwarecatalogus](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) | 2026-12-03 | leidend (concept) | Informatiemodel met de gemeentelijke blik: begrippen, objecten, gegevens, waardenlijsten, applicatieservices, interfaces | alle |
 | [GIV (CIM SWC 0.99)](bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) | 2022-10-11 | baseline | Informatiemodel voor alle sectoren: wat de catalogus minstens moet kennen | alle |
 | [GEMMA-model](bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) | 2026-10-02 | referentie | Referentiecomponenten, standaarden, standaardversies | Aanbod, Gebruik, Referentiearchitectuur, API |
-| GitHub-issues ([overzicht](achtergrond/issues.md)) | 2026-11-26: 128 issues, 7 PR's | historisch | Gezichtspunten, ideeën en eerdere besluiten | alle |
+| GitHub-issues ([overzicht](achtergrond/issues.md)) | 2026-12-03: 129 issues (waarvan 1 contextissue), 7 PR's | historisch | Gezichtspunten, ideeën en eerdere besluiten | alle |
 
 Wat de statussen betekenen:
 
@@ -44,7 +44,7 @@ Hoe de voorrang doorwerkt in een specificatie (conflicten, todo's, bewuste afwij
 
 ## Issues lezen en filteren
 
-**Selectie** — Issues uit project 17 *Realisatie softwarecatalogus* van `VNG-Realisatie/Softwarecatalogus` met een PvE-nummer (veld `PvE`), Eis of Wens, plus hun sub-issues. Een ander issue komt alleen als context in beeld, als een geselecteerd issue ernaar verwijst. De momentopname bevat per issue de beschrijving, genummerde reacties, projectvelden, statusgeschiedenis en gekoppelde PR's.
+**Selectie** — Issues uit project 17 *Realisatie softwarecatalogus* van `VNG-Realisatie/Softwarecatalogus` met een PvE-nummer (veld `PvE`), Eis of Wens, plus hun sub-issues. Een ander issue komt alleen als context in beeld, als een geselecteerd issue ernaar verwijst en de redacteur het aanwijst; `tools/ophalen.py` haalt het dan mee op. De momentopname bevat per issue de beschrijving, genummerde reacties, projectvelden, statusgeschiedenis en gekoppelde PR's.
 
 **Scope** — Alleen inhoud telt: eisen, uitwerkingen van PvE-eisen, toegevoegde eisen en acceptatiecriteria. De realisatie van toen valt erbuiten: bugs, testbevindingen, deploys, testomgevingen, technische keuzes van de leverancier, ontwikkelaarsverhalen. De vernieuwing realiseert opnieuw, op een andere stack.
 

@@ -287,7 +287,7 @@ Geen.
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | vastgesteld |
-| Bronnen | [Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) rij 77; [#68](../bronduidingen/issues/68.md) (goedgekeurd); [#122](../bronduidingen/issues/122.md) (goedgekeurd); [#123](../bronduidingen/issues/123.md) (goedgekeurd); [#72](../bronduidingen/issues/72.md) (goedgekeurd, r21); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12 |
+| Bronnen | [Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) rij 77; [#68](../bronduidingen/issues/68.md) (goedgekeurd); [#122](../bronduidingen/issues/122.md) (goedgekeurd); [#123](../bronduidingen/issues/123.md) (goedgekeurd); [#72](../bronduidingen/issues/72.md) (goedgekeurd, r21); [#160](../bronduidingen/issues/160.md) (goedgekeurd, r11, r12); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12 |
 
 **Acceptatiecriteria**
 
@@ -314,7 +314,8 @@ Geen.
 - "De SVG moet consistent zijn met de visuele stijl en structuur van GEMMA Online." ([document, rij 77](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
 - Consistent betekent onder meer: elementen en relaties in "`Segoe UI 9 regular`" ([#68](../bronduidingen/issues/68.md) r16), en een note (legenda) "default links uitlijnen en geen tooltip tonen" ([#68](../bronduidingen/issues/68.md) r23). De toets is een set testviews met nesting, relaties met bendpoints en labels, kruisende relaties, groupings als achtergrond, elementen uit de motivatielaag en notes met een legenda ([#68](../bronduidingen/issues/68.md) r4, r10), vergeleken met dezelfde views op GEMMA Online *(afgeleid: [#68](../bronduidingen/issues/68.md), Inzichten)*.
 - De weergave werkt in de browsers die bezoekers het meest gebruiken ([#68](../bronduidingen/issues/68.md) r19); welke dat zijn, hoort bij de niet-functionele eisen ([todo](../todo.md)).
-- Een view met het grootste pakketoverzicht in de catalogus is binnen 3 seconden zichtbaar. Een besluitnemer vond 30 seconden "te lang" en noemde 3 seconden "heel mooi" ([#68](../bronduidingen/issues/68.md) r11); #160 (performance van views) wordt als context opgehaald ([todo](../todo.md)).
+- Een view met het grootste pakketoverzicht in de catalogus is binnen 3 seconden zichtbaar. Een besluitnemer vond 30 seconden "te lang" en noemde 3 seconden "heel mooi" ([#68](../bronduidingen/issues/68.md) r11). Hoe dat wordt gemeten, is een open vraag.
+- Tijdens het laden van een grote view ziet de gebruiker dat het even kan duren ([#160](../bronduidingen/issues/160.md) r11, r12).
 - "De SVG bevat de definities van de getoonde elementen en toont deze als over een element wordt gehovered." ([document, rij 77](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend)); dat is de uitleg van [75](#75-uitleg-bij-gemma-concepten). Elk element in de view linkt via een icoon naar GEMMA Online ([76](#76-doorverwijzen-naar-gemma-online)).
 
 *Inzoomen en downloaden*
@@ -337,5 +338,6 @@ Geen.
 
 **Open vragen**
 
+- **Meting van de laadtijd.** Wanneer telt de view als geladen: zichtbaar, of ook bedienbaar (tooltips, zoomen), wat bij een grote view 20 seconden later kon zijn ([#160](../bronduidingen/issues/160.md) r12)? En met welke view, welk pakketoverzicht, welke browser en welke hardware wordt gemeten? [#160](../bronduidingen/issues/160.md) noemt als testgeval de grootste view (388 nodes) en geeft een niet-vastgestelde norm van gemiddeld 3 seconden per stap (view, gebruik, applicaties, deelnemingen) en 11 seconden in totaal (r13, r14). *Voorstel:* 3 seconden voor view en pakketoverzicht samen, gemeten tot de view bedienbaar is, met de grootste view en het grootste pakketoverzicht, in de meest gebruikte browser op een gangbare kantoorlaptop.
 - **Veel pakketten in één referentiecomponent.** [#72](../bronduidingen/issues/72.md) r21 noemt kleinere nodes "lelijk bij meer dan 2 applicaties" en vraagt suggesties. Te onderzoeken: een layout-bibliotheek of -algoritme (zoals tiling) dat de nodes van referentiecomponenten op de view groter maakt, zodat meer pakketten passen; daarnaast het voorstel om boven een aantal (bijvoorbeeld 6) het aantal pakketten in de node te tonen, met de namen in de tooltip.
 - **Diensten als referentieconcept.** Het document noemt "andere referentieconcepten zoals applicatieservices of diensten"; welke diensten (buitengemeentelijke diensten uit de GEMMA, of diensten uit het aanbod) zegt het niet.

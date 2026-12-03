@@ -84,7 +84,7 @@ Uit de beslisronde van [Beheren content en configuratie](specificaties/beheren-c
 
 Open vragen uit [Referentiearchitectuur](specificaties/referentiearchitectuur.md) die bij een ander functiegebied horen.
 
-- [ ] **Niet-functioneel (overgeslagen): Ondersteunde browsers.** De weergave van een view moet werken in de browsers die bezoekers het meest gebruiken ([#68](bronduidingen/issues/68.md) r19); de lijst staat alleen in een afbeelding. Te doen: de ondersteunde browsers als tekst vastleggen bij de niet-functionele eisen. Specificatie: 77.
+- [ ] **Niet-functioneel (overgeslagen): Ondersteunde browsers.** De weergave van een view moet werken in de browsers die bezoekers het meest gebruiken ([#68](bronduidingen/issues/68.md) r19); de lijst staat daar in een afbeelding, [#160](bronduidingen/issues/160.md) r7 noemt Edge, Chrome en Firefox (Edge en Chrome samen 70% van de bezoekers). Te doen: de ondersteunde browsers als tekst vastleggen bij de niet-functionele eisen. Specificatie: 77.
 
 ## Vragen aan de product owner (Toegangsbeveiliging, 2026-12-02)
 
@@ -101,7 +101,7 @@ Open vragen uit [Toegangsbeveiliging](specificaties/toegangsbeveiliging.md) die 
 
 ## Bronnen aanvullen (2026-12-02)
 
-- [ ] **#160 ophalen als context.** [#154](bronduidingen/issues/154.md) (plotten, performance) ging op in #160 (performance van views), dat geen PvE-nummer heeft en niet in de momentopname staat. Besluit (besluit van de redacteur, 2026-12-02): ophalen als context. Te doen: `tools/ophalen.py` uitbreiden, een nieuwe momentopname maken, een bronduiding schrijven en de norm van 3 seconden in 77 ertegen toetsen. Specificatie: [Referentiearchitectuur](specificaties/referentiearchitectuur.md) 77.
+- [x] **#160 ophalen als context.** [#154](bronduidingen/issues/154.md) (plotten, performance) ging op in #160 (performance van views), dat geen PvE-nummer heeft. Besluit (besluit van de redacteur, 2026-12-02): ophalen als context. Gedaan (2026-12-03): momentopname 2026-12-03 met #160 als contextissue, bronduiding [#160](bronduidingen/issues/160.md); de toets van de norm van 3 seconden staat in 77 als open vraag *Meting van de laadtijd*. Specificatie: [Referentiearchitectuur](specificaties/referentiearchitectuur.md) 77.
 
 ## Data-migratie: bijlage met omzettingstabellen (2026-12-02)
 
