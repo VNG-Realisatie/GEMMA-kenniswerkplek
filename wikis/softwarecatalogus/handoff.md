@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht (2026-12-03, conceptueel informatiemodel gemeenten besloten). Wordt bij elke overdracht overschreven.
+Overdracht (2026-12-03, blok 1 van het informatiemodel klaar). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -11,9 +11,15 @@ Overdracht (2026-12-03, conceptueel informatiemodel gemeenten besloten). Wordt b
 
 ## Volgende klus
 
-1. Blok 1 van [het plan voor het informatiemodel](plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md): YAML-formaat, `tools/informatiemodel.py` (skelet, renderen, dekking), de huidige inhoud zonder verlies overzetten. De redacteur keurt het formaat en de gerenderde pagina.
-2. De redacteur, los daarvan: de vragen aan de product owner voorleggen; de antwoorden gaan in de specificaties (en de verplichte gegevens in blok 3).
+1. Blok 2 van [het plan voor het informatiemodel](plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md): attributen aanvullen uit de vijf bronnen, met de bron per attribuut; wat geen bron uitwerkt, is *open*. Eerst een voorstel voor de velden van een attribuut (de gegevens die nu als begrip staan, zoals CBS-nummer, worden attributen onder hun entiteit) en voor de tabel op de pagina; de redacteur keurt dat.
+2. De redacteur, los daarvan: de vragen aan de product owner voorleggen.
+
+## Blok 1 (klaar, 2026-12-03)
+
+- `informatiemodel/*.yaml` (een bestand per sectie plus `pagina.yaml`) is de bron; `tools/informatiemodel.py` heeft `render`, `dekking` en `skelet`, met tests. De pagina is inhoudelijk gelijk aan de vorige.
+- Dekking: 0 fouten; meldingen voor Organisatierol, Programma en Prijsmodel (geen Archi-object). Relaties hebben nog geen Archi-id.
+- Een begrip heeft `soort`, `archi` (één id of een lijst), `definitie`, `bron` en `andere_termen` als tekst met links; een waarde heeft `van`.
 
 ## Modeladvies
 
-Blok 1 is middel (formaat en script, nauwkeurig overzetten). Een nieuwe Sessie is verstandig, met deze startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md; voer blok 1 uit en leg het YAML-formaat voor voordat je de inhoud overzet."
+Blok 2 is middel. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md; voer blok 2 uit en leg eerst het formaat van een attribuut en de tabel voor."

@@ -1,0 +1,61 @@
+begrippen:
+- id: account
+  naam: Account
+  soort: entiteit
+  archi: id-69bbb559622b4095a33936cc66b047f6
+  definitie: Digitale identiteit van een persoon die de catalogus gebruikt; is via nul of meer accountkoppelingen met organisaties verbonden. Zonder koppeling heeft een account de toegang van een bezoeker (PvE 81).
+  bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
+  andere_termen: 'PvE: gebruikersaccount'
+- id: naam-account
+  naam: Naam (account)
+  soort: gegeven
+  definitie: Voornaam, tussenvoegsel, achternaam.
+  bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
+- id: e-mailadres-account
+  naam: E-mailadres (account)
+  soort: gegeven
+  definitie: Verplicht; is de gebruikersnaam.
+  bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (alleen e-mail verplicht)'
+- id: telefoonnummer-functie-account
+  naam: Telefoonnummer, functie (account)
+  soort: gegeven
+  definitie: Verplichtheid open.
+  bron: '[#65](../bronduidingen/issues/65.md) r6'
+- id: laatste-inlog
+  naam: Laatste inlog
+  soort: gegeven
+  definitie: 'De laatste inlog van het account, en de laatste activiteit voor de eigen organisatie. Open: gegeven of gedrag van de software.'
+  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
+- id: logging-van-rechten
+  naam: Logging van rechten
+  soort: gegeven
+  definitie: 'Legt de gebeurtenissen van §8 van het document vast; de functioneel beheerder ziet alle logging, een beheerder die van de eigen organisatie. Open: gegeven of gedrag van de software (PvE 90).'
+  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §8; besluit van de redacteur, 2026-12-02'
+- id: accountkoppeling
+  naam: Accountkoppeling
+  soort: entiteit
+  archi: id-455a364857624322b3dc8ea400ed522c
+  definitie: De verbinding tussen een account en een organisatie, met de gebruikersrollen die voor die organisatie zijn toegekend (één of meer). Eén account kan aan meer organisaties gekoppeld zijn, ook aan een leverancier en een gemeente tegelijk; elke organisatie besluit zelf of zij een bestaand account koppelt of een nieuw account aanmaakt. In tekst altijd voluit, niet *koppeling*.
+  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Accountkoppeling; besluiten van de redacteur, 2026-12-01 en 2026-12-02 (naam; [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
+  andere_termen: 'Document: organisatiekoppeling. GIV: Gebruikersrol, de relatieklasse tussen gebruikersaccount en organisatie, met `roltype` en `isAanspreekpunt`'
+- id: gebruikersrol
+  naam: Gebruikersrol
+  soort: waardenlijst
+  archi: id-1d834a1587dd498399d3c3bf94289616
+  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie, en alleen een functioneel beheerder kent ze toe). Bezoeker is geen gebruikersrol: het is de toegang zonder rol, zonder account of met een account zonder accountkoppeling. CISO en IBD-beheerder komen bij de IBD-wensen.'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
+  andere_termen: 'GIV: Roltypelijst (administrator, beheerder, raadpleger). Document (vervangen): zes rollen, met bezoeker. PvE: ook aanbod-raadpleger (de bezoeker), CISO en IBD-beheerder'
+- id: contactpersoon
+  naam: Contactpersoon
+  soort: entiteit
+  archi: id-97b24d81b8334c3097e9895b13684958
+  definitie: 'Persoon die vragen beantwoordt over software, een dienst of een gebruik; hoort bij een account. Open: heeft een contactpersoon eigen gegevens naast die van het account?'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
+  andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
+- id: aanspreekpunt
+  naam: Aanspreekpunt
+  soort: gegeven
+  archi: id-7431027ad59c42f4a72711407757c5fe
+  definitie: 'Contactpersoon met `isAanspreekpunt` (ja, nee): de persoon die benaderd kan worden over de organisatieregistratie; elke organisatie heeft er minimaal één. Een algemeen adres vervangt het niet. Er is één object Contactpersoon.'
+  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; besluit van de redacteur, 2026-12-01'
+  andere_termen: 'GIV: `isAanspreekpunt`, "contactpersoon die een Organisatie vertegenwoordigd". Document §6 stap 7: contactpersoon. [#73](../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../todo.md))'

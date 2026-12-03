@@ -1,0 +1,84 @@
+begrippen:
+- id: gebruik
+  naam: Gebruik
+  soort: entiteit
+  archi: id-339668af997f442290e485a73a5c72f2
+  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het is van software, een dienst of een koppeling, met de versie als optie (een gebruik van software kan ook van een hostingdienst zijn, zie Hosting), en heeft een gebruiksstatus met datum.'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), Gebruik (voorzieninggebruik)'
+  andere_termen: 'GIV: Voorzieninggebruik, over één versie (bewuste afwijking, zie [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). PvE: gebruikte pakketten'
+- id: gebruiksstatus
+  naam: Gebruiksstatus
+  soort: waardenlijst
+  archi: id-0d8c327b29234f7ab00b53b30845f761
+  definitie: 'Status van een gebruik volgens de afnemer, met de datum waarop zij inging: gepland, in productie, uit te faseren, uitgefaseerd.'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  andere_termen: 'Archi-model tot 2026-12-03: Status en datum gebruik'
+- id: registreert-voor-deelnemer
+  naam: Registreert voor deelnemer
+  soort: relatie
+  definitie: Een samenwerking registreert gebruik voor de gemeenten die deelnemer van haar zijn.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), *registreert voor deelnemer*; PvE 39 (geciteerd in [#57](../bronduidingen/issues/57.md))'
+  andere_termen: '[#57](../bronduidingen/issues/57.md) r3: deelneming'
+- id: bevestigingsstatus
+  naam: Bevestigingsstatus
+  soort: gegeven
+  definitie: Voorgesteld, bevestigd, afgewezen; voor een gebruik dat een aanbieder voorstelde. Telt pas mee na bevestiging.
+  bron: '[PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren), [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
+  andere_termen: 'PvE 8: "als concept". Archi-model: ontbreekt. Zie *voorgesteld gebruik* ([Begrippen](begrippen.md))'
+- id: gebruikt-voor
+  naam: Gebruikt voor
+  soort: relatie
+  definitie: De referentieconcepten waarvoor de afnemer het softwarepakket gebruikt, minstens één per gebruik (1..*); naast *geschikt voor*, de opgave van de aanbieder.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), Gebruik; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"; besluit van de redacteur, 2026-12-02 ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+  andere_termen: 'Huidige export: *wordt gebruikt voor*'
+- id: hostingoptie
+  naam: Hostingoptie
+  soort: relatie
+  definitie: Precies één cloud dienstverleningsmodel, uit die van de software; bij IaaS, PaaS of SaaS ook de hostingdienst (zie Hosting).
+  bron: '[PvE 15](../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), *wordt afgenomen als*; besluit van de redacteur, 2026-12-02 ([Aanbod 15](aanbod.md#15-waar-een-gebruikt-pakket-draait))'
+  andere_termen: 'AMEFF-variant: *wordt afgenomen als*'
+- id: biv-classificatie
+  naam: BIV-classificatie
+  soort: gegeven
+  archi: id-2db1e9906f8d40c59118fa4e83f32b4e
+  definitie: Beschikbaarheid, integriteit, vertrouwelijkheid.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), BIV-classificatie ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+- id: ibp-risicoanalyse
+  naam: IBP-risicoanalyse
+  soort: gegeven
+  archi: id-4fd556f4242c4c74b7c5cf659ba392a7
+  definitie: Risico en maatregel; alleen zichtbaar voor de eigen organisatie.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik); besluit van de redacteur, 2026-12-02 ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+- id: interne-notitie
+  naam: Interne notitie
+  soort: gegeven
+  definitie: Vrije tekst bij een gebruik, alleen zichtbaar voor de eigen organisatie; bij een gebruik dat een samenwerking voor haar deelnemers registreerde voor de samenwerking en die deelnemers.
+  bron: '[#59](../bronduidingen/issues/59.md) r3; besluit van de redacteur, 2026-12-02 ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+  andere_termen: 'Archi-model: ontbreekt'
+- id: bronsysteem
+  naam: Bronsysteem
+  soort: gegeven
+  definitie: 'De externe toepassing die een gebruik via de API bijhoudt, met haar naam zichtbaar; zij leidt voor de gegevens die zij levert, de catalogus voor de rest. Open: gegeven of gedrag van de software.'
+  bron: besluiten van de redacteur, 2026-12-02 ([API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api); naam)
+  andere_termen: 'PvE 44: externe bron, CMDB'
+- id: overeenkomst
+  naam: Overeenkomst
+  soort: entiteit
+  archi: id-20b7f683a2bc4be29dd1e72d4be22cbf
+  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product", met een overeenkomsttype; betreft een gebruik, software of een dienst. Gegevens (de contractinformatie van PvE 36): looptijd (ingangsdatum en afloopdatum), prijs (een bedrag voor de eenmalige en een voor de jaarlijkse kosten) en verlengingsopties; alleen zichtbaar voor gemeenten, samenwerkingen en koepelorganisaties. Eén overeenkomst kan meer gebruiken van dezelfde afnemer betreffen (1..*).'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Overeenkomst (Contract); PvE 36 (geciteerd in [#17](../bronduidingen/issues/17.md)); besluit van de redacteur, 2026-12-02 ([Gebruik 36](gebruik.md#36-contractinformatie))'
+  andere_termen: 'GIV: Contract, met contractnummer, titel, ingangs- en afloopdatum. PvE 36: contractinformatie'
+- id: overeenkomsttype
+  naam: Overeenkomsttype
+  soort: waardenlijst
+  archi: id-d1f4e58b456f4034a330406bc7955618
+  definitie: 'Gebruiksrecht, abonnement, verwerkersovereenkomst; de lijst is niet af. Contract is geen type: het is de GIV-naam van de hele overeenkomst.'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt)'
+  andere_termen: 'Archi-model tot 2026-12-03: ook Contract, als groep boven gebruiksrecht en abonnement'
+- id: buitengemeentelijke-voorziening
+  naam: Buitengemeentelijke voorziening
+  soort: entiteit
+  archi: id-248ff09548ce4d3f97d8f36a3938556c
+  definitie: Voorziening buiten de gemeente, zoals BAG of BRP, waarmee een softwarepakket een externe koppeling heeft; de lijst komt uit de GEMMA.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen), Buitengemeentelijke voorziening; [#56](../bronduidingen/issues/56.md) r4; [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)'
+  andere_termen: '[#56](../bronduidingen/issues/56.md) r3: landelijke voorziening'

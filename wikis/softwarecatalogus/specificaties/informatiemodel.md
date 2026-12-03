@@ -4,6 +4,8 @@ type: specificaties
 bijgewerkt: 2026-12-03
 ---
 
+<!-- Gegenereerd uit informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
+
 # Informatiemodel
 
 De begrippen van het informatiemodel (entiteiten, specialisaties, relaties, gegevens en waardenlijsten) met hun definitie, waarden en kardinaliteit, de bron en de term die andere bronnen gebruiken. Het [Archi-model Softwarecatalogus](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) is leidend voor begrippen en een conceptueel informatiemodel: het geeft de structuur, en die moet kloppen en compleet zijn in entiteiten en relaties, met hun namen. Het toont een deel van de gegevens; de gegevens en waarden in de documentatie van de data-objecten zijn er ter verduidelijking, en kardinaliteiten hoeven er niet te kloppen. Deze pagina legt vast wat de bronnen en de besluiten daarover zeggen. Met het Archi-model vormt zij het conceptueel informatiemodel gemeenten: hoe gemeenten het GIV gebruiken; de opdrachtnemer zet het om naar het GIV en breidt het GIV uit voor de sector gemeenten ([API en informatiemodel 93](api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)) (besluit van de redacteur, 2026-12-03). Ze is niet volledig: een gegeven dat het model noemt en waarover geen bron of besluit iets toevoegt, staat er niet altijd.
