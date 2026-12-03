@@ -84,7 +84,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 93 | "De Softwarecatalogus en de Softwarecatalogus API worden gebaseerd op het informatiemodel voorzieningencatalogus" Rol en organisatie: geen. |
-| Omschrijving | De catalogus, zijn formulieren, datalaag en API's gebruiken de objecten, gegevens en waardenlijsten van het Archi-model Softwarecatalogus, dat op het GIV (het informatiemodel voorzieningencatalogus) is gebaseerd. Waar het Archi-model van het GIV afwijkt, is dat een bewuste keuze met een reden. De leverancier leidt uit een vastgestelde stand van het Archi-model een logisch informatiemodel af; VNG keurt het goed. |
+| Omschrijving | De catalogus, zijn formulieren, datalaag en API's gebruiken de entiteiten, relaties, attributen en waardenlijsten van het conceptueel informatiemodel gemeenten: hoe gemeenten het GIV (het informatiemodel voorzieningencatalogus) gebruiken. Waar het van het GIV afwijkt, is dat een bewuste keuze met een reden. De leverancier zet het om naar het GIV, breidt het GIV waar nodig uit en neemt er voor de sector gemeenten de termen, attributen en waardenlijsten in op; VNG keurt de omzetting goed. |
 | Informatiemodel | Het hele [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#inhoud), met de [wijzigingen ten opzichte van het GIV](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#wijzigingen-ten-opzichte-van-het-giv-aanvullend). |
 | Type | Niet-functioneel — informatiemodel |
 | Prioriteit | Eis |
@@ -96,10 +96,11 @@ Geen.
 
 - De catalogus en zijn API worden gebaseerd op het informatiemodel voorzieningencatalogus, het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) ([PvE 93](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Het ontwerp volgt het Archi-model dat op het GIV is gebaseerd, "met daarin de gewenste terminologie en een aanzet van waardenlijsten", "ook van de formulieren en API's" ([#96](../bronduidingen/issues/96.md) r6); het Archi-model is leidend voor begrippen, objecten, gegevens en waardenlijsten ([AGENTS.md van de wiki](../AGENTS.md), Bronnen wegen).
-- Elk object, elk gegeven en elke waardenlijst van de API's, de datalaag en de formulieren heeft een tegenhanger in het informatiemodel, met dezelfde naam.
+- VNG levert het conceptueel informatiemodel gemeenten: het Archi-model met de entiteiten en relaties (leidend), en [Informatiemodel](informatiemodel.md) met per entiteit de definitie, de attributen en de waardenlijsten.
+- Elk object, elk gegeven en elke waardenlijst van de API's, de datalaag en de formulieren heeft een tegenhanger in het conceptueel informatiemodel gemeenten, met dezelfde naam.
 - Elk objecttype van het GIV komt terug in het Archi-model, of het model legt een bewuste afwijking met reden vast.
-- De leverancier leidt in de bouw uit het Archi-model een logisch informatiemodel af, met per object de attributen, hun type, verplichtheid en kardinaliteit; VNG keurt het goed. De API-schema's en de datalaag volgen het logische model.
-- De leverancier gaat uit van een stand van het Archi-model die VNG vaststelt en bij de gunning meelevert. Een latere wijziging is een nieuwe stand met een wijzigingslijst, die via het wijzigingsbeheer van het contract de bouw bereikt.
+- De leverancier zet het conceptueel informatiemodel gemeenten om naar het GIV: per entiteit, relatie, attribuut en waardenlijst de tegenhanger in het GIV of een uitbreiding van het GIV, en de termen, attributen en waardenlijsten voor de sector gemeenten in het GIV. VNG keurt de omzetting goed. Het logische en technische model (datatypes, identificatie, historie, API-schema's, datalaag) zijn van de leverancier en volgen de omzetting.
+- De leverancier gaat uit van een stand van het conceptueel informatiemodel gemeenten die VNG vaststelt en bij de gunning meelevert. Een latere wijziging is een nieuwe stand met een wijzigingslijst, die via het wijzigingsbeheer van het contract de bouw bereikt.
 - Een afwijking van het GIV is een *bewuste afwijking*, met een reden; zo zijn het ontbreken van een KvK-nummer en het registreren van gebruik en koppelingen op het niveau van het softwarepakket bewuste afwijkingen ([GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md#conflicten), Conflicten 1 en 2).
 
 **Conflicten**
