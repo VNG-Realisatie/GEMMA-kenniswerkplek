@@ -3,7 +3,7 @@ begrippen:
   naam: Referentiearchitectuur
   soort: entiteit
   archi: id-090fedd2dd32442b863705ca652b0f8d
-  definitie: Architectuur van een sector met de referentieconcepten waaraan softwarepakketten worden gekoppeld; voor gemeenten de GEMMA. De catalogus leest haar in als ArchiMate-model, met een eigen model-ID, zodat meer referentiearchitecturen naast elkaar kunnen bestaan.
+  definitie: Architectuur van een sector met de referentieconcepten waaraan software wordt gekoppeld; voor gemeenten de GEMMA. De catalogus leest haar in als ArchiMate-model, met een eigen model-ID, zodat meer referentiearchitecturen naast elkaar kunnen bestaan.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [#148](../bronduidingen/issues/148.md) (`model-id`)'
   andere_termen: 'GIV: naam uit een vaste lijst (NORA, GEMMA, FORA, …). #148: ArchiMate-model'
   attributen:
@@ -34,7 +34,7 @@ begrippen:
   naam: Referentieconcept
   soort: entiteit
   archi: id-9ef04e6a8c384c5e944032d4fab51817
-  definitie: 'Concept uit een referentiearchitectuur waaraan softwarepakketten worden gekoppeld, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Specialisaties: referentiecomponent, technologiecomponent, bedrijfsobject. De catalogus is voorbereid op meer soorten dan de referentiecomponent.'
+  definitie: 'Concept uit een referentiearchitectuur waaraan software wordt gekoppeld, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Specialisaties: referentiecomponent, technologiecomponent, bedrijfsobject. De catalogus is voorbereid op meer soorten dan de referentiecomponent.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md)'
   andere_termen: 'GIV: Referentieconcept. PvE 74: GEMMA architectuurconcepten. GIV: ook `status`, niet overgenomen: de catalogus leest alleen de actuele release (besluit van de redacteur, 2026-12-03)'
   attributen:
@@ -91,7 +91,7 @@ begrippen:
   naam: Referentiecomponent
   soort: specialisatie
   archi: id-01dc077df20744be92e3215abd71192e
-  definitie: Referentieconcept uit de GEMMA waarvoor een applicatie *geschikt* is; meer per softwarepakket.
+  definitie: Referentieconcept uit de GEMMA waarvoor een applicatie *geschikt* is; meer per applicatie.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [#4](../bronduidingen/issues/4.md) r5'
   andere_termen: 'PvE 2: classificeren op referentiearchitecturen'
 - id: technologiecomponent

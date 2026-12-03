@@ -40,27 +40,27 @@
         <bpmn:flowNodeRef>Einde_inzicht</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="Start_aanbod" name="Aanbieder biedt een pakket aan" />
-    <bpmn:task id="Taak_registreren" name="Pakket registreren en classificeren (2, 4, 5, 7, 14)" />
+    <bpmn:startEvent id="Start_aanbod" name="Aanbieder biedt een applicatie aan" />
+    <bpmn:task id="Taak_registreren" name="Software registreren en classificeren (2, 4, 5, 7, 14)" />
     <bpmn:task id="Taak_contact" name="Contactpersoon en diensten vastleggen (3, 16)" />
-    <bpmn:task id="Taak_publiceren" name="Pakket publiceren (2)" />
+    <bpmn:task id="Taak_publiceren" name="Applicatie publiceren (2)" />
     <bpmn:task id="Taak_bijwerken" name="Aanbod bijwerken in tabel of spreadsheet (12a, 13, 19)" />
     <bpmn:endEvent id="Einde_actueel" name="Aanbod actueel" />
-    <bpmn:task id="Taak_afnemers" name="Afnemers van het pakket registreren (8)" />
-    <bpmn:startEvent id="Start_ontbreekt" name="Pakket ontbreekt" />
+    <bpmn:task id="Taak_afnemers" name="Afnemers van de applicatie registreren (8)" />
+    <bpmn:startEvent id="Start_ontbreekt" name="Applicatie ontbreekt" />
     <bpmn:exclusiveGateway id="Keuze_aanbieder" name="Aanbieder in de catalogus?" />
     <bpmn:task id="Taak_aanbieder" name="Ontbrekende aanbieder registreren (67)" />
-    <bpmn:task id="Taak_opvoeren" name="Pakket opvoeren namens aanbieder (10)" />
+    <bpmn:task id="Taak_opvoeren" name="Applicatie opvoeren namens aanbieder (10)" />
     <bpmn:task id="Taak_concept" name="Concept tonen, aanbieder signaleren (6, 10)" />
-    <bpmn:task id="Taak_overnemen" name="Concept-pakket overnemen of weigeren (6)" />
-    <bpmn:task id="Taak_samenvoegen" name="Geregistreerde pakketten wijzigen of samenvoegen (9)" />
+    <bpmn:task id="Taak_overnemen" name="Niet overgenomen applicatie overnemen of weigeren (6)" />
+    <bpmn:task id="Taak_samenvoegen" name="Geregistreerde applicaties wijzigen of samenvoegen (9)" />
     <bpmn:endEvent id="Einde_opgeschoond" name="Opgeschoond" />
     <bpmn:task id="Taak_bevestigen" name="Voorgesteld gebruik bevestigen of afwijzen (8)" />
     <bpmn:task id="Taak_gebruik" name="Hosting, diensten en beoordeling registreren (15, 17, 18)" />
     <bpmn:endEvent id="Einde_gebruik" name="Gebruik geregistreerd" />
     <bpmn:task id="Taak_zoeken" name="Aanbod zoeken en filteren (1, 12)" />
-    <bpmn:task id="Taak_vergelijken" name="Pakketten of diensten vergelijken (21)" />
-    <bpmn:endEvent id="Einde_gekozen" name="Pakket gekozen" />
+    <bpmn:task id="Taak_vergelijken" name="Applicaties of diensten vergelijken (21)" />
+    <bpmn:endEvent id="Einde_gekozen" name="Applicatie gekozen" />
     <bpmn:startEvent id="Start_inzicht" name="Inzicht gevraagd" />
     <bpmn:task id="Taak_inzicht" name="Statistieken en advies raadplegen (11, 20)" />
     <bpmn:endEvent id="Einde_inzicht" name="Inzicht" />

@@ -14,7 +14,7 @@ bijgewerkt: 2026-12-03
 
 # Beheren content en configuratie
 
-Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
+Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-applicaties-overnemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
 
 ## Proces
 
@@ -94,7 +94,7 @@ Geen.
 - Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
 - De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
 - Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
-- De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)), uitgaande van de beginwaarden in het [informatiemodel](informatiemodel.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
+- De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [informatiemodel](informatiemodel.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
 - De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
 
 **Conflicten**
@@ -156,10 +156,10 @@ Geen.
 - De functioneel beheerder kan filteropties in overzichten toevoegen, aanpassen en verwijderen, en hun volgorde bepalen ([PvE 25](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
 - Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [informatiemodel](informatiemodel.md); [#27](../bronduidingen/issues/27.md), Inzichten)*.
-- De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-pakketoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../bronduidingen/issues/27.md), Inzichten)*.
-- Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *geregistreerd door* alleen voor gebruikers van afnemers en de functioneel beheerder ([Aanbod 9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
+- De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../bronduidingen/issues/27.md), Inzichten)*.
+- Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *geregistreerd door* alleen voor gebruikers van afnemers en de functioneel beheerder ([Aanbod 9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
 
-- De functioneel beheerder stelt per overzicht (aanbod, pakketoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters zichtbaar zijn, in welke volgorde, en met welk label en welke toelichting ([23](#23-toelichtende-teksten-en-foutmeldingen)).
+- De functioneel beheerder stelt per overzicht (aanbod, applicatieoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters zichtbaar zijn, in welke volgorde, en met welk label en welke toelichting ([23](#23-toelichtende-teksten-en-foutmeldingen)).
 - Een filter dat een eis voorschrijft, kan de functioneel beheerder verplaatsen en een ander label geven, maar niet verwijderen.
 
 **Conflicten**
@@ -197,7 +197,7 @@ Geen.
 - Een blok toont alleen wat de gebruikersrol en het organisatietype van de actieve organisatie toestaan *(afgeleid: inzage en rechten volgen de actieve organisatie, [Toegangsbeveiliging 83 en 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
 - De werkvoorraad van de gebruik-beheerder met de voorgestelde gebruiken ([Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen)) is een blok op het dashboard; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit.
 - Na de migratie toont het blok *Aan te vullen* de beheerder de gemigreerde objecten van zijn organisatie waaraan een verplicht gegeven ontbreekt: zie [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
-- De aanbod-beheerder krijgt het signaal van een pakket dat een afnemer onder zijn organisatie opvoerde "op dashboard of iets dergelijks" ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), [#8](../bronduidingen/issues/8.md) r14).
+- De aanbod-beheerder krijgt het signaal van een applicatie die een afnemer onder zijn organisatie opvoerde "op dashboard of iets dergelijks" ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-applicaties-overnemen), [#8](../bronduidingen/issues/8.md) r14).
 - De rollen zijn de vijf gebruikersrollen van [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); CISO en inkoper zijn geen rol *(afgeleid: besluit van de redacteur bij Toegangsbeveiliging 79)*.
 
 **Conflicten**
@@ -229,7 +229,7 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 - De zoekmachine vindt en toont geen gegevens die de zoekende gebruiker niet mag inzien *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
 
 - Waarderen is een gewicht per doorzocht veld, zodat bijvoorbeeld een treffer in de naam boven een treffer in de beschrijving komt; een gewijzigd gewicht verandert zonder ontwikkelaar de volgorde van de resultaten.
-- De functioneel beheerder kan geen object, zoals een pakket of een aanbieder, bovenaan de zoekresultaten zetten; zo blijft de catalogus neutraal tegenover aanbieders.
+- De functioneel beheerder kan geen object, zoals een applicatie of een aanbieder, bovenaan de zoekresultaten zetten; zo blijft de catalogus neutraal tegenover aanbieders.
 
 **Conflicten**
 

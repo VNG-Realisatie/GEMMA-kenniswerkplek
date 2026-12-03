@@ -44,14 +44,14 @@
     <bpmn:exclusiveGateway id="Keuze_gelukt" name="Import gelukt?" />
     <bpmn:task id="Taak_bijwerken" name="Model bijwerken, relaties behouden, release tonen (73)" />
     <bpmn:task id="Taak_ontsluiten" name="Concepten ontsluiten: filters, API, uitleg, links (74–76)" />
-    <bpmn:startEvent id="Start_vraag" name="Vraag over pakketten" />
+    <bpmn:startEvent id="Start_vraag" name="Vraag over applicaties" />
     <bpmn:task id="Taak_zoeken" name="Zoeken en filteren op GEMMA-concepten (74)" />
     <bpmn:task id="Taak_uitleg" name="Uitleg bekijken, doorklikken naar GEMMA Online (75, 76)" />
-    <bpmn:task id="Taak_overzicht" name="Pakketoverzicht of portfolio kiezen en filteren (Gebruik 31)" />
+    <bpmn:task id="Taak_overzicht" name="Applicatieoverzicht of portfolio kiezen en filteren (Gebruik 31)" />
     <bpmn:task id="Taak_plotten" name="View kiezen en plotten (77)" />
     <bpmn:task id="Taak_svg" name="Inzoomen, SVG downloaden (77)" />
     <bpmn:endEvent id="Einde_gesprek" name="Overzicht voor een gesprek" />
-    <bpmn:task id="Taak_exporteren" name="Gefilterd pakketoverzicht exporteren als AMEFF (72)" />
+    <bpmn:task id="Taak_exporteren" name="Gefilterd applicatieoverzicht exporteren als AMEFF (72)" />
     <bpmn:task id="Taak_inlezen" name="Inlezen in een architectuurtool (72)" />
     <bpmn:endEvent id="Einde_architectuur" name="Eigen architectuur bijgewerkt" />
     <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_release" targetRef="Taak_importeren" />

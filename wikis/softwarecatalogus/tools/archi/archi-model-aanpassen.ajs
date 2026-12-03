@@ -222,7 +222,7 @@ const DOCUMENTATIE = [
   [ID.referentieconcept, "Ingedeeld in\n- applicatieservices\n- bedrijfsfuncties\n- GEMMA-domeinen"],
   [ID.diensttype, "- Functioneel beheer (inrichten van applicatie zodat de gebruikers er goed mee kunnen werken)\n- Applicatiebeheer (ontwikkeling en onderhoud van applicatiecode)\n- Technisch beheer (zorgen dat het product veilig beschikbaarstellen)\n- Implementatieondersteuning\n- Opleidingen\n- Licentiereseller\n- Consultancy/advies\n- Informatiebeveiliging\n- Helpdesk en support\n- Hosting (de infrastructuur waarop software draait)"],
   [REL.dienstAanbiedenVoorModule, "Een dienst die voor de software wordt aangeboden, ook de hostingdienst waarop zij draait."],
-  [REL.gebruikVanDienst, "Ook de hostingdienst waarop het gebruikte softwarepakket draait."],
+  [REL.gebruikVanDienst, "Ook de hostingdienst waarop de gebruikte applicatie draait."],
   [REL.standaardversieImplementeertKoppeling, "Wie de koppeling registreerde of er eigenaar van is, legt vast op welke standaardversie zij is gerealiseerd."],
   [ID.compliancy, "Software ondersteunt een standaardversie, met een ondersteuningsindicatie en een testrapport als document."],
   [ID.bivClassificatie, "- Beschikbaarheid\n- Integriteit\n- Vertrouwelijkheid"],

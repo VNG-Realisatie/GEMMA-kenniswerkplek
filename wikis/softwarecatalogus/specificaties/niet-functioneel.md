@@ -94,7 +94,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 **Acceptatiecriteria**
 
 - Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een pakket registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
+- Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
 - De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](#102-informeren-bij-een-fout).
 
@@ -116,7 +116,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
 - Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../bronduidingen/issues/100.md) r5), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../bronduidingen/issues/100.md) r3).
 - De huisstijl wordt toegepast met kleuren die voldoen aan het contrastcriterium van WCAG: "er zijn meer opties qua kleuren mogelijk waardoor de contrastratio verbeterd" ([#100](../bronduidingen/issues/100.md) r3).
-- Gepubliceerde content: zie [Beheren content en configuratie 24](beheren-content-en-configuratie.md#24-content-publiceren); bediening van views met het toetsenbord: zie [Referentiearchitectuur 77](referentiearchitectuur.md#77-pakketoverzichten-plotten-op-een-view).
+- Gepubliceerde content: zie [Beheren content en configuratie 24](beheren-content-en-configuratie.md#24-content-publiceren); bediening van views met het toetsenbord: zie [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view).
 
 ## Informatiebeveiliging
 
@@ -161,7 +161,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 
 *Gebruiksgebeurtenissen*
 
-- De catalogus legt raadplegen vast als gebeurtenis met de organisatie en zonder de persoon: zoekopdrachten, bekeken pakketten, vergelijkingen, geladen views en exports.
+- De catalogus legt raadplegen vast als gebeurtenis met de organisatie en zonder de persoon: zoekopdrachten, bekeken applicaties, vergelijkingen, geladen views en exports.
 - De statistieken van [Aanbod 20](aanbod.md#20-statistieken) en de trends per maand komen uit de audit-logging en de gebruiksgebeurtenissen.
 
 **Open vragen**
@@ -272,7 +272,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 97 | "Als functioneel beheerder wil ik inzicht in het gebruik van de softwarecatalogus door middel van een open source en confrom privacy omgeving ingericht webstatistiekenpakket, zoals Matomo." Rol: Functioneel beheerder. |
-| Omschrijving | De functioneel beheerder krijgt inzicht in het bezoek en het gebruik van de catalogus, om verbeteringen te kiezen, met het webstatistiekenpakket dat VNG aanwijst (nu Piwik PRO, dat VNG.nl gebruikt), privacyvriendelijk ingericht. De statistieken voor raadplegers komen niet uit dit pakket ([90](#90-logging-van-activiteiten)). |
+| Omschrijving | De functioneel beheerder krijgt inzicht in het bezoek en het gebruik van de catalogus, om verbeteringen te kiezen, met het webstatistiekenpakket dat VNG aanwijst (nu Piwik PRO, dat VNG.nl gebruikt), privacyvriendelijk ingericht. De statistieken voor raadplegers komen niet uit deze applicatie ([90](#90-logging-van-activiteiten)). |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — onderhoudbaarheid (inzicht in gebruik), privacy |
 | Prioriteit | Eis |

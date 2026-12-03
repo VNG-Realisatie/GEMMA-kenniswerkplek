@@ -3,16 +3,16 @@ begrippen:
   naam: Software
   soort: entiteit
   archi: id-2dfaa33875934cfc95d82bcffa193bee
-  definitie: Applicatie of systeemsoftware die een aanbieder als eenheid aanbiedt; kan andere software omvatten (suite). Wat het PvE een *pakket* noemt; in teksten over het informatiemodel heet het softwarepakket (besluit van de redacteur, 2026-12-03). Heeft een optioneel logo ([#4](../bronduidingen/issues/4.md) r10).
+  definitie: Applicatie of systeemsoftware die een aanbieder als eenheid aanbiedt; kan andere software omvatten (suite). Wat het PvE een *pakket* noemt; in lopende tekst heet het een applicatie, en software waar applicatie en systeemsoftware naast elkaar staan of het verschil ertoe doet (besluit van de redacteur, 2026-12-03). Heeft een optioneel logo ([#4](../bronduidingen/issues/4.md) r10).
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Software; besluiten van de redacteur, 2026-12-03 (naam, definitie; Product vervalt)'
   andere_termen: 'Archi-model tot 2026-12-03: Module, naast *Product (voorziening)*. PvE: pakket. GIV: Voorziening. #66, #73: applicatie'
   attributen:
   - id: naam
     naam: Naam
-    definitie: Korte naam van het softwarepakket.
+    definitie: Korte naam van de applicatie.
     type: tekst
     kardinaliteit: '1'
-    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)'
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)'
     andere_termen: 'GIV: `voorzieningnaam`'
   - id: omschrijving
     naam: Omschrijving
@@ -23,35 +23,35 @@ begrippen:
     andere_termen: 'GIV: `objectomschrijving`'
   - id: url-productpagina
     naam: URL productpagina
-    definitie: Webpagina met de beschrijving van het softwarepakket.
+    definitie: Webpagina met de beschrijving van de applicatie.
     type: URL
     kardinaliteit: 0..1
     bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
     andere_termen: 'GIV: `externeURLProductpagina`'
   - id: logo
     naam: Logo
-    definitie: Logo van het softwarepakket.
+    definitie: Logo van de applicatie.
     type: document
     kardinaliteit: 0..1
-    bron: '[#4](../bronduidingen/issues/4.md) r10; [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
+    bron: '[#4](../bronduidingen/issues/4.md) r10; [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)'
   - id: softwaretype
     naam: Softwaretype
     definitie: Applicatie of systeemsoftware.
     type: waardenlijst
     waardenlijst: softwaretype
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)'
     andere_termen: 'GIV: `voorzieningstype`'
   - id: cloud-dienstverleningsmodel
     naam: Cloud dienstverleningsmodel
-    definitie: Hoe het softwarepakket wordt geleverd.
+    definitie: Hoe de applicatie wordt geleverd.
     type: waardenlijst
     waardenlijst: cloud-dienstverleningsmodel
     kardinaliteit: 1..*
     bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [#9](../bronduidingen/issues/9.md) r11'
   - id: hostinglocatie
     naam: Hostinglocatie
-    definitie: Waar het softwarepakket wordt gehost.
+    definitie: Waar de applicatie wordt gehost.
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
     kardinaliteit: 0..*
@@ -60,7 +60,7 @@ begrippen:
     regel: Minstens één bij cloud dienstverleningsmodel IaaS, PaaS of SaaS ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)).
   - id: jurisdictie
     naam: Jurisdictie
-    definitie: Onder welk recht het softwarepakket wordt gehost.
+    definitie: Onder welk recht de applicatie wordt gehost.
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
     kardinaliteit: 0..*
@@ -93,11 +93,11 @@ begrippen:
     bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: overnamestatus
     naam: Overnamestatus
-    definitie: Of de aanbieder het door een ander opgevoerde softwarepakket heeft overgenomen.
+    definitie: Of de aanbieder de door een ander opgevoerde applicatie heeft overgenomen.
     type: waardenlijst
     waardenlijst: overnamestatus
     kardinaliteit: '1'
-    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
+    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
 - id: softwaretype
   naam: Softwaretype
   soort: waardenlijst
@@ -112,7 +112,7 @@ begrippen:
   naam: Softwareversie
   soort: entiteit
   archi: id-0ab3738b82734d5ab67d224344c60f43
-  definitie: 'Versie van software, met een aanbodstatus en een datum per aanbodstatus. "Software heeft minimaal één versie (default de ''actuele versie'')"; meer versies alleen als de afnemer het softwarepakket zelf kan hosten (afgeleid: [#4](../bronduidingen/issues/4.md) r10). De omzetting van de huidige statussen staat bij de migratie.'
+  definitie: 'Versie van software, met een aanbodstatus en een datum per aanbodstatus. "Software heeft minimaal één versie (default de ''actuele versie'')"; meer versies alleen als de afnemer de applicatie zelf kan hosten (afgeleid: [#4](../bronduidingen/issues/4.md) r10). De omzetting van de huidige statussen staat bij de migratie.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Softwareversie, Conflicten 5; besluit van de redacteur, 2026-12-03 (naam)'
   andere_termen: 'Archi-model tot 2026-12-03: Moduleversie. GIV: Voorzieningversie. PvE: versie. Bewuste afwijking van het GIV: daar staat de voorzieningversie centraal en is een gebruik van precies één versie; hier staat software centraal, heeft software in het aanbod minstens één versie, en heeft een gebruik nul of meer versies (besluit van de redacteur, 2026-12-03)'
   attributen:
@@ -122,7 +122,7 @@ begrippen:
     regel: Heeft software geen eigen versies, dan is er de actuele versie.
     type: tekst
     kardinaliteit: '1'
-    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder); besluit van de redacteur, 2026-12-03 (één aanduiding)'
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder); besluit van de redacteur, 2026-12-03 (één aanduiding)'
     andere_termen: 'GIV: `versienaam`; `versienummer` niet overgenomen, één aanduiding per versie volstaat. Huidige catalogus: `pakketversie_naam`'
   - id: omschrijving
     naam: Omschrijving
@@ -137,7 +137,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: aanbodstatus
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)'
   - id: datum-in-ontwikkeling
     naam: In ontwikkeling
     groep: Datum per aanbodstatus
@@ -173,15 +173,15 @@ begrippen:
   naam: Aanbodstatus
   soort: waardenlijst
   archi: id-cca3207b126640e38a8cb5ecd5f6aa4b
-  definitie: 'Status van een softwareversie of een koppeling volgens de aanbieder, met de datum waarop zij inging (bij een softwareversie een datum per status): in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie of koppeling levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus). Een softwarepakket is teruggetrokken als al zijn versies teruggetrokken zijn ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken pakket)'
+  definitie: 'Status van een softwareversie of een koppeling volgens de aanbieder, met de datum waarop zij inging (bij een softwareversie een datum per status): in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie of koppeling levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus). Een applicatie is teruggetrokken als al haar versies teruggetrokken zijn ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie)'
   andere_termen: 'Archi-model tot 2026-12-03: Status en datum aanbod'
   beheer: vast
 - id: overnamestatus
   naam: Overnamestatus
   soort: waardenlijst
-  definitie: 'Niet overgenomen, overgenomen of geweigerd. Niet overgenomen is software of een koppeling die een gebruik-beheerder namens een aanbieder opvoerde en die de aanbieder nog niet heeft overgenomen; geweigerd is wat de aanbieder weigerde, en dat de functioneel beheerder afhandelt ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-pakketten-overnemen), [9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)).'
-  bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam); besluit van de redacteur, 2026-12-03 (geweigerd)
+  definitie: 'Niet overgenomen, overgenomen of geweigerd. Niet overgenomen is software of een koppeling die een gebruik-beheerder namens een aanbieder opvoerde en die de aanbieder nog niet heeft overgenomen; geweigerd is wat de aanbieder weigerde, en dat de functioneel beheerder afhandelt ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-applicaties-overnemen), [9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders)).'
+  bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam); besluit van de redacteur, 2026-12-03 (geweigerd)
   andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. Archi-model: ontbreekt'
   beheer: vast
 - id: licentie
@@ -202,7 +202,7 @@ begrippen:
   naam: Cloud dienstverleningsmodel
   soort: waardenlijst
   archi: id-0354d89a32ec4af68aae4f21931fe84b
-  definitie: 'Hoe een softwarepakket wordt geleverd: On-premises (self managed), IaaS, PaaS, SaaS; één of meer per softwarepakket. Waarden uit de GEMMA.'
+  definitie: 'Hoe een applicatie wordt geleverd: On-premises (self managed), IaaS, PaaS, SaaS; één of meer per applicatie. Waarden uit de GEMMA.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../bronduidingen/issues/9.md) r11 (meerdere)'
   andere_termen: 'PvE 7: on-premise of cloud. [#9](../bronduidingen/issues/9.md) r4: hosting. [#38](../bronduidingen/issues/38.md) r11: opties voor hosting'
   beheer: GEMMA
@@ -212,7 +212,7 @@ begrippen:
   archi:
   - id-2c50cde9641a4f828b8d3769fbf86b1c
   - id-99219d94c7cc4495aba58d85013173bc
-  definitie: 'Waar een softwarepakket wordt gehost en onder welk recht; elk: Nederland, overige EU, VS, overig buiten EU.'
+  definitie: 'Waar een applicatie wordt gehost en onder welk recht; elk: Nederland, overige EU, VS, overig buiten EU.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../bronduidingen/issues/38.md) r11, [#54](../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
   beheer: functioneel beheerder
 - id: hosting
@@ -225,20 +225,20 @@ begrippen:
 - id: geschikt-voor
   naam: Geschikt voor
   soort: relatie
-  definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per softwarepakket; bij een door een gemeente of samenwerking opgevoerd pakket dat de aanbieder nog niet overnam, de opgave van die afnemer, tot de aanbieder het overneemt ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+  definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per software; bij een door een gemeente of samenwerking opgevoerde applicatie die de aanbieder nog niet overnam, de opgave van die afnemer, tot de aanbieder haar overneemt ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../bronduidingen/issues/4.md) r5'
   andere_termen: 'PvE 2: classificeren. AMEFF-export: *is geschikt voor*'
 - id: beheerd-of-geraadpleegd
   naam: Beheerd of geraadpleegd
   soort: relatie
-  definitie: De bedrijfsobjecten die een applicatie beheert of raadpleegt; de opgave van de aanbieder, nul of meer per softwarepakket.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *wordt beheerd of geraadpleegd*; [Aanbod 21](aanbod.md#21-pakketten-vergelijken); besluit van de redacteur, 2026-12-03'
+  definitie: De bedrijfsobjecten die een applicatie beheert of raadpleegt; de opgave van de aanbieder, nul of meer per applicatie.
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *wordt beheerd of geraadpleegd*; [Aanbod 21](aanbod.md#21-applicaties-vergelijken); besluit van de redacteur, 2026-12-03'
 - id: dienst
   naam: Dienst
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
-  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer softwarepakketten en koppelingen, met een diensttype, een omschrijving en een prijsmodel.'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](aanbod.md#21-pakketten-vergelijken))'
+  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, met een diensttype, een omschrijving en een prijsmodel.'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](aanbod.md#21-applicaties-vergelijken))'
   andere_termen: 'GIV: Voorzieningaanbod. #144 r4: dienstverlener (geen organisatietype)'
   attributen:
   - id: naam
@@ -254,20 +254,20 @@ begrippen:
     type: waardenlijst
     waardenlijst: diensttype
     kardinaliteit: '1'
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)'
   - id: omschrijving
     naam: Omschrijving
     definitie: Beschrijving van de dienst in een aantal zinnen.
     type: tekst
     kardinaliteit: '1'
-    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)'
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)'
   - id: prijsmodel
     naam: Prijsmodel
     definitie: Prijsvorm van de dienst.
     type: waardenlijst
     waardenlijst: prijsmodel
     kardinaliteit: '1'
-    bron: '[Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)'
+    bron: '[Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)'
 - id: diensttype
   naam: Diensttype
   soort: waardenlijst
@@ -292,7 +292,7 @@ begrippen:
   attributen:
   - id: ondersteuningsindicatie
     naam: Ondersteuningsindicatie
-    definitie: Of het softwarepakket de standaardversie ondersteunt.
+    definitie: Of de applicatie de standaardversie ondersteunt.
     type: ja/nee
     kardinaliteit: '1'
     bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)'
@@ -376,14 +376,14 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee softwarepakketten (interne koppeling), of tussen een softwarepakket en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, of zij is afgewezen, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
+  definitie: 'Verbinding tussen twee applicaties (interne koppeling), of tussen een applicatie en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, of zij is afgewezen, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'GIV: subtype van Voorziening. PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   attributen:
   - id: koppelingtype
     naam: Koppelingtype
     definitie: Intern of extern.
-    afgeleid: 'uit wat de koppeling verbindt: twee softwarepakketten, of een softwarepakket en een buitengemeentelijke voorziening.'
+    afgeleid: 'uit wat de koppeling verbindt: twee applicaties, of een applicatie en een buitengemeentelijke voorziening.'
     type: waardenlijst
     waardenlijst: koppelingtype
     kardinaliteit: '1'
@@ -428,10 +428,10 @@ begrippen:
     type: waardenlijst
     waardenlijst: overnamestatus
     kardinaliteit: '1'
-    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
+    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
   - id: afgewezen
     naam: Afgewezen
-    definitie: 'Of de koppeling is afgewezen door de aanbieder van een gekoppeld softwarepakket die niet de eigenaar van de koppeling is. Voorbeeld: aanbieder A registreert een koppeling tussen haar softwarepakket A en softwarepakket B van aanbieder B; aanbieder A is eigenaar van de koppeling, en aanbieder B wijst haar af. Wat er daarna gebeurt, staat in [Gebruik 40](gebruik.md#40-koppelingen-registreren).'
+    definitie: 'Of de koppeling is afgewezen door de aanbieder van een gekoppelde applicatie die niet de eigenaar van de koppeling is. Voorbeeld: aanbieder A registreert een koppeling tussen haar applicatie A en applicatie B van aanbieder B; aanbieder A is eigenaar van de koppeling, en aanbieder B wijst haar af. Wat er daarna gebeurt, staat in [Gebruik 40](gebruik.md#40-koppelingen-registreren).'
     type: ja/nee
     kardinaliteit: '1'
     bron: besluit van de redacteur, 2026-12-03 ([Gebruik 40](gebruik.md#40-koppelingen-registreren))

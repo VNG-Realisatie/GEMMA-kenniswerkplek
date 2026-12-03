@@ -40,23 +40,23 @@
     <bpmn:task id="Taak_voorstellen" name="Gebruik voorstellen (Aanbod 8)" />
     <bpmn:task id="Taak_werkvoorraad" name="Concept tonen, in werkvoorraad zetten (38)" />
     <bpmn:task id="Taak_delen" name="Gebruik tonen aan gemeenten en samenwerkingen (32)" />
-    <bpmn:startEvent id="Start_gebruik" name="Afnemer gebruikt een pakket" />
-    <bpmn:task id="Taak_selecteren" name="Pakket zoeken en selecteren (35)" />
-    <bpmn:exclusiveGateway id="Keuze_gevonden" name="Pakket in de catalogus?" />
-    <bpmn:task id="Taak_opvoeren" name="Pakket opvoeren namens aanbieder (Aanbod 10)" />
+    <bpmn:startEvent id="Start_gebruik" name="Afnemer gebruikt een applicatie" />
+    <bpmn:task id="Taak_selecteren" name="Applicatie zoeken en selecteren (35)" />
+    <bpmn:exclusiveGateway id="Keuze_gevonden" name="Applicatie in de catalogus?" />
+    <bpmn:task id="Taak_opvoeren" name="Applicatie opvoeren namens aanbieder (Aanbod 10)" />
     <bpmn:task id="Taak_bevestigen" name="Voorgesteld gebruik bevestigen of afwijzen (38)" />
     <bpmn:task id="Taak_gebruiksinfo" name="Gebruik, contract en notitie vastleggen (36, 37)" />
     <bpmn:task id="Taak_deelnemers" name="Als samenwerking: deelnemers kiezen (39)" />
     <bpmn:task id="Taak_koppelingen" name="Koppelingen met standaard registreren (40, 41)" />
     <bpmn:task id="Taak_bijwerken" name="Bijwerken, ook uit een CMDB; beoordelen (44, 46)" />
-    <bpmn:endEvent id="Einde_gebruik" name="Pakketoverzicht actueel" />
+    <bpmn:endEvent id="Einde_gebruik" name="Applicatieoverzicht actueel" />
     <bpmn:startEvent id="Start_inzicht" name="Vraag over het eigen landschap" />
-    <bpmn:task id="Taak_filteren" name="Eigen pakketoverzicht filteren, plotten, exporteren (31)" />
+    <bpmn:task id="Taak_filteren" name="Eigen applicatieoverzicht filteren, plotten, exporteren (31)" />
     <bpmn:task id="Taak_statistieken" name="Statistieken, diagram en advies bekijken (42, 43, 45)" />
     <bpmn:endEvent id="Einde_inzicht" name="Inzicht" />
     <bpmn:task id="Taak_zoeken" name="In al het gebruik zoeken en filteren (32)" />
-    <bpmn:task id="Taak_afnemers" name="Afnemers en vergelijkbare pakketten bekijken (34)" />
-    <bpmn:task id="Taak_buren" name="Pakketoverzicht van een andere gemeente bekijken (33)" />
+    <bpmn:task id="Taak_afnemers" name="Afnemers en vergelijkbare applicaties bekijken (34)" />
+    <bpmn:task id="Taak_buren" name="Applicatieoverzicht van een andere gemeente bekijken (33)" />
     <bpmn:endEvent id="Einde_contact" name="Contact gelegd" />
     <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_gebruik" targetRef="Taak_selecteren" />
     <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_selecteren" targetRef="Keuze_gevonden" />

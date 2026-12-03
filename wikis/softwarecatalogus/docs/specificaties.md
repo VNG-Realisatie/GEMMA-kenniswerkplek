@@ -12,7 +12,7 @@ Per functiegebied één pagina `specificaties/<functiegebied>.md`, ingedeeld naa
 - Geen onderbouwing: de verwijzingen in de criteria en de conflicten dragen haar (besluiten van de redacteur, 2026-12-01).
 - Verzin geen functionaliteit en geen besluiten: wat geen bron uitwerkt, komt in *Open vragen*.
 - Voortschrijdend inzicht op een bestaande eis, ook detaillering, wordt onderdeel van die eis. Een eis is alleen nieuw als hij functioneel nieuw is: de bestaande eisen zijn zonder hem te realiseren (besluit van de redacteur, 2026-12-01). Detaillering die meerdere eisen raakt, staat bij één eis; de andere verwijzen ernaar.
-- Een specificatie gebruikt de termen uit `specificaties/begrippen.md`; daar staat per begrip de definitie, de bron en de term die andere bronnen gebruiken (bijvoorbeeld *aanbod-beheerder* in het PvE als rol van een persoon, *aanbieder* als deelname van een organisatie).
+- Een specificatie gebruikt de termen uit `specificaties/begrippen.md`; daar staat per begrip de definitie, de bron en de term die andere bronnen gebruiken (bijvoorbeeld *aanbod-beheerder* in het PvE als rol van een persoon, *aanbieder* als deelname van een organisatie). Het woord van een bron blijft alleen in citaten, in veldnamen van de huidige catalogus en in de namen van functionaliteitgroepen; elders geldt het begrip, ook als de tekst een bron navertelt, zoals *applicatie* voor het PvE-woord *pakket* (zie Begrippen, Applicatie; besluit van de redacteur, 2026-12-03).
 
 ## Informatiemodel
 

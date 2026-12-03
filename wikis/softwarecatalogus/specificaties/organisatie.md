@@ -42,7 +42,7 @@ Het [document Registratie van organisaties 0.1](../bronduidingen/documenten/regi
 | [67](#67-een-ontbrekende-aanbieder-registreren) | Een ontbrekende aanbieder registreren | Beheren organisaties | gewijzigd | voorgesteld |
 | [68](#68-overzicht-van-aanbieders) | Overzicht van aanbieders | Ontsluiten organisaties | aanvullend | voorgesteld |
 | [69](#69-overzicht-van-afnemers) | Overzicht van afnemers | Ontsluiten organisaties | bestaand | baseline |
-| [70](#70-contactpersonen-per-pakket) | Contactpersonen per pakket | Registreren extra organisatieinformatie | bestaand | baseline |
+| [70](#70-contactpersonen-per-applicatie) | Contactpersonen per applicatie | Registreren extra organisatieinformatie | bestaand | baseline |
 | [71](#71-aanvullende-informatie-over-de-organisatie) | Aanvullende informatie over de organisatie | Registreren extra organisatieinformatie | gewijzigd | voorgesteld |
 
 Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
@@ -155,7 +155,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - Een via het aanmeldformulier aangemelde aanbieder is pas zichtbaar en vindbaar voor bezoekers, ingelogd en uitgelogd, nadat VNG de aanmelding heeft beoordeeld ([#447](../bronduidingen/issues/447.md)).
 - Een organisatie met status Ter beoordeling verschijnt voor bezoekers niet in overzichten, zoekresultaten, detailpagina's, exports of de API *(afgeleid: volgens §8 is zij dan niet beoordeeld; #447 eist dat zij dan niet zichtbaar of vindbaar is, en de reden, geen content publiceren via het formulier, geldt voor elk kanaal)*.
 - Een organisatie met status Inactief is niet zichtbaar voor bezoekers en staat niet in overzichten en zoekresultaten; haar aanbod en gebruik blijven bewaard.
-- Een gemeente die pakketten van een inactieve aanbieder gebruikt, ziet in haar eigen landschap dat de aanbieder inactief is.
+- Een gemeente die applicaties van een inactieve aanbieder gebruikt, ziet in haar eigen landschap dat de aanbieder inactief is.
 
 **Conflicten**
 
@@ -229,7 +229,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 67 | "Als gebruik-beheerder wil ik een aanbieder kunnen registreren die nog niet in de softwarecatalogus bestaat, zodat ik en andere gemeenten voor deze aanbieder pakketten kunnen registreren. Voorbeeld: een gemeente voert een open source community op als aanbieder en voert daarna de door deze community onderhouden open source oplossingen op." |
-| Omschrijving | Een gebruik-beheerder van een gemeente of samenwerking kan een aanbieder registreren die nog niet in de catalogus bestaat, zodat hij en andere afnemers voor die aanbieder pakketten kunnen registreren; bij de aanbieder staat dat een afnemer haar registreerde. Zo'n aanbieder is alleen zichtbaar voor afnemers. Registreert de aanbieder zich later zelf, dan neemt zij de registratie over en volgt die de beoordeling van [64](#64-aanmeldingen-beoordelen-en-activeren). Dit hoort bij het cluster van eisen over aanbod en gebruik; de uitwerking volgt daar. |
+| Omschrijving | Een gebruik-beheerder van een gemeente of samenwerking kan een aanbieder registreren die nog niet in de catalogus bestaat, zodat hij en andere afnemers voor die aanbieder applicaties kunnen registreren; bij de aanbieder staat dat een afnemer haar registreerde. Zo'n aanbieder is alleen zichtbaar voor afnemers. Registreert de aanbieder zich later zelf, dan neemt zij de registratie over en volgt die de beoordeling van [64](#64-aanmeldingen-beoordelen-en-activeren). Dit hoort bij het cluster van eisen over aanbod en gebruik; de uitwerking volgt daar. |
 | Informatiemodel | Organisatie als Aanbieder; Organisatie *geregistreerd door* Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
@@ -241,9 +241,9 @@ Geen.
 
 - Een gebruik-beheerder kan een aanbieder registreren die nog niet in de catalogus bestaat ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Bij een door een afnemer geregistreerde aanbieder is uitdrukkelijk vastgelegd dat een afnemer haar registreerde.
-- Na die registratie kunnen de gebruik-beheerder en andere afnemers pakketten voor die aanbieder registreren ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Na die registratie kunnen de gebruik-beheerder en andere afnemers applicaties voor die aanbieder registreren ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een gebruik-beheerder kan een open source community als aanbieder registreren ([PvE 67](../bronduidingen/documenten/pve-bijlage-1-2.md), voorbeeld).
-- Een door een afnemer geregistreerde aanbieder en haar pakketten zijn zichtbaar voor gebruikers van gemeenten en samenwerkingen, niet voor gebruikers van leveranciers en communities en niet publiek.
+- Een door een afnemer geregistreerde aanbieder en haar applicaties zijn zichtbaar voor gebruikers van gemeenten en samenwerkingen, niet voor gebruikers van leveranciers en communities en niet publiek.
 - Registreert de aanbieder zich later zelf, dan neemt zij de registratie van de afnemer over; die gaat ter beoordeling naar de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren)).
 
 **Conflicten**
@@ -270,9 +270,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- Er is een overzicht van alle organisaties die pakketten of diensten aanbieden, met zoek- en filteropties, beschikbaar voor elke bezoeker ([PvE 68](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Er is een overzicht van alle organisaties die applicaties of diensten aanbieden, met zoek- en filteropties, beschikbaar voor elke bezoeker ([PvE 68](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Vanuit het overzicht selecteert de bezoeker een aanbieder en bekijkt haar aanbod ([PvE 68](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het overzicht toont per aanbieder de naam, het logo, het organisatietype en het aantal pakketten en diensten.
+- Het overzicht toont per aanbieder de naam, het logo, het organisatietype en het aantal applicaties en diensten.
 - Het overzicht toont de organisaties met organisatierol aanbieder, ongeacht hun organisatietype *(afgeleid: het document definieert deelname als aanbieder als "De organisatie biedt softwareproducten of diensten aan", §3, precies de groep van PvE 68; het type zegt dat niet)*.
 - Gebruikers van een leverancier zien de contactgegevens van gemeenten niet ([#144](../bronduidingen/issues/144.md) r4).
 - Gebruikers van een gemeente zien alle contactgegevens ([#144](../bronduidingen/issues/144.md) r4).
@@ -294,7 +294,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 69 | "Als gebruik-raadpleger wil ik een overzicht met zoek- en filteropties van alle organisaties die pakketten of diensten gebruiken, opdat ik deze kan selecteren en het gebruik kan bekijken." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-raadpleger van een gemeente of samenwerking heeft een overzicht van alle afnemers (organisaties die pakketten of diensten gebruiken), met zoek- en filteropties, waaruit een afnemer te selecteren is om haar gebruik te bekijken. |
+| Omschrijving | Een gebruik-raadpleger van een gemeente of samenwerking heeft een overzicht van alle afnemers (organisaties die applicaties of diensten gebruiken), met zoek- en filteropties, waaruit een afnemer te selecteren is om haar gebruik te bekijken. |
 | Informatiemodel | Organisatie als Afnemer, Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
@@ -304,7 +304,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- Er is een overzicht van alle organisaties die pakketten of diensten gebruiken, met zoek- en filteropties ([PvE 69](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Er is een overzicht van alle organisaties die applicaties of diensten gebruiken, met zoek- en filteropties ([PvE 69](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Vanuit het overzicht selecteert de gebruik-raadpleger een afnemer en bekijkt haar gebruik ([PvE 69](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Het overzicht is beschikbaar voor de rol gebruik-raadpleger van gemeenten en samenwerkingsverbanden ([PvE 69](../bronduidingen/documenten/pve-bijlage-1-2.md), rol en organisatie).
 - Het overzicht toont de organisaties met organisatierol afnemer *(afgeleid: het document definieert deelname als afnemer als "De organisatie registreert softwaregebruik", §3, precies de groep van PvE 69)*.
@@ -321,12 +321,12 @@ Geen.
 
 ## Registreren extra organisatieinformatie
 
-### 70 Contactpersonen per pakket
+### 70 Contactpersonen per applicatie
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 70 | "Als aanbod-beheerder wil ik meerdere contactpersonen kunnen registreren en deze aan specifieke pakketten kunnen koppelen, zodat gebruikersvragen direct bij de juiste persoon terechtkomen en sneller afgehandeld kunnen worden." |
-| Omschrijving | Een aanbod-beheerder kan voor de aanbieder meerdere contactpersonen registreren en elk aan specifieke pakketten koppelen, zodat vragen van bezoekers bij de juiste persoon terechtkomen. |
+| Omschrijving | Een aanbod-beheerder kan voor de aanbieder meerdere contactpersonen registreren en elk aan specifieke applicaties koppelen, zodat vragen van bezoekers bij de juiste persoon terechtkomen. |
 | Informatiemodel | Contactpersoon, bij een Account, gekoppeld aan Software; het aanspreekpunt van [63](#63-zelf-een-organisatie-aanmelden) is een contactpersoon met Aanspreekpunt ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -337,9 +337,9 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan meerdere contactpersonen voor de aanbieder registreren ([PvE 70](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een aanbod-beheerder kan een contactpersoon aan één of meer specifieke pakketten van de aanbieder koppelen ([PvE 70](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Verwijdert een aanbod-beheerder een contactpersoon die aan een pakket is gekoppeld, dan waarschuwt de catalogus en noemt hij die pakketten.
-- Bij een pakket ziet elke bezoeker de contactpersoon die eraan is gekoppeld; de contactpersonen van een aanbieder zijn openbaar, net als haar contactgegevens ([68](#68-overzicht-van-aanbieders)).
+- Een aanbod-beheerder kan een contactpersoon aan één of meer specifieke applicaties van de aanbieder koppelen ([PvE 70](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Verwijdert een aanbod-beheerder een contactpersoon die aan een applicatie is gekoppeld, dan waarschuwt de catalogus en noemt hij die applicaties.
+- Bij een applicatie ziet elke bezoeker de contactpersoon die eraan is gekoppeld; de contactpersonen van een aanbieder zijn openbaar, net als haar contactgegevens ([68](#68-overzicht-van-aanbieders)).
 
 **Conflicten**
 
@@ -353,7 +353,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 71 | "Als aanbod-beheerder wil ik aanvullende informatie over mijn organisatie kunnen delen, een overzicht van de diensten, en links naar ondersteunende pagina's (zoals het support-portaal en handleidingen), zodat gebruikers een compleet beeld krijgen van onze organisatie en de kwaliteit van ons aanbod." Organisatie: Leverancier, open source community. |
-| Omschrijving | Een aanbod-beheerder deelt aanvullende informatie over de aanbieder: een korte beschrijving en een lange beschrijving met opmaak, en links naar ondersteunende pagina's. De organisatiepagina toont in tabbladen de applicaties (pakketten), contactpersonen, diensten en koppelingen van de aanbieder, zodat bezoekers een compleet beeld krijgen van de aanbieder en haar aanbod. |
+| Omschrijving | Een aanbod-beheerder deelt aanvullende informatie over de aanbieder: een korte beschrijving en een lange beschrijving met opmaak, en links naar ondersteunende pagina's. De organisatiepagina toont in tabbladen de applicaties (applicaties), contactpersonen, diensten en koppelingen van de aanbieder, zodat bezoekers een compleet beeld krijgen van de aanbieder en haar aanbod. |
 | Informatiemodel | Organisatie, met haar Software, Contactpersonen, Diensten en Koppelingen en de relatie *is deelnemer van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Eis |

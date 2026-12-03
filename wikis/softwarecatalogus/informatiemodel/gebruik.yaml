@@ -3,7 +3,7 @@ begrippen:
   naam: Gebruik
   soort: entiteit
   archi: id-339668af997f442290e485a73a5c72f2
-  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het is van software, een dienst of een koppeling, met nul of meer versies van die software (een gebruik van software kan ook van een hostingdienst zijn, zie Hosting), en heeft een gebruiksstatus met datum. Een afnemer heeft één gebruik per softwarepakket, dienst of koppeling ([Gebruik 35](gebruik.md#35-pakketten-toevoegen-aan-het-pakketoverzicht)).'
+  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het is van software, een dienst of een koppeling, met nul of meer versies van die software (een gebruik van software kan ook van een hostingdienst zijn, zie Hosting), en heeft een gebruiksstatus met datum. Een afnemer heeft één gebruik per applicatie, dienst of koppeling ([Gebruik 35](gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik (voorzieninggebruik); besluit van de redacteur, 2026-12-03 (nul of meer versies; één gebruik per afnemer)'
   andere_termen: 'GIV: Voorzieninggebruik, over één versie (bewuste afwijking, zie [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). PvE: gebruikte pakketten. AMEFF-export: *is afnemer van*, afgeleid uit het gebruik. GIV: ook `beheerder`, niet overgenomen (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../todo.md)) (besluit van de redacteur, 2026-12-03)'
   attributen:
@@ -29,7 +29,7 @@ begrippen:
     type: waardenlijst
     waardenlijst: bevestigingsstatus
     kardinaliteit: 0..1
-    bron: '[PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren), [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
+    bron: '[PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
   - id: beschikbaarheid
     naam: Beschikbaarheid
     groep: BIV-classificatie
@@ -92,7 +92,7 @@ begrippen:
     afgeleid: uit de toepassing die het gebruik via de API levert; wordt een relatie als een toepassing een eigen object wordt ([todo](../todo.md), *Autorisatie van een toepassing*).
   - id: eigen-gebruik
     naam: Eigen gebruik
-    definitie: Of de samenwerking die het gebruik voor haar deelnemers registreert, het softwarepakket, de dienst of de koppeling ook zelf gebruikt.
+    definitie: Of de samenwerking die het gebruik voor haar deelnemers registreert, de applicatie, de dienst of de koppeling ook zelf gebruikt.
     regel: Precies één bij een gebruik met *registreert voor deelnemer*.
     type: ja/nee
     kardinaliteit: 0..1
@@ -122,20 +122,20 @@ begrippen:
   naam: Bevestigingsstatus
   soort: waardenlijst
   definitie: Voorgesteld, bevestigd, afgewezen.
-  bron: '[PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren), [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
+  bron: '[PvE 8](../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
   andere_termen: 'PvE 8: "als concept". Archi-model: ontbreekt. Zie *voorgesteld gebruik* ([Begrippen](begrippen.md))'
   beheer: vast
 - id: gebruikt-voor
   naam: Gebruikt voor
   soort: relatie
-  definitie: De referentieconcepten waarvoor de afnemer het softwarepakket gebruikt, minstens één per gebruik (1..*); naast *geschikt voor*, de opgave van de aanbieder.
+  definitie: De referentieconcepten waarvoor de afnemer de applicatie gebruikt, minstens één per gebruik (1..*); naast *geschikt voor*, de opgave van de aanbieder.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"; besluit van de redacteur, 2026-12-02 ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
   andere_termen: 'Huidige export en AMEFF-export: *wordt gebruikt voor*'
 - id: hostingoptie
   naam: Hostingoptie
   soort: relatie
   definitie: Precies één cloud dienstverleningsmodel, uit die van de software; bij IaaS, PaaS of SaaS ook de hostingdienst (zie Hosting).
-  bron: '[PvE 15](../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *wordt afgenomen als*; besluit van de redacteur, 2026-12-02 ([Aanbod 15](aanbod.md#15-waar-een-gebruikt-pakket-draait))'
+  bron: '[PvE 15](../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *wordt afgenomen als*; besluit van de redacteur, 2026-12-02 ([Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait))'
   andere_termen: 'AMEFF-export: *wordt afgenomen als*'
 - id: overeenkomst
   naam: Overeenkomst
@@ -205,7 +205,7 @@ begrippen:
   naam: Buitengemeentelijke voorziening
   soort: entiteit
   archi: id-248ff09548ce4d3f97d8f36a3938556c
-  definitie: Voorziening buiten de gemeente, zoals BAG of BRP, waarmee een softwarepakket een externe koppeling heeft; de lijst komt uit de GEMMA.
+  definitie: Voorziening buiten de gemeente, zoals BAG of BRP, waarmee een applicatie een externe koppeling heeft; de lijst komt uit de GEMMA.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Buitengemeentelijke voorziening; [#56](../bronduidingen/issues/56.md) r4; [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)'
   andere_termen: '[#56](../bronduidingen/issues/56.md) r3: landelijke voorziening'
   attributen:
