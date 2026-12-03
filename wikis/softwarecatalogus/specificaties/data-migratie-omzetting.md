@@ -13,7 +13,7 @@ Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catal
 
 De kolom *Basis* zegt waar een regel vandaan komt:
 
-- **besluit**: vastgesteld in de specificatie of het informatiemodel.
+- **besluit**: vastgesteld in de specificatie of het informatiemodel, of door de redacteur in deze bijlage (zonder link).
 - **SQL**: zo zetten de scripts om, en niets spreekt het tegen.
 - **voorstel**: nog niet beslist; zie [Open vragen](#open-vragen). Tot het besluit geldt de regel niet.
 
@@ -25,7 +25,7 @@ De kolom *Basis* zegt waar een regel vandaan komt:
 | GUID van een GEMMA-concept (`field_guid`, referentiecomponent-ID) | Object ID van het GEMMA-object | besluit, [Alle objecten](informatiemodel.md#alle-objecten) |
 | Meer revisies van een node | de laatste revisie; verwijderde nodes gaan niet mee | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `created` van een node | geen gegeven in het model (historie is van de opdrachtnemer) | besluit, [93](api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) |
-| `mutatiedatum_pakket`, `mutatiedatum_pakketversie`, `mutatiedatum_applicatieportfolio` | Mutatiedatum | voorstel, [V1](#open-vragen) |
+| `mutatiedatum_pakket`, `mutatiedatum_pakketversie`, `mutatiedatum_applicatieportfolio` | Mutatiedatum; een object zonder huidige mutatiedatum krijgt de datum van de migratie | besluit |
 | Lege waarde of `.`, `-`, `?`, `n.v.t.`, `nvt`, `n.t.b.`, `nakijken`, `nnb`, `nb`, `onbekend`, `xx`, `xxx` | geen waarde; ontbreekt een verplicht gegeven, dan is het object *onvolledig* | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md); besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 
 ## Organisatie
@@ -54,12 +54,7 @@ Een samenwerking zonder type gaat mee zonder Samenwerkingtype en is *onvolledig*
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| ICT (bijvoorbeeld Shared Service Center) | ICT-samenwerking | voorstel, [V2](#open-vragen) |
-| Shared Service Center | ICT-samenwerking | voorstel, [V2](#open-vragen) |
-| Belastingsamenwerking | belastingsamenwerking | voorstel, [V2](#open-vragen) |
-| Omgevingsdienst | omgevingsdienst | voorstel, [V2](#open-vragen) |
-| Gemeenschappelijke Regeling; Gemeenschappelijke Regeling (samenwerking meerdere domeinen) | nieuwe waarde gemeenschappelijke regeling | voorstel, [V2](#open-vragen) |
-| Ambtelijke fusie; Sociaal Domein samenwerking; Uitvoeringsorganisatie; Bedrijfsvoeringsorganisatie; Archiefdienst (regionaal); Gemeentelijke herindeling (gepland); Centrumgemeenteregeling; DVO | nieuwe waarde met dezelfde naam in de lijst van de functioneel beheerder | voorstel, [V2](#open-vragen) |
+| ICT (bijvoorbeeld Shared Service Center); Shared Service Center; Belastingsamenwerking; Omgevingsdienst; Gemeenschappelijke Regeling; Gemeenschappelijke Regeling (samenwerking meerdere domeinen); Ambtelijke fusie; Sociaal Domein samenwerking; Uitvoeringsorganisatie; Bedrijfsvoeringsorganisatie; Archiefdienst (regionaal); Gemeentelijke herindeling (gepland); Centrumgemeenteregeling; DVO | een waarde met dezelfde naam, die de migratie aan de waardenlijst toevoegt | besluit |
 
 ## Account, accountkoppeling en contactpersoon
 
@@ -69,10 +64,10 @@ Welke accounts meegaan en hoe zij worden geactiveerd, is een vraag aan de produc
 |---|---|---|
 | `mail` | Account: E-mailadres | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `name` | Account: Voornaam, Tussenvoegsel, Achternaam; is `name` gelijk aan het e-mailadres van de organisatie, dan de naam uit `field_contact` | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| telefoonnummer van de organisatie | niet als Account: Telefoonnummer: het is niet van de persoon | voorstel, [V3](#open-vragen) |
+| `field_contact_tel` van de organisatie | Account: Telefoonnummer, alleen bij het account van de contactpersoon (`mail` gelijk aan `field_contact_email`): in de huidige catalogus heeft een gebruiker geen eigen telefoonnummer, en het nummer bij de organisatie is dat van de contactpersoon (de scripts geven het aan elk account) | besluit |
 | `field_gemeente`, `field_leverancier`, `field_collaborations` | Accountkoppeling, één per organisatie | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `mail` gelijk aan `field_contact_email` van de organisatie | Contactpersoon met Aanspreekpunt ja | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `field_notification_subscribe` | geen gegeven in het model | voorstel, [V4](#open-vragen) |
+| `field_notification_subscribe` | open: vraag aan de product owner of de nieuwe catalogus notificaties kent | voorstel, [V4](#open-vragen) |
 
 ### Waarden: rol
 
@@ -80,11 +75,10 @@ Welke accounts meegaan en hoe zij worden geactiveerd, is een vraag aan de produc
 |---|---|---|
 | 5, 10 | Gebruikersrol gebruik-beheerder | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | 6 | gebruik-raadpleger | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| 7 | functioneel beheerder | voorstel, [V5](#open-vragen) |
-| 8 | VNG-raadpleger | voorstel, [V5](#open-vragen) |
+| 7 | functioneel beheerder, in een accountkoppeling met VNG als koepelorganisatie | besluit |
+| 8 | VNG-raadpleger, in een accountkoppeling met VNG als koepelorganisatie | besluit |
 | 9 | aanbod-beheerder | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| 2 | geen gebruikersrol | voorstel, [V5](#open-vragen) |
-| 3, 4 | geen regel in de scripts | voorstel, [V5](#open-vragen) |
+| 2, 3, 4 | geen gebruikersrol; het account in het migratieverslag | besluit |
 
 ## Software en softwareversie
 
@@ -97,18 +91,18 @@ Bron: software product en product version (pakketten van leveranciers) en extern
 | `pakket_beschrijving` | Omschrijving, ongesplitst | besluit, [Software](informatiemodel.md#software) |
 | `pakket_url_productpagina` | URL productpagina | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | *provides product* | supplier is eigenaar van de software | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| (geen) | Softwaretype applicatie | voorstel, [V6](#open-vragen) |
-| (geen) | Licentie: Vorm | voorstel, [V7](#open-vragen) |
+| (geen) | Softwaretype applicatie | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| (geen) | Licentie: Vorm open source bij *open source* in de naam van leverancier, pakket of versie, anders gesloten | besluit |
 | `pakketversie_ondersteunde_technologieën` | Cloud dienstverleningsmodel, zie [Waarden: ondersteunde technologie](#waarden-ondersteunde-technologie) | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| *covers reference component* (`referentiecomponent_id_leverancier`) | *geschikt voor*, van de laatste versie van de leverancier | voorstel, [V8](#open-vragen) |
+| *covers reference component* (`referentiecomponent_id_leverancier`) | *geschikt voor*: de referentiecomponenten van alle versies van de leverancier die niet teruggetrokken zijn | besluit |
 | product version | Softwareversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `pakketversie_naam` | Versienaam | besluit, [Softwareversie](informatiemodel.md#softwareversie) |
 | `pakketversie_beschrijving` | Softwareversie: Omschrijving | besluit, [Softwareversie](informatiemodel.md#softwareversie) |
 | `pakketversie_status` | Aanbodstatus, zie hieronder | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `start_ontwikkeling` | Datum per aanbodstatus: In ontwikkeling | besluit, [Softwareversie](informatiemodel.md#softwareversie) |
-| `start_test` | In ontwikkeling; zijn beide datums gevuld, dan de vroegste | besluit (veld), voorstel, [V9](#open-vragen) (keuze bij twee datums) |
+| `start_test` | In ontwikkeling, als `start_ontwikkeling` leeg is | besluit (veld); [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) (voorrang van `start_ontwikkeling`) |
 | `start_distributie` | Datum per aanbodstatus: In gebruik | besluit, [Softwareversie](informatiemodel.md#softwareversie) |
-| einde ondersteuning (datum) | Datum per aanbodstatus: Einde ondersteuning; de scripts halen haar niet op | voorstel, [V10](#open-vragen) |
+| einde ondersteuning (datum) | Datum per aanbodstatus: Einde ondersteuning; de scripts halen haar niet op, de migratie wel; heeft de exportdatabase haar niet, dan staat dat in het migratieverslag | besluit |
 
 ### Waarden: status van een pakketversie
 
@@ -126,22 +120,22 @@ Bron: software product en product version (pakketten van leveranciers) en extern
 |---|---|---|
 | Dienst - Software as a Service (SAAS) | SaaS (Object ID `923290ab-8e22-46a5-bca3-7b8f496f4121`) | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | On-premise | On-premises (self managed) (Object ID `cd244bb7-596f-493c-9859-e57b54b73af2`) | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| Database - Oracle; Database - Microsoft SQL server; Database - PostgreSQL; Database - Oracle MySQL; Database - Overig | vervalt, met vermelding in het migratieverslag | voorstel, [V11](#open-vragen) |
-| OS - Windows server; OS - Linux en overige open source (server); OS - iSeries (OS/400); OS - Overig | vervalt, met vermelding in het migratieverslag | voorstel, [V11](#open-vragen) |
-| Desktop - Microsoft Windows; Desktop - Mac OS; Desktop - Linux | vervalt, met vermelding in het migratieverslag | voorstel, [V11](#open-vragen) |
-| Mobile - Apple iOS; Mobile - Google Android; Mobile - Microsoft Windows Phone | vervalt, met vermelding in het migratieverslag | voorstel, [V11](#open-vragen) |
+| Database - Oracle; Database - Microsoft SQL server; Database - PostgreSQL; Database - Oracle MySQL; Database - Overig | vervalt, met vermelding in het migratieverslag | besluit |
+| OS - Windows server; OS - Linux en overige open source (server); OS - iSeries (OS/400); OS - Overig | vervalt, met vermelding in het migratieverslag | besluit |
+| Desktop - Microsoft Windows; Desktop - Mac OS; Desktop - Linux | vervalt, met vermelding in het migratieverslag | besluit |
+| Mobile - Apple iOS; Mobile - Google Android; Mobile - Microsoft Windows Phone | vervalt, met vermelding in het migratieverslag | besluit |
 
 ### Externe pakketten
 
 | Huidig | Naar | Basis |
 |---|---|---|
 | `leverancier_naam`, `pakket_naam`, `pakket_versie` | Organisatie, Software en Softwareversie, na het ontdubbelen | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `pakket_versie` met online, n.v.t., actueel, geen, of met portaal, cloud, saas of web erin; `pakket_naam` met saas, cloud of portaal | Versienaam Cloud, als voorbewerking van het ontdubbelen | voorstel, [V12](#open-vragen) |
-| lege versie | Versienaam onbekend | voorstel, [V12](#open-vragen) |
+| `pakket_versie` met online, n.v.t., actueel, geen, of met portaal, cloud, saas of web erin; `pakket_naam` met saas, cloud of portaal | Versienaam Cloud, als voorbewerking van het ontdubbelen | besluit |
+| lege versie | Versienaam onbekend | besluit |
 | (geen) | Overnamestatus niet overgenomen, *geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `gebruik_status` In productie, Uit te faseren | Aanbodstatus in gebruik | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_status` Gepland, Uitgefaseerd, leeg | geen Aanbodstatus; *onvolledig* | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `referentiecomponenten_id` | *gebruikt voor* van het gebruik, niet *geschikt voor* van de software (de scripts doen beide) | voorstel, [V13](#open-vragen) |
+| `referentiecomponenten_id` | *gebruikt voor* van het gebruik en *geschikt voor* van de software | besluit |
 
 Een versie die een gemeente of samenwerking opvoerde, vervalt als de leverancier dezelfde versie registreerde (besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
 
@@ -152,12 +146,12 @@ Bron: de relatie *supports*.
 | Huidig | Naar | Basis |
 |---|---|---|
 | *supports* (pakketversie, standaardversie) | Compliancy van de software met de standaardversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| compliancy van meer versies van een pakket | die van de laatste versie | voorstel, [V8](#open-vragen) |
+| compliancy van meer versies van een pakket | de compliancy met elke standaardversie van alle versies die niet teruggetrokken zijn; verschilt de ondersteuningsindicatie, dan die van de laatste versie; de testrapporten van al die versies | besluit |
 | `compliancy_indicated` j | Ondersteuningsindicatie ja | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `compliancy_indicated` n | Ondersteuningsindicatie nee | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `testrapport_url` | Document met Documenttype testrapport bij de compliancy, als Link | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `testrapport_url` naar www.softwarecatalogus.nl | het bestand ophalen en als Bestand bewaren, want de oude site verdwijnt | voorstel, [V14](#open-vragen) |
-| beschrijving, opmerking, toelichting, bestand van *supports* | Document: Toelichting en Bestand; de scripts halen ze niet op | voorstel, [V15](#open-vragen) |
+| `testrapport_url` naar www.softwarecatalogus.nl | het bestand ophalen en als Bestand bewaren, want de oude site verdwijnt | besluit |
+| beschrijving, opmerking, toelichting, bestand van *supports* | Document: Toelichting en Bestand; de scripts halen ze niet op, de migratie wel | besluit |
 
 ## Gebruik
 
@@ -167,16 +161,16 @@ Bron: het applicatieportfolio (*Gemma uses product*).
 |---|---|---|
 | rij met een gemeente zonder samenwerking | Gebruik van de gemeente | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | rij met een samenwerking zonder gemeente | Gebruik van de samenwerking, Eigen gebruik ja als zij ook voor deelnemers registreert | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| rij met een samenwerking en een gemeente | Gebruik van de samenwerking met *registreert voor deelnemer* die gemeente (de scripts maken de gemeente de afnemer) | voorstel, [V16](#open-vragen) |
+| rijen met een samenwerking en een gemeente | één Gebruik van de samenwerking per pakket, met *registreert voor deelnemer* naar elke gemeente uit die rijen; Eigen gebruik ja als er ook een rij met alleen de samenwerking is, anders nee; een gemeente die geen deelnemer van de samenwerking is, in het migratieverslag (de scripts maken de gemeente de afnemer) | besluit |
 | `pakket_id` | Gebruik *van* software | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `pakketversie_id` | versie van het gebruik | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | rij zonder organisatie of zonder pakket | gaat niet mee; in het migratieverslag | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_status` | Gebruiksstatus, zie hieronder | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_datum_ingang_status` | Datum gebruiksstatus | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `gebruik_omschrijving` | Interne notitie; bij samenvoegen alle teksten onder elkaar | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) (veld), voorstel, [V17](#open-vragen) (samenvoegen) |
+| `gebruik_omschrijving` | Interne notitie; bij samenvoegen die van de rij met de laatste mutatiedatum, de andere in het migratieverslag | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `pakketversie_gebruik_technologie` | Hostingoptie, zelfde waarden als bij [ondersteunde technologie](#waarden-ondersteunde-technologie) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | *Gemma uses reference component* (`referentiecomponenten_id`) | *gebruikt voor*, alle van de samengevoegde regels | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| beschrijving van de oplossing bij die relatie | Interne notitie; de scripts halen haar niet op | voorstel, [V18](#open-vragen) |
+| beschrijving van de oplossing bij die relatie | Interne notitie; de scripts halen haar niet op, de migratie wel | besluit |
 | *gemma product reference component* | geen eigen gegeven: de verbinding tussen gebruik en referentiecomponent, die in *gebruikt voor* zit | voorstel, [V18](#open-vragen) |
 | (geen) | Bevestigingsstatus leeg: het gebruik is bevestigd | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 
@@ -206,7 +200,7 @@ Samenvoegen per afnemer en pakket, ook de status: [Data-migratie 30](data-migrat
 | `connection_state` | Gebruiksstatus van het gebruik van de koppeling, zie [Waarden: gebruiksstatus](#waarden-gebruiksstatus) | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `state_date` | Datum gebruiksstatus; Datum aanbodstatus: de vroegste datum | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` In productie of Uit te faseren bij een van de gebruiken | Koppeling: Aanbodstatus in gebruik | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | voorstel, [V19](#open-vragen) |
+| `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `organisation_id`, `samenwerking_id` | afnemer: eigenaar, *geregistreerd door* en gebruik | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | type norm, custom, unknown | niet migreren; Koppelingtype volgt uit wat de koppeling verbindt | besluit, [Koppelingtype](informatiemodel.md#waardenlijsten-in-aanbod) |
@@ -223,40 +217,33 @@ Samenvoegen per afnemer en pakket, ook de status: [Data-migratie 30](data-migrat
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| Webservices | webservice | voorstel, [V20](#open-vragen) |
-| Digikoppeling-WUS | webservice | voorstel, [V20](#open-vragen) |
-| Digikoppeling-ebMS | message queue | voorstel, [V20](#open-vragen) |
-| Digikoppeling-grote-berichten | file-transfer | voorstel, [V20](#open-vragen) |
-| Bestandsoverdracht | file-transfer | voorstel, [V20](#open-vragen) |
-| Upload naar portaal | file-transfer | voorstel, [V20](#open-vragen) |
-| Message Queue | message queue | voorstel, [V20](#open-vragen) |
-| Database koppeling | databasekoppeling | voorstel, [V20](#open-vragen) |
+| Webservices; Digikoppeling-WUS; Digikoppeling-ebMS; Digikoppeling-grote-berichten; Bestandsoverdracht; Upload naar portaal; Message Queue; Database koppeling | een waarde met dezelfde naam, die de migratie aan de waardenlijst toevoegt; hebben de gebruiken van een koppeling verschillende protocollen, dan het alfabetisch eerste | besluit |
 | leeg | geen Protocol (optioneel) | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 
 ## Addendum en overig
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| addendum met *has signed* (datum) | Document met Documenttype addendum bij de organisatie, met de datum van ondertekening; de scripts halen het niet op | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren); ophalen: voorstel, [V15](#open-vragen) |
+| addendum met *has signed* (datum) | Document met Documenttype addendum bij de organisatie, met de datum van ondertekening; de scripts halen het niet op, de migratie wel | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | reference component, norm, norm version, external component | niet migreren: uit de GEMMA-import | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | diensten | niet in de huidige catalogus | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | korte en lange beschrijving, logo en links van een organisatie | blijven leeg | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| historische gegevens | alle versies, ook einde ondersteuning en teruggetrokken, uitgefaseerd gebruik en de datums per status; geen eerdere revisies van nodes | voorstel, [V21](#open-vragen) |
+| historische gegevens | alle versies, ook einde ondersteuning en teruggetrokken, uitgefaseerd gebruik en de datums per status; geen eerdere revisies van nodes | besluit |
 
 ## Verouderde GEMMA-concepten
 
-De verwijzingen uit de huidige gegevens die niet voorkomen in de [GEMMA-release van 2026-10-02](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md). Zonder opvolger vervalt de verwijzing (besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)). Vóór de definitieve migratie wordt de lijst opnieuw bepaald tegen de dan actuele release.
+De verwijzingen uit de huidige gegevens die niet voorkomen in de [GEMMA-release van 2026-10-02](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md). Geen ervan krijgt een opvolger: de verwijzing vervalt en staat in het migratieverslag, zoals in de scripts (besluit). Vóór de definitieve migratie wordt de lijst opnieuw bepaald tegen de dan actuele release.
 
-| Soort | Huidig concept | Opvolger (voorstel, [V22](#open-vragen)) |
-|---|---|---|
-| Referentiecomponent | Wkpb-component | geen |
-| Referentiecomponent | Regelbeheercomponent | Toepasbare regelscomponent |
-| Referentiecomponent | Sonderingenregistercomponent | BRO-beheercomponent |
-| Buitengemeentelijke voorziening | DSO-LV | geen |
-| Buitengemeentelijke voorziening | LVBB | geen |
-| Standaardversie | StUF Geo IMGeo (actueel) | geen; de standaard StUF Geo IMGeo heeft genummerde versies |
-| Standaardversie | Samenwerken (actueel) | Samenwerkfunctionaliteit API-standaard (actueel) |
-| Standaardversie | StUF LVBAG 2.06 | geen |
+| Soort | Huidig concept |
+|---|---|
+| Referentiecomponent | Wkpb-component |
+| Referentiecomponent | Regelbeheercomponent |
+| Referentiecomponent | Sonderingenregistercomponent |
+| Buitengemeentelijke voorziening | DSO-LV |
+| Buitengemeentelijke voorziening | LVBB |
+| Standaardversie | StUF Geo IMGeo (actueel) |
+| Standaardversie | Samenwerken (actueel) |
+| Standaardversie | StUF LVBAG 2.06 |
 
 ## Open vragen
 
@@ -264,25 +251,5 @@ Per vraag het voorstel in de tabellen hierboven.
 
 | ID | Vraag |
 |---|---|
-| V1 | Gaat de huidige mutatiedatum mee als Mutatiedatum, of krijgt elk object de datum van de migratie? |
-| V2 | Welke samenwerkingstypen komen in de beginlijst, en welke huidige typen vallen samen? |
-| V3 | Blijft het telefoonnummer van een account leeg? De scripts vullen het met dat van de organisatie. |
-| V4 | Vervalt de notificatievoorkeur? |
-| V5 | De rollen functioneel beheerder en VNG-raadpleger bestaan alleen bij een koepelorganisatie, terwijl de huidige accounts ook aan andere organisaties hangen: gaan die rollen naar een accountkoppeling met VNG? En wat betekenen de rollen 2, 3 en 4? Hoort bij de vraag over gebruikers en rollen aan de product owner. |
-| V6 | Zijn alle huidige pakketten applicaties? De bron onderscheidt systeemsoftware niet. |
-| V7 | De bron kent geen licentie. De scripts maken van elk pakket gesloten, behalve met *open source* in een naam; dat is raden. Voorstel: open source alleen bij die naam, de rest leeg en *onvolledig*. |
-| V8 | Compliancy en referentiecomponenten hangen nu aan een versie, in het model aan de software. Alleen de laatste versie, zoals de scripts, laat gegevens vallen. Alternatief: de vereniging van alle versies die niet teruggetrokken zijn. |
-| V9 | Welke datum geldt bij ontwikkeling én test? |
-| V10 | Staat er in de exportdatabase een datum einde ondersteuning? Zo ja, ophalen. |
-| V11 | Mogen database, besturingssysteem, desktop en mobiel platform vervallen? Het model heeft er geen gegeven voor, en de migratie moet zonder verlies. Alternatief: opnemen in de Omschrijving van de versie, of als technologiecomponent. |
-| V12 | Past de ontdubbeling deze naamregels toe, of laat de migratie de namen ongewijzigd? |
-| V13 | Alleen *gebruikt voor*, omdat *geschikt voor* de opgave van de aanbieder is? Dan heeft een extern pakket geen *geschikt voor* tot de aanbieder het overneemt. |
-| V14 | Testrapporten op de oude site ophalen en bewaren? |
-| V15 | De scripts uitbreiden met addendum en de overige velden van *supports*? |
-| V16 | Past een gebruik van een samenwerking voor een deelnemer bij die deelnemer als afnemer (scripts) of bij de samenwerking met *registreert voor deelnemer* (model)? |
-| V17 | Teksten onder elkaar bij samenvoegen, of alleen de laatste? |
-| V18 | De scripts uitbreiden met de beschrijving van de oplossing, en haar in de Interne notitie zetten? Klopt de duiding van *gemma product reference component* (na te gaan in de exportdatabase)? |
-| V19 | Of: alleen Gepland geeft in ontwikkeling, alleen Uitgefaseerd einde ondersteuning? |
-| V20 | Klopt de omzetting per transportprotocol? Geen huidige waarde wordt API. |
-| V21 | Is dit wat Bijlage 1.1 met historische gegevens bedoelt? |
-| V22 | Kloppen de opvolgers? Te bevestigen door wie de GEMMA beheert; de voorstellen steunen alleen op de naam. |
+| V4 | Kent de nieuwe catalogus notificaties, zodat de notificatievoorkeur meegaat? Vraag aan de product owner ([todo](../todo.md)). |
+| V18 | Klopt de duiding van *gemma product reference component* als de verbinding tussen gebruik en referentiecomponent? Na te gaan in de exportdatabase. |

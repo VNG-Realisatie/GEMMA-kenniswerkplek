@@ -118,7 +118,7 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 *Verouderde GEMMA-verwijzingen*
 
 - Verwijzingen naar GEMMA-concepten die niet meer bestaan, worden gewijzigd of verwijderd: "de verwijzingen naar niet meer bestaande GEMMA referentiecomponenten en standaarden wijzigen of verwijderen" ([#23](../bronduidingen/issues/23.md) r24).
-- Heeft het concept een opvolger in de GEMMA, dan wordt de verwijzing omgezet naar de opvolger, volgens [een tabel in de bijlage](data-migratie-omzetting.md#verouderde-gemma-concepten); zonder opvolger vervalt de verwijzing.
+- Een verwijzing naar een concept dat niet meer bestaat, vervalt, ook als de GEMMA een opvolger heeft; de concepten staan in [een tabel in de bijlage](data-migratie-omzetting.md#verouderde-gemma-concepten).
 - Het migratieverslag noemt per pakket en per gebruik de gewijzigde en de vervallen verwijzingen.
 
 *Ontbrekende verplichte gegevens*
