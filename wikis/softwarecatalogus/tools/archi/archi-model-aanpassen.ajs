@@ -1,0 +1,469 @@
+/**
+ * Archi-model Softwarecatalogus aanpassen.
+ *
+ * Voert de besluiten uit van todo.md, sectie "Archi-model aanpassen" (wiki softwarecatalogus), op het
+ * model dat in Archi is geselecteerd: het werkbestand van de coArchi-repository Softwarecatalogus.
+ * Elk object wordt gevonden op zijn Archi-id (bestaande objecten) of zijn Object ID (nieuwe objecten),
+ * nooit op zijn naam. Het script kan opnieuw draaien: wat al gedaan is, slaat het over. Klopt een object
+ * niet met wat het script verwacht, dan stopt het voordat het iets wijzigt.
+ *
+ * Niet in dit script: de view met de scheiding van datalaag en serviceslaag (punt Eisen 104–107), het
+ * netjes neerzetten van nieuwe elementen in de views, Programma (wens 28) en Stand vaststellen bij de gunning.
+ *
+ * Gebruik in Archi: selecteer het model in de modelboom en draai het script; kijk het resultaat na en
+ * commit via coArchi. Zonder venster (Archi-opdrachtregel) slaat het script het model zelf op.
+ */
+
+if (!model.isSet()) {
+  console.error("Geen model geselecteerd: selecteer het model Softwarecatalogus in de modelboom en draai het script opnieuw.");
+  exit();
+}
+
+// ── Bestaande objecten (Archi-id's, momentopname 2026-11-26) ──────────────────────────────────────
+
+const ID = {
+  account: "id-69bbb559622b4095a33936cc66b047f6",
+  rol: "id-607af004b8ec4dea9d2c37ddd72440ae",
+  roltype: "id-1d834a1587dd498399d3c3bf94289616",
+  organisatie: "id-c45378e3b8014377a90da8344f7d6fca",
+  referentieconcept: "id-9ef04e6a8c384c5e944032d4fab51817",
+  aanbieder: "id-03b6d5a76eec4683b85b89073a34ed99",
+  afnemer: "id-2ecc186344de4ca19c45508ea66329f9",
+  sector: "id-7b69faf9e5f54ca88255d9587e02c6ce",
+  gebruik: "id-339668af997f442290e485a73a5c72f2",
+  koppeling: "id-8b1d8bc6b8574533900f7a63723cde34",
+  cloudDienstverleningsmodel: "id-0354d89a32ec4af68aae4f21931fe84b",
+  diensttype: "id-921fa0969a124034811f3213216ac761",
+  dienst: "id-ea43938826e945baaaf519f76ee6ccf9",
+  module: "id-2dfaa33875934cfc95d82bcffa193bee",
+  moduleversie: "id-0ab3738b82734d5ab67d224344c60f43",
+  testrapport: "id-85ebf53accfd442e980b7eb96b54b350",
+  compliancy: "id-8532b652793d4f36846d32dd585fd2c8",
+  verklaring: "id-e9725554f12e4486acc1b75935ebdee6",
+  verklaringtype: "id-d0e843a48b314fb08e2a5eb57eef701e",
+  verklaringJunction: "id-c121c76718164d87a036e903cb1ac2ff",
+  standaardversie: "id-4c9adc668f714a8ebb10567f66ffa5ef",
+  standaard: "id-87a1095a49534dca88494de5c825ea98",
+  bivClassificatie: "id-2db1e9906f8d40c59118fa4e83f32b4e",
+  applicatie: "id-bd2eda99206b479d938a60a601a40e7e",
+  systeemsoftware: "id-13f25d787d2b46118f702a72d127bcca",
+  moduletype: "id-ec92f3ad4fbe414c85b27bfe6087be54",
+  product: "id-952302bc94204053bcca4bf38dd0e753",
+  contactgegevens: "id-627e6b1b413646cf90617b8368138065",
+  contactpersoon: "id-97b24d81b8334c3097e9895b13684958",
+  statusAanbod: "id-cca3207b126640e38a8cb5ecd5f6aa4b",
+  statusGebruik: "id-0d8c327b29234f7ab00b53b30845f761",
+  geregistreerdDoor: "id-3b4eb178e5904c6e8e65330277a95d0f",
+  overeenkomsttype: "id-d1f4e58b456f4034a330406bc7955618",
+  groepOrganisatie: "id-7a446a51e8ff47e9ad2dcdf2851d2a3e",
+  groepReferentiearchitectuur: "id-122be8c448874b289f6549e9cad9b183",
+  externeToepassing: "id-43ddfff03f4640449306d547a7c39b0d",
+  raadplegenAanbodApi: "id-60e29979301442c69e62f1f890b304cb",
+  raadplegenGebruikApi: "id-f69ced9ea3574fcabbf5d09bf2b69b7f",
+  registrerenAanbodApi: "id-30e9ebd70d5a4f73a42e35f233f36613",
+  registrerenGebruikApi: "id-ba394adee6384b5882f94866ccf7d4e1",
+  eisenFolder: "id-ede5136f31614dde9ae282b39bd0fc58",
+  viewGebruik1Gemeente: "id-22363b4255d44dda901126785045d2f1",
+  viewGebruikMeerdereGemeenten: "id-f7701a9500214173896a4dcb9f5a2e27",
+};
+
+const REL = {
+  accountBehoortTotOrganisatie: "id-e626ef1e23c047f6844fab951e072467",
+  dienstAanbiedenVoorModule: "id-8e5f48eab7664672bc2e83852e99f11b",
+  gebruikVanDienst: "id-9f749ee2fbd24f04be1534f5f98947c7",
+  standaardversieImplementeertKoppeling: "id-e5fd8c1c78464a3188b77d4894f4f24f",
+  moduleversieIsVersieVanModule: "id-9475c82487384bf0b2f0a13195afd41c",
+  standaardStandaardversie: "id-d45f77f1dc6a41528d2913680bcfff00",
+  applicatieModule: "id-2b2cb8d0b9fd45ad9fa03d8d8a0e1ee5",
+  systeemsoftwareModule: "id-d4aaea475bf3465b96d9273af1bdbe1b",
+  moduleHostinglocatie: "id-bb6fc5bb3ed243ffa016f1f273820baf",
+  koppelingKoppelingtype: "id-59e65c3141364b76ab9d31edb5a5cdeb",
+  koppelingStatusGebruik: "id-962a6ceb56fa4f6a8d51836015cc85f4",
+  aanbiederGeregistreerdDoorModule: "id-d031cd8e6fc94eff96a86e61bfd98231",
+  aanbiederEigenaarModule: "id-9d983ef4a5004e02a68c60fa9cc63de5",
+  aanbiederEigenaarModuleDubbel: "id-f35d70f958ac408ba662fb7c24dbbba4",
+  organisatieGeregistreerdDoorModule: "id-c3450ed5db2b4714bb684946f7305f42",
+  organisatieGeregistreerdDoorDienst: "id-6767c090a8fa49589d791a9aeed62bae",
+  organisatieGeregistreerdDoorKoppeling: "id-031d3b0d2cea4159b45735acdca7079f",
+};
+
+/** "heeft waardelijst" naar een gegeven: wordt een compositie zonder naam. [relatie, bron, doel] */
+const NAAR_GEGEVEN = [
+  ["id-d1c6e5e27f4a434dbbca9df22d69e3cc", ID.organisatie, ID.contactgegevens],
+  ["id-d4894ce5048145bf9e9c39a9f6349bc9", ID.gebruik, ID.bivClassificatie],
+  ["id-50a9670dc64e49abbb24d936093b9c92", ID.gebruik, "id-4fd556f4242c4c74b7c5cf659ba392a7"], // IBP-risicoanalyse
+  ["id-de1e1fc26e2845ae870ea174aea67fba", ID.contactpersoon, "id-7431027ad59c42f4a72711407757c5fe"], // isAanspreekpunt
+  ["id-f89f87b93300469eb630a3ab3991c1f1", ID.compliancy, "id-f333c64d53bd4efa81537cbadde5b368"], // ondersteuningIndicatie
+];
+
+/** "heeft waardelijst" naar een waardenlijst: heet "heeft waardenlijst". */
+const NAAR_WAARDENLIJST = [
+  "id-0dfa1703f4b04f7a8fcf11ceb11fae06", // Dienst → Diensttype
+  "id-1a4751bbba8c40448c4de618a325c4db", // Koppeling → Protocol
+  "id-1a6f7a86076640fd8445521ed803ce8f", // Koppeling → Status en datum aanbod
+  "id-3fc49c9fc95e4c2c8a1257dc84073892", // Verklaring → Verklaringtype
+  "id-4158bbb8fedc45e9a04ec03fb6deb231", // Module → Licentie
+  "id-5fe36fc1aab742bf93e5e75f365f359f", // Organisatie → Organisatietype
+  "id-63abb2d171c74bb1af72c03990610e4e", // Overeenkomst → Overeenkomsttype
+  "id-6b3d34a6719a41e8b224e34a9d8b93ae", // Koppeling → Richting gegevensuitwisseling
+  "id-80121a67a3a24524b31c8e5b05fed8ec", // Gebruik → Status en datum gebruik
+  "id-96c4c6952b69468c8fb0d6051f64e504", // Module → Jurisdictie
+  "id-af8ec583db4b4242b494c709b672bd58", // Moduleversie → Status en datum aanbod
+  "id-d3841265fb4142ec916a5700bdcaeddf", // Organisatie → Samenwerkingtype
+];
+
+/** De informatiemodelviews: alleen daar tekent het script nieuwe relaties. */
+const INFORMATIEMODEL_VIEWS = [
+  "id-baf1da1d324f4ed48cb3d104e7b8f1e8", // Informatiemodel Softwarecatalogus gemeenten
+  "id-f99d33733f924755bc3a2d60afe44cac", // Informatiedomein aanbod en gebruik
+  "id-40330ee6f2b44b29a9c76d18c7babc6b", // Informatiedomein referentiearchitectuur
+  "id-b628fd8b493c4b0da5a79f0b73f6fcd7", // Informatiedomein organisatie
+];
+
+const BESLUIT = "besluit van de redacteur, wiki softwarecatalogus";
+
+// ── Nieuwe objecten (Object ID's, vast) ───────────────────────────────────────────────────────────
+
+const NIEUWE_ELEMENTEN = [
+  { oid: "460f06d6-2b55-41c4-8f92-531b799aa770", key: "accountkoppeling", type: "data-object", name: "Accountkoppeling", folderOf: ID.account,
+    doc: "De verbinding tussen een account en een organisatie, met de gebruikersrollen die voor die organisatie zijn toegekend (één of meer)." },
+  { oid: "3f17667c-83d5-4b10-8406-b0d6e70184e1", key: "gemmaDomein", type: "data-object", name: "GEMMA-domein", folderOf: ID.referentieconcept,
+    doc: "Groepering van bedrijfsfuncties uit de GEMMA: de top van hun hiërarchie; een eigen filter in de catalogus." },
+  ...[
+    ["88a6922d-bb2e-4968-a44f-91cf209646e1", "104", "Het aanbod lezen via een publieke API", "Als ontwikkelaar wil ik via een veilige, publieke API toegang hebben tot aanbodinformatie uit de Softwarecatalogus—zoals aanbiedende organisaties, aangeboden softwarepakketten, ondersteunde standaarden en andere relevante eigenschappen—zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten."],
+    ["cb559458-17a4-4b87-8d17-a5be8b4ffe9b", "105", "Het gebruik lezen via een besloten API", "Als ontwikkelaar wil ik via een beveiligde, besloten API toegang hebben tot gebruiksinformatie uit de Softwarecatalogus - zoals organisaties die de software gebruiken, gebruikte softwarepakketten, koppelingen en andere relevante eigenschappen - zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten."],
+    ["66ade0c2-c200-4e56-a4e5-2e2d7c68d73e", "106", "Aanbod registreren via een besloten API", "Als ontwikkelaar wil ik via een beveiligde, besloten API aanbodinformatie in de Softwarecatalogus kunnen registreren, zodat ik deze informatie vanuit bestaande bronnen kan repliceren of bijwerken"],
+    ["fcde277b-003c-4350-b7f7-2c8599e20731", "107", "Gebruik registreren via een besloten API", "Als ontwikkelaar wil ik via een beveiligde, besloten API gebruiksinformatie in de Softwarecatalogus kunnen registreren, zodat ik deze informatie vanuit bestaande bronnen kan repliceren of bijwerken"],
+  ].map(([oid, reqId, name, doc]) => ({ oid, key: "eis" + reqId, type: "requirement", name, doc, folder: ID.eisenFolder,
+    props: { "ReqID": reqId, "Prioriteit": "Eis", "Functionaliteitgroep": "API", "Functionaliteit": "API",
+             "Type requirement": "Functional", "Rol": "Ontwikkelaar", "Organisatie": "Geïnteresseerde organisatie" } })),
+];
+
+/** Bron en doel: een Archi-id, of "@sleutel" van een nieuw element. */
+const NIEUWE_RELATIES = [
+  { oid: "29612bcc-286c-4cc6-9ad0-2678a6759d71", type: "association-relationship", name: "heeft", source: ID.account, target: "@accountkoppeling" },
+  { oid: "4ce5831b-38d5-461c-a710-e98bd1a4d9b3", type: "association-relationship", name: "behoort tot", source: "@accountkoppeling", target: ID.organisatie },
+  { oid: "41f58f2e-97e7-4fdd-85c3-c0df16e06364", type: "association-relationship", name: "heeft waardenlijst", source: "@accountkoppeling", target: ID.roltype },
+  { oid: "24d7fddc-239a-4aab-a9e3-a3563e9faf70", type: "aggregation-relationship", name: "", source: ID.groepOrganisatie, target: "@accountkoppeling" },
+  { oid: "14096cfd-44f0-4df6-aaba-a09d58907428", type: "association-relationship", name: "ingedeeld in", source: ID.referentieconcept, target: "@gemmaDomein",
+    doc: "Afgeleide relatie, zoals Domeinfilter in het voorbeeld (VTH-component)." },
+  { oid: "135cb229-dfbf-4200-bd42-e87a7cf70e10", type: "aggregation-relationship", name: "", source: ID.groepReferentiearchitectuur, target: "@gemmaDomein" },
+  { oid: "7342c628-f3f3-4d22-bbf8-c32c0997491d", type: "association-relationship", name: "biedt aan voor", source: ID.aanbieder, target: ID.sector },
+  { oid: "af91e78b-7db3-4566-8baa-969f2517bfec", type: "association-relationship", name: "geregistreerd door", source: ID.organisatie, target: ID.organisatie,
+    doc: "Een gebruik-beheerder registreert een ontbrekende aanbieder (PvE 67)." },
+  { oid: "f7c5816e-a664-4fc0-9c11-6ab5429e8483", type: "association-relationship", name: "geregistreerd door", source: ID.gebruik, target: ID.organisatie,
+    doc: "Een aanbieder stelt een gebruik voor dat de afnemer bevestigt of afwijst (PvE 8)." },
+  { oid: "4163efe5-3e45-46e7-8cb2-351655eb7c02", type: "association-relationship", name: "is eigenaar van", source: ID.afnemer, target: ID.koppeling,
+    doc: "Een afnemer die een koppeling zelf realiseerde." },
+  { oid: "13ad5548-275f-48fa-9c1b-181d34819f8d", type: "association-relationship", name: "wordt afgenomen als", source: ID.gebruik, target: ID.cloudDienstverleningsmodel },
+  { oid: "fdcde8d7-2a59-4b44-a68a-1b38ad3092cb", type: "association-relationship", name: "over", source: ID.verklaringJunction, target: ID.compliancy },
+  { oid: "8f05a7b3-fa60-4c43-90ba-6100acda0b4e", type: "realization-relationship", name: "", source: ID.raadplegenAanbodApi, target: "@eis104" },
+  { oid: "00104712-08b9-4820-81e4-896533c6cc5f", type: "realization-relationship", name: "", source: ID.raadplegenGebruikApi, target: "@eis105" },
+  { oid: "87be7ff8-707e-46e5-8c7d-68c2caf5ea8a", type: "realization-relationship", name: "", source: ID.registrerenAanbodApi, target: "@eis106" },
+  { oid: "02b06255-313a-47c6-9d17-fd2936f7d3f4", type: "realization-relationship", name: "", source: ID.registrerenGebruikApi, target: "@eis107" },
+  { oid: "955d0fc3-eea5-45ba-967e-94f55d32ebfb", type: "serving-relationship", name: "", source: ID.registrerenAanbodApi, target: ID.externeToepassing },
+  { oid: "30d6d489-a070-4c69-9775-41af12cccc82", type: "serving-relationship", name: "", source: ID.registrerenGebruikApi, target: ID.externeToepassing },
+];
+
+/** Waar een nieuw element in de views komt: op de plek van een ander element, of eronder. */
+const PLAATSING = [
+  { key: "accountkoppeling", at: ID.rol, mode: "op" },
+  { key: "gemmaDomein", at: ID.referentieconcept, mode: "onder" },
+];
+
+const VERWIJDEREN = [
+  [ID.rol, "Rol"],
+  [REL.accountBehoortTotOrganisatie, "Account behoort tot Organisatie"],
+  [ID.testrapport, "Testrapport"],
+  [ID.moduletype, "Moduletype"],
+  [ID.product, "Product (voorziening)"],
+  [ID.geregistreerdDoor, "data-object Geregistreerd door"],
+  [REL.aanbiederGeregistreerdDoorModule, "Aanbieder geregistreerd door Module"],
+  [REL.koppelingStatusGebruik, "Koppeling – Status en datum gebruik"],
+];
+
+/**
+ * Type wijzigen. Archi geeft de relatie dan een nieuw id; from en to zijn bron en doel daarna, om bij een
+ * volgende run te herkennen dat het al gedaan is. reverse: bron en doel omdraaien.
+ */
+const TYPE_WIJZIGEN = [
+  ...NAAR_GEGEVEN.map(([id, from, to]) => ({ id, from, to, type: "composition-relationship", name: "" })),
+  { id: REL.moduleHostinglocatie, from: ID.module, to: "id-2c50cde9641a4f828b8d3769fbf86b1c", type: "association-relationship", name: "heeft waardenlijst" },
+  { id: REL.koppelingKoppelingtype, from: ID.koppeling, to: "id-71abd2f9d9994bfabecf146eadf51582", type: "association-relationship", name: "heeft waardenlijst" },
+  { id: REL.moduleversieIsVersieVanModule, from: ID.module, to: ID.moduleversie, type: "aggregation-relationship", name: "", reverse: true },
+  { id: REL.standaardStandaardversie, from: ID.standaard, to: ID.standaardversie, type: "aggregation-relationship", name: "" },
+  { id: REL.applicatieModule, from: ID.applicatie, to: ID.module, type: "specialization-relationship", name: "is een" },
+  { id: REL.systeemsoftwareModule, from: ID.systeemsoftware, to: ID.module, type: "specialization-relationship", name: "is een" },
+];
+
+const OMDRAAIEN = [
+  REL.organisatieGeregistreerdDoorModule,
+  REL.organisatieGeregistreerdDoorDienst,
+  REL.organisatieGeregistreerdDoorKoppeling,
+];
+
+/** [id, oude naam, nieuwe naam] */
+const HERNOEMEN = [
+  ...NAAR_WAARDENLIJST.map(id => [id, "heeft waardelijst", "heeft waardenlijst"]),
+  [REL.standaardversieImplementeertKoppeling, "Implementeert", "implementeert"],
+  [ID.roltype, "Roltype", "Gebruikersrol"],
+  [ID.contactgegevens, "Contactgegevens", "Contactgegevens organisatie"],
+  [ID.contactpersoon, "Contactpersoon (contactgegevens)", "Contactpersoon"],
+  [ID.statusAanbod, "Status en datum aanbod", "Aanbodstatus"],
+  [ID.statusGebruik, "Status en datum gebruik", "Gebruiksstatus"],
+  [ID.verklaring, "Verklaring", "Document"],
+  [ID.verklaringtype, "Verklaringtype", "Documenttype"],
+  [ID.module, "Module", "Software"],
+  [ID.moduleversie, "Moduleversie", "Softwareversie"],
+];
+
+const DOCUMENTATIE = [
+  [ID.roltype, "- aanbod-beheerder\n- gebruik-beheerder\n- gebruik-raadpleger\n- functioneel beheerder\n- VNG-raadpleger"],
+  [ID.referentieconcept, "Ingedeeld in\n- applicatieservices\n- bedrijfsfuncties\n- GEMMA-domeinen"],
+  [ID.diensttype, "- Functioneel beheer (inrichten van applicatie zodat de gebruikers er goed mee kunnen werken)\n- Applicatiebeheer (ontwikkeling en onderhoud van applicatiecode)\n- Technisch beheer (zorgen dat het product veilig beschikbaarstellen)\n- Implementatieondersteuning\n- Opleidingen\n- Licentiereseller\n- Consultancy/advies\n- Informatiebeveiliging\n- Helpdesk en support\n- Hosting (de infrastructuur waarop software draait)"],
+  [REL.dienstAanbiedenVoorModule, "Een dienst die voor de software wordt aangeboden, ook de hostingdienst waarop zij draait."],
+  [REL.gebruikVanDienst, "Ook de hostingdienst waarop het gebruikte pakket draait."],
+  [REL.standaardversieImplementeertKoppeling, "Wie de koppeling registreerde of er eigenaar van is, legt vast op welke standaardversie zij is gerealiseerd."],
+  [ID.compliancy, "Software ondersteunt een standaardversie, met een ondersteuningsindicatie en een testrapport als document."],
+  [ID.bivClassificatie, "- Beschikbaarheid\n- Integriteit\n- Vertrouwelijkheid"],
+  [ID.verklaringtype, "- ISO-certificering (betreft organisatie)\n- DPIA (betreft gebruik of aanbod)\n- AI-verklaring (betreft gebruik of aanbod)\n- testrapport (betreft compliancy)\n- Leveringsvoorwaarden\n- overig\n- ..."],
+  [ID.verklaring, "Document over een organisatie, software, dienst, compliancy of gebruik, zoals een verklaring, certificaat, testrapport of architectuurplaat.\n\nZie ook https://gce.scgemeenten.nl/project/overzicht-generieke-dpias-voor-cloud-service-providers/\n\n- documenteigenschappen\n  - naam\n  - toelichting\n  - datum\n  - auteur\n  - ..."],
+  [ID.module, "Applicatie of systeemsoftware die een aanbieder als eenheid aanbiedt; kan andere software omvatten (suite)."],
+  [ID.moduleversie, "Software heeft minimaal één versie (default de 'actuele versie')."],
+  [ID.statusAanbod, "Met de datum waarop de status inging.\n\n- in ontwikkeling\n- in gebruik\n- einde ondersteuning\n- teruggetrokken"],
+  [ID.statusGebruik, "Met de datum waarop de status inging.\n\n- gepland\n- in productie\n- uit te faseren\n- uitgefaseerd"],
+  [ID.aanbieder, "De rol van een aanbieder (producent, leverancier, beheerder in het GIV) volgt uit is eigenaar van en uit het diensttype van de diensten die zij aanbiedt; bewuste afwijking van het GIV."],
+  [ID.overeenkomsttype, "- gebruiksrecht\n- abonnement\n- verwerkersovereenkomst\n- ..."],
+];
+
+const AMEFF_VIEW_DOC = [
+  [ID.viewGebruik1Gemeente, "Gekozen variant (besluit 2026-12-03): expliciete scheiding van aanbod en gebruik. Deze view toont de export voor één afnemer: het aanbod dat zij gebruikt, en haar gebruik als eigen elementen met haar naam als postfix, zoals Applicatie (<naam afnemer>); wordt gebruikt voor is een specialisatie. Voor- en nadelen: zie de view AMEFF export gebruik meerdere gemeenten.", "replace"],
+  [ID.viewGebruikMeerdereGemeenten, "Gekozen variant (besluit 2026-12-03); wordt gebruikt voor is een specialisatie.\n\n", "prepend"],
+];
+
+// ── Hulpfuncties ──────────────────────────────────────────────────────────────────────────────────
+
+let gewijzigd = 0;
+let overgeslagen = 0;
+
+function meldGewijzigd(tekst) { gewijzigd++; console.log("  gewijzigd:  " + tekst); }
+function meldOvergeslagen(tekst) { overgeslagen++; console.log("  al gedaan:  " + tekst); }
+function stop(tekst) { console.error("Gestopt: " + tekst); exit(); }
+
+function zoek(id) { return $("#" + id).first(); }
+
+function nodig(id, wat) {
+  const object = zoek(id);
+  if (!object) stop(`${wat} (${id}) staat niet in het model.`);
+  return object;
+}
+
+function zoekOpObjectId(selector, oid) {
+  return $(selector).filter(c => c.prop("Object ID") === oid).first();
+}
+
+function beschrijf(rel) { return `${rel.source.name} –${rel.name || rel.type}→ ${rel.target.name}`; }
+
+/** Het visual van een concept op een view, of null. */
+function visualOp(view, concept) {
+  return $(concept).objectRefs().filter(vo => vo.view.id === view.id).first();
+}
+
+// ── Stappen ───────────────────────────────────────────────────────────────────────────────────────
+
+/** Fail fast: elk bestaand object waar het script iets mee doet, staat in het model of is al verwerkt. */
+function controleer() {
+  for (const id of Object.values(ID)) {
+    const verwijderd = VERWIJDEREN.some(([vid]) => vid === id);
+    if (!verwijderd) nodig(id, "Object");
+  }
+  const verwerkt = [REL.aanbiederEigenaarModuleDubbel, ...VERWIJDEREN.map(([id]) => id), ...TYPE_WIJZIGEN.map(spec => spec.id)];
+  for (const id of Object.values(REL)) {
+    if (!verwerkt.includes(id)) nodig(id, "Relatie");
+  }
+  for (const spec of TYPE_WIJZIGEN) {
+    if (!zoek(spec.id) && !zoekGewijzigd(spec)) stop(`relatie ${spec.id} staat niet in het model en is ook niet al gewijzigd.`);
+  }
+  for (const [id, oud, nieuw] of HERNOEMEN) {
+    const object = nodig(id, oud);
+    if (object.name !== oud && object.name !== nieuw) stop(`${id} heet "${object.name}", verwacht "${oud}" of "${nieuw}".`);
+  }
+}
+
+function maakElementen() {
+  const nieuw = {};
+  for (const spec of NIEUWE_ELEMENTEN) {
+    let element = zoekOpObjectId("element", spec.oid);
+    if (element) {
+      meldOvergeslagen(spec.name);
+    } else {
+      const folder = spec.folder ? nodig(spec.folder, "Map") : $(nodig(spec.folderOf, "Element")).parent().first();
+      element = model.createElement(spec.type, spec.name, folder);
+      element.documentation = spec.doc;
+      element.prop("Object ID", spec.oid);
+      for (const [key, value] of Object.entries(spec.props || {})) element.prop(key, value);
+      meldGewijzigd(`nieuw ${spec.type} ${spec.name}`);
+    }
+    nieuw[spec.key] = element;
+  }
+  return nieuw;
+}
+
+function einde(ref, nieuw) { return ref.startsWith("@") ? nieuw[ref.slice(1)] : nodig(ref, "Einde van een relatie"); }
+
+function maakRelaties(nieuw) {
+  const relaties = [];
+  for (const spec of NIEUWE_RELATIES) {
+    let rel = zoekOpObjectId("relationship", spec.oid);
+    const bron = einde(spec.source, nieuw);
+    const doel = einde(spec.target, nieuw);
+    if (rel) {
+      meldOvergeslagen(beschrijf(rel));
+    } else {
+      if (!$.model.isAllowedRelationship(spec.type, bron.type, doel.type)) stop(`${spec.type} van ${bron.name} naar ${doel.name} is niet toegestaan.`);
+      rel = model.createRelationship(spec.type, spec.name, bron, doel);
+      rel.prop("Object ID", spec.oid);
+      if (spec.doc) rel.documentation = spec.doc;
+      meldGewijzigd(`nieuw ${beschrijf(rel)}`);
+    }
+    relaties.push(rel);
+  }
+  return relaties;
+}
+
+/** Zet een nieuw element in elke view waar het referentie-element staat: op die plek, of eronder. */
+function plaatsElementen(nieuw) {
+  for (const { key, at, mode } of PLAATSING) {
+    const element = nieuw[key];
+    const referentie = zoek(at);
+    if (!referentie) { meldOvergeslagen(`${element.name} in views (referentie al verwijderd)`); continue; }
+    for (const refVo of $(referentie).objectRefs().filter(vo => INFORMATIEMODEL_VIEWS.includes(vo.view.id))) {
+      if (visualOp(refVo.view, element)) { meldOvergeslagen(`${element.name} in view ${refVo.view.name}`); continue; }
+      const b = refVo.bounds;
+      const y = mode === "op" ? b.y : b.y + b.height + 30;
+      const ouder = $(refVo).parent().first();
+      ouder.add(element, b.x, y, b.width, b.height);
+      meldGewijzigd(`${element.name} in view ${refVo.view.name}`);
+    }
+  }
+}
+
+/** Tekent elke nieuwe relatie in de informatiemodelviews waar bron en doel allebei staan. */
+function tekenRelaties(relaties) {
+  for (const viewId of INFORMATIEMODEL_VIEWS) {
+    const view = nodig(viewId, "View");
+    for (const rel of relaties.filter(r => r.source.type !== "grouping")) {
+      if (visualOp(view, rel)) continue;
+      const bronVo = visualOp(view, rel.source);
+      const doelVo = visualOp(view, rel.target);
+      if (!bronVo || !doelVo || bronVo.id === doelVo.id) continue;
+      view.add(rel, bronVo, doelVo);
+      meldGewijzigd(`${beschrijf(rel)} in view ${view.name}`);
+    }
+  }
+}
+
+function verwijder() {
+  for (const [id, wat] of VERWIJDEREN) {
+    const object = zoek(id);
+    if (!object) { meldOvergeslagen(`verwijderd: ${wat}`); continue; }
+    object.delete();
+    meldGewijzigd(`verwijderd: ${wat}`);
+  }
+}
+
+/** De dubbele relatie Aanbieder is eigenaar van Module gaat op in de andere, met haar plekken in views. */
+function voegDubbeleSamen() {
+  const dubbel = zoek(REL.aanbiederEigenaarModuleDubbel);
+  if (!dubbel) { meldOvergeslagen("dubbele Aanbieder is eigenaar van Module"); return; }
+  const blijft = nodig(REL.aanbiederEigenaarModule, "Aanbieder is eigenaar van Module");
+  blijft.merge(dubbel); // neemt de verwijzingen over, maar verwijdert dubbel niet
+  dubbel.delete();
+  verwijderDubbeleLijnen(blijft);
+  meldGewijzigd("dubbele Aanbieder is eigenaar van Module samengevoegd");
+}
+
+function verwijderDubbeleLijnen(rel) {
+  const gezien = new Set();
+  for (const vo of $(rel).objectRefs()) {
+    const sleutel = `${vo.view.id}|${vo.source.id}|${vo.target.id}`;
+    if (gezien.has(sleutel)) vo.delete(); else gezien.add(sleutel);
+  }
+}
+
+/** De relatie na een eerdere run: tussen from en to, van het nieuwe type. */
+function zoekGewijzigd(spec) {
+  return $(nodig(spec.from, "Bron")).outRels(spec.type).filter(rel => rel.target.id === spec.to).first();
+}
+
+function wijzigTypen() {
+  for (const spec of TYPE_WIJZIGEN) {
+    const rel = zoek(spec.id);
+    if (!rel) { meldOvergeslagen(`${beschrijf(zoekGewijzigd(spec))} is ${spec.type}`); continue; }
+    if (spec.reverse) draaiOm(rel);
+    if (!$.model.isAllowedRelationship(spec.type, rel.source.type, rel.target.type)) stop(`${spec.type} van ${rel.source.name} naar ${rel.target.name} is niet toegestaan.`);
+    rel.type = spec.type;
+    rel.name = spec.name;
+    meldGewijzigd(`${beschrijf(rel)} wordt ${spec.type}`);
+  }
+}
+
+function draaiOm(rel) {
+  const bron = rel.source;
+  rel.source = rel.target;
+  rel.target = bron;
+}
+
+function draaiRelatiesOm() {
+  for (const id of OMDRAAIEN) {
+    const rel = nodig(id, "geregistreerd door");
+    if (rel.target.id === ID.organisatie) { meldOvergeslagen(`${beschrijf(rel)} (omgedraaid)`); continue; }
+    draaiOm(rel);
+    meldGewijzigd(`${beschrijf(rel)} (omgedraaid)`);
+  }
+}
+
+function hernoem() {
+  for (const [id, oud, nieuw] of HERNOEMEN) {
+    const object = nodig(id, oud);
+    if (object.name === nieuw) { meldOvergeslagen(`naam ${nieuw}`); continue; }
+    object.name = nieuw;
+    meldGewijzigd(`${oud} heet ${nieuw}`);
+  }
+}
+
+function zetDocumentatie() {
+  for (const [id, doc] of DOCUMENTATIE) {
+    const object = nodig(id, "Object");
+    if (object.documentation === doc) { meldOvergeslagen(`documentatie van ${object.name}`); continue; }
+    object.documentation = doc;
+    meldGewijzigd(`documentatie van ${object.name}`);
+  }
+  for (const [id, doc, wijze] of AMEFF_VIEW_DOC) {
+    const view = nodig(id, "View");
+    if (view.documentation.startsWith(doc.trim())) { meldOvergeslagen(`documentatie van view ${view.name}`); continue; }
+    view.documentation = wijze === "prepend" ? doc + view.documentation : doc;
+    meldGewijzigd(`documentatie van view ${view.name}`);
+  }
+}
+
+// ── Uitvoeren ─────────────────────────────────────────────────────────────────────────────────────
+
+console.log(`Archi-model aanpassen (${BESLUIT}) op model ${model.name}`);
+controleer();
+const nieuw = maakElementen();
+const relaties = maakRelaties(nieuw);
+plaatsElementen(nieuw);
+tekenRelaties(relaties);
+verwijder();
+voegDubbeleSamen();
+wijzigTypen();
+draaiRelatiesOm();
+hernoem();
+zetDocumentatie();
+console.log(`Klaar: ${gewijzigd} gewijzigd, ${overgeslagen} al gedaan.`);
+
+if (typeof shell === "undefined") {
+  model.save();
+  console.log("Model opgeslagen (opdrachtregel).");
+}
