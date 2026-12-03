@@ -24,7 +24,7 @@ De scripts lezen de exportdatabase van de huidige catalogus en zetten haar om na
 
 - **Organisaties** — de nodes gemeente, samenwerking (met de taxonomie van samenwerkingstypen) en leverancier, per node de laatste revisie zonder verwijderde; de deelnemers van samenwerkingen. Vindplaats: [mv_3_organisatie_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_3_organisatie_refresh.sql).
 - **Gebruikers** — de gebruikerstabel met rollen, notificatievoorkeur en de organisaties van de gebruiker. Vindplaats: [organisatie/contactpersoon.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/organisatie/contactpersoon.sql), [functions_organisatie.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/functions_organisatie.sql).
-- **Pakketten** — de export van pakketten van leveranciers en die van externe pakketten van gemeenten en samenwerkingen. Vindplaats: [mv_1_pakketten_bron_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_1_pakketten_bron_refresh.sql).
+- **Applicaties** — de export van applicaties van leveranciers en die van externe applicaties van gemeenten en samenwerkingen. Vindplaats: [mv_1_pakketten_bron_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_1_pakketten_bron_refresh.sql).
 - **Gebruik** — de export van het applicatieportfolio van gemeenten en samenwerkingen. Vindplaats: [mv_2_gebruik_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_2_gebruik_refresh.sql), [gebruik/gebruik.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/gebruik/gebruik.sql).
 - **Koppelingen** — de export van koppelingen en de nodes van externe componenten en standaardversies. Vindplaats: [mv_4_koppelingen_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_4_koppelingen_refresh.sql), [aanbod/koppeling.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/aanbod/koppeling.sql).
 - **Compliancy** — de export van de ondersteunde standaardversies per pakketversie met testrapport. Vindplaats: [aanbod/compliancy.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/aanbod/compliancy.sql).
@@ -41,7 +41,7 @@ De regels staan per gegeven en per waarde in de [bijlage](../../specificaties/da
 
 ## Conflicten
 
-- **Gelijke koppelingen.** De scripts voegen koppelingen samen op richting, pakketten, intermediair en buitengemeentelijke voorziening; [Data-migratie 30](../../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) voegt alleen koppelingen samen die in alle gegevens gelijk zijn. De specificatie gaat voor.
+- **Gelijke koppelingen.** De scripts voegen koppelingen samen op richting, applicaties, intermediair en buitengemeentelijke voorziening; [Data-migratie 30](../../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) voegt alleen koppelingen samen die in alle gegevens gelijk zijn. De specificatie gaat voor.
 - **Referentiecomponenten van gebruik.** De scripts nemen die van de laatst gewijzigde regel; de specificatie alle (*gebruikt voor*). De specificatie gaat voor.
 
 ## Ontbrekend en verbeteringen
