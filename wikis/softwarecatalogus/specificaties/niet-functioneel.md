@@ -272,18 +272,18 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 97 | "Als functioneel beheerder wil ik inzicht in het gebruik van de softwarecatalogus door middel van een open source en confrom privacy omgeving ingericht webstatistiekenpakket, zoals Matomo." Rol: Functioneel beheerder. |
-| Omschrijving | De functioneel beheerder krijgt inzicht in het bezoek en het gebruik van de catalogus, om verbeteringen te kiezen, met het webstatistiekenpakket dat VNG aanwijst, privacyvriendelijk ingericht. De statistieken voor raadplegers komen niet uit dit pakket ([90](#90-logging-van-activiteiten)). |
+| Omschrijving | De functioneel beheerder krijgt inzicht in het bezoek en het gebruik van de catalogus, om verbeteringen te kiezen, met het webstatistiekenpakket dat VNG aanwijst (nu Piwik PRO, dat VNG.nl gebruikt), privacyvriendelijk ingericht. De statistieken voor raadplegers komen niet uit dit pakket ([90](#90-logging-van-activiteiten)). |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — onderhoudbaarheid (inzicht in gebruik), privacy |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md); [#92](../bronduidingen/issues/92.md) (goedgekeurd, r3) |
+| Bronnen | [PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md); [#92](../bronduidingen/issues/92.md) (goedgekeurd, r3, r4) |
 
 **Acceptatiecriteria**
 
 - De functioneel beheerder heeft inzicht in het gebruik van de catalogus met een webstatistiekenpakket dat conform privacy is ingericht ([PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md)), "zodat ik inzicht krijg in het bezoek en gebruik van de softwarecatalogus en op basis daarvan keuzes kan maken voor verbeteringen" ([#92](../bronduidingen/issues/92.md) r3).
-- De catalogus gebruikt het webstatistiekenpakket dat VNG aanwijst; het hoeft geen open source te zijn.
+- "Binnen VNG.nl wordt gebruik gemaakt van Piwik Pro. Er is bevestigd dat de softwarecatalogus er ook gebruik van kan maken." ([#92](../bronduidingen/issues/92.md) r4) De catalogus gebruikt het webstatistiekenpakket dat VNG aanwijst; het hoeft geen open source te zijn.
 - Conform privacy betekent: geen toestemming van de bezoeker nodig, IP-adressen ingekort, geen koppeling met accounts, en de gegevens blijven in de EU.
 
 ### 98 Toekomstvaste techniek

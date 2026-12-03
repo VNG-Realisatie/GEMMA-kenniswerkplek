@@ -306,7 +306,7 @@ Specificaties: [Niet-functionele eisen](../specificaties/niet-functioneel.md). G
 | [#97](../bronduidingen/issues/97.md) | 92 | goedgekeurd | Criteria in [92](../specificaties/niet-functioneel.md#92-inloggen-met-twee-factoren): MFA, bij voorkeur TOTP (r5). r7: zie hieronder. |
 | [#95](../bronduidingen/issues/95.md) | 94 | geen-specificatie | Alleen planning. |
 | [#94](../bronduidingen/issues/94.md) | 95 | geen-specificatie | Alleen realisatie. |
-| [#92](../bronduidingen/issues/92.md) | 97 | goedgekeurd | Criteria in [97](../specificaties/niet-functioneel.md#97-webstatistieken): het doel (r3). Het pakket van toen (r4) is realisatie. |
+| [#92](../bronduidingen/issues/92.md) | 97 | goedgekeurd | Criteria in [97](../specificaties/niet-functioneel.md#97-webstatistieken): het doel (r3) en het pakket dat VNG.nl gebruikt (r4). |
 | [#91](../bronduidingen/issues/91.md) | 98 | niet-goedgekeurd | Achtergrond, zie hieronder. |
 | [#90](../bronduidingen/issues/90.md) | 99 | geen-specificatie | Alleen realisatie; de wens vervalt (besluit van de redacteur). |
 | [#89](../bronduidingen/issues/89.md) | 100 | geen-specificatie | Alleen planning en realisatie. |
