@@ -222,12 +222,6 @@ begrippen:
   definitie: 'Diensttype van een dienst die de infrastructuur levert waarop software draait. De aanbieder van een hostingdienst is de *cloudprovider*: een rol, geen organisatietype en geen eigen begrip; elke organisatie kan het zijn, zoals een leverancier (Azure), een gemeente of een samenwerking. Bestaande relaties, semantisch minder zuiver maar eenvoudiger: de hostingdienst wordt *aangeboden voor* software (PvE 14, ook vast te leggen door de aanbieder van de software), en een gebruik van software kan ook *van* de hostingdienst zijn (PvE 15). Alleen bij IaaS, PaaS of SaaS.'
   bron: '[#38](../bronduidingen/issues/38.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst)'
   andere_termen: 'PvE 14: cloud-provider'
-- id: programma
-  naam: Programma
-  soort: entiteit
-  definitie: 'Programma of project, zoals Common Ground, waarmee software een relatie heeft; geen organisatie of organisatietype. Open: alleen als wens 28 in scope komt (overgeslagen).'
-  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §1, §7; besluit van de redacteur, 2026-12-02 (relatie in plaats van label)'
-  andere_termen: 'Document: label. Archi-model: ontbreekt ([todo](../todo.md))'
 - id: geschikt-voor
   naam: Geschikt voor
   soort: relatie

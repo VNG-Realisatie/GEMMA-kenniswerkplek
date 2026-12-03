@@ -83,7 +83,7 @@ Andere termen: GIV: Gebruikersorganisatie. PvE: "organisaties die pakketten of d
 | Relatie | Definitie | Bron |
 |---|---|---|
 | Geregistreerd door | De organisatie die software, een dienst of een koppeling registreerde; staat los van wie er eigenaar van is. Ook bij een aanbieder die een afnemer registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); wie zo'n aanbieder ziet: [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren). *Andere termen:* #143: plaatsvervangend registreren | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*; besluit van de redacteur, 2026-12-01 ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)) |
-| Is deelnemer van, is onderdeel van | Relaties tussen organisaties, bijvoorbeeld een gemeente die deelnemer is van een samenwerking. Niet te verwarren met de *organisatierol* (aanbieder, afnemer). *Andere termen:* GIV: *onderdeel zijn van*, samenwerken op het gebied van software. Document (vervangen): deelnemende gemeenten als aanvullende vraag | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatie |
+| Is deelnemer van, is lid van | Relaties tussen organisaties: een gemeente is deelnemer van een samenwerking, een organisatie is lid van een community (een community heeft leden). Niet te verwarren met de *organisatierol* (aanbieder, afnemer). *Andere termen:* Archi-model: *is onderdeel van* ([todo](../todo.md)). AMEFF-export: *heeft deelnemers*, *is lid van*. GIV: *onderdeel zijn van*, samenwerken op het gebied van software. Document (vervangen): deelnemende gemeenten als aanvullende vraag | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-03 (lid en leden bij een community) |
 
 ### Waardenlijsten in Organisatie
 
@@ -196,14 +196,6 @@ Andere termen: Archi-model tot 2026-12-03: Moduleversie. GIV: Voorzieningversie.
 | Datum per aanbodstatus: Teruggetrokken | Datum waarop de versie de aanbodstatus *teruggetrokken* kreeg of krijgt; mag in de toekomst liggen. | datum, 0..1 | [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV) |
 | Omschrijving | Beschrijving van de versie, zoals wat erin is veranderd. *Andere termen:* GIV: `versieomschrijving` en `releaseNotes`, samengevoegd. Huidige catalogus: `pakketversie_beschrijving` | tekst, 0..1 | [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren); besluit van de redacteur, 2026-12-03 (overnemen) |
 | Versienaam | Naam waarmee de aanbieder de versie aanduidt, zoals 2024.1 of cloud. Heeft software geen eigen versies, dan is er de actuele versie. *Andere termen:* GIV: `versienaam`; `versienummer` niet overgenomen, één aanduiding per versie volstaat. Huidige catalogus: `pakketversie_naam` | tekst, 1 | [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 10](aanbod.md#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder); besluit van de redacteur, 2026-12-03 (één aanduiding) |
-
-### Programma
-
-*Entiteit.* Programma of project, zoals Common Ground, waarmee software een relatie heeft; geen organisatie of organisatietype. Open: alleen als wens 28 in scope komt (overgeslagen).
-
-Bron: [document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §1, §7; besluit van de redacteur, 2026-12-02 (relatie in plaats van label)
-
-Andere termen: Document: label. Archi-model: ontbreekt ([todo](../todo.md))
 
 ### Dienst
 
@@ -453,7 +445,7 @@ Andere termen: PvE 1, 4: standaarden. GIV: ook beheerorganisatie, standaardtype,
 
 | Relatie | Definitie | Bron |
 |---|---|---|
-| Standaard van referentiecomponent | Een referentiecomponent vraagt een standaard, verplicht of aanbevolen; dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn. Uit de GEMMA. *Andere termen:* Archi-model: ontbreekt ([todo](../todo.md)) | [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03 |
+| Standaard van referentiecomponent | Een referentiecomponent vraagt een standaard, verplicht of aanbevolen; dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn. Uit de GEMMA. *Andere termen:* Archi-model: associatie *Aanbevolen/verplicht* | [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03 |
 
 #### Attributen van Standaard van referentiecomponent
 

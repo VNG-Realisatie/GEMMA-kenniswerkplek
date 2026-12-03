@@ -188,7 +188,7 @@ begrippen:
   soort: relatie
   definitie: Een referentiecomponent vraagt een standaard, verplicht of aanbevolen; dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn. Uit de GEMMA.
   bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03'
-  andere_termen: 'Archi-model: ontbreekt ([todo](../todo.md))'
+  andere_termen: 'Archi-model: associatie *Aanbevolen/verplicht*'
   attributen:
   - id: verbindingsrol
     naam: Verbindingsrol

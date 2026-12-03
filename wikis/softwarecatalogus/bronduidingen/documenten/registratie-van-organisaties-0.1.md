@@ -34,7 +34,7 @@ Daarmee lost het een knoop in het PvE op. Daar zijn rol (aanbod-beheerder, gebru
 
 - Bij registratie wordt precies één organisatietype gekozen (§2, §9).
 - Deelname als aanbieder, afnemer of beide wordt los van het type vastgelegd; een gemeente of samenwerking kan tegelijk aanbieder en afnemer zijn (§3, §9).
-- Programma, project en open source zijn geen organisatietype. De relatie met een programma of project, zoals Common Ground, is een label bij een product; open source is een eigenschap van een product (§1, §9). Het Archi-model kent geen label ([todo](../../todo.md)); [#147](../issues/147.md) (PvE 28, twijfel) wil een beoordeling door het programma Common Ground.
+- Programma, project en open source zijn geen organisatietype. De relatie met een programma of project, zoals Common Ground, is een label bij een product; open source is een eigenschap van een product (§1, §9). Het model neemt geen label en geen programma op: de catalogus registreert geen programma's, programma's gebruiken haar (besluit van de redacteur, 2026-12-03); [#147](../issues/147.md) (PvE 28, twijfel) wil een beoordeling door het programma Common Ground.
 - Het formulier licht de definities van community en samenwerking toe (§9).
 
 | Organisatietype | Wat het is (§2) | Wie registreert |
