@@ -9,7 +9,7 @@ pve:
 - '105'
 - '106'
 - '107'
-bijgewerkt: 2026-12-02
+bijgewerkt: 2026-12-03
 ---
 
 # API en informatiemodel
@@ -100,11 +100,11 @@ Geen.
 - Elk objecttype van het GIV komt terug in het Archi-model, of het model legt een bewuste afwijking met reden vast.
 - De leverancier leidt in de bouw uit het Archi-model een logisch informatiemodel af, met per object de attributen, hun type, verplichtheid en kardinaliteit; VNG keurt het goed. De API-schema's en de datalaag volgen het logische model.
 - De leverancier gaat uit van een stand van het Archi-model die VNG vaststelt en bij de gunning meelevert. Een latere wijziging is een nieuwe stand met een wijzigingslijst, die via het wijzigingsbeheer van het contract de bouw bereikt.
-- Een afwijking van het GIV is een *bewuste afwijking*, met een reden; zo zijn het ontbreken van een KvK-nummer en het registreren van gebruik en koppelingen op het niveau van de module bewuste afwijkingen ([GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md#conflicten), Conflicten 1 en 2).
+- Een afwijking van het GIV is een *bewuste afwijking*, met een reden; zo zijn het ontbreken van een KvK-nummer en het registreren van gebruik en koppelingen op het niveau van het pakket bewuste afwijkingen ([GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md#conflicten), Conflicten 1 en 2).
 
 **Conflicten**
 
-- **Afwijkingen van het GIV zonder reden.** Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) heeft Kwetsbaarheid, Review en de rol van een aanbieder (producent, leverancier, beheerder); het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#ontbrekend-en-verbeteringen) (leidend) heeft ze niet, en legt geen reden vast. Gevolg: op die punten voldoet de catalogus niet aantoonbaar aan PvE 93 ([#96](../bronduidingen/issues/96.md), Conflicten). Reviews zijn een vraag aan de product owner ([Aanbod 18](aanbod.md#18-dienstverleners-beoordelen)); Kwetsbaarheid komt bij de IBD-wensen (PvE 59–61, overgeslagen); voor de rol van een aanbieder legt het Archi-model een reden vast of neemt het haar op ([todo](../todo.md)).
+- **Afwijkingen van het GIV zonder reden.** Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) heeft Kwetsbaarheid, Review en de rol van een aanbieder (producent, leverancier, beheerder); het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#ontbrekend-en-verbeteringen) (leidend) heeft ze niet, en legt geen reden vast. Gevolg: op die punten voldoet de catalogus niet aantoonbaar aan PvE 93 ([#96](../bronduidingen/issues/96.md), Conflicten). Reviews zijn een vraag aan de product owner ([Aanbod 18](aanbod.md#18-dienstverleners-beoordelen)); Kwetsbaarheid komt bij de IBD-wensen (PvE 59–61, overgeslagen); de rol van een aanbieder is een bewuste afwijking van het GIV: zij volgt uit *is eigenaar van* en uit het diensttype van de diensten die de aanbieder aanbiedt ([informatiemodel](informatiemodel.md#organisatie), Aanbieder; besluit van de redacteur, 2026-12-03); het Archi-model legt die reden nog vast ([todo](../todo.md)).
 
 **Open vragen**
 
@@ -117,8 +117,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 104 | "Als ontwikkelaar wil ik via een veilige, publieke API toegang hebben tot aanbodinformatie uit de Softwarecatalogus—zoals aanbiedende organisaties, aangeboden softwarepakketten, ondersteunde standaarden en andere relevante eigenschappen—zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten." Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie. |
-| Omschrijving | Een ontwikkelaar leest via een publieke API het aanbod uit de catalogus, om het in een eigen toepassing te gebruiken: de aanbieders, hun modules met versies, diensten en aangeboden koppelingen, de ondersteunde standaardversies en de overige eigenschappen van het aanbod. De API levert wat een bezoeker in de catalogus ziet, niet meer, en leest alleen; iedereen gebruikt haar zonder aanmelding, met een grens aan het aantal verzoeken. |
-| Informatiemodel | Organisatie met organisatierol Aanbieder; Module met Moduleversie, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie, *geschikt voor* en Compliancy; Dienst met Diensttype; Koppeling; Contactpersoon ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de *Raadplegen aanbod API* en de *Organisatie API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model ([todo](../todo.md)). |
+| Omschrijving | Een ontwikkelaar leest via een publieke API het aanbod uit de catalogus, om het in een eigen toepassing te gebruiken: de aanbieders, hun pakketten met versies, diensten en aangeboden koppelingen, de ondersteunde standaardversies en de overige eigenschappen van het aanbod. De API levert wat een bezoeker in de catalogus ziet, niet meer, en leest alleen; iedereen gebruikt haar zonder aanmelding, met een grens aan het aantal verzoeken. |
+| Informatiemodel | Organisatie met organisatierol Aanbieder; Software met Softwareversie, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie, *geschikt voor* en Compliancy; Dienst met Diensttype; Koppeling; Contactpersoon ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de *Raadplegen aanbod API* en de *Organisatie API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model ([todo](../todo.md)). |
 | Type | Functioneel — raadplegen; API |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -128,7 +128,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een ontwikkelaar heeft via een veilige, publieke API toegang tot de aanbodinformatie uit de catalogus: aanbiedende organisaties, aangeboden softwarepakketten, ondersteunde standaarden en andere relevante eigenschappen ([PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- In de termen van het informatiemodel zijn dat de aanbieders, hun modules met versies, diensten en aangeboden koppelingen, de compliancy met standaardversies, en eigenschappen als licentie, cloud dienstverleningsmodel, hostinglocatie, jurisdictie en de referentieconcepten waarvoor een module geschikt is *(afgeleid: [#85](../bronduidingen/issues/85.md), Inzichten)*.
+- In de termen van het informatiemodel zijn dat de aanbieders, hun pakketten met versies, diensten en aangeboden koppelingen, de compliancy met standaardversies, en eigenschappen als licentie, cloud dienstverleningsmodel, hostinglocatie, jurisdictie en de referentieconcepten waarvoor een pakket geschikt is *(afgeleid: [#85](../bronduidingen/issues/85.md), Inzichten)*.
 - Iedereen gebruikt de API, ook zonder account: het aanbod is openbaar ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de API is publiek ([PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md)). De autorisatiematrix, die "Raadplegen aanbod API" alleen aan de functioneel beheerder geeft (§12), is voorlopig, en het PvE gaat voor ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)); zij wordt daarop bijgewerkt ([todo](../todo.md)).
 - De API levert wat een bezoeker in de catalogus ziet, niet meer: geen organisatie of aanbod dat nog niet is beoordeeld ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) en geen gegevens van het gebruik; die horen bij de besloten API van [105](#105-het-gebruik-lezen-via-een-besloten-api) *(afgeleid: [#85](../bronduidingen/issues/85.md), Inzichten)*.
 - Een toepassing gebruikt de API zonder aanmelding of sleutel. Er is een grens aan het aantal verzoeken per afzender, die de OpenAPI-beschrijving noemt; boven de grens geeft de API een duidelijke foutmelding (HTTP 429).
@@ -149,7 +149,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 105 | "Als ontwikkelaar wil ik via een beveiligde, besloten API toegang hebben tot gebruiksinformatie uit de Softwarecatalogus - zoals organisaties die de software gebruiken, gebruikte softwarepakketten, koppelingen en andere relevante eigenschappen - zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten." Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie. Gerelateerde story: 8. |
-| Omschrijving | Een externe toepassing leest via een besloten API het gebruik uit de catalogus: de afnemers, hun gebruik van modules, diensten en koppelingen, en de koppelingen tussen modules. Alleen met een geldige autorisatie, en met precies de inzage die de organisatie namens welke de toepassing werkt ook in het scherm heeft. Het PvE gaf deze eis als Wens; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
+| Omschrijving | Een externe toepassing leest via een besloten API het gebruik uit de catalogus: de afnemers, hun gebruik van pakketten, diensten en koppelingen, en de koppelingen tussen pakketten. Alleen met een geldige autorisatie, en met precies de inzage die de organisatie namens welke de toepassing werkt ook in het scherm heeft. Het PvE gaf deze eis als Wens; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
 | Informatiemodel | Organisatie met organisatierol Afnemer; Gebruik met gebruiksstatus, BIV-classificatie, IBP-risicoanalyse, contactpersoon en *gebruikt voor*; Koppeling ([gebruik](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik), [koppelingen](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#koppelingen)); in het model de *Raadplegen gebruik API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model ([todo](../todo.md)), en een autorisatie voor een toepassing is nog niet beslist. |
 | Type | Functioneel — raadplegen; API |
 | Prioriteit | Eis |
@@ -161,7 +161,7 @@ Geen.
 
 - Een ontwikkelaar heeft via een beveiligde, besloten API toegang tot gebruiksinformatie uit de catalogus: organisaties die de software gebruiken, gebruikte softwarepakketten, koppelingen en andere relevante eigenschappen ([PvE 105](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De eis heeft prioriteit Eis, niet Wens zoals in het PvE.
-- In de termen van het informatiemodel zijn dat de afnemers, hun gebruik van modules, diensten en koppelingen (met status, BIV-classificatie, IBP-risicoanalyse en contactpersoon) en de koppelingen tussen modules *(afgeleid: [#84](../bronduidingen/issues/84.md), Inzichten)*.
+- In de termen van het informatiemodel zijn dat de afnemers, hun gebruik van pakketten, diensten en koppelingen (met status, BIV-classificatie, IBP-risicoanalyse en contactpersoon) en de koppelingen tussen pakketten *(afgeleid: [#84](../bronduidingen/issues/84.md), Inzichten)*.
 - Zonder geldige autorisatie geeft de API geen gebruiksinformatie ([PvE 105](../bronduidingen/documenten/pve-bijlage-1-2.md): "beveiligde, besloten").
 - "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Via de API ziet een toepassing dus wat de organisatie namens welke zij werkt in het scherm ziet: de regels van [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [36](gebruik.md#36-contractinformatie) en [37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties) en [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
 - De eis is pas vervuld als een externe toepassing de API met een eigen autorisatie gebruikt; dat de applicatie Softwarecatalogus zelf de API gebruikt ([86](#86-api-first-volgens-de-nl-api-strategie)), telt niet *(afgeleid: [#84](../bronduidingen/issues/84.md), Inzichten)*.
@@ -181,7 +181,7 @@ Geen.
 |---|---|
 | PvE 106 | "Als ontwikkelaar wil ik via een beveiligde, besloten API aanbodinformatie in de Softwarecatalogus kunnen registreren, zodat ik deze informatie vanuit bestaande bronnen kan repliceren of bijwerken" Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie; prioriteit: Could have. |
 | Omschrijving | Een aanbieder die zijn productinformatie al elders bijhoudt, laat een externe toepassing via een besloten API het aanbod in de catalogus registreren en bijwerken, zodat hij het niet twee keer invoert. Via de API kan alles wat in het scherm kan, met dezelfde controles. Het PvE gaf deze eis als *Could have*; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
-| Informatiemodel | Module met Moduleversie, Dienst, Koppeling en Compliancy van een Aanbieder ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de *Registreren aanbod API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model, en de API bedient er geen toepassing ([todo](../todo.md)). |
+| Informatiemodel | Software met Softwareversie, Dienst, Koppeling en Compliancy van een Aanbieder ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de *Registreren aanbod API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model, en de API bedient er geen toepassing ([todo](../todo.md)). |
 | Type | Functioneel — registreren; API |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -192,7 +192,7 @@ Geen.
 
 - Een ontwikkelaar kan via een beveiligde, besloten API aanbodinformatie in de catalogus registreren, om haar vanuit bestaande bronnen te repliceren of bij te werken ([PvE 106](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De eis heeft prioriteit Eis, niet *Could have* zoals in het PvE.
-- Registreren is toevoegen, wijzigen en beëindigen van modules, versies, diensten en koppelingen, zoals in het scherm ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)–[17](aanbod.md#17-afgenomen-diensten-registreren)) *(afgeleid: de applicatie gebruikt dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie))*.
+- Registreren is toevoegen, wijzigen en beëindigen van pakketten, versies, diensten en koppelingen, zoals in het scherm ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)–[17](aanbod.md#17-afgenomen-diensten-registreren)) *(afgeleid: de applicatie gebruikt dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie))*.
 - Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier: verplichte gegevens en de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](#93-gebaseerd-op-het-informatiemodel))*.
 - Wat een externe toepassing mag registreren, volgt uit haar autorisatie ([105](#105-het-gebruik-lezen-via-een-besloten-api)).
 

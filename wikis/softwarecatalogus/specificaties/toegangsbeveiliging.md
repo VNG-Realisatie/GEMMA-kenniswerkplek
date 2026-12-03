@@ -11,7 +11,7 @@ pve:
 - '83'
 - '84'
 - '85'
-bijgewerkt: 2026-12-02
+bijgewerkt: 2026-12-03
 ---
 
 # Toegangsbeveiliging
@@ -338,7 +338,7 @@ Geen.
 - "Een gemeente of samenwerking kan zelf ook aanbieder zijn." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); een accountkoppeling met zo'n organisatie houdt de inzage van een gemeente of samenwerking ([Informatiemodel](informatiemodel.md#organisatie)).
 - Het optreden als aanbieder, of het deelnemen aan een community of samenwerking die als aanbieder optreedt, geeft op zichzelf geen toegang tot gemeentelijke applicatielandschappen ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd), met "community of samenwerking" waar het document "community of stichting" schrijft, [todo](../todo.md), *Stichting als aanbieder*).
 - "De combinatie van gemeentelijke betrokkenheid en aanbodbeheer is uitsluitend bedoeld voor deze situaties. Dit is geen algemene mogelijkheid voor commerciële leveranciers om gemeentelijke gebruiksrechten te krijgen." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Een gemeente die een account van een leverancier aan zich koppelt (een ingehuurde consultant, [83](#83-meerdere-organisaties-met-één-account)), geeft dat account haar inzage via haar eigen koppeling, alleen zolang het namens haar werkt, en op haar eigen verantwoordelijkheid.
-- Een aanbieder ziet per eigen module, dienst en koppeling welke afnemers die gebruiken: "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien. Verdere informatie over het applicatielandschap is niet beschikbaar over het applicatieschap van de afnemers." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); zie [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren).
+- Een aanbieder ziet per eigen pakket, dienst en koppeling welke afnemers die gebruiken: "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien. Verdere informatie over het applicatielandschap is niet beschikbaar over het applicatieschap van de afnemers." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); zie [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren).
 - De inzage volgt de actieve organisatie ([83](#83-meerdere-organisaties-met-één-account)): wie namens een leverancier of community werkt, ziet geen gemeentegegevens, ook als zijn account ook aan een gemeente of samenwerking gekoppeld is; na wisselen naar die gemeente of samenwerking ziet hij ze wel. Zo werkt niemand namens een leverancier met gemeentegegevens in beeld, zoals het document vraagt: "Alleen de actieve organisatie wisselen mag geen onbedoelde toegang opleveren." ([document §6.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - Gemeenten en samenwerkingen zien alles van elkaars gebruik, met de uitzonderingen van [Gebruik 36 en 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties); de afscherming geldt ook voor exports en API's: zie [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik).
 

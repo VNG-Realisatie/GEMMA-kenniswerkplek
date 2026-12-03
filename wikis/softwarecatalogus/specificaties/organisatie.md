@@ -12,7 +12,7 @@ pve:
 - '69'
 - '70'
 - '71'
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-03
 ---
 
 # Organisatie
@@ -171,7 +171,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 |---|---|
 | PvE 65 | "Als functioneel beheerder wil ik, naar aanleiding van gemeentelijke herindeling of een leveranciersovername, organisaties en al hun relaties (aanbod en/of gebruik) kunnen samenvoegen met een bestaande of nieuwe organisatie, zodat de gemeente of leverancier het bestaande aanbod en gebruik niet opnieuw hoeft in te voeren." |
 | Omschrijving | De functioneel beheerder kan, na een gemeentelijke herindeling of een overname van een leverancier, organisaties met al hun relaties (aanbod en/of gebruik) samenvoegen met een bestaande of een nieuwe organisatie, zodat aanbod en gebruik niet opnieuw hoeven te worden ingevoerd. |
-| Informatiemodel | Organisatie, met wat zij aanbiedt (Module, Dienst, Koppeling) en gebruikt (Gebruik) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Organisatie, met wat zij aanbiedt (Software, Dienst, Koppeling) en gebruikt (Gebruik) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — beheer |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -230,7 +230,7 @@ Geen.
 |---|---|
 | PvE 67 | "Als gebruik-beheerder wil ik een aanbieder kunnen registreren die nog niet in de softwarecatalogus bestaat, zodat ik en andere gemeenten voor deze aanbieder pakketten kunnen registreren. Voorbeeld: een gemeente voert een open source community op als aanbieder en voert daarna de door deze community onderhouden open source oplossingen op." |
 | Omschrijving | Een gebruik-beheerder van een gemeente of samenwerking kan een aanbieder registreren die nog niet in de catalogus bestaat, zodat hij en andere afnemers voor die aanbieder pakketten kunnen registreren; bij de aanbieder staat dat een afnemer haar registreerde. Zo'n aanbieder is alleen zichtbaar voor afnemers. Registreert de aanbieder zich later zelf, dan neemt zij de registratie over en volgt die de beoordeling van [64](#64-aanmeldingen-beoordelen-en-activeren). Dit hoort bij het cluster van eisen over aanbod en gebruik; de uitwerking volgt daar. |
-| Informatiemodel | Organisatie als Aanbieder; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent *geregistreerd door* alleen bij Module, Dienst en Koppeling, niet bij een Organisatie ([todo](../todo.md)). |
+| Informatiemodel | Organisatie als Aanbieder; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent *geregistreerd door* alleen bij Software, Dienst en Koppeling, niet bij een Organisatie ([todo](../todo.md)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -324,7 +324,7 @@ Geen.
 |---|---|
 | PvE 70 | "Als aanbod-beheerder wil ik meerdere contactpersonen kunnen registreren en deze aan specifieke pakketten kunnen koppelen, zodat gebruikersvragen direct bij de juiste persoon terechtkomen en sneller afgehandeld kunnen worden." |
 | Omschrijving | Een aanbod-beheerder kan voor de aanbieder meerdere contactpersonen registreren en elk aan specifieke pakketten koppelen, zodat vragen van bezoekers bij de juiste persoon terechtkomen. |
-| Informatiemodel | Contactpersoon, bij een Account, gekoppeld aan een Module; het aanspreekpunt van [63](#63-zelf-een-organisatie-aanmelden) is een contactpersoon met `isAanspreekpunt` ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
+| Informatiemodel | Contactpersoon, bij een Account, gekoppeld aan Software; het aanspreekpunt van [63](#63-zelf-een-organisatie-aanmelden) is een contactpersoon met `isAanspreekpunt` ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | bestaand |
@@ -350,7 +350,7 @@ Geen.
 |---|---|
 | PvE 71 | "Als aanbod-beheerder wil ik aanvullende informatie over mijn organisatie kunnen delen, een overzicht van de diensten, en links naar ondersteunende pagina's (zoals het support-portaal en handleidingen), zodat gebruikers een compleet beeld krijgen van onze organisatie en de kwaliteit van ons aanbod." Organisatie: Leverancier, open source community. |
 | Omschrijving | Een aanbod-beheerder deelt aanvullende informatie over de aanbieder: een korte beschrijving en een lange beschrijving met opmaak, en links naar ondersteunende pagina's. De organisatiepagina toont in tabbladen de applicaties (pakketten), contactpersonen, diensten en koppelingen van de aanbieder, zodat bezoekers een compleet beeld krijgen van de aanbieder en haar aanbod. |
-| Informatiemodel | Organisatie, met haar Modules, Contactpersonen, Diensten en Koppelingen en de relatie *is deelnemer van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: beschrijving en links naar ondersteunende pagina's staan niet in het model. |
+| Informatiemodel | Organisatie, met haar Software, Contactpersonen, Diensten en Koppelingen en de relatie *is deelnemer van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie); [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: beschrijving en links naar ondersteunende pagina's staan niet in het model. |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |

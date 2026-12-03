@@ -1,7 +1,7 @@
 ---
 id: issues
 type: achtergrond
-bijgewerkt: 2026-12-02
+bijgewerkt: 2026-12-03
 ---
 
 # Issues als achtergrond
@@ -93,7 +93,7 @@ Issues van andere functionaliteitgroepen die hier gebruikt worden: [#54](../bron
 | [#32](../bronduidingen/issues/32.md) | 20 | Elf mogelijke statistieken voor gemeenten en samenwerkingen en acht voor leveranciers (r3). | Uitdrukkelijk "meerdere mogelijkheden", geen keuze. | [20](../specificaties/aanbod.md#20-statistieken): de redacteur nam de lijst over als criteria. |
 | [#37](../bronduidingen/issues/37.md) | 15 | De aanbieder geeft de hostingopties, de afnemer kiest de afgenomen optie (r3); de opties mogen via de back-end worden aangepast (r10). | "zal wel", met overleg erna; r10 gaat over de bouw. | [15](../specificaties/aanbod.md#15-waar-een-gebruikt-pakket-draait): de werking van r3 is een besluit van de redacteur, met de cloudprovider erbij. |
 | [#36](../bronduidingen/issues/36.md) r4 | 16 | Een knop op de pagina van een pakket naar het formulier voor een dienst. | Voorstel van de leverancier. | Niet. |
-| [#38](../bronduidingen/issues/38.md) r9, r11 | 14 | Hosting als voorziening (r9, 2025); jurisdictie Nederland, EU en buiten EU (r11). | r9 is vervangen door het Archi-model (hosting bij de module); de waarden van r11 wijken af van het model (EU, US). | [14](../specificaties/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie): de waarden zijn een besluit van de redacteur en een [todo](../todo.md) voor het model. |
+| [#38](../bronduidingen/issues/38.md) r9, r11 | 14 | Hosting als voorziening (r9, 2025); jurisdictie Nederland, EU en buiten EU (r11). | r9 is vervangen door het Archi-model (hosting bij het pakket); de waarden van r11 wijken af van het model (EU, US). | [14](../specificaties/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie): de waarden zijn een besluit van de redacteur en een [todo](../todo.md) voor het model. |
 | [#58](../bronduidingen/issues/58.md) | 38 | De leverancier leest PvE 38 als het accepteren van voorgestelde gebruiken (PvE 8), een besluitnemer als snel toevoegen vanuit zoekresultaten. | Geen van beide vastgesteld. | [8](../specificaties/aanbod.md#8-afnemers-van-een-pakket-registreren): besluit van de redacteur: accepteren is uitgewerkt bij PvE 38 ([todo](../todo.md), Doorgeschoven uit Aanbod). |
 | [#114](../bronduidingen/issues/114.md) r6, r12 | 72 | Een export bevat wat op dat moment gefilterd is (r6); "het exporteren van csv-bestanden voor eigen gebruik" (r12). | Het issue is vervallen; r6 ging over de AMEFF-export. | [12a](../specificaties/aanbod.md#12a-exporteren-naar-een-spreadsheet): selectie en CSV als extra exportformaat zijn besluiten van de redacteur. |
 | [#144](../bronduidingen/issues/144.md) r13 | 68 | Zoekresultaten van applicaties en diensten: naam van de leverancier, korte beschrijving, de twee referentiecomponenten die gemeenten het vaakst opgaven, het aantal gemeenten, iconen. | Een voorstel van een besluitnemer dat openstaat voor aanvullingen. | Niet in [1](../specificaties/aanbod.md#1-zoeken-en-filteren-op-standaarden). |

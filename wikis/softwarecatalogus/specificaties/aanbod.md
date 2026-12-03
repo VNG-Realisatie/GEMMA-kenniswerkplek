@@ -25,7 +25,7 @@ pve:
 - '19'
 - '20'
 - '21'
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-03
 ---
 
 # Aanbod
@@ -42,7 +42,7 @@ High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoe
 
 Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
 
-Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) levert modules en hun versies, licentie, cloud dienstverleningsmodel, hostinglocatie en jurisdictie, diensten met een diensttype, compliancy met een standaardversie, en *geregistreerd door* naast *is eigenaar van*. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) bepaalt welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard bij een referentiecomponent verplicht of aanbevolen is. Geen uitwerkingsdocument gaat over het aanbod zelf; het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wat aanbieders van hun afnemers zien (§6) en wie wat mag (autorisatiematrix, §12).
+Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) levert pakketten en hun versies, licentie, cloud dienstverleningsmodel, hostinglocatie en jurisdictie, diensten met een diensttype, compliancy met een standaardversie, en *geregistreerd door* naast *is eigenaar van*. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) bepaalt welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard bij een referentiecomponent verplicht of aanbevolen is. Geen uitwerkingsdocument gaat over het aanbod zelf; het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wat aanbieders van hun afnemers zien (§6) en wie wat mag (autorisatiematrix, §12).
 
 ## Overzicht
 
@@ -81,7 +81,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 |---|---|
 | PvE 1 | "Als aanbod-raadpleger wil ik pakketten kunnen zoeken en filteren op ondersteuning van verplichte en aanbevolen standaarden, zodat ik pakketten kan selecteren die goed samenwerken met de door mij gebruikte pakketten en voorzieningen." Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
 | Omschrijving | Elke bezoeker (in het PvE: aanbod-raadpleger) zoekt en filtert pakketten op de standaarden die zij ondersteunen. Welke standaarden verplicht of aanbevolen zijn, komt uit de GEMMA: daar zijn standaarden aan referentiecomponenten gekoppeld, en is dezelfde standaard bij de ene referentiecomponent verplicht en bij de andere aanbevolen. Het filter werkt op wat aanbieders bij hun pakketten opgeven ([4](#4-ondersteunde-standaarden-en-testrapporten)), per standaardversie. |
-| Informatiemodel | Module, Compliancy met een Standaardversie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); Referentiecomponent, Standaard en Standaardversie uit de GEMMA ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)). |
+| Informatiemodel | Software, Compliancy met een Standaardversie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); Referentiecomponent, Standaard en Standaardversie uit de GEMMA ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -124,8 +124,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 2 | "Als aanbod-beheerder wil ik mijn pakketten eenmalig registreren en classificeren op basis van de referentiearchitecturen van de voor mij relevante sector(en), opdat mijn pakket vindbaar is voor afnemers uit meerdere sectoren met hun eigen filteringangen" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder van een aanbieder, van elk organisatietype, registreert elk pakket eenmalig, als module waarvan de aanbieder eigenaar is, en classificeert het door het te koppelen aan referentieconcepten uit de referentiearchitectuur van een sector: een applicatie aan referentiecomponenten, systeemsoftware aan technologiecomponenten; voor gemeenten komen die uit de GEMMA. Een pakket kan aan meerdere referentiecomponenten worden gekoppeld. De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste. Een module heeft minimaal één versie; meerdere versies, elk met een status, heeft zij alleen als de afnemer haar zelf kan hosten. De standaarden, de licentie, de hosting en de contactpersoon staan bij [3](#3-contactpersoon-per-pakket), [4](#4-ondersteunde-standaarden-en-testrapporten), [5](#5-licentievorm), [7](#7-on-premise-of-cloud) en [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). |
-| Informatiemodel | Module met Moduletype en Moduleversie; Aanbieder *is eigenaar van* Module ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); Referentieconcept uit een referentiearchitectuur bij een Sector, met Referentiecomponent (*geschikt voor* een applicatie) en Technologiecomponent (*geschikt voor* systeemsoftware) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)). Uitzondering: het logo van een pakket staat niet in het model ([informatiemodel](informatiemodel.md#aanbod)). |
+| Omschrijving | Een aanbod-beheerder van een aanbieder, van elk organisatietype, registreert elk pakket eenmalig, als software waarvan de aanbieder eigenaar is, en classificeert het door het te koppelen aan referentieconcepten uit de referentiearchitectuur van een sector: een applicatie aan referentiecomponenten, systeemsoftware aan technologiecomponenten; voor gemeenten komen die uit de GEMMA. Een pakket kan aan meerdere referentiecomponenten worden gekoppeld. De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste. Een pakket heeft minimaal één versie; meerdere versies, elk met een status, heeft zij alleen als de afnemer haar zelf kan hosten. De standaarden, de licentie, de hosting en de contactpersoon staan bij [3](#3-contactpersoon-per-pakket), [4](#4-ondersteunde-standaarden-en-testrapporten), [5](#5-licentievorm), [7](#7-on-premise-of-cloud) en [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). |
+| Informatiemodel | Software met Softwaretype en Softwareversie; Aanbieder *is eigenaar van* Software ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); Referentieconcept uit een referentiearchitectuur bij een Sector, met Referentiecomponent (*geschikt voor* een applicatie) en Technologiecomponent (*geschikt voor* systeemsoftware) ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)). Uitzondering: het logo van een pakket staat niet in het model ([informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -136,11 +136,11 @@ Geen.
 
 - Een aanbod-beheerder kan de pakketten van zijn organisatie registreren en classificeren op basis van de referentiearchitecturen van de voor hem relevante sector(en) ([PvE 2](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een pakket wordt eenmalig geregistreerd en is daarna vindbaar voor afnemers uit meerdere sectoren, met hun eigen filteringangen ([PvE 2](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De aanbieder is eigenaar van het pakket; een pakket heeft een moduletype, Applicatie of Systeemsoftware ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
+- De aanbieder is eigenaar van het pakket; een pakket heeft een softwaretype, Applicatie of Systeemsoftware ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - Classificeren is het pakket koppelen aan referentiecomponenten uit het GEMMA-model, met hun unieke ID's; een pakket kan aan meerdere referentiecomponenten worden gekoppeld ([#4](../bronduidingen/issues/4.md) r5).
 - Een applicatie wordt gekoppeld aan referentiecomponenten, systeemsoftware aan technologiecomponenten; elk referentieconcept komt uit een referentiearchitectuur bij een sector ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)).
 - De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste.
-- Een module heeft minimaal één versie, standaard de actuele versie ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#wijzigingen-ten-opzichte-van-het-giv-aanvullend)).
+- Een pakket heeft minimaal één versie, standaard de actuele versie ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#wijzigingen-ten-opzichte-van-het-giv-aanvullend)).
 - Kan de afnemer het pakket zelf hosten, dan kan de aanbod-beheerder meerdere versies met elk een status opvoeren, eventueel naast de actuele versie; anders heeft het pakket één versie, de actuele, met de status In gebruik ([#4](../bronduidingen/issues/4.md) r10).
 - De afnemer kan een pakket zelf hosten als het wordt geleverd als On-premises/self managed, IaaS of PaaS ([7](#7-on-premise-of-cloud)).
 - Een pakket kan een logo hebben ([#4](../bronduidingen/issues/4.md) r10).
@@ -160,7 +160,7 @@ Geen.
 |---|---|
 | PvE 3 | "Als aanbod-beheerder wil ik voor elk pakket een contactpersoon kunnen aanwijzen, zodat gemeenten direct in contact kunnen komen met de verantwoordelijke persoon voor dat pakket." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder wijst voor elk pakket een contactpersoon aan, zodat gemeenten direct contact kunnen opnemen met de verantwoordelijke persoon. Een contactpersoon is een gebruiker met een account, zodat hij de gegevens waarvoor hij verantwoordelijk is zelf bijwerkt. Meerdere contactpersonen per aanbieder en hun koppeling aan pakketten staan bij [Organisatie 70](organisatie.md#70-contactpersonen-per-pakket). |
-| Informatiemodel | Contactpersoon bij een Account, gekoppeld aan een Module ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
+| Informatiemodel | Contactpersoon bij een Account, gekoppeld aan Software ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -171,7 +171,7 @@ Geen.
 
 - Een aanbod-beheerder kan voor elk pakket een contactpersoon aanwijzen ([PvE 3](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een contactpersoon mag een gebruiker van de catalogus zijn, zodat hij de gegevens waarvoor hij verantwoordelijk is zelf bijwerkt; bij grotere aanbieders zijn dat vaak meerdere personen ([#5](../bronduidingen/issues/5.md) r3).
-- Een contactpersoon hoort bij een account en wordt gekoppeld aan een module, een dienst of een gebruik ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)).
+- Een contactpersoon hoort bij een account en wordt gekoppeld aan een pakket, een dienst of een gebruik ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#organisatie-view-informatiedomein-organisatie)).
 - Een contactpersoon is niet verplicht: een pakket kan zonder contactpersoon worden geregistreerd.
 - De aanbod-beheerder kiest de contactpersoon uit de accounts van de eigen organisatie.
 - Meerdere contactpersonen, koppelen aan pakketten, waarschuwen bij verwijderen en wie de contactpersoon ziet: zie [Organisatie 70](organisatie.md#70-contactpersonen-per-pakket).
@@ -190,7 +190,7 @@ Geen.
 |---|---|
 | PvE 4 | "Als aanbod-beheerder wil ik kunnen registreren welke standaarden door mijn pakket worden ondersteund en eventueel testrapporten beschikbaar stellen, zodat gebruikers deze informatie kunnen inzien en erop kunnen zoeken en filteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder legt per pakket vast welke standaardversies het ondersteunt, en kan per standaardversie een testrapport beschikbaar stellen. Hij kiest uit de standaarden die in de GEMMA gekoppeld zijn aan de referentiecomponenten waarop hij het pakket classificeerde ([2](#2-pakketten-registreren-en-classificeren)). Bezoekers zien de ondersteunde standaarden bij het pakket en zoeken en filteren erop ([1](#1-zoeken-en-filteren-op-standaarden)). |
-| Informatiemodel | Compliancy van een Module met een Standaardversie, met Testrapport en `ondersteuningIndicatie`; Document (in het model: Verklaring) met Documenttype testrapport ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent het testrapport twee keer, als link en als verklaring; de specificatie volgt het document ([todo](../todo.md)). |
+| Informatiemodel | Compliancy van Software met een Standaardversie, met Testrapport en `ondersteuningIndicatie`; Document (in het model: Verklaring) met Documenttype testrapport ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het model kent het testrapport twee keer, als link en als verklaring; de specificatie volgt het document ([todo](../todo.md)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -224,7 +224,7 @@ Geen.
 |---|---|
 | PvE 5 | "Als aanbod-beheerder wil ik per pakket de licentievorm kunnen registreren, inclusief open-source licenties, zodat gebruikers de voorwaarden kennen en daarop kunnen zoeken en filteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder registreert per pakket precies één licentie: open source of gesloten, met de naam van de licentie en een verwijzing. De licenties komen uit een lijst van de catalogus, niet uit de GEMMA, die de functioneel beheerder beheert: licentiefamilies zonder versie, met minstens de vijf meest gebruikte open source licenties en de meest voorkomende bovenaan. Gebruikers zoeken en filteren op de licentie. |
-| Informatiemodel | Licentie van een Module ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Licentie van Software ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -257,7 +257,7 @@ Geen.
 |---|---|
 | PvE 6 | "Als aanbod-beheerder zie ik de door gebruik-beheerders onder mijn organisatie toegevoegde pakketten, opdat ik het beheer van deze registratie kan overnemen, aanvullen en verbeteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder ziet de pakketten die gebruik-beheerders van afnemers onder zijn organisatie opvoerden ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan ze overnemen in zijn eigen aanbod; daarna doet de aanbieder de verdere registratie en het beheer. Wie het pakket registreerde, blijft vastgelegd, los van wie eigenaar is. |
-| Informatiemodel | Module met *geregistreerd door* en *is eigenaar van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus ontbreekt in het model (zie [10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)). |
+| Informatiemodel | Software met *geregistreerd door* en *is eigenaar van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus ontbreekt in het model (zie [10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -294,7 +294,7 @@ Geen.
 |---|---|
 | PvE 7 | "Als aanbod-beheerder  wil ik bij een applicatie kunnen aangeven of deze on-premise of in de Cloud wordt aangeboden, zodat afnemers hierop kunnen zoeken en filteren" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder geeft bij een pakket aan hoe het wordt geleverd: On-premises/self managed, IaaS, PaaS of SaaS, één of meer tegelijk. De waarden en hun definities komen uit de GEMMA. Afnemers zoeken en filteren hierop. Waar het pakket wordt gehost, staat bij [14](#14-cloudprovider-hostinglocatie-en-jurisdictie); welke optie een afnemer gebruikt, bij [15](#15-waar-een-gebruikt-pakket-draait). |
-| Informatiemodel | Module *wordt geleverd als* Cloud dienstverleningsmodel ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Software *wordt geleverd als* Cloud dienstverleningsmodel ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -325,7 +325,7 @@ Geen.
 |---|---|
 | PvE 8 | "Als aanbod-beheerder wil ik kunnen registreren welke organisaties mijn pakket gebruiken, zodat het pakket als concept verschijnt in hun pakketoverzicht. Dit stelt hen in staat om het gebruik te bevestigen of af te wijzen, waardoor inzichtelijk wordt hoeveel gemeenten daadwerkelijk gebruikmaken van mijn pakket." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder registreert welke afnemers zijn pakket gebruiken. Het gebruik verschijnt dan met bevestigingsstatus Voorgesteld in hun pakketoverzicht; de afnemer bevestigt of wijst het gebruik af. Alleen bevestigd gebruik telt. Een aanbieder ziet per eigen pakket, dienst en koppeling hoeveel en welke afnemers die gebruiken, en verder niets van hun landschap. |
-| Informatiemodel | Gebruik van een Module, door een Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: in het model registreert alleen een afnemer een gebruik; een bevestigingsstatus en *geregistreerd door* bij een gebruik ontbreken ([todo](../todo.md), [informatiemodel](informatiemodel.md#gebruik)). |
+| Informatiemodel | Gebruik van Software, door een Afnemer ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: in het model registreert alleen een afnemer een gebruik; een bevestigingsstatus en *geregistreerd door* bij een gebruik ontbreken ([todo](../todo.md), [informatiemodel](informatiemodel.md#gebruik)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage van aanbieders) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -343,7 +343,7 @@ Geen.
 - Alleen bevestigd gebruik telt mee als afnemer van het pakket *(afgeleid: PvE 8 wil zichtbaar maken hoeveel gemeenten het pakket "daadwerkelijk" gebruiken)*.
 - "Een aanbieder kan zien welke gemeenten en/of samenwerking zijn/haar applicaties heeft opgevoerd in haar applicatieoverzicht" ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)).
 - "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
-- Dit geldt voor elke module, dienst en koppeling van de aanbieder; van het verdere landschap en de koppelingen van de afnemers ziet de aanbieder niets.
+- Dit geldt voor elk pakket, elke dienst en elke koppeling van de aanbieder; van het verdere landschap en de koppelingen van de afnemers ziet de aanbieder niets.
 - Het overzicht van de voorgestelde gebruiken die openstaan of zijn geaccepteerd: zie [6](#6-door-afnemers-toegevoegde-pakketten-overnemen).
 
 **Conflicten**
@@ -360,7 +360,7 @@ Geen.
 |---|---|
 | PvE 9 | "Als functioneel beheerder wil ik een overzicht kunnen opvragen van alle door gebruik-beheerders geregistreerde pakketten en/of aanbieders, opdat ik deze kan wijzigen en eventueel samenvoegen met een andere concept-pakket of bestaand leveranciers pakket." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder heeft een overzicht van alle pakketten en aanbieders die gebruik-beheerders van afnemers registreerden ([10](#10-ontbrekende-pakketten-opvoeren-namens-een-aanbieder), [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), en kan ze wijzigen en samenvoegen met een ander niet overgenomen pakket of met een bestaand pakket van de aanbieder. |
-| Informatiemodel | Module en Organisatie, met *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus ontbreekt in het model, en *geregistreerd door* staat er niet bij een organisatie ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
+| Informatiemodel | Software en Organisatie, met *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus ontbreekt in het model, en *geregistreerd door* staat er niet bij een organisatie ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — beheer |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -390,7 +390,7 @@ Geen.
 |---|---|
 | PvE 10 | "Als gebruik-beheerder wil ik namens een geregistreerde aanbieder pakketten kunnen opvoeren die ontbreken, opdat ik en andere gemeenten en samenwerkingen deze kunnen opnemen in ons landschap. Door gebruik-beheerders toegevoegde pakketten (en organisaties) krijgen een 'concept-status' en een vermelding wie het pakket geregistreerd heeft. Dit kan later door de echte aanbieder worden overgenomen. Dat een pakket een 'concept-status' heeft is altijd expliciet zichtbaar." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband, VNGR. |
 | Omschrijving | Een gebruik-beheerder van een afnemer voert een pakket dat ontbreekt op namens de aanbieder, zodat hij en andere afnemers het in hun pakketoverzicht kunnen opnemen. Hij zoekt eerst of het pakket al bestaat. Staat de aanbieder niet in de catalogus, dan registreert hij haar eerst ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)). Het pakket heeft de overnamestatus niet overgenomen, die altijd zichtbaar is, en een vermelding wie het registreerde; tot de aanbieder het overneemt, zien alleen afnemers en de aanbieder zelf het. De aanbieder neemt het over ([6](#6-door-afnemers-toegevoegde-pakketten-overnemen)). Het doel is één registratie per pakket, zonder vervuiling en dubbelen. |
-| Informatiemodel | Module met Moduleversie; Aanbieder *is eigenaar van* Module; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus van een pakket ontbreekt in het model ([informatiemodel](informatiemodel.md#aanbod)). |
+| Informatiemodel | Software met Softwareversie; Aanbieder *is eigenaar van* Software; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de overnamestatus van een pakket ontbreekt in het model ([informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -427,7 +427,7 @@ Geen.
 |---|---|
 | PvE 11 | "Als raadpleger wil ik middels AI inzicht krijgen in leveranciers en pakketten, zodat ik advies krijg over ondersteunde standaarden, vaak gebruikte pakketten, en andere relevante inzichten. Voorwaarde is dat er geen inzicht wordt gegeven in het specifieke gebruik van pakketten door gemeenten en samenwerkingsverbanden." Rol: Aanbod- en gebruik-raadpleger; organisatie: Leverancier, Gemeente, Samenwerkingsverband, VNGR. |
 | Omschrijving | Een raadpleger krijgt met AI inzicht in aanbieders en pakketten, met advies over ondersteunde standaarden, vaak gebruikte pakketten en andere inzichten. Het advies geeft nooit meer inzicht in het specifieke gebruik van pakketten door gemeenten en samenwerkingen dan de vrager in de catalogus mag zien. |
-| Informatiemodel | Organisatie als Aanbieder, Module, Compliancy, Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Organisatie als Aanbieder, Software, Compliancy, Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — raadplegen; niet-functioneel — beveiliging (afscherming van gebruik) |
 | Prioriteit | Wens |
 | Herkomst | gewijzigd |
@@ -454,7 +454,7 @@ Geen.
 |---|---|
 | PvE 12 | "Als aanbod-raadpleger wil ik kunnen zoeken en filteren op aangeboden diensten, zodat ik dienstverleners kan selecteren die passen bij mijn wensen" Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
 | Omschrijving | Elke bezoeker zoekt en filtert op aangeboden diensten, zodat hij dienstverleners kan kiezen die passen bij zijn wensen. Een dienst heeft een diensttype en wordt aangeboden voor een pakket of een koppeling, ook door een andere aanbieder dan die van het pakket ([16](#16-diensten-bij-een-pakket)). |
-| Informatiemodel | Dienst met Diensttype, *aangeboden voor* een Module of Koppeling; Aanbieder *is eigenaar van* Dienst ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Dienst met Diensttype, *aangeboden voor* Software of Koppeling; Aanbieder *is eigenaar van* Dienst ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -482,7 +482,7 @@ Geen.
 |---|---|
 | PvE 12a | "Als aanbod- en gebruik-beheerder wil ik data vanuit de softwarecatalogus kunnen exporteren , zodat ik deze in een spreadsheet kan bewerken en/of kan gebruiken voor een andere toepassing." Rol: Aanbod- en gebruik-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder en een gebruik-beheerder exporteren de gegevens van hun eigen organisatie, over aanbod en gebruik, naar een spreadsheet (Excel, en als extra formaat CSV), om ze te bewerken of elders te gebruiken. De export bevat per object de naam en de id, zodat hij weer is in te lezen ([13](#13-importeren-uit-een-spreadsheet)), en niets wat de gebruiker in de catalogus niet mag zien. Deze export is niet de AMEFF-export voor een ArchiMate-tool (PvE 72). |
-| Informatiemodel | De objecten van aanbod en gebruik met hun relaties: Module, Moduleversie, Dienst, Koppeling, Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | De objecten van aanbod en gebruik met hun relaties: Software, Softwareversie, Dienst, Koppeling, Gebruik ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — export; niet-functioneel — beveiliging (afscherming) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -495,7 +495,7 @@ Geen.
 - De export betreft aanbod en gebruik ([#15](../bronduidingen/issues/15.md) r11).
 - De autorisatiematrix geeft "Aanbod exporteren" aan de aanbod-beheerder, de gebruik-beheerder en de functioneel beheerder, en "Gebruik exporteren" aan de gebruik-beheerder en de functioneel beheerder ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Alleen de gegevens van de eigen organisatie worden geëxporteerd: "alleen de producten van het eigen ICT landschap" ([#15](../bronduidingen/issues/15.md) r6). Wat een gebruiker van andere organisaties mag zien, exporteert hij niet.
-- Een aanbieder exporteert bij haar eigen modules, diensten en koppelingen ook de namen van de afnemers ([8](#8-afnemers-van-een-pakket-registreren)).
+- Een aanbieder exporteert bij haar eigen pakketten, diensten en koppelingen ook de namen van de afnemers ([8](#8-afnemers-van-een-pakket-registreren)).
 - De export bevat wat op dat moment in het overzicht is gefilterd; zonder filter alles van de eigen organisatie.
 - Per object bevat de export de gegevens van het informatiemodel; van elk object en elke relatie de naam en de id, in aparte kolommen ([#15](../bronduidingen/issues/15.md) r13).
 - De export bevat geen gegevens en geen kolommen die de gebruiker in de catalogus niet mag zien ([#15](../bronduidingen/issues/15.md) r16).
@@ -549,7 +549,7 @@ Geen.
 |---|---|
 | PvE 14 | "Als aanbod-beheerder wil ik bij SaaS voorzieningen kunnen aangeven bij  welke cloud-provider (Microsoft, Azure, de Gemeente,etc.) deze draait, zodat ik kan aantonen waar de data van mijn pakketten is opgeslagen en kan aantonen dat we voldoen aan de wetgeving." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder legt bij een pakket dat als IaaS, PaaS of SaaS wordt aangeboden vast bij welke cloudprovider het draait, en waar en onder welk recht het wordt gehost (hostinglocatie en jurisdictie), zodat hij kan aantonen waar de data staat en dat aan de wetgeving wordt voldaan. |
-| Informatiemodel | Module met Hostinglocatie en Jurisdictie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de cloudprovider ontbreekt in het model, en de waarden van hostinglocatie en jurisdictie (EU, US) worden Nederland, overige EU, VS en overig buiten EU ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
+| Informatiemodel | Software met Hostinglocatie en Jurisdictie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: het diensttype Hosting ontbreekt in het model, en de waarden van hostinglocatie en jurisdictie (EU, US) worden Nederland, overige EU, VS en overig buiten EU ([todo](../todo.md), [informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -559,6 +559,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan aangeven bij welke cloudprovider een pakket draait ([PvE 14](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De cloudprovider is een organisatie in de catalogus, van elk organisatietype, die een dienst met diensttype hosting aanbiedt; de aanbod-beheerder legt vast dat die hostingdienst *aangeboden wordt voor* het pakket ([informatiemodel](informatiemodel.md#aanbod), Hosting; besluit van de redacteur, 2026-12-03).
 - Daarnaast legt hij de hostinglocatie en de jurisdictie vast ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [#38](../bronduidingen/issues/38.md) r13: "Verfijning op jurisdictie en locatie").
 - Cloudprovider, hostinglocatie en jurisdictie gelden voor elk pakket dat als IaaS, PaaS of SaaS wordt aangeboden ([7](#7-on-premise-of-cloud)); bij alleen On-premises/self managed zijn ze niet van toepassing.
 - Daarmee kan de aanbieder aantonen waar de data van zijn pakketten is opgeslagen en dat aan de wetgeving wordt voldaan ([PvE 14](../bronduidingen/documenten/pve-bijlage-1-2.md)).
@@ -577,7 +578,7 @@ Geen.
 |---|---|
 | PvE 15 | "Als gebruik-beheerder wil ik kunnen registreren waar mijn pakketten draaien (on-premise, bij gecontracteerde cloud-providers), opdat er inzicht is in de cloud-transitie van gemeenten en samenwerkingen en de Ciso kan aantonen dat we voldoen aan wetgeving" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder registreert bij zijn gebruik van een pakket waar het draait: hij kiest de hostingoptie uit de opties die de aanbieder voor het pakket opgaf, en bij een cloudoptie de cloudprovider. Zo is er inzicht in de cloudtransitie van gemeenten en samenwerkingen en kan de CISO aantonen dat aan de wetgeving wordt voldaan. |
-| Informatiemodel | Gebruik van een Module ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: het model heeft bij een gebruik geen hostingoptie en geen cloudprovider ([todo](../todo.md), [informatiemodel](informatiemodel.md#gebruik)). |
+| Informatiemodel | Gebruik van Software ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)). Uitzondering: het model heeft bij een gebruik geen hostingoptie, en het diensttype Hosting ontbreekt ([todo](../todo.md), [informatiemodel](informatiemodel.md#gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -587,7 +588,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan registreren waar zijn pakketten draaien: on-premise of bij gecontracteerde cloudproviders ([PvE 15](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een gebruik kiest de gebruik-beheerder één cloud dienstverleningsmodel uit de modellen die de aanbieder voor het pakket opgaf ([7](#7-on-premise-of-cloud)); bij IaaS, PaaS of SaaS ook de cloudprovider ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)).
+- Bij een gebruik kiest de gebruik-beheerder één cloud dienstverleningsmodel uit de modellen die de aanbieder voor het pakket opgaf ([7](#7-on-premise-of-cloud)); bij IaaS, PaaS of SaaS ook de cloudprovider, als een gebruik *van* haar hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie); [informatiemodel](informatiemodel.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03).
 - De registratie geeft inzicht in de cloudtransitie van gemeenten en samenwerkingen ([PvE 15](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 **Conflicten**
@@ -604,7 +605,7 @@ Geen.
 |---|---|
 | PvE 16 | "Als aanbod-beheerder wil ik voor een pakket, van mezelf of een andere aanbieder, kunnen vastleggen welke diensten ik bied voor dit pakket, zodat aan gebruikers per pakket een overzicht kan worden getoond van beschikbare diensten en dienstverleners" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder legt voor een pakket, van zijn eigen organisatie of van een andere aanbieder, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, een prijsmodel en een contactpersoon. Bij elk pakket ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
-| Informatiemodel | Dienst met Diensttype en Contactpersoon, *aangeboden voor* een Module of Koppeling; Aanbieder *is eigenaar van* Dienst ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: omschrijving en prijsmodel van een dienst ontbreken in het model, en welke van de negen diensttypen kiesbaar zijn, is niet vastgelegd ([informatiemodel](informatiemodel.md#aanbod)). |
+| Informatiemodel | Dienst met Diensttype en Contactpersoon, *aangeboden voor* Software of Koppeling; Aanbieder *is eigenaar van* Dienst ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: omschrijving en prijsmodel van een dienst ontbreken in het model, en welke van de negen diensttypen kiesbaar zijn, is niet vastgelegd ([informatiemodel](informatiemodel.md#aanbod)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -615,7 +616,7 @@ Geen.
 
 - Een aanbod-beheerder kan voor een pakket, van zijn eigen organisatie of van een andere aanbieder, vastleggen welke diensten hij ervoor biedt ([PvE 16](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Bij een pakket toont de catalogus een overzicht van de beschikbare diensten en dienstverleners ([PvE 16](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een dienst wordt aangeboden voor een module of een koppeling; de aanbieder van de dienst is er eigenaar van, los van de eigenaar van de module ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
+- Een dienst wordt aangeboden voor een pakket of een koppeling; de aanbieder van de dienst is er eigenaar van, los van de eigenaar van het pakket ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../bronduidingen/issues/36.md) r3, r8).
 - Een dienst heeft een contactpersoon ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - Een dienst heeft een omschrijving en een prijsmodel.
@@ -647,7 +648,7 @@ Geen.
 
 - Een gebruik-beheerder kan registreren welke diensten hij afneemt voor de pakketten in zijn pakketoverzicht ([PvE 17](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Andere afnemers zien welke diensten hij afneemt ([PvE 17](../bronduidingen/documenten/pve-bijlage-1-2.md): "kennis over dienstverlening kan delen met andere afnemers").
-- Een afgenomen dienst wordt geregistreerd als gebruik van die dienst *(afgeleid: in het [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik) is een gebruik van een module, een dienst of een koppeling)*.
+- Een afgenomen dienst wordt geregistreerd als gebruik van die dienst *(afgeleid: in het [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik) is een gebruik van een pakket, een dienst of een koppeling)*.
 - Een afgenomen dienst hoort bij een pakket in het eigen pakketoverzicht, en staat bij dat gebruik.
 
 **Conflicten**
@@ -690,7 +691,7 @@ Geen.
 |---|---|
 | PvE 19 | "Als aanbod- en gebruik-beheerder wil ik mijn pakketoverzicht, koppelingen, en portfolio kunnen beheren in een overzichtelijke tabel, zodat ik met minimale inspanning en goed overzicht wijzigingen kan aanbrengen." Rol: Aanbod- en gebruik-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder en een gebruik-beheerder beheren hun gegevens in een overzichtelijke tabel in de catalogus: de gebruik-beheerder het pakketoverzicht en de koppelingen, de aanbod-beheerder het portfolio, het aanbod van zijn organisatie. |
-| Informatiemodel | Gebruik en Koppeling van een Afnemer; Module, Dienst en Koppeling waarvan de Aanbieder eigenaar is ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Gebruik en Koppeling van een Afnemer; Software, Dienst en Koppeling waarvan de Aanbieder eigenaar is ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -700,7 +701,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod- en gebruik-beheerder kan zijn pakketoverzicht, koppelingen en portfolio beheren in een overzichtelijke tabel ([PvE 19](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het portfolio is het aanbod van de aanbieder: de modules, diensten en koppelingen waarvan zij eigenaar is *(afgeleid: naast "pakketoverzicht" en "koppelingen", het gebruik van een afnemer, is het portfolio de aanbodkant; [#33](../bronduidingen/issues/33.md), Inzichten)*.
+- Het portfolio is het aanbod van de aanbieder: de pakketten, diensten en koppelingen waarvan zij eigenaar is *(afgeleid: naast "pakketoverzicht" en "koppelingen", het gebruik van een afnemer, is het portfolio de aanbodkant; [#33](../bronduidingen/issues/33.md), Inzichten)*.
 - De tabel toont de belangrijkste gegevens per object; de gebruiker wijzigt een gegeven in de cel, en past dezelfde wijziging in één keer toe op meer regels.
 - In de tabel gelden dezelfde rechten en controles als in het formulier.
 
@@ -718,7 +719,7 @@ Geen.
 |---|---|
 | PvE 20 | "Als raadpleger wil ik statistieken zien over de inhoud van de Softwarecatalogus, opdat ik inzicht krijg in het aanbod en het gebruik van pakketten. Gebruik-raadplegers mogen gemeente-specifieke informatie zien, aanbod-raadplegers niet. Denk aan aantal bezoekers (per pakket), aantal leveranciers, aantal gemeenten/samenwerking, voortgang gemeenten (sterren), marktverdeling leveranciers, adoptie van standaarden, etc." Rol: Aanbod- en gebruik-raadpleger; organisatie: Leverancier, Gemeente, Samenwerkingsverband, VNGR. |
 | Omschrijving | Raadplegers zien statistieken over het aanbod en het gebruik in de catalogus. Gebruikers van gemeenten en samenwerkingen zien statistieken over hun eigen gebruik en dat van andere gemeenten; een aanbieder ziet statistieken over haar eigen aanbod, met de afnemers ([8](#8-afnemers-van-een-pakket-registreren)); de VNG-raadpleger ziet statistieken; een bezoeker ziet landelijke aantallen zonder gemeente-specifieke informatie. De catalogus legt de gebeurtenissen vast die de statistieken vragen. |
-| Informatiemodel | Module, Dienst, Koppeling, Gebruik, Organisatie, Compliancy ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Software, Dienst, Koppeling, Gebruik, Organisatie, Compliancy ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — raadplegen; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -763,7 +764,7 @@ Geen.
 |---|---|
 | PvE 21 | "Als aanbod-raadpleger wil ik meerdere pakketten kunnen selecteren en deze in een overzichtelijke tabel naast elkaar vergelijken op basis van eigenschappen en statistieken, zodat ik eenvoudig een goed geïnformeerde keuze kan maken, vergelijkbaar met platforms zoals kieskeurig.nl." Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
 | Omschrijving | Een bezoeker selecteert twee tot vier pakketten uit de zoekresultaten en vergelijkt ze naast elkaar in een tabel, op eigenschappen (onder meer referentiecomponenten, standaarden, hostingopties, licentie en bedrijfsobjecten) en op het aantal afnemers. Diensten vergelijkt hij op dezelfde manier, in een eigen vergelijking. |
-| Informatiemodel | Module met haar referentiecomponenten, Compliancy, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie en de Bedrijfsobjecten die zij beheert of raadpleegt; Dienst; het aantal Gebruiken ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [koppelingen](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#koppelingen)). |
+| Informatiemodel | Software met haar referentiecomponenten, Compliancy, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie en de Bedrijfsobjecten die zij beheert of raadpleegt; Dienst; het aantal Gebruiken ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [koppelingen](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#koppelingen)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
