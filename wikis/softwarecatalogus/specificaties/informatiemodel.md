@@ -207,9 +207,9 @@ Andere termen: Document: label. Archi-model: ontbreekt ([todo](../todo.md))
 
 ### Dienst
 
-*Entiteit.* "Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor software of een koppeling, met een diensttype, een omschrijving en een prijsmodel.
+*Entiteit.* "Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer softwarepakketten en koppelingen, met een diensttype, een omschrijving en een prijsmodel.
 
-Bron: [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket))
+Bron: [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](aanbod.md#16-diensten-bij-een-pakket)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](aanbod.md#21-pakketten-vergelijken))
 
 Andere termen: GIV: Voorzieningaanbod. #144 r4: dienstverlener (geen organisatietype)
 

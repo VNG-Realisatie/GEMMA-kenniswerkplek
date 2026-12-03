@@ -251,6 +251,7 @@ Geen.
 
 **Open vragen**
 
+Geen.
 
 ## Ontsluiten organisaties
 
@@ -286,6 +287,7 @@ Geen.
 
 **Open vragen**
 
+Geen.
 
 ### 69 Overzicht van afnemers
 
@@ -315,6 +317,7 @@ Geen.
 
 **Open vragen**
 
+Geen.
 
 ## Registreren extra organisatieinformatie
 
@@ -343,6 +346,7 @@ Geen.
 
 **Open vragen**
 
+Geen.
 
 ### 71 Aanvullende informatie over de organisatie
 

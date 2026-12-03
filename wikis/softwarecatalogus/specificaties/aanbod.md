@@ -780,6 +780,7 @@ Geen.
 - Een bezoeker ziet het aantal afnemers, niet wie het zijn *(afgeleid: PvE 20, "aanbod-raadplegers niet" gemeente-specifiek; de inzage volgt het organisatietype, [Informatiemodel](informatiemodel.md#organisatie))*.
 - De bezoeker kiest de pakketten vanuit de zoekresultaten ([1](#1-zoeken-en-filteren-op-standaarden)); een vergelijking heeft minstens twee en hoogstens vier pakketten.
 - Een bezoeker kan ook diensten met elkaar vergelijken, in een eigen vergelijking, los van de vergelijking van pakketten.
+- Diensten worden vergeleken op diensttype, naam, omschrijving, aanbieder, de pakketten en koppelingen waarvoor de dienst is (één of meer), prijsmodel ([16](#16-diensten-bij-een-pakket)) en het aantal afnemers.
 - Wie het aanbod raadpleegt: zie [1](#1-zoeken-en-filteren-op-standaarden).
 
 **Conflicten**
@@ -788,4 +789,4 @@ Geen.
 
 **Open vragen**
 
-- **Diensten vergelijken.** Op welke eigenschappen worden diensten vergeleken? *Voorstel:* diensttype, aanbieder, het pakket of de koppeling waarvoor de dienst is, prijsmodel ([16](#16-diensten-bij-een-pakket)) en het aantal afnemers.
+Geen.

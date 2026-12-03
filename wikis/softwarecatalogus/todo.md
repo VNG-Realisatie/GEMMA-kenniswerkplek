@@ -38,14 +38,14 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 - [ ] **Notificaties.** De huidige catalogus kent een notificatievoorkeur per gebruiker. Kent de nieuwe catalogus notificaties? Zo ja, dan gaat de voorkeur mee; zo nee, dan vervalt zij. PvE 30.
 - [ ] **Bewaartermijnen.** Hoe lang wordt de logging van rechten bewaard (Gebruikers en autorisatie §8, §11), en hoe lang blijft een account zonder accountkoppeling bestaan? PvE 78.
 
+### Besloten API's
+
+- [ ] **Toegang voor een externe toepassing.** Een toepassing, zoals een CMDB van een gemeente, leest en registreert via de besloten API's. Wie geeft haar toegang, namens welke organisatie en met welke rechten, en hoe meldt zij zich aan, nu elk account met twee factoren inlogt (PvE 92)? Voorstel: de beheerder van een organisatie registreert de toepassing met één rol van die organisatie; aanmelden met OAuth 2.0 volgens het NL GOV Assurance profile, met een geheim dat verloopt en direct in te trekken is; elke aanroep wordt vastgelegd. Alternatieven: een persoonlijk token van een account, of toegang per toepassing via de functioneel beheerder. PvE 105, 106, 107.
+
 ### Beginschermen en teksten
 
 - [ ] **Beginschermen per rol.** Voorlopig is er één dashboard voor iedereen. Komen er beginschermen per rol, en welke blokken zijn er? Voorstel: de functioneel beheerder stelt per rol een beginscherm samen uit een tekst en blokken uit een vaste set (werkvoorraad, nieuw opgevoerde pakketten, aflopende overeenkomsten, aanmeldingen). PvE 26 (Wens).
 - [ ] **Welke teksten zijn te wijzigen?** Ook labels, of alleen toelichtingen en foutmeldingen? Voorstel: elk label, elke toelichting en elke foutmelding, zonder nieuwe release. PvE 23.
-
-## Later te beslissen
-
-- [ ] **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang tot de besloten API's (PvE 105–107), namens welke organisatie en met welke rechten, en hoe authenticeert zij zich, nu elk account met twee factoren inlogt (PvE 92)? Opties uit de beslisronde: (1) de beheerder van een organisatie registreert een toepassing met één rol van die organisatie, OAuth 2.0 volgens het NL GOV Assurance profile (pas toe of leg uit), een geheim met vervaldatum, direct in te trekken, elke aanroep vastgelegd; (2) een persoonlijk token van een account, met de rechten bij de actieve organisatie; (3) toegang per toepassing via de functioneel beheerder. Daarna: de regel *Besloten API's* van de matrix in [Toegangsbeveiliging 79](specificaties/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) invullen en het Archi-model aanvullen. Specificaties: [API en informatiemodel](specificaties/api-en-informatiemodel.md) 105–107.
 
 ## Doorgeschoven naar andere functiegebieden
 

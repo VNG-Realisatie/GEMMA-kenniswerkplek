@@ -75,7 +75,7 @@ Geen.
 
 **Open vragen**
 
-- **Welke toepassingen.** Welke API's een externe toepassing mag gebruiken, en met welke autorisatie, is later te beslissen; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+- **Welke toepassingen.** Welke API's een externe toepassing mag gebruiken, en met welke autorisatie, is een vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
 
 ## Informatiemodel
 
@@ -174,7 +174,7 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang, namens welke organisatie en met welke rechten, en hoe authenticeert een toepassing zich, nu elk account met twee factoren inlogt ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))? De matrix in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) laat de besloten API's open. Later te beslissen door de redacteur ([todo](../todo.md)). Dit geldt ook voor [106](#106-aanbod-registreren-via-een-besloten-api) en [107](#107-gebruik-registreren-via-een-besloten-api): zij bepaalt ook wat een externe toepassing mag registreren.
+- **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang, namens welke organisatie en met welke rechten, en hoe authenticeert een toepassing zich, nu elk account met twee factoren inlogt ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))? De matrix in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) laat de besloten API's open. *Vraag aan de product owner* ([todo](../todo.md)). Dit geldt ook voor [106](#106-aanbod-registreren-via-een-besloten-api) en [107](#107-gebruik-registreren-via-een-besloten-api): zij bepaalt ook wat een externe toepassing mag registreren.
 
 ### 106 Aanbod registreren via een besloten API
 
@@ -203,7 +203,7 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie.** Later te beslissen; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+- **Autorisatie.** Vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
 
 ### 107 Gebruik registreren via een besloten API
 
@@ -244,4 +244,4 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie.** Later te beslissen; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+- **Autorisatie.** Vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).

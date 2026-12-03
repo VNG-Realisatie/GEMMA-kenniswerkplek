@@ -103,7 +103,7 @@ Geen.
 
 **Open vragen**
 
-- **Welke teksten.** PvE 23 noemt "formulieren en andere functionaliteiten"; een besluitnemer gaf voorbeelden ([#29](../bronduidingen/issues/29.md) r4, twijfel). Zijn ook labels te wijzigen, of alleen toelichtingen en foutmeldingen? Suggestie: elk label, elke toelichting (als tooltip of helptekst) en elke foutmelding van wizards, formulieren, filters en knoppen, zonder nieuwe softwareversie van de catalogus, en een toelichting toevoegen waar er nog geen is. *Vraag aan de product owner* ([todo](../todo.md)).
+- **Welke teksten.** PvE 23 noemt "formulieren en andere functionaliteiten"; een besluitnemer gaf voorbeelden ([#29](../bronduidingen/issues/29.md) r4, twijfel). Zijn ook labels te wijzigen, of alleen toelichtingen en foutmeldingen? *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 24 Content publiceren
 
@@ -207,7 +207,7 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 
 **Open vragen**
 
-- **Beginschermen per rol en de blokken.** Komen er beginschermen per rol, en welke blokken zijn er? Suggestie: per gebruikersrol een tekst en blokken uit een vaste set, in te stellen door de functioneel beheerder. *Vraag aan de product owner* ([todo](../todo.md)).
+- **Beginschermen per rol en de blokken.** Komen er beginschermen per rol, en welke blokken zijn er? *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 27 Zoeken instellen
 

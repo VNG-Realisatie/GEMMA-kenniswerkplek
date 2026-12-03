@@ -183,6 +183,7 @@ Geen.
 - Meta-dateren is het classificeren van een pakket bij het registreren: zie [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren) *(afgeleid: [#70](../bronduidingen/issues/70.md), Ontbrekend)*.
 - "Gebruikers kunnen zoeken en filteren op basis van GEMMA-architectuur, zoals referentiecomponenten, standaarden, applicatieservices en/of domeinen." ([document, rij 74](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-74-ontsluiten-architectuurconcepten-aanvullend))
 - De filters, en hoe hun concepten in het model te herkennen zijn: referentiecomponenten (`application-component`, `GEMMA type=Referentiecomponent`), standaarden (`Constraint`, `GEMMA type=Standaard`), doelgroepen (`BusinessRole`, `GEMMA subtype=Doelgroep`), applicatieservices (`ApplicationService`, alleen de bovenste in de hiërarchie, met de doelgroepen als wortel) GEMMA-domeinen (`Grouping`, `GEMMA subtype=Domein`) en bedrijfsfuncties (`BusinessFunction`, de hiërarchie tot en met `GEMMA type=Bedrijfsfunctie`, met de GEMMA-domeinen als wortel) ([#146](../bronduidingen/issues/146.md) r3).
+- Technologiecomponenten (`GEMMA type=Technologiecomponent`) zijn een eigen filter, voor systeemsoftware, zoals referentiecomponenten voor applicaties ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)).
 - Het GEMMA-domein is een eigen filter en de top van de hiërarchie van bedrijfsfuncties; het Archi-model neemt het op in de informatiemodelviews ([todo](../todo.md)).
 - Vrij zoeken vindt pakketten ook op de naam van een referentiecomponent of standaard waaraan ze gekoppeld zijn.
 - De hiërarchieën volgen de relaties in de view *Softwarecatalogus afgeleide relaties* ([#146](../bronduidingen/issues/146.md) r3).
@@ -212,7 +213,7 @@ Geen.
 
 **Open vragen**
 
-- **Technologiecomponenten als filter.** Het Archi-model kent ze als referentieconcept; [#146](../bronduidingen/issues/146.md) r3 noemt ze niet. *Voorstel:* een filter op technologiecomponent voor systeemsoftware, zoals referentiecomponent voor applicaties.
+Geen.
 
 ### 75 Uitleg bij GEMMA-concepten
 
@@ -266,6 +267,7 @@ Geen.
 - "Elk element uit de GEMMA-architectuur bevat een link naar de relevante detailpagina op GEMMA online. Wanneer men op de link klikt opent in een nieuw tabblad de gekoppelde detailpagina." ([document, rij 76](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-76-doorverwijzen-naar-gemma-online-aanvullend))
 - De link is de basis-URL met het pad `/wiki/GEMMA/id-{Object ID}`, "Waarbij je het Object ID vervangt met de waarde van de property Object ID" ([#69](../bronduidingen/issues/69.md) r8), niet met het ArchiMate-ID ([#122](../bronduidingen/issues/122.md) r14).
 - Links staan onder meer bij de standaarden van een pakket en bij de elementen in views ([#69](../bronduidingen/issues/69.md) r5), en bij elk ander GEMMA-concept dat de catalogus toont, in lijsten en filters *(afgeleid: het document zegt "Elk element uit de GEMMA-architectuur")*.
+- De doorverwijzing geldt voor de GEMMA, de referentiearchitectuur van de sector gemeenten: een element uit het GEMMA-model zonder Object ID krijgt geen link en geen icoon. Hoe andere sectoren naar hun referentiearchitectuur verwijzen, kiezen zij zelf; dat valt buiten de scope van deze eis.
 - In een view is niet het hele element aanklikbaar, maar een icoon achter de naam ([#69](../bronduidingen/issues/69.md) r5): "hooveren boven icoon toont een 'klik'-vingertje, hooveren boven een element toont een 'sleep'-handje" ([#69](../bronduidingen/issues/69.md) r12).
 
 **Conflicten**
@@ -274,7 +276,7 @@ Geen.
 
 **Open vragen**
 
-- **Elementen zonder Object ID of uit een ander model.** Een element uit een ander model heeft mogelijk geen Object ID en geen pagina op GEMMA Online. *Voorstel ([#69](../bronduidingen/issues/69.md), Ontbrekend):* een basis-URL per model; een link alleen als het element een Object ID heeft en het model een basis-URL.
+Geen.
 
 ### 77 Pakketoverzichten plotten op een view
 
@@ -300,6 +302,7 @@ Geen.
 - "De GEMMA-view toont de relaties tussen pakketten en referentiecomponenten. De oplossing is voorbereid op het tonen van de relaties met andere referentieconcepten zoals applicatieservices of diensten." ([document, rij 77](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
 - Een pakket uit een pakketoverzicht staat in de nodes van de referentiecomponenten waarvoor het gebruik *gebruikt voor* is ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)); een pakket uit een portfolio in die waarvoor het pakket *geschikt voor* is ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)) *(afgeleid: de opgave van de afnemer en die van de aanbieder, zoals in de huidige export, [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#ameff-export-van-de-huidige-catalogus-pve-72))*. Elk gebruik heeft minstens één referentieconcept *gebruikt voor* ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), dus elk pakket uit een pakketoverzicht heeft een plek op de view.
 - De pakketten worden geplot in de nodes van de referentiecomponenten, in alle voorkomens op de view, met kleinere nodes naarmate er meer pakketten zijn ([#72](../bronduidingen/issues/72.md) r21); zo plot ook de export ([72](#72-pakketoverzicht-exporteren-als-ameff-bestand)).
+- Ook bij veel pakketten in één referentiecomponent zijn de namen van de pakketten leesbaar ([#72](../bronduidingen/issues/72.md) r21: kleinere nodes zijn "lelijk bij meer dan 2 applicaties"). Hoe, ontwerpt de leverancier; suggesties zijn een layout-algoritme (zoals tiling) dat de nodes van referentiecomponenten groter maakt, en boven een aantal pakketten (bijvoorbeeld 6) het aantal in de node, met de namen in de tooltip.
 
 *Welke views*
 
@@ -339,5 +342,4 @@ Geen.
 
 **Open vragen**
 
-- **Veel pakketten in één referentiecomponent.** [#72](../bronduidingen/issues/72.md) r21 noemt kleinere nodes "lelijk bij meer dan 2 applicaties" en vraagt suggesties. Te onderzoeken: een layout-bibliotheek of -algoritme (zoals tiling) dat de nodes van referentiecomponenten op de view groter maakt, zodat meer pakketten passen; daarnaast het voorstel om boven een aantal (bijvoorbeeld 6) het aantal pakketten in de node te tonen, met de namen in de tooltip.
-- **Diensten als referentieconcept.** Het document noemt "andere referentieconcepten zoals applicatieservices of diensten"; welke diensten (buitengemeentelijke diensten uit de GEMMA, of diensten uit het aanbod) zegt het niet.
+Geen.

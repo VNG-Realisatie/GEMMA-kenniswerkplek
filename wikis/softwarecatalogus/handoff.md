@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht (2026-12-03, beslisronde over de omzettingstabellen gedaan). Wordt bij elke overdracht overschreven.
+Overdracht (2026-12-03, open vragen in de specificaties doorgelopen). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -12,12 +12,14 @@ Overdracht (2026-12-03, beslisronde over de omzettingstabellen gedaan). Wordt bi
 - De [omzettingstabellen](specificaties/data-migratie-omzetting.md) voor Data-migratie zijn beslist: volgt een keuze van de SQL-scripts het model en de eisen, dan geldt zij; anders besliste de redacteur. Open: V4 (notificaties, vraag aan de product owner) en V18 (na te gaan in de exportdatabase). Waar de scripts afwijken: todo *SQL-scripts aanvullen*. De status *historisch* van de SQL-bron is een voorstel.
 - Het model is aangepast aan de omzetting: Samenwerkingtype en Protocol nemen de huidige waarden op, en *geschikt voor* van een nog niet overgenomen extern pakket is de opgave van de afnemer (V2, V13, V20).
 
+- De open vragen in de specificaties zijn doorgelopen (2026-12-03): besloten zijn het vergelijken van diensten (Aanbod 21; een dienst is er voor een of meer pakketten en koppelingen), het filter op technologiecomponent (74), de doorverwijzing alleen voor de GEMMA (76), leesbare pakketnamen bij veel pakketten met suggesties voor de leverancier (77) en de rollen bij de migratie (30, via de omzettingstabellen). De autorisatie van externe toepassingen (105–107) is een vraag aan de product owner geworden. Wat nog open staat in de specificaties, zijn vragen aan de product owner, alle in de [todo](todo.md).
+
 ## Volgende klus
 
-1. Nieuwe Sessie: de 74 secties *Open vragen* (één per eis, dus meer dan 74 vragen) in de [specificaties](specificaties/) doorlopen. Per vraag nagaan of ze al in de [todo](todo.md) staat, of de redacteur ze zelf kan beslissen, of ze dubbel of achterhaald is; beslissen met de redacteur, besloten vragen uit de specificatie halen, de rest in de todo (docs/specificaties.md, *Beslisronde en wijzigingen*).
-2. De redacteur: de vragen aan de product owner voorleggen.
+1. De redacteur: de vragen aan de product owner in de [todo](todo.md) voorleggen en de antwoorden teruggeven.
+2. De antwoorden verwerken in de specificaties en het informatiemodel (beslisronde, docs/specificaties.md).
 3. Daarna de stand vaststellen bij de gunning ([todo](todo.md)).
 
 ## Modeladvies
 
-De doorloop is hoog (afwegen in samenhang, per vraag het besluit voorbereiden): een sterker model of hogere redeneerinspanning. Opus 5.5 past; Sonnet 5.5 volstaat alleen met hoge redeneerinspanning. Nieuwe Sessie, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; loop de open vragen in de specificaties door en leg per vraag voor wat de redacteur beslist."
+Verwerken van de antwoorden is hoog (afwegen in samenhang, de gevolgen over eisen en model heen): Opus 5.5, of Sonnet 5.5 met hoge redeneerinspanning. Nieuwe Sessie, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; verwerk de antwoorden van de product owner in de specificaties en het informatiemodel."

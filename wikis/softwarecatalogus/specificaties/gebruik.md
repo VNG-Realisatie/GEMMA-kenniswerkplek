@@ -491,7 +491,7 @@ Geen.
 
 **Open vragen**
 
-- **Sterren.** Wat is het "aantal sterren", en hoe verdient een gemeente een ster? *Vraag aan de product owner* ([todo](../todo.md), Aanbod).
+- **Sterren.** Wat is het "aantal sterren", en hoe verdient een gemeente een ster? *Vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
 
 ## Gebruik wensen
 
@@ -598,7 +598,7 @@ Geen.
 
 **Conflicten**
 
-- **Beoordelingen in de catalogus of extern.** Zie [Aanbod 18](aanbod.md#18-dienstverleners-beoordelen): het Archi-model (leidend) kent geen beoordeling en noemt haar iets om extern te organiseren, het GIV (baseline) heeft een Review. Of beoordelingen in scope zijn, en wat een beoordeling is, is een *vraag aan de product owner* ([todo](../todo.md), Aanbod).
+- **Beoordelingen in de catalogus of extern.** Zie [Aanbod 18](aanbod.md#18-dienstverleners-beoordelen): het Archi-model (leidend) kent geen beoordeling en noemt haar iets om extern te organiseren, het GIV (baseline) heeft een Review. Of beoordelingen in scope zijn, en wat een beoordeling is, is een *vraag aan de product owner* ([todo](../todo.md), Vragen aan de product owner).
 
 **Open vragen**
 
