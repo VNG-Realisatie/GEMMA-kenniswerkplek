@@ -33,8 +33,11 @@ VIEWS = {
 }
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
 MARKERING = "<!-- Gegenereerd uit informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->"
-KOLOMMEN = ("Begrip", "Soort", "Definitie, waarden en kardinaliteit", "Bron", "Andere termen")
-ATTRIBUUTKOLOMMEN = ("Attribuut", "Definitie en regels", "Type", "Kardinaliteit", "Bron", "Andere termen")
+# Soorten die een eigen kop met attributentabel krijgen; relaties en waardenlijsten staan per sectie in een eigen tabel.
+OBJECTSOORTEN = ("entiteit", "specialisatie", "gegeven")
+ATTRIBUUTKOLOMMEN = ("Attribuut", "Definitie en regels", "Type en kardinaliteit", "Bron")
+RELATIEKOLOMMEN = ("Relatie", "Definitie", "Bron")
+WAARDENLIJSTKOLOMMEN = ("Waardenlijst en waarden", "Definitie", "Beheer", "Bron")
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 TYPEN = {"tekst", "getal", "bedrag", "datum", "ja/nee", "URL", "e-mailadres", "telefoonnummer", "document", "waardenlijst", "open"}
@@ -73,7 +76,7 @@ def laad(root: Path = WIKI_ROOT) -> Model:
 
 
 def controleer_model(model: Model) -> list[str]:
-    """Structuur van de YAML: unieke id's, bekende soorten, `van` verwijst naar een waardenlijst of gegeven, lege cellen verboden."""
+    """Structuur van de YAML: unieke id's, bekende soorten, `van` verwijst naar een waardenlijst, lege cellen verboden."""
     fouten: list[str] = []
     ids: dict[str, str] = {}
     for b in model.begrippen():
@@ -91,8 +94,8 @@ def controleer_model(model: Model) -> list[str]:
         elif "beheer" in b and b["beheer"] not in BEHEER:
             fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
     for b in model.begrippen():
-        if "van" in b and ids.get(b["van"]) not in {"waardenlijst", "gegeven"}:
-            fouten.append(f"{b['naam']}: 'van' ({b['van']}) is geen waardenlijst of gegeven")
+        if "van" in b and ids.get(b["van"]) != "waardenlijst":
+            fouten.append(f"{b['naam']}: 'van' ({b['van']}) is geen waardenlijst")
         if "van" in b and b.get("soort") != "waarde":
             fouten.append(f"{b['naam']}: 'van' hoort alleen bij een waarde")
     for eigenaar, attributen in model.attribuutgroepen():
@@ -117,22 +120,72 @@ def controleer_model(model: Model) -> list[str]:
 
 
 def rij(*cellen: str) -> str:
-    return ("| " + " | ".join(cellen)).rstrip() + " |"
+    """Een tabelrij; een lege cel zonder dubbele spatie."""
+    return "|" + "|".join(f" {c} " if c else " " for c in cellen) + "|"
+
+
+def tabel(kolommen: tuple[str, ...], rijen: list[tuple[str, ...]]) -> list[str]:
+    return [rij(*kolommen), "|" + "---|" * len(kolommen)] + [rij(*r) for r in rijen] + [""]
+
+
+def alfabetisch(items: list[dict], naam=lambda x: x["naam"]) -> list[dict]:
+    return sorted(items, key=lambda x: naam(x).casefold())
+
+
+def met_andere_termen(tekst: str, b: dict) -> str:
+    return f"{tekst} *Andere termen:* {b['andere_termen']}" if b.get("andere_termen") else tekst
+
+
+def attribuutnaam(a: dict) -> str:
+    return f"{a['groep']}: {a['naam']}" if a.get("groep") else a["naam"]
 
 
 def attribuuttabel(model: Model, attributen: list[dict]) -> list[str]:
+    """Attributen alfabetisch op hun getoonde naam, zodat een groep bij elkaar blijft."""
     namen = {b["id"]: b["naam"] for b in model.begrippen()}
-    regels = [rij(*ATTRIBUUTKOLOMMEN), "|" + "---|" * len(ATTRIBUUTKOLOMMEN)]
-    for a in attributen:
-        naam = f"{a['groep']}: {a['naam']}" if a.get("groep") else a["naam"]
+    rijen = []
+    for a in alfabetisch(attributen, attribuutnaam):
         definitie = [a["definitie"]]
         if a.get("afgeleid"):
             definitie.append(f"Afgeleid: {a['afgeleid']}")
         if a.get("regel"):
             definitie.append(a["regel"])
-        soort = f"waardenlijst: {namen[a['waardenlijst']]}" if a["type"] == "waardenlijst" else a["type"]
-        regels.append(rij(naam, " ".join(definitie), soort, str(a["kardinaliteit"]), a["bron"], a.get("andere_termen", "")))
-    return regels + [""]
+        soort = f"waardenlijst {namen[a['waardenlijst']]}" if a["type"] == "waardenlijst" else a["type"]
+        rijen.append((attribuutnaam(a), met_andere_termen(" ".join(definitie), a), f"{soort}, {a['kardinaliteit']}", a["bron"]))
+    return tabel(ATTRIBUUTKOLOMMEN, rijen)
+
+
+def objectblok(model: Model, b: dict) -> list[str]:
+    """Kop, definitie, bron en andere termen van een entiteit, specialisatie of gegeven, met de attributen in een tabel."""
+    regels = [f"### {b['naam']}", "", f"*{b['soort'].capitalize()}.* {b['definitie']}", "", f"Bron: {b['bron']}", ""]
+    if b.get("andere_termen"):
+        regels += [f"Andere termen: {b['andere_termen']}", ""]
+    if b.get("attributen"):
+        regels += attribuuttabel(model, b["attributen"])
+    return regels
+
+
+def relatieblok(model: Model, kop: str, relaties: list[dict]) -> list[str]:
+    regels = [f"### Relaties in {kop}", ""]
+    regels += tabel(RELATIEKOLOMMEN, [(r["naam"], met_andere_termen(r["definitie"], r), r["bron"]) for r in alfabetisch(relaties)])
+    for r in alfabetisch(relaties):
+        if r.get("attributen"):
+            regels += [f"#### Attributen van {r['naam']}", ""] + attribuuttabel(model, r["attributen"])
+    return regels
+
+
+def waardenlijstblok(model: Model, kop: str, lijsten: list[dict]) -> list[str]:
+    """Lijsten alfabetisch; de waarden van een lijst (uit elke sectie) direct eronder, in de volgorde van de YAML."""
+    waarden: dict[str, list[dict]] = {}
+    for b in model.begrippen():
+        if b["soort"] == "waarde":
+            waarden.setdefault(b["van"], []).append(b)
+    rijen = []
+    for lijst in alfabetisch(lijsten):
+        rijen.append((lijst["naam"], met_andere_termen(lijst["definitie"], lijst), lijst["beheer"], lijst["bron"]))
+        for w in waarden.get(lijst["id"], []):
+            rijen.append((f"{lijst['naam']}: {w['naam']}", met_andere_termen(w["definitie"], w), "", w["bron"]))
+    return [f"### Waardenlijsten in {kop}", ""] + tabel(WAARDENLIJSTKOLOMMEN, rijen)
 
 
 def render(model: Model) -> str:
@@ -151,16 +204,15 @@ def render(model: Model) -> str:
         if inhoud.get("attributen"):
             regels += attribuuttabel(model, inhoud["attributen"])
         begrippen = inhoud.get("begrippen", [])
-        if not begrippen:
-            continue
-        regels += ["| " + " | ".join(KOLOMMEN) + " |", "|---|---|---|---|---|"]
         for b in begrippen:
-            definitie = f"{b['definitie']} Beheer: {b['beheer']}." if b.get("beheer") else b["definitie"]
-            regels.append(rij(b["naam"], b["soort"], definitie, b["bron"], b.get("andere_termen", "")))
-        regels.append("")
-        for b in begrippen:
-            if b.get("attributen"):
-                regels += [f"### Attributen van {b['naam']}", ""] + attribuuttabel(model, b["attributen"])
+            if b["soort"] in OBJECTSOORTEN:
+                regels += objectblok(model, b)
+        relaties = [b for b in begrippen if b["soort"] == "relatie"]
+        if relaties:
+            regels += relatieblok(model, kop["kop"], relaties)
+        lijsten = [b for b in begrippen if b["soort"] == "waardenlijst"]
+        if lijsten:
+            regels += waardenlijstblok(model, kop["kop"], lijsten)
     return "\n".join(regels).rstrip("\n") + "\n"
 
 

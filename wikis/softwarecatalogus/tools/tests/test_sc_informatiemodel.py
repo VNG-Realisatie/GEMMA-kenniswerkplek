@@ -46,13 +46,25 @@ def wiki(tmp_path, organisatie=ORGANISATIE):
     return tmp_path
 
 
-def test_render_geeft_tabel_met_lege_cel_zonder_dubbele_spatie(tmp_path):
+def test_render_geeft_kop_per_entiteit_en_een_waardenlijsttabel_met_de_waarden_eronder(tmp_path):
     uit = im.render(im.laad(wiki(tmp_path)))
-    assert "| Organisatie | entiteit | Een d. | [m](../x.md) | GIV: x |" in uit
-    assert "| Gemeente | waarde | d | b | |\n" in uit
+    assert "### Organisatie\n\n*Entiteit.* Een d.\n\nBron: [m](../x.md)\n\nAndere termen: GIV: x\n" in uit
+    assert "### Waardenlijsten in Organisatie\n\n| Waardenlijst en waarden | Definitie | Beheer | Bron |\n|---|---|---|---|\n| Type | d | vast | b |\n| Type: Gemeente | d | | b |\n" in uit
     assert "## Waardenlijsten\n\nSlot.\n" in uit and uit.endswith("\n") and not uit.endswith("\n\n")
     assert im.MARKERING in uit
-    assert "| Type | waardenlijst | d Beheer: vast. | b | |" in uit
+
+
+def test_relaties_in_een_eigen_alfabetische_tabel_met_hun_attributen_eronder(tmp_path):
+    org = {"begrippen": [
+        {"id": "z", "naam": "Zit in", "soort": "relatie", "definitie": "d", "bron": "b"},
+        {"id": "a", "naam": "Aanbiedt", "soort": "relatie", "definitie": "d", "bron": "b", "andere_termen": "GIV: y", "attributen": [
+            {"id": "i", "naam": "Indicatie", "definitie": "d.", "type": "ja/nee", "kardinaliteit": "1", "bron": "b"},
+        ]},
+    ]}
+    uit = im.render(im.laad(wiki(tmp_path, org)))
+    assert "### Relaties in Organisatie\n\n| Relatie | Definitie | Bron |\n|---|---|---|\n| Aanbiedt | d *Andere termen:* GIV: y | b |\n| Zit in | d | b |\n" in uit
+    assert "#### Attributen van Aanbiedt\n\n| Attribuut | Definitie en regels | Type en kardinaliteit | Bron |\n|---|---|---|---|\n| Indicatie | d. | ja/nee, 1 | b |\n" in uit
+    assert "### Zit in" not in uit
 
 
 def test_structuurfouten(tmp_path):
@@ -92,6 +104,7 @@ def test_dekking_meldt_onbekend_archi_id_en_entiteit_zonder_archi(tmp_path):
 def test_attributen_worden_gecontroleerd_gerenderd_en_tellen_mee_in_de_dekking(tmp_path):
     org = {"begrippen": [
         {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "d", "bron": "b", "attributen": [
+            {"id": "n", "naam": "Naam", "definitie": "d.", "type": "tekst", "kardinaliteit": "1", "bron": "b", "andere_termen": "GIV: n"},
             {"id": "t", "naam": "Type", "groep": "G", "definitie": "d.", "regel": "r.", "type": "waardenlijst", "waardenlijst": "type", "kardinaliteit": "?..1", "bron": "b", "archi": "id-c"},
         ]},
         {"id": "type", "naam": "Soorten", "soort": "waardenlijst", "beheer": "GEMMA", "archi": "id-b", "definitie": "d", "bron": "b"},
@@ -100,8 +113,7 @@ def test_attributen_worden_gecontroleerd_gerenderd_en_tellen_mee_in_de_dekking(t
     model = im.laad(root)
     assert im.controleer_model(model) == []
     uit = im.render(model)
-    assert "### Attributen van Organisatie" in uit
-    assert "| G: Type | d. r. | waardenlijst: Soorten | ?..1 | b | |\n" in uit
+    assert "| G: Type | d. r. | waardenlijst Soorten, ?..1 | b |\n| Naam | d. *Andere termen:* GIV: n | tekst, 1 | b |\n" in uit
     assert im.dekking(model, *im.data_objecten(im.nieuwste_archi(root))).fouten == []
 
 
