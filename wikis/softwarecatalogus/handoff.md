@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht (2026-12-03, blok 4 van het informatiemodel klaar). Wordt bij elke overdracht overschreven.
+Overdracht (2026-12-03, informatiemodel klaar: blok 4 en de eindreview). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -11,9 +11,9 @@ Overdracht (2026-12-03, blok 4 van het informatiemodel klaar). Wordt bij elke ov
 
 ## Volgende klus
 
-1. De redacteur: eindreview van [Informatiemodel](specificaties/informatiemodel.md) (blok 4 van het plan), en de vragen aan de product owner voorleggen.
-2. Daarna (plan, *Daarna*): de stand vaststellen bij de gunning en de bijlage met omzettingstabellen voor Data-migratie ([todo.md](todo.md)).
+1. De redacteur, los daarvan: de vragen aan de product owner voorleggen. De eindreview van [Informatiemodel](specificaties/informatiemodel.md) is akkoord (2026-12-03).
+2. De bijlage met omzettingstabellen voor Data-migratie ([todo.md](todo.md)): omzetting per gegeven en per waarde, en de opvolgers van verouderde GEMMA-concepten; de samenvoegtabel is vervallen, het ontdubbelen staat in [Data-migratie 30](specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren). Daarna de stand vaststellen bij de gunning.
 
 ## Modeladvies
 
-De eindreview is werk van de redacteur. De bijlage met omzettingstabellen is middel (nauwkeurig vastleggen per gegeven en waarde): een sneller model of een gemiddelde redeneerinspanning volstaat. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en todo.md, sectie *Data-migratie: bijlage met omzettingstabellen*; verwerk eerst de opmerkingen van de redacteur uit de eindreview van het informatiemodel en maak dan de bijlage."
+De bijlage met omzettingstabellen is middel (nauwkeurig vastleggen per gegeven en waarde): een sneller model of een gemiddelde redeneerinspanning volstaat. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en todo.md, sectie *Data-migratie: bijlage met omzettingstabellen*; maak de bijlage."
