@@ -26,7 +26,7 @@ High-level swimlane (BPMN) van het werken met de API's: wie welke stap uitvoert,
 
 Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
 
-Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) is leidend voor wat de API's leveren en ontvangen: het heeft de vier API's van 104–107 als interfaces van de catalogus naast de schermen, met een *Externe toepassing* van een *Ontwikkelaar*, en de eisen 86 en 93, maar niet de eisen 104–107 ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) is het informatiemodel waarop PvE 93 de catalogus baseert; het Archi-model is erop gebaseerd en wijkt er bewust van af waar gemeenten eigen keuzes maken. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent de standaarden van PvE 86 niet. Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (concept) laat de afscherming van gegevens ook voor API's gelden (§6.3); zijn autorisatiematrix (§12, voorlopig) heeft één regel voor de API's. Geen document werkt de API's uit; de issues vullen aan waar het model zwijgt. De API's zijn alle vier een eis: ze scheiden de datalaag van de serviceslaag, en de applicatie Softwarecatalogus gebruikt ze zelf ([86](#86-api-first-volgens-de-nl-api-strategie)); het PvE gaf 105 als Wens en 106 en 107 als *Could have*.
+Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) is leidend voor wat de API's leveren en ontvangen: het heeft de vier API's van 104–107 als interfaces van de catalogus naast de schermen, met een *Externe toepassing* van een *Ontwikkelaar*, en de eisen 86 en 93, maar niet de eisen 104–107 ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis)). Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) is het informatiemodel waarop PvE 93 de catalogus baseert; het Archi-model is erop gebaseerd en wijkt er bewust van af waar gemeenten eigen keuzes maken. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent de standaarden van PvE 86 niet. Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (concept) laat de afscherming van gegevens ook voor API's gelden (§6.3); zijn autorisatiematrix (§12, voorlopig) heeft één regel voor de API's. Geen document werkt de API's uit; de issues vullen aan waar het model zwijgt. De API's zijn alle vier een eis: ze scheiden de datalaag van de serviceslaag, en de applicatie Softwarecatalogus gebruikt ze zelf ([86](#86-api-first-volgens-de-nl-api-strategie)); het PvE gaf 105 als Wens en 106 en 107 als *Could have*.
 
 ## Overzicht
 
@@ -49,12 +49,12 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 |---|---|
 | PvE 86 | "We ontwikkelen API-first in lijn met de NL API strategie en de recent gepubliceerde API standaarden bij het forum standaardisatie. - Dit zijn de OpenAPI Specification (https://www.forumstandaardisatie.nl/open-standaarden/openapi-specification) en - de REST-API Design Rules (https://www.forumstandaardisatie.nl/open-standaarden/rest-api-design-rules)." Rol en organisatie: geen. |
 | Omschrijving | De catalogus wordt API-first ontwikkeld, in lijn met de NL API-strategie: API's scheiden de datalaag van de serviceslaag, en de applicatie Softwarecatalogus doet alles via die API's, net als eventueel andere toepassingen. Elke API, ook de ArchiMate-API en de API's voor aanbod en gebruik, heeft een openbare beschrijving volgens de OpenAPI Specification en volgt de REST-API Design Rules, in de actuele versie op de lijst van het Forum Standaardisatie. |
-| Informatiemodel | Geen objecten; de beperking *Open API standaard*, die de Softwarecatalogus API en de ArchiMate API realiseren ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). |
+| Informatiemodel | Geen objecten; de beperking *Open API standaard*, die de Softwarecatalogus API en de ArchiMate API realiseren ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis)). |
 | Type | Niet-functioneel — standaarden (API), architectuur |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 86](../bronduidingen/documenten/pve-bijlage-1-2.md); [#103](../bronduidingen/issues/103.md) (niet-goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
+| Bronnen | [PvE 86](../bronduidingen/documenten/pve-bijlage-1-2.md); [#103](../bronduidingen/issues/103.md) (niet-goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
 
 **Acceptatiecriteria**
 
@@ -63,7 +63,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - Geldend is steeds de actuele versie op die lijst, ook na de start van de bouw; komt er een nieuwe versie op de lijst, dan voert de opdrachtnemer die binnen een afgesproken termijn door. De standaarden staan niet in het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), de referentie voor standaarden ([#103](../bronduidingen/issues/103.md), Ontbrekend): hier geldt de lijst.
 - De catalogus heeft een datalaag en een serviceslaag, door API's van elkaar gescheiden; de applicatie Softwarecatalogus gebruikt die API's, en eventueel ook andere toepassingen.
 - Alles wat de applicatie in het scherm doet, loopt via die API's, met dezelfde rechten, afscherming en controles *(afgeleid: de applicatie gebruikt de API's zelf; [#103](../bronduidingen/issues/103.md), Inzichten)*.
-- De eis geldt voor elke API van de catalogus: de ArchiMate-API ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)) en de API's voor aanbod en gebruik ([104](#104-het-aanbod-lezen-via-een-publieke-api)–[107](#107-gebruik-registreren-via-een-besloten-api)) *(afgeleid: in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis) realiseren de Softwarecatalogus API en de ArchiMate API beide de beperking *Open API standaard*; [#103](../bronduidingen/issues/103.md), Inzichten)*.
+- De eis geldt voor elke API van de catalogus: de ArchiMate-API ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)) en de API's voor aanbod en gebruik ([104](#104-het-aanbod-lezen-via-een-publieke-api)–[107](#107-gebruik-registreren-via-een-besloten-api)) *(afgeleid: in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis) realiseren de Softwarecatalogus API en de ArchiMate API beide de beperking *Open API standaard*; [#103](../bronduidingen/issues/103.md), Inzichten)*.
 - Een API is pas toetsbaar als zij gedocumenteerd is: "De AMEFF API kan ik niet testen zolang deze niet gedocumenteerd is." ([#70](../bronduidingen/issues/70.md) r18); de OpenAPI-beschrijving van een API is die documentatie *(afgeleid: [#103](../bronduidingen/issues/103.md), Inzichten)*.
 - Elke API heeft een openbare OpenAPI-beschrijving, ook een besloten API: de beschrijving is openbaar, de gegevens niet.
 - Elke API voldoet aantoonbaar aan de REST-API Design Rules, getoetst met de toetsing die de beheerder van de standaard aanbiedt.
@@ -85,12 +85,12 @@ Geen.
 |---|---|
 | PvE 93 | "De Softwarecatalogus en de Softwarecatalogus API worden gebaseerd op het informatiemodel voorzieningencatalogus" Rol en organisatie: geen. |
 | Omschrijving | De catalogus, zijn formulieren, datalaag en API's gebruiken de objecten, gegevens en waardenlijsten van het Archi-model Softwarecatalogus, dat op het GIV (het informatiemodel voorzieningencatalogus) is gebaseerd. Waar het Archi-model van het GIV afwijkt, is dat een bewuste keuze met een reden. De leverancier leidt uit een vastgestelde stand van het Archi-model een logisch informatiemodel af; VNG keurt het goed. |
-| Informatiemodel | Het hele [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#inhoud), met de [wijzigingen ten opzichte van het GIV](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#wijzigingen-ten-opzichte-van-het-giv-aanvullend). |
+| Informatiemodel | Het hele [informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#inhoud), met de [wijzigingen ten opzichte van het GIV](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#wijzigingen-ten-opzichte-van-het-giv-aanvullend). |
 | Type | Niet-functioneel — informatiemodel |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 93](../bronduidingen/documenten/pve-bijlage-1-2.md); [#96](../bronduidingen/issues/96.md) (goedgekeurd); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) |
+| Bronnen | [PvE 93](../bronduidingen/documenten/pve-bijlage-1-2.md); [#96](../bronduidingen/issues/96.md) (goedgekeurd); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) |
 
 **Acceptatiecriteria**
 
@@ -104,7 +104,7 @@ Geen.
 
 **Conflicten**
 
-- **Afwijkingen van het GIV zonder reden.** Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) heeft Kwetsbaarheid, Review en de rol van een aanbieder (producent, leverancier, beheerder); het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#ontbrekend-en-verbeteringen) (leidend) heeft ze niet, en legt geen reden vast. Gevolg: op die punten voldoet de catalogus niet aantoonbaar aan PvE 93 ([#96](../bronduidingen/issues/96.md), Conflicten). Reviews zijn een vraag aan de product owner ([Aanbod 18](aanbod.md#18-dienstverleners-beoordelen)); Kwetsbaarheid komt bij de IBD-wensen (PvE 59–61, overgeslagen); de rol van een aanbieder is een bewuste afwijking van het GIV: zij volgt uit *is eigenaar van* en uit het diensttype van de diensten die de aanbieder aanbiedt ([informatiemodel](informatiemodel.md#organisatie), Aanbieder; besluit van de redacteur, 2026-12-03); het Archi-model legt die reden nog vast ([todo](../todo.md)).
+- **Afwijkingen van het GIV zonder reden.** Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) heeft Kwetsbaarheid, Review en de rol van een aanbieder (producent, leverancier, beheerder); het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#ontbrekend-en-verbeteringen) (leidend) heeft ze niet, en legt alleen voor de rol van een aanbieder een reden vast. Gevolg: op die punten voldoet de catalogus niet aantoonbaar aan PvE 93 ([#96](../bronduidingen/issues/96.md), Conflicten). Reviews zijn een vraag aan de product owner ([Aanbod 18](aanbod.md#18-dienstverleners-beoordelen)); Kwetsbaarheid komt bij de IBD-wensen (PvE 59–61, overgeslagen); de rol van een aanbieder is een bewuste afwijking van het GIV: zij volgt uit *is eigenaar van* en uit het diensttype van de diensten die de aanbieder aanbiedt ([informatiemodel](informatiemodel.md#organisatie), Aanbieder; besluit van de redacteur, 2026-12-03), en het Archi-model zegt dat bij Aanbieder.
 
 **Open vragen**
 
@@ -118,12 +118,12 @@ Geen.
 |---|---|
 | PvE 104 | "Als ontwikkelaar wil ik via een veilige, publieke API toegang hebben tot aanbodinformatie uit de Softwarecatalogus—zoals aanbiedende organisaties, aangeboden softwarepakketten, ondersteunde standaarden en andere relevante eigenschappen—zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten." Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie. |
 | Omschrijving | Een ontwikkelaar leest via een publieke API het aanbod uit de catalogus, om het in een eigen toepassing te gebruiken: de aanbieders, hun pakketten met versies, diensten en aangeboden koppelingen, de ondersteunde standaardversies en de overige eigenschappen van het aanbod. De API levert wat een bezoeker in de catalogus ziet, niet meer, en leest alleen; iedereen gebruikt haar zonder aanmelding, met een grens aan het aantal verzoeken. |
-| Informatiemodel | Organisatie met organisatierol Aanbieder; Software met Softwareversie, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie, *geschikt voor* en Compliancy; Dienst met Diensttype; Koppeling; Contactpersoon ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de *Raadplegen aanbod API* en de *Organisatie API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model ([todo](../todo.md)). |
+| Informatiemodel | Organisatie met organisatierol Aanbieder; Software met Softwareversie, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie, *geschikt voor* en Compliancy; Dienst met Diensttype; Koppeling; Contactpersoon ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de eis, gerealiseerd door de *Raadplegen aanbod API*, en de *Organisatie API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis)). |
 | Type | Functioneel — raadplegen; API |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md); [#85](../bronduidingen/issues/85.md) (geen-specificatie); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12 |
+| Bronnen | [PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md); [#85](../bronduidingen/issues/85.md) (geen-specificatie); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12 |
 
 **Acceptatiecriteria**
 
@@ -150,12 +150,12 @@ Geen.
 |---|---|
 | PvE 105 | "Als ontwikkelaar wil ik via een beveiligde, besloten API toegang hebben tot gebruiksinformatie uit de Softwarecatalogus - zoals organisaties die de software gebruiken, gebruikte softwarepakketten, koppelingen en andere relevante eigenschappen - zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten." Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie. Gerelateerde story: 8. |
 | Omschrijving | Een externe toepassing leest via een besloten API het gebruik uit de catalogus: de afnemers, hun gebruik van pakketten, diensten en koppelingen, en de koppelingen tussen pakketten. Alleen met een geldige autorisatie, en met precies de inzage die de organisatie namens welke de toepassing werkt ook in het scherm heeft. Het PvE gaf deze eis als Wens; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
-| Informatiemodel | Organisatie met organisatierol Afnemer; Gebruik met gebruiksstatus, BIV-classificatie, IBP-risicoanalyse, contactpersoon en *gebruikt voor*; Koppeling ([gebruik](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik), [koppelingen](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#koppelingen)); in het model de *Raadplegen gebruik API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model ([todo](../todo.md)), en een autorisatie voor een toepassing is nog niet beslist. |
+| Informatiemodel | Organisatie met organisatierol Afnemer; Gebruik met gebruiksstatus, BIV-classificatie, IBP-risicoanalyse, contactpersoon en *gebruikt voor*; Koppeling ([gebruik](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik), [koppelingen](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen)); in het model de eis, gerealiseerd door de *Raadplegen gebruik API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis)). Uitzondering: een autorisatie voor een toepassing is nog niet beslist. |
 | Type | Functioneel — raadplegen; API |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 105](../bronduidingen/documenten/pve-bijlage-1-2.md); [#84](../bronduidingen/issues/84.md) (twijfel); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.3, §12 |
+| Bronnen | [PvE 105](../bronduidingen/documenten/pve-bijlage-1-2.md); [#84](../bronduidingen/issues/84.md) (twijfel); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.3, §12 |
 
 **Acceptatiecriteria**
 
@@ -181,12 +181,12 @@ Geen.
 |---|---|
 | PvE 106 | "Als ontwikkelaar wil ik via een beveiligde, besloten API aanbodinformatie in de Softwarecatalogus kunnen registreren, zodat ik deze informatie vanuit bestaande bronnen kan repliceren of bijwerken" Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie; prioriteit: Could have. |
 | Omschrijving | Een aanbieder die zijn productinformatie al elders bijhoudt, laat een externe toepassing via een besloten API het aanbod in de catalogus registreren en bijwerken, zodat hij het niet twee keer invoert. Via de API kan alles wat in het scherm kan, met dezelfde controles. Het PvE gaf deze eis als *Could have*; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
-| Informatiemodel | Software met Softwareversie, Dienst, Koppeling en Compliancy van een Aanbieder ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de *Registreren aanbod API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: de eis zelf ontbreekt in het model, en de API bedient er geen toepassing ([todo](../todo.md)). |
+| Informatiemodel | Software met Softwareversie, Dienst, Koppeling en Compliancy van een Aanbieder ([aanbod](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); in het model de eis, gerealiseerd door de *Registreren aanbod API*, die de *Externe toepassing* bedient ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis)). |
 | Type | Functioneel — registreren; API |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 106](../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) |
+| Bronnen | [PvE 106](../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) |
 
 **Acceptatiecriteria**
 
@@ -210,12 +210,12 @@ Geen.
 |---|---|
 | PvE 107 | "Als ontwikkelaar wil ik via een beveiligde, besloten API gebruiksinformatie in de Softwarecatalogus kunnen registreren, zodat ik deze informatie vanuit bestaande bronnen kan repliceren of bijwerken" Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie; prioriteit: Could have. Gerelateerde story: 8. |
 | Omschrijving | Een gemeente of samenwerking laat een externe toepassing, zoals haar CMDB, via een besloten API het eigen gebruik in de catalogus bijwerken, zodat zij het niet twee keer invoert. Met de API van [105](#105-het-gebruik-lezen-via-een-besloten-api) is dit het uitwisselen van gegevens met een CMDB ([Gebruik 44](gebruik.md#44-gegevens-uitwisselen-met-externe-bronnen)): het bronsysteem leidt voor de gegevens die het levert, de catalogus voor de rest. Een gebruik zonder verplicht gegeven komt binnen als onvolledig. Het PvE gaf deze eis als *Could have*; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
-| Informatiemodel | Gebruik en Koppeling van een Afnemer, *registreert voor deelnemer* ([gebruik](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#gebruik)); in het model de *Registreren gebruik API* ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md#apis)). Uitzondering: het bronsysteem van een gebruik en de markering onvolledig ontbreken in het model, net als de eis zelf ([informatiemodel](informatiemodel.md#gebruik)). |
+| Informatiemodel | Gebruik en Koppeling van een Afnemer, *registreert voor deelnemer* ([gebruik](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#gebruik)); in het model de eis, gerealiseerd door de *Registreren gebruik API*, die de *Externe toepassing* bedient ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#apis)). Uitzondering: het bronsysteem van een gebruik en de markering onvolledig ontbreken in het model ([informatiemodel](informatiemodel.md#gebruik)). |
 | Type | Functioneel — registreren; API |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 107](../bronduidingen/documenten/pve-bijlage-1-2.md); [#151](../bronduidingen/issues/151.md) (niet-goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-11-26.md) |
+| Bronnen | [PvE 107](../bronduidingen/documenten/pve-bijlage-1-2.md); [#151](../bronduidingen/issues/151.md) (niet-goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md) |
 
 **Acceptatiecriteria**
 

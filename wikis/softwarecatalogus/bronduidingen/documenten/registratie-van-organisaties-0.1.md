@@ -15,7 +15,7 @@ raakt_ook:
 - '69'
 - '70'
 functionaliteitgroep: Organisatie
-bijgewerkt: 2026-12-01
+bijgewerkt: 2026-12-03
 ---
 
 # Registratie van organisaties 0.1
@@ -126,7 +126,7 @@ Een voorstel is het oordeel van de AI, geen besluit; het blijft een open vraag t
 - **Verwijderen.** §9 staat verwijderen van concepten toe; wie mag dat?
 - **Gebruikersaccounts** (PvE 66) en **aanvullende vragen per type** (§4) worden afzonderlijk uitgewerkt; tot dan open.
 - **Aanspreekpunt en contactpersonen.** Het aanspreekpunt gaat over de registratie; PvE 70 vraagt contactpersonen per pakket. Het document legt de verhouding niet vast, en §6 stap 7 spreekt van *contactpersoon* waar de rest *aanspreekpunt* zegt. Besluit (besluit van de redacteur, 2026-12-01): het Archi-model geldt; het aanspreekpunt is een contactpersoon met `isAanspreekpunt` ([todo](../../todo.md)).
-- **Informatiemodel.** Het document verwijst naar de view *Informatiedomein organisatie* van het [Archi-model](../modellen/softwarecatalogus-archi-2026-11-26.md). Dat model is leidend (besluit van de redacteur, 2026-12-01). Het document wijkt ervan af: *Vereniging of stichting* als organisatietype, geen telefoonnummer, geen sector, samenwerkingtype of relaties tussen organisaties, het aanspreekpunt als gegeven in plaats van als contactpersoon met een account; en het model mist de registratiestatus. Zie [todo](../../todo.md).
+- **Informatiemodel.** Het document verwijst naar de view *Informatiedomein organisatie* van het [Archi-model](../modellen/softwarecatalogus-archi-2026-12-03.md). Dat model is leidend (besluit van de redacteur, 2026-12-01). Het document wijkt ervan af: *Vereniging of stichting* als organisatietype, geen telefoonnummer, geen sector, samenwerkingtype of relaties tussen organisaties, het aanspreekpunt als gegeven in plaats van als contactpersoon met een account; en het model mist de registratiestatus. Zie [todo](../../todo.md).
 
 ## Verantwoording
 

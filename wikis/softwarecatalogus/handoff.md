@@ -1,21 +1,21 @@
 # Handoff
 
-Overdracht (2026-12-03, todo *Archi-model aanpassen* besloten en als jArchi-script uitgewerkt). Wordt bij elke overdracht overschreven.
+Overdracht (2026-12-03, Archi-model aangepast en als momentopname 2026-12-03 verwerkt). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
 - Doel, bronstatussen, rangorde en de vorm van bronduidingen en specificaties staan in [AGENTS.md](AGENTS.md) en [docs/](docs/); het plan is [plannen/2026-11-25-requirements-softwarecatalogus.md](plannen/2026-11-25-requirements-softwarecatalogus.md). De besluiten per functiegebied staan als criteria in [specificaties/](specificaties/), de open punten in [todo.md](todo.md).
-- Sectie *Archi-model aanpassen* van [todo.md](todo.md): elk punt besloten, met een uitvoerbare *Te doen* (commit 1b0fda60). Nieuw besloten (2026-12-03): cloudprovider is de aanbieder van een dienst met diensttype Hosting (bestaande relaties hergebruikt); Module heet Software (specialisaties Applicatie en Systeemsoftware; Softwaretype als gegeven in het logische model), Product vervalt; namen en definities hersteld; rol van een aanbieder is een bewuste afwijking van het GIV; Overeenkomsttype zonder Contract; AMEFF-variant met expliciete scheiding van aanbod en gebruik. Open in die sectie: Programma (wens 28) en Stand vaststellen bij de gunning.
-- Verwerkt in specificaties, [Informatiemodel](specificaties/informatiemodel.md), Begrippen en de bronduiding van het Archi-model (commit 5ebb317c): in specificaties heet de entiteit *Software*, in teksten over het informatiemodel *softwarepakket*; bronduidingen houden de namen van de momentopname.
-- [tools/archi/archi-model-aanpassen.ajs](tools/archi/archi-model-aanpassen.ajs) voert alle besloten punten uit; zonder venster getest op een kopie van de momentopname: 109 wijzigingen, een tweede run wijzigt niets, 28 controles tegen de todo kloppen. In Archi te vinden via de scriptmap `Softwarecatalogus` (link naar `tools/archi`).
-- Controles: `tools/dekking.py` 0 fouten (de vier bekende meldingen), `llmwiki validate --schema page` foutloos op de gewijzigde pagina's, `llmwiki lint` groen.
+- Het Archi-model is met [tools/archi/archi-model-aanpassen.ajs](tools/archi/archi-model-aanpassen.ajs) aangepast en in Archi afgerond (lokale coArchi-commit 7a97b49b, nog niet gepusht). Nieuwe momentopname: [bronnen/modellen/softwarecatalogus-archi-2026-12-03/](bronnen/modellen/softwarecatalogus-archi-2026-12-03/); de vergelijking met 2026-11-26 klopt met de besluiten. De bronduiding ging over naar [softwarecatalogus-archi-2026-12-03](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md); alle links wijzen ernaar.
+- Termen (besluiten van de redacteur, 2026-12-03): teksten over het informatiemodel zeggen *softwarepakket* (entiteit *Software*); de bronduidingen van issues en documenten gebruiken de namen van het model (software, softwareversie, Document), behalve in letterlijke weergaven van een bron. Specificaties buiten het informatiemodel houden *pakket* (PvE-term).
+- Informatiemodel, Begrippen en de rijen *Informatiemodel* in de specificaties volgen de nieuwe stand: *Andere termen* noemt de oude namen als "Archi-model tot 2026-12-03", uitzonderingen die het model nu dekt zijn weg. Todo *Archi-model aanpassen*: verwerkte punten afgevinkt; open zijn *Eisen 104–107* (de view met de scheiding van datalaag en serviceslaag), *Documentatie van Gebruik van Dienst* ("pakket" wordt "softwarepakket"), *Stand vaststellen bij de gunning* en *Programma*.
+- Het script niet opnieuw draaien: het zet GEMMA-domein terug onder het informatiedomein, waar de redacteur het onder Referentiearchitectuur hing.
+- `tools/dekking.py` vraagt geen bronduiding bij een opgevolgde bronmap (veld `vorige` in het manifest, [docs/bronnen.md](docs/bronnen.md)). Controles: dekking 0 fouten (de vier bekende meldingen), `llmwiki lint` groen, `llmwiki validate --schema page` foutloos op de gewijzigde pagina's.
 
 ## Volgende klus
 
-1. De redacteur: in Archi het model Softwarecatalogus van de coArchi-repository bijwerken (refresh), selecteren en het script draaien (scriptmap `Softwarecatalogus`); daarna Accountkoppeling en GEMMA-domein netjes neerzetten, de view met de scheiding van datalaag en serviceslaag maken (punt *Eisen 104–107*), nakijken en via coArchi committen. Stopt het script met "Gestopt: …", dan wijkt het model af van de momentopname: geef de melding door.
-2. Daarna het gewijzigde werkbestand als nieuwe momentopname toevoegen (skill `softwarecatalogus-bron-toevoegen`): bronduiding naar de nieuwe stand, *Andere termen* in Informatiemodel bijwerken, de punten in todo.md afvinken.
-3. Daarna de overige todo-secties per opsteller, en de steekproef uit het plan.
+1. De redacteur, in Archi: de documentatie van Gebruik *van* Dienst aanpassen en de view met de scheiding van datalaag en serviceslaag maken (met de eisen 104–107), dan via coArchi committen en pushen. Dat kan samen met de volgende modelronde; een nieuwe momentopname is pas nodig als er meer verandert.
+2. Daarna de overige todo-secties per opsteller (documenten Registratie van organisaties en Gebruikers en autorisatie, vragen aan de product owner) en de steekproef uit het plan.
 
 ## Modeladvies
 
-Stap 2 is middel (een bron toevoegen en vergelijken); stap 3 hoog bij het verwerken van antwoorden van de product owner of de opsteller. Een nieuwe Sessie is verstandig na stap 1, met deze handoff als start: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; het Archi-model is met het script aangepast en via coArchi gecommit; voeg het werkbestand toe als nieuwe momentopname."
+Stap 2 is hoog: antwoorden van de product owner of de opsteller verwerken vraagt afwegen in samenhang. Een nieuwe Sessie is verstandig, met deze handoff als start: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; het Archi-model staat als momentopname 2026-12-03 in de wiki; werk de volgende todo-sectie af."

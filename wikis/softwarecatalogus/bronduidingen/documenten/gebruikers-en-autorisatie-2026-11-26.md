@@ -31,7 +31,7 @@ raakt_ook:
 - '106'
 - '107'
 functionaliteitgroep: Toegangsbeveiliging
-bijgewerkt: 2026-12-02
+bijgewerkt: 2026-12-03
 ---
 
 # Gebruikers en autorisatie (2026-11-26)
@@ -146,7 +146,7 @@ Het document gaat boven het issue, maar beslist niet. Gevolg: zolang het open bl
 
 **2. Rol per account of per organisatie.** Wat de bronnen zeggen:
 
-- In het [Archi-model](../modellen/softwarecatalogus-archi-2026-11-26.md) *behoort* een account *tot* een organisatie en *heeft* het een rol.
+- In het [Archi-model](../modellen/softwarecatalogus-archi-2026-12-03.md) *behoort* een account *tot* een organisatie en *heeft* het een rol.
 - Het document geeft per organisatiekoppeling eigen rollen, en één account heeft meerdere koppelingen (§2, §3.3). Het GIV en PvE 83 (baseline) zeggen hetzelfde.
 
 Het Archi-model is leidend voor objecten, maar met een rol per account kan één persoon niet bij twee organisaties een verschillende rol hebben. *Voorstel:* het Archi-model aanpassen naar het document: een organisatiekoppeling (account–organisatie) met rollen. Dat was al het voorstel bij Conflicten 3 van het Archi-model. Zie [todo](../../todo.md).
@@ -157,7 +157,7 @@ Het Archi-model is leidend voor objecten, maar met een rol per account kan één
 - Het PvE noemt ook de aanbod-raadpleger (PvE 1, 12, 20, 21), de CISO (PvE 50, 59; PvE 92 "Mogelijke rollen zijn bijvoorbeeld: Aanbod- en gebruik-beheerder, Ciso") en de IBD-beheerder (PvE 52, 56, 57, 60, 61). De VNG-raadpleger staat niet in het PvE.
 - Het Archi-model noemt Aanbodbeheerder, Gebruikbeheerder en CISO, "..".
 
-Gevolg: de rollen van de IBD-wensen en van PvE 92 hebben in het document geen rechten. *Voorstel:* de waardenlijst Roltype in het model wordt de rollen van het document plus CISO (organisatiegebonden, bij een afnemer) en IBD-beheerder (voorzieningsbreed). De aanbod-raadpleger van het PvE is de bezoeker, zoals in de matrix. Zie [todo](../../todo.md).
+Gevolg: de rollen van de IBD-wensen en van PvE 92 hebben in het document geen rechten. *Voorstel:* de waardenlijst Roltype in het model wordt de rollen van het document plus CISO (organisatiegebonden, bij een afnemer) en IBD-beheerder (voorzieningsbreed). Besluit (besluit van de redacteur, 2026-12-02): de waardenlijst, in het model sinds 2026-12-03 Gebruikersrol, heeft de vijf gebruikersrollen van de specificaties; CISO en IBD-beheerder komen bij de IBD-wensen. De aanbod-raadpleger van het PvE is de bezoeker, zoals in de matrix. Zie [todo](../../todo.md).
 
 **4. De autorisatiematrix (§12) tegen het PvE.** Op deze regels geeft de matrix "Nee" waar het PvE (baseline) of het document zelf toegang geeft:
 
@@ -178,7 +178,7 @@ Het PvE gaat voor; de matrix is de versie van 2025 (zie [#64](../issues/64.md) [
 - PvE 20 (Wens) zegt bij statistieken: "Gebruik-raadplegers mogen gemeente-specifieke informatie zien, aanbod-raadplegers niet."
 - Het document volgt [#20](../issues/20.md) r3 (besluitnemer) en het voorstel in die bronduiding.
 
-Het document gaat boven het issue en is voortschrijdend inzicht op het PvE; de PvE-tekst blijft zichtbaar. Besluit van de redacteur (2026-12-01): een leverancier of community mag de namen van de afnemers zien. PvE 84 krijgt herkomst *gewijzigd*: een aanbieder ziet per eigen module, dienst en koppeling welke afnemers die gebruiken, en niets van het verdere landschap of de koppelingen van die afnemers. Daarmee zijn punt 9 van de handoff en het open punt *Statistieken voor aanbieders* van §11 beantwoord; het document noemt het in §6.1 al bevestigd. *Voorstel:* §11 aanpassen ([todo](../../todo.md)).
+Het document gaat boven het issue en is voortschrijdend inzicht op het PvE; de PvE-tekst blijft zichtbaar. Besluit van de redacteur (2026-12-01): een leverancier of community mag de namen van de afnemers zien. PvE 84 krijgt herkomst *gewijzigd*: een aanbieder ziet per eigen softwarepakket, dienst en koppeling welke afnemers die gebruiken, en niets van het verdere landschap of de koppelingen van die afnemers. Daarmee zijn punt 9 van de handoff en het open punt *Statistieken voor aanbieders* van §11 beantwoord; het document noemt het in §6.1 al bevestigd. *Voorstel:* §11 aanpassen ([todo](../../todo.md)).
 
 **6. "Leveranciersrol" en "stichting".** Wat de bronnen zeggen:
 
@@ -203,7 +203,7 @@ Gevolg: een regel als "een leveranciersrol verleent geen toegang" (§10) treft l
 - **Hoe vindt een nieuwe gebruiker de beheerder?** De route van §4.1 werkt alleen als iemand weet wie de beheerder is. *Voorstel:* de catalogus toont per organisatie het algemene e-mailadres of het aanspreekpunt (Registratie van organisaties, §4) als contact voor toegang.
 - **Wat een beheerder mag toekennen** (§11). Besluitnemers merkten bij tests op dat "de rollen [...] gekoppeld [moeten] worden [aan] het type organisatie" ([#65](../issues/65.md) r5) en dat bij een leverancier "de enige optie" aanbod-beheerder zou zijn ([#73](../issues/73.md) r9); beide zijn niet vastgesteld. *Voorstel:* een beheerder kent alleen gebruikersrollen toe die passen bij de deelname van de eigen organisatie: aanbod-beheerder bij een aanbieder; gebruik-beheerder, gebruik-raadpleger en eventueel CISO bij een afnemer. Voorzieningsbrede rollen kent alleen de functioneel beheerder toe.
 - **Detailgegevens van andere gemeenten** (§6.2, §11). Het document laat open wat de issues al vastleggen. Een besluitnemer schreef: "Samenwerkingen en gemeenten mogen alles van elkaar zien." ([#105](../issues/105.md) [r5](https://github.com/VNG-Realisatie/Softwarecatalogus/issues/105#issuecomment-2737440991)). De interne notitie is alleen zichtbaar voor de eigen organisatie ([#59](../issues/59.md) r3), en contractinformatie voor gemeenten, samenwerkingen en VNG (PvE 36, [#17](../issues/17.md)). *Voorstel:* die drie niveaus vastleggen in §6.2 en de matrix.
-- **Contactpersoon en aanspreekpunt bij intrekken.** In het Archi-model hoort een contactpersoon bij een account, en is het aanspreekpunt een contactpersoon. Het document zegt niet wat er gebeurt als een ingetrokken gebruiker contactpersoon is van een module, dienst of gebruik, of het aanspreekpunt van de organisatie. *Voorstel:* bij het intrekken toont het systeem waar de gebruiker contactpersoon of aanspreekpunt is; het laatste aanspreekpunt kan niet worden ingetrokken zonder een opvolger.
+- **Contactpersoon en aanspreekpunt bij intrekken.** In het Archi-model hoort een contactpersoon bij een account, en is het aanspreekpunt een contactpersoon. Het document zegt niet wat er gebeurt als een ingetrokken gebruiker contactpersoon is van een softwarepakket, dienst of gebruik, of het aanspreekpunt van de organisatie. *Voorstel:* bij het intrekken toont het systeem waar de gebruiker contactpersoon of aanspreekpunt is; het laatste aanspreekpunt kan niet worden ingetrokken zonder een opvolger.
 - **Organisatie inactief of samengevoegd.** Wat gebeurt er met de koppelingen als een organisatie *Inactief* wordt of wordt samengevoegd (PvE 65; Registratie van organisaties §8)? De leverancier noemde dat al ([#62](../issues/62.md) r2). *Voorstel:* bij samenvoegen gaan de koppelingen mee naar de organisatie die blijft. Bij *Inactief* vervallen de bewerkrechten en blijven de koppelingen bestaan.
 - **Account verwijderen of blokkeren.** Het document onderscheidt intrekken van verwijderen of blokkeren (§7.2), maar zegt niet wie het account verwijdert of blokkeert, en hoe lang een account zonder koppeling blijft bestaan. *Voorstel:* de functioneel beheerder blokkeert en verwijdert; de gebruiker kan zijn eigen account verwijderen (AVG); een bewaartermijn voor accounts zonder koppeling vastleggen.
 - **Logging (PvE 90).** Het document logt alleen wijzigingen in rechten (§8). PvE 90 (Wens) vraagt logging van alle activiteiten, met onder meer het resultaat van de handeling en waar mogelijk het werkstation of de locatie, en beveiligd tegen inzien en wijzigen door onbevoegden. Wie de logging mag inzien en hoe lang die wordt bewaard, is open (§8, §11). *Voorstel:* de logging van rechten maakt deel uit van PvE 90. Raadplegen mogen de functioneel beheerder, en voor de eigen organisatie de beheerder. De bewaartermijn volgt de BIO.
