@@ -1,8 +1,8 @@
 ---
-id: datamigratie-sql
+id: datamigratie-sql-2026-12-03
 type: bronduiding
 document: SQL-scripts van de datamigratie
-versie: '2026-11-12'
+versie: '2026-12-03'
 status: historisch
 pve:
 - '30'
@@ -12,7 +12,7 @@ bijgewerkt: 2026-12-03
 
 # SQL-scripts van de datamigratie
 
-Bron: [SQL-scripts in de privérepository `VNG-Realisatie/Softwarecatalogus-datamigratie`](https://github.com/VNG-Realisatie/Softwarecatalogus-datamigratie/blob/5109415811aa40cd572fb9df24a592db093d6469/sql) (commit `5109415`; toegang alleen voor wie daar rechten op heeft). Geen momentopname in de wiki: de repository bevat persoonsgegevens, ook in commentaar bij de scripts (besluit van de redacteur, 2026-12-02: in deze openbare wiki alleen waarden en waardenlijsten).
+Bron: [SQL-scripts](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/) · [README](../../bronnen/documenten/datamigratie-sql-2026-12-03/README.md) · [manifest](../../bronnen/documenten/datamigratie-sql-2026-12-03/manifest.json) · [GitHub](https://github.com/VNG-Realisatie/Softwarecatalogus-datamigratie/tree/6a69ce8acaa1e72122d219543132925a7cec2540) (privérepository; toegang alleen voor wie daar rechten op heeft). De momentopname bevat geen gegevens uit de catalogus, en namen en e-mailadressen in de scripts zijn verwijderd (besluit van de redacteur, 2026-12-03).
 
 ## Kern
 
@@ -22,12 +22,12 @@ De scripts lezen de exportdatabase van de huidige catalogus en zetten haar om na
 
 ### Invoer (PvE 30)
 
-- **Organisaties** — de nodes gemeente, samenwerking (met de taxonomie van samenwerkingstypen) en leverancier, per node de laatste revisie zonder verwijderde; de deelnemers van samenwerkingen. Vindplaats: `mv_3_organisatie_refresh.sql`.
-- **Gebruikers** — de gebruikerstabel met rollen, notificatievoorkeur en de organisaties van de gebruiker. Vindplaats: `organisatie/contactpersoon.sql`, `functions_organisatie.sql`.
-- **Pakketten** — de export van pakketten van leveranciers en die van externe pakketten van gemeenten en samenwerkingen. Vindplaats: `mv_1_pakketten_bron_refresh.sql`.
-- **Gebruik** — de export van het applicatieportfolio van gemeenten en samenwerkingen. Vindplaats: `mv_2_gebruik_refresh.sql`, `gebruik/gebruik.sql`.
-- **Koppelingen** — de export van koppelingen en de nodes van externe componenten en standaardversies. Vindplaats: `mv_4_koppelingen_refresh.sql`, `aanbod/koppeling.sql`.
-- **Compliancy** — de export van de ondersteunde standaardversies per pakketversie met testrapport. Vindplaats: `aanbod/compliancy.sql`.
+- **Organisaties** — de nodes gemeente, samenwerking (met de taxonomie van samenwerkingstypen) en leverancier, per node de laatste revisie zonder verwijderde; de deelnemers van samenwerkingen. Vindplaats: [mv_3_organisatie_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_3_organisatie_refresh.sql).
+- **Gebruikers** — de gebruikerstabel met rollen, notificatievoorkeur en de organisaties van de gebruiker. Vindplaats: [organisatie/contactpersoon.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/organisatie/contactpersoon.sql), [functions_organisatie.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/functions_organisatie.sql).
+- **Pakketten** — de export van pakketten van leveranciers en die van externe pakketten van gemeenten en samenwerkingen. Vindplaats: [mv_1_pakketten_bron_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_1_pakketten_bron_refresh.sql).
+- **Gebruik** — de export van het applicatieportfolio van gemeenten en samenwerkingen. Vindplaats: [mv_2_gebruik_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_2_gebruik_refresh.sql), [gebruik/gebruik.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/gebruik/gebruik.sql).
+- **Koppelingen** — de export van koppelingen en de nodes van externe componenten en standaardversies. Vindplaats: [mv_4_koppelingen_refresh.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/mv_4_koppelingen_refresh.sql), [aanbod/koppeling.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/aanbod/koppeling.sql).
+- **Compliancy** — de export van de ondersteunde standaardversies per pakketversie met testrapport. Vindplaats: [aanbod/compliancy.sql](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/aanbod/compliancy.sql).
 
 ### Omzettingsregels
 

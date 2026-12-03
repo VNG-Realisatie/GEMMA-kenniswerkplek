@@ -9,7 +9,7 @@ Overdracht (2026-12-03, bijlage met omzettingstabellen geschreven). Wordt bij el
 - Nog open in het model: de herkomst van de bedrijfsobjecten, het telefoonnummer van een organisatie, de beginwaarden van Prijsmodel en de bevestiging van BIV-niveau (vragen aan de product owner in [todo.md](todo.md)); Programma (wens 28). In het Archi-model nog te doen: *Standaard van referentiecomponent* en de namen in de AMEFF-export (todo, *Archi-model aanpassen*).
 - Ongewijzigd open: de overige vragen aan de product owner in [todo.md](todo.md), de steekproef uit het eerste plan, en *wat een grote view is* in [#160](bronduidingen/issues/160.md).
 
-- De [omzettingstabellen](specificaties/data-migratie-omzetting.md) voor Data-migratie zijn geschreven, met [bronduiding van de SQL-scripts](bronduidingen/documenten/datamigratie-sql.md) (GitHub-commit 5109415; de lokale kloon loopt achter). De status *historisch* van die bron is een voorstel.
+- De [omzettingstabellen](specificaties/data-migratie-omzetting.md) voor Data-migratie zijn geschreven, met [bronduiding van de SQL-scripts](bronduidingen/documenten/datamigratie-sql-2026-12-03.md) en een momentopname zonder gegevens (commit 6a69ce8). De status *historisch* van die bron is een voorstel.
 
 ## Volgende klus
 

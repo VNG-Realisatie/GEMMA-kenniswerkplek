@@ -1,0 +1,14 @@
+{
+ "titel": "SQL-scripts van de datamigratie",
+ "versie": "2026-12-03",
+ "status": "historisch",
+ "opstellers": "niet opgenomen",
+ "bron": "https://github.com/VNG-Realisatie/Softwarecatalogus-datamigratie/tree/6a69ce8acaa1e72122d219543132925a7cec2540",
+ "commit": "6a69ce8acaa1e72122d219543132925a7cec2540",
+ "ontvangen": "2026-12-03",
+ "aangeleverd_door": "markbacker (redacteur), uit de lokale kloon van de privérepository VNG-Realisatie/Softwarecatalogus-datamigratie",
+ "pve": [
+  "30"
+ ],
+ "opmerking": "Opgenomen: de map sql/ en README.md. Niet opgenomen: data/ en cleansing/ (gegevens, privacy), 'Informatiemodel en Open Register.ods' (mapping naar het uitvoerformaat van de vorige realisatie), metabase/, .vscode/ en .gitignore. Bij het opnemen verwijderd of vervangen: namen en e-mailadressen in een commentaarblok van mv_3_organisatie_refresh.sql, het testadres in functions_organisatie.sql en de tabel met de eigenaar in README.md. Verder letterlijk, met LF als regeleinde."
+}
