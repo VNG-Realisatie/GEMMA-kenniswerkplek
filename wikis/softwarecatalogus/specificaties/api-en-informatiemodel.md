@@ -129,7 +129,7 @@ Geen.
 
 - Een ontwikkelaar heeft via een veilige, publieke API toegang tot de aanbodinformatie uit de catalogus: aanbiedende organisaties, aangeboden softwarepakketten, ondersteunde standaarden en andere relevante eigenschappen ([PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - In de termen van het informatiemodel zijn dat de aanbieders, hun softwarepakketten met versies, diensten en aangeboden koppelingen, de compliancy met standaardversies, en eigenschappen als licentie, cloud dienstverleningsmodel, hostinglocatie, jurisdictie en de referentieconcepten waarvoor een softwarepakket geschikt is *(afgeleid: [#85](../bronduidingen/issues/85.md), Inzichten)*.
-- Iedereen gebruikt de API, ook zonder account: het aanbod is openbaar ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de API is publiek ([PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md)). De autorisatiematrix, die "Raadplegen aanbod API" alleen aan de functioneel beheerder geeft (§12), is voorlopig, en het PvE gaat voor ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)); zij wordt daarop bijgewerkt ([todo](../todo.md)).
+- Iedereen gebruikt de API, ook zonder account: het aanbod is openbaar ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de API is publiek ([PvE 104](../bronduidingen/documenten/pve-bijlage-1-2.md)). De autorisatiematrix van het document, die "Raadplegen aanbod API" alleen aan de functioneel beheerder gaf (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 - De API levert wat een bezoeker in de catalogus ziet, niet meer: geen organisatie of aanbod dat nog niet is beoordeeld ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) en geen gegevens van het gebruik; die horen bij de besloten API van [105](#105-het-gebruik-lezen-via-een-besloten-api) *(afgeleid: [#85](../bronduidingen/issues/85.md), Inzichten)*.
 - Een toepassing gebruikt de API zonder aanmelding of sleutel. Er is een grens aan het aantal verzoeken per afzender, die de OpenAPI-beschrijving noemt; boven de grens geeft de API een duidelijke foutmelding (HTTP 429).
 - De contactgegevens van een aanbieder en de contactpersoon bij een pakket zijn openbaar, ook in de API ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [70](organisatie.md#70-contactpersonen-per-pakket)).
@@ -138,7 +138,7 @@ Geen.
 
 **Conflicten**
 
-- **Wie de API mag gebruiken.** PvE 104 (baseline) vraagt een "publieke API"; de autorisatiematrix in het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (concept, §12) geeft "Raadplegen aanbod API" alleen aan de functioneel beheerder ([#85](../bronduidingen/issues/85.md), Conflicten). De matrix is voorlopig en het PvE gaat voor (besluit bij [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)); de criteria volgen het PvE.
+- **Wie de API mag gebruiken.** PvE 104 (baseline) vraagt een "publieke API"; de autorisatiematrix in het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (§12) geeft "Raadplegen aanbod API" alleen aan de functioneel beheerder ([#85](../bronduidingen/issues/85.md), Conflicten). Het PvE gaat voor (besluit van de redacteur, 2026-12-02); de criteria en de matrix in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) volgen het PvE.
 
 **Open vragen**
 
@@ -173,7 +173,7 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang, namens welke organisatie en met welke rechten, en hoe authenticeert een toepassing zich, nu elk account met twee factoren inlogt ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))? De matrix heeft geen regel voor de besloten API's. Later te beslissen door de redacteur ([todo](../todo.md)). Dit geldt ook voor [106](#106-aanbod-registreren-via-een-besloten-api) en [107](#107-gebruik-registreren-via-een-besloten-api): zij bepaalt ook wat een externe toepassing mag registreren.
+- **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang, namens welke organisatie en met welke rechten, en hoe authenticeert een toepassing zich, nu elk account met twee factoren inlogt ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))? De matrix in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) laat de besloten API's open. Later te beslissen door de redacteur ([todo](../todo.md)). Dit geldt ook voor [106](#106-aanbod-registreren-via-een-besloten-api) en [107](#107-gebruik-registreren-via-een-besloten-api): zij bepaalt ook wat een externe toepassing mag registreren.
 
 ### 106 Aanbod registreren via een besloten API
 

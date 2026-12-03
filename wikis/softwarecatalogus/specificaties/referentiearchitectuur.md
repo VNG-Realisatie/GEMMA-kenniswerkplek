@@ -204,7 +204,7 @@ Geen.
 
 *Wie*
 
-- Iedereen, ook zonder account, raadpleegt de GEMMA-concepten: filters, zoeken, uitleg ([75](#75-uitleg-bij-gemma-concepten)), links ([76](#76-doorverwijzen-naar-gemma-online)) en de API ([PvE 74](../bronduidingen/documenten/pve-bijlage-1-2.md): rol en organisatie "Alle"). De autorisatiematrix, die "Ontsluiten architectuur concepten" alleen aan de functioneel beheerder geeft (§12), wordt daarop bijgewerkt ([todo](../todo.md)).
+- Iedereen, ook zonder account, raadpleegt de GEMMA-concepten: filters, zoeken, uitleg ([75](#75-uitleg-bij-gemma-concepten)), links ([76](#76-doorverwijzen-naar-gemma-online)) en de API ([PvE 74](../bronduidingen/documenten/pve-bijlage-1-2.md): rol en organisatie "Alle"). De autorisatiematrix, die "Ontsluiten architectuur concepten" alleen aan de functioneel beheerder geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 
 **Conflicten**
 
@@ -329,7 +329,7 @@ Geen.
 *Wie*
 
 - De autorisatiematrix geeft bij "Plotten op views" "Ja" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de functioneel beheerder en de VNG-raadpleger ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- Ook een bezoeker, met of zonder account, plot: portfolio's, geen pakketoverzichten, want die mag hij niet inzien ([Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik)). De autorisatiematrix, die de bezoeker bij "Plotten op views" "Nee" geeft (§12), wordt daarop bijgewerkt ([todo](../todo.md)).
+- Ook een bezoeker, met of zonder account, plot: portfolio's, geen pakketoverzichten, want die mag hij niet inzien ([Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik)). De autorisatiematrix, die de bezoeker bij "Plotten op views" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 
 **Conflicten**
 

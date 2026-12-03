@@ -86,7 +86,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Het pakketoverzicht van een gemeente bevat ook het gebruik dat een samenwerking voor haar registreerde ([39](#39-een-samenwerking-registreert-voor-haar-gemeenten)) *(afgeleid: PvE 39 laat een samenwerking pakketten opvoeren "zodat deze gemeenten een volledig applicatieportfolio hebben")*.
 - De autorisatiematrix geeft bij "Filteren pakketoverzicht" de gebruik-beheerder "Ja (eigen pakketoverzicht)" en de functioneel beheerder "Ja" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 
-- Ook de gebruik-raadpleger filtert het pakketoverzicht van zijn organisatie; de autorisatiematrix, die hem bij "Filteren pakketoverzicht" "Nee" geeft (§12), wordt daarop bijgewerkt ([todo](../todo.md)).
+- Ook de gebruik-raadpleger filtert het pakketoverzicht van zijn organisatie; de autorisatiematrix, die hem bij "Filteren pakketoverzicht" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 
 **Conflicten**
 
@@ -121,10 +121,10 @@ Geen.
 - "Gebruikers met de juiste gebruiksrechten kunnen het applicatielandschap van de eigen organisatie en dat van andere gemeenten en samenwerkingen raadplegen." ([document §6.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - "Samenwerkingen en gemeenten mogen alles van elkaar zien." ([#105](../bronduidingen/issues/105.md) r5)
 - Uitzonderingen op "alles" (de interne notitie, de IBP-risicoanalyse, interne documenten): zie [37](#37-alle-informatie-over-de-eigen-applicaties); contractinformatie: zie [36](#36-contractinformatie).
-- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een organisatie van type Gemeente, Samenwerking of Koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Informatiemodel](informatiemodel.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); dat wordt herschreven naar het organisatietype ([todo](../todo.md), *Inzage naar organisatietype*). Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
+- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een organisatie van type Gemeente, Samenwerking of Koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Informatiemodel](informatiemodel.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); deze specificatie volgt het organisatietype. Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
 - Binnen zo'n organisatie bepaalt de gebruikersrol of hij het gebruik raadpleegt: in §6.2 "Raadplegen met bevoegde gebruiksrol", in de autorisatiematrix bij "Raadplegen gebruik" "Ja" voor de gebruik-beheerder en de gebruik-raadpleger ([document §6.2, §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - De functioneel beheerder raadpleegt al het gebruik: "Raadplegen gebruik" "Ja" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- Ook de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie ([PvE 32](../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), wordt daarop bijgewerkt ([todo](../todo.md)).
+- Ook de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie ([PvE 32](../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 - Een aanbieder ziet per eigen pakket, dienst en koppeling welke afnemers die gebruiken, en verder niets van hun gebruik: zie [Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren).
 - Een bezoeker, ook met een account zonder accountkoppeling, ziet het gebruik niet; bij een pakket ziet hij het aantal afnemers ([Aanbod 21](aanbod.md#21-pakketten-vergelijken)). De autorisatiematrix geeft de bezoeker bij "Raadplegen gebruik" "Nee" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Andere overheden dan gemeenten en samenwerkingen hebben geen eigen inzage: "Overige overheden kunnen via de beheerders van afnemers de gewenste informatie opvragen." ([#20](../bronduidingen/issues/20.md) r3)
@@ -315,7 +315,7 @@ Geen.
 
 *Wat andere organisaties zien*
 
-- Andere gemeenten en samenwerkingen zien alle gegevens van een gebruik ([#105](../bronduidingen/issues/105.md) r5: "Samenwerkingen en gemeenten mogen alles van elkaar zien"), behalve de interne notitie, de IBP-risicoanalyse en de interne documenten; contractinformatie volgt [36](#36-contractinformatie). De BIV-classificatie zien zij wel. Het document laat de afscherming van "detailgegevens, zoals interne notities" open (§6.2) en wordt daarop aangevuld ([todo](../todo.md)).
+- Andere gemeenten en samenwerkingen zien alle gegevens van een gebruik ([#105](../bronduidingen/issues/105.md) r5: "Samenwerkingen en gemeenten mogen alles van elkaar zien"), behalve de interne notitie, de IBP-risicoanalyse en de interne documenten; contractinformatie volgt [36](#36-contractinformatie). De BIV-classificatie zien zij wel. Het document laat de afscherming van "detailgegevens, zoals interne notities" open (§6.2).
 - "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 
 **Conflicten**
@@ -451,7 +451,7 @@ Geen.
 - Hij legt de standaardversie vast; de standaard volgt uit de versie ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#koppelingen): een standaardversie *implementeert* een koppeling).
 - De keuzelijst bevat de standaardversies waarmee beide gekoppelde pakketten compliant zijn ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)). Is die doorsnede leeg, dan meldt de catalogus dat, en kiest de gebruik-beheerder uit de standaardversies in de GEMMA. Bij een koppeling met een buitengemeentelijke voorziening bevat de keuzelijst de standaardversies van het pakket.
 - Een koppeling met een standaardversie gebruikt een standaard; een koppeling zonder standaardversie is maatwerk.
-- Wie de koppeling registreerde of er eigenaar van is, legt de standaardversie vast. Het Archi-model, dat de relatie documenteert als "Leverancier registreert op welke standaard een koppeling is gerealiseerd", wordt daarop aangepast ([todo](../todo.md)).
+- Wie de koppeling registreerde of er eigenaar van is, legt de standaardversie vast. Zo ook het Archi-model sinds de stand van 2026-12-03; daarvoor documenteerde het de relatie als "Leverancier registreert op welke standaard een koppeling is gerealiseerd".
 
 **Conflicten**
 

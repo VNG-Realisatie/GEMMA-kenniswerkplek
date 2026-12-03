@@ -3,7 +3,7 @@ id: gebruikers-en-autorisatie-2026-11-26
 type: bronduiding
 document: Gebruikers en autorisatie Softwarecatalogus
 versie: '2026-11-26'
-status: concept
+status: vervangen
 pve:
 - '78'
 - '79'
@@ -214,7 +214,7 @@ Gevolg: een regel als "een leveranciersrol verleent geen toegang" (§10) treft l
 
 ## Verantwoording
 
-Status **concept**. Het document heeft geen versienummer en noemt geen opstellers. De versie is de datum op het titelblad ("Concept • 26 november 2026"). Het werkt PvE 78–84 uit en gaat boven de issues van de functionaliteitgroep: [#60](../issues/60.md) (PvE 83, niet-goedgekeurd), [#61](../issues/61.md) (82, vervallen), [#62](../issues/62.md) (81, niet-goedgekeurd), [#63](../issues/63.md) (80, twijfel), [#64](../issues/64.md) (79, twijfel), [#65](../issues/65.md) (78, goedgekeurd), [#105](../issues/105.md) (84, goedgekeurd) en [#104](../issues/104.md) (wens 85, niet-goedgekeurd). De PvE-tekst blijft als baseline zichtbaar.
+Status **vervangen** (besluit van de redacteur, 2026-12-03): de specificatie [Toegangsbeveiliging](../../specificaties/toegangsbeveiliging.md) vervangt het document, dat niet meer wordt bijgewerkt; de matrix van §12 staat, bijgewerkt met het PvE en de besluiten, bij [Toegangsbeveiliging 79](../../specificaties/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Daarvoor status **concept**. Het document heeft geen versienummer en noemt geen opstellers. De versie is de datum op het titelblad ("Concept • 26 november 2026"). Het werkt PvE 78–84 uit en gaat boven de issues van de functionaliteitgroep: [#60](../issues/60.md) (PvE 83, niet-goedgekeurd), [#61](../issues/61.md) (82, vervallen), [#62](../issues/62.md) (81, niet-goedgekeurd), [#63](../issues/63.md) (80, twijfel), [#64](../issues/64.md) (79, twijfel), [#65](../issues/65.md) (78, goedgekeurd), [#105](../issues/105.md) (84, goedgekeurd) en [#104](../issues/104.md) (wens 85, niet-goedgekeurd). De PvE-tekst blijft als baseline zichtbaar.
 
 Wat overgenomen is:
 

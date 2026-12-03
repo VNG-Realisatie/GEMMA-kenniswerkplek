@@ -94,7 +94,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 - Een bezoeker kan pakketten zoeken en filteren op ondersteuning van verplichte en aanbevolen standaarden ([PvE 1](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Zoeken en filteren in het aanbod kan iedereen, ook zonder account ([PvE 1](../bronduidingen/documenten/pve-bijlage-1-2.md), organisatie "Gemeenten, publiek").
-- Het raadplegen van het aanbod staat open voor elke rol en voor bezoekers zonder account; de autorisatiematrix, die het aan bezoekers en gebruik-raadplegers ontzegt (§12), wordt daarop bijgewerkt ([todo](../todo.md)). Dit geldt ook voor [12](#12-zoeken-en-filteren-op-diensten) en [21](#21-pakketten-vergelijken).
+- Het raadplegen van het aanbod staat open voor elke rol en voor bezoekers zonder account; de autorisatiematrix, die het aan bezoekers en gebruik-raadplegers ontzegt (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook voor [12](#12-zoeken-en-filteren-op-diensten) en [21](#21-pakketten-vergelijken).
 - Meerdere gekozen filters en waarden werken samen als EN: een pakket voldoet aan alles wat is gekozen.
 - Pakketten van een aanbieder die niet Actief is, staan niet in zoekresultaten en overzichten van het aanbod; in het pakketoverzicht van een afnemer blijven ze staan, met de vermelding dat de aanbieder inactief is ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)).
 
@@ -731,7 +731,7 @@ Geen.
 - Een raadpleger ziet statistieken over de inhoud van de catalogus, over het aanbod en het gebruik van pakketten ([PvE 20](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Gebruik-raadplegers zien gemeente-specifieke informatie, aanbod-raadplegers niet ([PvE 20](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De autorisatiematrix geeft de aanbod-beheerder bij "Tonen statistieken gebruik" "Ja (van eigen pakketten en dienstverlening)" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- De VNG-raadpleger ziet statistieken; een bezoeker ziet landelijke aantallen zonder gemeente-specifieke informatie. De autorisatiematrix, die beide "Nee" geeft bij "Tonen statistieken gebruik" (§12), wordt daarop bijgewerkt ([todo](../todo.md)).
+- De VNG-raadpleger ziet statistieken; een bezoeker ziet landelijke aantallen zonder gemeente-specifieke informatie. De autorisatiematrix, die beide "Nee" geeft bij "Tonen statistieken gebruik" (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 
 *Statistieken voor gemeenten en samenwerkingen*
 
