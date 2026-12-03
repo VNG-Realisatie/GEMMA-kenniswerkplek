@@ -152,10 +152,10 @@ begrippen:
   attributen:
   - id: naam
     naam: Naam
-    definitie: Naam van de standaard.
+    definitie: 'Naam van de standaard of standaardversie, overgenomen uit de GEMMA. De catalogus stelt de naam van een standaardversie niet samen uit de naam van de standaard en de versie: in de GEMMA wijkt zij daar soms van af, zoals *SimplerInvoicing-UBL 1.0* bij de standaard *Peppol en SimplerInvoicing (e-Factureren)*.'
     type: tekst
     kardinaliteit: '1'
-    bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+    bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [#284](../bronduidingen/issues/284.md); besluit van de redacteur, 2026-12-03 (naam van de versie)'
     andere_termen: 'GIV: `volledigeNaam`'
   - id: omschrijving
     naam: Omschrijving

@@ -6,6 +6,12 @@ attributen:
   kardinaliteit: '1'
   bron: '[#148](../bronduidingen/issues/148.md); [#69](../bronduidingen/issues/69.md) r8; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 73; besluit van de redacteur, 2026-12-02 (roundtrippen, [Referentiearchitectuur 72](referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand)); besluit van de redacteur, 2026-12-03 (relaties)'
   andere_termen: Niet te verwarren met het ArchiMate-ID (*identifier* in AMEFF), dat Archi genereert ([#148](../bronduidingen/issues/148.md))
+- id: archimate-type
+  naam: ArchiMate-type
+  definitie: 'Het type van een element of relatie uit de GEMMA in het ingelezen ArchiMate-model, zoals ApplicationComponent (referentiecomponent), Constraint (standaard) of Association (relatie). Elk element en elke relatie uit de GEMMA heeft er een, ook een standaard; elementen zijn er met het GEMMA type op te filteren, relaties op het ArchiMate-type zelf.'
+  type: tekst
+  kardinaliteit: '1'
+  bron: '[#146](../bronduidingen/issues/146.md) r3; [#148](../bronduidingen/issues/148.md) ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); besluit van de redacteur, 2026-12-03 (alle elementen en relaties uit de GEMMA)'
 - id: onvolledig
   naam: Onvolledig
   definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object of een gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api).'

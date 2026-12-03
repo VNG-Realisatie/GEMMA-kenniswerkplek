@@ -30,6 +30,7 @@ PVE_VELD = "PvE"
 # Issues zonder PvE-nummer waarnaar een geselecteerd issue verwijst en die de redacteur als context aanwijst: nummer → reden.
 CONTEXT_ISSUES = {
     160: "performance van views; #154 (PvE 77) ging erin op (besluit van de redacteur, 2026-12-02)",
+    284: "standaard en standaardversie in de GEMMA en hun status, bij PvE 1 en 4 (besluit van de redacteur, 2026-12-03)",
 }
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]

@@ -201,7 +201,7 @@ Geen.
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [#6](../bronduidingen/issues/6.md) (goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
+| Bronnen | [#6](../bronduidingen/issues/6.md) (goedgekeurd); [#284](../bronduidingen/issues/284.md) (goedgekeurd); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
 
 **Acceptatiecriteria**
 
@@ -215,6 +215,12 @@ Geen.
 - Een testrapport is een document van het type testrapport, als link of als bestand, gekoppeld aan de ondersteuning van een standaardversie.
 - Testrapporten worden niet gecontroleerd: de aanbieder is ervoor verantwoordelijk, en de catalogus toont het rapport met de datum en de aanbieder.
 - Bezoekers zien bij een applicatie de ondersteunde standaardversies en de testrapporten ([PvE 4](../bronduidingen/documenten/pve-bijlage-1-2.md)); zoeken en filteren: zie [1](#1-zoeken-en-filteren-op-standaarden).
+- Onder verplicht en aanbevolen staat bij een applicatie alleen een ondersteunde standaardversie met de status in ontwikkeling of in gebruik ([#284](../bronduidingen/issues/284.md) r5).
+- Een ondersteunde standaardversie met een andere status staat apart, met haar status ([#284](../bronduidingen/issues/284.md) r5).
+- Die aparte groep heet *overige standaardversies*; daarin staan ook de versies van standaarden die niet aan een referentiecomponent van de applicatie hangen.
+- Telt voor de groep de status van de standaardversie, niet die van de standaard *(afgeleid: r5 noemt de status van de versie, en in de GEMMA verschillen ze, [#284](../bronduidingen/issues/284.md), Inzichten)*.
+- De aanbod-beheerder kan ook een standaardversie met de status einde ondersteuning of teruggetrokken als ondersteund opgeven.
+- Wijzigt de status van een standaardversie in een nieuwe GEMMA-release, dan blijft de opgegeven ondersteuning staan en verschuift de versie naar de groep die bij de nieuwe status hoort *(afgeleid: de groep volgt de status, [#284](../bronduidingen/issues/284.md) r5; de ondersteuning blijft, [Referentiearchitectuur 73](referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren))*.
 
 **Conflicten**
 
