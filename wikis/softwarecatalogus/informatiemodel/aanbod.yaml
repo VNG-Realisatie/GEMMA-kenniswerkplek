@@ -173,8 +173,8 @@ begrippen:
   naam: Aanbodstatus
   soort: waardenlijst
   archi: id-cca3207b126640e38a8cb5ecd5f6aa4b
-  definitie: 'Status van een softwareversie of een koppeling volgens de aanbieder, met de datum waarop zij inging (bij een softwareversie een datum per status): in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie of koppeling levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus).'
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  definitie: 'Status van een softwareversie of een koppeling volgens de aanbieder, met de datum waarop zij inging (bij een softwareversie een datum per status): in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie of koppeling levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus). Een softwarepakket is teruggetrokken als al zijn versies teruggetrokken zijn ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)).'
+  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken pakket)'
   andere_termen: 'Archi-model tot 2026-12-03: Status en datum aanbod'
   beheer: vast
 - id: overnamestatus

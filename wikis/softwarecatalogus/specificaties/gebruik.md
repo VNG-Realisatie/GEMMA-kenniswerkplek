@@ -238,6 +238,7 @@ Geen.
 - Een afgenomen dienst bij een pakket: zie [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren); een koppeling: zie [40](#40-koppelingen-registreren).
 - Bij elk pakket in een zoekresultaat, een overzicht of op de pakketpagina kan een ingelogde gebruik-beheerder met één handeling een gebruik aanmaken, zoals een besluitnemer wenste: "een applicatie/dienst direct te kunnen toevoegen aan je applicatielandschap. Bij voorkeur via een herkenbaar icoon zoals een +-teken" ([#58](../bronduidingen/issues/58.md) r3); pakket en aanbieder zijn dan ingevuld, en de gebruik-beheerder vult de gebruiksinformatie aan.
 - Een afnemer heeft één gebruik per pakket; staat het pakket al in het pakketoverzicht, dan waarschuwt de catalogus.
+- Een gebruik-beheerder kan een teruggetrokken pakket ([Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren)) toevoegen, na een waarschuwing in beeld: "Aanbieder X heeft dit pakket teruggetrokken per [datum]: hij levert en ondersteunt het niet meer. U kunt het gebruik toch registreren, bijvoorbeeld omdat uw organisatie het nog gebruikt." Bij een import staat dezelfde melding in het importverslag. Het is een waarschuwing, geen signaal: hij registreert zelf, en de aanbieder ziet de afnemers van zijn aanbod al ([Aanbod 8](aanbod.md#8-afnemers-van-een-pakket-registreren)). De catalogus legt geen gebruiksstatus op. Argumenten: een afnemer kan een teruggetrokken pakket nog gebruiken, bijvoorbeeld on-premises of tot het einde van een contract; een gebruik beschrijft wat bij de afnemer draait, niet wat de aanbieder nog levert; en zonder dit gebruik is het pakketoverzicht onvolledig, juist voor wat voor informatiebeveiliging en statistieken het meest telt.
 
 **Conflicten**
 
@@ -429,6 +430,7 @@ Geen.
 - Hij kan de koppeling afwijzen; tot dan is zij te zien en te gebruiken zoals elke koppeling.
 - Een afgewezen koppeling gaat naar de functioneel beheerder, die haar afhandelt, zoals een geweigerd pakket ([Aanbod 9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-pakketten-en-aanbieders)).
 - Registreert iemand een koppeling tussen pakketten, of tussen een pakket en een buitengemeentelijke voorziening, waartussen al een koppeling bestaat, dan toont de catalogus de bestaande koppelingen en kan hij in plaats daarvan het gebruik van een bestaande registreren.
+- Een koppeling met een teruggetrokken pakket kan hij registreren na dezelfde waarschuwing als bij een gebruik ([35](#35-pakketten-toevoegen-aan-het-pakketoverzicht)). Trekt een aanbieder een pakket terug, dan trekt de catalogus zijn eigen koppelingen met dat pakket mee terug, en blijven koppelingen van anderen staan: zie [Aanbod 2](aanbod.md#2-pakketten-registreren-en-classificeren).
 
 **Conflicten**
 
