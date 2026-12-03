@@ -35,6 +35,8 @@ XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
 MARKERING = "<!-- Gegenereerd uit informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->"
 KOLOMMEN = ("Begrip", "Soort", "Definitie, waarden en kardinaliteit", "Bron", "Andere termen")
 ATTRIBUUTKOLOMMEN = ("Attribuut", "Definitie en regels", "Type", "Kardinaliteit", "Bron", "Andere termen")
+# Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
+BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 TYPEN = {"tekst", "getal", "bedrag", "datum", "ja/nee", "URL", "e-mailadres", "telefoonnummer", "document", "waardenlijst", "open"}
 # `?` is de kant die nog niet beslist is; `open`: beide kanten.
 KARDINALITEIT = re.compile(r"^(1|open|[01?]\.\.[1*?])$")
@@ -84,6 +86,10 @@ def controleer_model(model: Model) -> list[str]:
         if b.get("id") in ids:
             fouten.append(f"{naam}: id {b['id']} komt twee keer voor")
         ids[b.get("id")] = b.get("soort")
+        if (b.get("soort") == "waardenlijst") != ("beheer" in b):
+            fouten.append(f"{naam}: veld beheer hoort precies bij een waardenlijst")
+        elif "beheer" in b and b["beheer"] not in BEHEER:
+            fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
     for b in model.begrippen():
         if "van" in b and ids.get(b["van"]) not in {"waardenlijst", "gegeven"}:
             fouten.append(f"{b['naam']}: 'van' ({b['van']}) is geen waardenlijst of gegeven")
@@ -149,7 +155,8 @@ def render(model: Model) -> str:
             continue
         regels += ["| " + " | ".join(KOLOMMEN) + " |", "|---|---|---|---|---|"]
         for b in begrippen:
-            regels.append(rij(b["naam"], b["soort"], b["definitie"], b["bron"], b.get("andere_termen", "")))
+            definitie = f"{b['definitie']} Beheer: {b['beheer']}." if b.get("beheer") else b["definitie"]
+            regels.append(rij(b["naam"], b["soort"], definitie, b["bron"], b.get("andere_termen", "")))
         regels.append("")
         for b in begrippen:
             if b.get("attributen"):

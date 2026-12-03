@@ -19,7 +19,7 @@ PAGINA = {
 }
 ORGANISATIE = {"tekst": ["Uitleg."], "begrippen": [
     {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "Een d.", "bron": "[m](../x.md)", "andere_termen": "GIV: x"},
-    {"id": "type", "naam": "Type", "soort": "waardenlijst", "archi": ["id-b"], "definitie": "d", "bron": "b"},
+    {"id": "type", "naam": "Type", "soort": "waardenlijst", "beheer": "vast", "archi": ["id-b"], "definitie": "d", "bron": "b"},
     {"id": "gemeente", "naam": "Gemeente", "soort": "waarde", "van": "type", "definitie": "d", "bron": "b"},
 ]}
 XML = """<model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -52,15 +52,20 @@ def test_render_geeft_tabel_met_lege_cel_zonder_dubbele_spatie(tmp_path):
     assert "| Gemeente | waarde | d | b | |\n" in uit
     assert "## Waardenlijsten\n\nSlot.\n" in uit and uit.endswith("\n") and not uit.endswith("\n\n")
     assert im.MARKERING in uit
+    assert "| Type | waardenlijst | d Beheer: vast. | b | |" in uit
 
 
 def test_structuurfouten(tmp_path):
     slecht = {"begrippen": [
         {"id": "a", "naam": "A", "soort": "ding", "definitie": "d", "bron": "b"},
         {"id": "a", "naam": "A2", "soort": "waarde", "van": "bestaat-niet", "definitie": "d", "bron": ""},
+        {"id": "l", "naam": "L", "soort": "waardenlijst", "definitie": "d", "bron": "b"},
+        {"id": "m", "naam": "M", "soort": "waardenlijst", "beheer": "iemand", "definitie": "d", "bron": "b"},
+        {"id": "e", "naam": "E", "soort": "entiteit", "beheer": "vast", "definitie": "d", "bron": "b"},
     ]}
     fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path, slecht))))
     assert "onbekende soort" in fouten and "twee keer" in fouten and "bron ontbreekt" in fouten and "'van'" in fouten
+    assert "L: veld beheer" in fouten and "onbekend beheer" in fouten and "E: veld beheer" in fouten
 
 
 def test_dekking_meldt_object_op_view_zonder_begrip_maar_niet_buiten_de_views(tmp_path):
@@ -89,7 +94,7 @@ def test_attributen_worden_gecontroleerd_gerenderd_en_tellen_mee_in_de_dekking(t
         {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "d", "bron": "b", "attributen": [
             {"id": "t", "naam": "Type", "groep": "G", "definitie": "d.", "regel": "r.", "type": "waardenlijst", "waardenlijst": "type", "kardinaliteit": "?..1", "bron": "b", "archi": "id-c"},
         ]},
-        {"id": "type", "naam": "Soorten", "soort": "waardenlijst", "archi": "id-b", "definitie": "d", "bron": "b"},
+        {"id": "type", "naam": "Soorten", "soort": "waardenlijst", "beheer": "GEMMA", "archi": "id-b", "definitie": "d", "bron": "b"},
     ]}
     root = wiki(tmp_path, org)
     model = im.laad(root)

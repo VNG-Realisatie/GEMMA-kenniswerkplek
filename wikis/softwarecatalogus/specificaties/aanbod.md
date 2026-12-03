@@ -223,7 +223,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 5 | "Als aanbod-beheerder wil ik per pakket de licentievorm kunnen registreren, inclusief open-source licenties, zodat gebruikers de voorwaarden kennen en daarop kunnen zoeken en filteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder registreert per pakket precies één licentie: open source of gesloten, met de naam van de licentie en een verwijzing. De licenties komen uit een lijst van de catalogus, niet uit de GEMMA, die de functioneel beheerder beheert: licentiefamilies zonder versie, met minstens de vijf meest gebruikte open source licenties en de meest voorkomende bovenaan. Gebruikers zoeken en filteren op de licentie. |
+| Omschrijving | Een aanbod-beheerder registreert per pakket precies één licentie: open source of gesloten, bij open source met de naam van de licentie, en eventueel een verwijzing. De licenties komen uit een lijst van de catalogus, niet uit de GEMMA, die de functioneel beheerder beheert: licentiefamilies zonder versie, met minstens de vijf meest gebruikte open source licenties en de meest voorkomende bovenaan. Gebruikers zoeken en filteren op de licentie. |
 | Informatiemodel | Licentie van Software ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -234,7 +234,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan per pakket de licentievorm registreren, ook een open source licentie ([PvE 5](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een licentie is open source of gesloten, met een licentienaam en een verwijzing ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
+- Een licentie is open source of gesloten, met een licentienaam en een verwijzing ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); de licentienaam is verplicht bij open source, de verwijzing is optioneel ([informatiemodel](informatiemodel.md#aanbod), besluit van de redacteur, 2026-12-03).
 - De licenties komen niet uit de GEMMA, maar uit een waardenlijst van de catalogus ([#7](../bronduidingen/issues/7.md) r3).
 - Elk pakket heeft precies één licentie; die is verplicht.
 - De lijst van open source licenties bevat minstens MIT License, GNU General Public License (GPL), Apache License, BSD Licentie (Berkeley Software Distribution) en European Union Public Licence (EUPL) ([#7](../bronduidingen/issues/7.md) r11).

@@ -109,7 +109,7 @@ Besluit (besluit van de redacteur, 2026-12-02): de migratie wordt "tot op attrib
 
 - [ ] **Plek en vorm van de bijlage.** Kiezen waar de bijlage staat (bijvoorbeeld naast de specificatie in `specificaties/`) en of zij een tabel per objecttype is. Specificatie: 30.
 - [ ] **Omzetting per gegeven.** Per node en relatie van de huidige catalogus (Bijlage 1.1, datamodel) het gegeven in het Archi-model, ook: de beschrijving van de oplossing bij *Gemma uses reference component*, wat *gemma product reference component* betekent, de velden van *supports* (compliancy en testrapport), het addendum, *extern pakket*, en wat historische gegevens zijn ("inclusief historische en actuele gegevens"). Specificatie: 30.
-- [ ] **Omzetting per waarde.** Per waardenlijst de huidige waarden en hun tegenhanger in het model: status van een pakketversie (in ontwikkeling, in test, distributie, einde ondersteuning; suggestie: in test naar in ontwikkeling, distributie naar in gebruik), gebruiksstatus, transportprotocol naar Protocol (8 waarden naar file-transfer, API, webservice; Message Queue en Database koppeling hebben geen tegenhanger), richting van een koppeling, type van een koppeling (norm, custom, unknown; suggestie: niet migreren, de standaardversie bepaalt of een koppeling maatwerk is, [Gebruik](specificaties/gebruik.md) 41) en gebruikte technologie naar cloud dienstverleningsmodel. Specificatie: 30.
+- [ ] **Omzetting per waarde.** Per waardenlijst de huidige waarden en hun tegenhanger in het model: status van een pakketversie (in ontwikkeling, in test, distributie, einde ondersteuning; suggestie: in test naar in ontwikkeling, distributie naar in gebruik), gebruiksstatus, transportprotocol naar Protocol (8 waarden naar file-transfer, API, webservice, message queue en databasekoppeling; besluit van de redacteur, 2026-12-03), richting van een koppeling, type van een koppeling (norm, custom, unknown; suggestie: niet migreren, de standaardversie bepaalt of een koppeling maatwerk is, [Gebruik](specificaties/gebruik.md) 41) en gebruikte technologie naar cloud dienstverleningsmodel. Specificatie: 30.
 - [ ] **Opvolgers van verouderde GEMMA-concepten.** Per referentiecomponent of standaard die niet meer in de GEMMA staat, de opvolger, of geen; zonder opvolger vervalt de verwijzing (besluit van de redacteur, 2026-12-02). Specificatie: 30.
 - [ ] **Samenvoegtabel.** De functioneel beheerder legt vóór de definitieve migratie vast welke namen van leveranciers en pakketten uit externe producten één organisatie of één module worden (besluit van de redacteur, 2026-12-02). Specificatie: 30.
 
@@ -118,6 +118,17 @@ Besluit (besluit van de redacteur, 2026-12-02): de migratie wordt "tot op attrib
 Uit de beslisronde van [Data-migratie](specificaties/data-migratie.md).
 
 - [ ] **Gebruikers en rollen migreren.** [Bijlage 1.1](bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) laat gebruikers en rollen meegaan, niet hoe. Met welke rollen, hoe activeert een gebruiker zijn account, en wie is het eerste beheeraccount van een gemigreerde organisatie? Suggestie: alle accounts gaan mee met hun accountkoppeling; de gebruikersrol volgt de huidige rol, of anders de organisatierol (aanbieder: aanbod-beheerder, afnemer: gebruik-beheerder); de contactpersoon wordt aanspreekpunt en beheerder ([Toegangsbeveiliging](specificaties/toegangsbeveiliging.md) 80); bij de overgang krijgt elk account een uitnodiging waarmee de gebruiker de tweede factor instelt (78), en een verlopen link stuurt de beheerder of de functioneel beheerder opnieuw. Daarna: opnemen in [Toegangsbeveiliging](specificaties/toegangsbeveiliging.md). Specificatie: 30.
+
+## Vragen aan de product owner (Informatiemodel, 2026-12-03)
+
+Uit de beslisronde van [het plan voor het informatiemodel](plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md), blok 3.
+
+- [ ] **Beginwaarden van Prijsmodel.** De prijsvorm van een dienst is verplicht ([Aanbod 16](specificaties/aanbod.md#16-diensten-bij-een-pakket)), maar geen bron noemt waarden. Suggestie: vaste prijs, per uur, abonnement, op aanvraag, kosteloos ([Informatiemodel](specificaties/informatiemodel.md#aanbod), Prijsmodel).
+- [ ] **BIV-niveau.** Het GIV legt de BIV-classificatie vast als vrije tekst; het model neemt een waardenlijst *BIV-niveau* met laag, midden en hoog, een gangbare indeling, maar door geen bron bevestigd. Klopt die indeling, of gebruiken gemeenten een andere (zoals de BBN-niveaus van de BIO)? Specificatie: [Gebruik 37](specificaties/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).
+
+## Doorgeschoven uit Informatiemodel (2026-12-03)
+
+- [ ] **IBD-wensen (overgeslagen): Privacygevoelig, Bedrijfskritisch, BBN-score.** Het GIV kent ze bij het voorzieninggebruik, de huidige catalogus niet; besluit van de redacteur (2026-12-03): ze komen bij het uitwerken van PvE 50 (de CISO classificeert de pakketten in het eigen overzicht), en dan in [Informatiemodel](specificaties/informatiemodel.md#gebruik) als attributen van Gebruik.
 
 ## Later te beslissen (API en informatiemodel, 2026-12-02)
 

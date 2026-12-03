@@ -26,11 +26,11 @@ begrippen:
   - id: samenwerkingtype
     naam: Samenwerkingtype
     definitie: Soort samenwerking.
-    regel: Alleen bij organisatietype Samenwerking.
+    regel: Precies één bij organisatietype Samenwerking.
     type: waardenlijst
     waardenlijst: samenwerkingtype
-    kardinaliteit: ?..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    kardinaliteit: 0..1
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: registratiestatus
     naam: Registratiestatus
     definitie: Status van de deelname aan de catalogus.
@@ -102,18 +102,19 @@ begrippen:
   - id: cbs-nummer
     naam: CBS-nummer
     definitie: Het nummer van de gemeente bij het CBS; een bewuste uitzondering op "geen KvK-nummer of ander extern nummer".
-    regel: Alleen bij organisatietype Gemeente.
+    regel: Precies één bij organisatietype Gemeente.
     type: tekst
-    kardinaliteit: ?..1
-    bron: '[Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md); besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren))'
+    kardinaliteit: 0..1
+    bron: '[Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md); besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     andere_termen: 'GIV: `kvk-nummer` vervalt (bewuste afwijking)'
 - id: organisatietype
   naam: Organisatietype
   soort: waardenlijst
   archi: id-c5af756b36a34135a23a9dc7620e2faa
-  definitie: 'Wat een organisatie is; precies één per organisatie: Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie. Bepaalt de inzage: Gemeente, Samenwerking en Koepelorganisatie hebben toegang tot gemeentegegevens, Leverancier en Community niet, behalve de namen van de afnemers van hun eigen aanbod. De rechtsvorm ([Begrippen](begrippen.md)) is een toelichting bij de keuze, geen gegeven.'
+  definitie: 'Wat een organisatie is; precies één per organisatie: Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie. Bepaalt de inzage; welke: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). De rechtsvorm ([Begrippen](begrippen.md)) is een toelichting bij de keuze, geen gegeven.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatietype; [document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2 (één type); besluiten van de redacteur, 2026-12-01 (inzage, rechtsvorm) en 2026-12-02 (Koepelorganisatie)'
   andere_termen: 'GIV: Organisatietype, codelijst zonder waarden. Document (vervangen): ook *Vereniging of stichting*. PvE: kolom Organisatie (Leverancier, Gemeente, Samenwerkingsverband, VNGR)'
+  beheer: vast
 - id: gemeente
   naam: Gemeente
   soort: waarde
@@ -145,15 +146,16 @@ begrippen:
   naam: Koepelorganisatie
   soort: waarde
   van: organisatietype
-  definitie: 'Organisatie die de gemeenten als geheel vertegenwoordigt, zoals VNG (juridisch een vereniging). VNG staat als koepelorganisatie in de catalogus: zij is opdrachtgever van de catalogus, en haar werkorganisatie VNG Realisatie voert het functioneel beheer. Heeft de inzage van een gemeente; kan aanbieder zijn, nooit afnemer. Alleen in een accountkoppeling met een koepelorganisatie bestaan de gebruikersrollen functioneel beheerder en VNG-raadpleger.'
+  definitie: 'Organisatie die de gemeenten als geheel vertegenwoordigt, zoals VNG (juridisch een vereniging). VNG staat als koepelorganisatie in de catalogus: zij is opdrachtgever van de catalogus, en haar werkorganisatie VNG Realisatie voert het functioneel beheer. Kan aanbieder zijn, nooit afnemer; de inzage: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Alleen in een accountkoppeling met een koepelorganisatie bestaan de gebruikersrollen functioneel beheerder en VNG-raadpleger.'
   bron: besluit van de redacteur, 2026-12-02
   andere_termen: 'Document (vervangen): VNG als *Vereniging of stichting*. PvE: organisatie VNGR'
 - id: samenwerkingtype
   naam: Samenwerkingtype
   soort: waardenlijst
   archi: id-3636bf7f0d7548e39787e207017c104c
-  definitie: 'Alleen bij een Samenwerking: belastingsamenwerking, ICT-samenwerking (zoals Dimpact), omgevingsdienst; de lijst is niet af (zie [Waardenlijsten](#waardenlijsten)).'
+  definitie: 'Alleen bij een Samenwerking: belastingsamenwerking, ICT-samenwerking (zoals Dimpact), omgevingsdienst; een beginlijst, die de functioneel beheerder aanvult.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
+  beheer: functioneel beheerder
 - id: sector
   naam: Sector
   soort: entiteit
@@ -168,12 +170,7 @@ begrippen:
     kardinaliteit: '1'
     bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
     andere_termen: 'GIV: `volledigeNaam`'
-  - id: omschrijving
-    naam: Omschrijving
-    definitie: 'Alleen in het GIV (daar verplicht). Open: overnemen?'
-    type: tekst
-    kardinaliteit: open
-    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+  andere_termen: 'GIV: ook `omschrijving`, niet overgenomen: geen eis gebruikt haar (besluit van de redacteur, 2026-12-03)'
 - id: organisatierol
   naam: Organisatierol
   soort: specialisatie
@@ -203,7 +200,7 @@ begrippen:
 - id: geregistreerd-door
   naam: Geregistreerd door
   soort: relatie
-  definitie: De organisatie die software, een dienst of een koppeling registreerde; staat los van wie er eigenaar van is. Ook bij een aanbieder die een afnemer registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); zo'n aanbieder is alleen zichtbaar voor afnemers.
+  definitie: 'De organisatie die software, een dienst of een koppeling registreerde; staat los van wie er eigenaar van is. Ook bij een aanbieder die een afnemer registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); wie zo''n aanbieder ziet: [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*; besluit van de redacteur, 2026-12-01 ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   andere_termen: '#143: plaatsvervangend registreren'
 - id: registratiestatus
@@ -212,6 +209,7 @@ begrippen:
   definitie: 'Status van de deelname van een organisatie aan de catalogus, niet van haar bestaan: Ter beoordeling, Actief, Inactief. Een registratie die niet is ingestuurd, wordt niet bewaard.'
   bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §8; besluiten van de redacteur, 2026-12-02 (alleen organisaties; geen Concept)'
   andere_termen: 'Archi-model: ontbreekt. Document (vervangen): ook Concept, een registratie die nog niet is ingediend'
+  beheer: vast
 - id: ter-beoordeling
   naam: Ter beoordeling
   soort: waarde

@@ -40,6 +40,26 @@ Voorstel voor de velden (in blok 1 voor te leggen):
 
 Daarna: de stand vaststellen ([todo](../todo.md), *Stand vaststellen bij de gunning*) en de bijlage met omzettingstabellen voor Data-migratie ([todo](../todo.md)). Na elk blok wordt `handoff.md` bijgewerkt.
 
+## Blok 3: beslisronde (2026-12-03)
+
+Besluiten van de redacteur (2026-12-03), verwerkt in `informatiemodel/*.yaml`, de specificaties en `todo.md`:
+
+- Gegeven of gedrag: Laatste inlog, Laatste activiteit, Bronsysteem en Onvolledig zijn afgeleide gegevens; Logging van rechten is gedrag en staat alleen in [Toegangsbeveiliging 78](../specificaties/toegangsbeveiliging.md#78-collegas-toegang-geven).
+- Zichtbaarheid per rol of organisatietype staat in de eisen; het model verwijst ernaar (IBP-risicoanalyse, Interne notitie, Overeenkomst, Account, Gebruikersrol, Organisatietype, Koepelorganisatie, Geregistreerd door).
+- Attributen die alleen het GIV kent, neemt het model over als een eis of de werking ze nodig heeft, anders niet, als bewuste afwijking (bij *Andere termen*). Overgenomen: Naam van Dienst en van Overeenkomst, Omschrijving en Externe URL van Standaard. Privacygevoelig, Bedrijfskritisch en BBN-score komen bij de IBD-wensen.
+- De kardinaliteiten zijn beslist, behalve het telefoonnummer van een organisatie (vraag aan de product owner).
+- Waardenlijsten: het model geeft de beginlijst, zonder *overig* toe te voegen; Prijsmodel en BIV-niveau zijn vragen aan de product owner.
+- Elke waardenlijst heeft een beheer: vast, functioneel beheerder of GEMMA (veld `beheer`).
+- Contactpersoon heeft geen eigen gegevens; Einddatum ondersteuning is een eigen attribuut; Programma blijft open tot wens 28.
+
+**Softwareversie.** Bewuste afwijking van het GIV: in het GIV staat de voorzieningversie centraal en is een gebruik van precies één versie; in het model staat software centraal, heeft software in het aanbod minstens één versie (de actuele versie als zij geen eigen versies heeft), en heeft een gebruik nul of meer versies. Attributen: Versienaam (GIV; versienummer vervalt), één Omschrijving (GIV versieomschrijving en releasenotes), een datum per aanbodstatus (GIV productiedatum en einddatum ondersteuning daarin); de datum van de huidige status vervalt bij Softwareversie. Gebaseerd op wat de huidige catalogus levert (export in `VNG-Realisatie/Softwarecatalogus-datamigratie`, `sql/aanbod/moduleversie.sql`, telling 2026-12-03):
+
+- 11.282 versies bij 6.083 pakketten; 4.874 pakketten hebben één versie. Versieaanduidingen zijn vaak geen nummer: *onbekend* 3.535 (uit externe pakketten), *cloud* 443.
+- Een beschrijving per versie bij 1.955 versies (het GIV kent versieomschrijving en releasenotes; de mapping van de vorige realisatie zette haar in releasenotes).
+- Een datum per status: in ontwikkeling 3.143, in test 3.079, in gebruik (start distributie; GIV: productiedatum) 3.600, einde ondersteuning 0; 3.061 versies hebben alle drie. Het model kent één datum, die van de huidige aanbodstatus.
+- Versienaam (GIV) heeft geen tegenhanger.
+- Gebruik: 33.750 gebruiken met een versie, 27.762 zonder; bij 7.273 van 25.030 combinaties van afnemer en pakket gebruikt de afnemer meer versies.
+
 ## Verificatie
 
 - `tools/informatiemodel.py` meldt geen verschil tussen het Archi-model en de YAML; de tests zijn groen.

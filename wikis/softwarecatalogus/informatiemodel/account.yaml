@@ -3,7 +3,7 @@ begrippen:
   naam: Account
   soort: entiteit
   archi: id-69bbb559622b4095a33936cc66b047f6
-  definitie: Digitale identiteit van een persoon die de catalogus gebruikt; is via nul of meer accountkoppelingen met organisaties verbonden. Zonder koppeling heeft een account de toegang van een bezoeker (PvE 81).
+  definitie: 'Digitale identiteit van een persoon die de catalogus gebruikt; is via nul of meer accountkoppelingen met organisaties verbonden. Wat een account zonder accountkoppeling mag: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
   bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
   andere_termen: 'PvE: gebruikersaccount'
   attributen:
@@ -39,26 +39,21 @@ begrippen:
     naam: Telefoonnummer
     definitie: Telefoonnummer van de persoon.
     type: telefoonnummer
-    kardinaliteit: ?..1
-    bron: '[#65](../bronduidingen/issues/65.md) r6'
+    kardinaliteit: 0..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6; besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: functie
     naam: Functie
     definitie: Functie van de persoon.
     type: tekst
-    kardinaliteit: ?..1
-    bron: '[#65](../bronduidingen/issues/65.md) r6'
+    kardinaliteit: 0..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6; besluit van de redacteur, 2026-12-03 (kardinaliteit)'
   - id: laatste-inlog
     naam: Laatste inlog
-    definitie: 'Moment van de laatste inlog. Open: gegeven of gedrag van de software.'
+    definitie: 'Moment van de laatste inlog; wie het ziet: [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).'
     afgeleid: uit het inloggen.
     type: datum
     kardinaliteit: 0..1
-    bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
-- id: logging-van-rechten
-  naam: Logging van rechten
-  soort: gegeven
-  definitie: 'Legt de gebeurtenissen van §8 van het document vast; de functioneel beheerder ziet alle logging, een beheerder die van de eigen organisatie. Open: gegeven of gedrag van de software (PvE 90).'
-  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §8; besluit van de redacteur, 2026-12-02'
+    bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)); besluit van de redacteur, 2026-12-03 (gegeven)'
 - id: accountkoppeling
   naam: Accountkoppeling
   soort: entiteit
@@ -77,23 +72,24 @@ begrippen:
     andere_termen: 'GIV: `roltype`'
   - id: laatste-activiteit
     naam: Laatste activiteit
-    definitie: 'Laatste activiteit van het account voor deze organisatie. Open: gegeven of gedrag van de software.'
+    definitie: 'Laatste activiteit van het account voor deze organisatie; wie het ziet: [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).'
     afgeleid: uit het gebruik van de catalogus.
     type: datum
     kardinaliteit: 0..1
-    bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
+    bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)); besluit van de redacteur, 2026-12-03 (gegeven)'
 - id: gebruikersrol
   naam: Gebruikersrol
   soort: waardenlijst
   archi: id-1d834a1587dd498399d3c3bf94289616
-  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie, en alleen een functioneel beheerder kent ze toe). Bezoeker is geen gebruikersrol: het is de toegang zonder rol, zonder account of met een account zonder accountkoppeling. CISO en IBD-beheerder komen bij de IBD-wensen.'
+  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie; wie ze toekent: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Bezoeker is geen gebruikersrol: het is de toegang zonder rol, zonder account of met een account zonder accountkoppeling. CISO en IBD-beheerder komen bij de IBD-wensen.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
   andere_termen: 'GIV: Roltypelijst (administrator, beheerder, raadpleger). Document (vervangen): zes rollen, met bezoeker. PvE: ook aanbod-raadpleger (de bezoeker), CISO en IBD-beheerder'
+  beheer: vast
 - id: contactpersoon
   naam: Contactpersoon
   soort: entiteit
   archi: id-97b24d81b8334c3097e9895b13684958
-  definitie: 'Persoon die vragen beantwoordt over software, een dienst of een gebruik; hoort bij een account. Open: heeft een contactpersoon eigen gegevens naast die van het account?'
+  definitie: 'Persoon die vragen beantwoordt over software, een dienst of een gebruik; hoort bij een account en heeft geen eigen gegevens: naam, e-mailadres, telefoonnummer en functie komen van het account (besluit van de redacteur, 2026-12-03).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
   andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
   attributen:

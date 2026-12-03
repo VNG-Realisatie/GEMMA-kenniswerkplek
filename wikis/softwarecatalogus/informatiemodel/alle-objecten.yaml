@@ -8,8 +8,8 @@ attributen:
   andere_termen: Niet te verwarren met het ArchiMate-ID (*identifier* in AMEFF), dat Archi genereert ([#148](../bronduidingen/issues/148.md))
 - id: onvolledig
   naam: Onvolledig
-  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt: een gemigreerd object, of een gebruik dat via de API binnenkwam; de beheerder vult het aan bij de eerstvolgende wijziging. Open: gegeven of gedrag van de software.'
+  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object of een gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api).'
   afgeleid: uit de ontbrekende verplichte gegevens.
   type: ja/nee
   kardinaliteit: '1'
-  bron: besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api))
+  bron: besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api)); besluit van de redacteur, 2026-12-03 (gegeven)
