@@ -28,7 +28,7 @@ Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld n
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) legt alleen de logging van rechten vast (§8), die deel is van de audit-logging ([90](#90-logging-van-activiteiten)). Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) heeft van de niet-functionele eisen alleen 86 en 93. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent Digitoegankelijk met EN 301 549 (WCAG 2.1), DKIM, SPF, STARTTLS en DANE, en IPv6 en IPv4, niet DMARC. Vijf issues zijn goedgekeurd en vullen aan: [#87](../bronduidingen/issues/87.md) (102), [#92](../bronduidingen/issues/92.md) (97), [#97](../bronduidingen/issues/97.md) (92), [#99](../bronduidingen/issues/99.md) (90) en [#100](../bronduidingen/issues/100.md) (89). Waar het PvE niet objectief toetsbaar is, besliste de redacteur per eis of er criteria bij komen (2026-12-03); de open source eis vervalt, omdat de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is (besluit van de redacteur, 2026-12-03).
 
@@ -55,7 +55,7 @@ Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../
 | [102](#102-informeren-bij-een-fout) | Informeren bij een fout | — | Eis | aanvullend | voorgesteld |
 | [103](#103-eerst-volledig-testen) | Eerst volledig testen | Testen | Eis | aanvullend | voorgesteld |
 
-Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Betrouwbaarheid
 

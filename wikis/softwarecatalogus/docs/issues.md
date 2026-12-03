@@ -1,16 +1,10 @@
----
-id: issues
-type: achtergrond
-bijgewerkt: 2026-12-03
----
-
 # Issues als achtergrond
 
 Deze pagina gaat over **GitHub-issues** uit het vorige traject (`VNG-Realisatie/Softwarecatalogus`, project 17 *Realisatie softwarecatalogus*), niet over requirements. Ze maakt geen deel uit van de specificaties: wat hier staat, is geen eis en geen acceptatiecriterium. De specificaties staan in `specificaties/`: [Organisatie](../specificaties/organisatie.md), [Aanbod](../specificaties/aanbod.md), [Gebruik](../specificaties/gebruik.md), [Referentiearchitectuur](../specificaties/referentiearchitectuur.md), [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](../specificaties/beheren-content-en-configuratie.md), [Data-migratie](../specificaties/data-migratie.md), [API en informatiemodel](../specificaties/api-en-informatiemodel.md) en [Niet-functionele eisen](../specificaties/niet-functioneel.md).
 
 ## Hoe issues worden gebruikt
 
-Issues hebben de status **historisch**: ze vullen een specificatie aan waar het document en het Archi-model zwijgen, maar gaan daar nooit boven. Hoe ze worden geselecteerd en gelezen, en wat elke categorie met de inhoud doet, staat in [Bronnen](../bronnen.md#issues-lezen-en-filteren). Elk geselecteerd issue heeft een bronduiding in `bronduidingen/issues/<nr>.md`, met de citaten en de onderbouwing. Een punt van deze pagina wordt pas een specificatie als de redacteur het vaststelt, of als een document of het Archi-model het overneemt.
+Issues hebben de status **historisch**: ze vullen een specificatie aan waar het document en het Archi-model zwijgen, maar gaan daar nooit boven. Hoe ze worden geselecteerd en gelezen, en wat elke categorie met de inhoud doet, staat in [Bronnen](bronnen.md#issues-lezen-en-filteren). Elk geselecteerd issue heeft een bronduiding in `bronduidingen/issues/<nr>.md`, met de citaten en de onderbouwing. Een punt van deze pagina wordt pas een specificatie als de redacteur het vaststelt, of als een document of het Archi-model het overneemt.
 
 ## Organisatie (PvE 63–71)
 

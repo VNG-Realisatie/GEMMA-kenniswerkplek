@@ -13,12 +13,11 @@ Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al i
 
 | Onderwerp | Bestand |
 |---|---|
-| Bronnen: status, voorrang, issues lezen, verwijzen (ook voor collega's) | [bronnen.md](bronnen.md) |
-| Opslag van bronnen | [docs/bronnen.md](docs/bronnen.md) |
-| Issues beoordelen | [docs/issues-beoordelen.md](docs/issues-beoordelen.md) |
-| Bronduiding | [docs/bronduiding.md](docs/bronduiding.md) |
-| Specificaties | [docs/specificaties.md](docs/specificaties.md) |
-| Informatiemodel: bron is `informatiemodel/*.yaml`, de pagina is gegenereerd | [docs/specificaties.md](docs/specificaties.md#informatiemodel) |
+| Bronnen: status, voorrang, issues lezen, verwijzen (ook voor collega's), opslag | [docs/bronnen.md](docs/bronnen.md) |
+| Issues beoordelen | [werkwijze/regels/issues-beoordelen.md](werkwijze/regels/issues-beoordelen.md) |
+| Bronduiding | [werkwijze/regels/bronduiding.md](werkwijze/regels/bronduiding.md) |
+| Specificaties | [werkwijze/regels/specificaties.md](werkwijze/regels/specificaties.md) |
+| Informatiemodel: bron is `werkwijze/informatiemodel/*.yaml`, de pagina is gegenereerd | [werkwijze/regels/specificaties.md](werkwijze/regels/specificaties.md#informatiemodel) |
 
 Lees het bestand dat bij je taak hoort voordat je begint.
 

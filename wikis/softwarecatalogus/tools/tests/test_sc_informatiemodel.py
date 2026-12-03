@@ -33,9 +33,9 @@ XML = """<model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 
 
 def wiki(tmp_path, organisatie=ORGANISATIE):
-    (tmp_path / "informatiemodel").mkdir()
-    (tmp_path / "informatiemodel" / "pagina.yaml").write_text(yaml.safe_dump(PAGINA))
-    (tmp_path / "informatiemodel" / "organisatie.yaml").write_text(yaml.safe_dump(organisatie))
+    (tmp_path / "werkwijze" / "informatiemodel").mkdir(parents=True)
+    (tmp_path / "werkwijze" / "informatiemodel" / "pagina.yaml").write_text(yaml.safe_dump(PAGINA))
+    (tmp_path / "werkwijze" / "informatiemodel" / "organisatie.yaml").write_text(yaml.safe_dump(organisatie))
     m = tmp_path / "bronnen" / "modellen" / "softwarecatalogus-archi-2026-01-01"
     m.mkdir(parents=True)
     namen = {"id-a": "Organisatie", "id-b": "Type", "id-c": "Sector", "id-d": "Buiten view"}

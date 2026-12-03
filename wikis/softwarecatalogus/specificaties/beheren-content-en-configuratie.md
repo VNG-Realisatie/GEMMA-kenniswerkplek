@@ -24,7 +24,7 @@ High-level swimlane (BPMN) van het inrichten en gebruiken van content en configu
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Geen uitwerkingsdocument gaat over content en configuratie. De autorisatiematrix in het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (§12; voorlopig, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) geeft *Beheren configuratie* en *Beheren content* alleen aan de functioneel beheerder. Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) kent voor dit functiegebied geen objecten, alleen de applicatieservices *Beheren content*, *Beheren configuratie*, *Startpagina doelgroep* en *Zoeken configureren* en het dashboard van de gebruik-beheerder. Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) kent geen begrippen voor content of configuratie. De issues herhalen het PvE, geven voorbeelden of gaan over de realisatie van toen; geen ervan is goedgekeurd. Content en configuratie zijn geen onderdeel van het informatiemodel: de rij *Informatiemodel* van een eis noemt wat het Archi-model erover zegt.
 
@@ -39,7 +39,7 @@ Geen uitwerkingsdocument gaat over content en configuratie. De autorisatiematrix
 | [26](#26-beginschermen-per-rol) | Beginschermen per rol | Startpagina doelgroep | Wens | gewijzigd | voorgesteld |
 | [27](#27-zoeken-instellen) | Zoeken instellen | Zoeken configureren | Wens | aanvullend | voorgesteld |
 
-Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Beheren content en configuratie
 

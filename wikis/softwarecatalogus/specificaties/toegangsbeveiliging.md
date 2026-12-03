@@ -26,7 +26,7 @@ High-level swimlane (BPMN) van het proces rond accounts en rechten: wie welke st
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) werkte eisen 78–84 uit; deze specificatie vervangt het (besluit van de redacteur, 2026-12-03), en waar het afwijkt, geldt deze pagina. Het document beschrijft één persoonlijk account met per organisatie een *accountkoppeling* (in het document: organisatiekoppeling) met eigen gebruikersrollen, één *actieve organisatie*, decentraal gebruikersbeheer met VNG als poortwachter voor het eerste beheeraccount, intrekken en logging; het scheidt bevestigde afspraken van voorstellen en open besluiten, en neemt de autorisatiematrix over als basis voor de rechten per rol (§12); de bijgewerkte matrix staat bij [79](#79-gebruikersrollen-en-rechten). Het was de basis van 78–84, die daarom de status *voorgesteld* hebben; een voorstel of open besluit van het document staat bij *Open vragen*. Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) levert: een Account *heeft* accountkoppelingen, die elk *behoren tot* een Organisatie en gebruikersrollen hebben, en *heeft* een Contactpersoon; zo legt ook het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) de rol bij de koppeling tussen account en organisatie, zoals het document.
 
@@ -43,7 +43,7 @@ Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-
 | [84](#84-afscherming-voor-aanbieders) | Afscherming voor aanbieders | Beheren gebruikers en rollen | Eis | gewijzigd | voorgesteld |
 | [85](#85-voordoen-als-een-ander-account) | Voordoen als een ander account | Impersonatie | Wens | aanvullend | voorgesteld |
 
-Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Toegangsbeveiliging
 

@@ -27,7 +27,7 @@ High-level swimlane (BPMN) van het proces rond een organisatie: wie welke stap u
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Het [document Registratie van organisaties 0.1](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) was de basis van het proces en de criteria; deze specificatie vervangt het (besluit van de redacteur, 2026-12-03). Het document wordt niet meer bijgewerkt: een criterium dat het citeert, houdt het als herkomst, en waar het afwijkt, geldt deze pagina, die het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) volgt. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) kent alleen de actoren Aanbieder en Afnemer, zonder definitie, en bepaalt hier niets.
 
@@ -45,7 +45,7 @@ Het [document Registratie van organisaties 0.1](../bronduidingen/documenten/regi
 | [70](#70-contactpersonen-per-applicatie) | Contactpersonen per applicatie | Registreren extra organisatieinformatie | bestaand | baseline |
 | [71](#71-aanvullende-informatie-over-de-organisatie) | Aanvullende informatie over de organisatie | Registreren extra organisatieinformatie | gewijzigd | voorgesteld |
 
-Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Beheren organisaties
 

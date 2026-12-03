@@ -50,7 +50,7 @@ Geen.
 def _wiki(tmp_path: Path, **extra) -> Path:
     w = tmp_path
     for d in ("bronnen/github/2026-11-26/pve", "bronnen/documenten/doc-1", "bronnen/modellen/m", "bronduidingen/issues",
-              "bronduidingen/documenten", "bronduidingen/modellen", "specificaties/platen", "achtergrond", "plannen"):
+              "bronduidingen/documenten", "bronduidingen/modellen", "specificaties/platen", "docs", "plannen"):
         (w / d).mkdir(parents=True)
     (w / "bronnen/github/2026-11-26/pve/pve.md").write_text(PVE)
     issues = [{"number": 3, "project": {"PvE": 1.0}, "parent": None}, {"number": 4, "project": {"PvE": 1.0}, "parent": None},
@@ -64,7 +64,7 @@ def _wiki(tmp_path: Path, **extra) -> Path:
     (w / "specificaties/x.md").write_text(SPEC)
     (w / "specificaties/platen/x-proces.svg").write_text("<svg/>")
     (w / "specificaties/begrippen.md").write_text("# B\n")
-    (w / "achtergrond/issues.md").write_text("# Issues\n")
+    (w / "docs/issues.md").write_text("# Issues\n")
     return w
 
 
@@ -139,7 +139,7 @@ def test_goedgekeurd_issue_moet_in_specificatie_of_achtergrond(tmp_path):
     w = _wiki(tmp_path)
     (w / "specificaties/x.md").write_text(SPEC.replace("[#3](../bronduidingen/issues/3.md)", "[m](../bronduidingen/modellen/m.md)"))
     assert any("goedgekeurd issue #3" in f for f in _run(w).fouten)
-    (w / "achtergrond/issues.md").write_text("# Issues\n\nZie [#3](../bronduidingen/issues/3.md).\n")
+    (w / "docs/issues.md").write_text("# Issues\n\nZie [#3](../bronduidingen/issues/3.md).\n")
     res = _run(w)
     assert not any("issue #3" in f for f in res.fouten)
     assert any("#3" in m for m in res.meldingen)
@@ -162,7 +162,7 @@ def test_criteria_zonder_verwijzing_worden_geteld(tmp_path):
 
 def test_kapotte_links_en_ankers(tmp_path):
     w = _wiki(tmp_path)
-    (w / "achtergrond/issues.md").write_text(
+    (w / "docs/issues.md").write_text(
         "# Issues\n\n## Een kop – met streep\n\n[a](../bronduidingen/issues/99.md) [b](#een-kop--met-streep) [c](#niet) "
         "[d](../specificaties/x.md#1-titel) [e](../specificaties/x.md#9-weg) [f](https://x.nl/a.md) `[g](weg.md)`\n"
         "```\n[h](weg.md)\n```\n")

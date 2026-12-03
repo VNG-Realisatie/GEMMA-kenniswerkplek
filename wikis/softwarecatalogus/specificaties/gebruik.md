@@ -34,7 +34,7 @@ High-level swimlane (BPMN) van het proces rond het gebruik: wie welke stap uitvo
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) levert een gebruik *van* een applicatie, dienst of koppeling, met de versie als optie, een gebruiksstatus met datum, de referentieconcepten waarvoor het *gebruikt* wordt, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; en *registreert voor deelnemer* voor een samenwerking. Dat gebruik en koppelingen over een applicatie gaan en niet over een versie, is een *bewuste afwijking van het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)*, met PvE 40 als reden. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) levert de referentiecomponenten, standaarden en buitengemeentelijke voorzieningen. Geen uitwerkingsdocument gaat over het gebruik zelf; het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wie het gebruik van anderen ziet (§6) en wie wat mag (autorisatiematrix, §12).
 
@@ -59,7 +59,7 @@ Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.
 | [45](#45-koppelingendiagram) | Koppelingendiagram | Tonen koppelingendiagram | Wens | aanvullend | voorgesteld |
 | [46](#46-applicaties-beoordelen) | Applicaties beoordelen | Review-score pakketten | Wens | bestaand | baseline |
 
-Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Gebruik
 

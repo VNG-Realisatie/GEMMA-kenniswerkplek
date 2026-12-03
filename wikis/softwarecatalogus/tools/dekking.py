@@ -5,7 +5,7 @@ Controles (fout = exitcode 1):
      overgeslagen functionaliteitgroep (plan: IBD wensen, Management informatie).
   2. Elk document en elk model in `bronnen/` heeft een bronduiding.
   3. Elke specificatie heeft per eis een status; elke eis van het PvE staat in een specificatie of is overgeslagen.
-  4. Elk goedgekeurd issue (en elk vervallen issue) staat in een specificatie, of in `achtergrond/issues.md`.
+  4. Elk goedgekeurd issue (en elk vervallen issue) staat in een specificatie, of in `docs/issues.md`.
   5. Elke specificatie heeft een bronlink; elke eis heeft acceptatiecriteria.
   6. Alle relatieve links (en ankers) in de wiki wijzen naar iets dat bestaat.
 
@@ -40,7 +40,7 @@ OVERGESLAGEN_ISSUES = set(range(49, 63))
 ZONDER_SWIMLANE = {"niet-functioneel"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen.
-GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting"}
+GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting", "procesoverzicht"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 KOP_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 EIS_KOP_RE = re.compile(r"^###\s+(\S+)\s+(.+?)\s*$")
@@ -316,7 +316,7 @@ def controleer_pve_dekking(wiki: Path, datum: str, in_spec: set[str], res: Resul
 def controleer_goedgekeurd(wiki: Path, koppen: dict[int, dict], genoemd: dict[str, set[int]], res: Resultaat) -> None:
     """Controle 4: elk goedgekeurd of vervallen issue staat in een specificatie, of anders in de achtergrond."""
     in_spec = set().union(*genoemd.values()) if genoemd else set()
-    achtergrond = (wiki / "achtergrond/issues.md").read_text("utf-8")
+    achtergrond = (wiki / "docs/issues.md").read_text("utf-8")
     in_achtergrond = {int(n) for n in re.findall(r"#(\d+)|issues/(\d+)\.md", achtergrond) for n in n if n}
     alleen_achtergrond = []
     for nummer, kop in sorted(koppen.items()):
@@ -325,9 +325,9 @@ def controleer_goedgekeurd(wiki: Path, koppen: dict[int, dict], genoemd: dict[st
         if nummer in in_achtergrond:
             alleen_achtergrond.append(nummer)
         else:
-            res.fout(f"{kop['categorie']} issue #{nummer} staat in geen specificatie en niet in achtergrond/issues.md")
+            res.fout(f"{kop['categorie']} issue #{nummer} staat in geen specificatie en niet in docs/issues.md")
     if alleen_achtergrond:
-        res.melding("goedgekeurd of vervallen, wel in achtergrond/issues.md maar niet in een specificatie (een issue "
+        res.melding("goedgekeurd of vervallen, wel in docs/issues.md maar niet in een specificatie (een issue "
                     f"dat ongelijk krijgt, wordt daar niet genoemd): {', '.join('#' + str(n) for n in alleen_achtergrond)}")
     res.cijfers["goedgekeurd of vervallen in een specificatie"] = sum(
         1 for n, k in koppen.items() if k.get("categorie") in ("goedgekeurd", "vervallen") and n in in_spec)
@@ -336,7 +336,7 @@ def controleer_goedgekeurd(wiki: Path, koppen: dict[int, dict], genoemd: dict[st
 
 def controleer_links(wiki: Path, res: Resultaat) -> None:
     """Controle 6: relatieve links en ankers. Externe links, `mailto:` en werkkopieën van externe sites blijven buiten."""
-    paden = [p for sub in ("specificaties", "achtergrond", "bronduidingen", "plannen") for p in (wiki / sub).rglob("*.md")]
+    paden = [p for sub in ("specificaties", "docs", "bronduidingen", "plannen") for p in (wiki / sub).rglob("*.md")]
     paden += [wiki / n for n in ("AGENTS.md", "handoff.md", "todo.md") if (wiki / n).is_file()]
     cache: dict[Path, set[str]] = {}
     n_links = 0

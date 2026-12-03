@@ -40,7 +40,7 @@ High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoe
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) levert applicaties en hun versies, licentie, cloud dienstverleningsmodel, hostinglocatie en jurisdictie, diensten met een diensttype, compliancy met een standaardversie, en *geregistreerd door* naast *is eigenaar van*. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) bepaalt welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard bij een referentiecomponent verplicht of aanbevolen is. Geen uitwerkingsdocument gaat over het aanbod zelf; het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wat aanbieders van hun afnemers zien (§6) en wie wat mag (autorisatiematrix, §12).
 
@@ -71,7 +71,7 @@ Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.
 | [20](#20-statistieken) | Statistieken | Tonen statistieken | Wens | aanvullend | voorgesteld |
 | [21](#21-applicaties-vergelijken) | Applicaties vergelijken | Vergelijken pakketten | Wens | aanvullend | voorgesteld |
 
-Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Aanbod
 

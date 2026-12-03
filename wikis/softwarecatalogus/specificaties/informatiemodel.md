@@ -4,7 +4,7 @@ type: specificaties
 bijgewerkt: 2026-12-03
 ---
 
-<!-- Gegenereerd uit informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
+<!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
 
 # Informatiemodel
 

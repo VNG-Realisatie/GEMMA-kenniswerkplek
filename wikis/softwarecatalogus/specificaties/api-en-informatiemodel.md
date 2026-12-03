@@ -24,7 +24,7 @@ High-level swimlane (BPMN) van het werken met de API's: wie welke stap uitvoert,
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) is leidend voor wat de API's leveren en ontvangen: het heeft de vier API's van 104–107 als interfaces van de catalogus naast de schermen, met een *Externe toepassing* van een *Ontwikkelaar*, en de eisen 86 en 93, maar niet de eisen 104–107 ([API's](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#apis)). Het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) is het informatiemodel waarop PvE 93 de catalogus baseert; het Archi-model is erop gebaseerd en wijkt er bewust van af waar gemeenten eigen keuzes maken. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent de standaarden van PvE 86 niet. Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (concept) laat de afscherming van gegevens ook voor API's gelden (§6.3); zijn autorisatiematrix (§12, voorlopig) heeft één regel voor de API's. Geen document werkt de API's uit; de issues vullen aan waar het model zwijgt. De API's zijn alle vier een eis: ze scheiden de datalaag van de serviceslaag, en de applicatie Softwarecatalogus gebruikt ze zelf ([86](#86-api-first-volgens-de-nl-api-strategie)); het PvE gaf 105 als Wens en 106 en 107 als *Could have*.
 
@@ -39,7 +39,7 @@ Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.
 | [106](#106-aanbod-registreren-via-een-besloten-api) | Aanbod registreren via een besloten API | Registreren aanbod API | Eis | gewijzigd | voorgesteld |
 | [107](#107-gebruik-registreren-via-een-besloten-api) | Gebruik registreren via een besloten API | Registreren gebruik API | Eis | gewijzigd | voorgesteld |
 
-Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## API
 
@@ -95,7 +95,7 @@ Geen.
 **Acceptatiecriteria**
 
 - De catalogus en zijn API worden gebaseerd op het informatiemodel voorzieningencatalogus, het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) ([PvE 93](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het ontwerp volgt het Archi-model dat op het GIV is gebaseerd, "met daarin de gewenste terminologie en een aanzet van waardenlijsten", "ook van de formulieren en API's" ([#96](../bronduidingen/issues/96.md) r6); het Archi-model is leidend voor entiteiten en relaties, [Informatiemodel](informatiemodel.md) voor attributen en waardenlijsten ([Specificaties, Informatiemodel](../docs/specificaties.md#informatiemodel)).
+- Het ontwerp volgt het Archi-model dat op het GIV is gebaseerd, "met daarin de gewenste terminologie en een aanzet van waardenlijsten", "ook van de formulieren en API's" ([#96](../bronduidingen/issues/96.md) r6); het Archi-model is leidend voor entiteiten en relaties, [Informatiemodel](informatiemodel.md) voor attributen en waardenlijsten ([Specificaties, Informatiemodel](../werkwijze/regels/specificaties.md#informatiemodel)).
 - VNG levert het conceptueel informatiemodel gemeenten: het Archi-model met de entiteiten en relaties (leidend), en [Informatiemodel](informatiemodel.md) met per entiteit de definitie, de attributen en de waardenlijsten.
 - Elk object, elk gegeven en elke waardenlijst van de API's, de datalaag en de formulieren heeft een tegenhanger in het conceptueel informatiemodel gemeenten, met dezelfde naam. Buiten het model vallen het ingelezen ArchiMate-model zelf (views en hun eigenschappen, [Referentiearchitectuur 73](referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)), content en configuratie ([Beheren content en configuratie](beheren-content-en-configuratie.md)), logging en gebeurtenissen, authenticatie, identificatie en historie, en de vaste eigenschappen van een exportbestand: die staan in de eisen of zijn van de opdrachtnemer.
 - Elk objecttype van het GIV komt terug in het Archi-model, of het model legt een bewuste afwijking met reden vast.

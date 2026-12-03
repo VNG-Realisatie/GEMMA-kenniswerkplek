@@ -1,4 +1,4 @@
-"""Informatiemodel van de wiki softwarecatalogus: de YAML in `informatiemodel/` is de bron, `specificaties/informatiemodel.md` wordt eruit gegenereerd.
+"""Informatiemodel van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron, `specificaties/informatiemodel.md` wordt eruit gegenereerd.
 
 Opdrachten:
   render   schrijf specificaties/informatiemodel.md (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
@@ -22,7 +22,7 @@ from pathlib import Path
 import yaml
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]
-YAML_DIR = "informatiemodel"
+YAML_DIR = "werkwijze/informatiemodel"
 PAGINA = "specificaties/informatiemodel.md"
 SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde"}
 VIEWS = {
@@ -32,7 +32,7 @@ VIEWS = {
     "Informatiedomein referentiearchitectuur",
 }
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
-MARKERING = "<!-- Gegenereerd uit informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->"
+MARKERING = "<!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->"
 # Soorten die een eigen kop met attributentabel krijgen; relaties en waardenlijsten staan per sectie in een eigen tabel.
 OBJECTSOORTEN = ("entiteit", "specialisatie", "gegeven")
 ATTRIBUUTKOLOMMEN = ("Attribuut", "Definitie en regels", "Type en kardinaliteit", "Bron")

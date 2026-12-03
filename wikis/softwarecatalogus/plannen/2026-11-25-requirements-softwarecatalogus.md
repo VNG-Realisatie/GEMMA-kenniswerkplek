@@ -54,7 +54,7 @@ wikis/softwarecatalogus/
 ├── specificaties/
 │   ├── <functiegebied>.md
 │   └── begrippen.md
-└── achtergrond/
+└── docs/
     └── issues.md                  issues die geen specificatie bepalen, per functiegebied
 ```
 

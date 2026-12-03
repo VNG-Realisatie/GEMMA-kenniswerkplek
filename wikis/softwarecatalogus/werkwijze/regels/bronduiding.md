@@ -1,6 +1,6 @@
 # Bronduiding
 
-Onderdeel van [AGENTS.md](../AGENTS.md).
+Onderdeel van [AGENTS.md](../../AGENTS.md).
 
 Inhoud eerst, status daarna (besluit van de redacteur, 2026-12-01). Een bronduiding van een document of een issue heeft deze secties, in deze volgorde:
 

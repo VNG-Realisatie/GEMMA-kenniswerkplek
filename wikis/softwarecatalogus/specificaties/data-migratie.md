@@ -19,7 +19,7 @@ High-level swimlane (BPMN) van de migratie: wie welke stap uitvoert, en in welke
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 [Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) is het "Word-document Programma van Eisen Softwarecatalogus" waarnaar PvE 30 verwijst. Het eist een volledige, correcte en consistente migratie binnen 2 dagen en geeft een globale mapping van de huidige catalogus naar het [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), die in de termen van het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) wordt gelezen. Het model beschrijft ook de ArchiMate-export van de huidige catalogus, en laat de applicatieservice *Data-migratie* de functies Aanbod, Gebruik, Organisatie en Toegangsbeveiliging *bedienen*. Het issue [#23](../bronduidingen/issues/23.md) is goedgekeurd voor de regels die besluitnemers vastlegden; de dataset die zij voor de vorige realisatie maakten, telt alleen met haar invoerkant, de huidige waarden uit de catalogus (besluit van de redacteur). De omzetting per gegeven en per waarde staat in de [bijlage met omzettingstabellen](data-migratie-omzetting.md), op basis van de [SQL-scripts van de datamigratie](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md).
 
@@ -29,7 +29,7 @@ Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criteri
 |---|---|---|---|---|---|
 | [30](#30-gegevens-uit-de-huidige-catalogus-migreren) | Gegevens uit de huidige catalogus migreren | Migreren data huidige SWC naar nieuwe database | Eis | aanvullend | voorgesteld |
 
-Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Data-migratie
 

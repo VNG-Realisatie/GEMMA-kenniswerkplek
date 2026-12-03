@@ -24,7 +24,7 @@ High-level swimlane (BPMN) van het proces rond de referentiearchitectuur: wie we
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
 
 Het [document Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) (vastgesteld) legt per eis de acceptatiecriteria vast; het bepaalt de inhoud van alle zes eisen, die daarom de status *vastgesteld* hebben. Een criterium uit dit document noemt de rij van zijn tabel in plaats van een paragraaf. Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) levert een referentieconcept uit een referentiearchitectuur bij een sector, met als specialisaties referentiecomponent, technologiecomponent en bedrijfsobject, en het gebruik dat *gebruikt voor* een referentieconcept is; het beschrijft ook de AMEFF-export van de huidige catalogus. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) is het model dat wordt ingelezen, ontsloten en waarop wordt geplot. Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) geeft in de autorisatiematrix (§12) per rol de rechten. De issues vullen aan waar het document zwijgt: welke views, hoe de API eruitziet, hoe de export is opgebouwd.
 
@@ -39,7 +39,7 @@ Het [document Acceptatiecriteria referentiearchitectuur](../bronduidingen/docume
 | [76](#76-doorverwijzen-naar-gemma-online) | Doorverwijzen naar GEMMA Online | Ontsluiten architectuur concepten | Eis | aanvullend | vastgesteld |
 | [77](#77-applicatieoverzichten-plotten-op-een-view) | Applicatieoverzichten plotten op een view | Plotten op views | Eis | aanvullend | vastgesteld |
 
-Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../achtergrond/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Referentiearchitectuur
 

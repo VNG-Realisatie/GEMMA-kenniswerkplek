@@ -9,7 +9,7 @@ VNG levert bij de gunning het conceptueel informatiemodel gemeenten, een concept
 - VNG levert het conceptueel informatiemodel gemeenten; de leverancier maakt de omzetting naar het GIV en het logische en technische model (2026-12-03).
 - Geen metamodel zoals MIM: te gedetailleerd. Inhoud beperkt tot entiteiten, relaties, attributen en waardenlijsten (2026-12-03).
 - Het Archi-model blijft leidend voor entiteiten en relaties; de attributen en waardenlijsten staan in YAML erbovenop (2026-12-03).
-- Grens tussen informatiemodel en eisen: zie [Specificaties, Informatiemodel](../docs/specificaties.md#informatiemodel) (2026-12-03).
+- Grens tussen informatiemodel en eisen: zie [Specificaties, Informatiemodel](../werkwijze/regels/specificaties.md#informatiemodel) (2026-12-03).
 - Bronnen voor de attributen: de documentatie van het Archi-model, `informatiemodel.md`, het GIV, de specificaties en Bijlage 1.1; het GIV, de specificaties en Bijlage 1.1 voor zover beschikbaar (2026-12-03).
 - Wat de leverancier krijgt: per entiteit de definitie en een attributentabel, een diagram, de waardenlijsten met beginwaarden en beheerder, de afwijkingen van het GIV met reden, de omzetting vanuit de huidige catalogus en de YAML, voor zover beschikbaar (2026-12-03).
 
