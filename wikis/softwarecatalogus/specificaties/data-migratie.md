@@ -113,7 +113,7 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 
 *Gebruikers en rollen*
 
-- De gebruikers en hun rollen gaan mee: "Gebruikers en rollen" wordt "Gebruikers en rollen van organisatie" ([Bijlage 1.1, *Mapping overig*](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)). Welke rol elke gebruiker krijgt, staat in de [omzettingstabellen](data-migratie-omzetting.md#waarden-rol); hoe een gebruiker zijn account activeert en wie het eerste beheeraccount is, is een vraag aan de product owner.
+- De gebruikers en hun rollen gaan mee: "Gebruikers en rollen" wordt "Gebruikers en rollen van organisatie" ([Bijlage 1.1, *Mapping overig*](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)). Een account dat in de 3 jaar vóór de definitieve migratie niet heeft ingelogd, gaat niet mee ([omzettingstabellen](data-migratie-omzetting.md#account-accountkoppeling-en-contactpersoon)). Welke rol elke gebruiker krijgt, staat in de [omzettingstabellen](data-migratie-omzetting.md#waarden-rol); hoe een gebruiker zijn account activeert en wie het eerste beheeraccount is, is een vraag aan de product owner.
 
 *Verouderde GEMMA-verwijzingen*
 

@@ -35,8 +35,8 @@ De regels staan per gegeven en per waarde in de [bijlage](../../specificaties/da
 
 ## Inzichten
 
-- **De scripts zijn niet compleet.** *Afgeleid:* addendum, de beschrijving van de oplossing bij een referentiecomponent, *gemma product reference component*, de meeste velden van *supports* en de datum einde ondersteuning komen niet in de uitvoer voor, hoewel [Bijlage 1.1](pve-bijlage-1-1-2024-10-18.md) of het informatiemodel ze kent.
-- **De scripts maken keuzes die gegevens laten vallen.** *Afgeleid:* compliancy en referentiecomponenten van alleen de laatste versie, alleen recent ingelogde gebruikers, geen samenwerkingen zonder type, vier GEMMA-verwijzingen uitgesloten. Voor de nieuwe migratie geldt de specificatie (volledig, zonder verlies).
+- **De scripts zijn niet compleet.** *Afgeleid:* addendum, de beschrijving van de oplossing bij een referentiecomponent, de meeste velden van *supports* en de datum einde ondersteuning komen niet in de uitvoer voor, hoewel [Bijlage 1.1](pve-bijlage-1-1-2024-10-18.md) of het informatiemodel ze kent.
+- **De scripts maken keuzes die gegevens laten vallen.** *Afgeleid:* compliancy en referentiecomponenten van alleen de laatste versie, alleen gebruikers die in de laatste 3 jaar inlogden (`organisatie/contactpersoon.sql`), geen samenwerkingen zonder type, vier GEMMA-verwijzingen uitgesloten. Voor de nieuwe migratie geldt de specificatie (volledig, zonder verlies); de grens van 3 jaar voor accounts is overgenomen, gerekend vanaf de definitieve migratie. *gemma product reference component* gebruiken de scripts niet; zij gaat niet mee (besluit van de redacteur, 2026-12-03).
 - **Een deel is testvoorbereiding.** E-mailadressen, achternamen en telefoonnummers worden vervangen door testwaarden; dat is geen omzettingsregel.
 
 ## Conflicten
@@ -50,4 +50,4 @@ De open punten staan in de bijlage, sectie *Open vragen*.
 
 ## Verantwoording
 
-Status **historisch**: de scripts horen bij de vorige realisatie en stellen niets vast; zij laten zien welke gegevens en waarden er zijn. *Voorstel*, want geen besluit noemt een status. Niet overgenomen: het uitvoerformaat, de gegenereerde sleutels, de opmaak van teksten, adressen en telefoonnummers, en de testvoorbereiding.
+Status **historisch**: de scripts horen bij de vorige realisatie en stellen niets vast; zij laten zien welke gegevens en waarden er zijn. De bijlage geldt, de scripts zijn alleen een vindplaats (besluit van de redacteur, 2026-12-03). Niet overgenomen: het uitvoerformaat, de gegenereerde sleutels, de opmaak van teksten, adressen en telefoonnummers, en de testvoorbereiding.

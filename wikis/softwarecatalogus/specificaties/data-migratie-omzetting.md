@@ -9,7 +9,7 @@ bijgewerkt: 2026-12-03
 
 # Data-migratie: omzettingstabellen
 
-Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): per gegeven van de huidige catalogus waar het naartoe gaat in het [Informatiemodel](informatiemodel.md), en per waardenlijst welke huidige waarde welke waarde wordt. Een waarde zonder regel wordt niet geraden: het object komt met de waarde in het migratieverslag. De huidige namen zijn die van de exporttabellen en nodes die de [SQL-scripts van de datamigratie](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) lezen.
+Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): per gegeven van de huidige catalogus waar het naartoe gaat in het [Informatiemodel](informatiemodel.md), en per waardenlijst welke huidige waarde welke waarde wordt. Een waarde zonder regel wordt niet geraden: het object komt met de waarde in het migratieverslag. De huidige namen zijn die van de exporttabellen en nodes die de [SQL-scripts van de datamigratie](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) lezen. Deze bijlage geldt; de scripts zijn alleen een vindplaats, en waar ze afwijken volgt de migratie de bijlage (besluit van de redacteur, 2026-12-03).
 
 De kolom *Basis* zegt waar een regel vandaan komt:
 
@@ -58,10 +58,11 @@ Een samenwerking zonder type gaat mee zonder Samenwerkingtype en is *onvolledig*
 
 ## Account, accountkoppeling en contactpersoon
 
-Welke accounts meegaan en hoe zij worden geactiveerd, is een vraag aan de product owner ([todo](../todo.md)).
+Hoe een account wordt geactiveerd, is een vraag aan de product owner ([todo](../todo.md)).
 
 | Huidig | Naar | Basis |
 |---|---|---|
+| account dat in de 3 jaar vóór de definitieve migratie niet heeft ingelogd (`last_access`) | gaat niet mee; in het migratieverslag | besluit |
 | `mail` | Account: E-mailadres | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `name` | Account: Voornaam, Tussenvoegsel, Achternaam; is `name` gelijk aan het e-mailadres van de organisatie, dan de naam uit `field_contact` | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_contact_tel` van de organisatie | Account: Telefoonnummer, alleen bij het account van de contactpersoon (`mail` gelijk aan `field_contact_email`): in de huidige catalogus heeft een gebruiker geen eigen telefoonnummer, en het nummer bij de organisatie is dat van de contactpersoon (de scripts geven het aan elk account) | besluit |
@@ -171,7 +172,7 @@ Bron: het applicatieportfolio (*Gemma uses product*).
 | `pakketversie_gebruik_technologie` | Hostingoptie, zelfde waarden als bij [ondersteunde technologie](#waarden-ondersteunde-technologie) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | *Gemma uses reference component* (`referentiecomponenten_id`) | *gebruikt voor*, alle van de samengevoegde regels | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | beschrijving van de oplossing bij die relatie | Interne notitie; de scripts halen haar niet op, de migratie wel | besluit |
-| *gemma product reference component* | geen eigen gegeven: de verbinding tussen gebruik en referentiecomponent, die in *gebruikt voor* zit | voorstel, [V18](#open-vragen) |
+| *gemma product reference component* | niet migreren: de scripts gebruiken haar niet | besluit |
 | (geen) | Bevestigingsstatus leeg: het gebruik is bevestigd | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 
 ### Waarden: gebruiksstatus
@@ -252,4 +253,3 @@ Per vraag het voorstel in de tabellen hierboven.
 | ID | Vraag |
 |---|---|
 | V4 | Kent de nieuwe catalogus notificaties, zodat de notificatievoorkeur meegaat? Vraag aan de product owner ([todo](../todo.md)). |
-| V18 | Klopt de duiding van *gemma product reference component* als de verbinding tussen gebruik en referentiecomponent? Na te gaan in de exportdatabase. |
