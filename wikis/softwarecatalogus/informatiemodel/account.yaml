@@ -6,26 +6,54 @@ begrippen:
   definitie: Digitale identiteit van een persoon die de catalogus gebruikt; is via nul of meer accountkoppelingen met organisaties verbonden. Zonder koppeling heeft een account de toegang van een bezoeker (PvE 81).
   bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
   andere_termen: 'PvE: gebruikersaccount'
-- id: naam-account
-  naam: Naam (account)
-  soort: gegeven
-  definitie: Voornaam, tussenvoegsel, achternaam.
-  bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
-- id: e-mailadres-account
-  naam: E-mailadres (account)
-  soort: gegeven
-  definitie: Verplicht; is de gebruikersnaam.
-  bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (alleen e-mail verplicht)'
-- id: telefoonnummer-functie-account
-  naam: Telefoonnummer, functie (account)
-  soort: gegeven
-  definitie: Verplichtheid open.
-  bron: '[#65](../bronduidingen/issues/65.md) r6'
-- id: laatste-inlog
-  naam: Laatste inlog
-  soort: gegeven
-  definitie: 'De laatste inlog van het account, en de laatste activiteit voor de eigen organisatie. Open: gegeven of gedrag van de software.'
-  bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
+  attributen:
+  - id: voornaam
+    naam: Voornaam
+    groep: Naam
+    definitie: Voornaam van de persoon.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)'
+  - id: tussenvoegsel
+    naam: Tussenvoegsel
+    groep: Naam
+    definitie: Tussenvoegsel van de achternaam.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+  - id: achternaam
+    naam: Achternaam
+    groep: Naam
+    definitie: Familienaam van de persoon.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+  - id: e-mailadres
+    naam: E-mailadres
+    definitie: Persoonlijk e-mailadres; is de gebruikersnaam.
+    type: e-mailadres
+    kardinaliteit: '1'
+    bron: '[#65](../bronduidingen/issues/65.md) r6; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (alleen e-mail verplicht)'
+    andere_termen: 'GIV: `email`, `gebruikersnaam`'
+  - id: telefoonnummer
+    naam: Telefoonnummer
+    definitie: Telefoonnummer van de persoon.
+    type: telefoonnummer
+    kardinaliteit: ?..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6'
+  - id: functie
+    naam: Functie
+    definitie: Functie van de persoon.
+    type: tekst
+    kardinaliteit: ?..1
+    bron: '[#65](../bronduidingen/issues/65.md) r6'
+  - id: laatste-inlog
+    naam: Laatste inlog
+    definitie: 'Moment van de laatste inlog. Open: gegeven of gedrag van de software.'
+    afgeleid: uit het inloggen.
+    type: datum
+    kardinaliteit: 0..1
+    bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
 - id: logging-van-rechten
   naam: Logging van rechten
   soort: gegeven
@@ -38,6 +66,22 @@ begrippen:
   definitie: De verbinding tussen een account en een organisatie, met de gebruikersrollen die voor die organisatie zijn toegekend (één of meer). Eén account kan aan meer organisaties gekoppeld zijn, ook aan een leverancier en een gemeente tegelijk; elke organisatie besluit zelf of zij een bestaand account koppelt of een nieuw account aanmaakt. In tekst altijd voluit, niet *koppeling*.
   bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Accountkoppeling; besluiten van de redacteur, 2026-12-01 en 2026-12-02 (naam; [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
   andere_termen: 'Document: organisatiekoppeling. GIV: Gebruikersrol, de relatieklasse tussen gebruikersaccount en organisatie, met `roltype` en `isAanspreekpunt`'
+  attributen:
+  - id: gebruikersrollen
+    naam: Gebruikersrol
+    definitie: De rollen die voor de organisatie zijn toegekend.
+    type: waardenlijst
+    waardenlijst: gebruikersrol
+    kardinaliteit: 1..*
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie); [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)'
+    andere_termen: 'GIV: `roltype`'
+  - id: laatste-activiteit
+    naam: Laatste activiteit
+    definitie: 'Laatste activiteit van het account voor deze organisatie. Open: gegeven of gedrag van de software.'
+    afgeleid: uit het gebruik van de catalogus.
+    type: datum
+    kardinaliteit: 0..1
+    bron: '[document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))'
 - id: gebruikersrol
   naam: Gebruikersrol
   soort: waardenlijst
@@ -52,10 +96,13 @@ begrippen:
   definitie: 'Persoon die vragen beantwoordt over software, een dienst of een gebruik; hoort bij een account. Open: heeft een contactpersoon eigen gegevens naast die van het account?'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
   andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
-- id: aanspreekpunt
-  naam: Aanspreekpunt
-  soort: gegeven
-  archi: id-7431027ad59c42f4a72711407757c5fe
-  definitie: 'Contactpersoon met `isAanspreekpunt` (ja, nee): de persoon die benaderd kan worden over de organisatieregistratie; elke organisatie heeft er minimaal één. Een algemeen adres vervangt het niet. Er is één object Contactpersoon.'
-  bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; besluit van de redacteur, 2026-12-01'
-  andere_termen: 'GIV: `isAanspreekpunt`, "contactpersoon die een Organisatie vertegenwoordigd". Document §6 stap 7: contactpersoon. [#73](../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../todo.md))'
+  attributen:
+  - id: is-aanspreekpunt
+    naam: Aanspreekpunt
+    definitie: Of de contactpersoon benaderd kan worden over de organisatieregistratie.
+    regel: Elke organisatie heeft minstens één aanspreekpunt.
+    type: ja/nee
+    kardinaliteit: '1'
+    bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; besluit van de redacteur, 2026-12-01'
+    archi: id-7431027ad59c42f4a72711407757c5fe
+    andere_termen: 'GIV: `isAanspreekpunt`, "contactpersoon die een Organisatie vertegenwoordigd". Document §6 stap 7: contactpersoon. [#73](../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../todo.md))'

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -33,6 +34,10 @@ VIEWS = {
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
 MARKERING = "<!-- Gegenereerd uit informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->"
 KOLOMMEN = ("Begrip", "Soort", "Definitie, waarden en kardinaliteit", "Bron", "Andere termen")
+ATTRIBUUTKOLOMMEN = ("Attribuut", "Definitie en regels", "Type", "Kardinaliteit", "Bron", "Andere termen")
+TYPEN = {"tekst", "getal", "bedrag", "datum", "ja/nee", "URL", "e-mailadres", "telefoonnummer", "document", "waardenlijst", "open"}
+# `?` is de kant die nog niet beslist is; `open`: beide kanten.
+KARDINALITEIT = re.compile(r"^(1|open|[01?]\.\.[1*?])$")
 
 
 @dataclass
@@ -43,7 +48,18 @@ class Model:
     def begrippen(self):
         for _, inhoud in self.secties:
             if inhoud:
-                yield from inhoud["begrippen"]
+                yield from inhoud.get("begrippen", [])
+
+    def attribuutgroepen(self):
+        """(eigenaar, attributen): per begrip met attributen, en per sectie met attributen voor alle objecten (eigenaar None)."""
+        for _, inhoud in self.secties:
+            if not inhoud:
+                continue
+            if inhoud.get("attributen"):
+                yield None, inhoud["attributen"]
+            for b in inhoud.get("begrippen", []):
+                if b.get("attributen"):
+                    yield b, b["attributen"]
 
 
 def laad(root: Path = WIKI_ROOT) -> Model:
@@ -73,7 +89,44 @@ def controleer_model(model: Model) -> list[str]:
             fouten.append(f"{b['naam']}: 'van' ({b['van']}) is geen waardenlijst of gegeven")
         if "van" in b and b.get("soort") != "waarde":
             fouten.append(f"{b['naam']}: 'van' hoort alleen bij een waarde")
+    for eigenaar, attributen in model.attribuutgroepen():
+        gezien: set[str] = set()
+        for a in attributen:
+            naam = f"{eigenaar['naam'] if eigenaar else 'alle objecten'}.{a.get('naam', '?')}"
+            for veld in ("id", "naam", "definitie", "type", "kardinaliteit", "bron"):
+                if not a.get(veld):
+                    fouten.append(f"{naam}: veld {veld} ontbreekt of is leeg")
+            if a.get("id") in gezien:
+                fouten.append(f"{naam}: id {a['id']} komt twee keer voor")
+            gezien.add(a.get("id"))
+            if a.get("type") not in TYPEN:
+                fouten.append(f"{naam}: onbekend type {a.get('type')!r}")
+            if not KARDINALITEIT.match(str(a.get("kardinaliteit", ""))):
+                fouten.append(f"{naam}: onbekende kardinaliteit {a.get('kardinaliteit')!r}")
+            if (a.get("type") == "waardenlijst") != ("waardenlijst" in a):
+                fouten.append(f"{naam}: veld waardenlijst hoort precies bij type waardenlijst")
+            elif "waardenlijst" in a and ids.get(a["waardenlijst"]) != "waardenlijst":
+                fouten.append(f"{naam}: {a['waardenlijst']} is geen waardenlijst")
     return fouten
+
+
+def rij(*cellen: str) -> str:
+    return ("| " + " | ".join(cellen)).rstrip() + " |"
+
+
+def attribuuttabel(model: Model, attributen: list[dict]) -> list[str]:
+    namen = {b["id"]: b["naam"] for b in model.begrippen()}
+    regels = [rij(*ATTRIBUUTKOLOMMEN), "|" + "---|" * len(ATTRIBUUTKOLOMMEN)]
+    for a in attributen:
+        naam = f"{a['groep']}: {a['naam']}" if a.get("groep") else a["naam"]
+        definitie = [a["definitie"]]
+        if a.get("afgeleid"):
+            definitie.append(f"Afgeleid: {a['afgeleid']}")
+        if a.get("regel"):
+            definitie.append(a["regel"])
+        soort = f"waardenlijst: {namen[a['waardenlijst']]}" if a["type"] == "waardenlijst" else a["type"]
+        regels.append(rij(naam, " ".join(definitie), soort, str(a["kardinaliteit"]), a["bron"], a.get("andere_termen", "")))
+    return regels + [""]
 
 
 def render(model: Model) -> str:
@@ -89,11 +142,18 @@ def render(model: Model) -> str:
             continue
         for alinea in inhoud.get("tekst", []):
             regels += [alinea, ""]
+        if inhoud.get("attributen"):
+            regels += attribuuttabel(model, inhoud["attributen"])
+        begrippen = inhoud.get("begrippen", [])
+        if not begrippen:
+            continue
         regels += ["| " + " | ".join(KOLOMMEN) + " |", "|---|---|---|---|---|"]
-        for b in inhoud["begrippen"]:
-            cellen = (b["naam"], b["soort"], b["definitie"], b["bron"], b.get("andere_termen", ""))
-            regels.append(("| " + " | ".join(cellen)).rstrip() + " |")
+        for b in begrippen:
+            regels.append(rij(b["naam"], b["soort"], b["definitie"], b["bron"], b.get("andere_termen", "")))
         regels.append("")
+        for b in begrippen:
+            if b.get("attributen"):
+                regels += [f"### Attributen van {b['naam']}", ""] + attribuuttabel(model, b["attributen"])
     return "\n".join(regels).rstrip("\n") + "\n"
 
 
@@ -130,15 +190,22 @@ def archi_ids(b: dict) -> list[str]:
     return [] if not a else [a] if isinstance(a, str) else list(a)
 
 
+def dragers(model: Model):
+    """Alles wat een Archi-id kan dragen: begrippen en attributen."""
+    yield from model.begrippen()
+    for _, attributen in model.attribuutgroepen():
+        yield from attributen
+
+
 def dekking(model: Model, alle: dict[str, str], in_views: set[str]) -> Dekking:
     d = Dekking()
     gebruikt: set[str] = set()
-    for b in model.begrippen():
+    for b in dragers(model):
         for i in archi_ids(b):
             gebruikt.add(i)
             if i not in alle:
                 d.fouten.append(f"{b['naam']}: Archi-id {i} is geen data-object in het model")
-        if not archi_ids(b) and b["soort"] in {"entiteit", "specialisatie", "waardenlijst"}:
+        if not archi_ids(b) and b.get("soort") in {"entiteit", "specialisatie", "waardenlijst"}:
             d.meldingen.append(f"{b['naam']} ({b['soort']}) staat niet in het Archi-model")
     for i in sorted(in_views - gebruikt, key=lambda x: alle[x]):
         d.fouten.append(f"Data-object {alle[i]} ({i}) staat op een informatiemodelview maar heeft geen begrip")
@@ -146,7 +213,7 @@ def dekking(model: Model, alle: dict[str, str], in_views: set[str]) -> Dekking:
 
 
 def skelet(model: Model, alle: dict[str, str], in_views: set[str]) -> str:
-    gebruikt = {i for b in model.begrippen() for i in archi_ids(b)}
+    gebruikt = {i for b in dragers(model) for i in archi_ids(b)}
     uit = []
     for i in sorted(in_views - gebruikt, key=lambda x: alle[x]):
         uit.append(f"- id: TODO\n  naam: {alle[i]}\n  soort: entiteit\n  archi: {i}\n  definitie: TODO\n  bron: TODO")

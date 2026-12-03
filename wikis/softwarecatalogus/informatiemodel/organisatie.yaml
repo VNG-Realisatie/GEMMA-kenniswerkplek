@@ -8,6 +8,105 @@ begrippen:
   definitie: '"Rechtspersoon die diensten of applicaties aanbiedt of gebruikt. Uitzondering is de community, dit hoeft geen rechtspersoon". Krijgt automatisch een intern, uniek ID (zie Object ID); geen KvK-nummer.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Organisatie; [document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4'
   andere_termen: 'GIV: "een bedrijf, instelling of vereniging die in staat is actief gedrag te vertonen", met `kvk-nummer` (bewuste afwijking)'
+  attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam waaronder de organisatie herkenbaar is in de catalogus.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+    andere_termen: 'GIV: `organisatienaam`'
+  - id: organisatietype
+    naam: Organisatietype
+    definitie: Wat de organisatie is.
+    type: waardenlijst
+    waardenlijst: organisatietype
+    kardinaliteit: '1'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)'
+  - id: samenwerkingtype
+    naam: Samenwerkingtype
+    definitie: Soort samenwerking.
+    regel: Alleen bij organisatietype Samenwerking.
+    type: waardenlijst
+    waardenlijst: samenwerkingtype
+    kardinaliteit: ?..1
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+  - id: registratiestatus
+    naam: Registratiestatus
+    definitie: Status van de deelname aan de catalogus.
+    type: waardenlijst
+    waardenlijst: registratiestatus
+    kardinaliteit: '1'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §8; [Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)'
+    andere_termen: 'Archi-model: ontbreekt'
+  - id: website
+    naam: Website
+    groep: Contactgegevens
+    definitie: Website van de organisatie.
+    type: URL
+    kardinaliteit: '1'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    archi: id-627e6b1b413646cf90617b8368138065
+  - id: algemeen-e-mailadres
+    naam: Algemeen e-mailadres
+    groep: Contactgegevens
+    definitie: Algemeen contactadres; vervangt het aanspreekpunt niet. De contactgegevens van de organisatie zijn niet de contactpersoon van software, een dienst of een gebruik.
+    type: e-mailadres
+    kardinaliteit: '1'
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    archi: id-627e6b1b413646cf90617b8368138065
+    andere_termen: 'GIV: Contactgegevens horen bij het gebruikersaccount (naam, e-mail). Archi-model: Contactgegevens organisatie'
+  - id: telefoonnummer
+    naam: Telefoonnummer
+    groep: Contactgegevens
+    definitie: Algemeen telefoonnummer.
+    type: telefoonnummer
+    kardinaliteit: ?..1
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie)'
+    archi: id-627e6b1b413646cf90617b8368138065
+    andere_termen: 'Document Registratie: geen telefoonnummer'
+  - id: korte-beschrijving
+    naam: Korte beschrijving
+    definitie: Platte tekst van ten hoogste 300 tekens.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Organisatie 71](organisatie.md#71-aanvullende-informatie-over-de-organisatie)'
+    andere_termen: 'Document Registratie: Beschrijving'
+  - id: lange-beschrijving
+    naam: Lange beschrijving
+    definitie: Tekst met koppen, vet, cursief, lijsten en links.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[#66](../bronduidingen/issues/66.md) r8, r18; [Organisatie 71](organisatie.md#71-aanvullende-informatie-over-de-organisatie)'
+  - id: logo
+    naam: Logo
+    definitie: Logo van de organisatie.
+    type: document
+    kardinaliteit: 0..1
+    bron: '[document Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)'
+  - id: link-naam
+    naam: Naam
+    groep: Ondersteunende link
+    definitie: Naam van een ondersteunende pagina, zoals een support-portaal of handleiding.
+    regel: Een link heeft een naam en een URL; bij een organisatie met organisatierol aanbieder.
+    type: tekst
+    kardinaliteit: 0..*
+    bron: '[PvE 71](../bronduidingen/documenten/pve-bijlage-1-2.md); [Organisatie 71](organisatie.md#71-aanvullende-informatie-over-de-organisatie)'
+  - id: link-url
+    naam: URL
+    groep: Ondersteunende link
+    definitie: Adres van de ondersteunende pagina.
+    type: URL
+    kardinaliteit: 0..*
+    bron: '[PvE 71](../bronduidingen/documenten/pve-bijlage-1-2.md); [Organisatie 71](organisatie.md#71-aanvullende-informatie-over-de-organisatie)'
+  - id: cbs-nummer
+    naam: CBS-nummer
+    definitie: Het nummer van de gemeente bij het CBS; een bewuste uitzondering op "geen KvK-nummer of ander extern nummer".
+    regel: Alleen bij organisatietype Gemeente.
+    type: tekst
+    kardinaliteit: ?..1
+    bron: '[Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md); besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren))'
+    andere_termen: 'GIV: `kvk-nummer` vervalt (bewuste afwijking)'
 - id: organisatietype
   naam: Organisatietype
   soort: waardenlijst
@@ -61,6 +160,20 @@ begrippen:
   archi: id-7b69faf9e5f54ca88255d9587e02c6ce
   definitie: Sector van een organisatie; een referentiearchitectuur hoort bij een sector (voor gemeenten de GEMMA). Een afnemer behoort tot precies één sector, die bepaalt welke referentiearchitectuur haar export bevat; een aanbieder kan voor meer sectoren aanbieden.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Sector, en map *AMEFF export*; [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-02 (kardinaliteit)'
+  attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam van de sector, zoals gemeenten.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+    andere_termen: 'GIV: `volledigeNaam`'
+  - id: omschrijving
+    naam: Omschrijving
+    definitie: 'Alleen in het GIV (daar verplicht). Open: overnemen?'
+    type: tekst
+    kardinaliteit: open
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
 - id: organisatierol
   naam: Organisatierol
   soort: specialisatie
@@ -93,17 +206,10 @@ begrippen:
   definitie: De organisatie die software, een dienst of een koppeling registreerde; staat los van wie er eigenaar van is. Ook bij een aanbieder die een afnemer registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); zo'n aanbieder is alleen zichtbaar voor afnemers.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*; besluit van de redacteur, 2026-12-01 ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   andere_termen: '#143: plaatsvervangend registreren'
-- id: contactgegevens-organisatie
-  naam: Contactgegevens organisatie
-  soort: gegeven
-  archi: id-627e6b1b413646cf90617b8368138065
-  definitie: Website en algemeen e-mailadres, verplicht; telefoonnummer, verplichtheid open. Niet de contactpersoon van software, een dienst of een gebruik.
-  bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#organisatie-view-informatiedomein-organisatie), Contactgegevens organisatie; [document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; besluit van de redacteur, 2026-12-02 (naam)'
-  andere_termen: 'GIV: Contactgegevens van het gebruikersaccount (naam, e-mail). Document (vervangen): geen telefoonnummer'
 - id: registratiestatus
   naam: Registratiestatus
-  soort: gegeven
-  definitie: 'Status van een organisatieregistratie; beschrijft de deelname aan de catalogus, niet het bestaan van de organisatie. Precies één: Ter beoordeling, Actief, Inactief. Een registratie die niet is ingestuurd, wordt niet bewaard. Alleen voor organisaties; software en koppeling hebben een overnamestatus.'
+  soort: waardenlijst
+  definitie: 'Status van de deelname van een organisatie aan de catalogus, niet van haar bestaan: Ter beoordeling, Actief, Inactief. Een registratie die niet is ingestuurd, wordt niet bewaard.'
   bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §8; besluiten van de redacteur, 2026-12-02 (alleen organisaties; geen Concept)'
   andere_termen: 'Archi-model: ontbreekt. Document (vervangen): ook Concept, een registratie die nog niet is ingediend'
 - id: ter-beoordeling
@@ -127,8 +233,3 @@ begrippen:
   definitie: Neemt niet langer actief deel; de registratie blijft behouden.
   bron: '[document](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §8'
   andere_termen: '#140 r4: Deactief'
-- id: cbs-nummer
-  naam: CBS-nummer
-  soort: gegeven
-  definitie: Alleen bij een Gemeente; een bewuste uitzondering op "geen KvK-nummer of ander extern nummer" in het model. Het KvK-nummer blijft uitgesloten.
-  bron: '[Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md); besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren))'

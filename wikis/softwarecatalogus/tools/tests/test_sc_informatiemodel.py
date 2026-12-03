@@ -82,3 +82,30 @@ def test_dekking_meldt_onbekend_archi_id_en_entiteit_zonder_archi(tmp_path):
     d = im.dekking(im.laad(root), alle, in_views)
     assert any("id-zz" in f for f in d.fouten)
     assert d.meldingen == ["Y (entiteit) staat niet in het Archi-model"]
+
+
+def test_attributen_worden_gecontroleerd_gerenderd_en_tellen_mee_in_de_dekking(tmp_path):
+    org = {"begrippen": [
+        {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "d", "bron": "b", "attributen": [
+            {"id": "t", "naam": "Type", "groep": "G", "definitie": "d.", "regel": "r.", "type": "waardenlijst", "waardenlijst": "type", "kardinaliteit": "?..1", "bron": "b", "archi": "id-c"},
+        ]},
+        {"id": "type", "naam": "Soorten", "soort": "waardenlijst", "archi": "id-b", "definitie": "d", "bron": "b"},
+    ]}
+    root = wiki(tmp_path, org)
+    model = im.laad(root)
+    assert im.controleer_model(model) == []
+    uit = im.render(model)
+    assert "### Attributen van Organisatie" in uit
+    assert "| G: Type | d. r. | waardenlijst: Soorten | ?..1 | b | |\n" in uit
+    assert im.dekking(model, *im.data_objecten(im.nieuwste_archi(root))).fouten == []
+
+
+def test_attribuutfouten(tmp_path):
+    org = {"begrippen": [{"id": "a", "naam": "A", "soort": "entiteit", "definitie": "d", "bron": "b", "attributen": [
+        {"id": "x", "naam": "X", "definitie": "d", "type": "ding", "kardinaliteit": "2", "bron": "b"},
+        {"id": "x", "naam": "Y", "definitie": "d", "type": "waardenlijst", "waardenlijst": "a", "kardinaliteit": "1", "bron": "b"},
+        {"id": "z", "naam": "Z", "definitie": "d", "type": "waardenlijst", "kardinaliteit": "0..*", "bron": ""},
+    ]}]}
+    fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path, org))))
+    for deel in ("onbekend type", "onbekende kardinaliteit", "twee keer", "geen waardenlijst", "precies bij type", "bron ontbreekt"):
+        assert deel in fouten

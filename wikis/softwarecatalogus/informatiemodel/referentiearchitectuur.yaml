@@ -6,12 +6,30 @@ begrippen:
   definitie: Architectuur van een sector met de referentieconcepten waaraan softwarepakketten worden gekoppeld; voor gemeenten de GEMMA. De catalogus leest haar in als ArchiMate-model, met een eigen model-ID, zodat meer referentiearchitecturen naast elkaar kunnen bestaan.
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [#148](../bronduidingen/issues/148.md) (`model-id`)'
   andere_termen: 'GIV: naam uit een vaste lijst (NORA, GEMMA, FORA, …). #148: ArchiMate-model'
-- id: referentiearchitectuurrelease
-  naam: Referentiearchitectuurrelease
-  soort: gegeven
-  definitie: 'Versie en datum van een referentiearchitectuur die de functioneel beheerder inleest; precies één actuele release per referentiearchitectuur, zichtbaar bij import en export (afgeleid: PvE 73 "opdat gemeenten overal dezelfde GEMMA versie zien").'
-  bron: '[document Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 72, 73; [#148](../bronduidingen/issues/148.md) (eigenschap *Release*) ([Referentiearchitectuur 73](referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)); besluit van de redacteur, 2026-12-02 (naam)'
-  andere_termen: 'GEMMA: eigenschap Release (#148). Specificaties: GEMMA-release. Document: GEMMA-versie'
+  attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam van de referentiearchitectuur, zoals GEMMA.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+    andere_termen: 'GIV: `referentiearchitectuurNaam`'
+  - id: versie
+    naam: Versie
+    groep: Release
+    definitie: Versie van de actuele release.
+    regel: Precies één actuele release per referentiearchitectuur.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[document Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 72, 73; [#148](../bronduidingen/issues/148.md) (eigenschap *Release*) ([Referentiearchitectuur 73](referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)); besluit van de redacteur, 2026-12-02 (naam)'
+    andere_termen: 'GEMMA: eigenschap Release (#148). Specificaties: GEMMA-release. Document: GEMMA-versie'
+  - id: datum
+    naam: Datum
+    groep: Release
+    definitie: Datum van de actuele release.
+    type: datum
+    kardinaliteit: '1'
+    bron: '[document Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 72, 73; [#148](../bronduidingen/issues/148.md) (eigenschap *Release*) ([Referentiearchitectuur 73](referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)); besluit van de redacteur, 2026-12-02 (naam)'
 - id: referentieconcept
   naam: Referentieconcept
   soort: entiteit
@@ -21,6 +39,62 @@ begrippen:
   definitie: 'Concept uit een referentiearchitectuur waaraan softwarepakketten worden gekoppeld, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Specialisaties: referentiecomponent, technologiecomponent, bedrijfsobject. De catalogus is voorbereid op meer soorten dan de referentiecomponent.'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md)'
   andere_termen: 'GIV: Referentieconcept. PvE 74: GEMMA architectuurconcepten'
+  attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam van het concept.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+  - id: omschrijving
+    naam: Omschrijving
+    definitie: Definitie uit het ingelezen model.
+    type: tekst
+    kardinaliteit: ?..1
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)'
+  - id: externe-url
+    naam: Externe URL
+    definitie: Link naar de pagina van het concept op GEMMA Online.
+    afgeleid: uit de basis-URL en het Object ID.
+    type: URL
+    kardinaliteit: ?..1
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (`externeURL`) ([Referentiearchitectuur 76](referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online))'
+    andere_termen: Zie *basis-URL GEMMA Online* ([Begrippen](begrippen.md))
+  - id: gemma-type
+    naam: GEMMA type
+    definitie: Welk soort GEMMA-concept een element is (Referentiecomponent, Standaard, Bedrijfsfunctie, …); met het ArchiMate-type de basis voor de filters.
+    type: tekst
+    kardinaliteit: ?..1
+    bron: '[#146](../bronduidingen/issues/146.md) r3, r4; [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)'
+    andere_termen: '*GEMMA subtype* (Doelgroep, Domein): wordt uitgefaseerd ([#146](../bronduidingen/issues/146.md) r4)'
+  - id: applicatieservice
+    naam: Applicatieservice
+    definitie: Applicatieservices waarin het concept is ingedeeld.
+    type: waardenlijst
+    waardenlijst: applicatieservice
+    kardinaliteit: 0..*
+    bron: '[#146](../bronduidingen/issues/146.md) r3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept'
+  - id: bedrijfsfunctie
+    naam: Bedrijfsfunctie
+    definitie: Bedrijfsfuncties waarin het concept is ingedeeld.
+    type: waardenlijst
+    waardenlijst: bedrijfsfunctie
+    kardinaliteit: 0..*
+    bron: '[#146](../bronduidingen/issues/146.md) r3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept'
+  - id: doelgroep
+    naam: Doelgroep
+    definitie: Doelgroepen van het concept.
+    afgeleid: uit de applicatieservices.
+    type: waardenlijst
+    waardenlijst: doelgroep
+    kardinaliteit: 0..*
+    bron: '[#146](../bronduidingen/issues/146.md) r3'
+  - id: status
+    naam: Status
+    definitie: 'Of het concept in gebruik is bij de referentiearchitectuur. Alleen in het GIV. Open: overnemen?'
+    type: open
+    kardinaliteit: open
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
 - id: referentiecomponent
   naam: Referentiecomponent
   soort: specialisatie
@@ -36,18 +110,18 @@ begrippen:
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)'
 - id: applicatieservice
   naam: Applicatieservice
-  soort: gegeven
-  definitie: 'GEMMA-concept waarin referentieconcepten zijn ingedeeld: functionaliteit die referentiecomponenten leveren; een hiërarchie met de doelgroepen als wortel. Filter in de catalogus, met alleen de bovenste services.'
+  soort: waardenlijst
+  definitie: 'GEMMA-concept waarin referentieconcepten zijn ingedeeld: functionaliteit die referentiecomponenten leveren; een hiërarchie met de doelgroepen als wortel. Waarden uit de GEMMA.'
   bron: '[#146](../bronduidingen/issues/146.md) r3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept'
 - id: bedrijfsfunctie
   naam: Bedrijfsfunctie
-  soort: gegeven
-  definitie: 'GEMMA-concept waarin referentieconcepten zijn ingedeeld: wat een gemeente doet; een hiërarchie onder de GEMMA-domeinen. Filter in de catalogus, tot en met de elementen met `GEMMA type=Bedrijfsfunctie`.'
+  soort: waardenlijst
+  definitie: 'GEMMA-concept waarin referentieconcepten zijn ingedeeld: wat een gemeente doet; een hiërarchie onder de GEMMA-domeinen. Waarden uit de GEMMA.'
   bron: '[#146](../bronduidingen/issues/146.md) r3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept'
 - id: doelgroep
   naam: Doelgroep
-  soort: gegeven
-  definitie: 'GEMMA-concept: ordening van applicatieservices naar de groep gebruikers, zoals inwoners en ondernemers. Filter in de catalogus.'
+  soort: waardenlijst
+  definitie: 'GEMMA-concept: ordening van applicatieservices naar de groep gebruikers, zoals inwoners en ondernemers. Waarden uit de GEMMA.'
   bron: '[#146](../bronduidingen/issues/146.md) r3'
   andere_termen: 'GEMMA: `GEMMA subtype=Doelgroep` (wordt uitgefaseerd)'
 - id: gemma-domein
@@ -57,6 +131,13 @@ begrippen:
   definitie: '"Groepering van bedrijfsfuncties uit de GEMMA: de top van hun hiërarchie; een eigen filter in de catalogus." Hoort bij een referentiearchitectuur; een referentieconcept is erin *ingedeeld*, een afgeleide relatie zoals *Domeinfilter* van een referentiecomponent.'
   bron: '[document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 74; [#146](../bronduidingen/issues/146.md) r3; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), GEMMA-domein; besluiten van de redacteur, 2026-12-02 (begrip, naam)'
   andere_termen: 'GEMMA: `GEMMA subtype=Domein`. Document: domein'
+  attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam van het domein.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)'
 - id: standaard-standaardversie
   naam: Standaard, Standaardversie
   soort: entiteit
@@ -66,15 +147,29 @@ begrippen:
   definitie: Standaard uit de GEMMA, met versies die elk een eigen status hebben. Software ondersteunt een standaardversie (Compliancy); verplicht of aanbevolen is een eigenschap van de koppeling tussen referentiecomponent en standaard.
   bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Standaardversie'
   andere_termen: 'PvE 1, 4: standaarden'
-- id: gemma-type
-  naam: GEMMA type
-  soort: gegeven
-  definitie: Welk soort GEMMA-concept een element is (Referentiecomponent, Standaard, Bedrijfsfunctie, …); met het ArchiMate-type de basis voor de filters.
-  bron: '[#146](../bronduidingen/issues/146.md) r3, r4; [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)'
-  andere_termen: '*GEMMA subtype* (Doelgroep, Domein): wordt uitgefaseerd ([#146](../bronduidingen/issues/146.md) r4)'
-- id: externe-url
-  naam: Externe URL
-  soort: gegeven
-  definitie: De link van een referentieconcept naar GEMMA Online.
-  bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (`externeURL`) ([Referentiearchitectuur 76](referentiearchitectuur.md#76-doorverwijzen-naar-gemma-online))'
-  andere_termen: Zie *basis-URL GEMMA Online* ([Begrippen](begrippen.md))
+  attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam van de standaard.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+    andere_termen: 'GIV: `volledigeNaam`'
+  - id: versie
+    naam: Versie
+    definitie: Aanduiding van de standaardversie.
+    type: tekst
+    kardinaliteit: '1'
+    bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
+  - id: status
+    naam: Status
+    definitie: Status van de standaardversie uit de GEMMA, zoals Einde ondersteuning of Teruggetrokken.
+    type: open
+    kardinaliteit: ?..1
+    bron: '[GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)'
+  - id: overige-gegevens
+    naam: Overige gegevens van het GIV
+    definitie: 'Omschrijving, beheerorganisatie, standaardtype, grondslag, modelverwijzing, compliancy-instrument en de statusgegevens van Forum Standaardisatie. Open: welke de catalogus uit de GEMMA overneemt.'
+    type: open
+    kardinaliteit: open
+    bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'

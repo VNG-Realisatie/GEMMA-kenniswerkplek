@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht (2026-12-03, blok 1 van het informatiemodel klaar). Wordt bij elke overdracht overschreven.
+Overdracht (2026-12-03, blok 2 van het informatiemodel klaar). Wordt bij elke overdracht overschreven.
 
 ## Stand van zaken
 
@@ -11,15 +11,20 @@ Overdracht (2026-12-03, blok 1 van het informatiemodel klaar). Wordt bij elke ov
 
 ## Volgende klus
 
-1. Blok 2 van [het plan voor het informatiemodel](plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md): attributen aanvullen uit de vijf bronnen, met de bron per attribuut; wat geen bron uitwerkt, is *open*. Eerst een voorstel voor de velden van een attribuut (de gegevens die nu als begrip staan, zoals CBS-nummer, worden attributen onder hun entiteit) en voor de tabel op de pagina; de redacteur keurt dat.
+1. Blok 3 van [het plan voor het informatiemodel](plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md): de beslisronde; de punten staan in de rij van blok 3. Leg ze gegroepeerd voor, met een voorstel; vragen voor de product owner in [todo.md](todo.md).
 2. De redacteur, los daarvan: de vragen aan de product owner voorleggen.
+
+## Blok 2 (klaar, 2026-12-03)
+
+- Attributen staan onder `attributen` bij een begrip, of per sectie voor alle objecten; de pagina toont per entiteit een tabel. Formaat gekeurd door de redacteur: kardinaliteit als code (`1`, `0..1`, `1..*`, `0..*`, `?` voor wat niet beslist is, *open*), geen aparte kolommen verplicht en meer.
+- De voormalige gegevens zijn attributen of waardenlijsten; Applicatieservice, Bedrijfsfunctie en Doelgroep zijn waardenlijsten met een attribuut bij Referentieconcept. Logging van rechten blijft een begrip van soort *gegeven*.
+- Nog niet gekeurd door de redacteur: de gerenderde pagina met de attributen.
 
 ## Blok 1 (klaar, 2026-12-03)
 
-- `informatiemodel/*.yaml` (een bestand per sectie plus `pagina.yaml`) is de bron; `tools/informatiemodel.py` heeft `render`, `dekking` en `skelet`, met tests. De pagina is inhoudelijk gelijk aan de vorige.
-- Dekking: 0 fouten; meldingen voor Organisatierol, Programma en Prijsmodel (geen Archi-object). Relaties hebben nog geen Archi-id.
-- Een begrip heeft `soort`, `archi` (één id of een lijst), `definitie`, `bron` en `andere_termen` als tekst met links; een waarde heeft `van`.
+- `informatiemodel/*.yaml` (een bestand per sectie plus `pagina.yaml`) is de bron; `tools/informatiemodel.py` heeft `render`, `dekking` en `skelet`, met tests.
+- Dekking: 0 fouten; meldingen voor begrippen zonder Archi-object (Organisatierol, Programma en de waardenlijsten die niet in het model staan). Relaties hebben nog geen Archi-id.
 
 ## Modeladvies
 
-Blok 2 is middel. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md; voer blok 2 uit en leg eerst het formaat van een attribuut en de tabel voor."
+Blok 3 is hoog (oordelen over open punten die doorwerken in de eisen): kies een sterker model of een hogere redeneerinspanning. Nieuwe Sessie verstandig, startprompt: "Wiki softwarecatalogus: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md; voer blok 3 uit en leg de beslispunten gegroepeerd voor met een voorstel."
