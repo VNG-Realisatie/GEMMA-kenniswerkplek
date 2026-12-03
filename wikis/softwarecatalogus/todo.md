@@ -84,7 +84,7 @@ Uit de beslisronde van [Beheren content en configuratie](specificaties/beheren-c
 
 Open vragen uit [Referentiearchitectuur](specificaties/referentiearchitectuur.md) die bij een ander functiegebied horen.
 
-- [ ] **Niet-functioneel (overgeslagen): Ondersteunde browsers.** De weergave van een view moet werken in de browsers die bezoekers het meest gebruiken ([#68](bronduidingen/issues/68.md) r19); de lijst staat daar in een afbeelding, [#160](bronduidingen/issues/160.md) r7 noemt Edge, Chrome en Firefox (Edge en Chrome samen 70% van de bezoekers). Te doen: de ondersteunde browsers als tekst vastleggen bij de niet-functionele eisen. Specificatie: 77.
+- [x] **Niet-functioneel (overgeslagen): Ondersteunde browsers.** De weergave van een view moet werken in de browsers die bezoekers het meest gebruiken ([#68](bronduidingen/issues/68.md) r19); de lijst staat daar in een afbeelding, [#160](bronduidingen/issues/160.md) r7 noemt Edge, Chrome en Firefox (Edge en Chrome samen 70% van de bezoekers). Te doen: de ondersteunde browsers als tekst vastleggen bij de niet-functionele eisen. Gedaan (2026-12-03): Edge, Chrome en Firefox, en de norm voor de laadtijd geldt in alle drie (besluit van de redacteur). Specificatie: 77.
 
 ## Vragen aan de product owner (Toegangsbeveiliging, 2026-12-02)
 
