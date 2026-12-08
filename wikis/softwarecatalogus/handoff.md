@@ -24,6 +24,7 @@ Overdracht (2026-12-08, vragen over aanmelden en organisaties beantwoord). Wordt
 - De acht vragen over aanmelden en organisaties zijn beantwoord door de product owner en verwerkt in Organisatie 63–66, Gebruik 39 en Toegangsbeveiliging 82 (2026-12-08). Elk publiek formulier is beschermd tegen spam (Niet-functioneel 92); welke controles GEMMA Online gebruikt, staat bij de vragen aan ArchiXL ([todo](todo.md)).
 - Beantwoord door de product owner (2026-12-08): activeren en beheerders na de migratie (Data-migratie 30), geen notificaties, bewaartermijnen (Niet-functioneel 90) en een account heeft altijd een organisatie (Toegangsbeveiliging 81). Een organisatie met aanbod dat nog wordt gebruikt, wordt niet verwijderd: VNG wordt registratiebeheerder (Organisatie 64).
 - Registrator, registratiebeheerder, derde en in beheer nemen vervangen *overnemen* en de overnamestatus ([Begrippen](specificaties/begrippen.md#aanbod)); wie welk aanbod ziet, staat in de tabel in Toegangsbeveiliging 79 (product owner, 2026-12-08).
+- Het werk staat op de branch `development`; `main` is voor de specificatie die aan de opdrachtnemer is vrijgegeven, met een tag per vrijgave ([AGENTS.md](../../AGENTS.md), Werkwijze). Er is nog geen versie vrijgegeven (besluit van de redacteur, 2026-12-08).
 
 ## Volgende klus
 
