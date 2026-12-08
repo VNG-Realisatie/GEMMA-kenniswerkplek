@@ -17,10 +17,10 @@ Per functiegebied staat er één pagina, ingedeeld zoals het PvE: [Aanbod](speci
 
 | Map of bestand | Voor wie | Wat erin staat |
 |---|---|---|
-| [specificaties/](specificaties) | lezers | Het resultaat: de eisen per functiegebied, het procesoverzicht, de begrippen en het informatiemodel. |
-| [docs/](docs) | lezers | Achtergrond: [bronnen](docs/bronnen.md) en [issues als achtergrond](docs/issues.md) (GitHub-issues die geen specificatie bepalen, maar wel context geven). |
+| `specificaties/` | lezers | Het resultaat: de eisen per functiegebied, het procesoverzicht, de begrippen en het informatiemodel. |
+| `docs/` | lezers | Achtergrond: [bronnen](docs/bronnen.md) en [issues als achtergrond](docs/issues.md) (GitHub-issues die geen specificatie bepalen, maar wel context geven), en de [release note](docs/release-note.md) met de wijzigingen in de specificaties. |
 | [todo.md](todo.md) | lezers | Vragen aan de product owner en wat in een bron moet worden aangepast. |
-| [bronduidingen/](bronduidingen) | lezers | Wat elke bron betekent voor de eisen; de specificaties verwijzen hierheen. |
-| [bronnen/](bronnen) | herleiding | De bronnen zelf, als momentopname. Wijzigt nooit. |
-| [werkwijze/](werkwijze) | redactie | De werkregels in [regels/](werkwijze/regels), de [plannen](werkwijze/plannen) en de bron van het informatiemodel in [informatiemodel/](werkwijze/informatiemodel) (YAML; de leesbare pagina staat in specificaties). |
-| [handoff.md](handoff.md), [tools/](tools), [AGENTS.md](AGENTS.md) | redactie | Lopend werk, overdracht, scripts en de regels voor de AI-assistent. |
+| `bronduidingen/` | lezers | Wat elke bron betekent voor de eisen; de specificaties verwijzen hierheen. |
+| `bronnen/` | herleiding | De bronnen zelf, als momentopname. Wijzigt nooit. |
+| `werkwijze/` | redactie | De werkregels in `werkwijze/regels/`, de `werkwijze/plannen/`, het [logboek](werkwijze/logboek.md) en de bron van het informatiemodel in `werkwijze/informatiemodel/` (YAML; de leesbare pagina staat in specificaties). |
+| [handoff.md](handoff.md), `tools/`, [AGENTS.md](AGENTS.md) | redactie | Lopend werk, overdracht, scripts en de regels voor de AI-assistent. |

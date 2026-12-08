@@ -1,0 +1,20 @@
+# Logboek
+
+Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
+
+## 2026-12-08
+
+- Antwoorden van de product owner verwerkt: aanmelden en organisaties, toegang vragen, accounts, migratie van gebruikers en bewaartermijnen.
+- *Overnemen* en de overnamestatus vervangen door registrator, registratiebeheerder en in beheer nemen.
+- Branch `development` ingericht; `main` is voor vrijgegeven versies.
+
+## 2026-12-03
+
+- Informatiemodel getoetst aan criteria, API's en AMEFF-export ([plan](plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md), Blok 4) en aangevuld; nieuwe momentopname van het Archi-model.
+- Omzettingstabellen voor Data-migratie beslist.
+- Open vragen in de specificaties doorgelopen; wat overbleef, is een vraag aan de product owner.
+- Niet-functionele eisen uitgewerkt, met de bronduidingen van 15 issues.
+- Aanbod en Gebruik: diensten en koppelingen van aanbieders, een applicatie terugtrekken, en standaardversies bij een applicatie (#284).
+- Wizards uit specificaties en bronduidingen gehaald.
+- Terminologie: *applicatie* in plaats van *pakket*.
+- Steekproef uit het eerste plan afgesloten.
