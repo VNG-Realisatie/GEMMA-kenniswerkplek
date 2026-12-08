@@ -91,13 +91,13 @@ begrippen:
     type: URL
     kardinaliteit: 0..1
     bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-  - id: overnamestatus
-    naam: Overnamestatus
-    definitie: Of de aanbieder de door een ander opgevoerde applicatie heeft overgenomen.
+  - id: registratiebeheerder
+    naam: Registratiebeheerder
+    definitie: Wie de registratie van de applicatie nu beheert.
     type: waardenlijst
-    waardenlijst: overnamestatus
+    waardenlijst: registratiebeheerder
     kardinaliteit: '1'
-    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
+    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen))
 - id: softwaretype
   naam: Softwaretype
   soort: waardenlijst
@@ -177,12 +177,12 @@ begrippen:
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie)'
   andere_termen: 'Archi-model tot 2026-12-03: Status en datum aanbod'
   beheer: vast
-- id: overnamestatus
-  naam: Overnamestatus
+- id: registratiebeheerder
+  naam: Registratiebeheerder
   soort: waardenlijst
-  definitie: 'Niet overgenomen, overgenomen of geweigerd. Niet overgenomen is software of een koppeling die een gebruik-beheerder namens een aanbieder opvoerde en die de aanbieder nog niet heeft overgenomen; geweigerd is wat de aanbieder weigerde, en dat de functioneel beheerder afhandelt ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-applicaties-overnemen), [9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders)).'
-  bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam); besluit van de redacteur, 2026-12-03 (geweigerd)
-  andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. Archi-model: ontbreekt'
+  definitie: 'Aanbieder, derde, VNG. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf. Derde: een andere organisatie registreerde namens de aanbieder, die de registratie nog niet in beheer nam. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde. Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen))
+  andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. Archi-model: ontbreekt. Eerder in de wiki: Overnamestatus (niet overgenomen, overgenomen, geweigerd)'
   beheer: vast
 - id: licentie
   naam: Licentie
@@ -225,7 +225,7 @@ begrippen:
 - id: geschikt-voor
   naam: Geschikt voor
   soort: relatie
-  definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per software; bij een door een gemeente of samenwerking opgevoerde applicatie die de aanbieder nog niet overnam, de opgave van die afnemer, tot de aanbieder haar overneemt ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+  definitie: Een applicatie is geschikt voor referentiecomponenten, systeemsoftware voor technologiecomponenten; de opgave van de aanbieder, meer per software; bij een applicatie met registratiebeheerder derde de opgave van die derde, tot de aanbieder de registratie in beheer neemt ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../bronduidingen/issues/4.md) r5'
   andere_termen: 'PvE 2: classificeren. AMEFF-export: *is geschikt voor*'
 - id: beheerd-of-geraadpleegd
@@ -268,6 +268,13 @@ begrippen:
     waardenlijst: prijsmodel
     kardinaliteit: '1'
     bron: '[Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)'
+  - id: registratiebeheerder
+    naam: Registratiebeheerder
+    definitie: Wie de registratie van de dienst nu beheert.
+    type: waardenlijst
+    waardenlijst: registratiebeheerder
+    kardinaliteit: '1'
+    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen))
 - id: diensttype
   naam: Diensttype
   soort: waardenlijst
@@ -376,7 +383,7 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee applicaties (interne koppeling), of tussen een applicatie en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een overnamestatus, een toelichting, of zij is afgewezen, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
+  definitie: 'Verbinding tussen twee applicaties (interne koppeling), of tussen een applicatie en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde. Heeft een richting, een protocol, een aanbodstatus met datum, een registratiebeheerder, een toelichting, of zij is afgewezen, en kan *gerealiseerd zijn met intermediair* en bedrijfsobjecten uitwisselen (*gegevensuitwisseling van*).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'GIV: subtype van Voorziening. PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   attributen:
@@ -422,13 +429,13 @@ begrippen:
     type: datum
     kardinaliteit: 0..1
     bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-  - id: overnamestatus
-    naam: Overnamestatus
-    definitie: Of de aanbieder de door een ander opgevoerde koppeling heeft overgenomen.
+  - id: registratiebeheerder
+    naam: Registratiebeheerder
+    definitie: Wie de registratie van de koppeling nu beheert.
     type: waardenlijst
-    waardenlijst: overnamestatus
+    waardenlijst: registratiebeheerder
     kardinaliteit: '1'
-    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluiten van de redacteur, 2026-12-02 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren); naam)
+    bron: PvE 10 (geciteerd in [#12](../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen))
   - id: afgewezen
     naam: Afgewezen
     definitie: 'Of de koppeling is afgewezen door de aanbieder van een gekoppelde applicatie die niet de eigenaar van de koppeling is. Voorbeeld: aanbieder A registreert een koppeling tussen haar applicatie A en applicatie B van aanbieder B; aanbieder A is eigenaar van de koppeling, en aanbieder B wijst haar af. Wat er daarna gebeurt, staat in [Gebruik 40](gebruik.md#40-koppelingen-registreren).'

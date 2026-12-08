@@ -1,21 +1,10 @@
 # Todo
 
-Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerkt of de redacteur of de product owner moet beslissen. Elk punt noemt de bron, de afwijking en waar de specificatie ernaar verwijst. Het Archi-model Softwarecatalogus is leidend ([Bronnen](docs/bronnen.md)) en conceptueel: entiteiten, relaties en hun namen moeten kloppen en compleet zijn; gegevens, waarden en kardinaliteiten staan in [Informatiemodel](specificaties/informatiemodel.md), niet hier (besluit van de redacteur, 2026-12-02). Beantwoorde vragen en afgeronde punten staan hier niet meer; wat besloten is, staat in de specificaties, het informatiemodel en de bijlage met omzettingstabellen.
+Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerkt, de redacteur of de product owner moet beslissen, of een ander iets moet uitzoeken. Elk punt noemt de bron, de afwijking en waar de specificatie ernaar verwijst. Het Archi-model Softwarecatalogus is leidend ([Bronnen](docs/bronnen.md)) en conceptueel: entiteiten, relaties en hun namen moeten kloppen en compleet zijn; gegevens, waarden en kardinaliteiten staan in [Informatiemodel](specificaties/informatiemodel.md), niet hier (besluit van de redacteur, 2026-12-02). Beantwoorde vragen en afgeronde punten staan hier niet meer; wat besloten is, staat in de specificaties, het informatiemodel en de bijlage met omzettingstabellen.
 
 ## Vragen aan de product owner
 
 De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n van het Programma van Eisen (Bijlage 1.2). Een antwoord gaat in de specificatie, niet in het vervangen document Registratie van organisaties 0.1 (besluit van de redacteur, 2026-12-03).
-
-### Aanmelden en organisaties
-
-- [ ] **Signaal bij een nieuwe aanmelding.** Krijgt de functioneel beheerder een melding (e-mail naar een functionele mailbox) naast het overzicht van aanmeldingen? PvE 63.
-- [ ] **Afwijzen.** Wat gebeurt er met een aanmelding die niet wordt goedgekeurd: terug naar de aanmelder met toelichting, verwijderen, of de status Afgewezen? PvE 64.
-- [ ] **Verplichte gegevens.** Het document Registratie van organisaties 0.1 noemt verschillende verplichte gegevens (§4, §6 stap 3, §9). Wij volgen §4: naam, organisatietype, organisatierol, website, algemeen e-mailadres en aanspreekpunt. Klopt dat, en is het telefoonnummer van de organisatie verplicht? PvE 63.
-- [ ] **Aanvullende vragen per organisatietype.** Registratie van organisaties 0.1 §4: "wordt afzonderlijk vastgesteld". Welke vragen zijn dat? PvE 63.
-- [ ] **Werking van samenvoegen.** Welke relaties gaan over bij samenvoegen (aanbod, gebruik, koppelingen, diensten, contactpersonen, deelname aan samenwerkingen), en verdwijnt de oude organisatie (met een verwijzing naar de nieuwe) of wordt zij Inactief? De accountkoppelingen gaan mee. PvE 65.
-- [ ] **Register voor gemeenten en samenwerkingen.** Komen ze uit een register (CBS, organisaties.overheid.nl, TOOI), met een signaal bij een herindeling, of voert de functioneel beheerder ze met de hand op? PvE 65, 66.
-- [ ] **Wie de deelname aan een samenwerking vastlegt.** Wie registreert dat een gemeente deelnemer van een samenwerking is: de samenwerking, de gemeente, of de een met bevestiging door de ander? Dat bepaalt voor wie een samenwerking gebruik mag registreren. PvE 39.
-- [ ] **Zelf aanmelden bij een bestaande organisatie.** PvE 82 (Eis) wil dat nieuwe gebruikers zich aanmelden en dat de beheerder fiatteert. Het document Gebruikers en autorisatie (§4, §11) kent alleen de route per e-mail naar de beheerder en laat een registratieformulier open. Komt er een formulier, of vervult die route de eis? En hoe vindt een nieuwe gebruiker de beheerder van zijn organisatie, nu een bezoeker de contactgegevens van een gemeente niet ziet? PvE 82.
 
 ### Sectoren en referentiearchitecturen
 
@@ -25,18 +14,13 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 ### Aanbod en gebruik
 
 - [ ] **Contact met een ontbrekende aanbieder.** Wie benadert een aanbieder die niet in de catalogus staat om toe te treden (gemeenten, VNG of beide), en wat gebeurt er als zij niet reageert? PvE 10.
+- [ ] **Diensten voor een koppeling van een afnemer.** Een aanbieder ziet de koppelingen van afnemers niet (PvE 40, 84), maar kan wel een dienst vastleggen voor een koppeling die een afnemer zelf realiseerde (PvE 16). Voorstel: dat laatste vervalt, want de eigenaar verraadt wie de koppeling gebruikt.
 - [ ] **Beoordelingen in scope?** PvE 18 en 46 (Wens) vragen ratings en testimonials. Zo ja: wat is een beoordeling (cijfer, sterren of tekst), wie ziet hem, kan de aanbieder reageren, is hij anoniem, en mag alleen een afnemer die de dienst gebruikt beoordelen?
 - [ ] **Sterren.** Wat is "voortgang gemeenten (sterren)", en hoe verdient een gemeente een ster? PvE 20, 42.
 - [ ] **Eis of wens.** Een besluitnemer gaf contractinformatie het label *Buiten scope oplevering*, en de leverancier stelde voor er een wens van te maken. Blijft PvE 36 een eis?
 - [ ] **Beginwaarden van de prijsvorm van een dienst.** De prijsvorm is verplicht (PvE 16), maar geen bron noemt waarden. Voorstel: vaste prijs, per uur, abonnement, op aanvraag, kosteloos.
 - [ ] **BIV-niveau.** Het model kent laag, midden en hoog voor beschikbaarheid, integriteit en vertrouwelijkheid; geen bron bevestigt dat. Klopt dat, of gebruiken gemeenten een andere indeling (zoals de BBN-niveaus van de BIO)? PvE 37.
 - [ ] **Herkomst van de bedrijfsobjecten.** Komt de lijst bedrijfsobjecten (zoals Zaak, Natuurlijk persoon) met de GEMMA-release mee, zodat de import van PvE 73 haar bijwerkt, of komt ze uit het GGM, met een eigen beheer? PvE 21, 40, 45.
-
-### Gebruikers, rollen en bewaartermijnen
-
-- [ ] **Gebruikers en rollen migreren.** Hoe activeert een gebruiker zijn account na de migratie, en wie is het eerste beheeraccount van een gemigreerde organisatie? Voorstel: de contactpersoon wordt aanspreekpunt en beheerder; elk account krijgt een uitnodiging waarmee de gebruiker de tweede factor instelt, en een verlopen link stuurt de beheerder of de functioneel beheerder opnieuw. PvE 30, 78, 80.
-- [ ] **Notificaties.** De huidige catalogus kent een notificatievoorkeur per gebruiker. Kent de nieuwe catalogus notificaties? Zo ja, dan gaat de voorkeur mee; zo nee, dan vervalt zij. PvE 30.
-- [ ] **Bewaartermijnen.** Hoe lang worden de audit-logging (met de logging van rechten, Gebruikers en autorisatie §8, §11), de technische logging en de gebruiksgebeurtenissen bewaard, en hoe lang blijft een account zonder accountkoppeling bestaan? PvE 78, 90.
 
 ### Besloten API's
 
@@ -46,6 +30,12 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 
 - [ ] **Beginschermen per rol.** Voorlopig is er één dashboard voor iedereen. Komen er beginschermen per rol, en welke blokken zijn er? Voorstel: de functioneel beheerder stelt per rol een beginscherm samen uit een tekst en blokken uit een vaste set (werkvoorraad, nieuw opgevoerde applicaties, aflopende overeenkomsten, aanmeldingen). PvE 26 (Wens).
 - [ ] **Welke teksten zijn te wijzigen?** Ook labels, of alleen toelichtingen en foutmeldingen? Voorstel: elk label, elke toelichting en elke foutmelding, zonder nieuwe release. PvE 23.
+
+## Vragen aan ArchiXL
+
+ArchiXL is opdrachtnemer voor GEMMA Online.
+
+- [ ] **Controles bij publieke formulieren.** Elk publiek formulier krijgt een spamfilter en extra controles zoals ArchiXL voor GEMMA Online maakte (besluit van de product owner, 2026-12-08). Het [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen) toont alleen de bevestiging van het e-mailadres en de beoordeling door een beheerder. Welke spamfilter gebruikt het, en welke controles doet de server? Het antwoord wordt toetsbare criteria in [Niet-functioneel 92](specificaties/niet-functioneel.md#92-inloggen-met-twee-factoren). PvE 63, 82, 92.
 
 ## Doorgeschoven naar andere functiegebieden
 

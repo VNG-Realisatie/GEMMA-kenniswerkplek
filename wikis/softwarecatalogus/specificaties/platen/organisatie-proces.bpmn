@@ -40,7 +40,7 @@
     <bpmn:startEvent id="Start_aanbieder" name="Aanbieder wil deelnemen" />
     <bpmn:exclusiveGateway id="Keuze_geregistreerd" name="Door afnemer geregistreerd?" />
     <bpmn:task id="Taak_aanmelden" name="Organisatie aanmelden (63)" />
-    <bpmn:task id="Taak_overnemen" name="Registratie van afnemer overnemen (67)" />
+    <bpmn:task id="Taak_overnemen" name="Registratie van derde in beheer nemen (67)" />
     <bpmn:startEvent id="Start_ontbrekend" name="Aanbieder ontbreekt" />
     <bpmn:task id="Taak_ontbrekend" name="Ontbrekende aanbieder registreren (67)" />
     <bpmn:endEvent id="Einde_afnemers" name="Zichtbaar voor afnemers" />

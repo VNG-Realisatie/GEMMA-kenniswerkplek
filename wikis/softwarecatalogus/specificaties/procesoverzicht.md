@@ -1,7 +1,7 @@
 ---
 id: procesoverzicht
 type: specificaties
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Procesoverzicht
@@ -30,7 +30,7 @@ Groenblauw. De functioneel beheerder importeert een nieuwe GEMMA-release als AME
 
 ## Organisatie
 
-Oranje. Een aanbieder meldt haar organisatie aan of neemt de registratie door een afnemer over; de functioneel beheerder beoordeelt en activeert, voert gemeenten en samenwerkingen zelf op en voegt organisaties samen na een herindeling. Daarna is de organisatie te raadplegen en houdt de aanbod-beheerder haar gegevens bij. Details: [Organisatie](organisatie.md).
+Oranje. Een aanbieder meldt haar organisatie aan of neemt de registratie door een derde in beheer; de functioneel beheerder beoordeelt en activeert, voert gemeenten en samenwerkingen zelf op en voegt organisaties samen na een herindeling. Daarna is de organisatie te raadplegen en houdt de aanbod-beheerder haar gegevens bij. Details: [Organisatie](organisatie.md).
 
 ![Swimlane: registratie van organisaties](platen/organisatie-proces.svg)
 
@@ -42,7 +42,7 @@ Rood. Voor een actieve organisatie maakt de functioneel beheerder het eerste beh
 
 ## Aanbod
 
-Groen. De aanbod-beheerder registreert en classificeert een applicatie, legt contactpersonen en diensten vast en houdt het aanbod actueel; een gebruik-beheerder kan een ontbrekende applicatie opvoeren namens de aanbieder, die haar overneemt of weigert. Bezoekers en raadplegers zoeken, filteren en vergelijken het aanbod. Details: [Aanbod](aanbod.md).
+Groen. De aanbod-beheerder registreert en classificeert een applicatie, legt contactpersonen en diensten vast en houdt het aanbod actueel; een gebruik-beheerder kan een ontbrekende applicatie opvoeren namens de aanbieder, die de registratie in beheer neemt of dat weigert. Bezoekers en raadplegers zoeken, filteren en vergelijken het aanbod. Details: [Aanbod](aanbod.md).
 
 ![Swimlane: aanbod](platen/aanbod-proces.svg)
 

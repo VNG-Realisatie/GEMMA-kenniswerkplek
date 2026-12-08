@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Data-migratie
@@ -90,7 +90,7 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 *Door gemeenten toegevoegde applicaties*
 
 - Een extern product, dat een gemeente of samenwerking zelf aan haar applicatieoverzicht toevoegde, wordt gesplitst in software, softwareversie en organisatie, met vastgelegd wie ze aanmaakte: "Vastgelegd wordt door welke gemeente of samenwerking de [voorziening(versie)] en [Organisatie] oorspronkelijk is aangemaakt." ([Bijlage 1.1, *Mapping naar informatiemodel*, External product](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend))
-- Zo'n applicatie krijgt de overnamestatus niet overgenomen en *geregistreerd door* de gemeente of samenwerking; bestaat de aanbieder als organisatie, dan krijgt zij een signaal en kan zij de applicatie overnemen ([Aanbod 6](aanbod.md#6-door-afnemers-toegevoegde-applicaties-overnemen) en [10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Een organisatie die alleen uit een extern product komt, is een aanbieder die een afnemer registreerde ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)).
+- Zo'n applicatie krijgt registratiebeheerder derde en *geregistreerd door* de gemeente of samenwerking; bestaat de aanbieder als organisatie, dan krijgt zij een signaal en kan zij de registratie in beheer nemen ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen) en [10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Een organisatie die alleen uit een extern product komt, is een aanbieder die een derde registreerde ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)).
 - Dubbelingen worden zoveel mogelijk samengevoegd: "Wens is dat zoveel mogelijk de dubbelingen worden opgelost." ([Bijlage 1.1, *Mapping naar informatiemodel*, External product](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)) Vóór de definitieve migratie worden de externe applicaties en hun leveranciers ontdubbeld met data-cleansing en AI: de migratie maakt er tabellen van en biedt die aan voor ontdubbeling, en leest de ontdubbelde tabellen weer in. De opdrachtnemer ontdubbelt; de functioneel beheerder keurt de ontdubbelde tabellen goed voordat ze worden ingelezen.
 - Een softwareversie die een gemeente of samenwerking opvoerde, vervalt als de leverancier dezelfde versie registreerde: "Versies vanuit gebruik blijven alleen behouden als er geen leverancier-moduleversie bestaat." ([#23](../bronduidingen/issues/23.md) r23) Het gebruik van de vervallen versie gaat naar die van de leverancier *(afgeleid: anders verliest de afnemer zijn gebruik)*.
 
@@ -113,7 +113,12 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 
 *Gebruikers en rollen*
 
-- De gebruikers en hun rollen gaan mee: "Gebruikers en rollen" wordt "Gebruikers en rollen van organisatie" ([Bijlage 1.1, *Mapping overig*](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)). Een account dat in de 3 jaar vóór de definitieve migratie niet heeft ingelogd, gaat niet mee ([omzettingstabellen](data-migratie-omzetting.md#account-accountkoppeling-en-contactpersoon)). Welke rol elke gebruiker krijgt, staat in de [omzettingstabellen](data-migratie-omzetting.md#waarden-rol); hoe een gebruiker zijn account activeert en wie het eerste beheeraccount is, is een vraag aan de product owner.
+- De gebruikers en hun rollen gaan mee: "Gebruikers en rollen" wordt "Gebruikers en rollen van organisatie" ([Bijlage 1.1, *Mapping overig*](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)). Een account dat in de 3 jaar vóór de definitieve migratie niet heeft ingelogd, gaat niet mee ([omzettingstabellen](data-migratie-omzetting.md#account-accountkoppeling-en-contactpersoon)). Welke rol elke gebruiker krijgt, staat in de [omzettingstabellen](data-migratie-omzetting.md#waarden-rol).
+- De huidige beheerders van een organisatie blijven beheerder. Heeft een gemigreerde organisatie geen beheerder, dan wijst de functioneel beheerder er op verzoek een aan, langs de route van [Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount); niemand krijgt door de migratie vanzelf een beheerdersrol.
+- Een gemigreerd account is pas te gebruiken na activering: de gebruiker krijgt per e-mail een uitnodiging met een activatielink en stelt zijn wachtwoord en tweede factor in ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven), [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren)).
+- Is de link verlopen, dan vraagt de gebruiker op de inlogpagina zelf een nieuwe aan; die gaat alleen naar het e-mailadres van het account.
+- De uitnodigingen gaan alleen uit bij de livegang, na een expliciete opdracht van de functioneel beheerder of de technisch beheerder; de migratie zelf verstuurt er geen.
+- De migratie en het uitnodigen zijn te testen zonder dat gemigreerde gebruikers e-mail ontvangen, ook bij een proefmigratie.
 
 *Verouderde GEMMA-verwijzingen*
 
@@ -140,5 +145,4 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 
 **Open vragen**
 
-- **Omzetting.** De open vragen over de omzetting staan in de [bijlage](data-migratie-omzetting.md#open-vragen).
-- **Gebruikers.** Hoe activeert een gebruiker zijn account, en wie is het eerste beheeraccount van een gemigreerde organisatie? *Vraag aan de product owner* ([todo](../todo.md)).
+Geen.

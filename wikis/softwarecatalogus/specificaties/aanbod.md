@@ -25,7 +25,7 @@ pve:
 - '19'
 - '20'
 - '21'
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Aanbod
@@ -34,7 +34,7 @@ Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [aanbod-proces.bpmn](platen/aanbod-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een niet overgenomen applicatie, dan gaat zij naar de functioneel beheerder ([6](#6-door-afnemers-toegevoegde-applicaties-overnemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
+High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [aanbod-proces.bpmn](platen/aanbod-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een registratie in beheer te nemen, dan gaat die naar de functioneel beheerder ([6](#6-registraties-van-derden-in-beheer-nemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
 
 ![Swimlane: aanbod](platen/aanbod-proces.svg)
 
@@ -53,10 +53,10 @@ Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.
 | [3](#3-contactpersoon-per-applicatie) | Contactpersoon per applicatie | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
 | [4](#4-ondersteunde-standaarden-en-testrapporten) | Ondersteunde standaarden en testrapporten | Registreren aangeboden pakketten | Eis | gewijzigd | voorgesteld |
 | [5](#5-licentievorm) | Licentievorm | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
-| [6](#6-door-afnemers-toegevoegde-applicaties-overnemen) | Door afnemers toegevoegde applicaties overnemen | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
+| [6](#6-registraties-van-derden-in-beheer-nemen) | Registraties van derden in beheer nemen | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
 | [7](#7-on-premise-of-cloud) | On-premise of cloud | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
 | [8](#8-afnemers-van-een-applicatie-registreren) | Afnemers van een applicatie registreren | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
-| [9](#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders) | Overzicht van door afnemers geregistreerde applicaties en aanbieders | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
+| [9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders) | Overzicht van door derden geregistreerde applicaties en aanbieders | Registreren aangeboden pakketten | Eis | aanvullend | voorgesteld |
 | [10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder) | Ontbrekende applicaties opvoeren namens een aanbieder | Registreren aangeboden pakketten | Eis | gewijzigd | voorgesteld |
 | [11](#11-advies-met-ai) | Advies met AI | Advisering op basis van AI | Wens | gewijzigd | voorgesteld |
 | [12](#12-zoeken-en-filteren-op-diensten) | Zoeken en filteren op diensten | Dienstverleners | Wens | aanvullend | voorgesteld |
@@ -97,6 +97,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Het raadplegen van het aanbod staat open voor elke rol en voor bezoekers zonder account; de autorisatiematrix, die het aan bezoekers en gebruik-raadplegers ontzegt (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook voor [12](#12-zoeken-en-filteren-op-diensten) en [21](#21-applicaties-vergelijken).
 - Meerdere gekozen filters en waarden werken samen als EN: een applicatie voldoet aan alles wat is gekozen.
 - Applicaties van een aanbieder die niet Actief is, staan niet in zoekresultaten en overzichten van het aanbod; in het applicatieoverzicht van een afnemer blijven ze staan, met de vermelding dat de aanbieder inactief is ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)).
+- Een bezoeker ziet alleen aanbod waarvan de aanbieder de gegevens bijhoudt: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook voor [12](#12-zoeken-en-filteren-op-diensten) en [21](#21-applicaties-vergelijken).
 
 *Standaarden*
 
@@ -150,7 +151,7 @@ Geen.
 - Met de applicatie trekt de catalogus de koppelingen terug waarvan zijn organisatie eigenaar is en waarin de applicatie zit, met dezelfde datum; hij ziet vooraf welke dat zijn. Koppelingen en diensten van anderen blijven staan, omdat een aanbieder geen gegevens van anderen wijzigt; hun eigenaar krijgt een signaal en beslist zelf.
 - Bij het terugtrekken krijgen de gebruik-beheerders van de afnemers van de applicatie en van de mee teruggetrokken koppelingen één signaal in hun werkvoorraad: "Aanbieder X heeft applicatie Y teruggetrokken per [datum]: hij levert en ondersteunt haar niet meer. Uw gebruik blijft staan; pas zo nodig de gebruiksstatus aan." Het gebruik zelf verandert niet; de afnemer beslist over de gebruiksstatus.
 - In het portfolio van de aanbieder ([19](#19-beheren-in-een-tabel)) en bij het zoeken in het aanbod staat het filter standaard op *niet teruggetrokken*: een applicatie valt weg als al haar versies teruggetrokken zijn en de datum voorbij is. Het overzicht noemt hoeveel teruggetrokken applicaties niet zijn getoond, en toont ze met één handeling. Argument: aanbieders willen hun teruggetrokken applicaties meestal niet meer zien; een aparte status *verwijderd* zou voor de afnemers niets toevoegen aan *teruggetrokken*, en een applicatie die voor iedereen verdwijnt, laat hun gebruik verwijzen naar iets wat niemand ziet.
-- In het applicatieoverzicht van een afnemer blijft het gebruik van een teruggetrokken applicatie zichtbaar, met de status teruggetrokken. Gaat de applicatie op in een andere applicatie van de aanbieder: zie [9](#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders). Een nieuw gebruik of een nieuwe koppeling met een teruggetrokken applicatie: zie [Gebruik 35](gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht); een voorgesteld gebruik: zie [8](#8-afnemers-van-een-applicatie-registreren).
+- In het applicatieoverzicht van een afnemer blijft het gebruik van een teruggetrokken applicatie zichtbaar, met de status teruggetrokken. Gaat de applicatie op in een andere applicatie van de aanbieder: zie [9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders). Een nieuw gebruik of een nieuwe koppeling met een teruggetrokken applicatie: zie [Gebruik 35](gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht); een voorgesteld gebruik: zie [8](#8-afnemers-van-een-applicatie-registreren).
 
 **Conflicten**
 
@@ -263,12 +264,12 @@ Geen.
 
 Geen.
 
-### 6 Door afnemers toegevoegde applicaties overnemen
+### 6 Registraties van derden in beheer nemen
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 6 | "Als aanbod-beheerder zie ik de door gebruik-beheerders onder mijn organisatie toegevoegde pakketten, opdat ik het beheer van deze registratie kan overnemen, aanvullen en verbeteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder ziet de applicaties die gebruik-beheerders van afnemers onder zijn organisatie opvoerden ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan ze overnemen in zijn eigen aanbod; daarna doet de aanbieder de verdere registratie en het beheer. Wie de applicatie registreerde, blijft vastgelegd, los van wie eigenaar is. |
+| Omschrijving | Een aanbod-beheerder ziet de applicaties die een derde onder zijn organisatie registreerde ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan de registratie in beheer nemen; daarna is de aanbieder registratiebeheerder. Wie de registrator is, blijft vastgelegd, los van wie eigenaar is. |
 | Informatiemodel | Software met *geregistreerd door* en *is eigenaar van* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -279,18 +280,18 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder ziet de applicaties die gebruik-beheerders onder zijn organisatie hebben toegevoegd ([PvE 6](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De aanbod-beheerder krijgt een signaal, op zijn dashboard of iets dergelijks, van een applicatie die een afnemer voor zijn organisatie toevoegde, en kan haar overnemen en toevoegen aan zijn lijst van applicaties ([#8](../bronduidingen/issues/8.md) r14).
-- Na overname neemt de aanbieder de verdere registratie en het beheer van de applicatie over ([#8](../bronduidingen/issues/8.md) r14), en kan de aanbod-beheerder de registratie aanvullen en verbeteren ([PvE 6](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Na overname heeft de applicatie de overnamestatus overgenomen *(afgeleid: volgens PvE 10 heeft de applicatie een concept-status tot de echte aanbieder haar overneemt)*.
-- Een applicatie houdt vast welke organisatie haar registreerde, los van de aanbieder die er eigenaar van is ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
-- Na overname beheert alleen de aanbieder de applicatie; de afnemer die haar registreerde, kan haar niet meer wijzigen. Het gebruik van de afnemer blijft staan *(afgeleid: het gebruik is van de applicatie, niet van de registratie, [#8](../bronduidingen/issues/8.md))*.
-- De aanbod-beheerder kan een applicatie die een afnemer onder zijn organisatie opvoerde, weigeren, met een reden; de applicatie krijgt de overnamestatus geweigerd ([informatiemodel](informatiemodel.md#aanbod)) en de registratie gaat naar de functioneel beheerder ([9](#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders)).
+- De aanbod-beheerder krijgt een signaal, op zijn dashboard of iets dergelijks, van een applicatie die een derde voor zijn organisatie registreerde, en kan de registratie in beheer nemen en de applicatie toevoegen aan zijn lijst van applicaties ([#8](../bronduidingen/issues/8.md) r14).
+- De aanbieder is dan registratiebeheerder ([#8](../bronduidingen/issues/8.md) r14): de vermelding *Gegevens bijgehouden door derde* vervalt, en de aanbod-beheerder kan de registratie aanvullen en verbeteren ([PvE 6](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Zo neemt een aanbieder ook een registratie in beheer waarvan VNG de registratiebeheerder is.
+- Een applicatie houdt vast welke organisatie de registrator is, los van de aanbieder die er eigenaar van is ([Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); de registrator verandert nooit, en een aanbieder ziet hem niet, ook niet na het in beheer nemen ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)).
+- Na het in beheer nemen wijzigt alleen de aanbieder de registratie; de derde die haar maakte, kan dat niet meer. Het gebruik van een afnemer blijft staan *(afgeleid: het gebruik is van de applicatie, niet van de registratie, [#8](../bronduidingen/issues/8.md))*.
+- De aanbod-beheerder kan weigeren een registratie in beheer te nemen, met een reden; VNG wordt dan registratiebeheerder en de functioneel beheerder handelt de registratie af ([9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)).
 - Een aanbod-beheerder heeft een overzicht van de signalen en suggesties die openstaan of zijn geaccepteerd ([#54](../bronduidingen/issues/54.md) r6); suggesties zijn de gebruiken die hij voorstelde ([8](#8-afnemers-van-een-applicatie-registreren)).
 
 *Een aanbieder die zich later aanmeldt*
 
-- De controle of een organisatie al bestaat bij het aanmelden ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) vindt ook aanbieders die een afnemer registreerde ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), op naam en website.
-- Na activering krijgt de aanbieder per applicatie die afnemers voor haar opvoerden een signaal, en neemt zij haar over zoals hierboven.
+- De controle of een organisatie al bestaat bij het aanmelden ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) vindt ook aanbieders die een derde registreerde ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), op naam en website.
+- Na activering krijgt de aanbieder een signaal per applicatie die derden voor haar registreerden, en neemt zij de registratie in beheer zoals hierboven.
 
 **Conflicten**
 
@@ -357,7 +358,7 @@ Geen.
 - "Een aanbieder kan zien welke gemeenten en/of samenwerking zijn/haar applicaties heeft opgevoerd in haar applicatieoverzicht" ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)).
 - "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - Dit geldt voor elke applicatie, elke dienst en elke koppeling van de aanbieder; van het verdere landschap en de koppelingen van de afnemers ziet de aanbieder niets.
-- Het overzicht van de voorgestelde gebruiken die openstaan of zijn geaccepteerd: zie [6](#6-door-afnemers-toegevoegde-applicaties-overnemen).
+- Het overzicht van de voorgestelde gebruiken die openstaan of zijn geaccepteerd: zie [6](#6-registraties-van-derden-in-beheer-nemen).
 
 **Conflicten**
 
@@ -367,12 +368,12 @@ Geen.
 
 Geen.
 
-### 9 Overzicht van door afnemers geregistreerde applicaties en aanbieders
+### 9 Overzicht van door derden geregistreerde applicaties en aanbieders
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 9 | "Als functioneel beheerder wil ik een overzicht kunnen opvragen van alle door gebruik-beheerders geregistreerde pakketten en/of aanbieders, opdat ik deze kan wijzigen en eventueel samenvoegen met een andere concept-pakket of bestaand leveranciers pakket." Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | De functioneel beheerder heeft een overzicht van alle applicaties en aanbieders die gebruik-beheerders van afnemers registreerden ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), en kan ze wijzigen en samenvoegen met een ander niet overgenomen applicatie of met een bestaande applicatie van de aanbieder. |
+| Omschrijving | De functioneel beheerder heeft een overzicht van alle applicaties en aanbieders die derden registreerden ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), en kan ze wijzigen en samenvoegen met een andere applicatie met registratiebeheerder derde of met een bestaande applicatie van de aanbieder. |
 | Informatiemodel | Software en Organisatie, met *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — beheer |
 | Prioriteit | Eis |
@@ -382,13 +383,13 @@ Geen.
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder kan een overzicht opvragen van alle door gebruik-beheerders geregistreerde applicaties en aanbieders ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De functioneel beheerder kan een overzicht opvragen van alle door gebruik-beheerders geregistreerde applicaties en aanbieders ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)), en van die van andere aanbieders.
 - Hij kan die applicaties en aanbieders wijzigen ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Hij kan een door een gebruik-beheerder geregistreerde applicatie samenvoegen met een ander niet overgenomen applicatie of met een bestaande applicatie van de aanbieder ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het overzicht toont de applicaties die een andere organisatie dan de eigenaar registreerde en die de eigenaar nog niet overnam *(afgeleid: "geregistreerd door" staat in het informatiemodel los van "is eigenaar van"; overnemen maakt de overnamestatus overgenomen, [6](#6-door-afnemers-toegevoegde-applicaties-overnemen))*.
+- Hij kan zo'n applicatie samenvoegen met een andere applicatie met registratiebeheerder derde of met een bestaande applicatie van de aanbieder ([PvE 9](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Het overzicht toont de applicaties met registratiebeheerder derde, en die waarvan de aanbieder weigerde ze in beheer te nemen ([6](#6-registraties-van-derden-in-beheer-nemen)).
 - Bij samenvoegen gaan het gebruik, de koppelingen, de diensten en de contactpersonen over naar de blijvende applicatie; de functioneel beheerder kiest de blijvende gegevens en versies; de opgeheven applicatie verwijst naar de blijvende, en de betrokken afnemers krijgen een melding.
 - Gaat een applicatie van een aanbieder op in een andere applicatie van dezelfde aanbieder, dan voegt de functioneel beheerder ze op haar verzoek samen, zoals hierboven. De aanbieder doet dat niet zelf, omdat hij dan het gebruik van afnemers naar een andere applicatie verplaatst zonder dat zij daarmee instemmen.
-- Het filter *geregistreerd door* is alleen beschikbaar voor gebruikers van afnemers en voor de functioneel beheerder; niet overgenomen applicaties zijn niet publiek ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)).
+- Het filter *geregistreerd door* is alleen beschikbaar voor gebruikers van afnemers en van VNG ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)).
 
 **Conflicten**
 
@@ -403,7 +404,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 10 | "Als gebruik-beheerder wil ik namens een geregistreerde aanbieder pakketten kunnen opvoeren die ontbreken, opdat ik en andere gemeenten en samenwerkingen deze kunnen opnemen in ons landschap. Door gebruik-beheerders toegevoegde pakketten (en organisaties) krijgen een 'concept-status' en een vermelding wie het pakket geregistreerd heeft. Dit kan later door de echte aanbieder worden overgenomen. Dat een pakket een 'concept-status' heeft is altijd expliciet zichtbaar." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband, VNGR. |
-| Omschrijving | Een gebruik-beheerder van een afnemer voert een applicatie die ontbreekt op namens de aanbieder, zodat hij en andere afnemers haar in hun applicatieoverzicht kunnen opnemen. Hij zoekt eerst of de applicatie al bestaat. Staat de aanbieder niet in de catalogus, dan registreert hij haar eerst ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)). De applicatie heeft de overnamestatus niet overgenomen, die altijd zichtbaar is, en een vermelding wie haar registreerde; tot de aanbieder het overneemt, zien alleen afnemers en de aanbieder zelf het. De aanbieder neemt het over ([6](#6-door-afnemers-toegevoegde-applicaties-overnemen)). Het doel is één registratie per applicatie, zonder vervuiling en dubbelen. |
+| Omschrijving | Een gebruik-beheerder van een afnemer, of een aanbod-beheerder van een andere aanbieder, registreert een applicatie die ontbreekt namens de aanbieder, zodat afnemers haar in hun applicatieoverzicht kunnen opnemen en aanbieders er een koppeling mee kunnen registreren. Hij zoekt eerst of de applicatie al bestaat. Staat de aanbieder niet in de catalogus, dan registreert hij haar eerst ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)). De applicatie heeft de vermelding *Gegevens bijgehouden door derde* tot de aanbieder de registratie in beheer neemt ([6](#6-registraties-van-derden-in-beheer-nemen)); tot dan is zij niet publiek. Het doel is één registratie per applicatie, zonder vervuiling en dubbelen. |
 | Informatiemodel | Software met Softwareversie; Aanbieder *is eigenaar van* Software; *geregistreerd door* ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (zichtbaarheid) |
 | Prioriteit | Eis |
@@ -414,16 +415,17 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan namens een geregistreerde aanbieder applicaties opvoeren die ontbreken ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Een aanbod-beheerder kan dat ook namens een andere aanbieder, om een koppeling met die applicatie te registreren ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Wat hieronder voor de gebruik-beheerder geldt, geldt dan voor hem.
 - Hij en andere gemeenten en samenwerkingen kunnen zo'n applicatie opnemen in hun applicatieoverzicht ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een door een gebruik-beheerder opgevoerde applicatie krijgt de overnamestatus niet overgenomen (in het PvE: concept-status) en een vermelding wie het registreerde; dat het niet is overgenomen, is altijd expliciet zichtbaar ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Zo'n applicatie krijgt registratiebeheerder derde (in het PvE: concept-status) en daarmee de vermelding *Gegevens bijgehouden door derde*, die altijd zichtbaar is; de registrator wordt vastgelegd ([PvE 10](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De gebruik-beheerder zoekt eerst de applicatie; alleen als hij haar niet vindt, kiest hij de aanbieder of voegt hij een nieuwe toe, en voert hij de applicatie op namens die aanbieder ([#12](../bronduidingen/issues/12.md) r8).
-- Staat de aanbieder niet in de catalogus, dan registreert de gebruik-beheerder haar eerst; zo'n aanbieder en haar applicaties zijn alleen zichtbaar voor gemeenten en samenwerkingen ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)).
+- Staat de aanbieder niet in de catalogus, dan registreert de gebruik-beheerder haar eerst ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)).
 - De gebruik-beheerder kiest de aanbieder door te typen en te kiezen uit de bestaande organisaties, of maakt een nieuwe aan; hij vult de naam en de versie van de applicatie in als vrije tekst, en kiest de referentiecomponenten en de gekoppelde standaarden ([#12](../bronduidingen/issues/12.md) r8).
 - De gebruik-beheerder vult geen contactpersoon in; dat is aan de aanbieder ([#12](../bronduidingen/issues/12.md) r8).
-- Bestaat de aanbieder, dan krijgt zij een signaal en kan zij de applicatie direct overnemen ([#12](../bronduidingen/issues/12.md) r8; [6](#6-door-afnemers-toegevoegde-applicaties-overnemen)).
+- Bestaat de aanbieder, dan krijgt zij een signaal en kan zij de registratie direct in beheer nemen ([#12](../bronduidingen/issues/12.md) r8; [6](#6-registraties-van-derden-in-beheer-nemen)).
 - Bestaat de aanbieder niet, dan komt de applicatie beschikbaar in een overzicht en is het aan gemeenten en/of VNG om de aanbieder te benaderen om toe te treden; ook als zij niet toetreedt, kunnen andere afnemers de applicatie gebruiken ([#12](../bronduidingen/issues/12.md) r8).
-- Een niet overgenomen applicatie is zichtbaar voor gebruikers van gemeenten en samenwerkingen en voor de aanbieder zelf, met de overnamestatus; voor anderen pas na overname. Dit geldt ook als de aanbieder actief is.
-- Zolang de aanbieder de applicatie niet heeft overgenomen, wijzigen alleen de afnemer die haar opvoerde en de functioneel beheerder het.
+- Wie zo'n applicatie ziet, en wie ziet welke organisatie de registrator is: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook als de aanbieder actief is.
+- Zolang de aanbieder de registratie niet in beheer heeft genomen, wijzigen alleen de registrator en de functioneel beheerder haar.
 
 **Conflicten**
 
@@ -643,7 +645,7 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Diensten voor een koppeling van een afnemer.** Een aanbieder ziet de koppelingen van afnemers niet ([Gebruik 40](gebruik.md#40-koppelingen-registreren)), maar kan hier wel een dienst vastleggen voor een koppeling die een afnemer zelf realiseerde. Vervalt dat? *Vraag aan de product owner* ([todo](../todo.md)).
 
 ### 17 Afgenomen diensten registreren
 
@@ -756,7 +758,7 @@ Geen.
 
 - Een aanbieder ziet het totaal aantal afnemers per applicatie, dienst en koppeling; het totaal aantal opgevoerde diensten en koppelingen met haar applicatie; en het aantal referentiecomponenten dat zij bij haar applicaties opgaf tegenover het aantal dat gemeenten en samenwerkingen opgaven ([#54](../bronduidingen/issues/54.md) r6).
 - Een aanbieder ziet verder: wie de afnemers van een applicatie of dienst zijn; welke van haar applicaties onlangs zijn bekeken; de datum van de laatste bewerking van een applicatie of dienst (de mutatiedatum); hoe volledig een applicatie is ingevuld, als percentage van de velden, met een balk; hoe vaak een applicatie in een vergelijking is geplaatst, en met welke; het aantal standaarden zonder compliancy-rapport; de laatste datum van inloggen van gebruikers; en hoeveel andere leveranciers een applicatie opvoerden in de laatste drie maanden of in een tijdlijn ([#32](../bronduidingen/issues/32.md) r3, "Voor leveranciers").
-- Welke afnemers het eigen aanbod gebruiken: zie [8](#8-afnemers-van-een-applicatie-registreren); open en geaccepteerde signalen en suggesties: zie [6](#6-door-afnemers-toegevoegde-applicaties-overnemen).
+- Welke afnemers het eigen aanbod gebruiken: zie [8](#8-afnemers-van-een-applicatie-registreren); open en geaccepteerde signalen en suggesties: zie [6](#6-registraties-van-derden-in-beheer-nemen).
 
 *Landelijk*
 

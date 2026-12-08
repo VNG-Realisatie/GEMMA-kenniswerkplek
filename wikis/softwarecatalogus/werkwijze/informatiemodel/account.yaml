@@ -3,7 +3,7 @@ begrippen:
   naam: Account
   soort: entiteit
   archi: id-69bbb559622b4095a33936cc66b047f6
-  definitie: 'Digitale identiteit van een persoon die de catalogus gebruikt; is via nul of meer accountkoppelingen met organisaties verbonden. Wat een account zonder accountkoppeling mag: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  definitie: 'Digitale identiteit van een persoon die de catalogus gebruikt; is via een of meer accountkoppelingen met organisaties verbonden ([Toegangsbeveiliging 81](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)).'
   bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
   andere_termen: 'PvE: gebruikersaccount'
   attributen:

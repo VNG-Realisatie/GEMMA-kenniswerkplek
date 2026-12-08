@@ -19,7 +19,7 @@ pve:
 - '44'
 - '45'
 - '46'
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Gebruik
@@ -126,7 +126,7 @@ Geen.
 - De functioneel beheerder raadpleegt al het gebruik: "Raadplegen gebruik" "Ja" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Ook de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie ([PvE 32](../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 - Een aanbieder ziet per eigen applicatie, dienst en koppeling welke afnemers die gebruiken, en verder niets van hun gebruik: zie [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren).
-- Een bezoeker, ook met een account zonder accountkoppeling, ziet het gebruik niet; bij een applicatie ziet hij het aantal afnemers ([Aanbod 21](aanbod.md#21-applicaties-vergelijken)). De autorisatiematrix geeft de bezoeker bij "Raadplegen gebruik" "Nee" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
+- Een bezoeker ziet het gebruik niet; bij een applicatie ziet hij het aantal afnemers ([Aanbod 21](aanbod.md#21-applicaties-vergelijken)). De autorisatiematrix geeft de bezoeker bij "Raadplegen gebruik" "Nee" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Andere overheden dan gemeenten en samenwerkingen hebben geen eigen inzage: "Overige overheden kunnen via de beheerders van afnemers de gewenste informatie opvragen." ([#20](../bronduidingen/issues/20.md) r3)
 - De inzage geldt ook voor exports en API's: "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 
@@ -377,6 +377,9 @@ Geen.
 - "Pakketten die samenwerkingen registreren worden getoond in het pakketoverzicht van de samenwerking. De samenwerking kan aangeven of en zo ja welke deelnemende gemeenten een pakket gebruiken [...]. De samenwerking kan ook aangeven het pakket zelf te gebruiken" ([#105](../bronduidingen/issues/105.md) r5).
 - "Gemeenten kunnen deelnemer zijn van meerdere samenwerkingsverbanden." ([#105](../bronduidingen/issues/105.md) r3)
 - De samenwerking kiest de deelnemers uit de organisaties die deelnemer van haar zijn (*registreert voor deelnemer* en *is deelnemer van*, [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)).
+- De gebruik-beheerder van een samenwerking beheert welke gemeenten deelnemer van haar zijn; een vastgelegde deelname geldt direct, zonder bevestiging.
+- De gebruik-beheerder van de gemeente krijgt een signaal in zijn werkvoorraad als een samenwerking haar als deelnemer vastlegt, en kan de deelname beëindigen.
+- De functioneel beheerder kan de deelnemers van elke samenwerking beheren: op verzoek, of als een samenwerking het niet goed doet.
 - De samenwerking registreert één gebruik en geeft aan welke deelnemers het gebruiken: alle deelnemers, of per deelnemer aangevinkt; en of zij het zelf gebruikt (*eigen gebruik*, [informatiemodel](informatiemodel.md#gebruik)).
 - Het gebruik verschijnt in het applicatieoverzicht van elke gekozen gemeente, met de vermelding van de samenwerking die het registreerde *(afgeleid: PvE 39 "zodat deze gemeenten een volledig applicatieportfolio hebben"; het filter van [31](#31-het-eigen-applicatieoverzicht-filteren))*.
 - De samenwerking beheert het gebruik; een deelnemende gemeente kan het niet wijzigen of verwijderen, maar kan haar deelname eraan beëindigen, en de samenwerking ziet dat.
@@ -389,7 +392,7 @@ Geen.
 
 **Open vragen**
 
-- **Wie de deelname vastlegt.** Wie registreert dat een gemeente deelnemer van een samenwerking is: de samenwerking, de gemeente, of de een met bevestiging door de ander? *Vraag aan de product owner* ([todo](../todo.md)).
+Geen.
 
 ### 40 Koppelingen registreren
 
@@ -428,7 +431,7 @@ Geen.
 
 - Registreert een aanbieder een koppeling met een applicatie van een andere aanbieder, dan krijgt de aanbod-beheerder van die andere aanbieder een signaal in zijn werkvoorraad.
 - Hij kan de koppeling afwijzen; tot dan is zij te zien en te gebruiken zoals elke koppeling.
-- Een afgewezen koppeling gaat naar de functioneel beheerder, die haar afhandelt, zoals een geweigerde applicatie ([Aanbod 9](aanbod.md#9-overzicht-van-door-afnemers-geregistreerde-applicaties-en-aanbieders)).
+- Een afgewezen koppeling gaat naar de functioneel beheerder, die haar afhandelt, zoals een registratie die een aanbieder weigert in beheer te nemen ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)).
 - Registreert iemand een koppeling tussen applicaties, of tussen een applicatie en een buitengemeentelijke voorziening, waartussen al een koppeling bestaat, dan toont de catalogus de bestaande koppelingen en kan hij in plaats daarvan het gebruik van een bestaande registreren.
 - Een koppeling met een teruggetrokken applicatie kan hij registreren na dezelfde waarschuwing als bij een gebruik ([35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht)). Trekt een aanbieder een applicatie terug, dan trekt de catalogus zijn eigen koppelingen met die applicatie mee terug, en blijven koppelingen van anderen staan: zie [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren).
 

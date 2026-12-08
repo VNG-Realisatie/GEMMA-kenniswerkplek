@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Data-migratie: omzettingstabellen
@@ -58,17 +58,18 @@ Een samenwerking zonder type gaat mee zonder Samenwerkingtype en is *onvolledig*
 
 ## Account, accountkoppeling en contactpersoon
 
-Hoe een account wordt geactiveerd, is een vraag aan de product owner ([todo](../todo.md)).
+Hoe een account wordt geactiveerd: zie [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 
 | Huidig | Naar | Basis |
 |---|---|---|
 | account dat in de 3 jaar vóór de definitieve migratie niet heeft ingelogd (`last_access`) | gaat niet mee; in het migratieverslag | besluit |
+| account zonder organisatie | gaat niet mee; in het migratieverslag | afgeleid: een account heeft altijd een organisatie ([Toegangsbeveiliging 81](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)) |
 | `mail` | Account: E-mailadres | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `name` | Account: Voornaam, Tussenvoegsel, Achternaam; is `name` gelijk aan het e-mailadres van de organisatie, dan de naam uit `field_contact` | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_contact_tel` van de organisatie | Account: Telefoonnummer, alleen bij het account van de contactpersoon (`mail` gelijk aan `field_contact_email`): in de huidige catalogus heeft een gebruiker geen eigen telefoonnummer, en het nummer bij de organisatie is dat van de contactpersoon (de scripts geven het aan elk account) | besluit |
 | `field_gemeente`, `field_leverancier`, `field_collaborations` | Accountkoppeling, één per organisatie | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `mail` gelijk aan `field_contact_email` van de organisatie | Contactpersoon met Aanspreekpunt ja | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `field_notification_subscribe` | open: vraag aan de product owner of de nieuwe catalogus notificaties kent | voorstel, [V4](#open-vragen) |
+| `field_notification_subscribe` | gaat niet mee: de catalogus kent geen notificaties waarop een gebruiker zich abonneert | besluit |
 
 ### Waarden: rol
 
@@ -133,7 +134,7 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 | `leverancier_naam`, `pakket_naam`, `pakket_versie` | Organisatie, Software en Softwareversie, na het ontdubbelen | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `pakket_versie` met online, n.v.t., actueel, geen, of met portaal, cloud, saas of web erin; `pakket_naam` met saas, cloud of portaal | Versienaam Cloud, als voorbewerking van het ontdubbelen | besluit |
 | lege versie | Versienaam onbekend | besluit |
-| (geen) | Overnamestatus niet overgenomen, *geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| (geen) | Registratiebeheerder derde, *geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `gebruik_status` In productie, Uit te faseren | Aanbodstatus in gebruik | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_status` Gepland, Uitgefaseerd, leeg | geen Aanbodstatus; *onvolledig* | [SQL](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `referentiecomponenten_id` | *gebruikt voor* van het gebruik en *geschikt voor* van de software | besluit |
@@ -248,8 +249,4 @@ De verwijzingen uit de huidige gegevens die niet voorkomen in de [GEMMA-release 
 
 ## Open vragen
 
-Per vraag het voorstel in de tabellen hierboven.
-
-| ID | Vraag |
-|---|---|
-| V4 | Kent de nieuwe catalogus notificaties, zodat de notificatievoorkeur meegaat? Vraag aan de product owner ([todo](../todo.md)). |
+Geen.

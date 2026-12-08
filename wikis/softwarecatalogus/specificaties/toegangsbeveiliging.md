@@ -11,7 +11,7 @@ pve:
 - '83'
 - '84'
 - '85'
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Toegangsbeveiliging
@@ -37,7 +37,7 @@ Het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-
 | [78](#78-collegas-toegang-geven) | Collega's toegang geven | Beheren gebruikers en rollen | Eis | aanvullend | voorgesteld |
 | [79](#79-gebruikersrollen-en-rechten) | Gebruikersrollen en rechten | Beheren gebruikers en rollen | Eis | aanvullend | voorgesteld |
 | [80](#80-het-eerste-beheeraccount) | Het eerste beheeraccount | Beheren gebruikers en rollen | Eis | aanvullend | voorgesteld |
-| [81](#81-altijd-gekoppeld-aan-een-organisatie) | Altijd gekoppeld aan een organisatie | Beheren gebruikers en rollen | Eis | aanvullend | voorgesteld |
+| [81](#81-altijd-gekoppeld-aan-een-organisatie) | Altijd gekoppeld aan een organisatie | Beheren gebruikers en rollen | Eis | gewijzigd | voorgesteld |
 | [82](#82-toegang-vragen-bij-een-bestaande-organisatie) | Toegang vragen bij een bestaande organisatie | Beheren gebruikers en rollen | Eis | gewijzigd | voorgesteld |
 | [83](#83-meerdere-organisaties-met-één-account) | Meerdere organisaties met één account | Beheren gebruikers en rollen | Eis | aanvullend | voorgesteld |
 | [84](#84-afscherming-voor-aanbieders) | Afscherming voor aanbieders | Beheren gebruikers en rollen | Eis | gewijzigd | voorgesteld |
@@ -109,7 +109,6 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 *Eigen gegevens*
 
 - Naam en e-mailadres beheert de gebruiker zelf; een nieuw e-mailadres geldt pas na bevestiging. Een beheerder beheert alleen de accountkoppeling en de gebruikersrollen bij de eigen organisatie.
-- Trekt een beheerder de laatste koppeling in van een account met een e-mailadres van zijn organisatie, dan krijgt de gebruiker een melding dat hij zijn e-mailadres moet wijzigen. Aanleiding: wie vertrekt, heeft geen e-mailadres van die organisatie meer ([document §7.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)).
 
 *Logging*
 
@@ -130,7 +129,7 @@ Geen.
 
 **Open vragen**
 
-- **Bewaartermijnen.** Hoe lang wordt de logging van rechten bewaard (document §8, §11; voor alle logging: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten)), en hoe lang blijft een account zonder accountkoppeling bestaan? *Vraag aan de product owner* ([todo](../todo.md)).
+Geen.
 
 ### 79 Gebruikersrollen en rechten
 
@@ -150,7 +149,7 @@ Geen.
 *Rollen*
 
 - Er zijn meerdere typen gebruikersrollen met bijbehorende rechten, zodat ieder in zijn rol de juiste werkzaamheden kan uitvoeren ([PvE 79](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De rollen zijn aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger, functioneel beheerder en VNG-raadpleger, met de betekenis uit [Begrippen](begrippen.md); de bezoeker is geen rol, maar de toegang zonder rol, zonder account of met een account zonder accountkoppeling (besluit van de redacteur, 2026-12-02, [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). Het document noemt de bezoeker als rol ([document §2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); de aanbod-raadpleger van het PvE is de bezoeker: "Bezoeker (was aanbod-raadpleger)" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
+- De rollen zijn aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger, functioneel beheerder en VNG-raadpleger, met de betekenis uit [Begrippen](begrippen.md); de bezoeker is geen rol, maar de toegang zonder rol, zonder account (besluit van de redacteur, 2026-12-02, [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). Het document noemt de bezoeker als rol ([document §2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); de aanbod-raadpleger van het PvE is de bezoeker: "Bezoeker (was aanbod-raadpleger)" ([document §12](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Een gebruikersrol wordt toegekend in de accountkoppeling, niet aan het account; zo ook in het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie). Dat maakt verschillende rollen bij verschillende organisaties mogelijk ([83](#83-meerdere-organisaties-met-één-account)).
 - CISO en IBD-beheerder, die het PvE noemt (PvE 50, 52, 59, 92) en het Archi-model deels (CISO), zijn nu geen rol; ze komen bij het uitwerken van de IBD-wensen ([todo](../todo.md), Doorgeschoven).
 - "Organisatiegebonden rollen worden per organisatie toegekend." ([document §9](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend))
@@ -176,9 +175,9 @@ Geen.
 | Impersonatie | [85](#85-voordoen-als-een-ander-account) | Nee | Nee | Nee | Ja (elk ander account, met alleen de rechten van dat account) | Nee | Nee |
 | Beheren configuratie | [Beheren content en configuratie](beheren-content-en-configuratie.md) 22, 23, 25–27 | Nee | Nee | Nee | Ja (alles) | Nee | Nee |
 | Beheren content | [Beheren content en configuratie](beheren-content-en-configuratie.md) 24 | Nee | Nee | Nee | Ja (alles) | Nee | Nee |
-| Beheren organisaties | [Organisatie](organisatie.md) 63–67 | Ja (eigen organisatie) | Ja (eigen organisatie; een ontbrekende aanbieder registreren) | Nee | Ja (alles) | Nee | Nee |
+| Beheren organisaties | [Organisatie](organisatie.md) 63–67 | Ja (eigen organisatie; een ontbrekende aanbieder registreren) | Ja (eigen organisatie; een ontbrekende aanbieder registreren) | Nee | Ja (alles) | Nee | Nee |
 | Registreren extra organisatie-informatie | [Organisatie](organisatie.md) 70, 71 | Ja (eigen organisatie) | Ja (eigen organisatie) | Nee | Ja (alles) | Nee | Nee |
-| Ontsluiten organisaties: aanbieders | [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) |
+| Ontsluiten organisaties: aanbieders | [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (wat publiek is) |
 | Ontsluiten organisaties: afnemers | [Organisatie 69](organisatie.md#69-overzicht-van-afnemers) | Nee (wel de afnemers van het eigen aanbod) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Nee |
 | Registreren gebruikte pakketten | [Gebruik](gebruik.md) 35–39, 15, 17, 44; [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) | Ja (een gebruik voorstellen aan een afnemer van het eigen aanbod) | Ja (eigen organisatie; een samenwerking ook voor haar deelnemers) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Registreren koppelingen | [Gebruik](gebruik.md) 40, 41 | Ja (eigen aanbod: koppelingen met een eigen applicatie, ook met applicaties van anderen, of met een eigen intermediair; een koppeling met een eigen applicatie afwijzen) | Ja (eigen organisatie; een ontbrekende koppeling namens een aanbieder) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
@@ -186,21 +185,40 @@ Geen.
 | Filteren pakketoverzicht | [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) | Nee | Ja (eigen applicatieoverzicht) | Ja (eigen applicatieoverzicht) | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Raadplegen gebruik | [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), 33, 34, 37, 45 | Nee (wel welke afnemers het eigen aanbod gebruiken) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens) | Ja (alles, met de contractinformatie, zonder interne gegevens) | Nee (wel het aantal afnemers van een applicatie) |
 | Gebruik exporteren | [Aanbod](aanbod.md) 12a; [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) | Nee | Ja (eigen organisatie) | Ja (eigen applicatieoverzicht) | Ja (alles, zonder interne gegevens) | Nee | Nee |
-| Registreren aangeboden pakketten | [Aanbod](aanbod.md) 2–7, 9, 10, 14, 16, 19 | Ja (eigen aanbod, ook terugtrekken, en verwijderen als niets ernaar verwijst; diensten ook voor applicaties en koppelingen van anderen) | Ja (een ontbrekende applicatie namens een aanbieder) | Nee | Ja (alles) | Nee | Nee |
+| Registreren aangeboden pakketten | [Aanbod](aanbod.md) 2–7, 9, 10, 14, 16, 19 | Ja (eigen aanbod, ook terugtrekken, en verwijderen als niets ernaar verwijst; diensten ook voor applicaties en koppelingen van anderen; een ontbrekende applicatie namens een andere aanbieder) | Ja (een ontbrekende applicatie namens een aanbieder) | Nee | Ja (alles) | Nee | Nee |
 | Aanbod exporteren | [Aanbod](aanbod.md) 12a | Ja (eigen organisatie) | Ja (eigen organisatie) | Nee | Ja (alles) | Nee | Nee |
-| Raadplegen aanbod | [Aanbod](aanbod.md) 1, 11, 12, 21 | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) |
+| Raadplegen aanbod | [Aanbod](aanbod.md) 1, 11, 12, 21 | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (wat publiek is) |
 | Plotten op views | [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view) | Ja (portfolio's) | Ja (applicatieoverzichten die hij mag inzien, portfolio's) | Ja (applicatieoverzichten die hij mag inzien, portfolio's) | Ja (alles) | Ja (applicatieoverzichten die hij mag inzien, portfolio's) | Ja (portfolio's) |
 | Importeren ArchiMate | [Referentiearchitectuur](referentiearchitectuur.md) 73 | Nee | Nee | Nee | Ja (alles) | Nee | Nee |
 | Ontsluiten architectuur concepten | [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten), 75, 76 | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) |
 | Exporteren ArchiMate | [Referentiearchitectuur 72](referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand) | Ja (portfolio van de eigen organisatie) | Ja (applicatieoverzichten die hij mag inzien) | Ja (applicatieoverzichten die hij mag inzien) | Ja (alles) | Ja (applicatieoverzichten die hij mag inzien) | Nee |
-| Raadplegen aanbod API | [API en informatiemodel 104](api-en-informatiemodel.md#104-het-aanbod-lezen-via-een-publieke-api) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) |
+| Raadplegen aanbod API | [API en informatiemodel 104](api-en-informatiemodel.md#104-het-aanbod-lezen-via-een-publieke-api) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (wat publiek is) |
 | Raadplegen gebruik API | [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api) | Nee (wel welke afnemers het eigen aanbod gebruiken) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens) | Ja (alles, met de contractinformatie, zonder interne gegevens) | Nee |
 | Registreren aanbod API | [API en informatiemodel 106](api-en-informatiemodel.md#106-aanbod-registreren-via-een-besloten-api) | Ja (zoals *Registreren aangeboden pakketten* en, voor de koppelingen die hij aanbiedt, *Registreren koppelingen*) | Ja (zoals *Registreren aangeboden pakketten*: een ontbrekende applicatie namens een aanbieder) | Nee | Ja (alles) | Nee | Nee |
 | Registreren gebruik API | [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api) | Ja (zoals *Registreren gebruikte pakketten* en *Registreren koppelingen*) | Ja (zoals *Registreren gebruikte pakketten* en *Registreren koppelingen*) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Database toegang informatietool | 62 (Management informatie, overgeslagen) | Nee | Nee | Nee | Ja (alles) | Nee | Nee |
 
-- Wat een bezoeker en een aanbieder van een applicatie of aanbieder zien die een afnemer registreerde en die nog niet is overgenomen: zie [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder) en [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren); welke contactgegevens zichtbaar zijn: zie [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders). Een nieuwe organisatie aanmelden: zie [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden).
+- Welk aanbod iemand ziet: zie de tabel hieronder; welke contactgegevens zichtbaar zijn: zie [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders). Een nieuwe organisatie aanmelden: zie [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden).
 - Een externe toepassing heeft geen eigen kolom. Via de publieke API heeft zij de toegang van de bezoeker ([API en informatiemodel 104](api-en-informatiemodel.md#104-het-aanbod-lezen-via-een-publieke-api)). Via een besloten API werkt zij namens een organisatie, met de rechten van de gebruikersrol waarmee zij toegang kreeg: dezelfde regels als in het scherm *(afgeleid: de API ziet wat de organisatie in het scherm ziet, [105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api), en registreert zoals in het scherm, [106](api-en-informatiemodel.md#106-aanbod-registreren-via-een-besloten-api), [107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api))*. Wie haar die toegang geeft en hoe zij zich aanmeldt, is nog niet besloten (Open vragen).
+
+*Wie ziet welk aanbod*
+
+Aanbod is software, een koppeling of een dienst; wie de gegevens bijhoudt, is de registratiebeheerder ([Begrippen](begrippen.md#aanbod)).
+
+| Gegeven in de catalogus | Bezoeker | Aanbieder (ingelogd) | Afnemer (ingelogd) |
+|---|---|---|---|
+| Aanbod waarvan de aanbieder de gegevens bijhoudt | Ja | Ja | Ja |
+| Aanbod waarvan een derde de gegevens bijhoudt | Nee | Ja | Ja |
+| Aanbod waarvan VNG de gegevens bijhoudt | Nee | Ja | Ja |
+| Naam van de organisatie die het aanbod registreerde | Nee | Nee | Ja |
+| Aantal afnemers van het aanbod | Ja | Ja | Ja |
+| Namen van de afnemers van het aanbod | Nee | Alleen bij eigen aanbod | Ja |
+
+- De onderste drie rijen gelden voor aanbod dat iemand mag zien. Een aanbieder waarvan een derde of VNG de gegevens bijhoudt, is zelf ook niet publiek.
+- VNG (functioneel beheerder en VNG-raadpleger) ziet wat een afnemer ziet.
+- Aanbieders zien niet welke applicaties afnemers gebruiken ([84](#84-afscherming-voor-aanbieders)). Wie een applicatie registreert, gebruikt haar meestal ook; daarom zien zij de naam van de registrator niet, ook niet bij eigen aanbod en niet na het in beheer nemen.
+- De koppelingen van afnemers vallen buiten de tabel: een aanbieder ziet ze niet ([Gebruik 40](gebruik.md#40-koppelingen-registreren)).
+- De tabel geldt ook voor zoekresultaten, filters, exports en API's *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
 
 **Conflicten**
 
@@ -237,7 +255,7 @@ Geen.
 
 - De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling.
 - Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), krijgt het aanspreekpunt dat hij vastlegt het eerste beheeraccount.
-- De aanmelder bevestigt zijn e-mailadres bij het begin van de aanmelding; tot het activeren komt hij bij zijn registratie via een beperkt geldige link, zonder account.
+- De aanmelder bevestigt zijn e-mailadres na het insturen van de aanmelding ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)); tot het activeren komt hij bij zijn registratie via een beperkt geldige link, zonder account.
 
 **Conflicten**
 
@@ -252,27 +270,28 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 81 | "Als functioneel beheerder wil ik dat aanbod, gebruik-beheerder en gebruik-raadpleger altijd gekoppeld zijn aan een organisatie, zodat duidelijk is waar deze gebruiker van is. Een ongekoppelde gebruiker heeft dezelfde toegang als een bezoeker zonder gebruikersaccount." Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | Een organisatiegebonden rol bestaat alleen in een accountkoppeling met een organisatie, zodat altijd duidelijk is van welke organisatie een gebruiker is. Een account zonder accountkoppeling, ook na het intrekken van de laatste, heeft dezelfde toegang als een bezoeker zonder account. |
+| Omschrijving | Een organisatiegebonden rol bestaat alleen in een accountkoppeling met een organisatie, zodat altijd duidelijk is van welke organisatie een gebruiker is. Een account hoort altijd bij een of meer organisaties; is er geen organisatie meer over, dan wordt het account verwijderd. |
 | Informatiemodel | Accountkoppeling: Account *behoort tot* Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)); zie [79](#79-gebruikersrollen-en-rechten). |
 | Type | Functioneel — autorisatie; niet-functioneel — beveiliging |
 | Prioriteit | Eis |
-| Herkomst | aanvullend |
+| Herkomst | gewijzigd |
 | Status | voorgesteld |
 | Bronnen | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.3, §7.2, §9, §10 |
 
 **Acceptatiecriteria**
 
-- Een aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger is altijd gekoppeld aan een organisatie, zodat duidelijk is van welke organisatie hij is; een ongekoppelde gebruiker heeft dezelfde toegang als een bezoeker zonder account ([PvE 81](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Een aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger is altijd gekoppeld aan een organisatie, zodat duidelijk is van welke organisatie hij is ([PvE 81](../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - "Aanbod-beheerders, gebruik-beheerders en gebruik-raadplegers zijn gekoppeld aan een organisatie." ([document §3.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt))
-- "Een account zonder organisatiekoppeling heeft dezelfde toegang als een bezoeker." ([document §10](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt))
-- "Na verwijdering van de laatste organisatiekoppeling heeft het account dezelfde toegang als een bezoeker." ([document §7.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt))
+- Een account is altijd aan minstens één organisatie gekoppeld, en kan aan meer organisaties gekoppeld zijn.
+- Verwijdert de functioneel beheerder een organisatie ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), of wordt VNG registratiebeheerder omdat haar aanbod nog wordt gebruikt, dan vervallen haar accountkoppelingen en worden de accounts verwijderd die daarna geen organisatie meer hebben. De catalogus toont hem vooraf welke accounts dat zijn en vraagt om bevestiging. Een account dat ook aan een andere organisatie is gekoppeld, blijft bestaan.
+- Trekt een beheerder de laatste accountkoppeling van een account in, dan vraagt de catalogus om bevestiging en wordt het account verwijderd *(afgeleid: een account heeft altijd een organisatie)*.
 - Ook een functioneel beheerder en een VNG-raadpleger zijn gekoppeld aan een organisatie: VNG, van type Koepelorganisatie ([79](#79-gebruikersrollen-en-rechten)).
 - Bij samenvoegen ([Organisatie 65](organisatie.md#65-organisaties-samenvoegen)) gaan de accountkoppelingen, met hun gebruikersrollen, mee naar de organisatie die blijft.
 - Wordt een organisatie Inactief ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), dan geeft een accountkoppeling met haar geen rechten meer; de accountkoppeling blijft bewaard en geldt weer als de organisatie opnieuw Actief wordt.
 
 **Conflicten**
 
-Geen.
+- **Account zonder organisatie.** PvE 81 en het [document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt) (§7.2, §10) geven een account zonder organisatie de toegang van een bezoeker. Besluit: zo'n account bestaat niet (besluit van de product owner, 2026-12-08).
 
 **Open vragen**
 
@@ -283,7 +302,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 82 | "Als beheerder wil ik dat nieuwe gebruikers van bestaande organisaties zich kunnen aanmelden bij die organisatie, zodat de beheerder van de organisatie hun aanmelding kan fiatteren. Hierdoor wordt de beheerlast geminimaliseerd, wordt misbruik voorkomen, kunnen aanmeldingen snel worden verwerkt, en wordt de kwaliteit van informatie verbeterd." Rol: Functioneel, aanbod en gebruiks beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband, VNGR. |
-| Omschrijving | Een nieuwe gebruiker van een organisatie die al in de catalogus staat, vraagt de beheerder van die organisatie per e-mail om toegang; de beheerder beoordeelt de vraag en voegt hem toe ([78](#78-collegas-toegang-geven)). Of daarnaast een registratieformulier komt waarmee de gebruiker zich aanmeldt en een beheerder fiatteert, is open. |
+| Omschrijving | Een nieuwe gebruiker van een organisatie die al in de catalogus staat, vraagt toegang met een formulier en bevestigt zijn e-mailadres. Een beheerder van die organisatie keurt de aanvraag goed, met een rol, of wijst haar af; de aanvrager hoeft niet te weten wie de beheerder is. Een beheerder kan ook zelf een gebruiker toevoegen ([78](#78-collegas-toegang-geven)). |
 | Informatiemodel | Account, Organisatie ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)). |
 | Type | Functioneel — beheer (gebruikers) |
 | Prioriteit | Eis |
@@ -294,15 +313,24 @@ Geen.
 **Acceptatiecriteria**
 
 - "Een nieuwe gebruiker kan per e-mail contact opnemen met de beheerder van de organisatie." ([document §4.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd)); de beheerder voegt hem toe zoals in [78](#78-collegas-toegang-geven).
+- Een nieuwe gebruiker kan ook toegang vragen met een formulier: hij kiest een organisatie en vult zijn naam en e-mailadres in, alle drie verplicht en als verplicht gemarkeerd. Het formulier toont geen contactgegevens van de organisatie of haar beheerders.
+- De aanvrager bevestigt zijn e-mailadres via een bevestigingsmail; pas daarna gaat de aanvraag naar de beheerders.
+- Boven het formulier staan de stappen: invullen en versturen, het e-mailadres bevestigen, de controle door een beheerder, en na goedkeuring toegang *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
+- De aanvrager kan een toelichting meegeven, niet verplicht, die de beheerder bij de beoordeling ziet *(afgeleid: het veld voor vragen of opmerkingen in het [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
+- Het formulier maakt geen account aan: dat ontstaat pas na goedkeuring *(afgeleid: het [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08, "Als alles in orde is, ontvang je daarna je inloggegevens")*. Anders dan daar kiest de aanvrager geen gebruikersnaam: dat is het e-mailadres ([78](#78-collegas-toegang-geven)).
+- De bescherming tegen spam geldt zoals bij elk publiek formulier: zie [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
+- De aanvraag verschijnt in de werkvoorraad van alle beheerders van de organisatie, en zij krijgen een e-mail: "alle beheerders van de organisatie krijgen een melding; zij kunnen deze melding aan- of uitzetten" ([document §4.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd)); de aanvraag blijft dan in de werkvoorraad staan.
+- Een beheerder keurt de aanvraag goed en bepaalt de rol, of wijst haar af. Na goedkeuring volgt de uitnodiging of koppeling van [78](#78-collegas-toegang-geven).
+- Heeft de organisatie geen beheerder, dan gaat de aanvraag naar de functioneel beheerder.
 - "Tot goedkeuring geeft een aanvraag geen aanvullende toegang. Eventuele bestaande rechten voor andere organisaties blijven van toepassing." ([document §4.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd))
 
 **Conflicten**
 
-- **Zelf aanmelden.** PvE 82 (baseline, Eis) wil dat nieuwe gebruikers zich bij een bestaande organisatie aanmelden en dat de beheerder dat fiatteert. Een besluitnemer besloot: "Na overleg hebben we besloten dat deze niet nodig is." ([#61](../bronduidingen/issues/61.md) r5). Het [document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd) bevestigt alleen de route per e-mail en laat een registratieformulier open (§4.2, §11). *Vraag aan de product owner* ([todo](../todo.md)).
+- **Zelf aanmelden.** PvE 82 (baseline, Eis) wil dat nieuwe gebruikers zich bij een bestaande organisatie aanmelden en dat de beheerder dat fiatteert. Een besluitnemer besloot: "Na overleg hebben we besloten dat deze niet nodig is." ([#61](../bronduidingen/issues/61.md) r5). Het [document](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd) bevestigt alleen de route per e-mail en laat een registratieformulier open (§4.2, §11). Besluit: er komt een formulier, naast de route per e-mail (besluit van de product owner, 2026-12-08).
 
 **Open vragen**
 
-- **Hoe vindt een nieuwe gebruiker de beheerder?** De route per e-mail werkt alleen als iemand weet wie de beheerder is, en de contactgegevens van een gemeente ziet een bezoeker niet ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)). *Vraag aan de product owner*, met het zelf aanmelden ([todo](../todo.md)).
+Geen.
 
 ### 83 Meerdere organisaties met één account
 
@@ -371,6 +399,7 @@ Geen.
 - "Een gemeente of samenwerking kan zelf ook aanbieder zijn." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); een accountkoppeling met zo'n organisatie houdt de inzage van een gemeente of samenwerking ([Informatiemodel](informatiemodel.md#organisatie)).
 - Het optreden als aanbieder, of het deelnemen aan een community of samenwerking die als aanbieder optreedt, geeft op zichzelf geen toegang tot gemeentelijke applicatielandschappen ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd), met "community of samenwerking" waar het document "community of stichting" schrijft; stichting is een rechtsvorm, [Begrippen](begrippen.md)).
 - "De combinatie van gemeentelijke betrokkenheid en aanbodbeheer is uitsluitend bedoeld voor deze situaties. Dit is geen algemene mogelijkheid voor commerciële leveranciers om gemeentelijke gebruiksrechten te krijgen." ([document §6.1](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Een gemeente die een account van een leverancier aan zich koppelt (een ingehuurde consultant, [83](#83-meerdere-organisaties-met-één-account)), geeft dat account haar inzage via haar eigen koppeling, alleen zolang het namens haar werkt, en op haar eigen verantwoordelijkheid.
+- Een aanbieder ziet niet welke organisatie het aanbod registreerde: zie de tabel in [79](#79-gebruikersrollen-en-rechten).
 - Een aanbieder ziet per eigen applicatie, dienst en koppeling welke afnemers die gebruiken: "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien. Verdere informatie over het applicatielandschap is niet beschikbaar over het applicatieschap van de afnemers." ([document §6.3](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); zie [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren).
 - De inzage volgt de actieve organisatie ([83](#83-meerdere-organisaties-met-één-account)): wie namens een leverancier of community werkt, ziet geen gemeentegegevens, ook als zijn account ook aan een gemeente of samenwerking gekoppeld is; na wisselen naar die gemeente of samenwerking ziet hij ze wel. Zo werkt niemand namens een leverancier met gemeentegegevens in beeld, zoals het document vraagt: "Alleen de actieve organisatie wisselen mag geen onbedoelde toegang opleveren." ([document §6.2](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - Gemeenten en samenwerkingen zien alles van elkaars gebruik, met de uitzonderingen van [Gebruik 36 en 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties); de afscherming geldt ook voor exports en API's: zie [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik).

@@ -61,8 +61,8 @@ begrippen:
     groep: Contactgegevens
     definitie: Algemeen telefoonnummer.
     type: telefoonnummer
-    kardinaliteit: ?..1
-    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)'
+    kardinaliteit: 0..1
+    bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); besluit van de product owner, 2026-12-08 (kardinaliteit)'
     archi: id-627e6b1b413646cf90617b8368138065
     andere_termen: 'Document Registratie: geen telefoonnummer'
   - id: korte-beschrijving
@@ -107,6 +107,14 @@ begrippen:
     kardinaliteit: 0..1
     bron: '[Bijlage 1.1](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md); besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     andere_termen: 'GIV: `kvk-nummer` vervalt (bewuste afwijking)'
+  - id: registratiebeheerder
+    naam: Registratiebeheerder
+    definitie: Wie de registratie van de aanbieder nu beheert.
+    type: waardenlijst
+    waardenlijst: registratiebeheerder
+    kardinaliteit: 0..1
+    bron: besluit van de product owner, 2026-12-08 ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren), [67](organisatie.md#67-een-ontbrekende-aanbieder-registreren))
+    regel: Alleen bij een aanbieder.
 - id: organisatietype
   naam: Organisatietype
   soort: waardenlijst
@@ -200,7 +208,7 @@ begrippen:
 - id: geregistreerd-door
   naam: Geregistreerd door
   soort: relatie
-  definitie: 'De organisatie die software, een dienst of een koppeling registreerde; staat los van wie er eigenaar van is. Ook bij een aanbieder die een afnemer registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); wie zo''n aanbieder ziet: [Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren).'
+  definitie: 'De organisatie die software, een dienst of een koppeling registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is. Ook bij een aanbieder die een derde registreerde (PvE 67), en bij een gebruik dat een aanbieder voorstelde (PvE 8); wie de registrator ziet: [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
   bron: '[Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*; besluit van de redacteur, 2026-12-01 ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   andere_termen: '#143: plaatsvervangend registreren'
 - id: registratiestatus

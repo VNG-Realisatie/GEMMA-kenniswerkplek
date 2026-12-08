@@ -46,7 +46,7 @@
     <bpmn:subProcess id="Sub_gemma" name="GEMMA-release importeren (73, 76)"><bpmn:incoming>Stroom_3</bpmn:incoming><bpmn:outgoing>Stroom_4</bpmn:outgoing></bpmn:subProcess>
     <bpmn:endEvent id="Einde_open" name="Catalogus open"><bpmn:incoming>Stroom_4</bpmn:incoming></bpmn:endEvent>
     <bpmn:startEvent id="Start_deelnemen" name="Organisatie wil deelnemen"><bpmn:outgoing>Stroom_5</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:subProcess id="Sub_aanmelden" name="Organisatie aanmelden of overnemen (63, 67)"><bpmn:incoming>Stroom_5</bpmn:incoming><bpmn:outgoing>Stroom_6</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_aanmelden" name="Organisatie aanmelden of in beheer nemen (63, 67)"><bpmn:incoming>Stroom_5</bpmn:incoming><bpmn:outgoing>Stroom_6</bpmn:outgoing></bpmn:subProcess>
     <bpmn:subProcess id="Sub_activeren" name="Organisatie beoordelen en activeren (64–66)"><bpmn:incoming>Stroom_6</bpmn:incoming><bpmn:outgoing>Stroom_7</bpmn:outgoing></bpmn:subProcess>
     <bpmn:subProcess id="Sub_eerste" name="Eerste beheeraccount aanmaken (80)"><bpmn:incoming>Stroom_7</bpmn:incoming><bpmn:outgoing>Stroom_8</bpmn:outgoing></bpmn:subProcess>
     <bpmn:subProcess id="Sub_gebruikers" name="Gebruikers toevoegen, rol kiezen (78, 79, 82)"><bpmn:incoming>Stroom_8</bpmn:incoming><bpmn:outgoing>Stroom_9</bpmn:outgoing></bpmn:subProcess>

@@ -51,8 +51,8 @@
     <bpmn:exclusiveGateway id="Keuze_aanbieder" name="Aanbieder in de catalogus?" />
     <bpmn:task id="Taak_aanbieder" name="Ontbrekende aanbieder registreren (67)" />
     <bpmn:task id="Taak_opvoeren" name="Applicatie opvoeren namens aanbieder (10)" />
-    <bpmn:task id="Taak_concept" name="Concept tonen, aanbieder signaleren (6, 10)" />
-    <bpmn:task id="Taak_overnemen" name="Niet overgenomen applicatie overnemen of weigeren (6)" />
+    <bpmn:task id="Taak_concept" name="Registratie tonen, aanbieder signaleren (6, 10)" />
+    <bpmn:task id="Taak_overnemen" name="Registratie in beheer nemen of weigeren (6)" />
     <bpmn:task id="Taak_samenvoegen" name="Geregistreerde applicaties wijzigen of samenvoegen (9)" />
     <bpmn:endEvent id="Einde_opgeschoond" name="Opgeschoond" />
     <bpmn:task id="Taak_bevestigen" name="Voorgesteld gebruik bevestigen of afwijzen (8)" />

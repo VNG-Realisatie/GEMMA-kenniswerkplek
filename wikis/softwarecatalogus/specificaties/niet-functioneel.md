@@ -19,7 +19,7 @@ pve:
 - '101'
 - '102'
 - '103'
-bijgewerkt: 2026-12-03
+bijgewerkt: 2026-12-08
 ---
 
 # Niet-functionele eisen
@@ -152,7 +152,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
   - "Inlogpogingen, zodat helder wordt of er hack-pogingen uitgevoerd worden/zijn.";
   - "welke applicaties zijn opgevoerd en door welke organisatie";
   - "hoeveel applicaties worden er per maand door gemeenten, samenwerkingen of leveranciers opgevoerd. Het aantal wijzigingen per maand."
-- De audit-logging kan niet zomaar worden ingezien, gewijzigd of verwijderd door hiertoe niet bevoegd personeel ([PvE 90](../bronduidingen/documenten/pve-bijlage-1-2.md)). Niemand kan haar wijzigen of verwijderen, ook een functioneel beheerder niet. De functioneel beheerder raadpleegt alle audit-logging, een beheerder van een organisatie die van de eigen organisatie.
+- De audit-logging kan niet zomaar worden ingezien, gewijzigd of verwijderd door hiertoe niet bevoegd personeel ([PvE 90](../bronduidingen/documenten/pve-bijlage-1-2.md)). Niemand kan haar wijzigen of verwijderen, ook een functioneel beheerder niet; alleen na de bewaartermijn verwijdert de catalogus haar automatisch. De functioneel beheerder raadpleegt alle audit-logging, een beheerder van een organisatie die van de eigen organisatie.
 
 *Technische logging*
 
@@ -164,9 +164,10 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - De catalogus legt raadplegen vast als gebeurtenis met de organisatie en zonder de persoon: zoekopdrachten, bekeken applicaties, vergelijkingen, geladen views en exports.
 - De statistieken van [Aanbod 20](aanbod.md#20-statistieken) en de trends per maand komen uit de audit-logging en de gebruiksgebeurtenissen.
 
-**Open vragen**
+*Bewaartermijnen*
 
-- **Bewaartermijnen.** Hoe lang worden de audit-logging, de technische logging en de gebruiksgebeurtenissen bewaard? *Vraag aan de product owner* ([todo](../todo.md)).
+- De audit-logging, met de logging van rechten, wordt 2 jaar bewaard, de technische logging 3 maanden en de gebruiksgebeurtenissen 5 jaar. Daarna verwijdert de catalogus ze automatisch.
+- De tellingen per maand voor de statistieken blijven daarna bestaan; ze bevatten geen persoonsgegevens.
 
 ### 91 Internetstandaarden
 
@@ -193,7 +194,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 92 | "Voor het beheren van gegevens hebben alleen geautoriseerde gebruikers toegang tot de Softwarecatalogus Inloggen met 2 factor authenticatie • Een username, password (iets weten) • Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben) Ondersteuning voor role based access control. • Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie Mogelijke rollen zijn bijvoorbeeld: Aanbod- en gebruik-beheerder, Ciso, …" Rol en organisatie: geen. |
-| Omschrijving | Alleen geautoriseerde gebruikers beheren gegevens. Elk account logt in met meerfactorauthenticatie: een wachtwoord en, als standaard, een TOTP-code uit een app; een andere tweede factor is er als terugval. De toegang volgt een rol én een organisatie, uitgewerkt in [Toegangsbeveiliging](toegangsbeveiliging.md). |
+| Omschrijving | Alleen geautoriseerde gebruikers beheren gegevens. Elk account logt in met meerfactorauthenticatie: een wachtwoord en, als standaard, een TOTP-code uit een app; een andere tweede factor is er als terugval. Elk publiek formulier is beschermd tegen spam en misbruik. De toegang volgt een rol én een organisatie, uitgewerkt in [Toegangsbeveiliging](toegangsbeveiliging.md). |
 | Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). |
 | Type | Niet-functioneel — beveiliging (authenticatie, autorisatie) |
 | Prioriteit | Eis |
@@ -209,6 +210,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - De standaard is "Een username, password (iets weten)" met "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)). Een andere tweede factor, zoals een code per e-mail, is er als terugval, bijvoorbeeld als de gebruiker zijn app kwijt is.
 - Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)): de gebruikersrollen per accountkoppeling, de rechten en de actieve organisatie staan in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) en [83](toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account); de rol CISO komt bij de IBD-wensen ([todo](../todo.md)).
 - Een externe toepassing die de besloten API's gebruikt: zie [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api).
+- Elk publiek formulier, waarmee een bezoeker zonder in te loggen gegevens instuurt, is beschermd met een spamfilter, de bevestiging van het e-mailadres via een bevestigingsmail, en aanvullende controles. Pas na de bevestiging wordt wat is ingestuurd, in behandeling genomen. Nu zijn dat het aanmelden van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) en het vragen van toegang ([Toegangsbeveiliging 82](toegangsbeveiliging.md#82-toegang-vragen-bij-een-bestaande-organisatie)); de regel geldt ook voor elk publiek formulier dat erbij komt.
+
+**Open vragen**
+
+- **Controles bij publieke formulieren.** Welke spamfilter en aanvullende controles de catalogus overneemt van GEMMA Online. Het formulier daar toont alleen de bevestiging van het e-mailadres en de beoordeling door een beheerder, geen captcha; wat op de server gebeurt, is een *vraag aan ArchiXL* ([todo](../todo.md)).
 
 ## Mail
 
