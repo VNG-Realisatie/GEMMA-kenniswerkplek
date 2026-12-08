@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-08; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de specificaties ten opzichte van `main` in de [release note](docs/release-note.md), de open vragen in [todo.md](todo.md). Er is nog geen versie vrijgegeven.
+Overdracht van 2026-12-08; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md), de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
 
 ## Volgende klus
 

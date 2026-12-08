@@ -1,6 +1,6 @@
 # Release note specificaties
 
-De besluiten van 2026-12-08 die de specificaties wijzigen, met hun belangrijkste gevolgen, ten opzichte van `main` (2026-12-03). De details staan bij de PvE-eisen.
+De besluiten van 2026-12-08 die de specificaties wijzigen, met hun belangrijkste gevolgen, ten opzichte van de stand van 2026-12-03. Vrijgegeven met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`. De details staan bij de PvE-eisen.
 
 ## Aanbod
 
