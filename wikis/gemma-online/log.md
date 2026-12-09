@@ -7,3 +7,4 @@ Alleen aanvullen, altijd door `llmwiki publish apply`. Niet handmatig wijzigen o
 | 2026-09-28 | publish | Wikisync test |  | chat | 933934d3 |
 | 2026-09-28 | publish | Wikisync test |  | chat | 933934d3 |
 | 2026-09-28 | publish | MediaWiki:Sidebar | site | chat | 150af32e |
+| 2026-12-09 | publish | Archi en git | site | chat | b98ab32b |
