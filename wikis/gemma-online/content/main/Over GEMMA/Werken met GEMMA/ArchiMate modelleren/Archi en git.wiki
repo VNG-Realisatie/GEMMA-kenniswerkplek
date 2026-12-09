@@ -18,7 +18,7 @@ Download de laatste versie van Archi via https://www.archimatetool.com/download/
 * Er zijn twee varianten beschikbaar
 ** '''Installer''' voor een standaard lokale installatie.
 ** '''Portable''' voor gebruik vanaf bijvoorbeeld een USB-stick.
-* De laatste versies van Archi bieden ondersteuning aan ArchiMate 3.1
+* De laatste versies van Archi bieden ondersteuning aan ArchiMate 3.2
 * Vanaf versie 4.7 is het samenvoegen van projectmodellen en het GEMMA Archimate-model (interne en geëxporteerde id's gelijk aan elkaar) mogelijk
 
 Installeer Archi met de default instellingen.
@@ -26,19 +26,19 @@ Installeer Archi met de default instellingen.
 '''Archi aanpassen voor GEMMA'''
 
 Voer onderstaande configuratie uit om goed te kunnen werken met de GEMMA architectuurmodellen
-* voor standaard GEMMA kleuren en figuren importeer het voorkeurschema [https://github.com/VNG-Realisatie/GEMMA-ArchiMate-repository/blob/master/GEMMA_color.prefs GEMMA_color.prefs] uit de GEMMA repository
-** Edit &gt; Preferences &gt; Colors and fonts
+* voor standaard GEMMA kleuren en figuren importeer het voorkeurschema [https://github.com/VNG-Realisatie/GEMMA-Archi-repository/blob/master/GEMMA_color.prefs GEMMA_color.prefs] uit de GEMMA repository
+** Edit &gt; Preferences &gt; Colours and fonts
 *** import schema GEMMA_color.prefs[[Bestand:Archi importeren van kleurenschema GEMMA.png|alt=Importeren van het GEMMA kleurenschema in Archi|geen|miniatuur]]
 ** Edit &gt; Preferences &gt; Diagram &gt; tab Default figures
 *** wijzig de default figures voor Application component, Device, Grouping en Node (kies figure in rechter kolom)[[Bestand:Archi wijzigen default figures voor GEMMA.png|alt=Archi wijzigen default figures voor GEMMA|geen|miniatuur]]
 * Optioneel, enkele persoonlijke handige instellingen voor het modelleren
 ** Automatic Relation Management
-*** Edit &gt; Preferences &gt; Connection &gt; ARM
+*** Edit &gt; Preferences &gt; Connections &gt; ARM
 ** Uitlijning op grid
 *** Zorg ervoor dat de grid-size en de grootte voor nieuwe figuren veelvouden van elkaar zijn. Voor de GEMMA worden de onderstaande grid-size en figure size gebruikt:
 *** Edit &gt; Preferences &gt; Diagram
 *** Wijzig de default grid-size van 12 naar 10;[[Bestand:Archi wijzigen grid size voor GEMMA.png|alt=Grid size wijzigen in Archi voor GEMMA|geen|miniatuur]]
-*** Edit &gt; Preferences &gt; General tab Appearance
+*** Edit &gt; Preferences &gt; Diagram &gt; Appearance
 *** Wijzig de default size for new ArchiMate figures van 120 bij 55 naar 130 bij 60;
 ** Regeltje meer ruimte
 *** Edit &gt; Preferences &gt; Appearance
@@ -65,7 +65,7 @@ Op de website van Archi staan meer [https://www.archimatetool.com/plugins/#insta
 |title=jArchi plugin voor scripting (optioneel)
 |content=Met de jArchi-plugin is het mogelijk om met een script een architectuurmodel te lezen en te bewerken. Hiermee kun je Archi uitbreiden met je eigen functies. Zie [https://www.archimatetool.com/plugins/#jArchi jArchi – Scripting for Archi] voor verdere informatie.
 
-De scripting-plugin is alleen beschikbaar voor Archi-donateurs.
+De broncode van de scripting-plugin is vrij beschikbaar op GitHub. De gecompileerde, kant-en-klare plug-in is beschikbaar voor Patreon-leden en PayPal-donateurs.
 
 '''Configuratie voor scripting'''
 
@@ -73,7 +73,7 @@ Ga naar [https://github.com/archimatetool/archi-scripting-plugin/wiki/jArchi-Qui
 * Edit &gt; Preferences &gt; Scripting (zie je geen tab Scripting, dan moet je de plug-in jArchi eerst installeren)
 ** accepteer de default directory of configureer in Archi je <script directory>
 *** advies, kies een directory met backup (bijvoorbeeld een dropbox directory)
-** voorkeur editor, bijvoorbeeld Atom of Visual Studio Code (tip: zet script language op javascript)
+** voorkeur editor, bijvoorbeeld Visual Studio Code (tip: zet script language op javascript)
 ** zet JavaScript Engine op GraalVM (default)
 
 '''Waar vind je scripts'''
@@ -106,14 +106,16 @@ Wil je zelf een Archi-repository opzetten, dan kan dit bij iedere Git-provider. 
 '''Inloggen vanuit Archi'''
 De coArchi-plugin vraagt altijd om accountgegevens bij het importeren of openen van een Archi-repository. Dit geldt ook voor publieke repositories.
 
-* Zonder 2FA gebruik je je normale GitHub-wachtwoord.
-* Met 2FA werkt het wachtwoord niet meer voor Archi/coArchi. Gebruik dan een Personal Access Token (PAT) of SSH-sleutel.
+* Een GitHub-wachtwoord werkt niet meer voor git-operaties: sinds 13 august 2021 aanvaardt GitHub geen wachtwoorden meer, ook niet zonder 2FA.
+* Gebruik daarom een Personal Access Token (PAT) of een SSH-sleutel.
 
 Wil je later schrijfrechten krijgen voor een VNG Realisatie Archi-repository, schakel dan vooraf 2FA in op je GitHub-account.
 
 '''Aanmaken van een GitHub Personal Access Token (PAT) '''
 
 PAT zijn een alternatief voor het gebruik van wachtwoorden voor verificatie aan GitHub bij gebruik van de GitHub API of de command line.
+
+GitHub raadt aan waar mogelijk fine-grained tokens te gebruiken in plaats van classic tokens: fine-grained tokens beperk je tot specifieke repositories en permissies, waardoor ze veiliger zijn. Classic tokens blijven werken en zijn nodig voor situaties die fine-grained tokens (nog) niet dekken.
 
 * Log in op je GitHub account
 * Klik op je avatar/icoon rechtsboven en selecteer "Settings".
@@ -133,15 +135,15 @@ Voor het aanmaken en installeren van een SSH-key, zie [https://docs.github.com/e
 
 '''Aanmaken SSH-key op Windows'''
 * Plaats de SSH-key op de standaardlocatie met de standaardnaam:
-<code>c:\Users\&lt;username&gt;\.ssh\id_rsa</code>
+<code>c:\Users\&lt;username&gt;\.ssh\id_ed25519</code>
 
 '''Aanmaken SSH-key op macOS'''
 * Open een Terminal-scherm.
 * Maak een SSH-keypair aan:
-<code>ssh-keygen -m PEM -t rsa -C "email@example.com"</code>
+<code>ssh-keygen -t ed25519 -C "email@example.com"</code>
 * Accepteer de voorgestelde bestandsnaam en geef indien gewenst een passphrase op.
 * Kopieer de public key naar het klembord:
-<code>pbcopy < ~/.ssh/id_rsa.pub</code>
+<code>pbcopy < ~/.ssh/id_ed25519.pub</code>
 * Log in op GitHub en voeg de inhoud van het klembord toe bij de SSH-sleutels.
 
 '''Configureren van Archi voor SSH'''
@@ -158,7 +160,7 @@ Voor het aanmaken en installeren van een SSH-key, zie [https://docs.github.com/e
 
 -->{{#accordionItem:
 |title=Een archi-repository importeren
-|content=Om met Archi een bestaand ArchiMate-model te bekijken of te bewerken, importeer je de archi-repository in Archi. Je hebt hiervoor de URL van de git-repository nodig, en de GitHub-gebruikersnaam en het wachtwoord/PAT-key/SSH-key die je in de vorige stap hebt voorbereid.
+|content=Om met Archi een bestaand ArchiMate-model te bekijken of te bewerken, importeer je de archi-repository in Archi. Je hebt hiervoor de URL van de git-repository nodig, en de GitHub-gebruikersnaam en de PAT-key of SSH-sleutel die je in de vorige stap hebt voorbereid.
 
 Het GEMMA ArchiMate-model wordt gepubliceerd in de archi-repository [https://github.com/VNG-Realisatie/GEMMA-Archi-repository GEMMA Archi-repository]. Dit is niet de enige GEMMA-repository: binnen de [https://github.com/VNG-Realisatie VNG-Realisatie]-organisatie op GitHub vind je onder andere ook:
 * [https://github.com/VNG-Realisatie/Over-GEMMA-Archi-repository Over GEMMA] - het kennismodel, portfoliomodel en illustraties voor documentatie en beheer van de GEMMA;
@@ -179,8 +181,10 @@ Om te kunnen samenwerken aan architectuurmodellen is het nodig om de instellinge
 ** SSH Authentication; invullen als je kiest voor een SSH-key om in te loggen op GitHub. Kies je voor de PAT-key, dan kan je deze uitvinken.
 * Requires password - Als je je key beveiligd hebt met een wachtwoord,.
 ** HTTP authentication; default vink laten staan
-*** je kunt inloggen met username en password of PAT-Key
+*** je kunt inloggen met username en PAT-Key
 *** of met de API-key
+
+Er bestaat ook coArchi2, een volledig herschreven versie van coArchi met betere prestaties en extra functies. Deze is nog in ontwikkeling (early access) en mist enkele functies.
 
 '''Het GEMMA-model importeren in Archi'''
 
@@ -199,7 +203,7 @@ In de velden vul je de volgende gegevens in:
 {{!}} Je gebruikersnaam van GitHub
 {{!}}-
 {{!}} Password
-{{!}} Je GitHub-wachtwoord (zonder 2FA), of je PAT-key (met 2FA)
+{{!}} Je PAT-key (een GitHub-wachtwoord werkt niet meer voor git-operaties)
 {{!}}}
 
 Op https://github.com/archimatetool/archi-modelrepository-plugin/wiki/Troubleshooting-Connection-Issues vind je de meeste voorkomende problemen wanneer je het model niet kan ophalen of bewerken.
@@ -260,7 +264,7 @@ Vanaf de command line kun je met git-commando's de wijzigingen ook buiten Archi 
 
 -->{{#accordionItem:
 |title=Welke branch gebruik je als gemeente
-|content=De GEMMA wordt door VNG Realisatie-architecten doorontwikkeld met behulp van git-branches (master, develop en feature-branches). Als gemeente of leverancier hoef je hier zelf niets mee: je werkt vrijwel altijd met de '''master'''-branch (ook wel main genoemd), want die bevat steeds de laatst gepubliceerde, stabiele release van de GEMMA. Wanneer je de GEMMA Archi-repository importeert, opent Archi automatisch deze branch.
+|content=De GEMMA wordt door VNG Realisatie-architecten doorontwikkeld met behulp van git-branches (master, development en feature-branches). Als gemeente of leverancier hoef je hier zelf niets mee: je werkt vrijwel altijd met de '''master'''-branch (ook wel main genoemd), want die bevat steeds de laatst gepubliceerde, stabiele release van de GEMMA. Wanneer je de GEMMA Archi-repository importeert, opent Archi automatisch deze branch.
 |icon=account_tree
 }}<!--
 
@@ -268,9 +272,8 @@ Vanaf de command line kun je met git-commando's de wijzigingen ook buiten Archi 
 |title=Archi documentatie
 |content=Hoe je met Archi en de plugins werkt is op verschillende plekken gedocumenteerd:
 * Website Archi https://www.archimatetool.com/
-** Download de [https://www.archimatetool.com/downloads/Archi%20User%20Guide.pdf User guide]
+** Download de [https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf User guide]
 ** Volg het [https://forum.archimatetool.com/ Archi Forum] voor gebruikersvragen, tips en de laatste ontwikkelingen
-* [https://github.com/archimatetool/ArchiModels ArchiModels] A Collection of ArchiMate® Models
 * Hoe met Archi plug-ins werken
 ** [https://github.com/archimatetool/archi-modelrepository-plugin/wiki coArchi – Model Collaboration for Archi] wiki met documentatie voor versiebeheer en samenwerken
 ** [https://github.com/archimatetool/archi-scripting-plugin/wiki Archi Scripting Plug-in] wiki voor schrijven Archi scripts (met javascript en jArchi API)
