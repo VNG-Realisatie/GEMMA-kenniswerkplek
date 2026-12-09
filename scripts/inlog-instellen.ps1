@@ -6,12 +6,12 @@
 $ErrorActionPreference = "Stop"
 
 $variabelen = @(
-    @{ Naam = "GEMMA_REDACTIE_USER";         Vraag = "Botgebruikersnaam op redactie (bijv. Jouwnaam@llmwiki)";   Geheim = $false },
-    @{ Naam = "GEMMA_REDACTIE_BOTPASSWORD";  Vraag = "Botwachtwoord op redactie";                                  Geheim = $true  },
-    @{ Naam = "GEMMA_STAGING_USER";          Vraag = "Botgebruikersnaam op staging (bijv. Jouwnaam@llmwiki)";    Geheim = $false },
-    @{ Naam = "GEMMA_STAGING_BOTPASSWORD";   Vraag = "Botwachtwoord op staging";                                   Geheim = $true  },
-    @{ Naam = "GEMMA_STAGING_HTTP_USER";     Vraag = "Gebruikersnaam van de extra toegangslaag van staging";      Geheim = $false },
-    @{ Naam = "GEMMA_STAGING_HTTP_PASSWORD"; Vraag = "Wachtwoord van de extra toegangslaag van staging";          Geheim = $true  }
+    @{ Naam = "GEMMA_REDACTIE_BOTUSER";         Vraag = "Botgebruikersnaam op redactie (bijv. Jouwnaam@llmwiki)";   Geheim = $false },
+    @{ Naam = "GEMMA_REDACTIE_BOTPASS";  Vraag = "Botwachtwoord op redactie";                                  Geheim = $true  },
+    @{ Naam = "GEMMA_STAGING_BOTUSER";          Vraag = "Botgebruikersnaam op staging (bijv. Jouwnaam@llmwiki)";    Geheim = $false },
+    @{ Naam = "GEMMA_STAGING_BOTPASS";   Vraag = "Botwachtwoord op staging";                                   Geheim = $true  },
+    @{ Naam = "GEMMA_STAGING_HTTPAUTH_USER";     Vraag = "Gebruikersnaam van de extra toegangslaag van staging";      Geheim = $false },
+    @{ Naam = "GEMMA_STAGING_HTTPAUTH_PASS"; Vraag = "Wachtwoord van de extra toegangslaag van staging";          Geheim = $true  }
 )
 
 Write-Host "== Inloggegevens voor GEMMA Online instellen =="

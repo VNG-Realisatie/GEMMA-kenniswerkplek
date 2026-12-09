@@ -62,12 +62,12 @@ if (-not $metGemma) {
 }
 
 $inlog = @(
-    @{ Naam = "GEMMA_REDACTIE_USER";         Inhoud = "botgebruikersnaam op redactie, bijv. Jouwnaam@llmwiki" },
-    @{ Naam = "GEMMA_REDACTIE_BOTPASSWORD";  Inhoud = "botwachtwoord op redactie" },
-    @{ Naam = "GEMMA_STAGING_USER";          Inhoud = "botgebruikersnaam op staging" },
-    @{ Naam = "GEMMA_STAGING_BOTPASSWORD";   Inhoud = "botwachtwoord op staging" },
-    @{ Naam = "GEMMA_STAGING_HTTP_USER";     Inhoud = "gebruikersnaam van de extra toegangslaag van staging" },
-    @{ Naam = "GEMMA_STAGING_HTTP_PASSWORD"; Inhoud = "wachtwoord van de extra toegangslaag van staging" }
+    @{ Naam = "GEMMA_REDACTIE_BOTUSER";         Inhoud = "botgebruikersnaam op redactie, bijv. Jouwnaam@llmwiki" },
+    @{ Naam = "GEMMA_REDACTIE_BOTPASS";  Inhoud = "botwachtwoord op redactie" },
+    @{ Naam = "GEMMA_STAGING_BOTUSER";          Inhoud = "botgebruikersnaam op staging" },
+    @{ Naam = "GEMMA_STAGING_BOTPASS";   Inhoud = "botwachtwoord op staging" },
+    @{ Naam = "GEMMA_STAGING_HTTPAUTH_USER";     Inhoud = "gebruikersnaam van de extra toegangslaag van staging" },
+    @{ Naam = "GEMMA_STAGING_HTTPAUTH_PASS"; Inhoud = "wachtwoord van de extra toegangslaag van staging" }
 )
 Write-Host "Inloggegevens voor GEMMA Online (redactie en staging):"
 $ontbreekt = $false

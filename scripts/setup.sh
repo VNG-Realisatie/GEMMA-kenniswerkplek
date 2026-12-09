@@ -64,8 +64,8 @@ fi
 
 echo "Inloggegevens voor GEMMA Online (redactie en staging):"
 ontbreekt=0
-for naam in GEMMA_REDACTIE_USER GEMMA_REDACTIE_BOTPASSWORD GEMMA_STAGING_USER GEMMA_STAGING_BOTPASSWORD \
-            GEMMA_STAGING_HTTP_USER GEMMA_STAGING_HTTP_PASSWORD; do
+for naam in GEMMA_REDACTIE_BOTUSER GEMMA_REDACTIE_BOTPASS GEMMA_STAGING_BOTUSER GEMMA_STAGING_BOTPASS \
+            GEMMA_STAGING_HTTPAUTH_USER GEMMA_STAGING_HTTPAUTH_PASS; do
     if [ -n "${!naam:-}" ]; then
         echo "  [gezet]     $naam"
     else
@@ -75,7 +75,7 @@ for naam in GEMMA_REDACTIE_USER GEMMA_REDACTIE_BOTPASSWORD GEMMA_STAGING_USER GE
 done
 if [ "$ontbreekt" = 1 ]; then
     echo
-    echo "Zet een ontbrekende variabele met een regel als export GEMMA_REDACTIE_USER='Jouwnaam@llmwiki'"
+    echo "Zet een ontbrekende variabele met een regel als export GEMMA_REDACTIE_BOTUSER='Jouwnaam@llmwiki'"
     echo "in je shellprofiel (~/.zshrc of ~/.bashrc) en open een nieuwe terminal."
     echo "Gebruik botwachtwoorden, niet je gewone wachtwoord. Uitleg: README.md, 'Inloggen op GEMMA Online'."
 fi

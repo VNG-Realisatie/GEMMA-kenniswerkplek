@@ -705,13 +705,13 @@ Het risico van omgevingsvariabelen beperken we met **BotPasswords** in plaats va
    site:
      family: gemmaonline
      code: en
-     inlog: {gebruiker: GEMMA_REDACTIE_USER, wachtwoord: GEMMA_REDACTIE_BOTPASSWORD}
+     inlog: {gebruiker: GEMMA_REDACTIE_BOTUSER, wachtwoord: GEMMA_REDACTIE_BOTPASS}
    test_targets:
      staging:
        family: gemmaonline
        code: staging
-       inlog: {gebruiker: GEMMA_STAGING_USER, wachtwoord: GEMMA_STAGING_BOTPASSWORD}
-       http_toegang: {gebruiker: GEMMA_STAGING_HTTP_USER, wachtwoord: GEMMA_STAGING_HTTP_PASSWORD}
+       inlog: {gebruiker: GEMMA_STAGING_BOTUSER, wachtwoord: GEMMA_STAGING_BOTPASS}
+       http_toegang: {gebruiker: GEMMA_STAGING_HTTPAUTH_USER, wachtwoord: GEMMA_STAGING_HTTPAUTH_PASS}
    ```
    De namen zijn vrij te kiezen; wie op een andere machine al variabelen heeft, kan die namen hier zetten. De gebruikersnaam van een botwachtwoord heeft de vorm `Hoofdaccount@botnaam`; pywikibot herkent de `@` en logt dan in met `action=login` in plaats van `clientlogin`.
 2. **Family-bestand in de repository** (`wikis/gemma-online/families/gemmaonline_family.py`, en een kopie in `wikis/_template`): alleen de twee servers en hun paden, geen geheimen. Naam en vorm (`<naam>_family.py`, klasse `Family`) schrijft pywikibot voor; pywikibot kan een family ook zonder bestand uit alleen een serveradres opbouwen (`AutoFamily`), maar het bestand is de gangbare, best gedocumenteerde weg. `llmwiki` meldt elke map `wikis/*/families/` zelf aan bij pywikibot. Daarmee vervalt de oorspronkelijke reden om de family buiten de repository te houden (dynamische Site-constructie niet te verifiëren): de family staat vast in een bestand, alleen niet meer per machine.

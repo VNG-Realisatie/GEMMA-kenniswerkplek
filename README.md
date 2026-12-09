@@ -62,12 +62,12 @@ Voor staging heb je daarnaast de gebruikersnaam en het wachtwoord van de extra t
 
 | Variabele | Inhoud |
 |---|---|
-| `GEMMA_REDACTIE_USER` | Botgebruikersnaam op redactie, bijv. `Jouwnaam@llmwiki` |
-| `GEMMA_REDACTIE_BOTPASSWORD` | Botwachtwoord op redactie |
-| `GEMMA_STAGING_USER` | Botgebruikersnaam op staging |
-| `GEMMA_STAGING_BOTPASSWORD` | Botwachtwoord op staging |
-| `GEMMA_STAGING_HTTP_USER` | Gebruikersnaam van de extra toegangslaag van staging |
-| `GEMMA_STAGING_HTTP_PASSWORD` | Wachtwoord van de extra toegangslaag van staging |
+| `GEMMA_REDACTIE_BOTUSER` | Botgebruikersnaam op redactie, bijv. `Jouwnaam@llmwiki` |
+| `GEMMA_REDACTIE_BOTPASS` | Botwachtwoord op redactie |
+| `GEMMA_STAGING_BOTUSER` | Botgebruikersnaam op staging |
+| `GEMMA_STAGING_BOTPASS` | Botwachtwoord op staging |
+| `GEMMA_STAGING_HTTPAUTH_USER` | Gebruikersnaam van de extra toegangslaag van staging |
+| `GEMMA_STAGING_HTTPAUTH_PASS` | Wachtwoord van de extra toegangslaag van staging |
 
 **Windows, met het script (aanbevolen, geen beheerdersrechten nodig):** open PowerShell in deze map en typ
 
@@ -81,11 +81,11 @@ Het script vraagt per variabele de waarde en slaat die blijvend op voor je eigen
 
 1. Open *Start*, typ `omgevingsvariabelen` en kies **Omgevingsvariabelen voor uw account bewerken** (niet "Systeemomgevingsvariabelen bewerken"; daarvoor zijn beheerdersrechten nodig).
 2. Klik in het bovenste blok, *Gebruikersvariabelen voor \<jouw naam\>*, op **Nieuw...**.
-3. Vul bij *Naam van variabele* bijvoorbeeld `GEMMA_REDACTIE_USER` in en bij *Waarde van variabele* je botgebruikersnaam. Klik **OK**.
+3. Vul bij *Naam van variabele* bijvoorbeeld `GEMMA_REDACTIE_BOTUSER` in en bij *Waarde van variabele* je botgebruikersnaam. Klik **OK**.
 4. Herhaal dit voor elke variabele uit de tabel en sluit af met **OK**.
 5. Sluit VS Code en elke terminal volledig af en open ze opnieuw.
 
-**macOS/Linux:** zet per variabele een regel `export GEMMA_REDACTIE_USER='Jouwnaam@llmwiki'` in je shellprofiel (`~/.zshrc` of `~/.bashrc`) en open een nieuwe terminal.
+**macOS/Linux:** zet per variabele een regel `export GEMMA_REDACTIE_BOTUSER='Jouwnaam@llmwiki'` in je shellprofiel (`~/.zshrc` of `~/.bashrc`) en open een nieuwe terminal.
 
 ### 3. Controleer
 
