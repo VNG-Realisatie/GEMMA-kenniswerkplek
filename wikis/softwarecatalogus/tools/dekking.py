@@ -257,6 +257,8 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
         if not eisen:
             res.fout(f"{rel}: geen eisen (koppen `### <id> <titel>`)")
         for id_, titel, regels in eisen:
+            if not kenmerken(regels) and any(r.startswith("Uitgewerkt in ") for r in regels):
+                continue  # verwijzing naar de eis op een andere pagina
             n_eisen += 1
             in_spec.add(id_)
             waar = f"{rel} eis {id_}"

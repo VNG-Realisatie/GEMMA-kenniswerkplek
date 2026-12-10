@@ -35,14 +35,14 @@ Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../
 
 | ID | Titel | Functionaliteit | Prioriteit | Herkomst | Status |
 |---|---|---|---|---|---|
-| [86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie (in API en informatiemodel) | Standaarden | Eis | aanvullend | voorgesteld |
+| [86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie<br>[Uitgewerkt in API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | Standaarden | Eis | aanvullend | voorgesteld |
 | [87](#87-expertise-binnen-twee-kalenderdagen) | Expertise binnen twee kalenderdagen | Beheerorganisatie | Wens | bestaand | baseline |
-| [88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken (in UX) | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
+| [88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken<br>[Uitgewerkt in UX](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
 | [89](#89-digitale-toegankelijkheid) | Digitale toegankelijkheid | Toegankelijkheid | Eis | gewijzigd | voorgesteld |
 | [90](#90-logging-van-activiteiten) | Logging van activiteiten | Logging activiteiten | Wens | aanvullend | voorgesteld |
 | [91](#91-internetstandaarden) | Internetstandaarden | Standaarden | Eis | aanvullend | voorgesteld |
 | [92](#92-inloggen-met-twee-factoren) | Inloggen met twee factoren | — | Eis | gewijzigd | voorgesteld |
-| [93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel (in API en informatiemodel) | — | Eis | aanvullend | voorgesteld |
+| [93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel<br>[Uitgewerkt in API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | — | Eis | aanvullend | voorgesteld |
 | [94](#94-dkim-en-dmarc-voor-e-mail) | DKIM en DMARC voor e-mail | Standaarden | Eis | aanvullend | voorgesteld |
 | [95](#95-documentatie-van-architectuur-en-componenten) | Documentatie van architectuur en componenten | Herbruikbaarheid | Eis | gewijzigd | voorgesteld |
 | [96](#96-modulariteit) | Modulariteit | Modulariteit | Eis | bestaand | baseline |
@@ -55,6 +55,12 @@ Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../
 | [103](#103-eerst-volledig-testen) | Eerst volledig testen | Testen | Eis | aanvullend | voorgesteld |
 
 Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../../docs/issues.md); die pagina is geen onderdeel van de specificatie.
+
+## API
+
+### 86 API-first volgens de NL API-strategie
+
+Uitgewerkt in [API en informatiemodel 86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie).
 
 ## Betrouwbaarheid
 
@@ -76,6 +82,10 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - De leverancier borgt dat altijd binnen 2 kalenderdagen en tegen marktconforme tarieven expertise beschikbaar is voor ondersteuning bij onder meer het voorbereiden van een mogelijk wijzigingsverzoek ([PvE 87](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 ## Bruikbaarheid
+
+### 88 Intuïtief en eenvoudig te gebruiken
+
+Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de onderdelen 88a–88h.
 
 ### 89 Digitale toegankelijkheid
 
@@ -195,6 +205,12 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 **Open vragen**
 
 - **Controles bij publieke formulieren.** Welke spamfilter en aanvullende controles de catalogus overneemt van GEMMA Online. Het formulier daar toont alleen de bevestiging van het e-mailadres en de beoordeling door een beheerder, geen captcha; wat op de server gebeurt, is een *vraag aan ArchiXL* ([todo](../../todo.md)).
+
+## Informatiemodel
+
+### 93 Gebaseerd op het informatiemodel
+
+Uitgewerkt in [API en informatiemodel 93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel).
 
 ## Mail
 
