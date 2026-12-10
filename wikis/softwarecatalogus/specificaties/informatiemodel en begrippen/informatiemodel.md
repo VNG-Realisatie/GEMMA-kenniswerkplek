@@ -50,7 +50,7 @@ Bron: [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12
 
 *Specialisatie.* Organisatie van een gemeente; neemt deel als afnemer, aanbieder of beide.
 
-Soort Organisatie, keuze *soort organisatie* (disjunct en volledig).
+Specialisatie van Organisatie in de keuze *soort organisatie* (disjunct en volledig).
 
 Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2
 
@@ -62,7 +62,7 @@ Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1
 
 *Specialisatie.* Bedrijf dat softwareproducten of diensten aanbiedt. Een soort organisatie, geen deelname: ook een gemeente of community kan aanbieder zijn.
 
-Soort Organisatie, keuze *soort organisatie* (disjunct en volledig).
+Specialisatie van Organisatie in de keuze *soort organisatie* (disjunct en volledig).
 
 Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2
 
@@ -72,7 +72,7 @@ Andere termen: Niet: *Leveranciersorganisatie* in het GIV; dat is Aanbieder
 
 *Specialisatie.* Gemeentelijke samenwerkingsorganisatie die voor haar gezamenlijke bedrijfsvoering of dienstverlening deelneemt, zoals een gezamenlijke ICT-organisatie. Voorbeeld: Dimpact (Coöperatie Dimpact U.A.), een coöperatieve vereniging van 45 gemeenten die samen hun digitale dienstverlening verbeteren; Dimpact ontwikkelt en biedt oplossingen aan, zoals iBurgerzaken, Open Online en Open Formulieren, en is daarmee een samenwerking die aanbieder is.
 
-Soort Organisatie, keuze *soort organisatie* (disjunct en volledig).
+Specialisatie van Organisatie in de keuze *soort organisatie* (disjunct en volledig).
 
 Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2; redacteur, 2026-12-01 (Dimpact); [dimpact.nl, Over ons](https://www.dimpact.nl/over-ons/), [organisaties.overheid.nl](https://organisaties.overheid.nl/27908856/Cooperatie_Dimpact_UA)
 
@@ -86,7 +86,7 @@ Andere termen: PvE: Samenwerkingsverband. Document: Dimpact als *Vereniging of s
 
 *Specialisatie.* Groep organisaties en betrokkenen die gezamenlijk werkt aan de ontwikkeling, het beheer of de beschikbaarstelling van software, ook als die alleen uit gemeenten bestaat; hoeft geen rechtspersoon te zijn. Toets tegen samenwerking: wat vertegenwoordigt de registratie?
 
-Soort Organisatie, keuze *soort organisatie* (disjunct en volledig).
+Specialisatie van Organisatie in de keuze *soort organisatie* (disjunct en volledig).
 
 Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Organisatie
 
@@ -96,7 +96,7 @@ Andere termen: PvE 71: open source community. [#139](../../bronduidingen/issues/
 
 *Specialisatie.* Organisatie die de gemeenten als geheel vertegenwoordigt, zoals VNG (juridisch een vereniging). VNG staat als koepelorganisatie in de catalogus: zij is opdrachtgever van de catalogus, en haar werkorganisatie VNG Realisatie voert het functioneel beheer. Kan aanbieder zijn, nooit afnemer (R1, R2); de inzage: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Alleen in een accountkoppeling met een koepelorganisatie bestaan de gebruikersrollen functioneel beheerder en VNG-raadpleger.
 
-Soort Organisatie, keuze *soort organisatie* (disjunct en volledig).
+Specialisatie van Organisatie in de keuze *soort organisatie* (disjunct en volledig).
 
 Bron: besluit van de redacteur, 2026-12-02
 
@@ -106,7 +106,7 @@ Andere termen: Document (vervangen): VNG als *Vereniging of stichting*. PvE: org
 
 *Specialisatie.* Organisatie die softwareproducten of diensten aanbiedt: "De organisatie biedt softwareproducten of diensten aan". Haar rol (in het GIV producent, leverancier of beheerder) volgt uit *is eigenaar van* en uit het diensttype van de diensten die zij aanbiedt, zoals hosting.
 
-Soort Organisatie, keuze *deelname* (overlappend).
+Specialisatie van Organisatie in de keuze *deelname* (overlappend).
 
 Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Aanbieder (leveranciersorganisatie)
 
@@ -122,7 +122,7 @@ Andere termen: PvE: "organisaties die pakketten of diensten aanbieden" (68)
 
 *Specialisatie.* Organisatie die softwaregebruik registreert: "De organisatie registreert softwaregebruik"; ook voor deelnemers (een samenwerking voor haar gemeenten). Alleen een gemeente of samenwerking (R1).
 
-Soort Organisatie, keuze *deelname* (overlappend).
+Specialisatie van Organisatie in de keuze *deelname* (overlappend).
 
 Bron: [document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Afnemer (gebruikersorganisatie)
 

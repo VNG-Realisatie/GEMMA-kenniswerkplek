@@ -278,7 +278,7 @@ def objectblok(model: Model, b: dict) -> list[str]:
     """Kop, definitie, bron en andere termen van een entiteit, specialisatie of gegeven, met de attributen in een tabel en de regels eronder."""
     regels = [f"### {b['naam']}", "", f"*{b['soort'].capitalize()}.* {b['definitie']}", ""]
     if b.get("van"):
-        regels += [f"Soort {model.per_id()[b['van']]['naam']}, keuze *{b['keuze']}* ({indeling_tekst(b)}).", ""]
+        regels += [f"Specialisatie van {model.per_id()[b['van']]['naam']} in de keuze *{b['keuze']}* ({indeling_tekst(b)}).", ""]
     regels += [f"Bron: {b['bron']}", ""]
     if b.get("andere_termen"):
         regels += [f"Andere termen: {b['andere_termen']}", ""]
@@ -440,29 +440,25 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
                 objecten.append(namen[eind])
                 getoond.add(eind)
     domein = model.domein()
-    regels = ['digraph giv_gemeenten {', f'  rankdir=BT; nodesep={0.3 if overzicht else 0.5}; ranksep=0.6;',
+    # Alleen vorm en kleur; de indeling laat de plaat aan Graphviz over.
+    regels = ['digraph giv_gemeenten {',
               '  node [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11];', '  edge [fontname="Helvetica", fontsize=9];']
     regels += [f"  {knoop(b, not overzicht and b['id'] in eigen, domein[b['id']])}" for b in objecten]
     koppen = [kop for kop, _ in model.secties if kop.get("functiegebied") and any(domein[b["id"]] is kop for b in objecten)]
     if len(koppen) > 1:
-        regels += [f"  {legenda(koppen)}", '  { rank=max; "legenda"; }']  # op de bovenste rij, waar ruimte is
+        regels.append(f"  {legenda(koppen)}")
     groepen: dict[tuple[str, str], list[dict]] = {}
     for b in specialisaties:
         groepen.setdefault((b["van"], b["keuze"]), []).append(b)
     for n, ((van, keuze), kinderen) in enumerate(sorted(groepen.items(), key=lambda g: (namen[g[0][0]]["naam"], g[0][1]))):
         tekst = f"{keuze}\\n{{{indeling_tekst(kinderen[0])}}}"
         regels.append(f'  "g{n}" [shape=plaintext, style="", label="{tekst}"];')
-        regels.append(f'  "g{n}" -> "{van}" [arrowhead=empty];')
-        regels += [f'  "{k["id"]}" -> "g{n}" [arrowhead=none];' for k in alfabetisch(kinderen)]
-    # In het overzicht staat het doel van een relatie een rij lager, behalve een objecttype met specialisaties: dat blijft bovenaan.
-    supertypen = {b["van"] for b in specialisaties}
-    omlaag = {r["id"] for r in relaties if overzicht and r["naar"] not in supertypen}
+        # van algemeen naar specifiek, met de open pijl bij het algemene objecttype (UML)
+        regels.append(f'  "{van}" -> "g{n}" [dir=back, arrowtail=empty];')
+        regels += [f'  "g{n}" -> "{k["id"]}" [arrowhead=none];' for k in alfabetisch(kinderen)]
     for r in alfabetisch(relaties):
         naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") and not overzicht else r["naam"]  # het overzicht spaart breedte
-        if (r["naar"] not in eigen and r["van"] in eigen) or r["id"] in omlaag:  # andersom getekend, zodat het doel (uit een ander domein) een rij lager staat
-            regels.append(f'  "{r["naar"]}" -> "{r["van"]}" [label="{naam}", taillabel="{r["kardinaliteit_naar"]}", headlabel="{r["kardinaliteit_van"]}", dir=back, arrowtail=vee];')
-        else:  # binnen het domein en naar een objecttype met specialisaties telt een relatie niet mee voor de rijen; vanuit een ander domein wel
-            regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee{", constraint=false" if r["van"] in eigen else ""}];')
+        regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
     if not overzicht:
         for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=lambda r: r["nummer"]):
             regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')

@@ -132,8 +132,8 @@ def test_giv_model_is_geldig_en_rendert_generalisatie_relaties_regels_en_plaatve
     model = im.laad(wiki(tmp_path, GIV_MODEL))
     assert im.controleer_model(model) == []
     uit = im.render(model)
-    assert "### Gemeente\n\n*Specialisatie.* Organisatie van een gemeente.\n\nSoort Organisatie, keuze *soort organisatie* (disjunct en volledig).\n" in uit
-    assert "Soort Organisatie, keuze *deelname* (overlappend)." in uit
+    assert "### Gemeente\n\n*Specialisatie.* Organisatie van een gemeente.\n\nSpecialisatie van Organisatie in de keuze *soort organisatie* (disjunct en volledig).\n" in uit
+    assert "Specialisatie van Organisatie in de keuze *deelname* (overlappend)." in uit
     assert "| Is deelnemer van | Gemeente (1) is deelnemer van Samenwerking (0..*). Terug: Samenwerking heeft als deelnemer Gemeente. d | b |" in uit
     assert "#### Regels\n\n| Regel | Definitie | Bron |\n|---|---|---|\n| R1: Afnemer is gemeente of samenwerking | Een afnemer is een gemeente of een samenwerking. | b |\n" in uit
     assert "## Organisatie\n\nUitleg.\n\n![Plaat van Organisatie](platen/organisatie.svg)\n" in uit
@@ -153,7 +153,7 @@ def test_pagina_vastlegging_toont_giv_vastlegging_en_soorten_alfabetisch_zonder_
 
 def test_plaat_toont_vakken_generalisaties_relaties_en_regels(tmp_path):
     dot = im.plaat_dot(im.laad(wiki(tmp_path, GIV_MODEL)), "organisatie")
-    assert '"gemeente" -> "g1" [arrowhead=none];' in dot and '"g1" -> "organisatie" [arrowhead=empty];' in dot and '"aanbieder" -> "g0"' in dot
+    assert '"g1" -> "gemeente" [arrowhead=none];' in dot and '"organisatie" -> "g1" [dir=back, arrowtail=empty];' in dot and '"g0" -> "aanbieder"' in dot
     assert "soort organisatie\\n{disjunct en volledig}" in dot and "deelname\\n{overlappend}" in dot
     assert '"gemeente" -> "samenwerking" [label="Is deelnemer van / Heeft als deelnemer", taillabel="1", headlabel="0..*"' in dot
     assert "<TD ALIGN=\"LEFT\">Organisatienaam</TD>" in dot
@@ -173,9 +173,9 @@ def test_overzichtsplaat_heeft_geen_attributen_en_een_domein_zonder_structuur_ge
     software, rest = GIV_MODEL["begrippen"][4], [b for i, b in enumerate(GIV_MODEL["begrippen"]) if i != 4]
     twee = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": rest}), ({"kop": "Aanbod", "bestand": "aanbod"}, {"begrippen": [software]})])
     overzicht = im.plaat_dot(twee, im.OVERZICHT)
-    # tussen domeinen staat het doel een rij lager, met alleen de naam van de relatie
-    assert '"software" -> "aanbieder" [label="Is eigenaar van", taillabel="0..*", headlabel="1", dir=back, arrowtail=vee];' in overzicht
-    assert '"aanbieder" -> "g0"' in overzicht and "deelname" in overzicht
+    # het overzicht noemt alleen de naam van de relatie; de indeling doet Graphviz
+    assert '"aanbieder" -> "software" [label="Is eigenaar van", taillabel="1", headlabel="0..*", arrowhead=vee];' in overzicht
+    assert '"g0" -> "aanbieder"' in overzicht and "deelname" in overzicht
     assert '"gemeente"' not in overzicht and "soort organisatie" not in overzicht and "Is deelnemer van" not in overzicht
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg")), "organisatie") is None
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg2")), im.OVERZICHT) is None
