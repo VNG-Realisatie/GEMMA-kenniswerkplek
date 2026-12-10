@@ -1,6 +1,6 @@
 # softwarecatalogus-wiki (knowledge-base)
 
-Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al in de Context staan: lees dat bestand voordat je iets wijzigt. Het lopende werk staat in [werkwijze/plannen/2026-11-25-requirements-softwarecatalogus.md](werkwijze/plannen/2026-11-25-requirements-softwarecatalogus.md) en, voor het informatiemodel, in [werkwijze/plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md](werkwijze/plannen/2026-12-03-conceptueel-informatiemodel-gemeenten.md), de overdracht in [handoff.md](handoff.md).
+Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al in de Context staan: lees dat bestand voordat je iets wijzigt. Het lopende werk staat in [werkwijze/plannen/2026-11-25-requirements-softwarecatalogus.md](werkwijze/plannen/2026-11-25-requirements-softwarecatalogus.md) en, voor het informatiemodel, in [werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md](werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md) (op branch `GIV-gemeenten`), de overdracht in [handoff.md](handoff.md).
 
 ## Domein
 

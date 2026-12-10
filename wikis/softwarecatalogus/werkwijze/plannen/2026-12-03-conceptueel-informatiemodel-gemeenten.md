@@ -1,5 +1,7 @@
 # Plan: conceptueel informatiemodel gemeenten
 
+Opgevolgd door [GIV-Gemeenten als zuiver conceptueel model](2026-12-10-giv-gemeenten-conceptueel.md) (2026-12-10).
+
 ## Context
 
 VNG levert bij de gunning het conceptueel informatiemodel gemeenten, een conceptueel informatiemodel zoals het GIV (CIM SWC): hoe gemeenten het GIV gebruiken, in entiteiten, relaties, attributen en waardenlijsten. De leverancier zet het om naar het GIV, breidt het GIV uit voor de sector gemeenten en maakt het logische en technische model ([API en informatiemodel 93](../../specificaties/informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)). Nu staan de entiteiten en relaties in het Archi-model, en de definities, een deel van de attributen en de waardenlijsten op [Informatiemodel](../../specificaties/informatiemodel%20en%20begrippen/informatiemodel.md), dat zegt niet volledig te zijn. Doel: een volledig, consistent model dat de leverancier zonder de bronnen begrijpt.

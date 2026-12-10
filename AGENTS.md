@@ -71,7 +71,7 @@ Een Workflow noemt per stap hoeveel redeneerinspanning het Model nodig heeft:
 
 ### Branches
 
-- `development`: alle commits. Geen andere branches.
+- `development`: alle commits. Een feature branch alleen op besluit van de redacteur, afgetakt van `development` en daarin gemergd na diens akkoord (besluit van de redacteur, 2026-12-10).
 - `main`: alleen vrijgegeven versies.
 - Vrijgeven: na akkoord van de redacteur `development` naar `main` mergen, met een tag (bijvoorbeeld `softwarecatalogus-v1.0`).
 - Fout in een vrijgegeven versie: herstellen op `main` met een nieuwe tag, daarna `main` naar `development` mergen.

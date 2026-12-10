@@ -2,6 +2,10 @@
 
 Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
 
+## 2026-12-10
+
+- Branch `GIV-gemeenten`: het informatiemodel wordt het GIV-Gemeenten, een zuiver conceptueel model (MIM niveau 2) met een afbeelding op het GIV; regels voor het informatiemodel herschreven ([plan](plannen/2026-12-10-giv-gemeenten-conceptueel.md)).
+
 ## 2026-12-08
 
 - Antwoorden van de product owner verwerkt: aanmelden en organisaties, toegang vragen, accounts, migratie van gebruikers en bewaartermijnen.
