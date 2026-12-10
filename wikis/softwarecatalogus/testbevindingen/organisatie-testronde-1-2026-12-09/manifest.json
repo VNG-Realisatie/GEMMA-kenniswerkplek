@@ -1,0 +1,22 @@
+{
+ "titel": "Softwarecatalogus — acceptatietest Organisatie · PvE-63",
+ "versie": "Testronde 1",
+ "status": "bevinding",
+ "opstellers": "testers van VNG (acceptatietest)",
+ "bron": "export uit de testregistratie, 2026-12-09T18:57:25Z",
+ "ontvangen": "2026-12-09",
+ "aangeleverd_door": "redacteur, als Markdown-export",
+ "pve": [
+  "63"
+ ],
+ "raakt_ook": [
+  "23",
+  "64",
+  "79",
+  "82",
+  "88",
+  "89",
+  "102"
+ ],
+ "opmerking": "Letterlijke export; afbeeldingen als data-URL in het bestand. Een testronde is een momentopname: een nieuwe ronde is een nieuwe map."
+}

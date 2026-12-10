@@ -1,0 +1,20 @@
+{
+ "titel": "Microsoft — patroon lijst/details",
+ "versie": "2026-12-10",
+ "status": "referentie",
+ "opstellers": "Microsoft Learn",
+ "bron": [
+  "https://learn.microsoft.com/nl-nl/windows/apps/develop/ui/controls/list-details"
+ ],
+ "opgehaald": "2026-12-10",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; HTML omgezet naar Markdown (hoofdinhoud, zonder navigatie en scripts)",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "23",
+  "89",
+  "102"
+ ],
+ "opmerking": "Alleen de pagina's die de UX-specificatie gebruikt. Gangbare beschrijving van het master-detailpatroon; de pagina toont ook navigatietekst van de site."
+}

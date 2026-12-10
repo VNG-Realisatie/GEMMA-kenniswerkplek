@@ -1,0 +1,39 @@
+{
+ "titel": "NL Design System — richtlijnen formulieren, schrijfwijzer en componentenoverzicht",
+ "versie": "2026-12-10",
+ "status": "referentie",
+ "opstellers": "NL Design System (Logius, BZK)",
+ "bron": [
+  "https://nldesignsystem.nl/richtlijnen/formulieren/voorkom-fouten/verplichte-velden/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/voorkom-fouten/geldige-waardes/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/voorkom-fouten/geen-invoerpatronen/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/voorkom-fouten/autocomplete/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/labels/plaatsing/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/labels/duidelijke-tekst/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/placeholders/niet-als-label/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/descriptions/inhoud/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/descriptions/plaatsing/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/descriptions/lengte/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/foutmeldingen/duidelijk/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/foutmeldingen/beschrijven/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/foutmeldingen/plaatsing/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/foutmeldingen/samenvatting/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/meerdere-stappen/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/meerdere-stappen/voortgang-tonen/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/meerdere-stappen/samenvatting/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/visueel-ontwerp/invoerveld-goed-aanklikbaar/",
+  "https://www.nldesignsystem.nl/project/schrijfwijzer/",
+  "https://www.nldesignsystem.nl/componenten/"
+ ],
+ "opgehaald": "2026-12-10",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; HTML omgezet naar Markdown (hoofdinhoud, zonder navigatie en scripts)",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "23",
+  "89",
+  "102"
+ ],
+ "opmerking": "Alleen de pagina's die de UX-specificatie gebruikt. De richtlijnen zijn in beta (zie elke pagina). De schrijfwijzer is geschreven voor de communicatie van het project zelf, niet voor de interface van een product."
+}

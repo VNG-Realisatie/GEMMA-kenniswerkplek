@@ -1,0 +1,23 @@
+{
+ "titel": "W3C WAI — ARIA Authoring Practices Guide (APG), patronen",
+ "versie": "2026-12-10",
+ "status": "referentie",
+ "opstellers": "W3C Web Accessibility Initiative",
+ "bron": [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
+ ],
+ "opgehaald": "2026-12-10",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; HTML omgezet naar Markdown (hoofdinhoud, zonder navigatie en scripts)",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "23",
+  "89",
+  "102"
+ ],
+ "opmerking": "Alleen de pagina's die de UX-specificatie gebruikt. Het tooltip-patroon is volgens de APG zelf nog werk in uitvoering, zonder consensus."
+}

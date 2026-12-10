@@ -1,0 +1,25 @@
+{
+ "titel": "GOV.UK Design System — componenten en patronen voor formulieren",
+ "versie": "2026-12-10",
+ "status": "referentie",
+ "opstellers": "Government Digital Service (VK)",
+ "bron": [
+  "https://design-system.service.gov.uk/components/text-input/",
+  "https://design-system.service.gov.uk/components/error-message/",
+  "https://design-system.service.gov.uk/components/error-summary/",
+  "https://design-system.service.gov.uk/components/button/",
+  "https://design-system.service.gov.uk/patterns/check-answers/",
+  "https://design-system.service.gov.uk/patterns/question-pages/"
+ ],
+ "opgehaald": "2026-12-10",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; HTML omgezet naar Markdown (hoofdinhoud, zonder navigatie en scripts)",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "23",
+  "89",
+  "102"
+ ],
+ "opmerking": "Alleen de pagina's die de UX-specificatie gebruikt. Referentiekader naast NL DS (besluit van de redacteur, 2026-12-10)."
+}

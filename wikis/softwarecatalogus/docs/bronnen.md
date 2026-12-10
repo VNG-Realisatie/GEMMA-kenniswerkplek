@@ -20,6 +20,11 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 | [GIV (CIM SWC 0.99)](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) | 2022-10-11 | baseline | Informatiemodel voor alle sectoren: wat de catalogus minstens moet kennen | alle |
 | [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) | 2026-10-02 | referentie | Referentiecomponenten, standaarden, standaardversies | Aanbod, Gebruik, Referentiearchitectuur, API, Niet-functioneel |
 | GitHub-issues ([overzicht](issues.md)) | 2026-12-03 (tweede stand): 130 issues (waarvan 2 contextissues), 7 PR's | historisch | Gezichtspunten, ideeën en eerdere besluiten | alle |
+| [Testbevindingen Organisatie, testronde 1](../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) | 2026-12-09 | bevinding | Acceptatietest van PvE 63: UX-bevindingen en open punten in de criteria | Organisatie, Niet-functioneel (UX) |
+| [NL Design System](../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) | 2026-12-10 | referentie | Richtlijnen voor formulieren, schrijfwijzer, componenten en hun status | Niet-functioneel (UX) |
+| [GOV.UK Design System](../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md) | 2026-12-10 | referentie | Toelichting, breedte van velden, foutmeldingen, knoppen, controlepagina | Niet-functioneel (UX) |
+| [W3C ARIA Authoring Practices Guide](../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md) | 2026-12-10 | referentie | Combobox, boom en uitklapbare inhoud: bediening met toetsenbord en schermlezer | Niet-functioneel (UX) |
+| [Microsoft, patroon lijst/details](../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) | 2026-12-10 | referentie | Het master-detailpatroon | Niet-functioneel (UX) |
 
 Wat de statussen betekenen:
 
@@ -28,7 +33,8 @@ Wat de statussen betekenen:
 - **vastgesteld**: als concept, maar wijzigt niet meer.
 - **vervangen**: een specificatie heeft de plaats van het document ingenomen; het wordt niet meer bijgewerkt. Een criterium dat het citeert, houdt het als herkomst; waar het afwijkt, geldt de specificatie (besluit van de redacteur, 2026-12-03, bij Registratie van organisaties en Gebruikers en autorisatie).
 - **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten. Het Archi-model is conceptueel: het moet kloppen en compleet zijn in entiteiten, relaties en hun namen, en toont een deel van de gegevens; de gegevens, waarden en kardinaliteiten die de specificaties vragen, staan in [Informatiemodel](../specificaties/informatiemodel%20en%20begrippen/informatiemodel.md) (besluit van de redacteur, 2026-12-02).
-- **referentie**: vastgesteld kader voor referentiecomponenten, standaarden en versies.
+- **referentie**: vastgesteld kader voor referentiecomponenten, standaarden en versies, en voor UX- en toegankelijkheidsrichtlijnen (besluit van de redacteur, 2026-12-10).
+- **bevinding**: de uitkomst van een acceptatietest van de nieuwe bouw. Signaleert waar een specificatie ontbreekt of niet klopt, maar bepaalt zelf niets; een besluit van de redacteur zet een bevinding om in een criterium (besluit van de redacteur, 2026-12-10).
 - **historisch**: vult aan waar documenten en modellen zwijgen; nooit boven een document.
 
 Niet gebruikt: de overige inhoud van de GitHub-repository (docs, website) is grotendeels achterhaald; alleen bestanden die de redacteur aanwijst, worden opgehaald. Andere gedeelde bronnen dan het GIV en het GEMMA-model alleen op aanwijzing van de redacteur.
@@ -78,4 +84,6 @@ Waar en hoe een bron wordt opgeslagen.
 - **GIV** — Het Gemeenschappelijk Informatiemodel voor Voorzieningen (CIM SWC 0.99 van de Alliantie, vaststellingspakket van 2022-10-11) staat in de gedeelde bronnen, omdat het niet alleen voor gemeenten geldt: het model als MIM-serialisatie (`sources/modellen/2022-alliantie-giv-cim-swc-0-99-mim`, de bron voor objecttypen, attributen en relaties), de leesbare ReSpec-publicatie (`sources/raw/2022-alliantie-giv-cim-swc-0-99`, ook voor de relatieklassen die de MIM-export mist) en het Overzicht bronnen (`sources/modellen/2022-alliantie-giv-cim-swc-0-99-overzicht-bronnen`). Eén bronduiding voor de drie: `bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md`.
 - **Archi-model Softwarecatalogus** — Momentopname in `bronnen/modellen/softwarecatalogus-archi-<datum>/`: het `.archimate`-bestand zoals de redacteur het aanwijst, een omzetting naar JSON met `llmwiki.modellen.archimate` (op `model.xml` uit het archief) en een `manifest.json`. Een nieuwe stand is een nieuwe datummap. Bronduiding in `bronduidingen/modellen/softwarecatalogus-archi-<datum>.md`.
 - **GitHub** — Een momentopname `bronnen/github/<datum>/`, gemaakt met `tools/ophalen.py`: het PvE (xlsx met Markdown-omzetting), de geselecteerde issues en de contextissues (`CONTEXT_ISSUES`) met hun projectvelden en statusgeschiedenis (wie welke status zette) en de gekoppelde PR's (`manifest.json` zegt welke commit en wat er is opgehaald).
+- **Richtlijnen** — Een extern kader voor de gebruikersinterface (NL Design System, GOV.UK, W3C) staat in `bronnen/richtlijnen/<naam>-<datum>/`: alleen de pagina's die een specificatie gebruikt, omgezet van HTML naar Markdown, met een `manifest.json` met de adressen. Een nieuwe stand is een nieuwe datummap. Bronduiding in `bronduidingen/richtlijnen/<naam>-<datum>.md`.
+- **Testbevindingen** — Een export van een testronde staat in `testbevindingen/<functiegebied>-testronde-<n>-<datum>/`, zoals aangeleverd, met een `manifest.json`; een nieuwe ronde is een nieuwe map. Bronduiding in `bronduidingen/testbevindingen/<map>.md` (besluit van de redacteur, 2026-12-10).
 - **Repository-inhoud** — Een bestand dat de redacteur aanwijst, wordt opgehaald door `tools/ophalen.py` uit te breiden.
