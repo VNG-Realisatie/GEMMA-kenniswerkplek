@@ -109,7 +109,7 @@ Bericht: `<prefix>: <één of twee zinnen>`, in het Nederlands; de details staan
 - Geen harde regelovergang binnen een zin of alinea in Markdown of wikitext; de kolombreedte laat je over aan de viewer.
 - Regelovergangen alleen tussen alinea's, lijstitems, tabelrijen, koppen en frontmatter-velden, en in codeblokken.
 - Controleren: `llmwiki lint`. Herstellen: `llmwiki ontvouw --schrijf`.
-- Uitgezonderd: `sources/raw/`, werkkopieën van externe sites (`wikis/*/content/`), momentopnames van bronnen in een wiki (`wikis/*/bronnen/github/`), logboeken en `Prompt en antwoorden/`.
+- Uitgezonderd: `sources/raw/`, werkkopieën van externe sites (`wikis/*/content/`), momentopnames van bronnen in een wiki (`wikis/*/bronnen/github/` en elke map in een wiki met een `manifest.json`), logboeken en `Prompt en antwoorden/`.
 
 ## Grenzen
 

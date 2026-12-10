@@ -40,3 +40,13 @@ def test_bestanden_sluit_bronnen_werkkopie_en_logboek_uit(tmp_path):
         (tmp_path / pad).write_text("x\n", encoding="utf-8")
     namen = [p.relative_to(tmp_path).as_posix() for p in bestanden(tmp_path)]
     assert namen == ["AGENTS.md", "sources/index/x.md", "wikis/w/AGENTS.md", "wikis/w/bronnen/x.md"]
+
+
+def test_bestanden_sluit_momentopname_met_manifest_in_een_wiki_uit(tmp_path):
+    for p in ("wikis/w/testbevindingen/ronde-1/a.md", "wikis/w/bronnen/richtlijnen/x/sub/b.md", "wikis/w/pagina.md", "wikis/w/docs/c.md"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text("x\n")
+    (tmp_path / "wikis/w/testbevindingen/ronde-1/manifest.json").write_text("{}")
+    (tmp_path / "wikis/w/bronnen/richtlijnen/x/manifest.json").write_text("{}")
+    namen = [p.relative_to(tmp_path).as_posix() for p in bestanden(tmp_path)]
+    assert namen == ["wikis/w/docs/c.md", "wikis/w/pagina.md"]

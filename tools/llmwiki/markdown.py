@@ -80,11 +80,18 @@ def ontvouw(tekst: str) -> str:
     return "\n".join(uit)
 
 
-def _wiki_kopie(delen: tuple[str, ...]) -> bool:
-    """Een werkkopie van een externe site (`wikis/*/content/`) of een momentopname van bronnen in een wiki (`wikis/*/bronnen/github/`): letterlijke kopieën."""
+def _wiki_kopie(delen: tuple[str, ...], repo_root: Path | None = None) -> bool:
+    """Een werkkopie van een externe site (`wikis/*/content/`) of een momentopname van bronnen in een wiki
+    (`wikis/*/bronnen/github/`, of een map in een wiki met een `manifest.json`): letterlijke kopieën."""
     if len(delen) < 3 or delen[0] != "wikis":
         return False
-    return delen[2] == "content" or (len(delen) > 4 and delen[2:4] == ("bronnen", "github"))
+    if delen[2] == "content" or (len(delen) > 4 and delen[2:4] == ("bronnen", "github")):
+        return True
+    if repo_root is not None:
+        for i in range(3, len(delen)):
+            if (repo_root.joinpath(*delen[:i]) / "manifest.json").is_file():
+                return True
+    return False
 
 
 def bestanden(repo_root: Path) -> list[Path]:
@@ -96,7 +103,7 @@ def bestanden(repo_root: Path) -> list[Path]:
         verborgen = any(d.startswith(".") and d != ".agents" for d in rel.parts[:-1])
         if verborgen or delen & UITGESLOTEN_DELEN or pad.name in UITGESLOTEN_NAMEN:
             continue
-        if rel.parts[:2] in (("sources", "raw"), ("sources", "modellen")) or _wiki_kopie(rel.parts):
+        if rel.parts[:2] in (("sources", "raw"), ("sources", "modellen")) or _wiki_kopie(rel.parts, repo_root):
             continue
         result.append(pad)
     return result
