@@ -88,9 +88,13 @@ def laad(root: Path = WIKI_ROOT) -> Model:
 
 
 def gegevenselementen(model: Model):
-    """(naam voor de lezer, element): elk begrip en elk attribuut, voor de velden `giv` en `vastlegging`."""
+    """(naam voor de lezer, element): elk begrip en elk attribuut, voor de velden `giv` en `vastlegging`. Een relatie met uiteinden heet naar haar zin (`Aanbieder is eigenaar van Software`), omdat dezelfde naam bij meer relaties kan horen."""
+    namen = model.per_id()
     for b in model.begrippen():
-        yield b["naam"], b
+        if b["soort"] == "relatie" and b.get("van") in namen and b.get("naar") in namen:  # een onjuist uiteinde meldt controleer_begrippen
+            yield f"{namen[b['van']]['naam']} {b['naam'].lower()} {namen[b['naar']]['naam']}", b
+        else:
+            yield b["naam"], b
     for eigenaar, attributen in model.attribuutgroepen():
         for a in attributen:
             yield f"{eigenaar['naam'] if eigenaar else 'Alle objecten'}: {attribuutnaam(a)}", a
@@ -386,6 +390,17 @@ def knoop(b: dict, met_attributen: bool) -> str:
     return f'"{b["id"]}" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2">{"".join(rijen)}</TABLE>>];'
 
 
+def overzicht_selectie(model: Model, relaties: list[dict], specialisaties: list[dict], objecten: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Het overzicht toont de samenhang tussen de domeinen: een specialisatie alleen als zij een relatie met een ander domein heeft (van Organisatie alleen Aanbieder en Afnemer), een relatie alleen tussen getoonde objecten, en geen object zonder relatie of specialisatie."""
+    domein = {b["id"]: kop["bestand"] for kop, inhoud in model.secties if inhoud for b in inhoud.get("begrippen", [])}
+    over_grens = {e for r in relaties if domein[r["van"]] != domein[r["naar"]] for e in (r["van"], r["naar"])}
+    specialisaties = [b for b in specialisaties if b["id"] in over_grens]
+    zichtbaar = {b["id"] for b in objecten if "van" not in b} | {b["id"] for b in specialisaties}
+    relaties = [r for r in relaties if r["van"] in zichtbaar and r["naar"] in zichtbaar]
+    verbonden = {e for r in relaties for e in (r["van"], r["naar"])} | {e for b in specialisaties for e in (b["id"], b["van"])}
+    return relaties, specialisaties, [b for b in objecten if b["id"] in verbonden]
+
+
 def plaat_dot(model: Model, bestand: str | None) -> str | None:
     """De DOT-bron van de plaat van een domein (`bestand` van de sectie), of van het overzicht zonder attributen (`OVERZICHT`); `None` als er niets te tekenen valt: geen specialisatie met 'van', relatie met uiteinden of regel."""
     overzicht = bestand == OVERZICHT
@@ -394,16 +409,19 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         return None
     namen = model.per_id()
     objecten = [b for b in begrippen if b["soort"] in OBJECTEN]
-    getoond = {b["id"] for b in objecten}
+    eigen = {b["id"] for b in objecten}
+    getoond = set(eigen)
     relaties = [b for b in begrippen if b["soort"] == "relatie" and "van" in b]
     specialisaties = [b for b in objecten if "van" in b]
+    if overzicht:
+        relaties, specialisaties, objecten = overzicht_selectie(model, relaties, specialisaties, objecten)
     for b in relaties + specialisaties:  # een uiteinde in een ander domein staat erbij, zonder attributen
         for eind in (b["van"], b.get("naar")):
             if eind and eind not in getoond:
                 objecten.append(namen[eind])
                 getoond.add(eind)
     regels = ['digraph giv_gemeenten {', '  rankdir=BT; nodesep=0.5; ranksep=0.7;', '  node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];', '  edge [fontname="Helvetica", fontsize=9];']
-    regels += [f"  {knoop(b, not overzicht)}" for b in objecten]
+    regels += [f"  {knoop(b, not overzicht and b['id'] in eigen)}" for b in objecten]
     groepen: dict[tuple[str, str], list[dict]] = {}
     for b in specialisaties:
         groepen.setdefault((b["van"], b["keuze"]), []).append(b)
@@ -412,9 +430,14 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         regels.append(f'  "g{n}" [shape=plaintext, style="", label="{tekst}"];')
         regels.append(f'  "g{n}" -> "{van}" [arrowhead=empty];')
         regels += [f'  "{k["id"]}" -> "g{n}" [arrowhead=none];' for k in alfabetisch(kinderen)]
+    domein = {b["id"]: kop["bestand"] for kop, inhoud in model.secties if inhoud for b in inhoud.get("begrippen", [])}
+    tussen_domeinen = {r["id"] for r in relaties if overzicht and domein[r["van"]] != domein[r["naar"]]}
     for r in alfabetisch(relaties):
         naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") else r["naam"]
-        regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee, constraint=false];')
+        if r["naar"] not in eigen and r["van"] in eigen:  # andersom getekend, zodat het uiteinde uit een ander domein een rij lager staat
+            regels.append(f'  "{r["naar"]}" -> "{r["van"]}" [label="{naam}", taillabel="{r["kardinaliteit_naar"]}", headlabel="{r["kardinaliteit_van"]}", dir=back, arrowtail=vee];')
+        else:  # binnen het domein telt een relatie niet mee voor de rijen; vanuit een ander domein, en in het overzicht tussen domeinen, wel
+            regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee{", constraint=false" if r["van"] in eigen and r["id"] not in tussen_domeinen else ""}];')
     if not overzicht:
         for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=lambda r: r["nummer"]):
             regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')

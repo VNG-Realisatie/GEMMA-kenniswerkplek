@@ -122,7 +122,8 @@ GIV_MODEL = {"tekst": ["Uitleg."], "begrippen": [
     {"id": "software", "naam": "Software", "soort": "entiteit", "definitie": "d", "bron": "b"},
     {"id": "deelnemer", "naam": "Is deelnemer van", "soort": "relatie", "van": "gemeente", "naar": "samenwerking", "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*",
      "terugnaam": "Heeft als deelnemer", "definitie": "d", "bron": "b"},
-    {"id": "eigenaar", "naam": "Is eigenaar van", "soort": "relatie", "van": "aanbieder", "naar": "software", "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*", "definitie": "d", "bron": "b"},
+    {"id": "eigenaar", "naam": "Is eigenaar van", "soort": "relatie", "van": "aanbieder", "naar": "software", "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*", "definitie": "d", "bron": "b",
+     "giv": {"element": "Leveranciersorganisatie heeft Voorzieningaanbod"}},
     {"id": "r1", "naam": "Afnemer is gemeente of samenwerking", "soort": "regel", "nummer": "R1", "bij": "organisatie", "definitie": "Een afnemer is een gemeente of een samenwerking.", "bron": "b"},
 ]}
 
@@ -142,7 +143,7 @@ def test_giv_model_is_geldig_en_rendert_generalisatie_relaties_regels_en_plaatve
 def test_pagina_vastlegging_toont_giv_vastlegging_en_soorten_alfabetisch_zonder_lege_secties(tmp_path):
     uit = im.render_vastlegging(im.laad(wiki(tmp_path, GIV_MODEL)))
     assert uit.startswith("---\nid: vastlegging\ntype: specificaties\nbijgewerkt: 2026-01-01\n---\n")
-    assert "## Afbeelding op het GIV\n\n| Element | GIV |\n|---|---|\n| Gemeente | `Organisatie met organisatietype` — *bewuste afwijking:* een specialisatie in plaats van een codelijst |\n" in uit
+    assert "## Afbeelding op het GIV\n\n| Element | GIV |\n|---|---|\n| Aanbieder is eigenaar van Software | `Leveranciersorganisatie heeft Voorzieningaanbod` |\n| Gemeente | `Organisatie met organisatietype` — *bewuste afwijking:* een specialisatie in plaats van een codelijst |\n" in uit
     assert "| Organisatie: Korte beschrijving | *ontbreekt in het GIV* |\n| Organisatie: Organisatienaam | `organisatienaam` |\n" in uit
     assert "| Gemeente | organisatietype = Gemeente |\n| Organisatie: Korte beschrijving | Platte tekst" in uit
     assert "## Soorten uit de referentiearchitectuur\n\n| Objecttype | ArchiMate-type | GEMMA type |\n|---|---|---|\n| Gemeente | BusinessActor | Gemeente |\n" in uit
@@ -156,13 +157,24 @@ def test_plaat_toont_vakken_generalisaties_relaties_en_regels(tmp_path):
     assert "soort organisatie\\n{disjunct en volledig}" in dot and "deelname\\n{overlappend}" in dot
     assert '"gemeente" -> "samenwerking" [label="Is deelnemer van / Heeft als deelnemer", taillabel="1", headlabel="0..*"' in dot
     assert "<TD ALIGN=\"LEFT\">Organisatienaam</TD>" in dot
+    org, rest = GIV_MODEL["begrippen"][0], GIV_MODEL["begrippen"][1:]
+    model = im.Model(PAGINA, [({"kop": "Basis", "bestand": "basis"}, {"begrippen": [org]}), ({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": rest})])
+    buiten = im.plaat_dot(model, "organisatie")  # een uiteinde uit een ander domein staat erbij, zonder attributen
+    assert "Organisatienaam" not in buiten and '"organisatie" [label=' in buiten
     assert '"r1" [shape=note, style="", label="R1: Afnemer is gemeente of samenwerking"];' in dot and '"r1" -> "organisatie" [style=dashed' in dot
 
 
 def test_overzichtsplaat_heeft_geen_attributen_en_een_domein_zonder_structuur_geen_plaat(tmp_path):
     model = im.laad(wiki(tmp_path, GIV_MODEL))
     overzicht = im.plaat_dot(model, im.OVERZICHT)
-    assert "Organisatienaam" not in overzicht and "R1" not in overzicht and '"software"' in overzicht
+    assert "Organisatienaam" not in overzicht and "R1" not in overzicht
+    # Alles in één domein: geen specialisatie met een relatie naar een ander domein, dus alleen Organisatie zonder samenhang valt weg.
+    assert '"gemeente"' not in overzicht and '"aanbieder"' not in overzicht and '"software"' not in overzicht
+    software, rest = GIV_MODEL["begrippen"][4], [b for i, b in enumerate(GIV_MODEL["begrippen"]) if i != 4]
+    twee = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": rest}), ({"kop": "Aanbod", "bestand": "aanbod"}, {"begrippen": [software]})])
+    overzicht = im.plaat_dot(twee, im.OVERZICHT)
+    assert '"aanbieder" -> "software"' in overzicht and '"aanbieder" -> "g0"' in overzicht and "deelname" in overzicht
+    assert '"gemeente"' not in overzicht and "soort organisatie" not in overzicht and "Is deelnemer van" not in overzicht
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg")), "organisatie") is None
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg2")), im.OVERZICHT) is None
 
