@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="1270pt" height="607pt"
- viewBox="0.00 0.00 1270.00 607.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="1496pt" height="607pt"
+ viewBox="0.00 0.00 1496.00 607.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 602.5)">
 <title>giv_gemeenten</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-602.5 1265.73,-602.5 1265.73,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-602.5 1491.62,-602.5 1491.62,4 -4,4"/>
 <g id="node1" class="node">
 <title>organisatie</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M530,-479C530,-479 332.75,-479 332.75,-479 326.75,-479 320.75,-473 320.75,-467 320.75,-467 320.75,-305.5 320.75,-305.5 320.75,-299.5 326.75,-293.5 332.75,-293.5 332.75,-293.5 530,-293.5 530,-293.5 536,-293.5 542,-299.5 542,-305.5 542,-305.5 542,-467 542,-467 542,-473 536,-479 530,-479"/>
-<polygon fill="#bf5f1c" stroke="#bf5f1c" points="328.75,-454.5 328.75,-454.5 534,-454.5 534,-454.5 328.75,-454.5"/>
-<text xml:space="preserve" text-anchor="start" x="401.38" y="-461.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Organisatie</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-441" font-family="Helvetica,sans-Serif" font-size="11.00">Contactgegevens: Algemeen e&#45;mailadres</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-421.5" font-family="Helvetica,sans-Serif" font-size="11.00">Contactgegevens: Telefoonnummer</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-402" font-family="Helvetica,sans-Serif" font-size="11.00">Contactgegevens: Website</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-382.5" font-family="Helvetica,sans-Serif" font-size="11.00">Korte beschrijving</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-363" font-family="Helvetica,sans-Serif" font-size="11.00">Lange beschrijving</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-343.5" font-family="Helvetica,sans-Serif" font-size="11.00">Logo</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-324" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatienaam</text>
-<text xml:space="preserve" text-anchor="start" x="332.75" y="-304.5" font-family="Helvetica,sans-Serif" font-size="11.00">Registratiestatus</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M535,-479C535,-479 337.75,-479 337.75,-479 331.75,-479 325.75,-473 325.75,-467 325.75,-467 325.75,-305.5 325.75,-305.5 325.75,-299.5 331.75,-293.5 337.75,-293.5 337.75,-293.5 535,-293.5 535,-293.5 541,-293.5 547,-299.5 547,-305.5 547,-305.5 547,-467 547,-467 547,-473 541,-479 535,-479"/>
+<polygon fill="#bf5f1c" stroke="#bf5f1c" points="333.75,-454.5 333.75,-454.5 539,-454.5 539,-454.5 333.75,-454.5"/>
+<text xml:space="preserve" text-anchor="start" x="406.38" y="-461.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Organisatie</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-441" font-family="Helvetica,sans-Serif" font-size="11.00">Contactgegevens: Algemeen e&#45;mailadres</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-421.5" font-family="Helvetica,sans-Serif" font-size="11.00">Contactgegevens: Telefoonnummer</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-402" font-family="Helvetica,sans-Serif" font-size="11.00">Contactgegevens: Website</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-382.5" font-family="Helvetica,sans-Serif" font-size="11.00">Korte beschrijving</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-363" font-family="Helvetica,sans-Serif" font-size="11.00">Lange beschrijving</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-343.5" font-family="Helvetica,sans-Serif" font-size="11.00">Logo</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-324" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatienaam</text>
+<text xml:space="preserve" text-anchor="start" x="337.75" y="-304.5" font-family="Helvetica,sans-Serif" font-size="11.00">Registratiestatus</text>
 </g>
 <g id="node5" class="node">
 <title>community</title>
@@ -27,233 +27,254 @@
 </g>
 <g id="edge18" class="edge">
 <title>organisatie&#45;&gt;community</title>
-<path fill="none" stroke="black" d="M320.36,-336.35C274.52,-314.33 221.72,-286.53 176.88,-256.5 135.72,-228.94 93.26,-190.3 67.34,-165.33"/>
-<polygon fill="black" stroke="black" points="60.4,-158.59 70.7,-162.33 63.11,-161.22 67.57,-165.56 67.57,-165.56 67.57,-165.56 63.11,-161.22 64.43,-168.79 60.4,-158.59"/>
-<text xml:space="preserve" text-anchor="middle" x="215.12" y="-235.2" font-family="Helvetica,sans-Serif" font-size="9.00">Is lid van / Heeft lid</text>
-<text xml:space="preserve" text-anchor="middle" x="52.77" y="-159.69" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="313.61" y="-338.3" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="black" d="M325.34,-343.87C272.88,-321.79 210.75,-291.86 159.88,-256.5 122.18,-230.3 85.68,-191.5 63.61,-166.1"/>
+<polygon fill="black" stroke="black" points="57.23,-158.65 67.15,-163.31 59.69,-161.52 63.73,-166.24 63.73,-166.24 63.73,-166.24 59.69,-161.52 60.32,-169.17 57.23,-158.65"/>
+<text xml:space="preserve" text-anchor="middle" x="198.12" y="-235.2" font-family="Helvetica,sans-Serif" font-size="9.00">Is lid van / Heeft lid</text>
+<text xml:space="preserve" text-anchor="middle" x="49.69" y="-159.67" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="318.59" y="-345.82" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
-<g id="node15" class="node">
+<g id="node16" class="node">
 <title>g0</title>
-<text xml:space="preserve" text-anchor="middle" x="594.38" y="-241.55" font-family="Helvetica,sans-Serif" font-size="11.00">deelname</text>
-<text xml:space="preserve" text-anchor="middle" x="594.38" y="-228.05" font-family="Helvetica,sans-Serif" font-size="11.00">{overlappend}</text>
+<text xml:space="preserve" text-anchor="middle" x="652.38" y="-241.55" font-family="Helvetica,sans-Serif" font-size="11.00">deelname</text>
+<text xml:space="preserve" text-anchor="middle" x="652.38" y="-228.05" font-family="Helvetica,sans-Serif" font-size="11.00">{overlappend}</text>
 </g>
 <g id="edge1" class="edge">
 <title>organisatie&#45;&gt;g0</title>
-<path fill="none" stroke="black" d="M542.52,-285.87C555.04,-274.67 566.49,-264.43 575.42,-256.45"/>
-<polygon fill="none" stroke="black" points="540.39,-283.07 535.27,-292.35 545.06,-288.29 540.39,-283.07"/>
+<path fill="none" stroke="black" d="M556.42,-304.25C583.45,-286.01 609.46,-268.46 627.57,-256.24"/>
+<polygon fill="none" stroke="black" points="554.81,-301.11 548.48,-309.61 558.72,-306.91 554.81,-301.11"/>
 </g>
-<g id="node16" class="node">
+<g id="node17" class="node">
 <title>g1</title>
-<text xml:space="preserve" text-anchor="middle" x="319.38" y="-241.55" font-family="Helvetica,sans-Serif" font-size="11.00">soort organisatie</text>
-<text xml:space="preserve" text-anchor="middle" x="319.38" y="-228.05" font-family="Helvetica,sans-Serif" font-size="11.00">{disjunct en volledig}</text>
+<text xml:space="preserve" text-anchor="middle" x="302.38" y="-241.55" font-family="Helvetica,sans-Serif" font-size="11.00">soort organisatie</text>
+<text xml:space="preserve" text-anchor="middle" x="302.38" y="-228.05" font-family="Helvetica,sans-Serif" font-size="11.00">{disjunct en volledig}</text>
 </g>
 <g id="edge4" class="edge">
 <title>organisatie&#45;&gt;g1</title>
-<path fill="none" stroke="black" d="M353.78,-284.28C345.65,-273.7 338.24,-264.05 332.4,-256.45"/>
-<polygon fill="none" stroke="black" points="350.97,-286.36 359.84,-292.16 356.52,-282.1 350.97,-286.36"/>
+<path fill="none" stroke="black" d="M344.13,-284.91C334.17,-274.09 325.09,-264.21 317.96,-256.45"/>
+<polygon fill="none" stroke="black" points="341.52,-287.25 350.87,-292.24 346.67,-282.51 341.52,-287.25"/>
 </g>
 <g id="node2" class="node">
 <title>gemeente</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M181.75,-164C181.75,-164 115,-164 115,-164 109,-164 103,-158 103,-152 103,-152 103,-127 103,-127 103,-121 109,-115 115,-115 115,-115 181.75,-115 181.75,-115 187.75,-115 193.75,-121 193.75,-127 193.75,-127 193.75,-152 193.75,-152 193.75,-158 187.75,-164 181.75,-164"/>
-<polygon fill="#bf5f1c" stroke="#bf5f1c" points="111,-139.5 111,-139.5 185.75,-139.5 185.75,-139.5 111,-139.5"/>
-<text xml:space="preserve" text-anchor="start" x="122.12" y="-146.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gemeente</text>
-<text xml:space="preserve" text-anchor="start" x="115" y="-126" font-family="Helvetica,sans-Serif" font-size="11.00">CBS&#45;nummer</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M421.75,-164C421.75,-164 355,-164 355,-164 349,-164 343,-158 343,-152 343,-152 343,-127 343,-127 343,-121 349,-115 355,-115 355,-115 421.75,-115 421.75,-115 427.75,-115 433.75,-121 433.75,-127 433.75,-127 433.75,-152 433.75,-152 433.75,-158 427.75,-164 421.75,-164"/>
+<polygon fill="#bf5f1c" stroke="#bf5f1c" points="351,-139.5 351,-139.5 425.75,-139.5 425.75,-139.5 351,-139.5"/>
+<text xml:space="preserve" text-anchor="start" x="362.12" y="-146.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gemeente</text>
+<text xml:space="preserve" text-anchor="start" x="355" y="-126" font-family="Helvetica,sans-Serif" font-size="11.00">CBS&#45;nummer</text>
 </g>
 <g id="node4" class="node">
 <title>samenwerking</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M352.5,-49C352.5,-49 260.25,-49 260.25,-49 254.25,-49 248.25,-43 248.25,-37 248.25,-37 248.25,-12 248.25,-12 248.25,-6 254.25,0 260.25,0 260.25,0 352.5,0 352.5,0 358.5,0 364.5,-6 364.5,-12 364.5,-12 364.5,-37 364.5,-37 364.5,-43 358.5,-49 352.5,-49"/>
-<polygon fill="#bf5f1c" stroke="#bf5f1c" points="256.25,-24.5 256.25,-24.5 356.5,-24.5 356.5,-24.5 256.25,-24.5"/>
-<text xml:space="preserve" text-anchor="start" x="267.75" y="-31.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Samenwerking</text>
-<text xml:space="preserve" text-anchor="start" x="260.25" y="-11" font-family="Helvetica,sans-Serif" font-size="11.00">Samenwerkingtype</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M389.5,-49C389.5,-49 297.25,-49 297.25,-49 291.25,-49 285.25,-43 285.25,-37 285.25,-37 285.25,-12 285.25,-12 285.25,-6 291.25,0 297.25,0 297.25,0 389.5,0 389.5,0 395.5,0 401.5,-6 401.5,-12 401.5,-12 401.5,-37 401.5,-37 401.5,-43 395.5,-49 389.5,-49"/>
+<polygon fill="#bf5f1c" stroke="#bf5f1c" points="293.25,-24.5 293.25,-24.5 393.5,-24.5 393.5,-24.5 293.25,-24.5"/>
+<text xml:space="preserve" text-anchor="start" x="304.75" y="-31.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Samenwerking</text>
+<text xml:space="preserve" text-anchor="start" x="297.25" y="-11" font-family="Helvetica,sans-Serif" font-size="11.00">Samenwerkingtype</text>
 </g>
 <g id="edge12" class="edge">
 <title>gemeente&#45;&gt;samenwerking</title>
-<path fill="none" stroke="black" d="M177.47,-114.63C185.45,-108.28 194.16,-101.52 202.38,-95.5 220.91,-81.91 241.85,-67.63 260.06,-55.53"/>
-<polygon fill="black" stroke="black" points="268.28,-50.09 262.42,-59.36 265.13,-52.17 259.94,-55.6 259.94,-55.6 259.94,-55.6 265.13,-52.17 257.46,-51.85 268.28,-50.09"/>
-<text xml:space="preserve" text-anchor="middle" x="314.59" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is deelnemer van / Heeft deelnemer</text>
-<text xml:space="preserve" text-anchor="middle" x="262.55" y="-51.37" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="170.72" y="-106.08" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="black" d="M360.18,-114.6C352.06,-108.12 343.04,-101.29 334.38,-95.5 320.65,-86.33 310.26,-91.73 301.88,-77.5 298.01,-70.95 298.88,-64.33 302.31,-58.1"/>
+<polygon fill="black" stroke="black" points="308.16,-50.3 305.76,-61 305.89,-53.33 302.16,-58.3 302.16,-58.3 302.16,-58.3 305.89,-53.33 298.56,-55.6 308.16,-50.3"/>
+<text xml:space="preserve" text-anchor="middle" x="374.62" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is deelnemer van / Heeft deelnemer</text>
+<text xml:space="preserve" text-anchor="middle" x="302.15" y="-51.28" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="353.43" y="-106.05" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="node3" class="node">
 <title>leverancier</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M285.12,-157.5C285.12,-157.5 223.62,-157.5 223.62,-157.5 217.62,-157.5 211.62,-151.5 211.62,-145.5 211.62,-145.5 211.62,-133.5 211.62,-133.5 211.62,-127.5 217.62,-121.5 223.62,-121.5 223.62,-121.5 285.12,-121.5 285.12,-121.5 291.12,-121.5 297.12,-127.5 297.12,-133.5 297.12,-133.5 297.12,-145.5 297.12,-145.5 297.12,-151.5 291.12,-157.5 285.12,-157.5"/>
-<text xml:space="preserve" text-anchor="start" x="223.62" y="-136.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Leverancier</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M176.12,-157.5C176.12,-157.5 114.62,-157.5 114.62,-157.5 108.62,-157.5 102.62,-151.5 102.62,-145.5 102.62,-145.5 102.62,-133.5 102.62,-133.5 102.62,-127.5 108.62,-121.5 114.62,-121.5 114.62,-121.5 176.12,-121.5 176.12,-121.5 182.12,-121.5 188.12,-127.5 188.12,-133.5 188.12,-133.5 188.12,-145.5 188.12,-145.5 188.12,-151.5 182.12,-157.5 176.12,-157.5"/>
+<text xml:space="preserve" text-anchor="start" x="114.62" y="-136.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Leverancier</text>
 </g>
 <g id="node6" class="node">
 <title>koepelorganisatie</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M422,-157.5C422,-157.5 326.75,-157.5 326.75,-157.5 320.75,-157.5 314.75,-151.5 314.75,-145.5 314.75,-145.5 314.75,-133.5 314.75,-133.5 314.75,-127.5 320.75,-121.5 326.75,-121.5 326.75,-121.5 422,-121.5 422,-121.5 428,-121.5 434,-127.5 434,-133.5 434,-133.5 434,-145.5 434,-145.5 434,-151.5 428,-157.5 422,-157.5"/>
-<text xml:space="preserve" text-anchor="start" x="326.75" y="-136.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Koepelorganisatie</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M313,-157.5C313,-157.5 217.75,-157.5 217.75,-157.5 211.75,-157.5 205.75,-151.5 205.75,-145.5 205.75,-145.5 205.75,-133.5 205.75,-133.5 205.75,-127.5 211.75,-121.5 217.75,-121.5 217.75,-121.5 313,-121.5 313,-121.5 319,-121.5 325,-127.5 325,-133.5 325,-133.5 325,-145.5 325,-145.5 325,-151.5 319,-157.5 313,-157.5"/>
+<text xml:space="preserve" text-anchor="start" x="217.75" y="-136.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Koepelorganisatie</text>
 </g>
 <g id="node7" class="node">
 <title>aanbieder</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M946.12,-183.5C946.12,-183.5 794.62,-183.5 794.62,-183.5 788.62,-183.5 782.62,-177.5 782.62,-171.5 782.62,-171.5 782.62,-107.5 782.62,-107.5 782.62,-101.5 788.62,-95.5 794.62,-95.5 794.62,-95.5 946.12,-95.5 946.12,-95.5 952.12,-95.5 958.12,-101.5 958.12,-107.5 958.12,-107.5 958.12,-171.5 958.12,-171.5 958.12,-177.5 952.12,-183.5 946.12,-183.5"/>
-<polygon fill="#bf5f1c" stroke="#bf5f1c" points="790.62,-159 790.62,-159 950.12,-159 950.12,-159 790.62,-159"/>
-<text xml:space="preserve" text-anchor="start" x="843.38" y="-166.05" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Aanbieder</text>
-<text xml:space="preserve" text-anchor="start" x="794.62" y="-145.5" font-family="Helvetica,sans-Serif" font-size="11.00">Ondersteunende link: Link&#45;URL</text>
-<text xml:space="preserve" text-anchor="start" x="794.62" y="-126" font-family="Helvetica,sans-Serif" font-size="11.00">Ondersteunende link: Linknaam</text>
-<text xml:space="preserve" text-anchor="start" x="794.62" y="-106.5" font-family="Helvetica,sans-Serif" font-size="11.00">Registratiebeheerder</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M1112.12,-183.5C1112.12,-183.5 960.62,-183.5 960.62,-183.5 954.62,-183.5 948.62,-177.5 948.62,-171.5 948.62,-171.5 948.62,-107.5 948.62,-107.5 948.62,-101.5 954.62,-95.5 960.62,-95.5 960.62,-95.5 1112.12,-95.5 1112.12,-95.5 1118.12,-95.5 1124.12,-101.5 1124.12,-107.5 1124.12,-107.5 1124.12,-171.5 1124.12,-171.5 1124.12,-177.5 1118.12,-183.5 1112.12,-183.5"/>
+<polygon fill="#bf5f1c" stroke="#bf5f1c" points="956.62,-159 956.62,-159 1116.12,-159 1116.12,-159 956.62,-159"/>
+<text xml:space="preserve" text-anchor="start" x="1009.38" y="-166.05" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Aanbieder</text>
+<text xml:space="preserve" text-anchor="start" x="960.62" y="-145.5" font-family="Helvetica,sans-Serif" font-size="11.00">Ondersteunende link: Link&#45;URL</text>
+<text xml:space="preserve" text-anchor="start" x="960.62" y="-126" font-family="Helvetica,sans-Serif" font-size="11.00">Ondersteunende link: Linknaam</text>
+<text xml:space="preserve" text-anchor="start" x="960.62" y="-106.5" font-family="Helvetica,sans-Serif" font-size="11.00">Registratiebeheerder</text>
 </g>
 <g id="edge17" class="edge">
 <title>aanbieder&#45;&gt;organisatie</title>
-<path fill="none" stroke="black" d="M792.6,-183.86C725.97,-221.01 628.9,-275.12 552.17,-317.91"/>
-<polygon fill="black" stroke="black" points="543.5,-322.74 550.04,-313.94 546.8,-320.9 552.24,-317.87 552.24,-317.87 552.24,-317.87 546.8,-320.9 554.43,-321.8 543.5,-322.74"/>
-<text xml:space="preserve" text-anchor="middle" x="811.43" y="-235.2" font-family="Helvetica,sans-Serif" font-size="9.00">Is geregistreerd door / Heeft geregistreerd</text>
-<text xml:space="preserve" text-anchor="middle" x="549.94" y="-325.28" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
-<text xml:space="preserve" text-anchor="middle" x="785.85" y="-185.81" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="black" d="M948.32,-176.42C845.14,-218.51 673.58,-288.49 557.8,-335.72"/>
+<polygon fill="black" stroke="black" points="548.6,-339.47 556.16,-331.53 552.1,-338.04 557.86,-335.69 557.86,-335.69 557.86,-335.69 552.1,-338.04 559.56,-339.86 548.6,-339.47"/>
+<text xml:space="preserve" text-anchor="middle" x="924.59" y="-235.2" font-family="Helvetica,sans-Serif" font-size="9.00">Is geregistreerd door / Heeft geregistreerd</text>
+<text xml:space="preserve" text-anchor="middle" x="554.97" y="-341.88" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<text xml:space="preserve" text-anchor="middle" x="941.57" y="-178.37" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="node9" class="node">
 <title>sector</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M848.62,-49C848.62,-49 790.12,-49 790.12,-49 784.12,-49 778.12,-43 778.12,-37 778.12,-37 778.12,-12 778.12,-12 778.12,-6 784.12,0 790.12,0 790.12,0 848.62,0 848.62,0 854.62,0 860.62,-6 860.62,-12 860.62,-12 860.62,-37 860.62,-37 860.62,-43 854.62,-49 848.62,-49"/>
-<polygon fill="#bf5f1c" stroke="#bf5f1c" points="786.12,-24.5 786.12,-24.5 852.62,-24.5 852.62,-24.5 786.12,-24.5"/>
-<text xml:space="preserve" text-anchor="start" x="802.12" y="-31.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Sector</text>
-<text xml:space="preserve" text-anchor="start" x="790.12" y="-11" font-family="Helvetica,sans-Serif" font-size="11.00">Sectornaam</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M1073.62,-49C1073.62,-49 1015.12,-49 1015.12,-49 1009.12,-49 1003.12,-43 1003.12,-37 1003.12,-37 1003.12,-12 1003.12,-12 1003.12,-6 1009.12,0 1015.12,0 1015.12,0 1073.62,0 1073.62,0 1079.62,0 1085.62,-6 1085.62,-12 1085.62,-12 1085.62,-37 1085.62,-37 1085.62,-43 1079.62,-49 1073.62,-49"/>
+<polygon fill="#bf5f1c" stroke="#bf5f1c" points="1011.12,-24.5 1011.12,-24.5 1077.62,-24.5 1077.62,-24.5 1011.12,-24.5"/>
+<text xml:space="preserve" text-anchor="start" x="1027.12" y="-31.55" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Sector</text>
+<text xml:space="preserve" text-anchor="start" x="1015.12" y="-11" font-family="Helvetica,sans-Serif" font-size="11.00">Sectornaam</text>
 </g>
 <g id="edge11" class="edge">
 <title>aanbieder&#45;&gt;sector</title>
-<path fill="none" stroke="black" d="M907.26,-95.04C911.15,-85.6 911.94,-75.82 906.38,-67 898.26,-54.13 884.93,-45.17 871.12,-38.96"/>
-<polygon fill="black" stroke="black" points="862.17,-35.36 873.13,-34.92 865.68,-36.77 871.45,-39.09 871.45,-39.09 871.45,-39.09 865.68,-36.77 869.77,-43.27 862.17,-35.36"/>
-<text xml:space="preserve" text-anchor="middle" x="975.98" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Biedt aan voor / Heeft aanbieder</text>
-<text xml:space="preserve" text-anchor="middle" x="867.79" y="-36.86" font-family="Helvetica,sans-Serif" font-size="9.00">?..*</text>
-<text xml:space="preserve" text-anchor="middle" x="900.51" y="-86.49" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="black" d="M1117.95,-95.35C1123.2,-89.98 1127.8,-84.04 1131.38,-77.5 1142.12,-57.84 1120.66,-44.87 1096.37,-36.81"/>
+<polygon fill="black" stroke="black" points="1087.04,-33.99 1097.91,-32.57 1090.66,-35.09 1096.61,-36.88 1096.61,-36.88 1096.61,-36.88 1090.66,-35.09 1095.31,-41.19 1087.04,-33.99"/>
+<text xml:space="preserve" text-anchor="middle" x="1200.18" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Biedt aan voor / Heeft aanbieder</text>
+<text xml:space="preserve" text-anchor="middle" x="1092.62" y="-35.59" font-family="Helvetica,sans-Serif" font-size="9.00">?..*</text>
+<text xml:space="preserve" text-anchor="middle" x="1111.2" y="-86.8" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="node10" class="node">
 <title>software</title>
-<path fill="#dbefcd" stroke="#3d7d28" d="M1223.62,-42.5C1223.62,-42.5 1177.12,-42.5 1177.12,-42.5 1171.12,-42.5 1165.12,-36.5 1165.12,-30.5 1165.12,-30.5 1165.12,-18.5 1165.12,-18.5 1165.12,-12.5 1171.12,-6.5 1177.12,-6.5 1177.12,-6.5 1223.62,-6.5 1223.62,-6.5 1229.62,-6.5 1235.62,-12.5 1235.62,-18.5 1235.62,-18.5 1235.62,-30.5 1235.62,-30.5 1235.62,-36.5 1229.62,-42.5 1223.62,-42.5"/>
-<text xml:space="preserve" text-anchor="start" x="1177.12" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Software</text>
+<path fill="#dbefcd" stroke="#3d7d28" d="M1448.62,-42.5C1448.62,-42.5 1402.12,-42.5 1402.12,-42.5 1396.12,-42.5 1390.12,-36.5 1390.12,-30.5 1390.12,-30.5 1390.12,-18.5 1390.12,-18.5 1390.12,-12.5 1396.12,-6.5 1402.12,-6.5 1402.12,-6.5 1448.62,-6.5 1448.62,-6.5 1454.62,-6.5 1460.62,-12.5 1460.62,-18.5 1460.62,-18.5 1460.62,-30.5 1460.62,-30.5 1460.62,-36.5 1454.62,-42.5 1448.62,-42.5"/>
+<text xml:space="preserve" text-anchor="start" x="1402.12" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Software</text>
 </g>
 <g id="edge13" class="edge">
 <title>aanbieder&#45;&gt;software</title>
-<path fill="none" stroke="black" d="M958.44,-133.85C1017.31,-127.44 1094.62,-112.43 1154.38,-77.5 1165.41,-71.05 1175.2,-61.01 1182.88,-51.47"/>
-<polygon fill="black" stroke="black" points="1188.84,-43.58 1186.41,-54.27 1186.56,-46.6 1182.81,-51.56 1182.81,-51.56 1182.81,-51.56 1186.56,-46.6 1179.22,-48.85 1188.84,-43.58"/>
-<text xml:space="preserve" text-anchor="middle" x="1214.86" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
-<text xml:space="preserve" text-anchor="middle" x="1182.82" y="-44.56" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="961.06" y="-135.8" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="black" d="M1124.58,-129.63C1211.64,-119.69 1337.72,-101.72 1380.38,-77.5 1391.39,-71.25 1401,-61.24 1408.49,-51.68"/>
+<polygon fill="black" stroke="black" points="1414.26,-43.75 1412.01,-54.49 1412.04,-46.81 1408.37,-51.83 1408.37,-51.83 1408.37,-51.83 1412.04,-46.81 1404.73,-49.18 1414.26,-43.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1440.75" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
+<text xml:space="preserve" text-anchor="middle" x="1408.23" y="-44.72" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="1127.2" y="-131.58" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <g id="node11" class="node">
 <title>dienst</title>
-<path fill="#dbefcd" stroke="#3d7d28" d="M1100.25,-42.5C1100.25,-42.5 1066.5,-42.5 1066.5,-42.5 1060.5,-42.5 1054.5,-36.5 1054.5,-30.5 1054.5,-30.5 1054.5,-18.5 1054.5,-18.5 1054.5,-12.5 1060.5,-6.5 1066.5,-6.5 1066.5,-6.5 1100.25,-6.5 1100.25,-6.5 1106.25,-6.5 1112.25,-12.5 1112.25,-18.5 1112.25,-18.5 1112.25,-30.5 1112.25,-30.5 1112.25,-36.5 1106.25,-42.5 1100.25,-42.5"/>
-<text xml:space="preserve" text-anchor="start" x="1066.5" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Dienst</text>
+<path fill="#dbefcd" stroke="#3d7d28" d="M1325.25,-42.5C1325.25,-42.5 1291.5,-42.5 1291.5,-42.5 1285.5,-42.5 1279.5,-36.5 1279.5,-30.5 1279.5,-30.5 1279.5,-18.5 1279.5,-18.5 1279.5,-12.5 1285.5,-6.5 1291.5,-6.5 1291.5,-6.5 1325.25,-6.5 1325.25,-6.5 1331.25,-6.5 1337.25,-12.5 1337.25,-18.5 1337.25,-18.5 1337.25,-30.5 1337.25,-30.5 1337.25,-36.5 1331.25,-42.5 1325.25,-42.5"/>
+<text xml:space="preserve" text-anchor="start" x="1291.5" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Dienst</text>
 </g>
 <g id="edge14" class="edge">
 <title>aanbieder&#45;&gt;dienst</title>
-<path fill="none" stroke="black" d="M958.41,-119.61C988.3,-110.3 1020.62,-96.79 1046.38,-77.5 1055.36,-70.77 1063.03,-61.22 1069.02,-52.13"/>
-<polygon fill="black" stroke="black" points="1074.2,-43.66 1072.82,-54.53 1072.23,-46.88 1068.99,-52.19 1068.99,-52.19 1068.99,-52.19 1072.23,-46.88 1065.15,-49.84 1074.2,-43.66"/>
-<text xml:space="preserve" text-anchor="middle" x="1103.48" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
-<text xml:space="preserve" text-anchor="middle" x="1068.09" y="-44.57" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="961.03" y="-121.56" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="black" d="M1124.53,-129.93C1171.09,-122.01 1227.33,-106.78 1270.38,-77.5 1279.84,-71.06 1287.82,-61.45 1293.98,-52.23"/>
+<polygon fill="black" stroke="black" points="1299.09,-43.96 1297.66,-54.84 1297.1,-47.18 1293.83,-52.47 1293.83,-52.47 1293.83,-52.47 1297.1,-47.18 1290,-50.11 1299.09,-43.96"/>
+<text xml:space="preserve" text-anchor="middle" x="1329.09" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
+<text xml:space="preserve" text-anchor="middle" x="1292.98" y="-44.88" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="1127.15" y="-121.38" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <g id="node12" class="node">
 <title>koppeling</title>
-<path fill="#dbefcd" stroke="#3d7d28" d="M684.38,-42.5C684.38,-42.5 630.38,-42.5 630.38,-42.5 624.38,-42.5 618.38,-36.5 618.38,-30.5 618.38,-30.5 618.38,-18.5 618.38,-18.5 618.38,-12.5 624.38,-6.5 630.38,-6.5 630.38,-6.5 684.38,-6.5 684.38,-6.5 690.38,-6.5 696.38,-12.5 696.38,-18.5 696.38,-18.5 696.38,-30.5 696.38,-30.5 696.38,-36.5 690.38,-42.5 684.38,-42.5"/>
-<text xml:space="preserve" text-anchor="start" x="630.38" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Koppeling</text>
+<path fill="#dbefcd" stroke="#3d7d28" d="M846.38,-42.5C846.38,-42.5 792.38,-42.5 792.38,-42.5 786.38,-42.5 780.38,-36.5 780.38,-30.5 780.38,-30.5 780.38,-18.5 780.38,-18.5 780.38,-12.5 786.38,-6.5 792.38,-6.5 792.38,-6.5 846.38,-6.5 846.38,-6.5 852.38,-6.5 858.38,-12.5 858.38,-18.5 858.38,-18.5 858.38,-30.5 858.38,-30.5 858.38,-36.5 852.38,-42.5 846.38,-42.5"/>
+<text xml:space="preserve" text-anchor="start" x="792.38" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Koppeling</text>
 </g>
 <g id="edge15" class="edge">
 <title>aanbieder&#45;&gt;koppeling</title>
-<path fill="none" stroke="black" d="M827.97,-95.16C816.21,-84.86 802.93,-74.65 789.38,-67 763.93,-52.64 732.87,-42.55 707.27,-35.93"/>
-<polygon fill="black" stroke="black" points="697.85,-33.59 708.64,-31.63 701.52,-34.5 707.55,-36 707.55,-36 707.55,-36 701.52,-34.5 706.47,-40.37 697.85,-33.59"/>
-<text xml:space="preserve" text-anchor="middle" x="851.13" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
-<text xml:space="preserve" text-anchor="middle" x="703.42" y="-35.25" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="820.47" y="-86.61" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<path fill="none" stroke="black" d="M1030.83,-95.02C1027.56,-84.59 1022.42,-74.36 1014.38,-67 993.54,-47.94 920.05,-36.32 869.49,-30.39"/>
+<polygon fill="black" stroke="black" points="859.66,-29.28 870.1,-25.93 863.41,-29.71 869.59,-30.41 869.59,-30.41 869.59,-30.41 863.41,-29.71 869.09,-34.88 859.66,-29.28"/>
+<text xml:space="preserve" text-anchor="middle" x="1068.96" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
+<text xml:space="preserve" text-anchor="middle" x="865.2" y="-31.1" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="1023.33" y="-86.47" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+</g>
+<g id="node14" class="node">
+<title>overeenkomst</title>
+<path fill="#fbeeb5" stroke="#9a7700" d="M748.25,-42.5C748.25,-42.5 672.5,-42.5 672.5,-42.5 666.5,-42.5 660.5,-36.5 660.5,-30.5 660.5,-30.5 660.5,-18.5 660.5,-18.5 660.5,-12.5 666.5,-6.5 672.5,-6.5 672.5,-6.5 748.25,-6.5 748.25,-6.5 754.25,-6.5 760.25,-12.5 760.25,-18.5 760.25,-18.5 760.25,-30.5 760.25,-30.5 760.25,-36.5 754.25,-42.5 748.25,-42.5"/>
+<text xml:space="preserve" text-anchor="start" x="672.5" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Overeenkomst</text>
+</g>
+<g id="edge20" class="edge">
+<title>aanbieder&#45;&gt;overeenkomst</title>
+<path fill="none" stroke="black" d="M948.28,-116.29C909.81,-105.79 864.43,-92.31 824.38,-77.5 813.84,-73.6 811.6,-71.66 801.38,-67 787.39,-60.62 772.2,-53.69 758.31,-47.35"/>
+<polygon fill="black" stroke="black" points="749.56,-43.37 760.53,-43.42 753,-44.94 758.66,-47.52 758.66,-47.52 758.66,-47.52 753,-44.94 756.79,-51.61 749.56,-43.37"/>
+<text xml:space="preserve" text-anchor="middle" x="869.38" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Sluit / Is gesloten door</text>
+<text xml:space="preserve" text-anchor="middle" x="741.7" y="-44.81" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="945.65" y="-118.24" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
 <g id="node8" class="node">
 <title>afnemer</title>
-<path fill="#fde0c5" stroke="#bf5f1c" d="M616.88,-157.5C616.88,-157.5 571.88,-157.5 571.88,-157.5 565.88,-157.5 559.88,-151.5 559.88,-145.5 559.88,-145.5 559.88,-133.5 559.88,-133.5 559.88,-127.5 565.88,-121.5 571.88,-121.5 571.88,-121.5 616.88,-121.5 616.88,-121.5 622.88,-121.5 628.88,-127.5 628.88,-133.5 628.88,-133.5 628.88,-145.5 628.88,-145.5 628.88,-151.5 622.88,-157.5 616.88,-157.5"/>
-<text xml:space="preserve" text-anchor="start" x="571.88" y="-136.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Afnemer</text>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M674.88,-157.5C674.88,-157.5 629.88,-157.5 629.88,-157.5 623.88,-157.5 617.88,-151.5 617.88,-145.5 617.88,-145.5 617.88,-133.5 617.88,-133.5 617.88,-127.5 623.88,-121.5 629.88,-121.5 629.88,-121.5 674.88,-121.5 674.88,-121.5 680.88,-121.5 686.88,-127.5 686.88,-133.5 686.88,-133.5 686.88,-145.5 686.88,-145.5 686.88,-151.5 680.88,-157.5 674.88,-157.5"/>
+<text xml:space="preserve" text-anchor="start" x="629.88" y="-136.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Afnemer</text>
 </g>
 <g id="edge10" class="edge">
 <title>afnemer&#45;&gt;sector</title>
-<path fill="none" stroke="black" d="M620.74,-121.05C648.61,-102.77 690.87,-75.53 708.12,-67 726.9,-57.72 748.3,-49.26 767.29,-42.45"/>
-<polygon fill="black" stroke="black" points="776.7,-39.13 768.76,-46.7 773.13,-40.39 767.26,-42.45 767.26,-42.45 767.26,-42.45 773.13,-40.39 765.77,-38.21 776.7,-39.13"/>
-<text xml:space="preserve" text-anchor="middle" x="746.75" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Behoort tot / Omvat</text>
-<text xml:space="preserve" text-anchor="middle" x="775.22" y="-40.68" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
-<text xml:space="preserve" text-anchor="middle" x="613.99" y="-112.5" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="black" d="M687.21,-133.59C738.3,-125.69 835.99,-107.87 914.38,-77.5 923.28,-74.05 924.46,-71.01 933.12,-67 952.05,-58.23 973.4,-49.91 992.3,-43.05"/>
+<polygon fill="black" stroke="black" points="1001.66,-39.71 993.76,-47.31 998.1,-40.98 992.25,-43.07 992.25,-43.07 992.25,-43.07 998.1,-40.98 990.73,-38.84 1001.66,-39.71"/>
+<text xml:space="preserve" text-anchor="middle" x="971.75" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Behoort tot / Omvat</text>
+<text xml:space="preserve" text-anchor="middle" x="1000.19" y="-41.25" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<text xml:space="preserve" text-anchor="middle" x="693.96" y="-135.54" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="edge16" class="edge">
 <title>afnemer&#45;&gt;koppeling</title>
-<path fill="none" stroke="black" d="M590.41,-121.19C587.87,-105.97 586.55,-83.69 595.62,-67 599.23,-60.37 604.41,-54.6 610.26,-49.65"/>
-<polygon fill="black" stroke="black" points="618.22,-43.7 612.9,-53.29 615.19,-45.97 610.21,-49.69 610.21,-49.69 610.21,-49.69 615.19,-45.97 607.51,-46.08 618.22,-43.7"/>
-<text xml:space="preserve" text-anchor="middle" x="642.5" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
-<text xml:space="preserve" text-anchor="middle" x="612.44" y="-44.92" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="582.91" y="-112.64" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
+<path fill="none" stroke="black" d="M661.46,-121.23C670.9,-104.92 687.14,-80.96 707.62,-67 731.25,-50.9 742.64,-59.11 769.38,-49 770.89,-48.43 772.42,-47.83 773.96,-47.21"/>
+<polygon fill="black" stroke="black" points="783.04,-43.36 775.59,-51.41 779.56,-44.84 773.83,-47.26 773.83,-47.26 773.83,-47.26 779.56,-44.84 772.07,-43.12 783.04,-43.36"/>
+<text xml:space="preserve" text-anchor="middle" x="754.5" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Is eigenaar van / Is van</text>
+<text xml:space="preserve" text-anchor="middle" x="777.41" y="-44.83" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="653.96" y="-112.68" font-family="Helvetica,sans-Serif" font-size="9.00">0..1</text>
 </g>
 <g id="node13" class="node">
 <title>gebruik</title>
-<path fill="#fbeeb5" stroke="#9a7700" d="M516,-42.5C516,-42.5 474.75,-42.5 474.75,-42.5 468.75,-42.5 462.75,-36.5 462.75,-30.5 462.75,-30.5 462.75,-18.5 462.75,-18.5 462.75,-12.5 468.75,-6.5 474.75,-6.5 474.75,-6.5 516,-6.5 516,-6.5 522,-6.5 528,-12.5 528,-18.5 528,-18.5 528,-30.5 528,-30.5 528,-36.5 522,-42.5 516,-42.5"/>
-<text xml:space="preserve" text-anchor="start" x="474.75" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gebruik</text>
+<path fill="#fbeeb5" stroke="#9a7700" d="M515,-42.5C515,-42.5 473.75,-42.5 473.75,-42.5 467.75,-42.5 461.75,-36.5 461.75,-30.5 461.75,-30.5 461.75,-18.5 461.75,-18.5 461.75,-12.5 467.75,-6.5 473.75,-6.5 473.75,-6.5 515,-6.5 515,-6.5 521,-6.5 527,-12.5 527,-18.5 527,-18.5 527,-30.5 527,-30.5 527,-36.5 521,-42.5 515,-42.5"/>
+<text xml:space="preserve" text-anchor="start" x="473.75" y="-21.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gebruik</text>
 </g>
 <g id="edge19" class="edge">
 <title>afnemer&#45;&gt;gebruik</title>
-<path fill="none" stroke="black" d="M562.24,-121.03C545.37,-110.41 525.58,-95.45 512.62,-77.5 507.5,-70.39 503.83,-61.67 501.23,-53.41"/>
-<polygon fill="black" stroke="black" points="498.63,-43.81 505.59,-52.29 499.62,-47.46 501.24,-53.46 501.24,-53.46 501.24,-53.46 499.62,-47.46 496.9,-54.64 498.63,-43.81"/>
-<text xml:space="preserve" text-anchor="middle" x="550.5" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Registreert / Is van</text>
-<text xml:space="preserve" text-anchor="middle" x="491.56" y="-44.58" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
-<text xml:space="preserve" text-anchor="middle" x="559.61" y="-112.48" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+<path fill="none" stroke="black" d="M617.5,-132.13C585.42,-124.5 538.7,-108.64 510.62,-77.5 504.64,-70.86 500.85,-62.03 498.47,-53.53"/>
+<polygon fill="black" stroke="black" points="496.33,-43.96 502.9,-52.74 497.15,-47.65 498.51,-53.72 498.51,-53.72 498.51,-53.72 497.15,-47.65 494.12,-54.7 496.33,-43.96"/>
+<text xml:space="preserve" text-anchor="middle" x="548.5" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Registreert / Is van</text>
+<text xml:space="preserve" text-anchor="middle" x="489.31" y="-44.72" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="614.88" y="-134.08" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
 </g>
-<g id="node14" class="node">
+<g id="edge21" class="edge">
+<title>afnemer&#45;&gt;overeenkomst</title>
+<path fill="none" stroke="black" d="M622.43,-121.1C601.98,-106.93 580.85,-86.21 594.38,-67 607.07,-48.98 628.33,-38.74 649.22,-32.94"/>
+<polygon fill="black" stroke="black" points="658.87,-30.59 650.22,-37.33 655.2,-31.48 649.16,-32.96 649.16,-32.96 649.16,-32.96 655.2,-31.48 648.09,-28.59 658.87,-30.59"/>
+<text xml:space="preserve" text-anchor="middle" x="639.38" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">Sluit / Is gesloten door</text>
+<text xml:space="preserve" text-anchor="middle" x="653.3" y="-32.25" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="619.8" y="-112.55" font-family="Helvetica,sans-Serif" font-size="9.00">1</text>
+</g>
+<g id="node15" class="node">
 <title>legenda</title>
-<polygon fill="#fde0c5" stroke="none" points="849,-571 849,-590.5 869,-590.5 869,-571 849,-571"/>
-<polygon fill="none" stroke="#bf5f1c" points="849,-571 849,-590.5 869,-590.5 869,-571 849,-571"/>
-<text xml:space="preserve" text-anchor="start" x="857.5" y="-577" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="875" y="-577" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatie</text>
-<polygon fill="#dbefcd" stroke="none" points="849,-547.5 849,-567 869,-567 869,-547.5 849,-547.5"/>
-<polygon fill="none" stroke="#3d7d28" points="849,-547.5 849,-567 869,-567 869,-547.5 849,-547.5"/>
-<text xml:space="preserve" text-anchor="start" x="857.5" y="-553.5" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="875" y="-553.5" font-family="Helvetica,sans-Serif" font-size="11.00">Aanbod</text>
-<polygon fill="#fbeeb5" stroke="none" points="849,-524 849,-543.5 869,-543.5 869,-524 849,-524"/>
-<polygon fill="none" stroke="#9a7700" points="849,-524 849,-543.5 869,-543.5 869,-524 849,-524"/>
-<text xml:space="preserve" text-anchor="start" x="857.5" y="-530" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="875" y="-530" font-family="Helvetica,sans-Serif" font-size="11.00">Gebruik</text>
+<polygon fill="#fde0c5" stroke="none" points="854,-571 854,-590.5 874,-590.5 874,-571 854,-571"/>
+<polygon fill="none" stroke="#bf5f1c" points="854,-571 854,-590.5 874,-590.5 874,-571 854,-571"/>
+<text xml:space="preserve" text-anchor="start" x="862.5" y="-577" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="880" y="-577" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatie</text>
+<polygon fill="#dbefcd" stroke="none" points="854,-547.5 854,-567 874,-567 874,-547.5 854,-547.5"/>
+<polygon fill="none" stroke="#3d7d28" points="854,-547.5 854,-567 874,-567 874,-547.5 854,-547.5"/>
+<text xml:space="preserve" text-anchor="start" x="862.5" y="-553.5" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="880" y="-553.5" font-family="Helvetica,sans-Serif" font-size="11.00">Aanbod</text>
+<polygon fill="#fbeeb5" stroke="none" points="854,-524 854,-543.5 874,-543.5 874,-524 854,-524"/>
+<polygon fill="none" stroke="#9a7700" points="854,-524 854,-543.5 874,-543.5 874,-524 854,-524"/>
+<text xml:space="preserve" text-anchor="start" x="862.5" y="-530" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="880" y="-530" font-family="Helvetica,sans-Serif" font-size="11.00">Gebruik</text>
 </g>
 <g id="edge2" class="edge">
 <title>g0&#45;&gt;aanbieder</title>
-<path fill="none" stroke="black" d="M635.69,-222.98C674.27,-209.42 733.09,-188.75 782.2,-171.49"/>
+<path fill="none" stroke="black" d="M693.47,-227.12C753.93,-211.85 868.33,-182.95 948.3,-162.75"/>
 </g>
 <g id="edge3" class="edge">
 <title>g0&#45;&gt;afnemer</title>
-<path fill="none" stroke="black" d="M594.38,-220.6C594.38,-203.02 594.38,-175.61 594.38,-157.86"/>
+<path fill="none" stroke="black" d="M652.38,-220.6C652.38,-203.02 652.38,-175.61 652.38,-157.86"/>
 </g>
 <g id="edge6" class="edge">
 <title>g1&#45;&gt;gemeente</title>
-<path fill="none" stroke="black" d="M276.42,-220.61C253.72,-210.97 225.8,-197.94 202.38,-183.5 193.3,-177.9 184,-171 175.74,-164.38"/>
+<path fill="none" stroke="black" d="M317.36,-220.6C331.12,-205.08 351.67,-181.9 367.12,-164.47"/>
 </g>
 <g id="edge8" class="edge">
 <title>g1&#45;&gt;leverancier</title>
-<path fill="none" stroke="black" d="M308.05,-220.6C296.27,-203.02 277.9,-175.61 266.01,-157.86"/>
+<path fill="none" stroke="black" d="M263.91,-220.53C243.25,-210.77 217.71,-197.66 196.38,-183.5 184.99,-175.94 173.26,-166.22 163.93,-157.93"/>
 </g>
 <g id="edge9" class="edge">
 <title>g1&#45;&gt;samenwerking</title>
-<path fill="none" stroke="black" d="M376.03,-227.35C401.12,-219.73 428.32,-206.48 443.38,-183.5 464.81,-150.79 463.31,-129.15 443.38,-95.5 426.57,-67.12 394.09,-49.83 364.98,-39.54"/>
+<path fill="none" stroke="black" d="M358.81,-230.54C388.69,-223.73 423.1,-210.23 442.38,-183.5 472.69,-141.47 476.45,-109.9 447.38,-67 436.85,-51.47 419.48,-41.75 401.93,-35.67"/>
 </g>
 <g id="edge5" class="edge">
 <title>g1&#45;&gt;community</title>
-<path fill="none" stroke="black" d="M262.85,-231.17C215.81,-224.24 148.1,-210.34 94.38,-183.5 81.38,-177.01 68.77,-166.72 59.23,-157.83"/>
+<path fill="none" stroke="black" d="M245.8,-229.91C202.3,-222.45 141.66,-208.43 93.38,-183.5 80.62,-176.91 68.25,-166.62 58.89,-157.75"/>
 </g>
 <g id="edge7" class="edge">
 <title>g1&#45;&gt;koepelorganisatie</title>
-<path fill="none" stroke="black" d="M328.96,-220.6C338.93,-203.02 354.47,-175.61 364.53,-157.86"/>
-</g>
-<g id="node17" class="node">
-<title>r1&#45;afnemer</title>
-<polygon fill="none" stroke="black" points="385.75,-575.25 105,-575.25 105,-539.25 391.75,-539.25 391.75,-569.25 385.75,-575.25"/>
-<polyline fill="none" stroke="black" points="385.75,-575.25 385.75,-569.25"/>
-<polyline fill="none" stroke="black" points="391.75,-569.25 385.75,-569.25"/>
-<text xml:space="preserve" text-anchor="middle" x="248.38" y="-553.55" font-family="Helvetica,sans-Serif" font-size="11.00">R1: Een afnemer is een gemeente of een samenwerking</text>
-</g>
-<g id="edge20" class="edge">
-<title>r1&#45;afnemer&#45;&gt;organisatie</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M267.27,-538.8C283.07,-524.21 306.93,-502.18 331.59,-479.4"/>
+<path fill="none" stroke="black" d="M295.93,-220.6C289.22,-203.02 278.77,-175.61 272,-157.86"/>
 </g>
 <g id="node18" class="node">
-<title>r2&#45;deelname</title>
-<polygon fill="none" stroke="black" points="812.88,-575.25 409.88,-575.25 409.88,-539.25 818.88,-539.25 818.88,-569.25 812.88,-575.25"/>
-<polyline fill="none" stroke="black" points="812.88,-575.25 812.88,-569.25"/>
-<polyline fill="none" stroke="black" points="818.88,-569.25 812.88,-569.25"/>
-<text xml:space="preserve" text-anchor="middle" x="614.38" y="-553.55" font-family="Helvetica,sans-Serif" font-size="11.00">R2: Elke organisatie behalve een koepelorganisatie is aanbieder, afnemer of beide</text>
+<title>r1&#45;afnemer</title>
+<polygon fill="none" stroke="black" points="390.75,-575.25 110,-575.25 110,-539.25 396.75,-539.25 396.75,-569.25 390.75,-575.25"/>
+<polyline fill="none" stroke="black" points="390.75,-575.25 390.75,-569.25"/>
+<polyline fill="none" stroke="black" points="396.75,-569.25 390.75,-569.25"/>
+<text xml:space="preserve" text-anchor="middle" x="253.38" y="-553.55" font-family="Helvetica,sans-Serif" font-size="11.00">R1: Een afnemer is een gemeente of een samenwerking</text>
 </g>
-<g id="edge21" class="edge">
+<g id="edge22" class="edge">
+<title>r1&#45;afnemer&#45;&gt;organisatie</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M272.27,-538.8C288.07,-524.21 311.93,-502.18 336.59,-479.4"/>
+</g>
+<g id="node19" class="node">
+<title>r2&#45;deelname</title>
+<polygon fill="none" stroke="black" points="817.88,-575.25 414.88,-575.25 414.88,-539.25 823.88,-539.25 823.88,-569.25 817.88,-575.25"/>
+<polyline fill="none" stroke="black" points="817.88,-575.25 817.88,-569.25"/>
+<polyline fill="none" stroke="black" points="823.88,-569.25 817.88,-569.25"/>
+<text xml:space="preserve" text-anchor="middle" x="619.38" y="-553.55" font-family="Helvetica,sans-Serif" font-size="11.00">R2: Elke organisatie behalve een koepelorganisatie is aanbieder, afnemer of beide</text>
+</g>
+<g id="edge23" class="edge">
 <title>r2&#45;deelname&#45;&gt;organisatie</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M595.48,-538.8C579.68,-524.21 555.82,-502.18 531.16,-479.4"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M600.48,-538.8C584.68,-524.21 560.82,-502.18 536.16,-479.4"/>
 </g>
 </g>
 </svg>

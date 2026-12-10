@@ -1,3 +1,5 @@
+tekst:
+- 'Gegevens zonder tegenhanger in het GIV-Gemeenten: identificatie, technische kenmerken en wat de catalogus bijhoudt over het gebruik ervan. Eisen, de migratie of de API vragen ze; een gegeven dat bij één objecttype hoort, noemt dat in de definitie (besluit van de redacteur, 2026-12-10).'
 attributen:
 - id: object-id
   naam: Object ID
@@ -26,4 +28,37 @@ attributen:
   type: datum
   kardinaliteit: '1'
   bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api); [Aanbod 20](../eisen/aanbod.md#20-statistieken); besluit van de redacteur, 2026-12-03 (alle objecten)'
-  andere_termen: 'GIV: `mutatiedatum`, bij Voorzieninggebruik'
+  giv:
+    element: mutatiedatum
+    afwijking: 'bij elk object in plaats van alleen bij Voorzieninggebruik (besluit van de redacteur, 2026-12-03)'
+- id: gemma-type
+  naam: GEMMA type
+  definitie: 'Van een element uit de GEMMA: welk soort GEMMA-concept het is (Referentiecomponent, Standaard, Bedrijfsfunctie, …); met het ArchiMate-type de basis voor de filters, en voor een soort referentieconcept de herkenning bij inlezen en exporteren ([Soorten uit de referentiearchitectuur](#soorten-uit-de-referentiearchitectuur)).'
+  type: tekst
+  kardinaliteit: '1'
+  bron: '[#146](../../bronduidingen/issues/146.md) r3, r4; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluiten van de redacteur, 2026-12-03 (kardinaliteit) en 2026-12-10 (vastlegging; de soorten zijn specialisaties)'
+  andere_termen: '*GEMMA subtype* (Doelgroep, Domein): wordt uitgefaseerd ([#146](../../bronduidingen/issues/146.md) r4)'
+  giv:
+    element: referentieconcepttype
+- id: laatste-inlog
+  naam: Laatste inlog
+  definitie: 'Van een account: moment van de laatste inlog; wie het ziet: [Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven).'
+  afgeleid: uit het inloggen.
+  type: datum
+  kardinaliteit: 0..1
+  bron: '[document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven)); besluiten van de redacteur, 2026-12-03 (gegeven) en 2026-12-10 (vastlegging)'
+- id: laatste-activiteit
+  naam: Laatste activiteit
+  definitie: 'Van een accountkoppeling: laatste activiteit van het account voor de organisatie; wie het ziet: [Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven).'
+  afgeleid: uit het gebruik van de catalogus.
+  type: datum
+  kardinaliteit: 0..1
+  bron: '[document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven)); besluiten van de redacteur, 2026-12-03 (gegeven) en 2026-12-10 (vastlegging)'
+- id: bronsysteem
+  naam: Bronsysteem
+  definitie: 'Van een gebruik: naam van de externe toepassing die het gebruik via de API bijhoudt; zij leidt voor de gegevens die zij levert.'
+  afgeleid: uit de toepassing die het gebruik via de API levert; wordt een relatie als een toepassing een eigen object wordt ([todo](../../todo.md), *Autorisatie van een toepassing*).
+  type: tekst
+  kardinaliteit: 0..1
+  bron: besluiten van de redacteur, 2026-12-02 ([API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api); naam); besluiten van de redacteur, 2026-12-03 (gegeven) en 2026-12-10 (vastlegging)
+  andere_termen: 'PvE 44: externe bron, CMDB'

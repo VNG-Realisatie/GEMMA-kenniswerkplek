@@ -5,6 +5,7 @@ Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../
 ## 2026-12-10
 
 - Branch `GIV-gemeenten`: het informatiemodel wordt het GIV-Gemeenten, een zuiver conceptueel model (MIM niveau 2) met een afbeelding op het GIV; regels voor het informatiemodel herschreven ([plan](plannen/2026-12-10-giv-gemeenten-conceptueel.md)).
+- Blok 3 en 4 van het plan: alle domeinen omgezet naar het GIV-Gemeenten, met specialisaties, relaties met uiteinden, regels R1–R7, afbeelding op het GIV, de pagina Vastlegging en een plaat per domein.
 
 ## 2026-12-08
 

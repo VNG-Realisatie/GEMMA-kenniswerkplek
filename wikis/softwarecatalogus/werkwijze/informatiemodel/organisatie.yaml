@@ -259,7 +259,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Heeft deelnemer
   archi: id-3585bf587b6a4fc29ea751b3856a4c59
-  definitie: Een gemeente neemt deel in een samenwerking; de samenwerking kan gebruik registreren voor haar deelnemers (*registreert voor deelnemer*).
+  definitie: Een gemeente neemt deel in een samenwerking; de samenwerking kan gebruik registreren voor haar deelnemers (Gebruik *is voor deelnemer*).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie'
   andere_termen: 'AMEFF-export: *heeft deelnemers*. Document (vervangen): deelnemende gemeenten als aanvullende vraag'
   giv:
@@ -339,7 +339,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is van
   archi: id-d5eddc1b479f4e789c3822c388bc74a9
-  definitie: De afnemer van wie het gebruik is; één gebruik per applicatie, dienst of koppeling ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)). Een samenwerking registreert ook voor haar deelnemers (*registreert voor deelnemer*).
+  definitie: De afnemer van wie het gebruik is; één gebruik per applicatie, dienst of koppeling ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)). Een samenwerking registreert ook voor haar deelnemers (Gebruik *is voor deelnemer*).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *registreert*; besluit van de redacteur, 2026-12-03 (één gebruik per afnemer)'
   giv:
     element: Gebruikersorganisatie registreert Voorzieninggebruik
@@ -382,6 +382,34 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-01 ([Organisatie 67](../eisen/organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   giv:
     ontbreekt: true
+- id: aanbieder-sluit
+  naam: Sluit
+  soort: relatie
+  van: aanbieder
+  naar: overeenkomst
+  kardinaliteit_van: '1'
+  kardinaliteit_naar: 0..*
+  terugnaam: Is gesloten door
+  archi: id-d74ea86b32e14fc393a89a60870770fa
+  definitie: De aanbieder met wie de afnemer de overeenkomst sloot; zij ziet de contractinformatie niet ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *sluit*; [Gebruik 36](../eisen/gebruik.md#36-contractinformatie)'
+  giv:
+    element: Contract wordt afgesloten door Leveranciersorganisatie
+    afwijking: 'één aanbieder per overeenkomst in plaats van een of meer: de overeenkomst is "tussen aanbieder en afnemer"'
+- id: afnemer-sluit
+  naam: Sluit
+  soort: relatie
+  van: afnemer
+  naar: overeenkomst
+  kardinaliteit_van: '1'
+  kardinaliteit_naar: 0..*
+  terugnaam: Is gesloten door
+  archi: id-07b742d074bb4f45af103613375087a4
+  definitie: De afnemer die de overeenkomst sloot en vastlegt; bij een raamovereenkomst voor meer afnemers registreert elke afnemer haar eigen overeenkomst ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *sluit*; besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+  giv:
+    element: Contract wordt afgesloten door Gebruikersorganisatie
+    afwijking: 'één afnemer per overeenkomst in plaats van een of meer: bij een raamovereenkomst registreert elke afnemer haar eigen overeenkomst ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
 - id: r1-afnemer
   naam: Een afnemer is een gemeente of een samenwerking
   soort: regel

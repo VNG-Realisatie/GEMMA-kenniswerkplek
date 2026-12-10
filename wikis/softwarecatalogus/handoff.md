@@ -4,26 +4,28 @@ Overdracht van 2026-12-10; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Gedaan op 2026-12-10, branch `GIV-gemeenten`
 
-- Blok 1 en 2 van het [plan GIV-Gemeenten](werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md): de regels ([specificaties.md](werkwijze/regels/specificaties.md#informatiemodel)) en `tools/informatiemodel.py`.
-- Blok 3: het domein Organisatie is omgezet in `werkwijze/informatiemodel/organisatie.yaml`. Resultaat: [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md#organisatie), [Vastlegging](specificaties/informatiemodel%20en%20begrippen/vastlegging.md), de platen [Organisatie](specificaties/informatiemodel%20en%20begrippen/platen/organisatie.svg) en [overzicht](specificaties/informatiemodel%20en%20begrippen/platen/overzicht.svg).
-  - Soort organisatie (disjunct, volledig): Gemeente met CBS-nummer (1), Leverancier, Samenwerking met Samenwerkingtype (1), Community, Koepelorganisatie. Deelname (overlappend): Aanbieder met Registratiebeheerder en Ondersteunende link, en Afnemer. De waardenlijst Organisatietype en de pseudo-specialisatie Organisatierol zijn vervallen; hun waarden staan als vastlegging bij de specialisaties.
-  - Relaties met uiteinden en Archi-id: *is deelnemer van*, *is lid van*, *is eigenaar van* (Aanbieder → Software, Dienst, Koppeling; Afnemer → Koppeling), *registreert*, *behoort tot*, *biedt aan voor*, *is geregistreerd door*. Regels R1 en R2 bij Organisatie, R3 (één eigenaar per koppeling) bij Koppeling.
-  - Elk element heeft `giv`; vastlegging bij Organisatie (intern ID), Korte en Lange beschrijving en de specialisaties.
-  - Pagina heet GIV-Gemeenten; de inleiding volgt de nieuwe regels.
-  - Tool: de platen geven alleen vorm en kleur, de indeling doet Graphviz (besluit van de redacteur, 2026-12-10); een uiteinde uit een ander domein staat erbij zonder attributen; het overzicht toont alleen de samenhang tussen domeinen (van Organisatie alleen Aanbieder en Afnemer), met alleen de naam van een relatie; elk domein heeft de kleur van zijn functiegebied uit de processen (`functiegebied` in `pagina.yaml`; Account: Toegangsbeveiliging), met een legenda; Vastlegging noemt een relatie naar haar zin.
+- Blok 1–3 van het [plan GIV-Gemeenten](werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md): regels, `tools/informatiemodel.py`, domein Organisatie.
+- Blok 4: Aanbod, Gebruik, Account en Referentiearchitectuur omgezet zoals Organisatie. Resultaat: [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md), [Vastlegging](specificaties/informatiemodel%20en%20begrippen/vastlegging.md), platen [Aanbod](specificaties/informatiemodel%20en%20begrippen/platen/aanbod.svg), [Gebruik](specificaties/informatiemodel%20en%20begrippen/platen/gebruik.svg), [Account](specificaties/informatiemodel%20en%20begrippen/platen/account.svg), [Referentiearchitectuur](specificaties/informatiemodel%20en%20begrippen/platen/referentiearchitectuur.svg) en [overzicht](specificaties/informatiemodel%20en%20begrippen/platen/overzicht.svg).
+  - Elke relatie heeft uiteinden en kardinaliteiten, met het Archi-id waar het Archi-model haar kent; elk element heeft `giv`.
+  - Tool: het overzicht toont alleen relaties die een domeingrens overschrijden; een sectie met `pagina: vastlegging` staat op *Vastlegging* in plaats van in het GIV-Gemeenten.
 
 ## Ter beoordeling door de redacteur
 
-Plaat en pagina Organisatie, het overzicht, en deze keuzes van de AI:
+De platen en de pagina's, en deze keuzes van de AI:
 
-1. Een relatie staat in het domein van haar `van`. Daarom staan *is geregistreerd door* (Software, Dienst, Koppeling, Gebruik → Organisatie) en R3 nu in `aanbod.yaml` en `gebruik.yaml`; de platen Aanbod en Gebruik zijn tot blok 4 onvolledig.
-2. Kardinaliteiten die volgen uit de omzetting: Registratiebeheerder 1 (was 0..1, alleen bij een aanbieder); *is eigenaar van* Koppeling 0..1 vanaf Aanbieder en vanaf Afnemer, met R3; Aanbieder *is geregistreerd door* 0..1 (alleen door een derde); *is deelnemer van* en *is lid van* 0..* aan beide kanten; *biedt aan voor* `?..*` (open vraag bij Aanbod 2).
-3. Namen: Organisatienaam, Sectornaam, Linknaam, Link-URL; relaties als zin met terugnaam (Software *is van* Aanbieder).
-4. Archi: de waardenlijst Organisatietype (`id-c5af…`) en haar relaties *heeft waardenlijst* krijgen geen opvolger in de YAML; Aanbieder en Afnemer houden naast hun element-id de id van hun specialisatierelatie.
+1. Specialisaties. Softwaretype wordt Applicatie en Systeemsoftware (*soort software*), Koppelingtype wordt Interne en Externe koppeling (*soort koppeling*): de gebruiker zegt "een externe koppeling", de lijst ligt vast, en de soort heeft een eigen relatie. Diensttype en Documenttype blijven waardenlijsten: de functioneel beheerder vult ze aan. Referentieconcept is verbreed, met zes specialisaties (*soort referentieconcept*, disjunct, niet volledig): Referentiecomponent, Technologiecomponent, Bedrijfsobject, Standaard, Standaardversie en Buitengemeentelijke voorziening (die verhuist van Gebruik naar Referentiearchitectuur). *Standaard, Standaardversie* is gesplitst.
+2. Relaties vanaf de specifiekste soort: Applicatie *is geschikt voor* Referentiecomponent en Systeemsoftware *is geschikt voor* Technologiecomponent; Applicatie *beheert of raadpleegt* Bedrijfsobject; een koppeling *verbindt* een applicatie (links) en, als interne koppeling, *verbindt met* een applicatie of, als externe koppeling, met een buitengemeentelijke voorziening (rechts).
+3. Vorm van drie begrippen. Compliancy blijft een objecttype, omdat een document (testrapport) erover gaat. Hostingoptie wordt een attribuut van Gebruik, omdat een relatie niet naar een waardenlijst wijst. *Registreert voor deelnemer* wordt Gebruik *is voor deelnemer* Gemeente, met R7.
+4. Relaties die alleen in het Archi-model of een definitie stonden: *sluit*, *betreft* (gebruik en overeenkomst), *heeft contactpersoon*, *hoort bij* (contactpersoon → account), *gaat over* (document), *is afkomstig uit*, *is ingedeeld in*, *vraagt*, *heeft versie*, *omvat*, *loopt via* en *wisselt uit*. Nieuwe regels R4–R7. Niet overgenomen: Dienst *maakt gebruik van* Dienst (in het Archi-model, geen eis noemt haar).
+5. Kardinaliteiten: één aanbieder en één afnemer per overeenkomst (GIV: een of meer); een account is aan een of meer organisaties gekoppeld (Toegangsbeveiliging 81), terwijl Gebruikersrol nog "een account zonder accountkoppeling" noemt; contactpersoon `0..*` aan beide kanten.
+6. Namen: Softwarenaam, Dienstnaam, Documentnaam, Documentdatum, Overeenkomstnaam, Referentiearchitectuurnaam, Conceptnaam, Domeinnaam, Versieaanduiding; relaties als zin. De accountkoppeling is de relatie Account *is gekoppeld aan* Organisatie; het woord accountkoppeling blijft in tekst.
+7. Naar *Technische gegevens* op de pagina Vastlegging: GEMMA type, laatste inlog, laatste activiteit en bronsysteem, naast Object ID, ArchiMate-type, Onvolledig en Mutatiedatum.
+8. Afbeelding op het GIV met een aanname: Systeemsoftware → `infrastructuur`, Verbindingsrol → Grondslaglijst, Diensttype → Leveranciersroltypelijst (met afwijking), Protocol → `typeKoppeling`.
+9. Archi: een *heeft waardenlijst*-relatie krijgt geen opvolger, zoals bij Organisatietype; de waardenlijsten Softwaretype en Koppelingtype vervallen, hun Archi-id's van Applicatie en Systeemsoftware staan bij de specialisaties.
 
 ## Volgende klus op `GIV-gemeenten`
 
-Na het oordeel van de redacteur: eventuele correcties in blok 3, daarna blok 4: de overige domeinen omzetten (Aanbod, Gebruik, Account, Referentiearchitectuur), met de relaties die nog in de definities staan, zoals *sluit* (Aanbieder en Afnemer → Overeenkomst), Accountkoppeling en *registreert voor deelnemer*, en technische gegevens naar *Vastlegging*. Eisen en begrippen gebruiken nog *organisatietype* en *organisatierol*; dat is blok 5.
+Na het oordeel van de redacteur: correcties in blok 4, daarna blok 5: eisen, begrippen, migratie en processen naar de termen van het GIV-Gemeenten (onder meer *organisatietype*, *organisatierol*, *registreert voor deelnemer*, *gebruikt voor*, Standaard van referentiecomponent, Hostingoptie, Softwaretype, Koppelingtype), de rijen *Informatiemodel* naar `informatiemodel.md`, en `todo.md` opschonen.
 
 ## Volgende klus op `development` (ongewijzigd)
 
@@ -34,6 +36,6 @@ Na het oordeel van de redacteur: eventuele correcties in blok 3, daarna blok 4: 
 
 ## Advies en startprompt
 
-Correcties van de redacteur in blok 3: in dezelfde Sessie. Blok 4 in een nieuwe Sessie, denkniveau hoog: Fable 5.2 of Opus 5.5.
+Correcties van de redacteur in blok 4: in dezelfde Sessie. Blok 5 in een nieuwe Sessie, denkniveau middel: Sonnet 5.5 of Opus 5.5.
 
-> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en het plan werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md; voer blok 4 uit (overige domeinen omzetten zoals Organisatie, een relatie in het domein van haar `van`), en laat de platen beoordelen. Commit met prefix update:.
+> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en het plan werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md; voer blok 5 uit (eisen, begrippen, migratie en processen naar de termen van het GIV-Gemeenten; rijen Informatiemodel naar informatiemodel.md; todo.md opschonen), en leg de pagina's voor aan de redacteur. Commit met prefix update:.
