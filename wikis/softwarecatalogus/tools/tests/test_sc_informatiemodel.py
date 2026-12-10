@@ -239,3 +239,24 @@ def test_platen_kleuren_per_domein_met_legenda_en_een_onbekend_functiegebied_is_
     assert '"legenda"' not in im.plaat_dot(im.Model(PAGINA, [(koppen[1], {"begrippen": GIV_MODEL["begrippen"]})]), "organisatie")  # één domein: geen legenda
     fout = im.Model(PAGINA, [({"kop": "X", "bestand": "x", "functiegebied": "Onbekend"}, {"begrippen": []})])
     assert im.controleer_model(fout) == ["sectie X: onbekend functiegebied 'Onbekend'; kies uit KLEUREN in bpmn_svg.py"]
+
+
+def test_een_sectie_met_pagina_vastlegging_staat_alleen_op_de_pagina_vastlegging(tmp_path):
+    techniek = {"tekst": ["Alleen vastlegging."], "attributen": [{"id": "m", "naam": "Mutatiedatum", "definitie": "d.", "type": "datum", "kardinaliteit": "1", "bron": "b"}]}
+    model = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, ORGANISATIE), ({"kop": "Technische gegevens", "bestand": "t", "pagina": "vastlegging"}, techniek)])
+    assert im.controleer_model(model) == []
+    assert "Technische gegevens" not in im.render(model) and "Mutatiedatum" not in im.render(model)
+    assert "## Technische gegevens\n\nAlleen vastlegging.\n\n| Attribuut |" in im.render_vastlegging(model) and "| Mutatiedatum | d. | datum, 1 | b |" in im.render_vastlegging(model)
+    fout = im.Model(PAGINA, [({"kop": "T", "bestand": "t", "pagina": "elders"}, techniek)])
+    assert "sectie T: pagina is 'vastlegging' of ontbreekt, niet 'elders'" in im.controleer_model(fout)
+
+
+def test_overzicht_toont_geen_relatie_binnen_een_domein(tmp_path):
+    org, aanbieder, software = ({"id": i, "naam": n, "soort": "entiteit", "definitie": "d", "bron": "b"} for i, n in (("organisatie", "Organisatie"), ("aanbieder", "Aanbieder"), ("software", "Software")))
+    versie = {"id": "versie", "naam": "Versie", "soort": "entiteit", "definitie": "d", "bron": "b"}
+    def relatie(i, van, naar):
+        return {"id": i, "naam": i.capitalize(), "soort": "relatie", "van": van, "naar": naar, "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*", "definitie": "d", "bron": "b"}
+    model = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": [org, aanbieder, relatie("eigenaar", "aanbieder", "software")]}),
+                              ({"kop": "Aanbod", "bestand": "aanbod"}, {"begrippen": [software, versie, relatie("heeft", "software", "versie")]})])
+    overzicht = im.plaat_dot(model, im.OVERZICHT)
+    assert '"aanbieder" -> "software"' in overzicht and '"software" -> "versie"' not in overzicht and '"versie"' not in overzicht

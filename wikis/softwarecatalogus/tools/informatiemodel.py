@@ -36,6 +36,8 @@ PAGINA = f"{PAGINA_DIR}/informatiemodel.md"
 VASTLEGGING = f"{PAGINA_DIR}/vastlegging.md"
 PLATEN_DIR = f"{PAGINA_DIR}/platen"
 OVERZICHT = "overzicht"
+# Een sectie met `pagina: vastlegging` in pagina.yaml bevat gegevens zonder tegenhanger in het GIV-Gemeenten; zij staat op de pagina Vastlegging.
+OP_VASTLEGGING = "vastlegging"
 SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde", "regel"}
 # Soorten die een plek in de structuur hebben: een relatie loopt ertussen, een specialisatie hoort bij een ervan, een regel hoort bij een ervan.
 OBJECTEN = {"entiteit", "specialisatie"}
@@ -73,6 +75,9 @@ class Model:
 
     def per_id(self) -> dict[str, dict]:
         return {b["id"]: b for b in self.begrippen()}
+
+    def op_vastlegging(self, kop: dict) -> bool:
+        return kop.get("pagina") == OP_VASTLEGGING
 
     def domein(self) -> dict[str, dict]:
         """Per begrip-id de sectie (kop uit pagina.yaml) waarin het staat."""
@@ -199,6 +204,7 @@ def controleer_model(model: Model) -> list[str]:
         elif "beheer" in b and b["beheer"] not in BEHEER:
             fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
     fouten += controleer_begrippen(model, ids)
+    fouten += [f"sectie {kop['kop']}: pagina is {OP_VASTLEGGING!r} of ontbreekt, niet {kop['pagina']!r}" for kop, _ in model.secties if "pagina" in kop and not model.op_vastlegging(kop)]
     fouten += [f"sectie {kop['kop']}: onbekend functiegebied {kop['functiegebied']!r}; kies uit KLEUREN in bpmn_svg.py" for kop, _ in model.secties if "functiegebied" in kop and kop["functiegebied"] not in KLEUREN]
     for eigenaar, attributen in model.attribuutgroepen():
         gezien: set[str] = set()
@@ -333,6 +339,8 @@ def render(model: Model) -> str:
         regels += [alinea, ""]
     regels += plaatregel(model, OVERZICHT, "Overzicht van het GIV-Gemeenten")
     for kop, inhoud in model.secties:
+        if model.op_vastlegging(kop):
+            continue
         regels += [f"## {kop['kop']}", ""]
         if inhoud is None:
             for alinea in p["waardenlijsten_tekst"]:
@@ -368,7 +376,7 @@ def giv_tekst(giv: dict) -> str:
 
 
 def render_vastlegging(model: Model) -> str:
-    """De pagina Vastlegging: de afbeelding op het GIV, wat de vorm en opslag van een element vastlegt, en de soorten uit de referentiearchitectuur."""
+    """De pagina Vastlegging: de afbeelding op het GIV, wat de vorm en opslag van een element vastlegt, de soorten uit de referentiearchitectuur, en de secties met `pagina: vastlegging`."""
     p = model.pagina["vastlegging"]
     regels = ["---", "id: vastlegging", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
     for alinea in p["inleiding"]:
@@ -383,6 +391,13 @@ def render_vastlegging(model: Model) -> str:
     soorten = [(b["naam"], b["archimate_type"], b["gemma_type"]) for b in alfabetisch(list(model.begrippen())) if "archimate_type" in b]
     if soorten:
         regels += ["## Soorten uit de referentiearchitectuur", ""] + tabel(SOORTKOLOMMEN, soorten)
+    for kop, inhoud in model.secties:
+        if model.op_vastlegging(kop) and inhoud:
+            regels += [f"## {kop['kop']}", ""]
+            for alinea in inhoud.get("tekst", []):
+                regels += [alinea, ""]
+            if inhoud.get("attributen"):
+                regels += attribuuttabel(model, inhoud["attributen"])
     return "\n".join(regels).rstrip("\n") + "\n"
 
 
@@ -410,12 +425,11 @@ def legenda(koppen: list[dict]) -> str:
 
 
 def overzicht_selectie(model: Model, relaties: list[dict], specialisaties: list[dict], objecten: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
-    """Het overzicht toont de samenhang tussen de domeinen: een specialisatie alleen als zij een relatie met een ander domein heeft (van Organisatie alleen Aanbieder en Afnemer), een relatie alleen tussen getoonde objecten, en geen object zonder relatie of specialisatie."""
+    """Het overzicht toont alleen de samenhang tussen de domeinen: een relatie alleen als zij een domeingrens overschrijdt, een specialisatie alleen als zij zo'n relatie heeft (van Organisatie alleen Aanbieder en Afnemer), en geen object zonder relatie of specialisatie."""
     domein = model.domein()
-    over_grens = {e for r in relaties if domein[r["van"]] is not domein[r["naar"]] for e in (r["van"], r["naar"])}
+    relaties = [r for r in relaties if domein[r["van"]] is not domein[r["naar"]]]
+    over_grens = {e for r in relaties for e in (r["van"], r["naar"])}
     specialisaties = [b for b in specialisaties if b["id"] in over_grens]
-    zichtbaar = {b["id"] for b in objecten if "van" not in b} | {b["id"] for b in specialisaties}
-    relaties = [r for r in relaties if r["van"] in zichtbaar and r["naar"] in zichtbaar]
     verbonden = {e for r in relaties for e in (r["van"], r["naar"])} | {e for b in specialisaties for e in (b["id"], b["van"])}
     return relaties, specialisaties, [b for b in objecten if b["id"] in verbonden]
 
