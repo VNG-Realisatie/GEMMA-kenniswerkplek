@@ -482,3 +482,50 @@ begrippen:
   definitie: Een standaardversie *implementeert* een koppeling; wie de koppeling registreerde of er eigenaar van is, legt haar vast. Zonder standaardversie is een koppeling maatwerk ([Begrippen](begrippen.md)).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-02 ([Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
   andere_termen: 'Archi-model tot 2026-12-03: "Leverancier registreert"'
+- id: software-is-geregistreerd-door
+  naam: Is geregistreerd door
+  soort: relatie
+  van: software
+  naar: organisatie
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: '1'
+  terugnaam: Heeft geregistreerd
+  archi: id-c3450ed5db2b4714bb684946f7305f42
+  definitie: 'De organisatie die de software registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is. Wie de registrator ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*'
+  andere_termen: '#143: plaatsvervangend registreren'
+  giv:
+    ontbreekt: true
+- id: dienst-is-geregistreerd-door
+  naam: Is geregistreerd door
+  soort: relatie
+  van: dienst
+  naar: organisatie
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: '1'
+  terugnaam: Heeft geregistreerd
+  archi: id-6767c090a8fa49589d791a9aeed62bae
+  definitie: De organisatie die de dienst registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*'
+  giv:
+    ontbreekt: true
+- id: koppeling-is-geregistreerd-door
+  naam: Is geregistreerd door
+  soort: relatie
+  van: koppeling
+  naar: organisatie
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: '1'
+  terugnaam: Heeft geregistreerd
+  archi: id-031d3b0d2cea4159b45735acdca7079f
+  definitie: De organisatie die de koppeling registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *geregistreerd door*'
+  giv:
+    ontbreekt: true
+- id: r3-eigenaar-koppeling
+  naam: Een koppeling heeft precies één eigenaar
+  soort: regel
+  nummer: R3
+  bij: koppeling
+  definitie: Een aanbieder, of een afnemer die de koppeling zelf realiseerde.
+  bron: besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))

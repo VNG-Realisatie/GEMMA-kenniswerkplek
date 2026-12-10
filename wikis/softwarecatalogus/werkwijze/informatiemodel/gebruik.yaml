@@ -215,3 +215,16 @@ begrippen:
     type: tekst
     kardinaliteit: '1'
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)'
+- id: gebruik-is-geregistreerd-door
+  naam: Is geregistreerd door
+  soort: relatie
+  van: gebruik
+  naar: organisatie
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: '1'
+  terugnaam: Heeft geregistreerd
+  archi: id-d694deb317a044ec98ac142839416afe
+  definitie: De organisatie die het gebruik registreerde; de afnemer zelf, of een aanbieder die het voorstelde ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren)).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *geregistreerd door*'
+  giv:
+    ontbreekt: true

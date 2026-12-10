@@ -4,19 +4,26 @@ Overdracht van 2026-12-10; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Gedaan op 2026-12-10, branch `GIV-gemeenten`
 
-- Blok 1 van het [plan GIV-Gemeenten](werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md): de regels voor het informatiemodel ([specificaties.md](werkwijze/regels/specificaties.md#informatiemodel)) maken van het model het GIV-Gemeenten, een zuiver conceptueel model (MIM niveau 2). De regel *Branches* in `../../AGENTS.md` staat een feature branch toe.
-- Blok 2: `tools/informatiemodel.py` met tests. Nieuw in de YAML (alle velden optioneel; de bestaande YAML is niet omgezet en rendert ongewijzigd):
-  - Specialisatie: `van` (objecttype), `keuze` (naam van de generalisatie), `indeling` (`disjunct` of `overlappend`), `volledig` (`true`); gelijk binnen één keuze.
-  - Relatie: `van`, `naar`, `kardinaliteit_van`, `kardinaliteit_naar` (alle vier of geen), `terugnaam`.
-  - `soort: regel`: `nummer` (bijvoorbeeld R1) en `bij` (objecttype); staat als sectie *Regels* bij het objecttype en als noot op de plaat.
-  - Op elk begrip en attribuut `giv` (`element`, `ontbreekt: true`, `afwijking`) en `vastlegging` (tekst); op een objecttype `archimate_type` en `gemma_type` samen.
-  - `pagina.yaml` heeft een sleutel `vastlegging` (titel, bijgewerkt, inleiding) voor de nieuwe pagina [Vastlegging](specificaties/informatiemodel%20en%20begrippen/vastlegging.md): afbeelding op het GIV, vastlegging per element, soorten uit de referentiearchitectuur; nog leeg tot de YAML `giv` en `vastlegging` krijgt.
-  - Platen: `platen/<sectie>.svg` per domein met structuur en `platen/overzicht.svg` zonder attributen, via Graphviz; ze verschijnen pas als de YAML structuur heeft.
-  - `dekking` controleert alleen nog of elk `archi`-id (element of relatie) in het jongste Archi-model bestaat; `skelet` en de view-vergelijking zijn vervallen.
+- Blok 1 en 2 van het [plan GIV-Gemeenten](werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md): de regels ([specificaties.md](werkwijze/regels/specificaties.md#informatiemodel)) en `tools/informatiemodel.py`.
+- Blok 3: het domein Organisatie is omgezet in `werkwijze/informatiemodel/organisatie.yaml`. Resultaat: [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md#organisatie), [Vastlegging](specificaties/informatiemodel%20en%20begrippen/vastlegging.md), de platen [Organisatie](specificaties/informatiemodel%20en%20begrippen/platen/organisatie.svg) en [overzicht](specificaties/informatiemodel%20en%20begrippen/platen/overzicht.svg).
+  - Soort organisatie (disjunct, volledig): Gemeente met CBS-nummer (1), Leverancier, Samenwerking met Samenwerkingtype (1), Community, Koepelorganisatie. Deelname (overlappend): Aanbieder met Registratiebeheerder en Ondersteunende link, en Afnemer. De waardenlijst Organisatietype en de pseudo-specialisatie Organisatierol zijn vervallen; hun waarden staan als vastlegging bij de specialisaties.
+  - Relaties met uiteinden en Archi-id: *is deelnemer van*, *is lid van*, *is eigenaar van* (Aanbieder → Software, Dienst, Koppeling; Afnemer → Koppeling), *registreert*, *behoort tot*, *biedt aan voor*, *is geregistreerd door*. Regels R1 en R2 bij Organisatie, R3 (één eigenaar per koppeling) bij Koppeling.
+  - Elk element heeft `giv`; vastlegging bij Organisatie (intern ID), Korte en Lange beschrijving en de specialisaties.
+  - Pagina heet GIV-Gemeenten; de inleiding volgt de nieuwe regels.
+  - Tool: een uiteinde uit een ander domein staat zonder attributen een rij lager; het overzicht toont alleen de samenhang tussen domeinen (van Organisatie alleen Aanbieder en Afnemer); Vastlegging noemt een relatie naar haar zin.
+
+## Ter beoordeling door de redacteur
+
+Plaat en pagina Organisatie, het overzicht, en deze keuzes van de AI:
+
+1. Een relatie staat in het domein van haar `van`. Daarom staan *is geregistreerd door* (Software, Dienst, Koppeling, Gebruik → Organisatie) en R3 nu in `aanbod.yaml` en `gebruik.yaml`; de platen Aanbod en Gebruik zijn tot blok 4 onvolledig.
+2. Kardinaliteiten die volgen uit de omzetting: Registratiebeheerder 1 (was 0..1, alleen bij een aanbieder); *is eigenaar van* Koppeling 0..1 vanaf Aanbieder en vanaf Afnemer, met R3; Aanbieder *is geregistreerd door* 0..1 (alleen door een derde); *is deelnemer van* en *is lid van* 0..* aan beide kanten; *biedt aan voor* `?..*` (open vraag bij Aanbod 2).
+3. Namen: Organisatienaam, Sectornaam, Linknaam, Link-URL; relaties als zin met terugnaam (Software *is van* Aanbieder).
+4. Archi: de waardenlijst Organisatietype (`id-c5af…`) en haar relaties *heeft waardenlijst* krijgen geen opvolger in de YAML; Aanbieder en Afnemer houden naast hun element-id de id van hun specialisatierelatie.
 
 ## Volgende klus op `GIV-gemeenten`
 
-Blok 3 van het plan: het domein Organisatie omzetten in de YAML (specialisaties met generalisatie, relaties met uiteinden, regels R1 en R2, `giv` en `vastlegging`) en de plaat op leesbaarheid beoordelen. Denkniveau hoog; de redacteur beoordeelt plaat en pagina. Open beslissingen uit blok 1: het tussenbegrip *Gemeentelijke organisatie*, en Referentieconcept verbreden of Architectuurconcept.
+Na het oordeel van de redacteur: eventuele correcties in blok 3, daarna blok 4: de overige domeinen omzetten (Aanbod, Gebruik, Account, Referentiearchitectuur), met de relaties die nog in de definities staan, zoals *sluit* (Aanbieder en Afnemer → Overeenkomst), Accountkoppeling en *registreert voor deelnemer*, en technische gegevens naar *Vastlegging*. Eisen en begrippen gebruiken nog *organisatietype* en *organisatierol*; dat is blok 5.
 
 ## Volgende klus op `development` (ongewijzigd)
 
@@ -25,10 +32,8 @@ Blok 3 van het plan: het domein Organisatie omzetten in de YAML (specialisaties 
 3. Organisatie 63 bijstellen met de functionele testbevindingen ([todo](todo.md#testbevindingen-verwerken)).
 4. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
-De Archi-todo (*Archi-model aanpassen*) vervalt met dit plan; ze wordt in blok 5 opgeschoond.
-
 ## Advies en startprompt
 
-Nieuwe Sessie voor blok 3, denkniveau hoog: Fable 5.2 of Opus 5.5.
+Correcties van de redacteur in blok 3: in dezelfde Sessie. Blok 4 in een nieuwe Sessie, denkniveau hoog: Fable 5.2 of Opus 5.5.
 
-> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en het plan werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md; voer blok 3 uit (domein Organisatie omzetten, plaat laten beoordelen). Commit met prefix update:.
+> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en het plan werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md; voer blok 4 uit (overige domeinen omzetten zoals Organisatie, een relatie in het domein van haar `van`), en laat de platen beoordelen. Commit met prefix update:.
