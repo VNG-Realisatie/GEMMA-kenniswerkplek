@@ -9,7 +9,7 @@ pve:
 - '25'
 - '26'
 - '27'
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-10
 ---
 
 # Beheren content en configuratie
@@ -95,6 +95,7 @@ Geen.
 - De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
 - Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
 - De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
+- Label, toelichting en aanvullende uitleg horen bij een attribuut of relatie uit het informatiemodel en zijn op elk formulier gelijk; het label is standaard de naam uit het informatiemodel, en de functioneel beheerder kan het per attribuut vervangen ([UX 88b](ux.md#88b-teksten); besluit van de redacteur, 2026-12-10).
 - De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
 
 **Conflicten**
@@ -103,7 +104,7 @@ Geen.
 
 **Open vragen**
 
-- **Welke teksten.** PvE 23 noemt "formulieren en andere functionaliteiten"; een besluitnemer gaf voorbeelden ([#29](../../bronduidingen/issues/29.md) r4, twijfel). Zijn ook labels te wijzigen, of alleen toelichtingen en foutmeldingen? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ### 24 Content publiceren
 

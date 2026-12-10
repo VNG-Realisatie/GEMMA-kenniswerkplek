@@ -12,7 +12,7 @@ pve:
 - '69'
 - '70'
 - '71'
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-10
 ---
 
 # Organisatie
@@ -88,7 +88,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - "De registratie ondersteunt dat later meerdere gebruikers aan dezelfde organisatie worden verbonden." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
 - "Een wijziging van aanspreekpunt vereist geen nieuwe organisatieregistratie." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
 - "Het formulier ondersteunt aanvullende vragen per organisatietype." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
-- De aanvullende vragen zijn: bij een gemeente het CBS-nummer (verplicht), bij een samenwerking het samenwerkingtype (verplicht) en de deelnemende gemeenten, en bij een community de leden (optioneel); bij een leverancier en een koepelorganisatie zijn er geen. Deelnemers en leden kiest de invuller uit de organisaties in de catalogus (*is deelnemer van*, *is lid van*, [informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie)).
+- De aanvullende vragen zijn: bij een gemeente het CBS-nummer (verplicht), bij een samenwerking het samenwerkingtype (verplicht) en de deelnemende gemeenten, en bij een community de leden (optioneel); bij een leverancier en een koepelorganisatie zijn er geen. Deelnemers en leden kiest de invuller uit de organisaties in de catalogus (*is deelnemer van*, *is lid van*, [informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie)); hoe, staat in [UX 88c](ux.md#88c-invoervelden-uit-het-informatiemodel).
 
 *Aanmelden*
 
@@ -98,14 +98,14 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - "Deze beperking geldt ook voor gemeenten en samenwerkingen die als aanbieder deelnemen." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - "Deze beperking wordt zowel in de interface als bij verwerking van de registratie gecontroleerd." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd))
 - Vóór het invullen controleert de aanmelder of de organisatie al bestaat; bestaat zij, dan wordt geen nieuwe registratie aangemaakt en wordt het verzoek verwezen naar het bestaande aanspreekpunt of de functioneel beheerder ([document §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
-- De aanmelder zoekt vóór het invullen op naam en website van de organisatie.
+- De aanmelder zoekt vóór het invullen op naam en website van de organisatie; het veld voor de naam is ook het zoekveld ([UX 88d](ux.md#88d-formulieren)).
 - Een registratie wordt pas bewaard als de aanmelder haar instuurt; een registratie die niet is ingestuurd, wordt niet bewaard.
 - Staat de registratie Ter beoordeling, dan kan de aanmelder haar alleen inzien; voor anderen is zij onzichtbaar.
 - Na het insturen bevestigt de aanmelder zijn e-mailadres via een bevestigingsmail; pas daarna gaat de aanmelding naar de functioneel beheerder. De bescherming tegen spam geldt zoals bij elk publiek formulier: zie [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
-- Boven het formulier staan de stappen: invullen en insturen, het e-mailadres bevestigen, de beoordeling door de functioneel beheerder, en na goedkeuring toegang *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
-- De verplichte velden zijn als verplicht gemarkeerd, en de aanmelder kan een toelichting meegeven, niet verplicht, die de functioneel beheerder bij de beoordeling ziet *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
+- Boven het formulier staan de stappen: invullen en insturen, het e-mailadres bevestigen, de beoordeling door de functioneel beheerder (in de interface: *Beoordeling door VNG*, [UX 88b](ux.md#88b-teksten)), en na goedkeuring toegang *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
+- De velden die niet verplicht zijn, hebben "(niet verplicht)" in het label ([UX 88d](ux.md#88d-formulieren)), en de aanmelder kan een toelichting meegeven, niet verplicht, die de functioneel beheerder bij de beoordeling ziet *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
 - Een ingediende aanmelding krijgt na de bevestiging van het e-mailadres de status Ter beoordeling ([document §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
-- Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen in [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie).
+- Bij elk organisatietype in het formulier staat een toelichting die naar de bestaande registraties verwijst ("Alle Nederlandse gemeenten zijn al opgenomen in de Softwarecatalogus"; eerst de lijst controleren) en het contactadres noemt ([#139](../../bronduidingen/issues/139.md) r11). De teksten volgen de definities van de organisatietypen in [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie). Waar deze toelichtingen staan en hoe lang ze zijn: [UX 88b](ux.md#88b-teksten); uitleg die voor alle typen geldt, staat in de intro.
 - De toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](../informatiemodel%20en%20begrippen/begrippen.md), Rechtsvorm). De rechtsvorm wordt niet geregistreerd.
 - Na indienen ziet de aanmelder dat de aanmelding is ontvangen en na bevestiging van zijn e-mailadres door een beheerder wordt beoordeeld; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../../bronduidingen/issues/139.md) r11).
 - Een samenwerking die niet in de catalogus staat, wordt verwezen naar de functioneel beheerder; zij kan zich niet via het formulier aanmelden.
@@ -401,3 +401,9 @@ Geen.
 **Open vragen**
 
 Geen.
+
+## Wijzigingen
+
+| Datum | Eis | Wijziging | Reden |
+|---|---|---|---|
+| 2026-12-10 | [63](#63-zelf-een-organisatie-aanmelden) | Niet de verplichte velden worden gemarkeerd, maar de velden die niet verplicht zijn ("(niet verplicht)"); in de stappen heet de beoordelaar *VNG*; vorm en plaats van teksten, het naamveld als zoekveld en de keuze van deelnemers en leden verwijzen naar [UX](ux.md). | [Testbevindingen Organisatie, testronde 1](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md); NL Design System; besluiten van de redacteur, 2026-12-10 |

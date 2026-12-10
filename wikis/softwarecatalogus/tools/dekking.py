@@ -37,9 +37,12 @@ STATUSSEN = {"baseline", "voorgesteld", "vastgesteld"}
 # Ground) bronduidingen.
 OVERGESLAGEN_ISSUES = set(range(49, 63))
 # Pagina's zonder proces, dus zonder swimlane (besluit van de redacteur, 2026-12-03).
-ZONDER_SWIMLANE = {"niet-functioneel"}
+ZONDER_SWIMLANE = {"niet-functioneel", "ux"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen.
+# PvE-eisen met een uitwerking in eigen eisen <nr><letter> op een eigen pagina (besluit van de redacteur, 2026-12-10:
+# UX, 88a–88h).
+UITGEWERKT = {"88"}
 GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting", "procesoverzicht"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 KOP_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -180,15 +183,18 @@ def controleer_issues(wiki: Path, datum: str, res: Resultaat) -> dict[int, dict]
 
 
 def controleer_bronnen(wiki: Path, res: Resultaat) -> None:
-    """Controle 2: een bronduiding per document en per model in `bronnen/`, behalve bij een opgevolgde versie: een map
+    """Controle 2: een bronduiding per document, model en richtlijn in `bronnen/` en per testronde in `testbevindingen/`, behalve bij een opgevolgde versie: een map
     die een nieuwere versie in het veld `vorige` van haar manifest noemt (de bronduiding ging over naar de nieuwe map)."""
-    for soort in ("documenten", "modellen"):
-        mappen = [m for m in sorted((wiki / "bronnen" / soort).iterdir()) if m.is_dir()]
+    for plek, soort in (("bronnen/documenten", "documenten"), ("bronnen/modellen", "modellen"),
+                        ("bronnen/richtlijnen", "richtlijnen"), ("testbevindingen", "testbevindingen")):
+        if not (wiki / plek).is_dir():
+            continue
+        mappen = [m for m in sorted((wiki / plek).iterdir()) if m.is_dir()]
         opgevolgd = {json.loads((m / "manifest.json").read_text(encoding="utf-8")).get("vorige")
                      for m in mappen if (m / "manifest.json").is_file()}
         for map_ in mappen:
             if map_.name not in opgevolgd and not (wiki / "bronduidingen" / soort / f"{map_.name}.md").is_file():
-                res.fout(f"bronnen/{soort}/{map_.name}: geen bronduiding in bronduidingen/{soort}/")
+                res.fout(f"{plek}/{map_.name}: geen bronduiding in bronduidingen/{soort}/")
     # Het GEMMA-model en het GIV staan in de gedeelde bronnen; hun bronduiding hoort bij `bronnen:` en heeft geen map.
     if not (wiki / "bronduidingen/documenten/pve-bijlage-1-2.md").is_file():
         res.fout("bronduidingen/documenten/pve-bijlage-1-2.md ontbreekt (bronduiding van het PvE)")
@@ -306,6 +312,9 @@ def controleer_pve_dekking(wiki: Path, datum: str, in_spec: set[str], res: Resul
         if id_ not in in_spec and pve_nummer(id_) not in OVERGESLAGEN_SPEC:
             res.fout(f"PvE {id_} staat in geen specificatie en is niet overgeslagen")
     for id_ in sorted(in_spec - set(ids)):
+        basis = re.fullmatch(r"(\d+)[a-z]", id_)
+        if basis and basis.group(1) in UITGEWERKT and basis.group(1) in ids:
+            continue
         res.fout(f"eis {id_} in een specificatie komt niet voor in het PvE")
     for id_ in sorted(set(ids) & in_spec & {str(n) for n in OVERGESLAGEN_SPEC}):
         res.melding(f"PvE {id_} is overgeslagen volgens het plan, maar heeft toch een specificatie")

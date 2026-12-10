@@ -29,7 +29,21 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 ### Beginschermen en teksten
 
 - [ ] **Beginschermen per rol.** Voorlopig is er één dashboard voor iedereen. Komen er beginschermen per rol, en welke blokken zijn er? Voorstel: de functioneel beheerder stelt per rol een beginscherm samen uit een tekst en blokken uit een vaste set (werkvoorraad, nieuw opgevoerde applicaties, aflopende overeenkomsten, aanmeldingen). PvE 26 (Wens).
-- [ ] **Welke teksten zijn te wijzigen?** Ook labels, of alleen toelichtingen en foutmeldingen? Voorstel: elk label, elke toelichting en elke foutmelding, zonder nieuwe release. PvE 23.
+
+### Gebruikersvriendelijkheid (UX)
+
+- [ ] **Wanneer een wizard.** Welke formulieren worden een wizard (een formulier in stappen), en vanaf welk criterium: een keuze die bepaalt wat er verder gevraagd wordt, meer objecten in één handeling, of een aantal velden? Kandidaten: organisatie aanmelden (PvE 63), applicatie registreren (PvE 2), applicaties toevoegen aan het applicatieoverzicht (PvE 35). NL DS vraagt eerst gebruikersonderzoek. [UX 88e](specificaties/eisen/ux.md#88e-patronen).
+- [ ] **Beginwaarden van het samenwerkingtype.** De testbevinding ORG-B016 stelt een lijst voor: ICT (Shared Service Center), omgevingsdienst, ambtelijke fusie, sociaal domein, belastingsamenwerking, gemeenschappelijke regeling (meerdere domeinen), uitvoeringsorganisatie, archiefdienst, bedrijfsvoeringsorganisatie, centrumgemeenteregeling, DVO, gemeentelijke herindeling (gepland). Het informatiemodel heeft nu belastingsamenwerking, ICT-samenwerking en omgevingsdienst als beginlijst. Overnemen? [Informatiemodel](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md#waardenlijsten-in-organisatie); [testbevindingen](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md).
+
+## Testbevindingen verwerken
+
+Bevindingen uit [testronde 1 van Organisatie](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) die een criterium van [Organisatie 63](specificaties/eisen/organisatie.md#63-zelf-een-organisatie-aanmelden) raken en niet bij UX horen; voor een volgende ronde over Organisatie.
+
+- [ ] **Deelname op het publieke formulier** (ORG-B001, B014). Verbergt het publieke formulier de keuze van de organisatierol (altijd aanbieder, zoals 63-A35), en kan een leverancier of community ook afnemer zijn?
+- [ ] **Leden van een community** (ORG-B017 tegen 63-A33). Minstens één lid, of optioneel?
+- [ ] **Status Concept** (ORG-B005). Het criterium bij 63-A4 noemt Concept nog, terwijl de registratiestatus geen Concept kent.
+- [ ] **Inzage via een gedeelde link** (ORG-B010 tegen 63-A14). Mag de link naar een aanmelding Ter beoordeling werken voor wie haar krijgt?
+- [ ] **Te verduidelijken criteria** (63-A27, A28, A29, A37, A38, A47). De testers vragen wat de deelnamekeuze is, hoe een intern ID en het scheiden van organisatie- en persoonsgegevens te testen zijn, welke beperking bedoeld is, en wat de verwijzing naar 64 betekent.
 
 ## Vragen aan ArchiXL
 

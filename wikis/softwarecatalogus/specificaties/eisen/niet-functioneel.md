@@ -19,7 +19,7 @@ pve:
 - '101'
 - '102'
 - '103'
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-10
 ---
 
 # Niet-functionele eisen
@@ -83,7 +83,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 88 | "De gebruikersinterface moet intuïtief en eenvoudig te gebruiken zijn, zodat gebruikers zonder uitgebreide training of technische kennis zelfstandig kunnen navigeren en taken uitvoeren. Het ontwerp moet consistent zijn met gangbare UX-principes, met duidelijke visuele feedback en logische workflows, en mag geen onnodige complexiteit bevatten. Voorkomen gebruikersfouten - De Softwarecatalogus valideert de invoer van metadata - Bij fouten worden aanwijzingen gegeven hoe de fout hersteld kan worden" Rol en organisatie: geen. |
-| Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training; dat wordt aangetoond met een gebruikerstest per groep op de acceptatieomgeving. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. |
+| Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training; dat wordt aangetoond met een gebruikerstest per groep op de acceptatieomgeving. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. Wat dat betekent voor teksten, invoervelden, formulieren, patronen en vormgeving, staat in [UX](ux.md) (88a–88h). |
 | Informatiemodel | De verplichte gegevens, formaten en waardenlijsten van [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md) bepalen de controle van invoer. |
 | Type | Niet-functioneel — bruikbaarheid |
 | Prioriteit | Eis |
@@ -97,13 +97,14 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
 - De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](#102-informeren-bij-een-fout).
+- De uitwerking van de gangbare UX-principes, als toetsbare eisen voor elk scherm, staat in [UX 88a–88h](ux.md) (besluit van de redacteur, 2026-12-10).
 
 ### 89 Digitale toegankelijkheid
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 89 | "De softwarecatalogus voldoet aan de eisen van digitoegankelijk (https://www.digitoegankelijk.nl/)" Rol en organisatie: geen; reden: wettelijke eis. |
-| Omschrijving | De catalogus is digitaal toegankelijk volgens de wet, minstens met status B van Digitoegankelijk. De leverancier toont aan dat pagina's technisch foutloos zijn in de checkers Axe en WAVE; de inhoudelijke toets doet VNG. |
+| Omschrijving | De catalogus is digitaal toegankelijk volgens de wet, minstens met status B van Digitoegankelijk, en voldoet aan WCAG 2.2 niveau AA. De leverancier toont aan dat pagina's technisch foutloos zijn in de checkers Axe en WAVE; de inhoudelijke toets doet VNG. |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — bruikbaarheid (toegankelijkheid), wettelijke eis |
 | Prioriteit | Eis |
@@ -113,7 +114,8 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 
 **Acceptatiecriteria**
 
-- De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+- De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de wettelijke norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+- De catalogus voldoet aan WCAG 2.2 niveau AA; dat omvat WCAG 2.1 en voegt onder meer 2.5.8 (doelgrootte), 3.3.7 (geen dubbele invoer) en 3.3.8 (toegankelijk inloggen) toe (besluit van de redacteur, 2026-12-10). De WCAG-criteria in [UX](ux.md) gelden via deze eis.
 - Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../../bronduidingen/issues/100.md) r5), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../../bronduidingen/issues/100.md) r3).
 - De huisstijl wordt toegepast met kleuren die voldoen aan het contrastcriterium van WCAG: "er zijn meer opties qua kleuren mogelijk waardoor de contrastratio verbeterd" ([#100](../../bronduidingen/issues/100.md) r3).
 - Gepubliceerde content: zie [Beheren content en configuratie 24](beheren-content-en-configuratie.md#24-content-publiceren); bediening van views met het toetsenbord: zie [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view).
@@ -374,7 +376,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Kenmerk | Waarde |
 |---|---|
 | PvE 102 | "Als gebruiker wil ik op een juiste manier geïnformeerd worden door het systeem wanneer er een fout optreedt en wat de oorzaak hier van is, zodat ik op basis van deze informatie de juiste actie kan inzetten." Rol en organisatie: geen. |
-| Omschrijving | Bij een fout ziet de gebruiker in het scherm wat er misging en wat hij kan doen, bij het veld als de fout in een veld zit; zijn invoer blijft bewaard. Duurt een handeling lang, zoals het opbouwen van een view, dan ziet hij dat het systeem bezig is. De tekst van een foutmelding beheert de functioneel beheerder ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). |
+| Omschrijving | Bij een fout ziet de gebruiker in het scherm wat er misging en wat hij kan doen (tekst: [UX 88b](ux.md#88b-teksten); plaats en werking: [UX 88d](ux.md#88d-formulieren)), bij het veld als de fout in een veld zit; zijn invoer blijft bewaard. Duurt een handeling lang, zoals het opbouwen van een view, dan ziet hij dat het systeem bezig is. De tekst van een foutmelding beheert de functioneel beheerder ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — bruikbaarheid (meldingen) |
 | Prioriteit | Eis |
@@ -388,7 +390,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - Het gaat om meldingen in het scherm, niet om de logging van het systeem: "dit gaat meer over de voorkant van de softwarecatalogus" ([#87](../../bronduidingen/issues/87.md) r3). Wat het systeem vastlegt, staat in [90](#90-logging-van-activiteiten).
 - Een handeling die lang duurt, laat zien dat het systeem bezig is: "een timer voor het opbouwen van een view als deze erg lang duurt of iets dat laat zien dat het systeem bezig is" ([#87](../../bronduidingen/issues/87.md) r3).
 - Een melding zegt in gewone taal wat er misging en wat de gebruiker kan doen; een technische foutcode is nooit de enige uitleg.
-- Een fout in een veld staat bij dat veld.
+- Een fout in een veld staat bij dat veld; de tekst, de plaats en de samenvatting boven het formulier staan in [UX 88b](ux.md#88b-teksten) en [88d](ux.md#88d-formulieren).
 - Na een fout blijft de invoer van de gebruiker bewaard.
 
 ## Werkwijze
