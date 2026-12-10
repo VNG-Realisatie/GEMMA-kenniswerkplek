@@ -40,9 +40,6 @@ OVERGESLAGEN_ISSUES = set(range(49, 63))
 ZONDER_SWIMLANE = {"niet-functioneel", "ux"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen.
-# PvE-eisen met een uitwerking in eigen eisen <nr><letter> op een eigen pagina (besluit van de redacteur, 2026-12-10:
-# UX, 88a–88h).
-UITGEWERKT = {"88"}
 GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting", "procesoverzicht"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 KOP_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -312,9 +309,6 @@ def controleer_pve_dekking(wiki: Path, datum: str, in_spec: set[str], res: Resul
         if id_ not in in_spec and pve_nummer(id_) not in OVERGESLAGEN_SPEC:
             res.fout(f"PvE {id_} staat in geen specificatie en is niet overgeslagen")
     for id_ in sorted(in_spec - set(ids)):
-        basis = re.fullmatch(r"(\d+)[a-z]", id_)
-        if basis and basis.group(1) in UITGEWERKT and basis.group(1) in ids:
-            continue
         res.fout(f"eis {id_} in een specificatie komt niet voor in het PvE")
     for id_ in sorted(set(ids) & in_spec & {str(n) for n in OVERGESLAGEN_SPEC}):
         res.melding(f"PvE {id_} is overgeslagen volgens het plan, maar heeft toch een specificatie")

@@ -3,20 +3,13 @@ id: ux
 type: specificaties
 functiegebied: Gebruikersvriendelijkheid (UX)
 pve:
-- 88a
-- 88b
-- 88c
-- 88d
-- 88e
-- 88f
-- 88g
-- 88h
+- '88'
 bijgewerkt: 2026-12-10
 ---
 
 # Gebruikersvriendelijkheid (UX)
 
-Uitwerking van [Niet-functioneel 88](niet-functioneel.md#88-intuïtief-en-eenvoudig-te-gebruiken) (*Intuïtief en eenvoudig te gebruiken*): wat "gangbare UX-principes" betekent voor de gebruikersinterface van de catalogus, als toetsbare eisen. De eisen 88a–88h gelden voor elk scherm, elk formulier en elke tekst; de eisen per functiegebied verwijzen ernaar. Toegankelijkheid volgt [89](niet-functioneel.md#89-digitale-toegankelijkheid); elk WCAG-criterium op deze pagina geldt via 89. Meldingen bij een fout volgen ook [102](niet-functioneel.md#102-informeren-bij-een-fout); wie de teksten beheert, staat in [Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen). De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md), de gegevens in [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md). Er is geen swimlane: deze eisen beschrijven geen proces.
+Specificatie van PvE 88 (*Intuïtief en eenvoudig te gebruiken*), een niet-functionele eis uit [Niet-functionele eisen](niet-functioneel.md): wat "gangbare UX-principes" betekent voor de gebruikersinterface van de catalogus, als toetsbare criteria in de onderdelen 88a–88h. Zij gelden voor elk scherm, elk formulier en elke tekst; de eisen per functiegebied verwijzen ernaar. Toegankelijkheid volgt [89](niet-functioneel.md#89-digitale-toegankelijkheid); elk WCAG-criterium op deze pagina geldt via 89. Meldingen bij een fout volgen ook [102](niet-functioneel.md#102-informeren-bij-een-fout); wie de teksten beheert, staat in [Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen). De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md), de gegevens in [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md). Er is geen swimlane: deze eisen beschrijven geen proces.
 
 ## Bronnen
 
@@ -28,59 +21,55 @@ De aanleiding is de eerste [acceptatietest van Organisatie](../../bronduidingen/
 
 | ID | Titel | Functionaliteit | Prioriteit | Herkomst | Status |
 |---|---|---|---|---|---|
-| [88a](#88a-toetsing-en-nl-design-system) | Toetsing en NL Design System | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88b](#88b-teksten) | Teksten | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88c](#88c-invoervelden-uit-het-informatiemodel) | Invoervelden uit het informatiemodel | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88d](#88d-formulieren) | Formulieren | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88e](#88e-patronen) | Patronen | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88f](#88f-vormgeving-en-schermen) | Vormgeving en schermen | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88g](#88g-componenten-en-bediening) | Componenten en bediening | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
-| [88h](#88h-plaat-als-menu) | Plaat als menu | Gebruikersvriendelijk | Wens | aanvullend | voorgesteld |
+| [88](#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
+
+Onderdelen van 88:
+
+| Onderdeel | Titel |
+|---|---|
+| [88a](#88a-toetsing-en-nl-design-system) | Toetsing en NL Design System |
+| [88b](#88b-teksten) | Teksten |
+| [88c](#88c-invoervelden-uit-het-informatiemodel) | Invoervelden uit het informatiemodel |
+| [88d](#88d-formulieren) | Formulieren |
+| [88e](#88e-patronen) | Patronen |
+| [88f](#88f-vormgeving-en-schermen) | Vormgeving en schermen |
+| [88g](#88g-componenten-en-bediening) | Componenten en bediening |
+| [88h](#88h-plaat-als-menu) | Plaat als menu |
 
 ## Gebruikersvriendelijk
 
-### 88a Toetsing en NL Design System
+### 88 Intuïtief en eenvoudig te gebruiken
 
 | Kenmerk | Waarde |
 |---|---|
-| PvE 88 | "De gebruikersinterface moet intuïtief en eenvoudig te gebruiken zijn, zodat gebruikers zonder uitgebreide training of technische kennis zelfstandig kunnen navigeren en taken uitvoeren. Het ontwerp moet consistent zijn met gangbare UX-principes, met duidelijke visuele feedback en logische workflows, en mag geen onnodige complexiteit bevatten." Rol en organisatie: geen. |
-| Omschrijving | De gebruikersinterface volgt het NL Design System. Bij elke oplevering toetst een UX-deskundige van VNG de schermen aan de richtlijnen van NL DS en aan de criteria op deze pagina; een afwijking kan alleen met een besluit. De gebruikerstest van 88 blijft de toets van het geheel. |
-| Informatiemodel | Geen objecten. |
-| Type | Niet-functioneel — bruikbaarheid |
+| PvE 88 | "De gebruikersinterface moet intuïtief en eenvoudig te gebruiken zijn, zodat gebruikers zonder uitgebreide training of technische kennis zelfstandig kunnen navigeren en taken uitvoeren. Het ontwerp moet consistent zijn met gangbare UX-principes, met duidelijke visuele feedback en logische workflows, en mag geen onnodige complexiteit bevatten. Voorkomen gebruikersfouten - De Softwarecatalogus valideert de invoer van metadata - Bij fouten worden aanwijzingen gegeven hoe de fout hersteld kan worden" Rol en organisatie: geen. |
+| Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training; dat wordt aangetoond met een gebruikerstest per groep op de acceptatieomgeving. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. Wat dat betekent voor teksten, invoervelden, formulieren, patronen, vormgeving en componenten, staat in de onderdelen 88a–88h; die gelden voor elk scherm, elk formulier en elke tekst. Onderdeel 88h is een wens. |
+| Informatiemodel | De verplichte gegevens, formaten en waardenlijsten van [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md) bepalen de controle van invoer; type en kardinaliteit van elk attribuut en elke relatie bepalen het invoerveld ([88c](#88c-invoervelden-uit-het-informatiemodel)). |
+| Type | Niet-functioneel — bruikbaarheid; 88h functioneel — navigatie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) |
+| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md); [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md); [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md); [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md); [PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md); [PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md); [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) |
 
 **Acceptatiecriteria**
+
+- Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
+- De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](niet-functioneel.md#102-informeren-bij-een-fout).
+
+#### 88a Toetsing en NL Design System
+
+De gebruikersinterface volgt het NL Design System. Bij elke oplevering toetst een UX-deskundige van VNG de schermen aan de richtlijnen van NL DS en aan de criteria op deze pagina; een afwijking kan alleen met een besluit. De gebruikerstest van 88 blijft de toets van het geheel.
 
 - Het ontwerp is consistent met gangbare UX-principes ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)); gangbaar betekent hier: de richtlijnen voor formulieren van NL DS, in de stand van de [momentopname](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), en de criteria 88b–88h.
 - Bij elke oplevering toetst een UX-deskundige van VNG de nieuwe en gewijzigde schermen aan die richtlijnen en criteria; het resultaat staat per criterium in het testrapport van [103](niet-functioneel.md#103-eerst-volledig-testen).
 - Een afwijking van een richtlijn van NL DS kan alleen met een besluit van VNG, dat bij het criterium wordt vastgelegd.
-- De gebruikerstest van [88](niet-functioneel.md#88-intuïtief-en-eenvoudig-te-gebruiken) blijft de toets of gebruikers zonder training hun taken uitvoeren.
+- De gebruikerstest van [88](#88-intuïtief-en-eenvoudig-te-gebruiken) blijft de toets of gebruikers zonder training hun taken uitvoeren.
 
-**Conflicten**
+#### 88b Teksten
 
-Geen.
-
-**Open vragen**
-
-Geen.
-
-### 88b Teksten
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | Zie [88a](#88a-toetsing-en-nl-design-system). |
-| Omschrijving | Elke tekst in de interface is begrijpelijk, beknopt, taakgericht en consistent, in gewone taal, en spreekt de gebruiker aan met *je*. Een gegeven heeft overal dezelfde teksten: label, toelichting en aanvullende uitleg horen bij het attribuut uit het informatiemodel, niet bij het formulier. Per soort tekst (label, toelichting, aanvullende uitleg, intro, foutmelding, knop) staat vast wat erin hoort en waar het staat. |
-| Informatiemodel | Elk attribuut en elke relatie van [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md): de naam is het standaardlabel, de definitie de basis van de aanvullende uitleg. |
-| Type | Niet-functioneel — bruikbaarheid (teksten) |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B004, B007, B009, B011, B013, B019, B020; [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md); [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md) |
-
-**Acceptatiecriteria**
+Elke tekst in de interface is begrijpelijk, beknopt, taakgericht en consistent, in gewone taal, en spreekt de gebruiker aan met *je*. Een gegeven heeft overal dezelfde teksten: label, toelichting en aanvullende uitleg horen bij het attribuut uit het informatiemodel, niet bij het formulier. Per soort tekst (label, toelichting, aanvullende uitleg, intro, foutmelding, knop) staat vast wat erin hoort en waar het staat.
 
 *Voor alle teksten*
 
@@ -106,28 +95,9 @@ Geen.
 - **Foutmelding**: noemt het veld of de handeling, zegt in begrijpelijke taal wat er fout is en, waar het kan, hoe de gebruiker het herstelt, zoals "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl." Nooit een algemene melding zoals "Ongeldige invoer" of "Dit veld is verplicht" zonder uitleg; eindigt met een punt ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), foutmeldingen). Waar zij staat en hoe zij werkt: [88d](#88d-formulieren).
 - **Knop**: een concreet werkwoord dat het resultaat zegt, zoals "Organisatie opslaan" of "Aanmelding versturen", niet "OK" of "Verder" ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), button).
 
-**Conflicten**
+#### 88c Invoervelden uit het informatiemodel
 
-- **Aanvullende uitleg achter een knop.** NL DS raadt tooltips af, omdat ze een extra klik vragen en niet door iedereen worden begrepen; veel tekst hoort boven het formulier ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), descriptions, lengte). De testbevinding ORG-B020 vraagt de uitleg juist achter een icoon. Besluit: aanvullende uitleg mag achter een knop, noodzakelijke informatie nooit (besluit van de redacteur, 2026-12-10).
-
-**Open vragen**
-
-Geen.
-
-### 88c Invoervelden uit het informatiemodel
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | "Voorkomen gebruikersfouten - De Softwarecatalogus valideert de invoer van metadata - Bij fouten worden aanwijzingen gegeven hoe de fout hersteld kan worden" (uit PvE 88; zie [88a](#88a-toetsing-en-nl-design-system)). |
-| Omschrijving | Het soort invoerveld volgt uit het type en de kardinaliteit van het attribuut of de relatie in het informatiemodel, met vaste drempels voor het kiezen uit een lijst. Een veld dwingt geen invoerpatroon af, maar zet gangbare invoer om; een URL zonder `https://` wordt aangevuld. Een paar attributen en relaties hebben een eigen invoer, vooral het kiezen uit grote verzamelingen zoals referentiecomponenten en standaarden. |
-| Informatiemodel | Alle attributen en relaties van [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md), met hun type (tekst, URL, e-mailadres, telefoonnummer, datum, ja/nee, bedrag, document, waardenlijst) en kardinaliteit (`1`, `0..1`, `1..*`, `0..*`). De uitzonderingen noemen het attribuut of de relatie. |
-| Type | Niet-functioneel — bruikbaarheid (invoer) |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B002, B003, B008, B016; [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md); [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md); [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md) |
-
-**Acceptatiecriteria**
+Het soort invoerveld volgt uit het type en de kardinaliteit van het attribuut of de relatie in het informatiemodel, met vaste drempels voor het kiezen uit een lijst. Een veld dwingt geen invoerpatroon af, maar zet gangbare invoer om; een URL zonder `https://` wordt aangevuld. Een paar attributen en relaties hebben een eigen invoer, vooral het kiezen uit grote verzamelingen zoals referentiecomponenten en standaarden.
 
 *Per type*
 
@@ -157,28 +127,9 @@ Geen.
 | [Compliancy](../informatiemodel%20en%20begrippen/informatiemodel.md#relaties-in-aanbod), [Implementeert (standaardversie)](../informatiemodel%20en%20begrippen/informatiemodel.md#relaties-in-aanbod) | Een zoekbare keuzelijst van standaarden die zoekt op naam, met per standaard de versies; de gebruiker kiest een versie. |
 | [Is deelnemer van, is lid van](../informatiemodel%20en%20begrippen/informatiemodel.md#relaties-in-organisatie) | Een zoekbare keuzelijst van de organisaties in de catalogus, met het organisatietype bij elke optie; bij de deelnemers van een samenwerking alleen gemeenten ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B008). |
 
-**Conflicten**
+#### 88d Formulieren
 
-Geen.
-
-**Open vragen**
-
-Geen.
-
-### 88d Formulieren
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | Zie [88a](#88a-toetsing-en-nl-design-system) en [88c](#88c-invoervelden-uit-het-informatiemodel). |
-| Omschrijving | Een formulier heeft één kolom, met het label boven het veld en de toelichting ertussen. De velden die niet verplicht zijn, staan als "(niet verplicht)" gemarkeerd; een asterisk wordt niet gebruikt. Een fout staat bij het veld en in een samenvatting boven het formulier; de invoer blijft bewaard. Een gegeven wordt in een traject maar één keer gevraagd. |
-| Informatiemodel | De kardinaliteit in [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md) bepaalt wat verplicht is. |
-| Type | Niet-functioneel — bruikbaarheid (formulieren) |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md); [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B018, 63-A18; [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md); [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md) |
-
-**Acceptatiecriteria**
+Een formulier heeft één kolom, met het label boven het veld en de toelichting ertussen. De velden die niet verplicht zijn, staan als "(niet verplicht)" gemarkeerd; een asterisk wordt niet gebruikt. Een fout staat bij het veld en in een samenvatting boven het formulier; de invoer blijft bewaard. Een gegeven wordt in een traject maar één keer gevraagd.
 
 *Opbouw*
 
@@ -195,7 +146,7 @@ Geen.
 
 *Fouten*
 
-- De catalogus controleert de invoer tegen het informatiemodel ([88](niet-functioneel.md#88-intuïtief-en-eenvoudig-te-gebruiken)); de tekst van de melding volgt [88b](#88b-teksten).
+- De catalogus controleert de invoer tegen het informatiemodel (de criteria van 88 hierboven); de tekst van de melding volgt [88b](#88b-teksten).
 - Een foutmelding staat bij het veld, tussen label en veld, en is aan het veld gekoppeld met `aria-describedby` ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), foutmeldingen).
 - Een fout is altijd in tekst te zien, niet alleen aan een kleur of een icoon ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), foutmeldingen).
 - Na het versturen met fouten staat boven het formulier een samenvatting met elke fout als link naar het veld; de focus gaat naar de samenvatting; de tekst is dezelfde als bij het veld ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), foutmeldingen; [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), error summary).
@@ -207,28 +158,9 @@ Geen.
 - Op het aanmeldformulier is er één veld voor de naam van de organisatie, dat tijdens het typen de bestaande organisaties met een gelijkende naam of website toont; er is geen apart zoekveld ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B018; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)).
 - Velden die de browser kan invullen, hebben het passende `autocomplete`-attribuut ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), autocomplete).
 
-**Conflicten**
+#### 88e Patronen
 
-Geen.
-
-**Open vragen**
-
-Geen.
-
-### 88e Patronen
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | Zie [88a](#88a-toetsing-en-nl-design-system): "logische workflows". |
-| Omschrijving | Vier patronen bepalen de opbouw van de schermen: een wizard (een formulier in stappen), een enkel formulier, master-detail (lijst en detail naast elkaar) en een tabel. Per patroon staat vast wanneer het wordt gebruikt en hoe het werkt; welke formulieren een wizard worden, is nog een vraag aan de product owner. |
-| Informatiemodel | Geen objecten. |
-| Type | Niet-functioneel — bruikbaarheid (interactiepatronen) |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B009, B019, 63-A18, A43; [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md); [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md); [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) |
-
-**Acceptatiecriteria**
+Vier patronen bepalen de opbouw van de schermen: een wizard (een formulier in stappen), een enkel formulier, master-detail (lijst en detail naast elkaar) en een tabel. Per patroon staat vast wanneer het wordt gebruikt en hoe het werkt; welke formulieren een wizard worden, is nog een vraag aan de product owner.
 
 *Wanneer welk patroon*
 
@@ -254,28 +186,9 @@ Geen.
 
 - Master-detail volgt de gangbare praktijk: een lijst en een detail van het gekozen object; op een breed scherm naast elkaar, op een smal scherm na elkaar ([Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md)). Deze pagina schrijft geen verdere details voor (besluit van de redacteur, 2026-12-10).
 
-**Conflicten**
+#### 88f Vormgeving en schermen
 
-Geen.
-
-**Open vragen**
-
-- **Wanneer een wizard.** Welke formulieren worden een wizard, en vanaf welk criterium: een keuze die bepaalt wat er verder gevraagd wordt, meer objecten in één handeling, of een aantal velden? NL DS vraagt eerst gebruikersonderzoek ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), meerdere stappen). *Vraag aan de product owner* ([todo](../../todo.md)).
-
-### 88f Vormgeving en schermen
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | Zie [88a](#88a-toetsing-en-nl-design-system): "duidelijke visuele feedback". |
-| Omschrijving | De catalogus is zakelijk vormgegeven in de huisstijl van VNG, via de design tokens van NL DS, in een lichte en een donkere weergave die de systeeminstelling volgen. Formulieren en tekst staan in een leesbreedte, tabellen en views in de volle breedte. Zij is ontworpen voor de desktop; op een smal scherm, zoals een telefoon, blijft alles bruikbaar zonder horizontaal te scrollen, zoals WCAG eist. |
-| Informatiemodel | Geen objecten. |
-| Type | Niet-functioneel — bruikbaarheid (vormgeving) |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md); [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) |
-
-**Acceptatiecriteria**
+De catalogus is zakelijk vormgegeven in de huisstijl van VNG, via de design tokens van NL DS, in een lichte en een donkere weergave die de systeeminstelling volgen. Formulieren en tekst staan in een leesbreedte, tabellen en views in de volle breedte. Zij is ontworpen voor de desktop; op een smal scherm, zoals een telefoon, blijft alles bruikbaar zonder horizontaal te scrollen, zoals WCAG eist.
 
 *Huisstijl*
 
@@ -300,64 +213,26 @@ Geen.
 - Op een venster van 320 pixels breed is alle inhoud te lezen en te gebruiken zonder horizontaal te scrollen; uitgezonderd is inhoud die een tweedimensionale opbouw nodig heeft, zoals een tabel, een view of de plaat (WCAG 2.2 1.4.10 via [89](niet-functioneel.md#89-digitale-toegankelijkheid)). Verder is er geen ontwerp speciaal voor mobiel.
 - Het aanklikbare deel van een knop, keuzerondje, vinkje of icoon is minstens 44 bij 44 pixels ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), invoerveld goed aanklikbaar).
 
-**Conflicten**
+#### 88g Componenten en bediening
 
-Geen.
-
-**Open vragen**
-
-Geen.
-
-### 88g Componenten en bediening
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | Zie [88a](#88a-toetsing-en-nl-design-system). |
-| Omschrijving | De catalogus bouwt met de componenten van NL DS die bruikbaar zijn (status Candidate, Community of Hall of Fame). Waar NL DS nog geen bruikbaar component heeft, zoals de zoekbare keuzelijst, de aanvullende uitleg en de boom, volgt het component het patroon van de W3C APG. Elk component is volledig met het toetsenbord te bedienen. |
-| Informatiemodel | Geen objecten. |
-| Type | Niet-functioneel — bruikbaarheid (componenten), toegankelijkheid |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md); [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md) |
-
-**Acceptatiecriteria**
+De catalogus bouwt met de componenten van NL DS die bruikbaar zijn (status Candidate, Community of Hall of Fame). Waar NL DS nog geen bruikbaar component heeft, zoals de zoekbare keuzelijst, de aanvullende uitleg en de boom, volgt het component het patroon van de W3C APG. Elk component is volledig met het toetsenbord te bedienen.
 
 - Heeft NL DS een component met status Candidate, Community of Hall of Fame, dan gebruikt de catalogus dat, zoals Text Input, Select, Checkbox Group, Form Field Description, Form Field Error Message, Button, Data Summary en Table ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), componenten).
 - Heeft NL DS geen bruikbaar component, dan volgt het component het patroon van de APG ([W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md)). Nu zijn dat: de zoekbare keuzelijst (APG *Combobox*; NL DS *Select Combobox* is Help Wanted), de aanvullende uitleg (APG *Disclosure*; NL DS *Toggletip* is Help Wanted) en de boom (APG *Tree View*; niet in NL DS).
 - Elk van die componenten is volledig met het toetsenbord te bedienen en wordt door een schermlezer voorgelezen zoals de APG beschrijft.
 - Krijgt NL DS zo'n component met status Candidate, dan stapt de catalogus erop over bij de eerstvolgende wijziging van dat scherm *(afgeleid: 88a, NL DS als basis)*.
 
-**Conflicten**
+#### 88h Plaat als menu
 
-Geen.
-
-**Open vragen**
-
-Geen.
-
-### 88h Plaat als menu
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | Zie [88a](#88a-toetsing-en-nl-design-system). |
-| Omschrijving | Op de startpagina staat een klikbare plaat van de GEMMA-applicatiearchitectuur als ingang: wie op een referentiecomponent klikt, ziet de applicaties die ervoor geschikt zijn. Ook referentiecomponenten kiezen op de plaat, in een formulier, is een wens. |
-| Informatiemodel | Referentiecomponent, Geschikt voor ([Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#referentiearchitectuur); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)). |
-| Type | Functioneel — navigatie |
-| Prioriteit | Wens |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
-
-**Acceptatiecriteria**
+Op de startpagina staat een klikbare plaat van de GEMMA-applicatiearchitectuur als ingang: wie op een referentiecomponent klikt, ziet de applicaties die ervoor geschikt zijn. Ook referentiecomponenten kiezen op de plaat, in een formulier, hoort erbij. Dit onderdeel is een wens.
 
 - De startpagina toont een plaat van de GEMMA-applicatiearchitectuur waarin elke referentiecomponent klikbaar is; een klik toont de applicaties die geschikt zijn voor die referentiecomponent. De plaat wordt getoond zoals in [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view); de beginschermen per rol staan in [Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol).
 - In een formulier kan de gebruiker referentiecomponenten kiezen door ze aan te klikken op dezelfde plaat, naast de keuzelijst en de boom van [88c](#88c-invoervelden-uit-het-informatiemodel).
 
 **Conflicten**
 
-Geen.
+- **88b: Aanvullende uitleg achter een knop.** NL DS raadt tooltips af, omdat ze een extra klik vragen en niet door iedereen worden begrepen; veel tekst hoort boven het formulier ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), descriptions, lengte). De testbevinding ORG-B020 vraagt de uitleg juist achter een icoon. Besluit: aanvullende uitleg mag achter een knop, noodzakelijke informatie nooit (besluit van de redacteur, 2026-12-10).
 
 **Open vragen**
 
-Geen.
+- **88e: Wanneer een wizard.** Welke formulieren worden een wizard, en vanaf welk criterium: een keuze die bepaalt wat er verder gevraagd wordt, meer objecten in één handeling, of een aantal velden? NL DS vraagt eerst gebruikersonderzoek ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), meerdere stappen). *Vraag aan de product owner* ([todo](../../todo.md)).

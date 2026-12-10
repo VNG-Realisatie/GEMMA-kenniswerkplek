@@ -4,7 +4,6 @@ type: specificaties
 functiegebied: Niet-functionele eisen
 pve:
 - '87'
-- '88'
 - '89'
 - '90'
 - '91'
@@ -24,7 +23,7 @@ bijgewerkt: 2026-12-10
 
 # Niet-functionele eisen
 
-Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Twee ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
+Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Drie ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md), en *Gebruikersvriendelijk* (88), in [UX](ux.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
 
 ## Bronnen
 
@@ -38,7 +37,7 @@ Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../
 |---|---|---|---|---|---|
 | [86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie (in API en informatiemodel) | Standaarden | Eis | aanvullend | voorgesteld |
 | [87](#87-expertise-binnen-twee-kalenderdagen) | Expertise binnen twee kalenderdagen | Beheerorganisatie | Wens | bestaand | baseline |
-| [88](#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
+| [88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken (in UX) | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
 | [89](#89-digitale-toegankelijkheid) | Digitale toegankelijkheid | Toegankelijkheid | Eis | gewijzigd | voorgesteld |
 | [90](#90-logging-van-activiteiten) | Logging van activiteiten | Logging activiteiten | Wens | aanvullend | voorgesteld |
 | [91](#91-internetstandaarden) | Internetstandaarden | Standaarden | Eis | aanvullend | voorgesteld |
@@ -77,27 +76,6 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 - De leverancier borgt dat altijd binnen 2 kalenderdagen en tegen marktconforme tarieven expertise beschikbaar is voor ondersteuning bij onder meer het voorbereiden van een mogelijk wijzigingsverzoek ([PvE 87](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 ## Bruikbaarheid
-
-### 88 Intuïtief en eenvoudig te gebruiken
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 88 | "De gebruikersinterface moet intuïtief en eenvoudig te gebruiken zijn, zodat gebruikers zonder uitgebreide training of technische kennis zelfstandig kunnen navigeren en taken uitvoeren. Het ontwerp moet consistent zijn met gangbare UX-principes, met duidelijke visuele feedback en logische workflows, en mag geen onnodige complexiteit bevatten. Voorkomen gebruikersfouten - De Softwarecatalogus valideert de invoer van metadata - Bij fouten worden aanwijzingen gegeven hoe de fout hersteld kan worden" Rol en organisatie: geen. |
-| Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training; dat wordt aangetoond met een gebruikerstest per groep op de acceptatieomgeving. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. Wat dat betekent voor teksten, invoervelden, formulieren, patronen en vormgeving, staat in [UX](ux.md) (88a–88h). |
-| Informatiemodel | De verplichte gegevens, formaten en waardenlijsten van [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md) bepalen de controle van invoer. |
-| Type | Niet-functioneel — bruikbaarheid |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
-
-**Acceptatiecriteria**
-
-- Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
-- De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](#102-informeren-bij-een-fout).
-- De uitwerking van de gangbare UX-principes, als toetsbare eisen voor elk scherm, staat in [UX 88a–88h](ux.md) (besluit van de redacteur, 2026-12-10).
 
 ### 89 Digitale toegankelijkheid
 

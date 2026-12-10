@@ -320,5 +320,5 @@ Specificaties: [Niet-functionele eisen](../specificaties/eisen/niet-functioneel.
 | Issue | PvE | Inhoud | Waarom niet goedgekeurd | Waar de specificatie het noemt |
 |---|---|---|---|---|
 | [#102](../bronduidingen/issues/102.md) | 87 | Herhaalt het PvE. | Geen reactie van een besluitnemer. | [87](../specificaties/eisen/niet-functioneel.md#87-expertise-binnen-twee-kalenderdagen) blijft bij de PvE-tekst. |
-| [#101](../bronduidingen/issues/101.md) | 88 | Acceptatie door een testgroep van aanbieders en gebruikers (r3). | Een voorstel van de leverancier, zonder reactie van een besluitnemer. | [88](../specificaties/eisen/niet-functioneel.md#88-intuïtief-en-eenvoudig-te-gebruiken): een gebruikerstest per groep (besluit van de redacteur). |
+| [#101](../bronduidingen/issues/101.md) | 88 | Acceptatie door een testgroep van aanbieders en gebruikers (r3). | Een voorstel van de leverancier, zonder reactie van een besluitnemer. | [88](../specificaties/eisen/ux.md#88-intuïtief-en-eenvoudig-te-gebruiken): een gebruikerstest per groep (besluit van de redacteur). |
 | [#91](../bronduidingen/issues/91.md) | 98 | Hoe VNG de eis kan beoordelen (r2); toetsen met de documentatie (r3). | Een vraag van een besluitnemer en een antwoord van de leverancier, zonder besluit. | [98](../specificaties/eisen/niet-functioneel.md#98-toekomstvaste-techniek) blijft bij de PvE-tekst. |
