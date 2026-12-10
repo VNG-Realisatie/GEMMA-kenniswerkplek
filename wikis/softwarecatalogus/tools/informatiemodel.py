@@ -1,7 +1,7 @@
-"""Informatiemodel van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron, `specificaties/informatiemodel.md` wordt eruit gegenereerd.
+"""Informatiemodel van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron, `specificaties/informatiemodel en begrippen/informatiemodel.md` wordt eruit gegenereerd.
 
 Opdrachten:
-  render   schrijf specificaties/informatiemodel.md (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
+  render   schrijf specificaties/informatiemodel en begrippen/informatiemodel.md (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
   dekking  vergelijk de YAML met het Archi-model (nieuwste momentopname in bronnen/modellen/)
   skelet   toon een lege begrip-regel (YAML) voor elk data-object van de informatiemodelviews dat nog geen begrip heeft
 
@@ -23,7 +23,7 @@ import yaml
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]
 YAML_DIR = "werkwijze/informatiemodel"
-PAGINA = "specificaties/informatiemodel.md"
+PAGINA = "specificaties/informatiemodel en begrippen/informatiemodel.md"
 SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde"}
 VIEWS = {
     "Informatiemodel Softwarecatalogus gemeenten",

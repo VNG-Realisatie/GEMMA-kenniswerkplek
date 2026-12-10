@@ -2,7 +2,7 @@
 
 Onderdeel van [AGENTS.md](../AGENTS.md).
 
-De bronnen van de specificaties, hun status, welke bron voorgaat, en hoe de GitHub-issues worden gelezen en gefilterd. Dit geldt voor alle functiegebieden; de sectie *Bronnen* van een specificatiepagina noemt alleen wat een bron daar levert. De termen staan in [Begrippen](../specificaties/begrippen.md). Hoe een bron wordt opgeslagen, staat onder [Opslag](#opslag); hoe een bronduiding is opgebouwd, in [bronduiding](../werkwijze/regels/bronduiding.md). Toevoegen gaat met skill `softwarecatalogus-bron-toevoegen`.
+De bronnen van de specificaties, hun status, welke bron voorgaat, en hoe de GitHub-issues worden gelezen en gefilterd. Dit geldt voor alle functiegebieden; de sectie *Bronnen* van een specificatiepagina noemt alleen wat een bron daar levert. De termen staan in [Begrippen](../specificaties/informatiemodel%20en%20begrippen/begrippen.md). Hoe een bron wordt opgeslagen, staat onder [Opslag](#opslag); hoe een bronduiding is opgebouwd, in [bronduiding](../werkwijze/regels/bronduiding.md). Toevoegen gaat met skill `softwarecatalogus-bron-toevoegen`.
 
 ## Gebruikte bronnen
 
@@ -13,8 +13,8 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 | [PvE (Bijlage 1.2)](../bronduidingen/documenten/pve-bijlage-1-2.md) | 2026-11-26 | baseline | 108 eisen (1–107 en 12a) als user story van een rol | alle |
 | [PvE (Bijlage 1.1)](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) | 2024-10-18 | baseline | De tekst bij het PvE; werkt de data-migratie uit (PvE 30); de mapping gebruikt de termen van het GIV en gaat niet boven het Archi-model | Data-migratie |
 | [SQL-scripts van de datamigratie](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) | 2026-12-03 | historisch | De huidige gegevens en waarden en hun omzetting (uit een privérepository, zonder gegevens) | Data-migratie |
-| [Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) | 0.1 | vervangen | Aanmelden, beoordelen en beheren van organisaties; vervangen door de specificatie [Organisatie](../specificaties/organisatie.md) | Organisatie |
-| [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) | 2026-11-26 | vervangen | PvE 78–84: accounts, rollen, inzage, logging; autorisatiematrix (§12); vervangen door de specificatie [Toegangsbeveiliging](../specificaties/toegangsbeveiliging.md), met de matrix bij 79 | Toegangsbeveiliging; de matrix ook elders |
+| [Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) | 0.1 | vervangen | Aanmelden, beoordelen en beheren van organisaties; vervangen door de specificatie [Organisatie](../specificaties/eisen/organisatie.md) | Organisatie |
+| [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) | 2026-11-26 | vervangen | PvE 78–84: accounts, rollen, inzage, logging; autorisatiematrix (§12); vervangen door de specificatie [Toegangsbeveiliging](../specificaties/eisen/toegangsbeveiliging.md), met de matrix bij 79 | Toegangsbeveiliging; de matrix ook elders |
 | [Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) | 2024-12-17 | vastgesteld | Acceptatiecriteria per eis, de acceptatiebasis met de leverancier van de vorige realisatie | Referentiearchitectuur |
 | [Archi-model Softwarecatalogus](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) | 2026-12-03 (tweede stand) | leidend (concept) | Informatiemodel met de gemeentelijke blik: begrippen, objecten, gegevens, waardenlijsten, applicatieservices, interfaces | alle |
 | [GIV (CIM SWC 0.99)](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) | 2022-10-11 | baseline | Informatiemodel voor alle sectoren: wat de catalogus minstens moet kennen | alle |
@@ -27,7 +27,7 @@ Wat de statussen betekenen:
 - **concept**: voortschrijdend inzicht bovenop het PvE, volledig overgenomen, kan nog wijzigen.
 - **vastgesteld**: als concept, maar wijzigt niet meer.
 - **vervangen**: een specificatie heeft de plaats van het document ingenomen; het wordt niet meer bijgewerkt. Een criterium dat het citeert, houdt het als herkomst; waar het afwijkt, geldt de specificatie (besluit van de redacteur, 2026-12-03, bij Registratie van organisaties en Gebruikers en autorisatie).
-- **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten. Het Archi-model is conceptueel: het moet kloppen en compleet zijn in entiteiten, relaties en hun namen, en toont een deel van de gegevens; de gegevens, waarden en kardinaliteiten die de specificaties vragen, staan in [Informatiemodel](../specificaties/informatiemodel.md) (besluit van de redacteur, 2026-12-02).
+- **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten. Het Archi-model is conceptueel: het moet kloppen en compleet zijn in entiteiten, relaties en hun namen, en toont een deel van de gegevens; de gegevens, waarden en kardinaliteiten die de specificaties vragen, staan in [Informatiemodel](../specificaties/informatiemodel%20en%20begrippen/informatiemodel.md) (besluit van de redacteur, 2026-12-02).
 - **referentie**: vastgesteld kader voor referentiecomponenten, standaarden en versies.
 - **historisch**: vult aan waar documenten en modellen zwijgen; nooit boven een document.
 
@@ -35,7 +35,7 @@ Niet gebruikt: de overige inhoud van de GitHub-repository (docs, website) is gro
 
 ## Voorrang
 
-![Voorrang van bronnen](../specificaties/platen/voorrang.svg)
+![Voorrang van bronnen](../specificaties/processen/voorrang.svg)
 
 Hoe de voorrang doorwerkt in een specificatie (conflicten, todo's, bewuste afwijking van het GIV, status): [werkregels voor specificaties](../werkwijze/regels/specificaties.md#voorrang).
 

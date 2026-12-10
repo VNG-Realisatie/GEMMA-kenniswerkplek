@@ -239,7 +239,7 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
     in_spec: set[str] = set()
     n_eisen = n_criteria = zonder_verwijzing = afgeleid = 0
     statussen: dict[str, int] = {}
-    for pad in sorted((wiki / "specificaties").glob("*.md")):
+    for pad in sorted((wiki / "specificaties").rglob("*.md")):
         if pad.stem in GEEN_EISEN:
             continue
         tekst = pad.read_text(encoding="utf-8")
@@ -248,8 +248,8 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
         genoemd[pad.stem] = {int(n) for n in ISSUE_LINK_RE.findall(tekst)}
         if "bronduidingen/modellen/softwarecatalogus-archi" not in tekst and "bronduidingen/documenten/" not in tekst:
             res.fout(f"{rel}: geen enkele bronlink naar een bronduiding")
-        if pad.stem not in ZONDER_SWIMLANE and not re.search(r"!\[[^\]]*\]\(platen/[^)]+\.svg\)", tekst):
-            res.fout(f"{rel}: geen swimlane (SVG uit platen/)")
+        if pad.stem not in ZONDER_SWIMLANE and not re.search(r"!\[[^\]]*\]\([^)]*-proces\.svg\)", tekst):
+            res.fout(f"{rel}: geen swimlane (SVG uit processen/)")
         eisen = secties(tekst)
         if not eisen:
             res.fout(f"{rel}: geen eisen (koppen `### <id> <titel>`)")

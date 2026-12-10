@@ -1,29 +1,29 @@
 attributen:
 - id: object-id
   naam: Object ID
-  definitie: 'Stabiele sleutel van een object. Bij een GEMMA-object (referentieconcept, standaard, standaardversie, cloud dienstverleningsmodel, buitengemeentelijke voorziening) een GUID die de GEMMA beheert: de sleutel voor de relatie van een applicatie met een referentieconcept over releases heen, voor de link naar GEMMA Online en voor deeplinks. Bij een object van de catalogus een sleutel die de catalogus toekent en die bij roundtrippen gelijk blijft. Ook een relatie heeft een Object ID als de catalogus haar als eigen object uitwisselt: in de AMEFF-export, zoals *gebruikt voor* en *geschikt voor*, en in de spreadsheet ([Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet)).'
+  definitie: 'Stabiele sleutel van een object. Bij een GEMMA-object (referentieconcept, standaard, standaardversie, cloud dienstverleningsmodel, buitengemeentelijke voorziening) een GUID die de GEMMA beheert: de sleutel voor de relatie van een applicatie met een referentieconcept over releases heen, voor de link naar GEMMA Online en voor deeplinks. Bij een object van de catalogus een sleutel die de catalogus toekent en die bij roundtrippen gelijk blijft. Ook een relatie heeft een Object ID als de catalogus haar als eigen object uitwisselt: in de AMEFF-export, zoals *gebruikt voor* en *geschikt voor*, en in de spreadsheet ([Aanbod 12a](../eisen/aanbod.md#12a-exporteren-naar-een-spreadsheet)).'
   type: tekst
   kardinaliteit: '1'
-  bron: '[#148](../bronduidingen/issues/148.md); [#69](../bronduidingen/issues/69.md) r8; [document](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 73; besluit van de redacteur, 2026-12-02 (roundtrippen, [Referentiearchitectuur 72](referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand)); besluit van de redacteur, 2026-12-03 (relaties)'
-  andere_termen: Niet te verwarren met het ArchiMate-ID (*identifier* in AMEFF), dat Archi genereert ([#148](../bronduidingen/issues/148.md))
+  bron: '[#148](../../bronduidingen/issues/148.md); [#69](../../bronduidingen/issues/69.md) r8; [document](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md), PvE 73; besluit van de redacteur, 2026-12-02 (roundtrippen, [Referentiearchitectuur 72](../eisen/referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand)); besluit van de redacteur, 2026-12-03 (relaties)'
+  andere_termen: Niet te verwarren met het ArchiMate-ID (*identifier* in AMEFF), dat Archi genereert ([#148](../../bronduidingen/issues/148.md))
 - id: archimate-type
   naam: ArchiMate-type
   definitie: 'Het type van een element of relatie uit de GEMMA in het ingelezen ArchiMate-model, zoals ApplicationComponent (referentiecomponent), Constraint (standaard) of Association (relatie). Elk element en elke relatie uit de GEMMA heeft er een, ook een standaard; elementen zijn er met het GEMMA type op te filteren, relaties op het ArchiMate-type zelf.'
   type: tekst
   kardinaliteit: '1'
-  bron: '[#146](../bronduidingen/issues/146.md) r3; [#148](../bronduidingen/issues/148.md) ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); besluit van de redacteur, 2026-12-03 (alle elementen en relaties uit de GEMMA)'
+  bron: '[#146](../../bronduidingen/issues/146.md) r3; [#148](../../bronduidingen/issues/148.md) ([Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); besluit van de redacteur, 2026-12-03 (alle elementen en relaties uit de GEMMA)'
 - id: onvolledig
   naam: Onvolledig
-  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object of een gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api).'
+  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object of een gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api).'
   afgeleid: uit de ontbrekende verplichte gegevens.
   type: ja/nee
   kardinaliteit: '1'
-  bron: besluit van de redacteur, 2026-12-02 ([Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api)); besluit van de redacteur, 2026-12-03 (gegeven)
+  bron: besluit van de redacteur, 2026-12-02 ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [API en informatiemodel 107](api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api)); besluit van de redacteur, 2026-12-03 (gegeven)
 - id: mutatiedatum
   naam: Mutatiedatum
   definitie: Datum van de laatste wijziging van het object in de catalogus; met haar haalt een bronsysteem de wijzigingen op ([API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api)).
   afgeleid: uit de laatste wijziging.
   type: datum
   kardinaliteit: '1'
-  bron: '[GIV](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api); [Aanbod 20](aanbod.md#20-statistieken); besluit van de redacteur, 2026-12-03 (alle objecten)'
+  bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api); [Aanbod 20](../eisen/aanbod.md#20-statistieken); besluit van de redacteur, 2026-12-03 (alle objecten)'
   andere_termen: 'GIV: `mutatiedatum`, bij Voorzieninggebruik'

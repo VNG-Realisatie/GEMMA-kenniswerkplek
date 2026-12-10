@@ -4,9 +4,9 @@ Overdracht van 2026-12-08; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Volgende klus
 
-1. De redacteur beoordeelt [Niet-functionele eisen](specificaties/niet-functioneel.md).
+1. De redacteur beoordeelt [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md).
 2. De overgeslagen groepen uitwerken, als wensen: IBD (49–61, met de doorgeschoven todo's), Management informatie (62), Common Ground (28–29; programma's zijn geen entiteit) en GT inkoop (47–48).
-3. De overige vragen voorleggen aan de product owner en de antwoorden verwerken; daarna de stand vaststellen bij de gunning, met een wijzigingslijst ([API en informatiemodel 93](specificaties/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)).
+3. De overige vragen voorleggen aan de product owner en de antwoorden verwerken; daarna de stand vaststellen bij de gunning, met een wijzigingslijst ([API en informatiemodel 93](specificaties/informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)).
 4. Klein, in Archi: het model aanpassen ([todo](todo.md#archi-model-aanpassen)) en bekijken of de view *Informatiemodel Softwarecatalogus gemeenten (copy)* weg kan; daarna een nieuwe momentopname.
 
 ## Advies en startprompt

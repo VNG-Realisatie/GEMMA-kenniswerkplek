@@ -16,7 +16,7 @@ Bron: [SQL-scripts](../../bronnen/documenten/datamigratie-sql-2026-12-03/sql/) Â
 
 ## Kern
 
-De scripts lezen de exportdatabase van de huidige catalogus en zetten haar om naar de invoer van de vorige realisatie. Voor de [bijlage met omzettingstabellen](../../specificaties/data-migratie-omzetting.md) tellen de invoerkant (welke tabellen en velden de huidige gegevens bevatten) en de omzettingsregels; het uitvoerformaat telt niet.
+De scripts lezen de exportdatabase van de huidige catalogus en zetten haar om naar de invoer van de vorige realisatie. Voor de [bijlage met omzettingstabellen](../../specificaties/data-migratie/data-migratie-omzetting.md) tellen de invoerkant (welke tabellen en velden de huidige gegevens bevatten) en de omzettingsregels; het uitvoerformaat telt niet.
 
 ## Inhoud
 
@@ -31,7 +31,7 @@ De scripts lezen de exportdatabase van de huidige catalogus en zetten haar om na
 
 ### Omzettingsregels
 
-De regels staan per gegeven en per waarde in de [bijlage](../../specificaties/data-migratie-omzetting.md), met als basis *SQL*.
+De regels staan per gegeven en per waarde in de [bijlage](../../specificaties/data-migratie/data-migratie-omzetting.md), met als basis *SQL*.
 
 ## Inzichten
 
@@ -41,7 +41,7 @@ De regels staan per gegeven en per waarde in de [bijlage](../../specificaties/da
 
 ## Conflicten
 
-- **Gelijke koppelingen.** De scripts voegen koppelingen samen op richting, applicaties, intermediair en buitengemeentelijke voorziening; [Data-migratie 30](../../specificaties/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) voegt alleen koppelingen samen die in alle gegevens gelijk zijn. De specificatie gaat voor.
+- **Gelijke koppelingen.** De scripts voegen koppelingen samen op richting, applicaties, intermediair en buitengemeentelijke voorziening; [Data-migratie 30](../../specificaties/data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) voegt alleen koppelingen samen die in alle gegevens gelijk zijn. De specificatie gaat voor.
 - **Referentiecomponenten van gebruik.** De scripts nemen die van de laatst gewijzigde regel; de specificatie alle (*gebruikt voor*). De specificatie gaat voor.
 
 ## Ontbrekend en verbeteringen

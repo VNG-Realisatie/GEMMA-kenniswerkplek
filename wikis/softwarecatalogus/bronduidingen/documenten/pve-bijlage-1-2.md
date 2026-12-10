@@ -43,7 +43,7 @@ Totaal: 90 functioneel en 18 niet-functioneel; 66 Eis, 40 Wens, 2 Could have (10
 
 ## Inzichten
 
-- Rol en organisatie zijn in het PvE met elkaar verweven (aanbod-beheerder bij Leverancier, Gemeente, Samenwerkingsverband); de specificaties scheiden organisatietype, deelname en gebruikersrol ([Begrippen](../../specificaties/begrippen.md)).
+- Rol en organisatie zijn in het PvE met elkaar verweven (aanbod-beheerder bij Leverancier, Gemeente, Samenwerkingsverband); de specificaties scheiden organisatietype, deelname en gebruikersrol ([Begrippen](../../specificaties/informatiemodel%20en%20begrippen/begrippen.md)).
 - De kolom Organisatie is vrije tekst ("Gemeenten, publiek", "Geïnteresseerde organisatie"), geen waardenlijst.
 - De namen van functionaliteitgroepen worden letterlijk overgenomen, ook *Commen Ground*.
 - De API's (104–107) staan na de niet-functionele eisen en zijn functioneel; het Archi-model kent de vier API's, maar niet de eisen 104–107 ([#85](../issues/85.md); [Archi-model](../modellen/softwarecatalogus-archi-2026-12-03b.md#apis)).

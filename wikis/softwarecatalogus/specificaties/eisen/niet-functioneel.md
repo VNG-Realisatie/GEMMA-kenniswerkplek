@@ -24,26 +24,26 @@ bijgewerkt: 2026-12-08
 
 # Niet-functionele eisen
 
-Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Twee ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API en informatiemodel](api-en-informatiemodel.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
+Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Twee ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../docs/bronnen.md). Voor dit functiegebied:
+Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
 
-Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) legt alleen de logging van rechten vast (§8), die deel is van de audit-logging ([90](#90-logging-van-activiteiten)). Het [Archi-model](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) heeft van de niet-functionele eisen alleen 86 en 93. Het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent Digitoegankelijk met EN 301 549 (WCAG 2.1), DKIM, SPF, STARTTLS en DANE, en IPv6 en IPv4, niet DMARC. Vijf issues zijn goedgekeurd en vullen aan: [#87](../bronduidingen/issues/87.md) (102), [#92](../bronduidingen/issues/92.md) (97), [#97](../bronduidingen/issues/97.md) (92), [#99](../bronduidingen/issues/99.md) (90) en [#100](../bronduidingen/issues/100.md) (89). Waar het PvE niet objectief toetsbaar is, besliste de redacteur per eis of er criteria bij komen (2026-12-03); de open source eis vervalt, omdat de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is (besluit van de redacteur, 2026-12-03).
+Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) legt alleen de logging van rechten vast (§8), die deel is van de audit-logging ([90](#90-logging-van-activiteiten)). Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) heeft van de niet-functionele eisen alleen 86 en 93. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent Digitoegankelijk met EN 301 549 (WCAG 2.1), DKIM, SPF, STARTTLS en DANE, en IPv6 en IPv4, niet DMARC. Vijf issues zijn goedgekeurd en vullen aan: [#87](../../bronduidingen/issues/87.md) (102), [#92](../../bronduidingen/issues/92.md) (97), [#97](../../bronduidingen/issues/97.md) (92), [#99](../../bronduidingen/issues/99.md) (90) en [#100](../../bronduidingen/issues/100.md) (89). Waar het PvE niet objectief toetsbaar is, besliste de redacteur per eis of er criteria bij komen (2026-12-03); de open source eis vervalt, omdat de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is (besluit van de redacteur, 2026-12-03).
 
 ## Overzicht
 
 | ID | Titel | Functionaliteit | Prioriteit | Herkomst | Status |
 |---|---|---|---|---|---|
-| [86](api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie (in API en informatiemodel) | Standaarden | Eis | aanvullend | voorgesteld |
+| [86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie (in API en informatiemodel) | Standaarden | Eis | aanvullend | voorgesteld |
 | [87](#87-expertise-binnen-twee-kalenderdagen) | Expertise binnen twee kalenderdagen | Beheerorganisatie | Wens | bestaand | baseline |
 | [88](#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
 | [89](#89-digitale-toegankelijkheid) | Digitale toegankelijkheid | Toegankelijkheid | Eis | gewijzigd | voorgesteld |
 | [90](#90-logging-van-activiteiten) | Logging van activiteiten | Logging activiteiten | Wens | aanvullend | voorgesteld |
 | [91](#91-internetstandaarden) | Internetstandaarden | Standaarden | Eis | aanvullend | voorgesteld |
 | [92](#92-inloggen-met-twee-factoren) | Inloggen met twee factoren | — | Eis | gewijzigd | voorgesteld |
-| [93](api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel (in API en informatiemodel) | — | Eis | aanvullend | voorgesteld |
+| [93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel (in API en informatiemodel) | — | Eis | aanvullend | voorgesteld |
 | [94](#94-dkim-en-dmarc-voor-e-mail) | DKIM en DMARC voor e-mail | Standaarden | Eis | aanvullend | voorgesteld |
 | [95](#95-documentatie-van-architectuur-en-componenten) | Documentatie van architectuur en componenten | Herbruikbaarheid | Eis | gewijzigd | voorgesteld |
 | [96](#96-modulariteit) | Modulariteit | Modulariteit | Eis | bestaand | baseline |
@@ -55,7 +55,7 @@ Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../
 | [102](#102-informeren-bij-een-fout) | Informeren bij een fout | — | Eis | aanvullend | voorgesteld |
 | [103](#103-eerst-volledig-testen) | Eerst volledig testen | Testen | Eis | aanvullend | voorgesteld |
 
-Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../docs/issues.md); die pagina is geen onderdeel van de specificatie.
+Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen specificatie zijn, staat in [Issues als achtergrond](../../docs/issues.md); die pagina is geen onderdeel van de specificatie.
 
 ## Betrouwbaarheid
 
@@ -70,11 +70,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Wens |
 | Herkomst | bestaand |
 | Status | baseline |
-| Bronnen | [PvE 87](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 87](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- De leverancier borgt dat altijd binnen 2 kalenderdagen en tegen marktconforme tarieven expertise beschikbaar is voor ondersteuning bij onder meer het voorbereiden van een mogelijk wijzigingsverzoek ([PvE 87](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De leverancier borgt dat altijd binnen 2 kalenderdagen en tegen marktconforme tarieven expertise beschikbaar is voor ondersteuning bij onder meer het voorbereiden van een mogelijk wijzigingsverzoek ([PvE 87](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 ## Bruikbaarheid
 
@@ -84,18 +84,18 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 |---|---|
 | PvE 88 | "De gebruikersinterface moet intuïtief en eenvoudig te gebruiken zijn, zodat gebruikers zonder uitgebreide training of technische kennis zelfstandig kunnen navigeren en taken uitvoeren. Het ontwerp moet consistent zijn met gangbare UX-principes, met duidelijke visuele feedback en logische workflows, en mag geen onnodige complexiteit bevatten. Voorkomen gebruikersfouten - De Softwarecatalogus valideert de invoer van metadata - Bij fouten worden aanwijzingen gegeven hoe de fout hersteld kan worden" Rol en organisatie: geen. |
 | Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training; dat wordt aangetoond met een gebruikerstest per groep op de acceptatieomgeving. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. |
-| Informatiemodel | De verplichte gegevens, formaten en waardenlijsten van [Informatiemodel](informatiemodel.md) bepalen de controle van invoer. |
+| Informatiemodel | De verplichte gegevens, formaten en waardenlijsten van [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md) bepalen de controle van invoer. |
 | Type | Niet-functioneel — bruikbaarheid |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 88](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
-- De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](#102-informeren-bij-een-fout).
 
 ### 89 Digitale toegankelijkheid
@@ -109,13 +109,13 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 89](../bronduidingen/documenten/pve-bijlage-1-2.md); [#100](../bronduidingen/issues/100.md) (goedgekeurd, r3, r5); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
+| Bronnen | [PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md); [#100](../../bronduidingen/issues/100.md) (goedgekeurd, r3, r5); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
 
 **Acceptatiecriteria**
 
-- De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
-- Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../bronduidingen/issues/100.md) r5), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../bronduidingen/issues/100.md) r3).
-- De huisstijl wordt toegepast met kleuren die voldoen aan het contrastcriterium van WCAG: "er zijn meer opties qua kleuren mogelijk waardoor de contrastratio verbeterd" ([#100](../bronduidingen/issues/100.md) r3).
+- De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+- Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../../bronduidingen/issues/100.md) r5), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../../bronduidingen/issues/100.md) r3).
+- De huisstijl wordt toegepast met kleuren die voldoen aan het contrastcriterium van WCAG: "er zijn meer opties qua kleuren mogelijk waardoor de contrastratio verbeterd" ([#100](../../bronduidingen/issues/100.md) r3).
 - Gepubliceerde content: zie [Beheren content en configuratie 24](beheren-content-en-configuratie.md#24-content-publiceren); bediening van views met het toetsenbord: zie [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view).
 
 ## Informatiebeveiliging
@@ -131,28 +131,28 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 90](../bronduidingen/documenten/pve-bijlage-1-2.md); [#99](../bronduidingen/issues/99.md) (goedgekeurd, r10); [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §8 |
+| Bronnen | [PvE 90](../../bronduidingen/documenten/pve-bijlage-1-2.md); [#99](../../bronduidingen/issues/99.md) (goedgekeurd, r10); [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §8 |
 
 **Acceptatiecriteria**
 
 *Drie registraties*
 
-- Alle activiteiten, ook die van eindgebruikers en beheerders, worden vastgelegd ([PvE 90](../bronduidingen/documenten/pve-bijlage-1-2.md)), in drie registraties met elk een eigen doel: de audit-logging, de technische logging en de gebruiksgebeurtenissen.
+- Alle activiteiten, ook die van eindgebruikers en beheerders, worden vastgelegd ([PvE 90](../../bronduidingen/documenten/pve-bijlage-1-2.md)), in drie registraties met elk een eigen doel: de audit-logging, de technische logging en de gebruiksgebeurtenissen.
 - Een webstatistiekenpakket ([97](#97-webstatistieken)) is geen van de drie en is geen bron voor de statistieken van de catalogus.
 
 *Audit-logging*
 
 - De audit-logging legt vast wie wat wanneer deed: wijzigingen van gegevens, samenvoegen, inloggen en mislukte inlogpogingen, uitloggen, export en import, wisselen van actieve organisatie, en toekennen, wijzigen en intrekken van rechten.
-- Een logregel bevat minimaal: waar mogelijk een tot een natuurlijke persoon herleidbare identificatie; waar mogelijk de identiteit van het werkstation of de locatie; het object waarop de handeling werd uitgevoerd; het resultaat van de handeling; de gebeurtenis; de datum en het tijdstip ([PvE 90](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Een logregel bevat minimaal: waar mogelijk een tot een natuurlijke persoon herleidbare identificatie; waar mogelijk de identiteit van het werkstation of de locatie; het object waarop de handeling werd uitgevoerd; het resultaat van de handeling; de gebeurtenis; de datum en het tijdstip ([PvE 90](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De identificatie is het account, met de actieve organisatie; het werkstation of de locatie is het IP-adres met de user agent.
 - De logging van rechten, met de gegevens per gebeurtenis, staat in [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven) en is een deel van de audit-logging.
-- De audit-logging beantwoordt ten minste deze vragen ([#99](../bronduidingen/issues/99.md) r10):
+- De audit-logging beantwoordt ten minste deze vragen ([#99](../../bronduidingen/issues/99.md) r10):
   - "welke gebruiker de laatste wijziging heeft uitgevoerd bij een organisatie, applicatie, dienst of koppeling";
   - "Welke acties er zijn uitgevoerd bij een merge van twee organisatie of applicaties.";
   - "Inlogpogingen, zodat helder wordt of er hack-pogingen uitgevoerd worden/zijn.";
   - "welke applicaties zijn opgevoerd en door welke organisatie";
   - "hoeveel applicaties worden er per maand door gemeenten, samenwerkingen of leveranciers opgevoerd. Het aantal wijzigingen per maand."
-- De audit-logging kan niet zomaar worden ingezien, gewijzigd of verwijderd door hiertoe niet bevoegd personeel ([PvE 90](../bronduidingen/documenten/pve-bijlage-1-2.md)). Niemand kan haar wijzigen of verwijderen, ook een functioneel beheerder niet; alleen na de bewaartermijn verwijdert de catalogus haar automatisch. De functioneel beheerder raadpleegt alle audit-logging, een beheerder van een organisatie die van de eigen organisatie.
+- De audit-logging kan niet zomaar worden ingezien, gewijzigd of verwijderd door hiertoe niet bevoegd personeel ([PvE 90](../../bronduidingen/documenten/pve-bijlage-1-2.md)). Niemand kan haar wijzigen of verwijderen, ook een functioneel beheerder niet; alleen na de bewaartermijn verwijdert de catalogus haar automatisch. De functioneel beheerder raadpleegt alle audit-logging, een beheerder van een organisatie die van de eigen organisatie.
 
 *Technische logging*
 
@@ -180,11 +180,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 91](../bronduidingen/documenten/pve-bijlage-1-2.md); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
+| Bronnen | [PvE 91](../../bronduidingen/documenten/pve-bijlage-1-2.md); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
 
 **Acceptatiecriteria**
 
-- De site softwarecatalogus.nl gebruikt alle door internet.nl geteste internetstandaarden op de juiste manier, en scoort 100% in de websitetest van internet.nl ([PvE 91](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De site softwarecatalogus.nl gebruikt alle door internet.nl geteste internetstandaarden op de juiste manier, en scoort 100% in de websitetest van internet.nl ([PvE 91](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Dat geldt voor elk domein en subdomein waarop de catalogus of haar API's in productie draaien.
 - De score geldt bij oplevering en na elke wijziging van de hosting.
 - Het domein van de e-mail: zie [94](#94-dkim-en-dmarc-voor-e-mail).
@@ -195,26 +195,26 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 |---|---|
 | PvE 92 | "Voor het beheren van gegevens hebben alleen geautoriseerde gebruikers toegang tot de Softwarecatalogus Inloggen met 2 factor authenticatie • Een username, password (iets weten) • Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben) Ondersteuning voor role based access control. • Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie Mogelijke rollen zijn bijvoorbeeld: Aanbod- en gebruik-beheerder, Ciso, …" Rol en organisatie: geen. |
 | Omschrijving | Alleen geautoriseerde gebruikers beheren gegevens. Elk account logt in met meerfactorauthenticatie: een wachtwoord en, als standaard, een TOTP-code uit een app; een andere tweede factor is er als terugval. Elk publiek formulier is beschermd tegen spam en misbruik. De toegang volgt een rol én een organisatie, uitgewerkt in [Toegangsbeveiliging](toegangsbeveiliging.md). |
-| Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](informatiemodel.md#account-accountkoppeling-en-contactpersoon)). |
+| Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#account-accountkoppeling-en-contactpersoon)). |
 | Type | Niet-functioneel — beveiliging (authenticatie, autorisatie) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md); [#97](../bronduidingen/issues/97.md) (goedgekeurd, r5) |
+| Bronnen | [PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md); [#97](../../bronduidingen/issues/97.md) (goedgekeurd, r5) |
 
 **Acceptatiecriteria**
 
-- Voor het beheren van gegevens hebben alleen geautoriseerde gebruikers toegang tot de catalogus ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Voor het beheren van gegevens hebben alleen geautoriseerde gebruikers toegang tot de catalogus ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elk account logt in met twee factoren, ook een raadpleger.
-- "Vanuit de IBD is alleen aangegeven dat er MFA nodig is. Bij voorkeur met een authenticator (TOTP) code." ([#97](../bronduidingen/issues/97.md) r5)
-- De standaard is "Een username, password (iets weten)" met "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)). Een andere tweede factor, zoals een code per e-mail, is er als terugval, bijvoorbeeld als de gebruiker zijn app kwijt is.
-- Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie ([PvE 92](../bronduidingen/documenten/pve-bijlage-1-2.md)): de gebruikersrollen per accountkoppeling, de rechten en de actieve organisatie staan in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) en [83](toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account); de rol CISO komt bij de IBD-wensen ([todo](../todo.md)).
-- Een externe toepassing die de besloten API's gebruikt: zie [API en informatiemodel 105](api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api).
+- "Vanuit de IBD is alleen aangegeven dat er MFA nodig is. Bij voorkeur met een authenticator (TOTP) code." ([#97](../../bronduidingen/issues/97.md) r5)
+- De standaard is "Een username, password (iets weten)" met "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)). Een andere tweede factor, zoals een code per e-mail, is er als terugval, bijvoorbeeld als de gebruiker zijn app kwijt is.
+- Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)): de gebruikersrollen per accountkoppeling, de rechten en de actieve organisatie staan in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) en [83](toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account); de rol CISO komt bij de IBD-wensen ([todo](../../todo.md)).
+- Een externe toepassing die de besloten API's gebruikt: zie [API en informatiemodel 105](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api).
 - Elk publiek formulier, waarmee een bezoeker zonder in te loggen gegevens instuurt, is beschermd met een spamfilter, de bevestiging van het e-mailadres via een bevestigingsmail, en aanvullende controles. Pas na de bevestiging wordt wat is ingestuurd, in behandeling genomen. Nu zijn dat het aanmelden van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) en het vragen van toegang ([Toegangsbeveiliging 82](toegangsbeveiliging.md#82-toegang-vragen-bij-een-bestaande-organisatie)); de regel geldt ook voor elk publiek formulier dat erbij komt.
 
 **Open vragen**
 
-- **Controles bij publieke formulieren.** Welke spamfilter en aanvullende controles de catalogus overneemt van GEMMA Online. Het formulier daar toont alleen de bevestiging van het e-mailadres en de beoordeling door een beheerder, geen captcha; wat op de server gebeurt, is een *vraag aan ArchiXL* ([todo](../todo.md)).
+- **Controles bij publieke formulieren.** Welke spamfilter en aanvullende controles de catalogus overneemt van GEMMA Online. Het formulier daar toont alleen de bevestiging van het e-mailadres en de beoordeling door een beheerder, geen captcha; wat op de server gebeurt, is een *vraag aan ArchiXL* ([todo](../../todo.md)).
 
 ## Mail
 
@@ -229,11 +229,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 94](../bronduidingen/documenten/pve-bijlage-1-2.md); [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
+| Bronnen | [PvE 94](../../bronduidingen/documenten/pve-bijlage-1-2.md); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) |
 
 **Acceptatiecriteria**
 
-- De standaarden DKIM en DMARC zijn vereist voor het versturen van e-mails, bijvoorbeeld voor het herstel van een vergeten wachtwoord ([PvE 94](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De standaarden DKIM en DMARC zijn vereist voor het versturen van e-mails, bijvoorbeeld voor het herstel van een vergeten wachtwoord ([PvE 94](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Het domein waarvandaan de catalogus mailt, scoort 100% in de e-mailtest van internet.nl, met een DMARC-beleid `reject` of `quarantine`.
 
 ## Onderhoudbaarheid
@@ -249,12 +249,12 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 95](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 95](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
 - De leverancier levert een beschrijving van de architectuur en van de componenten van de catalogus.
-- Open source met een EUPL-licentie en beheer in een git-repository van VNG Realisatie ([PvE 95](../bronduidingen/documenten/pve-bijlage-1-2.md)) vervallen: de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is, en de broncode van het maatwerk heeft zonder dat platform weinig meerwaarde.
+- Open source met een EUPL-licentie en beheer in een git-repository van VNG Realisatie ([PvE 95](../../bronduidingen/documenten/pve-bijlage-1-2.md)) vervallen: de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is, en de broncode van het maatwerk heeft zonder dat platform weinig meerwaarde.
 
 ### 96 Modulariteit
 
@@ -267,11 +267,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | bestaand |
 | Status | baseline |
-| Bronnen | [PvE 96](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 96](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- Proceslogica en bedrijfsregels zijn los van elkaar en los van de interactie naar gebruikers instelbaar ([PvE 96](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Proceslogica en bedrijfsregels zijn los van elkaar en los van de interactie naar gebruikers instelbaar ([PvE 96](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 ### 97 Webstatistieken
 
@@ -284,12 +284,12 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
 | Status | voorgesteld |
-| Bronnen | [PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md); [#92](../bronduidingen/issues/92.md) (goedgekeurd, r3, r4) |
+| Bronnen | [PvE 97](../../bronduidingen/documenten/pve-bijlage-1-2.md); [#92](../../bronduidingen/issues/92.md) (goedgekeurd, r3, r4) |
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder heeft inzicht in het gebruik van de catalogus met een webstatistiekenpakket dat conform privacy is ingericht ([PvE 97](../bronduidingen/documenten/pve-bijlage-1-2.md)), "zodat ik inzicht krijg in het bezoek en gebruik van de softwarecatalogus en op basis daarvan keuzes kan maken voor verbeteringen" ([#92](../bronduidingen/issues/92.md) r3).
-- "Binnen VNG.nl wordt gebruik gemaakt van Piwik Pro. Er is bevestigd dat de softwarecatalogus er ook gebruik van kan maken." ([#92](../bronduidingen/issues/92.md) r4) De catalogus gebruikt het webstatistiekenpakket dat VNG aanwijst; het hoeft geen open source te zijn.
+- De functioneel beheerder heeft inzicht in het gebruik van de catalogus met een webstatistiekenpakket dat conform privacy is ingericht ([PvE 97](../../bronduidingen/documenten/pve-bijlage-1-2.md)), "zodat ik inzicht krijg in het bezoek en gebruik van de softwarecatalogus en op basis daarvan keuzes kan maken voor verbeteringen" ([#92](../../bronduidingen/issues/92.md) r3).
+- "Binnen VNG.nl wordt gebruik gemaakt van Piwik Pro. Er is bevestigd dat de softwarecatalogus er ook gebruik van kan maken." ([#92](../../bronduidingen/issues/92.md) r4) De catalogus gebruikt het webstatistiekenpakket dat VNG aanwijst; het hoeft geen open source te zijn.
 - Conform privacy betekent: geen toestemming van de bezoeker nodig, IP-adressen ingekort, geen koppeling met accounts, en de gegevens blijven in de EU.
 
 ### 98 Toekomstvaste techniek
@@ -303,11 +303,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | bestaand |
 | Status | baseline |
-| Bronnen | [PvE 98](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 98](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- De techniek (programmeertaal, packages, tooling) voor de ontwikkeling van de catalogus is toekomstvast; er zijn in Nederland minimaal 100 ontwikkelaars die deze tooling gebruiken en er kennis van hebben ([PvE 98](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De techniek (programmeertaal, packages, tooling) voor de ontwikkeling van de catalogus is toekomstvast; er zijn in Nederland minimaal 100 ontwikkelaars die deze tooling gebruiken en er kennis van hebben ([PvE 98](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 ## Overdraagbaarheid
 
@@ -322,7 +322,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Wens |
 | Herkomst | vervallen |
 | Status | voorgesteld |
-| Bronnen | [PvE 99](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 99](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
@@ -339,13 +339,13 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | bestaand |
 | Status | baseline |
-| Bronnen | [PvE 100](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 100](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- Componenten zijn out-of-the-box geschikt voor installatie binnen een gestandaardiseerd (cloud-)infrastructuurplatform, bijvoorbeeld Haven ([PvE 100](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De componenten zijn geautomatiseerd te testen en te deployen met een CI/CD-pipeline; het doorlopen van de pipeline duurt ten hoogste 1 uur ([PvE 100](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De voorziening is als container te deployen op een infrastructuur zoals Kubernetes ([PvE 100](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Componenten zijn out-of-the-box geschikt voor installatie binnen een gestandaardiseerd (cloud-)infrastructuurplatform, bijvoorbeeld Haven ([PvE 100](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De componenten zijn geautomatiseerd te testen en te deployen met een CI/CD-pipeline; het doorlopen van de pipeline duurt ten hoogste 1 uur ([PvE 100](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De voorziening is als container te deployen op een infrastructuur zoals Kubernetes ([PvE 100](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 ### 101 OTAP-omgevingen
 
@@ -358,11 +358,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 101](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 101](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- Voor de catalogus is een ontwikkel-, test-, acceptatie- en productieomgeving (OTAP) ingericht; VNG en gemeenten hebben toegang tot de acceptatie- en de productieomgeving ([PvE 101](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Voor de catalogus is een ontwikkel-, test-, acceptatie- en productieomgeving (OTAP) ingericht; VNG en gemeenten hebben toegang tot de acceptatie- en de productieomgeving ([PvE 101](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elke omgeving is centraal ingericht, met een vast adres dat VNG kent.
 - De acceptatieomgeving draait de versie die naar productie gaat.
 - De acceptatieomgeving werkt met een geanonimiseerde kopie van productie of met testgegevens, niet met persoonsgegevens uit productie.
@@ -380,13 +380,13 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 102](../bronduidingen/documenten/pve-bijlage-1-2.md); [#87](../bronduidingen/issues/87.md) (goedgekeurd, r3) |
+| Bronnen | [PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md); [#87](../../bronduidingen/issues/87.md) (goedgekeurd, r3) |
 
 **Acceptatiecriteria**
 
-- De gebruiker wordt op een juiste manier geïnformeerd wanneer er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het gaat om meldingen in het scherm, niet om de logging van het systeem: "dit gaat meer over de voorkant van de softwarecatalogus" ([#87](../bronduidingen/issues/87.md) r3). Wat het systeem vastlegt, staat in [90](#90-logging-van-activiteiten).
-- Een handeling die lang duurt, laat zien dat het systeem bezig is: "een timer voor het opbouwen van een view als deze erg lang duurt of iets dat laat zien dat het systeem bezig is" ([#87](../bronduidingen/issues/87.md) r3).
+- De gebruiker wordt op een juiste manier geïnformeerd wanneer er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Het gaat om meldingen in het scherm, niet om de logging van het systeem: "dit gaat meer over de voorkant van de softwarecatalogus" ([#87](../../bronduidingen/issues/87.md) r3). Wat het systeem vastlegt, staat in [90](#90-logging-van-activiteiten).
+- Een handeling die lang duurt, laat zien dat het systeem bezig is: "een timer voor het opbouwen van een view als deze erg lang duurt of iets dat laat zien dat het systeem bezig is" ([#87](../../bronduidingen/issues/87.md) r3).
 - Een melding zegt in gewone taal wat er misging en wat de gebruiker kan doen; een technische foutcode is nooit de enige uitleg.
 - Een fout in een veld staat bij dat veld.
 - Na een fout blijft de invoer van de gebruiker bewaard.
@@ -404,11 +404,11 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
 | Status | voorgesteld |
-| Bronnen | [PvE 103](../bronduidingen/documenten/pve-bijlage-1-2.md) |
+| Bronnen | [PvE 103](../../bronduidingen/documenten/pve-bijlage-1-2.md) |
 
 **Acceptatiecriteria**
 
-- De opgeleverde software wordt door de ontwikkelpartij eerst volledig getest, zodat bij oplevering alle (eerder) ontwikkelde functionaliteit werkt ([PvE 103](../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De opgeleverde software wordt door de ontwikkelpartij eerst volledig getest, zodat bij oplevering alle (eerder) ontwikkelde functionaliteit werkt ([PvE 103](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Bij elke oplevering levert de leverancier een testrapport met het resultaat per acceptatiecriterium, van de nieuwe en van de eerder opgeleverde eisen (regressietest).
 - De tests zijn geautomatiseerd waar dat kan, en draaien in de pipeline van [100](#100-installeerbaar-op-een-gestandaardiseerd-platform).
 - De acceptatietest van VNG volgt op het testrapport.

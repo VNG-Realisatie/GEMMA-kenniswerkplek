@@ -4,14 +4,14 @@ Deze wiki werkt het programma van eisen (PvE, Bijlage 1.2 van de aanbesteding) v
 
 ## Begin hier
 
-- [Procesoverzicht](specificaties/procesoverzicht.md): alle processen van de catalogus in één plaat, met per functiegebied de swimlane en een korte toelichting.
+- [Procesoverzicht](specificaties/processen/procesoverzicht.md): alle processen van de catalogus in één plaat, met per functiegebied de swimlane en een korte toelichting.
 - [Bronnen](docs/bronnen.md): welke bronnen er zijn, hoe zwaar ze tellen en welke voorgaat.
-- [Begrippen](specificaties/begrippen.md): de termen die de specificaties gebruiken.
-- [Informatiemodel](specificaties/informatiemodel.md): de gegevens van de catalogus, met hun betekenis en waardenlijsten.
+- [Begrippen](specificaties/informatiemodel%20en%20begrippen/begrippen.md): de termen die de specificaties gebruiken.
+- [Informatiemodel](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md): de gegevens van de catalogus, met hun betekenis en waardenlijsten.
 
 ## Specificaties
 
-Per functiegebied staat er één pagina, ingedeeld zoals het PvE: [Aanbod](specificaties/aanbod.md), [Gebruik](specificaties/gebruik.md), [Organisatie](specificaties/organisatie.md), [Toegangsbeveiliging](specificaties/toegangsbeveiliging.md), [Beheren content en configuratie](specificaties/beheren-content-en-configuratie.md), [Referentiearchitectuur](specificaties/referentiearchitectuur.md), [API en informatiemodel](specificaties/api-en-informatiemodel.md), [Data-migratie](specificaties/data-migratie.md) en [Niet-functionele eisen](specificaties/niet-functioneel.md). Bovenaan staat een swimlane van het proces. Daarna volgt per PvE-eis de oorspronkelijke tekst, de uitwerking en de toetsbare acceptatiecriteria. Elk criterium verwijst naar zijn bron. Waar bronnen elkaar tegenspreken of iets nog niet beslist is, staat dat bij de eis onder *Conflicten* of *Open vragen*.
+Per functiegebied staat er één pagina, ingedeeld zoals het PvE: [Aanbod](specificaties/eisen/aanbod.md), [Gebruik](specificaties/eisen/gebruik.md), [Organisatie](specificaties/eisen/organisatie.md), [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md), [Beheren content en configuratie](specificaties/eisen/beheren-content-en-configuratie.md), [Referentiearchitectuur](specificaties/eisen/referentiearchitectuur.md), [API en informatiemodel](specificaties/informatiemodel%20en%20begrippen/api-en-informatiemodel.md), [Data-migratie](specificaties/data-migratie/data-migratie.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md). Bovenaan staat een swimlane van het proces. Daarna volgt per PvE-eis de oorspronkelijke tekst, de uitwerking en de toetsbare acceptatiecriteria. Elk criterium verwijst naar zijn bron. Waar bronnen elkaar tegenspreken of iets nog niet beslist is, staat dat bij de eis onder *Conflicten* of *Open vragen*.
 
 ## Mappen
 

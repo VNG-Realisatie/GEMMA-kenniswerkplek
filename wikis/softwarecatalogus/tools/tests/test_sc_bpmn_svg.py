@@ -7,7 +7,7 @@ _spec = importlib.util.spec_from_file_location("sc_bpmn_svg", Path(__file__).res
 bpmn_svg = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bpmn_svg)
 
-BPMN = Path(__file__).resolve().parents[2] / "specificaties" / "platen" / "organisatie-proces.bpmn"
+BPMN = Path(__file__).resolve().parents[2] / "specificaties" / "processen" / "organisatie-proces.bpmn"
 
 
 def test_svg_is_geldig_en_bevat_alle_namen():
