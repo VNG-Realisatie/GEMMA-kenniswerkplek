@@ -10,7 +10,7 @@ Overdracht van 2026-12-10; wordt bij elke overdracht overschreven. Wat gedaan is
   - Relaties met uiteinden en Archi-id: *is deelnemer van*, *is lid van*, *is eigenaar van* (Aanbieder → Software, Dienst, Koppeling; Afnemer → Koppeling), *registreert*, *behoort tot*, *biedt aan voor*, *is geregistreerd door*. Regels R1 en R2 bij Organisatie, R3 (één eigenaar per koppeling) bij Koppeling.
   - Elk element heeft `giv`; vastlegging bij Organisatie (intern ID), Korte en Lange beschrijving en de specialisaties.
   - Pagina heet GIV-Gemeenten; de inleiding volgt de nieuwe regels.
-  - Tool: een uiteinde uit een ander domein staat zonder attributen een rij lager; het overzicht toont alleen de samenhang tussen domeinen (van Organisatie alleen Aanbieder en Afnemer); Vastlegging noemt een relatie naar haar zin.
+  - Tool: een uiteinde uit een ander domein staat zonder attributen een rij lager; het overzicht toont alleen de samenhang tussen domeinen (van Organisatie alleen Aanbieder en Afnemer, direct onder Organisatie), smal en met alleen de naam van een relatie; elk domein heeft de kleur van zijn functiegebied uit de processen (`functiegebied` in `pagina.yaml`; Account: Toegangsbeveiliging), met een legenda; Vastlegging noemt een relatie naar haar zin.
 
 ## Ter beoordeling door de redacteur
 

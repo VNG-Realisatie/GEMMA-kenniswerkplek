@@ -173,7 +173,9 @@ def test_overzichtsplaat_heeft_geen_attributen_en_een_domein_zonder_structuur_ge
     software, rest = GIV_MODEL["begrippen"][4], [b for i, b in enumerate(GIV_MODEL["begrippen"]) if i != 4]
     twee = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": rest}), ({"kop": "Aanbod", "bestand": "aanbod"}, {"begrippen": [software]})])
     overzicht = im.plaat_dot(twee, im.OVERZICHT)
-    assert '"aanbieder" -> "software"' in overzicht and '"aanbieder" -> "g0"' in overzicht and "deelname" in overzicht
+    # tussen domeinen staat het doel een rij lager, met alleen de naam van de relatie
+    assert '"software" -> "aanbieder" [label="Is eigenaar van", taillabel="0..*", headlabel="1", dir=back, arrowtail=vee];' in overzicht
+    assert '"aanbieder" -> "g0"' in overzicht and "deelname" in overzicht
     assert '"gemeente"' not in overzicht and "soort organisatie" not in overzicht and "Is deelnemer van" not in overzicht
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg")), "organisatie") is None
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg2")), im.OVERZICHT) is None
@@ -225,3 +227,15 @@ def test_structuurfouten_van_het_giv_model(tmp_path):
     assert "giv.afwijking is leeg" in fouten(gemeente={"giv": {"afwijking": " "}})
     assert "giv.ontbreekt is true en staat alleen" in fouten(gemeente={"giv": {"ontbreekt": True, "element": "x"}})
     assert "vastlegging is leeg" in fouten(gemeente={"vastlegging": ""})
+
+
+def test_platen_kleuren_per_domein_met_legenda_en_een_onbekend_functiegebied_is_een_fout(tmp_path):
+    org, rest = GIV_MODEL["begrippen"][0], GIV_MODEL["begrippen"][1:]
+    koppen = [{"kop": "Basis", "bestand": "basis", "functiegebied": "Organisatie"}, {"kop": "Aanbod", "bestand": "organisatie", "functiegebied": "Aanbod"}]
+    dot = im.plaat_dot(im.Model(PAGINA, [(koppen[0], {"begrippen": [org]}), (koppen[1], {"begrippen": rest})]), "organisatie")
+    vulling, rand = im.KLEUREN["Organisatie"]
+    assert f'"organisatie" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2"><TR><TD><B>Organisatie</B></TD></TR></TABLE>>, fillcolor="{vulling}", color="{rand}"];' in dot
+    assert '"legenda"' in dot and ">Basis</TD>" in dot and ">Aanbod</TD>" in dot
+    assert '"legenda"' not in im.plaat_dot(im.Model(PAGINA, [(koppen[1], {"begrippen": GIV_MODEL["begrippen"]})]), "organisatie")  # één domein: geen legenda
+    fout = im.Model(PAGINA, [({"kop": "X", "bestand": "x", "functiegebied": "Onbekend"}, {"begrippen": []})])
+    assert im.controleer_model(fout) == ["sectie X: onbekend functiegebied 'Onbekend'; kies uit KLEUREN in bpmn_svg.py"]

@@ -7,14 +7,19 @@ inleiding:
 secties:
 - kop: Organisatie
   bestand: organisatie
+  functiegebied: Organisatie
 - kop: Account, accountkoppeling en contactpersoon
   bestand: account
+  functiegebied: Toegangsbeveiliging
 - kop: Aanbod
   bestand: aanbod
+  functiegebied: Aanbod
 - kop: Gebruik
   bestand: gebruik
+  functiegebied: Gebruik
 - kop: Referentiearchitectuur
   bestand: referentiearchitectuur
+  functiegebied: Referentiearchitectuur
 - kop: Alle objecten
   bestand: alle-objecten
 - kop: Waardenlijsten

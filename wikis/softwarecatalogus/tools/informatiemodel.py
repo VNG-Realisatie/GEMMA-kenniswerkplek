@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import importlib.util
 import json
 import re
 import shutil
@@ -21,6 +22,12 @@ from pathlib import Path
 from typing import Callable
 
 import yaml
+
+_bpmn = importlib.util.spec_from_file_location("sc_bpmn_svg", Path(__file__).with_name("bpmn_svg.py"))
+bpmn_svg = importlib.util.module_from_spec(_bpmn)
+_bpmn.loader.exec_module(bpmn_svg)
+# Functiegebied → (vulling, rand); de platen gebruiken dezelfde kleuren als de processen.
+KLEUREN = bpmn_svg.KLEUREN
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]
 YAML_DIR = "werkwijze/informatiemodel"
@@ -66,6 +73,10 @@ class Model:
 
     def per_id(self) -> dict[str, dict]:
         return {b["id"]: b for b in self.begrippen()}
+
+    def domein(self) -> dict[str, dict]:
+        """Per begrip-id de sectie (kop uit pagina.yaml) waarin het staat."""
+        return {b["id"]: kop for kop, inhoud in self.secties if inhoud for b in inhoud.get("begrippen", [])}
 
     def attribuutgroepen(self):
         """(eigenaar, attributen): per begrip met attributen, en per sectie met attributen voor alle objecten (eigenaar None)."""
@@ -188,6 +199,7 @@ def controleer_model(model: Model) -> list[str]:
         elif "beheer" in b and b["beheer"] not in BEHEER:
             fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
     fouten += controleer_begrippen(model, ids)
+    fouten += [f"sectie {kop['kop']}: onbekend functiegebied {kop['functiegebied']!r}; kies uit KLEUREN in bpmn_svg.py" for kop, _ in model.secties if "functiegebied" in kop and kop["functiegebied"] not in KLEUREN]
     for eigenaar, attributen in model.attribuutgroepen():
         gezien: set[str] = set()
         for a in attributen:
@@ -381,19 +393,26 @@ def heeft_structuur(begrippen: list[dict]) -> bool:
     return any((b["soort"] in ("specialisatie", "relatie") and "van" in b) or b["soort"] == "regel" for b in begrippen)
 
 
-def knoop(b: dict, met_attributen: bool) -> str:
-    """Een objecttype als vak: de naam, en onder een streep de attributen."""
+def knoop(b: dict, met_attributen: bool, kop: dict) -> str:
+    """Een objecttype als vak in de kleur van zijn domein: de naam, en onder een streep de attributen."""
     rijen = [f'<TR><TD><B>{html.escape(b["naam"])}</B></TD></TR>']
     if met_attributen and b.get("attributen"):
         rijen.append("<HR/>")
         rijen += [f'<TR><TD ALIGN="LEFT">{html.escape(attribuutnaam(a))}</TD></TR>' for a in alfabetisch(b["attributen"], attribuutnaam)]
-    return f'"{b["id"]}" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2">{"".join(rijen)}</TABLE>>];'
+    kleur = f', fillcolor="{KLEUREN[kop["functiegebied"]][0]}", color="{KLEUREN[kop["functiegebied"]][1]}"' if kop.get("functiegebied") else ""
+    return f'"{b["id"]}" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2">{"".join(rijen)}</TABLE>>{kleur}];'
+
+
+def legenda(koppen: list[dict]) -> str:
+    """Een vak met per getoond domein zijn kleur, zoals de legenda van de processen."""
+    rijen = "".join(f'<TR><TD WIDTH="20" BGCOLOR="{KLEUREN[k["functiegebied"]][0]}" COLOR="{KLEUREN[k["functiegebied"]][1]}" BORDER="1"> </TD><TD ALIGN="LEFT">{html.escape(k["kop"])}</TD></TR>' for k in koppen)
+    return f'"legenda" [shape=plaintext, style="", label=<<TABLE BORDER="0" CELLSPACING="4">{rijen}</TABLE>>];'
 
 
 def overzicht_selectie(model: Model, relaties: list[dict], specialisaties: list[dict], objecten: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
     """Het overzicht toont de samenhang tussen de domeinen: een specialisatie alleen als zij een relatie met een ander domein heeft (van Organisatie alleen Aanbieder en Afnemer), een relatie alleen tussen getoonde objecten, en geen object zonder relatie of specialisatie."""
-    domein = {b["id"]: kop["bestand"] for kop, inhoud in model.secties if inhoud for b in inhoud.get("begrippen", [])}
-    over_grens = {e for r in relaties if domein[r["van"]] != domein[r["naar"]] for e in (r["van"], r["naar"])}
+    domein = model.domein()
+    over_grens = {e for r in relaties if domein[r["van"]] is not domein[r["naar"]] for e in (r["van"], r["naar"])}
     specialisaties = [b for b in specialisaties if b["id"] in over_grens]
     zichtbaar = {b["id"] for b in objecten if "van" not in b} | {b["id"] for b in specialisaties}
     relaties = [r for r in relaties if r["van"] in zichtbaar and r["naar"] in zichtbaar]
@@ -420,8 +439,13 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
             if eind and eind not in getoond:
                 objecten.append(namen[eind])
                 getoond.add(eind)
-    regels = ['digraph giv_gemeenten {', '  rankdir=BT; nodesep=0.5; ranksep=0.7;', '  node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];', '  edge [fontname="Helvetica", fontsize=9];']
-    regels += [f"  {knoop(b, not overzicht and b['id'] in eigen)}" for b in objecten]
+    domein = model.domein()
+    regels = ['digraph giv_gemeenten {', f'  rankdir=BT; nodesep={0.3 if overzicht else 0.5}; ranksep=0.6;',
+              '  node [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11];', '  edge [fontname="Helvetica", fontsize=9];']
+    regels += [f"  {knoop(b, not overzicht and b['id'] in eigen, domein[b['id']])}" for b in objecten]
+    koppen = [kop for kop, _ in model.secties if kop.get("functiegebied") and any(domein[b["id"]] is kop for b in objecten)]
+    if len(koppen) > 1:
+        regels += [f"  {legenda(koppen)}", '  { rank=max; "legenda"; }']  # op de bovenste rij, waar ruimte is
     groepen: dict[tuple[str, str], list[dict]] = {}
     for b in specialisaties:
         groepen.setdefault((b["van"], b["keuze"]), []).append(b)
@@ -430,14 +454,15 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         regels.append(f'  "g{n}" [shape=plaintext, style="", label="{tekst}"];')
         regels.append(f'  "g{n}" -> "{van}" [arrowhead=empty];')
         regels += [f'  "{k["id"]}" -> "g{n}" [arrowhead=none];' for k in alfabetisch(kinderen)]
-    domein = {b["id"]: kop["bestand"] for kop, inhoud in model.secties if inhoud for b in inhoud.get("begrippen", [])}
-    tussen_domeinen = {r["id"] for r in relaties if overzicht and domein[r["van"]] != domein[r["naar"]]}
+    # In het overzicht staat het doel van een relatie een rij lager, behalve een objecttype met specialisaties: dat blijft bovenaan.
+    supertypen = {b["van"] for b in specialisaties}
+    omlaag = {r["id"] for r in relaties if overzicht and r["naar"] not in supertypen}
     for r in alfabetisch(relaties):
-        naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") else r["naam"]
-        if r["naar"] not in eigen and r["van"] in eigen:  # andersom getekend, zodat het uiteinde uit een ander domein een rij lager staat
+        naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") and not overzicht else r["naam"]  # het overzicht spaart breedte
+        if (r["naar"] not in eigen and r["van"] in eigen) or r["id"] in omlaag:  # andersom getekend, zodat het doel (uit een ander domein) een rij lager staat
             regels.append(f'  "{r["naar"]}" -> "{r["van"]}" [label="{naam}", taillabel="{r["kardinaliteit_naar"]}", headlabel="{r["kardinaliteit_van"]}", dir=back, arrowtail=vee];')
-        else:  # binnen het domein telt een relatie niet mee voor de rijen; vanuit een ander domein, en in het overzicht tussen domeinen, wel
-            regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee{", constraint=false" if r["van"] in eigen and r["id"] not in tussen_domeinen else ""}];')
+        else:  # binnen het domein en naar een objecttype met specialisaties telt een relatie niet mee voor de rijen; vanuit een ander domein wel
+            regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee{", constraint=false" if r["van"] in eigen else ""}];')
     if not overzicht:
         for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=lambda r: r["nummer"]):
             regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')
