@@ -1,10 +1,11 @@
-"""tools/informatiemodel.py: YAML controleren, renderen en vergelijken met het Archi-model, op een kleine wiki in een tijdelijke map."""
+"""tools/informatiemodel.py: YAML controleren, renderen (pagina's en platen) en de Archi-id's controleren, op een kleine wiki in een tijdelijke map."""
 import importlib.util
 import json
+import shutil
 import sys
-import zipfile
 from pathlib import Path
 
+import pytest
 import yaml
 
 _spec = importlib.util.spec_from_file_location("sc_informatiemodel", Path(__file__).resolve().parents[1] / "informatiemodel.py")
@@ -16,22 +17,13 @@ PAGINA = {
     "titel": "Informatiemodel", "bijgewerkt": "2026-01-01", "inleiding": ["Inleiding."],
     "secties": [{"kop": "Organisatie", "bestand": "organisatie"}, {"kop": "Waardenlijsten", "bestand": None}],
     "waardenlijsten_tekst": ["Slot."],
+    "vastlegging": {"titel": "Vastlegging", "bijgewerkt": "2026-01-01", "inleiding": ["Wat het model niet zegt."]},
 }
 ORGANISATIE = {"tekst": ["Uitleg."], "begrippen": [
     {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "Een d.", "bron": "[m](../x.md)", "andere_termen": "GIV: x"},
     {"id": "type", "naam": "Type", "soort": "waardenlijst", "beheer": "vast", "archi": ["id-b"], "definitie": "d", "bron": "b"},
     {"id": "gemeente", "naam": "Gemeente", "soort": "waarde", "van": "type", "definitie": "d", "bron": "b"},
 ]}
-XML = """<model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<element xsi:type="archimate:ArchimateDiagramModel" name="Informatiedomein organisatie">
-<child xsi:type="archimate:DiagramObject" archimateElement="id-a"/>
-<child xsi:type="archimate:DiagramObject" archimateElement="id-b"/>
-<child xsi:type="archimate:DiagramObject" archimateElement="id-c"/>
-</element>
-<element xsi:type="archimate:ArchimateDiagramModel" name="Andere view"><child archimateElement="id-d"/></element>
-</model>"""
-
-
 def wiki(tmp_path, organisatie=ORGANISATIE):
     (tmp_path / "werkwijze" / "informatiemodel").mkdir(parents=True)
     (tmp_path / "werkwijze" / "informatiemodel" / "pagina.yaml").write_text(yaml.safe_dump(PAGINA))
@@ -40,9 +32,7 @@ def wiki(tmp_path, organisatie=ORGANISATIE):
     m.mkdir(parents=True)
     namen = {"id-a": "Organisatie", "id-b": "Type", "id-c": "Sector", "id-d": "Buiten view"}
     elementen = {i: {"naam": n, "type": "data-object"} for i, n in namen.items()}
-    (m / "softwarecatalogus.json").write_text(json.dumps({"data": {"elementen": elementen}}))
-    with zipfile.ZipFile(m / "softwarecatalogus.archimate", "w") as z:
-        z.writestr("model.xml", XML)
+    (m / "softwarecatalogus.json").write_text(json.dumps({"data": {"elementen": elementen, "relaties": {"id-r": {"naam": ""}}}}))
     return tmp_path
 
 
@@ -80,27 +70,6 @@ def test_structuurfouten(tmp_path):
     assert "L: veld beheer" in fouten and "onbekend beheer" in fouten and "E: veld beheer" in fouten
 
 
-def test_dekking_meldt_object_op_view_zonder_begrip_maar_niet_buiten_de_views(tmp_path):
-    root = wiki(tmp_path)
-    alle, in_views = im.data_objecten(im.nieuwste_archi(root))
-    assert in_views == {"id-a", "id-b", "id-c"}
-    d = im.dekking(im.laad(root), alle, in_views)
-    assert d.fouten == ["Data-object Sector (id-c) staat op een informatiemodelview maar heeft geen begrip"]
-    assert "id-c" in im.skelet(im.laad(root), alle, in_views)
-
-
-def test_dekking_meldt_onbekend_archi_id_en_entiteit_zonder_archi(tmp_path):
-    org = {"begrippen": [
-        {"id": "x", "naam": "X", "soort": "entiteit", "archi": "id-zz", "definitie": "d", "bron": "b"},
-        {"id": "y", "naam": "Y", "soort": "entiteit", "definitie": "d", "bron": "b"},
-    ]}
-    root = wiki(tmp_path, org)
-    alle, in_views = im.data_objecten(im.nieuwste_archi(root))
-    d = im.dekking(im.laad(root), alle, in_views)
-    assert any("id-zz" in f for f in d.fouten)
-    assert d.meldingen == ["Y (entiteit) staat niet in het Archi-model"]
-
-
 def test_attributen_worden_gecontroleerd_gerenderd_en_tellen_mee_in_de_dekking(tmp_path):
     org = {"begrippen": [
         {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "d", "bron": "b", "attributen": [
@@ -114,7 +83,7 @@ def test_attributen_worden_gecontroleerd_gerenderd_en_tellen_mee_in_de_dekking(t
     assert im.controleer_model(model) == []
     uit = im.render(model)
     assert "| G: Type | d. r. | waardenlijst Soorten, ?..1 | b |\n| Naam | d. *Andere termen:* GIV: n | tekst, 1 | b |\n" in uit
-    assert im.dekking(model, *im.data_objecten(im.nieuwste_archi(root))).fouten == []
+    assert im.dekking(model, im.archi_bekend(im.nieuwste_archi(root))) == []
 
 
 def test_attribuutfouten(tmp_path):
@@ -126,3 +95,121 @@ def test_attribuutfouten(tmp_path):
     fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path, org))))
     for deel in ("onbekend type", "onbekende kardinaliteit", "twee keer", "geen waardenlijst", "precies bij type", "bron ontbreekt"):
         assert deel in fouten
+
+
+def test_dekking_meldt_een_archi_id_dat_niet_meer_bestaat_maar_laat_een_nieuw_element_en_een_relatie_toe(tmp_path):
+    org = {"begrippen": [
+        {"id": "x", "naam": "X", "soort": "entiteit", "archi": "id-zz", "definitie": "d", "bron": "b"},
+        {"id": "y", "naam": "Y", "soort": "entiteit", "definitie": "d", "bron": "b"},
+        {"id": "r", "naam": "R", "soort": "relatie", "archi": ["id-r", "id-gone"], "definitie": "d", "bron": "b"},
+    ]}
+    root = wiki(tmp_path, org)
+    assert im.dekking(im.laad(root), im.archi_bekend(im.nieuwste_archi(root))) == [
+        "X: Archi-id id-zz bestaat niet in het Archi-model", "R: Archi-id id-gone bestaat niet in het Archi-model"]
+
+
+# De organisatie van het GIV-Gemeenten: specialisaties met generalisatie, relaties met uiteinden, een regel, giv en vastlegging.
+GIV_MODEL = {"tekst": ["Uitleg."], "begrippen": [
+    {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "attributen": [
+        {"id": "n", "naam": "Organisatienaam", "definitie": "d.", "type": "tekst", "kardinaliteit": "1", "bron": "b", "giv": {"element": "organisatienaam"}},
+        {"id": "k", "naam": "Korte beschrijving", "definitie": "d.", "type": "tekst", "kardinaliteit": "0..1", "bron": "b",
+         "vastlegging": "Platte tekst, ten hoogste 300 tekens ([Organisatie 71](../eisen/organisatie.md#71)).", "giv": {"ontbreekt": True}}]},
+    {"id": "gemeente", "naam": "Gemeente", "soort": "specialisatie", "van": "organisatie", "keuze": "soort organisatie", "indeling": "disjunct", "volledig": True,
+     "definitie": "Organisatie van een gemeente.", "bron": "b", "giv": {"element": "Organisatie met organisatietype", "afwijking": "een specialisatie in plaats van een codelijst"},
+     "vastlegging": "organisatietype = Gemeente", "archimate_type": "BusinessActor", "gemma_type": "Gemeente"},
+    {"id": "samenwerking", "naam": "Samenwerking", "soort": "specialisatie", "van": "organisatie", "keuze": "soort organisatie", "indeling": "disjunct", "volledig": True, "definitie": "d", "bron": "b"},
+    {"id": "aanbieder", "naam": "Aanbieder", "soort": "specialisatie", "van": "organisatie", "keuze": "deelname", "indeling": "overlappend", "definitie": "d", "bron": "b"},
+    {"id": "software", "naam": "Software", "soort": "entiteit", "definitie": "d", "bron": "b"},
+    {"id": "deelnemer", "naam": "Is deelnemer van", "soort": "relatie", "van": "gemeente", "naar": "samenwerking", "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*",
+     "terugnaam": "Heeft als deelnemer", "definitie": "d", "bron": "b"},
+    {"id": "eigenaar", "naam": "Is eigenaar van", "soort": "relatie", "van": "aanbieder", "naar": "software", "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*", "definitie": "d", "bron": "b"},
+    {"id": "r1", "naam": "Afnemer is gemeente of samenwerking", "soort": "regel", "nummer": "R1", "bij": "organisatie", "definitie": "Een afnemer is een gemeente of een samenwerking.", "bron": "b"},
+]}
+
+
+def test_giv_model_is_geldig_en_rendert_generalisatie_relaties_regels_en_plaatverwijzing(tmp_path):
+    model = im.laad(wiki(tmp_path, GIV_MODEL))
+    assert im.controleer_model(model) == []
+    uit = im.render(model)
+    assert "### Gemeente\n\n*Specialisatie.* Organisatie van een gemeente.\n\nSoort Organisatie, keuze *soort organisatie* (disjunct en volledig).\n" in uit
+    assert "Soort Organisatie, keuze *deelname* (overlappend)." in uit
+    assert "| Is deelnemer van | Gemeente (1) is deelnemer van Samenwerking (0..*). Terug: Samenwerking heeft als deelnemer Gemeente. d | b |" in uit
+    assert "#### Regels\n\n| Regel | Definitie | Bron |\n|---|---|---|\n| R1: Afnemer is gemeente of samenwerking | Een afnemer is een gemeente of een samenwerking. | b |\n" in uit
+    assert "## Organisatie\n\nUitleg.\n\n![Plaat van Organisatie](platen/organisatie.svg)\n" in uit
+    assert "![Overzicht van het GIV-Gemeenten](platen/overzicht.svg)\n" in uit
+
+
+def test_pagina_vastlegging_toont_giv_vastlegging_en_soorten_alfabetisch_zonder_lege_secties(tmp_path):
+    uit = im.render_vastlegging(im.laad(wiki(tmp_path, GIV_MODEL)))
+    assert uit.startswith("---\nid: vastlegging\ntype: specificaties\nbijgewerkt: 2026-01-01\n---\n")
+    assert "## Afbeelding op het GIV\n\n| Element | GIV |\n|---|---|\n| Gemeente | `Organisatie met organisatietype` — *bewuste afwijking:* een specialisatie in plaats van een codelijst |\n" in uit
+    assert "| Organisatie: Korte beschrijving | *ontbreekt in het GIV* |\n| Organisatie: Organisatienaam | `organisatienaam` |\n" in uit
+    assert "| Gemeente | organisatietype = Gemeente |\n| Organisatie: Korte beschrijving | Platte tekst" in uit
+    assert "## Soorten uit de referentiearchitectuur\n\n| Objecttype | ArchiMate-type | GEMMA type |\n|---|---|---|\n| Gemeente | BusinessActor | Gemeente |\n" in uit
+    leeg = im.render_vastlegging(im.laad(wiki(tmp_path / "leeg")))
+    assert "##" not in leeg and "Wat het model niet zegt." in leeg
+
+
+def test_plaat_toont_vakken_generalisaties_relaties_en_regels(tmp_path):
+    dot = im.plaat_dot(im.laad(wiki(tmp_path, GIV_MODEL)), "organisatie")
+    assert '"gemeente" -> "g1" [arrowhead=none];' in dot and '"g1" -> "organisatie" [arrowhead=empty];' in dot and '"aanbieder" -> "g0"' in dot
+    assert "soort organisatie\\n{disjunct en volledig}" in dot and "deelname\\n{overlappend}" in dot
+    assert '"gemeente" -> "samenwerking" [label="Is deelnemer van / Heeft als deelnemer", taillabel="1", headlabel="0..*"' in dot
+    assert "<TD ALIGN=\"LEFT\">Organisatienaam</TD>" in dot
+    assert '"r1" [shape=note, style="", label="R1: Afnemer is gemeente of samenwerking"];' in dot and '"r1" -> "organisatie" [style=dashed' in dot
+
+
+def test_overzichtsplaat_heeft_geen_attributen_en_een_domein_zonder_structuur_geen_plaat(tmp_path):
+    model = im.laad(wiki(tmp_path, GIV_MODEL))
+    overzicht = im.plaat_dot(model, im.OVERZICHT)
+    assert "Organisatienaam" not in overzicht and "R1" not in overzicht and '"software"' in overzicht
+    assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg")), "organisatie") is None
+    assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg2")), im.OVERZICHT) is None
+
+
+def test_uitvoer_schrijft_en_controleert_pagina_vastlegging_en_platen_en_ruimt_een_oude_plaat_op(tmp_path):
+    root = wiki(tmp_path, GIV_MODEL)
+    model = im.laad(root)
+    bestanden = im.uitvoer(model, svg=lambda dot: "<svg/>")
+    assert set(bestanden) == {im.PAGINA, im.VASTLEGGING, f"{im.PLATEN_DIR}/organisatie.svg", f"{im.PLATEN_DIR}/overzicht.svg"}
+    assert len(im.verschillen(root, bestanden)) == 4
+    im.schrijf(root, bestanden)
+    assert im.verschillen(root, bestanden) == []
+    (root / im.PLATEN_DIR / "oud.svg").write_text("<svg/>")
+    assert im.verschillen(root, bestanden) == [f"{im.PLATEN_DIR}/oud.svg hoort niet bij de YAML; draai render."]
+    im.schrijf(root, bestanden)
+    assert not (root / im.PLATEN_DIR / "oud.svg").exists()
+
+
+@pytest.mark.skipif(not shutil.which("dot"), reason="Graphviz ontbreekt")
+def test_dot_naar_svg_geeft_een_svg_zonder_versiecommentaar(tmp_path):
+    svg = im.dot_naar_svg(im.plaat_dot(im.laad(wiki(tmp_path, GIV_MODEL)), "organisatie"))
+    assert svg.lstrip().startswith(("<?xml", "<svg")) and "<!--" not in svg and "Organisatie" in svg
+
+
+def test_structuurfouten_van_het_giv_model(tmp_path):
+    aantal = iter(range(100))
+
+    def fouten(*extra, **vervang):
+        begrippen = [dict(b, **vervang.get(b["id"], {})) for b in GIV_MODEL["begrippen"]] + list(extra)
+        return "\n".join(im.controleer_model(im.laad(wiki(tmp_path / str(next(aantal)), {"begrippen": begrippen}))))
+
+    assert "'van' (bestaat-niet) is geen entiteit of specialisatie" in fouten(gemeente={"van": "bestaat-niet"})
+    assert "veld keuze ontbreekt" in fouten(gemeente={"keuze": ""})
+    assert "indeling is disjunct of overlappend" in fouten(gemeente={"indeling": "ongeveer"})
+    assert "wijkt af van de andere specialisaties" in fouten(samenwerking={"volledig": False})
+    assert "veld naar ontbreekt" in "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "zonder-naar", {"begrippen": [{k: v for k, v in b.items() if k != "naar"} for b in GIV_MODEL["begrippen"]]}))))
+    assert "onbekende kardinaliteit_naar" in fouten(eigenaar={"kardinaliteit_naar": "veel"})
+    assert "'naar' (r1) is geen entiteit of specialisatie" in fouten(eigenaar={"naar": "r1"})
+    assert "veld kardinaliteit_van hoort bij een relatie" in fouten(software={"kardinaliteit_van": "1"})
+    assert "terugnaam hoort bij een relatie met uiteinden" in fouten({"id": "z", "naam": "Z", "soort": "relatie", "terugnaam": "x", "definitie": "d", "bron": "b"})
+    assert "nummer R1 komt twee keer voor" in fouten({"id": "r2", "naam": "R2", "soort": "regel", "nummer": "R1", "bij": "organisatie", "definitie": "d", "bron": "b"})
+    assert "'bij' (software2) is geen entiteit of specialisatie" in fouten(r1={"bij": "software2"})
+    assert "veld nummer ontbreekt" in fouten(r1={"nummer": ""})
+    assert "veld nummer hoort bij een regel" in fouten(software={"nummer": "R9"})
+    assert "archimate_type en gemma_type horen samen" in fouten(software={"archimate_type": "Node"})
+    assert "veld keuze hoort bij een specialisatie met 'van'" in fouten(software={"keuze": "x"})
+    assert "giv is een tabel" in fouten(gemeente={"giv": "organisatienaam"})
+    assert "giv.afwijking is leeg" in fouten(gemeente={"giv": {"afwijking": " "}})
+    assert "giv.ontbreekt is true en staat alleen" in fouten(gemeente={"giv": {"ontbreekt": True, "element": "x"}})
+    assert "vastlegging is leeg" in fouten(gemeente={"vastlegging": ""})

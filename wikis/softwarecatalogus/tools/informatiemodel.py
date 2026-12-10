@@ -1,9 +1,8 @@
-"""Informatiemodel van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron, `specificaties/informatiemodel en begrippen/informatiemodel.md` wordt eruit gegenereerd.
+"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `informatiemodel.md` en `vastlegging.md` en de platen in `platen/` worden eruit gegenereerd.
 
 Opdrachten:
-  render   schrijf specificaties/informatiemodel en begrippen/informatiemodel.md (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
-  dekking  vergelijk de YAML met het Archi-model (nieuwste momentopname in bronnen/modellen/)
-  skelet   toon een lege begrip-regel (YAML) voor elk data-object van de informatiemodelviews dat nog geen begrip heeft
+  render   schrijf de pagina's en platen (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
+  dekking  controleer of elk `archi`-id nog bestaat in het Archi-model (nieuwste momentopname in bronnen/modellen/)
 
 Gebruik: uv run python wikis/softwarecatalogus/tools/informatiemodel.py <opdracht>
 """
@@ -11,36 +10,46 @@ Gebruik: uv run python wikis/softwarecatalogus/tools/informatiemodel.py <opdrach
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
+import shutil
+import subprocess
 import sys
-import zipfile
-import xml.etree.ElementTree as ET
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable
 
 import yaml
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]
 YAML_DIR = "werkwijze/informatiemodel"
-PAGINA = "specificaties/informatiemodel en begrippen/informatiemodel.md"
-SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde"}
-VIEWS = {
-    "Informatiemodel Softwarecatalogus gemeenten",
-    "Informatiedomein aanbod en gebruik",
-    "Informatiedomein organisatie",
-    "Informatiedomein referentiearchitectuur",
-}
-XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
+PAGINA_DIR = "specificaties/informatiemodel en begrippen"
+PAGINA = f"{PAGINA_DIR}/informatiemodel.md"
+VASTLEGGING = f"{PAGINA_DIR}/vastlegging.md"
+PLATEN_DIR = f"{PAGINA_DIR}/platen"
+OVERZICHT = "overzicht"
+SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde", "regel"}
+# Soorten die een plek in de structuur hebben: een relatie loopt ertussen, een specialisatie hoort bij een ervan, een regel hoort bij een ervan.
+OBJECTEN = {"entiteit", "specialisatie"}
 MARKERING = "<!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->"
-# Soorten die een eigen kop met attributentabel krijgen; relaties en waardenlijsten staan per sectie in een eigen tabel.
+# Soorten die een eigen kop met attributentabel krijgen; relaties, regels en waardenlijsten staan per sectie of per object in een eigen tabel.
 OBJECTSOORTEN = ("entiteit", "specialisatie", "gegeven")
 ATTRIBUUTKOLOMMEN = ("Attribuut", "Definitie en regels", "Type en kardinaliteit", "Bron")
 RELATIEKOLOMMEN = ("Relatie", "Definitie", "Bron")
+REGELKOLOMMEN = ("Regel", "Definitie", "Bron")
 WAARDENLIJSTKOLOMMEN = ("Waardenlijst en waarden", "Definitie", "Beheer", "Bron")
+GIVKOLOMMEN = ("Element", "GIV")
+VASTLEGGINGKOLOMMEN = ("Element", "Vastlegging")
+SOORTKOLOMMEN = ("Objecttype", "ArchiMate-type", "GEMMA type")
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 TYPEN = {"tekst", "getal", "bedrag", "datum", "ja/nee", "URL", "e-mailadres", "telefoonnummer", "document", "waardenlijst", "open"}
+# Hoe de specialisaties van één keuze zich verhouden: een instantie is van één ervan, of van meer.
+INDELINGEN = {"disjunct", "overlappend"}
+# Het veld `giv`: het GIV-element, `ontbreekt` in het GIV, of een bewuste `afwijking` met de reden.
+GIV_SLEUTELS = {"element", "ontbreekt", "afwijking"}
+EINDEN = ("van", "naar", "kardinaliteit_van", "kardinaliteit_naar")
 # `?` is de kant die nog niet beslist is; `open`: beide kanten.
 KARDINALITEIT = re.compile(r"^(1|open|[01?]\.\.[1*?])$")
 
@@ -54,6 +63,9 @@ class Model:
         for _, inhoud in self.secties:
             if inhoud:
                 yield from inhoud.get("begrippen", [])
+
+    def per_id(self) -> dict[str, dict]:
+        return {b["id"]: b for b in self.begrippen()}
 
     def attribuutgroepen(self):
         """(eigenaar, attributen): per begrip met attributen, en per sectie met attributen voor alle objecten (eigenaar None)."""
@@ -75,8 +87,86 @@ def laad(root: Path = WIKI_ROOT) -> Model:
     return Model(pagina, [(s, lees(s["bestand"]) if s["bestand"] else None) for s in pagina["secties"]])
 
 
+def gegevenselementen(model: Model):
+    """(naam voor de lezer, element): elk begrip en elk attribuut, voor de velden `giv` en `vastlegging`."""
+    for b in model.begrippen():
+        yield b["naam"], b
+    for eigenaar, attributen in model.attribuutgroepen():
+        for a in attributen:
+            yield f"{eigenaar['naam'] if eigenaar else 'Alle objecten'}: {attribuutnaam(a)}", a
+
+
+def controleer_giv(naam: str, giv) -> list[str]:
+    if not isinstance(giv, dict) or not giv or set(giv) - GIV_SLEUTELS:
+        return [f"{naam}: giv is een tabel met element, ontbreekt en/of afwijking"]
+    fouten = []
+    for sleutel in ("element", "afwijking"):
+        if sleutel in giv and not (isinstance(giv[sleutel], str) and giv[sleutel].strip()):
+            fouten.append(f"{naam}: giv.{sleutel} is leeg")
+    if "ontbreekt" in giv and (giv["ontbreekt"] is not True or len(giv) > 1):
+        fouten.append(f"{naam}: giv.ontbreekt is true en staat alleen")
+    return fouten
+
+
+def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
+    """Specialisatie met generalisatie, relatie met uiteinden, regel bij een object, ArchiMate- en GEMMA-type."""
+    fouten: list[str] = []
+    groepen: dict[tuple[str, str], tuple] = {}
+    nummers: set[str] = set()
+    for b in model.begrippen():
+        naam, soort = b["naam"], b.get("soort")
+        if "van" in b:
+            if soort == "waarde":
+                if ids.get(b["van"]) != "waardenlijst":
+                    fouten.append(f"{naam}: 'van' ({b['van']}) is geen waardenlijst")
+            elif soort in ("specialisatie", "relatie"):
+                if ids.get(b["van"]) not in OBJECTEN:
+                    fouten.append(f"{naam}: 'van' ({b['van']}) is geen entiteit of specialisatie")
+            else:
+                fouten.append(f"{naam}: 'van' hoort alleen bij een waarde, specialisatie of relatie")
+        if soort == "specialisatie" and "van" in b:
+            if not b.get("keuze"):
+                fouten.append(f"{naam}: veld keuze ontbreekt (de naam van de generalisatie)")
+            if b.get("indeling") not in INDELINGEN:
+                fouten.append(f"{naam}: indeling is {' of '.join(sorted(INDELINGEN))}, niet {b.get('indeling')!r}")
+            if not isinstance(b.get("volledig", False), bool):
+                fouten.append(f"{naam}: volledig is true of false")
+            eigenschappen = (b.get("indeling"), b.get("volledig", False))
+            if groepen.setdefault((b["van"], b.get("keuze")), eigenschappen) != eigenschappen:
+                fouten.append(f"{naam}: indeling of volledig wijkt af van de andere specialisaties van keuze {b.get('keuze')!r}")
+        else:
+            for veld in ("keuze", "indeling", "volledig"):
+                if veld in b:
+                    fouten.append(f"{naam}: veld {veld} hoort bij een specialisatie met 'van'")
+        if soort == "relatie":
+            aanwezig = [v for v in EINDEN if v in b]
+            if aanwezig:
+                fouten += [f"{naam}: veld {v} ontbreekt (een relatie heeft twee uiteinden)" for v in EINDEN if v not in b]
+                if "naar" in b and ids.get(b["naar"]) not in OBJECTEN:
+                    fouten.append(f"{naam}: 'naar' ({b['naar']}) is geen entiteit of specialisatie")
+                fouten += [f"{naam}: onbekende {v} {b[v]!r}" for v in EINDEN[2:] if v in b and not KARDINALITEIT.match(str(b[v]))]
+            elif "terugnaam" in b:
+                fouten.append(f"{naam}: terugnaam hoort bij een relatie met uiteinden")
+        else:
+            fouten += [f"{naam}: veld {v} hoort bij een relatie" for v in (*EINDEN[1:], "terugnaam") if v in b]
+        if soort == "regel":
+            if not b.get("nummer"):
+                fouten.append(f"{naam}: veld nummer ontbreekt")
+            elif b["nummer"] in nummers:
+                fouten.append(f"{naam}: nummer {b['nummer']} komt twee keer voor")
+            nummers.add(b.get("nummer"))
+            if ids.get(b.get("bij")) not in OBJECTEN:
+                fouten.append(f"{naam}: 'bij' ({b.get('bij')}) is geen entiteit of specialisatie")
+        else:
+            fouten += [f"{naam}: veld {v} hoort bij een regel" for v in ("nummer", "bij") if v in b]
+        soorten = [v for v in ("archimate_type", "gemma_type") if v in b]
+        if soorten and (soort not in OBJECTEN or len(soorten) < 2):
+            fouten.append(f"{naam}: archimate_type en gemma_type horen samen bij een entiteit of specialisatie")
+    return fouten
+
+
 def controleer_model(model: Model) -> list[str]:
-    """Structuur van de YAML: unieke id's, bekende soorten, `van` verwijst naar een waardenlijst, lege cellen verboden."""
+    """Structuur van de YAML: unieke id's, bekende soorten, verwijzingen naar bestaande elementen, lege cellen verboden."""
     fouten: list[str] = []
     ids: dict[str, str] = {}
     for b in model.begrippen():
@@ -93,11 +183,7 @@ def controleer_model(model: Model) -> list[str]:
             fouten.append(f"{naam}: veld beheer hoort precies bij een waardenlijst")
         elif "beheer" in b and b["beheer"] not in BEHEER:
             fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
-    for b in model.begrippen():
-        if "van" in b and ids.get(b["van"]) != "waardenlijst":
-            fouten.append(f"{b['naam']}: 'van' ({b['van']}) is geen waardenlijst")
-        if "van" in b and b.get("soort") != "waarde":
-            fouten.append(f"{b['naam']}: 'van' hoort alleen bij een waarde")
+    fouten += controleer_begrippen(model, ids)
     for eigenaar, attributen in model.attribuutgroepen():
         gezien: set[str] = set()
         for a in attributen:
@@ -116,6 +202,11 @@ def controleer_model(model: Model) -> list[str]:
                 fouten.append(f"{naam}: veld waardenlijst hoort precies bij type waardenlijst")
             elif "waardenlijst" in a and ids.get(a["waardenlijst"]) != "waardenlijst":
                 fouten.append(f"{naam}: {a['waardenlijst']} is geen waardenlijst")
+    for naam, element in gegevenselementen(model):
+        if "giv" in element:
+            fouten += controleer_giv(naam, element["giv"])
+        if "vastlegging" in element and not (isinstance(element["vastlegging"], str) and element["vastlegging"].strip()):
+            fouten.append(f"{naam}: vastlegging is leeg")
     return fouten
 
 
@@ -155,19 +246,45 @@ def attribuuttabel(model: Model, attributen: list[dict]) -> list[str]:
     return tabel(ATTRIBUUTKOLOMMEN, rijen)
 
 
+def regeltabel(model: Model, b: dict) -> list[str]:
+    regels = [r for r in model.begrippen() if r["soort"] == "regel" and r["bij"] == b["id"]]
+    if not regels:
+        return []
+    rijen = [(f"{r['nummer']}: {r['naam']}", met_andere_termen(r["definitie"], r), r["bron"]) for r in sorted(regels, key=lambda r: r["nummer"])]
+    return ["#### Regels", ""] + tabel(REGELKOLOMMEN, rijen)
+
+
+def indeling_tekst(b: dict) -> str:
+    return f"{b['indeling']}{' en volledig' if b.get('volledig') else ''}"
+
+
 def objectblok(model: Model, b: dict) -> list[str]:
-    """Kop, definitie, bron en andere termen van een entiteit, specialisatie of gegeven, met de attributen in een tabel."""
-    regels = [f"### {b['naam']}", "", f"*{b['soort'].capitalize()}.* {b['definitie']}", "", f"Bron: {b['bron']}", ""]
+    """Kop, definitie, bron en andere termen van een entiteit, specialisatie of gegeven, met de attributen in een tabel en de regels eronder."""
+    regels = [f"### {b['naam']}", "", f"*{b['soort'].capitalize()}.* {b['definitie']}", ""]
+    if b.get("van"):
+        regels += [f"Soort {model.per_id()[b['van']]['naam']}, keuze *{b['keuze']}* ({indeling_tekst(b)}).", ""]
+    regels += [f"Bron: {b['bron']}", ""]
     if b.get("andere_termen"):
         regels += [f"Andere termen: {b['andere_termen']}", ""]
     if b.get("attributen"):
         regels += attribuuttabel(model, b["attributen"])
-    return regels
+    return regels + regeltabel(model, b)
+
+
+def relatiedefinitie(model: Model, r: dict) -> str:
+    """Een relatie met uiteinden leest als zin: `Aanbieder (1) is eigenaar van Software (0..*).`"""
+    if "van" not in r:
+        return r["definitie"]
+    namen = model.per_id()
+    zin = f"{namen[r['van']]['naam']} ({r['kardinaliteit_van']}) {r['naam'].lower()} {namen[r['naar']]['naam']} ({r['kardinaliteit_naar']})."
+    if r.get("terugnaam"):
+        zin += f" Terug: {namen[r['naar']]['naam']} {r['terugnaam'].lower()} {namen[r['van']]['naam']}."
+    return f"{zin} {r['definitie']}"
 
 
 def relatieblok(model: Model, kop: str, relaties: list[dict]) -> list[str]:
     regels = [f"### Relaties in {kop}", ""]
-    regels += tabel(RELATIEKOLOMMEN, [(r["naam"], met_andere_termen(r["definitie"], r), r["bron"]) for r in alfabetisch(relaties)])
+    regels += tabel(RELATIEKOLOMMEN, [(r["naam"], met_andere_termen(relatiedefinitie(model, r), r), r["bron"]) for r in alfabetisch(relaties)])
     for r in alfabetisch(relaties):
         if r.get("attributen"):
             regels += [f"#### Attributen van {r['naam']}", ""] + attribuuttabel(model, r["attributen"])
@@ -188,11 +305,17 @@ def waardenlijstblok(model: Model, kop: str, lijsten: list[dict]) -> list[str]:
     return [f"### Waardenlijsten in {kop}", ""] + tabel(WAARDENLIJSTKOLOMMEN, rijen)
 
 
+def plaatregel(model: Model, bestand: str | None, titel: str) -> list[str]:
+    """De verwijzing naar de plaat, als er een plaat is."""
+    return [f"![{titel}]({PLATEN_DIR.rsplit('/', 1)[1]}/{bestand}.svg)", ""] if plaat_dot(model, bestand) else []
+
+
 def render(model: Model) -> str:
     p = model.pagina
     regels = ["---", "id: informatiemodel", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
     for alinea in p["inleiding"]:
         regels += [alinea, ""]
+    regels += plaatregel(model, OVERZICHT, "Overzicht van het GIV-Gemeenten")
     for kop, inhoud in model.secties:
         regels += [f"## {kop['kop']}", ""]
         if inhoud is None:
@@ -201,6 +324,7 @@ def render(model: Model) -> str:
             continue
         for alinea in inhoud.get("tekst", []):
             regels += [alinea, ""]
+        regels += plaatregel(model, kop["bestand"], f"Plaat van {kop['kop']}")
         if inhoud.get("attributen"):
             regels += attribuuttabel(model, inhoud["attributen"])
         begrippen = inhoud.get("begrippen", [])
@@ -216,6 +340,125 @@ def render(model: Model) -> str:
     return "\n".join(regels).rstrip("\n") + "\n"
 
 
+def giv_tekst(giv: dict) -> str:
+    delen = []
+    if "element" in giv:
+        delen.append(f"`{giv['element']}`")
+    if giv.get("ontbreekt"):
+        delen.append("*ontbreekt in het GIV*")
+    if "afwijking" in giv:
+        delen.append(f"*bewuste afwijking:* {giv['afwijking']}")
+    return " — ".join(delen)
+
+
+def render_vastlegging(model: Model) -> str:
+    """De pagina Vastlegging: de afbeelding op het GIV, wat de vorm en opslag van een element vastlegt, en de soorten uit de referentiearchitectuur."""
+    p = model.pagina["vastlegging"]
+    regels = ["---", "id: vastlegging", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
+    for alinea in p["inleiding"]:
+        regels += [alinea, ""]
+    elementen = sorted(gegevenselementen(model), key=lambda e: e[0].casefold())
+    giv = [(naam, giv_tekst(e["giv"])) for naam, e in elementen if "giv" in e]
+    if giv:
+        regels += ["## Afbeelding op het GIV", ""] + tabel(GIVKOLOMMEN, giv)
+    vastgelegd = [(naam, e["vastlegging"]) for naam, e in elementen if "vastlegging" in e]
+    if vastgelegd:
+        regels += ["## Vastlegging per element", ""] + tabel(VASTLEGGINGKOLOMMEN, vastgelegd)
+    soorten = [(b["naam"], b["archimate_type"], b["gemma_type"]) for b in alfabetisch(list(model.begrippen())) if "archimate_type" in b]
+    if soorten:
+        regels += ["## Soorten uit de referentiearchitectuur", ""] + tabel(SOORTKOLOMMEN, soorten)
+    return "\n".join(regels).rstrip("\n") + "\n"
+
+
+# Platen
+
+
+def heeft_structuur(begrippen: list[dict]) -> bool:
+    return any((b["soort"] in ("specialisatie", "relatie") and "van" in b) or b["soort"] == "regel" for b in begrippen)
+
+
+def knoop(b: dict, met_attributen: bool) -> str:
+    """Een objecttype als vak: de naam, en onder een streep de attributen."""
+    rijen = [f'<TR><TD><B>{html.escape(b["naam"])}</B></TD></TR>']
+    if met_attributen and b.get("attributen"):
+        rijen.append("<HR/>")
+        rijen += [f'<TR><TD ALIGN="LEFT">{html.escape(attribuutnaam(a))}</TD></TR>' for a in alfabetisch(b["attributen"], attribuutnaam)]
+    return f'"{b["id"]}" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="2">{"".join(rijen)}</TABLE>>];'
+
+
+def plaat_dot(model: Model, bestand: str | None) -> str | None:
+    """De DOT-bron van de plaat van een domein (`bestand` van de sectie), of van het overzicht zonder attributen (`OVERZICHT`); `None` als er niets te tekenen valt: geen specialisatie met 'van', relatie met uiteinden of regel."""
+    overzicht = bestand == OVERZICHT
+    begrippen = [b for kop, inhoud in model.secties if inhoud and (overzicht or kop["bestand"] == bestand) for b in inhoud.get("begrippen", [])]
+    if not heeft_structuur(begrippen):
+        return None
+    namen = model.per_id()
+    objecten = [b for b in begrippen if b["soort"] in OBJECTEN]
+    getoond = {b["id"] for b in objecten}
+    relaties = [b for b in begrippen if b["soort"] == "relatie" and "van" in b]
+    specialisaties = [b for b in objecten if "van" in b]
+    for b in relaties + specialisaties:  # een uiteinde in een ander domein staat erbij, zonder attributen
+        for eind in (b["van"], b.get("naar")):
+            if eind and eind not in getoond:
+                objecten.append(namen[eind])
+                getoond.add(eind)
+    regels = ['digraph giv_gemeenten {', '  rankdir=BT; nodesep=0.5; ranksep=0.7;', '  node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];', '  edge [fontname="Helvetica", fontsize=9];']
+    regels += [f"  {knoop(b, not overzicht)}" for b in objecten]
+    groepen: dict[tuple[str, str], list[dict]] = {}
+    for b in specialisaties:
+        groepen.setdefault((b["van"], b["keuze"]), []).append(b)
+    for n, ((van, keuze), kinderen) in enumerate(sorted(groepen.items(), key=lambda g: (namen[g[0][0]]["naam"], g[0][1]))):
+        tekst = f"{keuze}\\n{{{indeling_tekst(kinderen[0])}}}"
+        regels.append(f'  "g{n}" [shape=plaintext, style="", label="{tekst}"];')
+        regels.append(f'  "g{n}" -> "{van}" [arrowhead=empty];')
+        regels += [f'  "{k["id"]}" -> "g{n}" [arrowhead=none];' for k in alfabetisch(kinderen)]
+    for r in alfabetisch(relaties):
+        naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") else r["naam"]
+        regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee, constraint=false];')
+    if not overzicht:
+        for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=lambda r: r["nummer"]):
+            regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')
+            regels.append(f'  "{r["id"]}" -> "{r["bij"]}" [style=dashed, arrowhead=none];')
+    return "\n".join(regels + ["}"]) + "\n"
+
+
+def dot_naar_svg(dot: str) -> str:
+    """Graphviz maakt de SVG; de commentaarregel met de versie valt weg, zodat de uitvoer op elke machine gelijk is."""
+    if not shutil.which("dot"):
+        raise SystemExit("Graphviz (dot) ontbreekt; installeer het om de platen te maken.")
+    uit = subprocess.run(["dot", "-Tsvg"], input=dot, capture_output=True, text=True, check=True).stdout
+    return re.sub(r"<!--.*?-->\n?", "", uit, flags=re.S)
+
+
+def uitvoer(model: Model, svg: Callable[[str], str] = dot_naar_svg) -> dict[str, str]:
+    """Alles wat `render` schrijft: pad (vanaf de wiki) → inhoud."""
+    bestanden = {PAGINA: render(model), VASTLEGGING: render_vastlegging(model)}
+    for bestand in [OVERZICHT] + [kop["bestand"] for kop, inhoud in model.secties if inhoud]:
+        dot = plaat_dot(model, bestand)
+        if dot:
+            bestanden[f"{PLATEN_DIR}/{bestand}.svg"] = svg(dot)
+    return bestanden
+
+
+def verschillen(root: Path, bestanden: dict[str, str]) -> list[str]:
+    """Wat afwijkt van wat er op schijf staat, inclusief een plaat die niet meer bij de YAML hoort."""
+    fouten = [f"{pad} wijkt af van de YAML; draai render." for pad, inhoud in bestanden.items() if not (root / pad).exists() or (root / pad).read_text(encoding="utf-8") != inhoud]
+    oud = sorted(p.relative_to(root).as_posix() for p in (root / PLATEN_DIR).glob("*.svg")) if (root / PLATEN_DIR).is_dir() else []
+    return fouten + [f"{pad} hoort niet bij de YAML; draai render." for pad in oud if pad not in bestanden]
+
+
+def schrijf(root: Path, bestanden: dict[str, str]) -> None:
+    for oud in (root / PLATEN_DIR).glob("*.svg") if (root / PLATEN_DIR).is_dir() else []:
+        if oud.relative_to(root).as_posix() not in bestanden:
+            oud.unlink()
+    for pad, inhoud in bestanden.items():
+        (root / pad).parent.mkdir(parents=True, exist_ok=True)
+        (root / pad).write_text(inhoud, encoding="utf-8")
+
+
+# Archi-id's
+
+
 def nieuwste_archi(root: Path = WIKI_ROOT) -> Path:
     mappen = sorted((root / "bronnen" / "modellen").glob("softwarecatalogus-archi-*"))
     if not mappen:
@@ -223,25 +466,10 @@ def nieuwste_archi(root: Path = WIKI_ROOT) -> Path:
     return mappen[-1]
 
 
-def data_objecten(momentopname: Path) -> tuple[dict[str, str], set[str]]:
-    """(alle data-objecten id -> naam uit de json, ids op de informatiemodelviews uit het archief)."""
-    elementen = json.loads((momentopname / "softwarecatalogus.json").read_text(encoding="utf-8"))["data"]["elementen"]
-    alle = {i: e["naam"] for i, e in elementen.items() if e["type"] == "data-object"}
-    with zipfile.ZipFile(momentopname / "softwarecatalogus.archimate") as z:
-        wortel = ET.fromstring(z.read("model.xml"))
-    in_views: set[str] = set()
-    for view in wortel.iter("element"):
-        if view.get(XSI) == "archimate:ArchimateDiagramModel" and view.get("name") in VIEWS:
-            for kind in view.iter("child"):
-                if kind.get("archimateElement") in alle:
-                    in_views.add(kind.get("archimateElement"))
-    return alle, in_views
-
-
-@dataclass
-class Dekking:
-    fouten: list[str] = field(default_factory=list)
-    meldingen: list[str] = field(default_factory=list)
+def archi_bekend(momentopname: Path) -> set[str]:
+    """Alle id's van elementen en relaties in het Archi-model."""
+    data = json.loads((momentopname / "softwarecatalogus.json").read_text(encoding="utf-8"))["data"]
+    return set(data["elementen"]) | set(data["relaties"])
 
 
 def archi_ids(b: dict) -> list[str]:
@@ -249,67 +477,29 @@ def archi_ids(b: dict) -> list[str]:
     return [] if not a else [a] if isinstance(a, str) else list(a)
 
 
-def dragers(model: Model):
-    """Alles wat een Archi-id kan dragen: begrippen en attributen."""
-    yield from model.begrippen()
-    for _, attributen in model.attribuutgroepen():
-        yield from attributen
-
-
-def dekking(model: Model, alle: dict[str, str], in_views: set[str]) -> Dekking:
-    d = Dekking()
-    gebruikt: set[str] = set()
-    for b in dragers(model):
-        for i in archi_ids(b):
-            gebruikt.add(i)
-            if i not in alle:
-                d.fouten.append(f"{b['naam']}: Archi-id {i} is geen data-object in het model")
-        if not archi_ids(b) and b.get("soort") in {"entiteit", "specialisatie", "waardenlijst"}:
-            d.meldingen.append(f"{b['naam']} ({b['soort']}) staat niet in het Archi-model")
-    for i in sorted(in_views - gebruikt, key=lambda x: alle[x]):
-        d.fouten.append(f"Data-object {alle[i]} ({i}) staat op een informatiemodelview maar heeft geen begrip")
-    return d
-
-
-def skelet(model: Model, alle: dict[str, str], in_views: set[str]) -> str:
-    gebruikt = {i for b in dragers(model) for i in archi_ids(b)}
-    uit = []
-    for i in sorted(in_views - gebruikt, key=lambda x: alle[x]):
-        uit.append(f"- id: TODO\n  naam: {alle[i]}\n  soort: entiteit\n  archi: {i}\n  definitie: TODO\n  bron: TODO")
-    return "\n".join(uit)
+def dekking(model: Model, bekend: set[str]) -> list[str]:
+    """Een `archi`-id dat niet meer in het Archi-model staat. Een element zonder `archi` is nieuw en hoort er niet in te staan."""
+    return [f"{naam}: Archi-id {i} bestaat niet in het Archi-model" for naam, e in gegevenselementen(model) for i in archi_ids(e) if i not in bekend]
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("opdracht", choices=["render", "dekking", "skelet"])
-    ap.add_argument("--controleer", action="store_true", help="render: alleen vergelijken met de bestaande pagina")
+    ap.add_argument("opdracht", choices=["render", "dekking"])
+    ap.add_argument("--controleer", action="store_true", help="render: alleen vergelijken met wat er staat")
     args = ap.parse_args(argv)
     model = laad()
     fouten = controleer_model(model)
-    if fouten:
-        print("\n".join(f"FOUT {f}" for f in fouten))
-        return 1
-    if args.opdracht == "render":
-        uit = render(model)
-        doel = WIKI_ROOT / PAGINA
+    if args.opdracht == "dekking" and not fouten:
+        fouten = dekking(model, archi_bekend(nieuwste_archi()))
+    if args.opdracht == "render" and not fouten:
+        bestanden = uitvoer(model)
         if args.controleer:
-            if not doel.exists() or doel.read_text(encoding="utf-8") != uit:
-                print(f"FOUT {PAGINA} wijkt af van de YAML; draai render.")
-                return 1
-            return 0
-        doel.write_text(uit, encoding="utf-8")
-        return 0
-    alle, in_views = data_objecten(nieuwste_archi())
-    if args.opdracht == "skelet":
-        print(skelet(model, alle, in_views) or "Elk data-object van de views heeft een begrip.")
-        return 0
-    d = dekking(model, alle, in_views)
-    for m in d.meldingen:
-        print(f"melding {m}")
-    for f in d.fouten:
+            fouten = verschillen(WIKI_ROOT, bestanden)
+        else:
+            schrijf(WIKI_ROOT, bestanden)
+    for f in fouten:
         print(f"FOUT {f}")
-    print(f"{len(d.fouten)} fouten, {len(d.meldingen)} meldingen")
-    return 1 if d.fouten else 0
+    return 1 if fouten else 0
 
 
 if __name__ == "__main__":

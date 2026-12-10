@@ -22,3 +22,9 @@ secties:
 waardenlijsten_tekst:
 - 'Elke waardenlijst noemt haar beheer (besluit van de redacteur, 2026-12-03). *Vast*: de waarden hebben werking in de eisen, en een wijziging is een nieuwe stand van het model. *Functioneel beheerder*: hij beheert de lijst in de catalogus en stelt de beginwaarden vast, uitgaande van de beginlijst in het model; een vaste waarde in zo''n lijst (Hosting, Testrapport) verwijdert hij niet (besluit van de redacteur, 2026-12-02; [Beheren content en configuratie 23](../eisen/beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). *GEMMA*: de lijst volgt de GEMMA; dat zijn de lijsten die in het model bij de referentiearchitectuur horen ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)).'
 - 'Nog open: de beginwaarden van Prijsmodel en de bevestiging van BIV-niveau, vragen aan de product owner ([todo](../../todo.md)).'
+vastlegging:
+  titel: Vastlegging
+  bijgewerkt: '2026-12-10'
+  inleiding:
+  - Wat het [GIV-Gemeenten](informatiemodel.md) bewust niet bevat, omdat het conceptueel is, maar wat eisen, de data-migratie of de API wel nodig hebben, en de afbeelding van het GIV-Gemeenten op het GIV. Geen volledig logisch model; het logisch model maakt de leverancier (besluit van de redacteur, 2026-12-10).
+  - 'De afbeelding op het GIV noemt per element het GIV-element, *ontbreekt in het GIV* of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De vastlegging noemt alleen wat het GIV niet al vastlegt: formaat, lengte, opmaak, de code van een waarde, identificatie en historie, met een link naar de eis die het vraagt.'
