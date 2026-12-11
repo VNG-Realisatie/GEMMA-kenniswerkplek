@@ -9,7 +9,7 @@ bijgewerkt: 2026-12-08
 
 # Data-migratie: omzettingstabellen
 
-Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): per gegeven van de huidige catalogus waar het naartoe gaat in het [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md), en per waardenlijst welke huidige waarde welke waarde wordt. Een waarde zonder regel wordt niet geraden: het object komt met de waarde in het migratieverslag. De huidige namen zijn die van de exporttabellen en nodes die de [SQL-scripts van de datamigratie](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) lezen. Deze bijlage geldt; de scripts zijn alleen een vindplaats, en waar ze afwijken volgt de migratie de bijlage (besluit van de redacteur, 2026-12-03).
+Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): per gegeven van de huidige catalogus waar het naartoe gaat in het [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md), en per waardenlijst welke huidige waarde welke waarde wordt. Een waarde zonder regel wordt niet geraden: het object komt met de waarde in het migratieverslag. De huidige namen zijn die van de exporttabellen en nodes die de [SQL-scripts van de datamigratie](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) lezen. Deze bijlage geldt; de scripts zijn alleen een vindplaats, en waar ze afwijken volgt de migratie de bijlage (besluit van de redacteur, 2026-12-03).
 
 De kolom *Basis* zegt waar een regel vandaan komt:
 
@@ -22,9 +22,9 @@ De kolom *Basis* zegt waar een regel vandaan komt:
 | Huidig | Naar | Basis |
 |---|---|---|
 | GUID van een node | herleiding in het migratieverslag; elk object krijgt een eigen Object ID | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| GUID van een GEMMA-concept (`field_guid`, referentiecomponent-ID) | Object ID van het GEMMA-object | besluit, [Technische gegevens](../informatiemodel%20en%20begrippen/logische-aanvullingen.md#technische-gegevens) |
+| GUID van een GEMMA-concept (`field_guid`, referentiecomponent-ID) | Object ID van het GEMMA-object | besluit, [Technische gegevens](../informatiemodel%20en%20begrippen/eisen-aan-het-logisch-model.md#technische-gegevens) |
 | Meer revisies van een node | de laatste revisie; verwijderde nodes gaan niet mee | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `created` van een node | geen gegeven in het model (historie is van de opdrachtnemer) | besluit, [93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) |
+| `created` van een node | geen gegeven in het model (historie is van de opdrachtnemer) | besluit, [93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel) |
 | `mutatiedatum_pakket`, `mutatiedatum_pakketversie`, `mutatiedatum_applicatieportfolio` | Mutatiedatum; een object zonder huidige mutatiedatum krijgt de datum van de migratie | besluit |
 | Lege waarde of `.`, `-`, `?`, `n.v.t.`, `nvt`, `n.t.b.`, `nakijken`, `nnb`, `nb`, `onbekend`, `xx`, `xxx` | geen waarde; ontbreekt een verplicht gegeven, dan is het object *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md); besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 
@@ -90,7 +90,7 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 |---|---|---|
 | software product | Software | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `pakket_naam` | Naam | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `pakket_beschrijving` | Omschrijving, ongesplitst | besluit, [Software](../informatiemodel%20en%20begrippen/informatiemodel.md#software) |
+| `pakket_beschrijving` | Omschrijving, ongesplitst | besluit, [Softwareproduct](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct) |
 | `pakket_url_productpagina` | URL productpagina | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | *provides product* | supplier is eigenaar van de software | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | (geen) | Softwaretype applicatie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
@@ -98,12 +98,12 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 | `pakketversie_ondersteunde_technologieën` | Cloud dienstverleningsmodel, zie [Waarden: ondersteunde technologie](#waarden-ondersteunde-technologie) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | *covers reference component* (`referentiecomponent_id_leverancier`) | *geschikt voor*: de referentiecomponenten van alle versies van de leverancier die niet teruggetrokken zijn | besluit |
 | product version | Softwareversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `pakketversie_naam` | Versienaam | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/informatiemodel.md#softwareversie) |
-| `pakketversie_beschrijving` | Softwareversie: Omschrijving | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/informatiemodel.md#softwareversie) |
+| `pakketversie_naam` | Versienaam | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
+| `pakketversie_beschrijving` | Softwareversie: Omschrijving | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
 | `pakketversie_status` | Aanbodstatus, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `start_ontwikkeling` | Datum per aanbodstatus: In ontwikkeling | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/informatiemodel.md#softwareversie) |
+| `start_ontwikkeling` | Datum per aanbodstatus: In ontwikkeling | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
 | `start_test` | In ontwikkeling, als `start_ontwikkeling` leeg is | besluit (veld); [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) (voorrang van `start_ontwikkeling`) |
-| `start_distributie` | Datum per aanbodstatus: In gebruik | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/informatiemodel.md#softwareversie) |
+| `start_distributie` | Datum per aanbodstatus: In gebruik | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
 | einde ondersteuning (datum) | Datum per aanbodstatus: Einde ondersteuning; de scripts halen haar niet op, de migratie wel; heeft de exportdatabase haar niet, dan staat dat in het migratieverslag | besluit |
 
 ### Waarden: status van een pakketversie
@@ -205,7 +205,7 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `organisation_id`, `samenwerking_id` | afnemer: eigenaar, *geregistreerd door* en gebruik | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| type norm, custom, unknown | niet migreren; Koppelingtype volgt uit wat de koppeling verbindt | besluit, [Koppelingtype](../informatiemodel%20en%20begrippen/informatiemodel.md#waardenlijsten-in-aanbod) |
+| type norm, custom, unknown | niet migreren; Koppelingtype volgt uit wat de koppeling verbindt | besluit, [Koppelingtype](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod) |
 
 ### Waarden: richting
 

@@ -2,6 +2,10 @@
 
 Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
 
+## 2026-12-11
+
+- GIV-Gemeenten: correcties, praatplaat (met overeenkomst), pagina's Afbeelding op het GIV en Eisen aan het logisch model; *API en informatiemodel* heet API, eis 93 staat in het GIV-Gemeenten.
+
 ## 2026-12-10
 
 - Branch `GIV-gemeenten`: het informatiemodel wordt het GIV-Gemeenten, een zuiver conceptueel model (MIM niveau 2) met een afbeelding op het GIV; regels voor het informatiemodel herschreven ([plan](plannen/2026-12-10-giv-gemeenten-conceptueel.md)).

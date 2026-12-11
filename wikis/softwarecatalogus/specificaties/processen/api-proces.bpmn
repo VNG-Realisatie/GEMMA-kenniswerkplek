@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definities_api" targetNamespace="https://github.com/VNG-Realisatie/Softwarecatalogus/api-en-informatiemodel">
   <bpmn:collaboration id="Samenwerking_api">
-    <bpmn:participant id="Pool_api" name="API en informatiemodel (PvE 86, 93, 104–107)" processRef="Proces_api" />
+    <bpmn:participant id="Pool_api" name="API (PvE 86, 104–107)" processRef="Proces_api" />
   </bpmn:collaboration>
   <bpmn:process id="Proces_api" isExecutable="false">
     <bpmn:laneSet id="Banen">

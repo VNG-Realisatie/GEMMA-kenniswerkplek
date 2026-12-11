@@ -24,7 +24,7 @@ bijgewerkt: 2026-12-08
 
 # Gebruik
 
-Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md); organisaties en hun organisatierol afnemer staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
+Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); organisaties en hun organisatierol afnemer staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
 
 ## Proces
 
@@ -121,7 +121,7 @@ Geen.
 - "Gebruikers met de juiste gebruiksrechten kunnen het applicatielandschap van de eigen organisatie en dat van andere gemeenten en samenwerkingen raadplegen." ([document §6.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - "Samenwerkingen en gemeenten mogen alles van elkaar zien." ([#105](../../bronduidingen/issues/105.md) r5)
 - Uitzonderingen op "alles" (de interne notitie, de IBP-risicoanalyse, interne documenten): zie [37](#37-alle-informatie-over-de-eigen-applicaties); contractinformatie: zie [36](#36-contractinformatie).
-- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een organisatie van type Gemeente, Samenwerking of Koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); deze specificatie volgt het organisatietype. Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
+- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een organisatie van type Gemeente, Samenwerking of Koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); deze specificatie volgt het organisatietype. Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
 - Binnen zo'n organisatie bepaalt de gebruikersrol of hij het gebruik raadpleegt: in §6.2 "Raadplegen met bevoegde gebruiksrol", in de autorisatiematrix bij "Raadplegen gebruik" "Ja" voor de gebruik-beheerder en de gebruik-raadpleger ([document §6.2, §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - De functioneel beheerder raadpleegt al het gebruik: "Raadplegen gebruik" "Ja" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Ook de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie ([PvE 32](../../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
@@ -136,7 +136,7 @@ Geen.
 
 **Open vragen**
 
-- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 33 Gluren bij de buren
 
@@ -232,7 +232,7 @@ Geen.
 - Andere afnemers zien het applicatieoverzicht volgens de regels van [32](#32-zoeken-en-filteren-in-al-het-gebruik) ([PvE 35](../../bronduidingen/documenten/pve-bijlage-1-2.md): "dit kan delen met andere afnemers").
 - Toevoegen is een gebruik registreren: een afnemer registreert een gebruik van een applicatie, een dienst of een koppeling, en kan er een of meer softwareversies bij opgeven ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)).
 - Een gebruik gaat over de applicatie; de versie is optioneel, zodat een afnemer bij een upgrade niets hoeft te wijzigen *(afgeleid: PvE 40 "registreren op versies geeft veel beheer en weinig extra inzicht"; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#inzichten))*.
-- Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie), Organisatierol).
+- Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), Organisatierol).
 - De autorisatiematrix geeft bij "Registreren gebruikte pakketten" de gebruik-beheerder en de functioneel beheerder "Ja", en de aanbod-beheerder en de gebruik-raadpleger "Nee" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Vindt hij de applicatie niet, dan voert hij haar op namens de aanbieder: zie [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder).
 - Een afgenomen dienst bij een applicatie: zie [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren); een koppeling: zie [40](#40-koppelingen-registreren).
@@ -380,7 +380,7 @@ Geen.
 - De gebruik-beheerder van een samenwerking beheert welke gemeenten deelnemer van haar zijn; een vastgelegde deelname geldt direct, zonder bevestiging.
 - De gebruik-beheerder van de gemeente krijgt een signaal in zijn werkvoorraad als een samenwerking haar als deelnemer vastlegt, en kan de deelname beëindigen.
 - De functioneel beheerder kan de deelnemers van elke samenwerking beheren: op verzoek, of als een samenwerking het niet goed doet.
-- De samenwerking registreert één gebruik en geeft aan welke deelnemers het gebruiken: alle deelnemers, of per deelnemer aangevinkt; en of zij het zelf gebruikt (*eigen gebruik*, [informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#gebruik)).
+- De samenwerking registreert één gebruik en geeft aan welke deelnemers het gebruiken: alle deelnemers, of per deelnemer aangevinkt; en of zij het zelf gebruikt (*eigen gebruik*, [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
 - Het gebruik verschijnt in het applicatieoverzicht van elke gekozen gemeente, met de vermelding van de samenwerking die het registreerde *(afgeleid: PvE 39 "zodat deze gemeenten een volledig applicatieportfolio hebben"; het filter van [31](#31-het-eigen-applicatieoverzicht-filteren))*.
 - De samenwerking beheert het gebruik; een deelnemende gemeente kan het niet wijzigen of verwijderen, maar kan haar deelname eraan beëindigen, en de samenwerking ziet dat.
 - Een uitbestede dienst, zoals applicatiebeheer door de samenwerking, registreert zij als een gebruik van die dienst *(afgeleid: in het [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik) kan een gebruik van een dienst zijn; [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
@@ -400,7 +400,7 @@ Geen.
 |---|---|
 | PvE 40 | "Als gebruik-beheerder wil ik koppelingen kunnen registreren tussen applicaties en/of buitengemeentelijke voorzieningen, zodat ik kan zien over welke koppelingen data wordt gedeeld en de kennis over bestaande koppelingen kan worden gedeeld. Let op! Op dit moment worden koppelingen geregistreerd tussen pakketversie, registreren op versies geeft veel beheer en weinig extra inzicht" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder registreert koppelingen tussen applicaties, of tussen een applicatie en een buitengemeentelijke voorziening uit de GEMMA, niet tussen versies. Per koppeling legt hij vast in welke richting gegevens gaan, met welk protocol, via welke intermediair en welke gegevens (bedrijfsobjecten). Een koppeling is één object dat meer afnemers gebruiken, zodat de kennis erover wordt gedeeld. Een aanbieder registreert zo de koppelingen die zij aanbiedt, ook met applicaties van andere aanbieders; die aanbieders kunnen zo'n koppeling afwijzen. |
-| Informatiemodel | Koppeling (intern, extern) met Richting gegevensuitwisseling, Protocol, status, *gerealiseerd met intermediair* Software, Bedrijfsobject als *gegevensuitwisseling van*; Buitengemeentelijke voorziening; Gebruik *van* een Koppeling; Aanbieder of Afnemer *is eigenaar van* Koppeling, *geregistreerd door* ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)); Koppeling met Afgewezen ([informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#aanbod)). Een koppeling tussen applicaties is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
+| Informatiemodel | Koppeling (intern, extern) met Richting gegevensuitwisseling, Protocol, status, *gerealiseerd met intermediair* Software, Bedrijfsobject als *gegevensuitwisseling van*; Buitengemeentelijke voorziening; Gebruik *van* een Koppeling; Aanbieder of Afnemer *is eigenaar van* Koppeling, *geregistreerd door* ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)); Koppeling met Afgewezen ([informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). Een koppeling tussen applicaties is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -553,7 +553,7 @@ Geen.
 
 - Een gebruik-beheerder kan gegevens over en weer bijwerken tussen de catalogus en externe bronnen, zoals een CMDB ([PvE 44](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De uitwisseling loopt via de besloten API's voor het raadplegen (PvE 105) en registreren (PvE 107) van gebruiksinformatie, met de rechten van de gebruik-beheerder; een spreadsheet heen en terug is [Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet) en [13](aanbod.md#13-importeren-uit-een-spreadsheet) *(afgeleid: [#52](../../bronduidingen/issues/52.md), Inzichten)*.
-- Welke kant leidt: het bronsysteem voor de gegevens die het levert, de catalogus voor de rest; het bronsysteem haalt wijzigingen op met de mutatiedatum, en een gebruik zonder verplicht gegeven komt binnen als onvolledig ([API en informatiemodel 107](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#107-gebruik-registreren-via-een-besloten-api)).
+- Welke kant leidt: het bronsysteem voor de gegevens die het levert, de catalogus voor de rest; het bronsysteem haalt wijzigingen op met de mutatiedatum, en een gebruik zonder verplicht gegeven komt binnen als onvolledig ([API 107](../informatiemodel%20en%20begrippen/api.md#107-gebruik-registreren-via-een-besloten-api)).
 
 **Conflicten**
 

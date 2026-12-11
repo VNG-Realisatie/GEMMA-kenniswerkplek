@@ -8,7 +8,7 @@ bijgewerkt: 2026-12-11
 
 # Afbeelding op het GIV
 
-Per element van het [GIV-Gemeenten](informatiemodel.md) het element van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), *ontbreekt in het GIV*, of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De opdrachtnemer gebruikt de tabel om het GIV-Gemeenten om te zetten naar het GIV ([API en informatiemodel 93](api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)) (afspraak met de opdrachtnemer, 2026-12-10).
+Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), *ontbreekt in het GIV*, of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De opdrachtnemer gebruikt de tabel om het GIV-Gemeenten om te zetten naar het GIV ([93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)) (afspraak met de opdrachtnemer, 2026-12-10).
 
 | Element | GIV |
 |---|---|

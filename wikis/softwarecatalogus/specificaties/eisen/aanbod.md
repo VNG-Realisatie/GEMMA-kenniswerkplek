@@ -30,7 +30,7 @@ bijgewerkt: 2026-12-08
 
 # Aanbod
 
-Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en gebruik wensen* (11–20, met 12a) en *Aanbod wensen* (21) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md); organisaties en hun organisatierol (aanbieder, afnemer) staan in [Organisatie](organisatie.md).
+Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en gebruik wensen* (11–20, met 12a) en *Aanbod wensen* (21) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); organisaties en hun organisatierol (aanbieder, afnemer) staan in [Organisatie](organisatie.md).
 
 ## Proces
 
@@ -102,7 +102,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 *Standaarden*
 
 - De verplichte en aanbevolen standaarden komen uit de GEMMA, waar ze aan referentiecomponenten zijn gekoppeld ([#3](../../bronduidingen/issues/3.md) r3).
-- Verplicht of aanbevolen is een eigenschap van de koppeling tussen referentiecomponent en standaard, de verbindingsrol van *standaard van referentiecomponent* ([informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#referentiearchitectuur)): dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn ([GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)).
+- Verplicht of aanbevolen is een eigenschap van de koppeling tussen referentiecomponent en standaard, de verbindingsrol van *standaard van referentiecomponent* ([informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)): dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn ([GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)).
 - Kiest de bezoeker een referentiecomponent, dan toont de catalogus meteen de gekoppelde verplichte en aanbevolen standaarden, met per standaard of zij verplicht of aanbevolen is ([#3](../../bronduidingen/issues/3.md) r3).
 - Het filter werkt op de standaardversies die aanbieders als ondersteund opgaven *(afgeleid: de ondersteuning van een standaard legt de aanbieder vast als compliancy met een standaardversie, [4](#4-ondersteunde-standaarden-en-testrapporten); [#3](../../bronduidingen/issues/3.md) verbindt het filter met die opgave)*.
 - De bezoeker kan filteren op een standaard, waarbij elke versie meetelt, en op een standaardversie *(afgeleid: een referentiecomponent vraagt een standaard, een applicatie ondersteunt een versie; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), Inzichten)*.
@@ -145,7 +145,7 @@ Geen.
 - Kan de afnemer de applicatie zelf hosten, dan kan de aanbod-beheerder meerdere versies met elk een status opvoeren, eventueel naast de actuele versie; anders heeft de applicatie één versie, de actuele, met de status In gebruik ([#4](../../bronduidingen/issues/4.md) r10).
 - De afnemer kan een applicatie zelf hosten als zij wordt geleverd als On-premises/self managed, IaaS of PaaS ([7](#7-on-premise-of-cloud)).
 - Een applicatie kan een logo hebben ([#4](../../bronduidingen/issues/4.md) r10).
-- Een aanbod-beheerder trekt een applicatie van zijn organisatie terug door alle versies de aanbodstatus teruggetrokken te geven, met een datum die in de toekomst mag liggen; een applicatie is teruggetrokken als al haar versies dat zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#aanbod), Aanbodstatus).
+- Een aanbod-beheerder trekt een applicatie van zijn organisatie terug door alle versies de aanbodstatus teruggetrokken te geven, met een datum die in de toekomst mag liggen; een applicatie is teruggetrokken als al haar versies dat zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod), Aanbodstatus).
 - Verwijst een gebruik, een koppeling of een dienst naar de applicatie, dan kan hij haar niet verwijderen, alleen terugtrekken. Argumenten: gebruik, koppelingen en diensten van anderen verwijzen naar de applicatie, niet naar een versie, en zijn gegevens van afnemers en andere aanbieders (gebruiksstatus, BIV-classificatie, risico's, overeenkomst), die een aanbieder niet wijzigt; het applicatieoverzicht van een afnemer moet blijven kloppen; en de catalogus bewaart de geschiedenis, zoals teruggetrokken versies en uitgefaseerd gebruik ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
 - Verwijst niets naar de applicatie, bijvoorbeeld omdat zij per vergissing is geregistreerd, dan kan hij haar verwijderen. Vóór het terugtrekken of verwijderen toont de catalogus welke gebruiken, koppelingen en diensten naar de applicatie verwijzen.
 - Met de applicatie trekt de catalogus de koppelingen terug waarvan zijn organisatie eigenaar is en waarin de applicatie zit, met dezelfde datum; hij ziet vooraf welke dat zijn. Koppelingen en diensten van anderen blijven staan, omdat een aanbieder geen gegevens van anderen wijzigt; hun eigenaar krijgt een signaal en beslist zelf.
@@ -247,7 +247,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan per applicatie de licentievorm registreren, ook een open source licentie ([PvE 5](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een licentie is open source of gesloten, met een licentienaam en een verwijzing ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); de licentienaam is verplicht bij open source, de verwijzing is optioneel ([informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#aanbod), besluit van de redacteur, 2026-12-03).
+- Een licentie is open source of gesloten, met een licentienaam en een verwijzing ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)); de licentienaam is verplicht bij open source, de verwijzing is optioneel ([informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod), besluit van de redacteur, 2026-12-03).
 - De licenties komen niet uit de GEMMA, maar uit een waardenlijst van de catalogus ([#7](../../bronduidingen/issues/7.md) r3).
 - Elke applicatie heeft precies één licentie; die is verplicht.
 - De lijst van open source licenties bevat minstens MIT License, GNU General Public License (GPL), Apache License, BSD Licentie (Berkeley Software Distribution) en European Union Public Licence (EUPL) ([#7](../../bronduidingen/issues/7.md) r11).
@@ -565,7 +565,7 @@ Geen.
 |---|---|
 | PvE 14 | "Als aanbod-beheerder wil ik bij SaaS voorzieningen kunnen aangeven bij  welke cloud-provider (Microsoft, Azure, de Gemeente,etc.) deze draait, zodat ik kan aantonen waar de data van mijn pakketten is opgeslagen en kan aantonen dat we voldoen aan de wetgeving." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder legt bij een applicatie die als IaaS, PaaS of SaaS wordt aangeboden vast bij welke cloudprovider zij draait, en waar en onder welk recht zij wordt gehost (hostinglocatie en jurisdictie), zodat hij kan aantonen waar de data staat en dat aan de wetgeving wordt voldaan. |
-| Informatiemodel | Software met Hostinglocatie en Jurisdictie; Dienst met diensttype Hosting *aanbieden voor* Software ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de waarden van hostinglocatie en jurisdictie (EU, US) worden Nederland, overige EU, VS en overig buiten EU ([informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#aanbod)). |
+| Informatiemodel | Software met Hostinglocatie en Jurisdictie; Dienst met diensttype Hosting *aanbieden voor* Software ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). Uitzondering: de waarden van hostinglocatie en jurisdictie (EU, US) worden Nederland, overige EU, VS en overig buiten EU ([informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -575,7 +575,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan aangeven bij welke cloudprovider een applicatie draait ([PvE 14](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De cloudprovider is een organisatie in de catalogus, van elk organisatietype, die een dienst met diensttype hosting aanbiedt; de aanbod-beheerder legt vast dat die hostingdienst *aangeboden wordt voor* de applicatie ([informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#aanbod), Hosting; besluit van de redacteur, 2026-12-03).
+- De cloudprovider is een organisatie in de catalogus, van elk organisatietype, die een dienst met diensttype hosting aanbiedt; de aanbod-beheerder legt vast dat die hostingdienst *aangeboden wordt voor* de applicatie ([informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod), Hosting; besluit van de redacteur, 2026-12-03).
 - Daarnaast legt hij de hostinglocatie en de jurisdictie vast ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [#38](../../bronduidingen/issues/38.md) r13: "Verfijning op jurisdictie en locatie").
 - Cloudprovider, hostinglocatie en jurisdictie gelden voor elke applicatie die als IaaS, PaaS of SaaS wordt aangeboden ([7](#7-on-premise-of-cloud)); bij alleen On-premises/self managed zijn ze niet van toepassing.
 - Daarmee kan de aanbieder aantonen waar de data van zijn applicaties is opgeslagen en dat aan de wetgeving wordt voldaan ([PvE 14](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
@@ -604,7 +604,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan registreren waar zijn applicaties draaien: on-premise of bij gecontracteerde cloudproviders ([PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een gebruik kiest de gebruik-beheerder één cloud dienstverleningsmodel uit de modellen die de aanbieder voor de applicatie opgaf ([7](#7-on-premise-of-cloud)); bij IaaS, PaaS of SaaS ook de cloudprovider, als een gebruik *van* haar hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie); [informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03).
+- Bij een gebruik kiest de gebruik-beheerder één cloud dienstverleningsmodel uit de modellen die de aanbieder voor de applicatie opgaf ([7](#7-on-premise-of-cloud)); bij IaaS, PaaS of SaaS ook de cloudprovider, als een gebruik *van* haar hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie); [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03).
 - De registratie geeft inzicht in de cloudtransitie van gemeenten en samenwerkingen ([PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 **Conflicten**
@@ -794,7 +794,7 @@ Geen.
 - De eigenschappen zijn onder meer de referentiecomponenten, de standaarden, de cloud dienstverleningsmodellen en de licenties ([#31](../../bronduidingen/issues/31.md) r3).
 - De statistiek is het aantal afnemers van elke applicatie ([#31](../../bronduidingen/issues/31.md) r3).
 - De vergelijking toont de bedrijfsobjecten die een applicatie beheert of raadpleegt, als de aanbieder ze opgaf.
-- Een bezoeker ziet het aantal afnemers, niet wie het zijn *(afgeleid: PvE 20, "aanbod-raadplegers niet" gemeente-specifiek; de inzage volgt het organisatietype, [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#organisatie))*.
+- Een bezoeker ziet het aantal afnemers, niet wie het zijn *(afgeleid: PvE 20, "aanbod-raadplegers niet" gemeente-specifiek; de inzage volgt het organisatietype, [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie))*.
 - De bezoeker kiest de applicaties vanuit de zoekresultaten ([1](#1-zoeken-en-filteren-op-standaarden)); een vergelijking heeft minstens twee en hoogstens vier applicaties.
 - Een bezoeker kan ook diensten met elkaar vergelijken, in een eigen vergelijking, los van de vergelijking van applicaties.
 - Diensten worden vergeleken op diensttype, naam, omschrijving, aanbieder, de applicaties en koppelingen waarvoor de dienst is (één of meer), prijsmodel ([16](#16-diensten-bij-een-applicatie)) en het aantal afnemers.

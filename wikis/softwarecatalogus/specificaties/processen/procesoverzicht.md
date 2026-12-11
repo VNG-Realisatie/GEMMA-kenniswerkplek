@@ -52,8 +52,8 @@ Geel. De gebruik-beheerder legt vast welke applicaties de organisatie gebruikt, 
 
 ![Swimlane: gebruik](gebruik-proces.svg)
 
-## API en informatiemodel
+## API
 
-Grijsbruin. Een externe toepassing leest de OpenAPI-beschrijving en leest het aanbod zonder account, of krijgt een autorisatie om gebruik te lezen en aanbod of gebruik te registreren. De catalogus past rechten en controles toe; de gebruik-beheerder vult aan wat de bron niet levert. Details: [API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md).
+Grijsbruin. Een externe toepassing leest de OpenAPI-beschrijving en leest het aanbod zonder account, of krijgt een autorisatie om gebruik te lezen en aanbod of gebruik te registreren. De catalogus past rechten en controles toe; de gebruik-beheerder vult aan wat de bron niet levert. Details: [API](../informatiemodel%20en%20begrippen/api.md).
 
-![Swimlane: API en informatiemodel](api-en-informatiemodel-proces.svg)
+![Swimlane: API](api-proces.svg)

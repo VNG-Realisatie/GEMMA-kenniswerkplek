@@ -14,7 +14,7 @@ bijgewerkt: 2026-12-03
 
 # Referentiearchitectuur
 
-Specificaties voor de functionaliteitgroep *Referentiearchitectuur* (eisen 72–77) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md); het classificeren van applicaties aan referentieconcepten staat in [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren), het applicatieoverzicht dat wordt geplot en geëxporteerd in [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren).
+Specificaties voor de functionaliteitgroep *Referentiearchitectuur* (eisen 72–77) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); het classificeren van applicaties aan referentieconcepten staat in [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren), het applicatieoverzicht dat wordt geplot en geëxporteerd in [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren).
 
 ## Proces
 

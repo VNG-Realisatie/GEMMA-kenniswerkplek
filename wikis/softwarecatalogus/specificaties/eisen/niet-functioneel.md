@@ -23,7 +23,7 @@ bijgewerkt: 2026-12-10
 
 # Niet-functionele eisen
 
-Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Drie ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md), en *Gebruikersvriendelijk* (88), in [UX](ux.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
+Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Drie ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API](../informatiemodel%20en%20begrippen/api.md), en *Gebruikersvriendelijk* (88), in [UX](ux.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
 
 ## Bronnen
 
@@ -35,14 +35,14 @@ Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../
 
 | ID | Titel | Functionaliteit | Prioriteit | Herkomst | Status |
 |---|---|---|---|---|---|
-| [86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie<br>[Uitgewerkt in API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie) | Standaarden | Eis | aanvullend | voorgesteld |
+| [86](../informatiemodel%20en%20begrippen/api.md#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie<br>[Uitgewerkt in API](../informatiemodel%20en%20begrippen/api.md#86-api-first-volgens-de-nl-api-strategie) | Standaarden | Eis | aanvullend | voorgesteld |
 | [87](#87-expertise-binnen-twee-kalenderdagen) | Expertise binnen twee kalenderdagen | Beheerorganisatie | Wens | bestaand | baseline |
 | [88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) | Intuïtief en eenvoudig te gebruiken<br>[Uitgewerkt in UX](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) | Gebruikersvriendelijk | Eis | aanvullend | voorgesteld |
 | [89](#89-digitale-toegankelijkheid) | Digitale toegankelijkheid | Toegankelijkheid | Eis | gewijzigd | voorgesteld |
 | [90](#90-logging-van-activiteiten) | Logging van activiteiten | Logging activiteiten | Wens | aanvullend | voorgesteld |
 | [91](#91-internetstandaarden) | Internetstandaarden | Standaarden | Eis | aanvullend | voorgesteld |
 | [92](#92-inloggen-met-twee-factoren) | Inloggen met twee factoren | — | Eis | gewijzigd | voorgesteld |
-| [93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel<br>[Uitgewerkt in API en informatiemodel](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) | — | Eis | aanvullend | voorgesteld |
+| [93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel<br>[Uitgewerkt in GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel) | — | Eis | aanvullend | voorgesteld |
 | [94](#94-dkim-en-dmarc-voor-e-mail) | DKIM en DMARC voor e-mail | Standaarden | Eis | aanvullend | voorgesteld |
 | [95](#95-documentatie-van-architectuur-en-componenten) | Documentatie van architectuur en componenten | Herbruikbaarheid | Eis | gewijzigd | voorgesteld |
 | [96](#96-modulariteit) | Modulariteit | Modulariteit | Eis | bestaand | baseline |
@@ -60,7 +60,7 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 
 ### 86 API-first volgens de NL API-strategie
 
-Uitgewerkt in [API en informatiemodel 86](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#86-api-first-volgens-de-nl-api-strategie).
+Uitgewerkt in [API 86](../informatiemodel%20en%20begrippen/api.md#86-api-first-volgens-de-nl-api-strategie).
 
 ## Betrouwbaarheid
 
@@ -185,7 +185,7 @@ Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de ond
 |---|---|
 | PvE 92 | "Voor het beheren van gegevens hebben alleen geautoriseerde gebruikers toegang tot de Softwarecatalogus Inloggen met 2 factor authenticatie • Een username, password (iets weten) • Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben) Ondersteuning voor role based access control. • Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie Mogelijke rollen zijn bijvoorbeeld: Aanbod- en gebruik-beheerder, Ciso, …" Rol en organisatie: geen. |
 | Omschrijving | Alleen geautoriseerde gebruikers beheren gegevens. Elk account logt in met meerfactorauthenticatie: een wachtwoord en, als standaard, een TOTP-code uit een app; een andere tweede factor is er als terugval. Elk publiek formulier is beschermd tegen spam en misbruik. De toegang volgt een rol én een organisatie, uitgewerkt in [Toegangsbeveiliging](toegangsbeveiliging.md). |
-| Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#toegangsbeveiliging)). |
+| Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
 | Type | Niet-functioneel — beveiliging (authenticatie, autorisatie) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -199,7 +199,7 @@ Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de ond
 - "Vanuit de IBD is alleen aangegeven dat er MFA nodig is. Bij voorkeur met een authenticator (TOTP) code." ([#97](../../bronduidingen/issues/97.md) r5)
 - De standaard is "Een username, password (iets weten)" met "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)). Een andere tweede factor, zoals een code per e-mail, is er als terugval, bijvoorbeeld als de gebruiker zijn app kwijt is.
 - Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)): de gebruikersrollen per accountkoppeling, de rechten en de actieve organisatie staan in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) en [83](toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account); de rol CISO komt bij de IBD-wensen ([todo](../../todo.md)).
-- Een externe toepassing die de besloten API's gebruikt: zie [API en informatiemodel 105](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#105-het-gebruik-lezen-via-een-besloten-api).
+- Een externe toepassing die de besloten API's gebruikt: zie [API 105](../informatiemodel%20en%20begrippen/api.md#105-het-gebruik-lezen-via-een-besloten-api).
 - Elk publiek formulier, waarmee een bezoeker zonder in te loggen gegevens instuurt, is beschermd met een spamfilter, de bevestiging van het e-mailadres via een bevestigingsmail, en aanvullende controles. Pas na de bevestiging wordt wat is ingestuurd, in behandeling genomen. Nu zijn dat het aanmelden van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) en het vragen van toegang ([Toegangsbeveiliging 82](toegangsbeveiliging.md#82-toegang-vragen-bij-een-bestaande-organisatie)); de regel geldt ook voor elk publiek formulier dat erbij komt.
 
 **Open vragen**
@@ -210,7 +210,7 @@ Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de ond
 
 ### 93 Gebaseerd op het informatiemodel
 
-Uitgewerkt in [API en informatiemodel 93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel).
+Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel).
 
 ## Mail
 

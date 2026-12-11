@@ -1,26 +1,25 @@
 ---
-id: api-en-informatiemodel
+id: api
 type: specificaties
-functiegebied: API en informatiemodel
+functiegebied: API
 pve:
 - '86'
-- '93'
 - '104'
 - '105'
 - '106'
 - '107'
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-11
 ---
 
-# API en informatiemodel
+# API
 
-Specificaties voor de niet-functionele eisen *API* (eis 86) en *Informatiemodel* (93) en de functionaliteitgroep *API's* (104–107) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en [Informatiemodel](informatiemodel.md). Eis 86 is de technische norm voor elke API van de catalogus; 104–107 zeggen welke gegevens externe toepassingen via een API lezen of schrijven. De ArchiMate-API voor de referentiearchitectuur staat in [Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten), het uitwisselen met een CMDB in [Gebruik 44](../eisen/gebruik.md#44-gegevens-uitwisselen-met-externe-bronnen); wat een gebruiker in het scherm mag zien en doen, staat bij [Aanbod](../eisen/aanbod.md), [Gebruik](../eisen/gebruik.md), [Organisatie](../eisen/organisatie.md) en [Toegangsbeveiliging](../eisen/toegangsbeveiliging.md).
+Specificaties voor de niet-functionele eis *API* (86) en de functionaliteitgroep *API's* (104–107) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](begrippen.md) en het [GIV-Gemeenten](giv-gemeenten.md); de eis *Informatiemodel* (93) is daar uitgewerkt ([93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)). Eis 86 is de technische norm voor elke API van de catalogus; 104–107 zeggen welke gegevens externe toepassingen via een API lezen of schrijven. De ArchiMate-API voor de referentiearchitectuur staat in [Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten), het uitwisselen met een CMDB in [Gebruik 44](../eisen/gebruik.md#44-gegevens-uitwisselen-met-externe-bronnen); wat een gebruiker in het scherm mag zien en doen, staat bij [Aanbod](../eisen/aanbod.md), [Gebruik](../eisen/gebruik.md), [Organisatie](../eisen/organisatie.md) en [Toegangsbeveiliging](../eisen/toegangsbeveiliging.md).
 
 ## Proces
 
-High-level swimlane (BPMN) van het werken met de API's: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [api-en-informatiemodel-proces.bpmn](../processen/api-en-informatiemodel-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De *Externe toepassing* is een toepassing buiten de catalogus, zoals een CMDB of de productcatalogus van een aanbieder; hoe zij een autorisatie krijgt, is nog niet beslist ([105](#105-het-gebruik-lezen-via-een-besloten-api)). De applicatie Softwarecatalogus gebruikt dezelfde API's ([86](#86-api-first-volgens-de-nl-api-strategie)).
+High-level swimlane (BPMN) van het werken met de API's: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [api-proces.bpmn](../processen/api-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De *Externe toepassing* is een toepassing buiten de catalogus, zoals een CMDB of de productcatalogus van een aanbieder; hoe zij een autorisatie krijgt, is nog niet beslist ([105](#105-het-gebruik-lezen-via-een-besloten-api)). De applicatie Softwarecatalogus gebruikt dezelfde API's ([86](#86-api-first-volgens-de-nl-api-strategie)).
 
-![Swimlane: API en informatiemodel](../processen/api-en-informatiemodel-proces.svg)
+![Swimlane: API](../processen/api-proces.svg)
 
 ## Bronnen
 
@@ -33,7 +32,6 @@ Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-0
 | ID | Titel | Functionaliteit | Prioriteit | Herkomst | Status |
 |---|---|---|---|---|---|
 | [86](#86-api-first-volgens-de-nl-api-strategie) | API-first volgens de NL API-strategie | Standaarden | Eis | aanvullend | voorgesteld |
-| [93](#93-gebaseerd-op-het-informatiemodel) | Gebaseerd op het informatiemodel | — | Eis | aanvullend | voorgesteld |
 | [104](#104-het-aanbod-lezen-via-een-publieke-api) | Het aanbod lezen via een publieke API | Raadplegen aanbod API | Eis | aanvullend | voorgesteld |
 | [105](#105-het-gebruik-lezen-via-een-besloten-api) | Het gebruik lezen via een besloten API | Raadplegen gebruik API | Eis | gewijzigd | voorgesteld |
 | [106](#106-aanbod-registreren-via-een-besloten-api) | Aanbod registreren via een besloten API | Registreren aanbod API | Eis | gewijzigd | voorgesteld |
@@ -76,40 +74,6 @@ Geen.
 **Open vragen**
 
 - **Welke toepassingen.** Welke API's een externe toepassing mag gebruiken, en met welke autorisatie, is een vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
-
-## Informatiemodel
-
-### 93 Gebaseerd op het informatiemodel
-
-| Kenmerk | Waarde |
-|---|---|
-| PvE 93 | "De Softwarecatalogus en de Softwarecatalogus API worden gebaseerd op het informatiemodel voorzieningencatalogus" Rol en organisatie: geen. |
-| Omschrijving | De catalogus, zijn formulieren, datalaag en API's gebruiken de entiteiten, relaties, attributen en waardenlijsten van het conceptueel informatiemodel gemeenten: hoe gemeenten het GIV (het informatiemodel voorzieningencatalogus) gebruiken. Waar het van het GIV afwijkt, is dat een bewuste keuze met een reden. De leverancier zet het om naar het GIV, breidt het GIV waar nodig uit en neemt er voor de sector gemeenten de termen, attributen en waardenlijsten in op; VNG keurt de omzetting goed. |
-| Informatiemodel | Het hele [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#inhoud), met de [wijzigingen ten opzichte van het GIV](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#wijzigingen-ten-opzichte-van-het-giv-aanvullend). |
-| Type | Niet-functioneel — informatiemodel |
-| Prioriteit | Eis |
-| Herkomst | aanvullend |
-| Status | voorgesteld |
-| Bronnen | [PvE 93](../../bronduidingen/documenten/pve-bijlage-1-2.md); [#96](../../bronduidingen/issues/96.md) (goedgekeurd); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) |
-
-**Acceptatiecriteria**
-
-- De catalogus en zijn API worden gebaseerd op het informatiemodel voorzieningencatalogus, het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) ([PvE 93](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Het ontwerp volgt het Archi-model dat op het GIV is gebaseerd, "met daarin de gewenste terminologie en een aanzet van waardenlijsten", "ook van de formulieren en API's" ([#96](../../bronduidingen/issues/96.md) r6); het Archi-model is leidend voor entiteiten en relaties, [Informatiemodel](informatiemodel.md) voor attributen en waardenlijsten ([Specificaties, Informatiemodel](../../werkwijze/regels/specificaties.md#informatiemodel)).
-- VNG levert het conceptueel informatiemodel gemeenten: het Archi-model met de entiteiten en relaties (leidend), en [Informatiemodel](informatiemodel.md) met per entiteit de definitie, de attributen en de waardenlijsten.
-- Elk object, elk gegeven en elke waardenlijst van de API's, de datalaag en de formulieren heeft een tegenhanger in het conceptueel informatiemodel gemeenten, met dezelfde naam. Buiten het model vallen het ingelezen ArchiMate-model zelf (views en hun eigenschappen, [Referentiearchitectuur 73](../eisen/referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)), content en configuratie ([Beheren content en configuratie](../eisen/beheren-content-en-configuratie.md)), logging en gebeurtenissen, authenticatie, identificatie en historie, en de vaste eigenschappen van een exportbestand: die staan in de eisen of zijn van de opdrachtnemer.
-- Elk objecttype van het GIV komt terug in het Archi-model, of het model legt een bewuste afwijking met reden vast.
-- De leverancier zet het conceptueel informatiemodel gemeenten om naar het GIV: per entiteit, relatie, attribuut en waardenlijst de tegenhanger in het GIV of een uitbreiding van het GIV, en de termen, attributen en waardenlijsten voor de sector gemeenten in het GIV. VNG keurt de omzetting goed. Het logische en technische model (datatypes, identificatie, historie, API-schema's, datalaag) zijn van de leverancier en volgen de omzetting.
-- De leverancier gaat uit van een stand van het conceptueel informatiemodel gemeenten die VNG vaststelt en bij de gunning meelevert. Een latere wijziging is een nieuwe stand met een wijzigingslijst, die via het wijzigingsbeheer van het contract de bouw bereikt.
-- Een afwijking van het GIV is een *bewuste afwijking*, met een reden; zo zijn het ontbreken van een KvK-nummer en het registreren van gebruik en koppelingen op het niveau van de applicatie bewuste afwijkingen ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md#conflicten), Conflicten 1 en 2).
-
-**Conflicten**
-
-- **Afwijkingen van het GIV zonder reden.** Het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) (baseline) heeft Kwetsbaarheid, Review en de rol van een aanbieder (producent, leverancier, beheerder); het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#ontbrekend-en-verbeteringen) (leidend) heeft ze niet, en legt alleen voor de rol van een aanbieder een reden vast. Gevolg: op die punten voldoet de catalogus niet aantoonbaar aan PvE 93 ([#96](../../bronduidingen/issues/96.md), Conflicten). Reviews zijn een vraag aan de product owner ([Aanbod 18](../eisen/aanbod.md#18-dienstverleners-beoordelen)); Kwetsbaarheid komt bij de IBD-wensen (PvE 59–61, overgeslagen); de rol van een aanbieder is een bewuste afwijking van het GIV: zij volgt uit *is eigenaar van* en uit het diensttype van de diensten die de aanbieder aanbiedt ([informatiemodel](informatiemodel.md#organisatie), Aanbieder; besluit van de redacteur, 2026-12-03), en het Archi-model zegt dat bij Aanbieder.
-
-**Open vragen**
-
-Geen.
 
 ## API's
 
@@ -194,7 +158,7 @@ Geen.
 - Een ontwikkelaar kan via een beveiligde, besloten API aanbodinformatie in de catalogus registreren, om haar vanuit bestaande bronnen te repliceren of bij te werken ([PvE 106](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De eis heeft prioriteit Eis, niet *Could have* zoals in het PvE.
 - Registreren is toevoegen, wijzigen en beëindigen van applicaties, versies, diensten en koppelingen, zoals in het scherm ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)–[17](../eisen/aanbod.md#17-afgenomen-diensten-registreren)) *(afgeleid: de applicatie gebruikt dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie))*.
-- Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier: verplichte gegevens en de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](#93-gebaseerd-op-het-informatiemodel))*.
+- Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier: verplichte gegevens en de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel))*.
 - Wat een externe toepassing mag registreren, volgt uit haar autorisatie ([105](#105-het-gebruik-lezen-via-een-besloten-api)).
 
 **Conflicten**
@@ -234,7 +198,7 @@ Geen.
 
 *Controles en onvolledige gegevens*
 
-- Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier, zoals de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](#93-gebaseerd-op-het-informatiemodel))*, met één uitzondering: een gebruik zonder een verplicht gegeven wordt niet geweigerd.
+- Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier, zoals de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel))*, met één uitzondering: een gebruik zonder een verplicht gegeven wordt niet geweigerd.
 - Een gebruik dat zonder een verplicht gegeven binnenkomt, zoals *gebruikt voor* ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), wordt opgeslagen en gemarkeerd als onvolledig, zoals een gemigreerd object ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); de API meldt welke gegevens ontbreken.
 - Een onvolledig gebruik staat in het blok *Aan te vullen* op het dashboard ([Beheren content en configuratie 26](../eisen/beheren-content-en-configuratie.md#26-beginschermen-per-rol)).
 
