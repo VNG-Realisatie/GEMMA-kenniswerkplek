@@ -4,7 +4,7 @@ Opgevolgd door [GIV-Gemeenten als zuiver conceptueel model](2026-12-10-giv-gemee
 
 ## Context
 
-VNG levert bij de gunning het conceptueel informatiemodel gemeenten, een conceptueel informatiemodel zoals het GIV (CIM SWC): hoe gemeenten het GIV gebruiken, in entiteiten, relaties, attributen en waardenlijsten. De leverancier zet het om naar het GIV, breidt het GIV uit voor de sector gemeenten en maakt het logische en technische model ([API en informatiemodel 93](../../specificaties/informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)). Nu staan de entiteiten en relaties in het Archi-model, en de definities, een deel van de attributen en de waardenlijsten op [Informatiemodel](../../specificaties/informatiemodel%20en%20begrippen/informatiemodel.md), dat zegt niet volledig te zijn. Doel: een volledig, consistent model dat de leverancier zonder de bronnen begrijpt.
+VNG levert bij de gunning het conceptueel informatiemodel gemeenten, een conceptueel informatiemodel zoals het GIV (CIM SWC): hoe gemeenten het GIV gebruiken, in entiteiten, relaties, attributen en waardenlijsten. De leverancier zet het om naar het GIV, breidt het GIV uit voor de sector gemeenten en maakt het logische en technische model ([GIV-Gemeenten 93](../../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)). Nu staan de entiteiten en relaties in het Archi-model, en de definities, een deel van de attributen en de waardenlijsten op [Informatiemodel](../../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md), dat zegt niet volledig te zijn. Doel: een volledig, consistent model dat de leverancier zonder de bronnen begrijpt.
 
 ## Besluiten van de redacteur
 
@@ -12,7 +12,7 @@ VNG levert bij de gunning het conceptueel informatiemodel gemeenten, een concept
 - Geen metamodel zoals MIM: te gedetailleerd. Inhoud beperkt tot entiteiten, relaties, attributen en waardenlijsten (2026-12-03).
 - Het Archi-model blijft leidend voor entiteiten en relaties; de attributen en waardenlijsten staan in YAML erbovenop (2026-12-03).
 - Grens tussen informatiemodel en eisen: zie [Specificaties, Informatiemodel](../regels/specificaties.md#informatiemodel) (2026-12-03).
-- Bronnen voor de attributen: de documentatie van het Archi-model, `informatiemodel.md`, het GIV, de specificaties en Bijlage 1.1; het GIV, de specificaties en Bijlage 1.1 voor zover beschikbaar (2026-12-03).
+- Bronnen voor de attributen: de documentatie van het Archi-model, `giv-gemeenten.md`, het GIV, de specificaties en Bijlage 1.1; het GIV, de specificaties en Bijlage 1.1 voor zover beschikbaar (2026-12-03).
 - Wat de leverancier krijgt: per entiteit de definitie en een attributentabel, een diagram, de waardenlijsten met beginwaarden en beheerder, de afwijkingen van het GIV met reden, de omzetting vanuit de huidige catalogus en de YAML, voor zover beschikbaar (2026-12-03).
 
 ## Opzet
@@ -21,7 +21,7 @@ VNG levert bij de gunning het conceptueel informatiemodel gemeenten, een concept
 wikis/softwarecatalogus/
 ├── informatiemodel/<informatiedomein>.yaml   bron: per entiteit de attributen, per waardenlijst de waarden
 ├── tools/informatiemodel.py                  skelet uit het Archi-model, renderen, dekking
-└── specificaties/informatiemodel.md          gegenereerd uit de YAML; niet met de hand bewerken
+└── specificaties/giv-gemeenten.md          gegenereerd uit de YAML; niet met de hand bewerken
 ```
 
 Voorstel voor de velden (in blok 1 voor te leggen):
@@ -35,12 +35,12 @@ Voorstel voor de velden (in blok 1 voor te leggen):
 
 | Blok | Wat | Denkniveau | Redacteur |
 |---|---|---|---|
-| 1 | YAML-formaat; `tools/informatiemodel.py` met tests: skelet uit de omzetting (json) van het Archi-model, renderen naar `informatiemodel.md`, dekking in twee richtingen (elk data-object van de informatiemodelviews een entiteit of waardenlijst, en omgekeerd); de huidige inhoud van `informatiemodel.md` zonder verlies overzetten | middel | keurt het formaat en de gerenderde pagina |
+| 1 | YAML-formaat; `tools/informatiemodel.py` met tests: skelet uit de omzetting (json) van het Archi-model, renderen naar `giv-gemeenten.md`, dekking in twee richtingen (elk data-object van de informatiemodelviews een entiteit of waardenlijst, en omgekeerd); de huidige inhoud van `giv-gemeenten.md` zonder verlies overzetten | middel | keurt het formaat en de gerenderde pagina |
 | 2 | Attributen aanvullen uit de vijf bronnen, met de bron per attribuut; wat geen bron uitwerkt, is *open* | middel | — |
 | 3 | Beslisronde: de vier gegevens die nu "gegeven of gedrag" heten (Laatste inlog, Logging van rechten, Bronsysteem, Onvolledig); zichtbaarheidsregels in de huidige definities (IBP-risicoanalyse, Interne notitie, Overeenkomst) naar [Toegangsbeveiliging](../../specificaties/eisen/toegangsbeveiliging.md) volgens de grensregel; verplichtheid en hoeveel waar geen bron iets zegt; de waardenlijsten die niet af zijn; de attributen met *Open: overnemen?* (alleen GIV); de kardinaliteiten met `?` en *open*; wie de statuslijsten beheert (Registratiestatus, Overnamestatus, Bevestigingsstatus hebben een vaste werking, terwijl de functioneel beheerder elke lijst buiten de GEMMA beheert) | hoog | beslist; vragen voor de product owner in `todo.md` |
 | 4 | Toets: elk gegeven in een acceptatiecriterium, in de API's 104–107 en in de AMEFF-export heeft een tegenhanger met dezelfde naam; het model is klaar om vast te stellen | hoog | eindreview |
 
-Daarna: de stand vaststellen bij de gunning ([API en informatiemodel 93](../../specificaties/informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel)) en de bijlage met omzettingstabellen voor Data-migratie ([todo](../../todo.md)). Na elk blok wordt `handoff.md` bijgewerkt.
+Daarna: de stand vaststellen bij de gunning ([GIV-Gemeenten 93](../../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)) en de bijlage met omzettingstabellen voor Data-migratie ([todo](../../todo.md)). Na elk blok wordt `handoff.md` bijgewerkt.
 
 ## Blok 3: beslisronde (2026-12-03)
 
@@ -94,5 +94,5 @@ Al open en niet nieuw: Review (Aanbod 18, Gebruik 46), Kwetsbaarheid, het telefo
 ## Verificatie
 
 - `tools/informatiemodel.py` meldt geen verschil tussen het Archi-model en de YAML; de tests zijn groen.
-- `llmwiki lint` en `validate --schema page` op `specificaties/informatiemodel.md` zijn foutloos.
+- `llmwiki lint` en `validate --schema page` op `specificaties/giv-gemeenten.md` zijn foutloos.
 - Na blok 1 is de gerenderde pagina inhoudelijk gelijk aan de huidige: elk begrip, elke bron en elke andere term staat er nog.

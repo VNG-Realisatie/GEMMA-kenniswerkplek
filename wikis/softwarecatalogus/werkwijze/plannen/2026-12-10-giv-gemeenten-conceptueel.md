@@ -2,7 +2,7 @@
 
 ## Context
 
-Het model in `werkwijze/informatiemodel/*.yaml` (gerenderd naar `specificaties/informatiemodel en begrippen/informatiemodel.md`) mengt twee MIM-niveaus. Naast de begrippen van het domein bevat het keuzes over vastlegging: een soort als attribuut met een waardenlijst (organisatietype, organisatierol, softwaretype), voorwaardelijke regels die daaruit volgen ("Precies één bij organisatietype Samenwerking"), technische gegevens (Object ID, Mutatiedatum, laatste inlog, bronsysteem) en opmaakregels ("ten hoogste 300 tekens"). Doel: een zuiver conceptueel model waarvan de termen direct bruikbaar zijn als labels en teksten, met een eigen plaat in plaats van het Archi-model.
+Het model in `werkwijze/informatiemodel/*.yaml` (gerenderd naar `specificaties/informatiemodel en begrippen/giv-gemeenten.md`) mengt twee MIM-niveaus. Naast de begrippen van het domein bevat het keuzes over vastlegging: een soort als attribuut met een waardenlijst (organisatietype, organisatierol, softwaretype), voorwaardelijke regels die daaruit volgen ("Precies één bij organisatietype Samenwerking"), technische gegevens (Object ID, Mutatiedatum, laatste inlog, bronsysteem) en opmaakregels ("ten hoogste 300 tekens"). Doel: een zuiver conceptueel model waarvan de termen direct bruikbaar zijn als labels en teksten, met een eigen plaat in plaats van het Archi-model.
 
 MIM in het kort (gedocumenteerd, MIM 1.2): niveau 1 begrippen, niveau 2 conceptueel informatiemodel (de werkelijkheid in termen van het domein), niveau 3 logisch informatiemodel (vastlegging en uitwisseling: datatypes, identificatie, historie, codelijsten), niveau 4 technisch. Dezelfde metaklassen (objecttype, attribuutsoort, gegevensgroep, relatiesoort, generalisatie, enumeratie, constraint); het verschil zit in wat je ermee uitdrukt.
 
@@ -126,7 +126,7 @@ Geen logisch model, wel één plek voor wat eisen en migratie nu al vastleggen o
 - Bij het GIV-Gemeenten-element een veld `vastlegging` (formaat, lengte, opmaak, code van een waarde, identificerend, historie), met een link naar de eis die het vraagt. Voorbeeld: Korte beschrijving — platte tekst, ten hoogste 300 tekens (Organisatie 71). Aanbodstatus — datum per status bewaren (Aanbod 2).
 - Gegevens zonder CIM-tegenhanger staan in `alle-objecten.yaml`, dat de rol krijgt van *alleen vastlegging*: Object ID, Mutatiedatum, Onvolledig, laatste inlog, laatste activiteit, bronsysteem.
 - Afbeeldingstabellen: per specialisatie het gegeven en de code waarmee ze wordt vastgelegd (soort organisatie → `organisatietype`, deelname → `organisatierol` 1..2), en per objecttype uit de referentiearchitectuur het paar ArchiMate-type + GEMMA type (zie 1b).
-- Gegenereerd als aparte pagina *Vastlegging* naast `informatiemodel.md` (sinds 2026-12-11 twee pagina's: *Afbeelding op het GIV* en *Logische aanvullingen*), zodat de CIM-pagina zuiver blijft en de leverancier één lijst heeft van wat haar LIM moet ondersteunen.
+- Gegenereerd als aparte pagina *Vastlegging* naast `giv-gemeenten.md` (sinds 2026-12-11 twee pagina's: *Afbeelding op het GIV* en *Logische aanvullingen*), zodat de CIM-pagina zuiver blijft en de leverancier één lijst heeft van wat haar LIM moet ondersteunen.
 - Alleen opnemen wat een eis, de migratie of de API nodig heeft; geen volledig LIM.
 
 ## Data-migratie: op welk niveau
@@ -165,7 +165,7 @@ Het GIV dekt hiervan al veel; de leverancier vult aan wat het GIV niet heeft, en
 - Eisen en processen gebruiken "organisatietype" en "organisatierol" op ca. 60 plaatsen (vooral `specificaties/eisen/organisatie.md`, `toegangsbeveiliging.md`, `ux.md`): voortaan "een gemeente", "een aanbieder". De matrix van Toegangsbeveiliging 79 houdt dezelfde kolommen.
 - `begrippen.md`: *organisatietype* en *organisatierol* worden namen van de keuze, geen gegevens.
 - `data-migratie-omzetting.md`: doel uitgedrukt in CIM-element plus vastlegging.
-- Rij *Informatiemodel* in de eisen: link naar `informatiemodel.md` in plaats van naar de bronduiding van het Archi-model.
+- Rij *Informatiemodel* in de eisen: link naar `giv-gemeenten.md` in plaats van naar de bronduiding van het Archi-model.
 
 ## Werkwijze: blokken
 
@@ -175,7 +175,7 @@ Het GIV dekt hiervan al veel; de leverancier vult aan wat het GIV niet heeft, en
 | 2 | `tools/informatiemodel.py`: specialisatie met generalisatie (`van`, disjunct/overlappend, naam van de keuze), relatie met `van`/`naar`/kardinaliteit, `soort: regel`, velden `vastlegging` en `giv`, pagina *Vastlegging*, platen via Graphviz; `dekking` omgezet naar id-controle; tests | Middel | — |
 | 3 | Domein Organisatie omzetten en de plaat beoordelen (proef op leesbaarheid) | Hoog | Redacteur beoordeelt plaat en pagina |
 | 4 | Overige domeinen omzetten, relaties uit het Archi-model met uiteinden overnemen, technische gegevens naar *Vastlegging* | Hoog | Redacteur beoordeelt |
-| 5 | Eisen, begrippen, migratie, processen: termen en verwijzingen; `todo.md` opschonen | Middel | Redacteur beoordeelt de pagina's |
+| 5 | Eisen, begrippen, migratie, processen: termen en verwijzingen; Begrippen alleen aanvullend op het GIV-Gemeenten (dubbele definities naar het model); `todo.md` opschonen | Middel | Redacteur beoordeelt de pagina's |
 | 6 | Export naar Archi (skill `archimate-export`): elementen en relaties met hun Archi-id's, per domein een grouping en een view met de indeling van de plaat | Middel | Redacteur importeert in Archi en beoordeelt |
 
 Overdracht na elk blok in `wikis/softwarecatalogus/handoff.md`, met commit (`rules:` blok 1, `tools:` blok 2, `update:` blok 3–5).
