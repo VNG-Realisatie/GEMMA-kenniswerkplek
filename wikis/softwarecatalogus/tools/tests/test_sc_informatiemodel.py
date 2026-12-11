@@ -251,12 +251,38 @@ def test_een_sectie_met_pagina_vastlegging_staat_alleen_op_de_pagina_vastlegging
     assert "sectie T: pagina is 'vastlegging' of ontbreekt, niet 'elders'" in im.controleer_model(fout)
 
 
-def test_overzicht_toont_geen_relatie_binnen_een_domein(tmp_path):
-    org, aanbieder, software = ({"id": i, "naam": n, "soort": "entiteit", "definitie": "d", "bron": "b"} for i, n in (("organisatie", "Organisatie"), ("aanbieder", "Aanbieder"), ("software", "Software")))
-    versie = {"id": "versie", "naam": "Versie", "soort": "entiteit", "definitie": "d", "bron": "b"}
+def test_overzicht_toont_een_keuze_helemaal_en_relaties_tussen_getoonde_objecten(tmp_path):
+    def obj(i, n, **x):
+        return {"id": i, "naam": n, "soort": "entiteit", "definitie": "d", "bron": "b", **x}
+    def spec(i, n):
+        return {"id": i, "naam": n, "soort": "specialisatie", "van": "koppeling", "keuze": "soort koppeling", "indeling": "disjunct", "definitie": "d", "bron": "b"}
     def relatie(i, van, naar):
         return {"id": i, "naam": i.capitalize(), "soort": "relatie", "van": van, "naar": naar, "kardinaliteit_van": "1", "kardinaliteit_naar": "0..*", "definitie": "d", "bron": "b"}
-    model = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": [org, aanbieder, relatie("eigenaar", "aanbieder", "software")]}),
-                              ({"kop": "Aanbod", "bestand": "aanbod"}, {"begrippen": [software, versie, relatie("heeft", "software", "versie")]})])
+    model = im.Model(PAGINA, [({"kop": "Aanbod", "bestand": "aanbod"}, {"begrippen": [obj("software", "Software"), obj("compliancy", "Compliancy"), obj("koppeling", "Koppeling"), spec("intern", "Interne koppeling"), spec("extern", "Externe koppeling"),
+                                                                                       relatie("heeft", "software", "compliancy"), relatie("extern-met", "extern", "bgv")]}),
+                              ({"kop": "Referentiearchitectuur", "bestand": "ra"}, {"begrippen": [obj("bgv", "Buitengemeentelijke voorziening")]})])
     overzicht = im.plaat_dot(model, im.OVERZICHT)
-    assert '"aanbieder" -> "software"' in overzicht and '"software" -> "versie"' not in overzicht and '"versie"' not in overzicht
+    assert '"software" -> "compliancy"' in overzicht and '-> "intern"' in overzicht and '"extern" -> "bgv"' in overzicht
+
+
+def test_relatie_met_attributen_is_op_de_plaat_een_relatieklasse(tmp_path):
+    org = {"begrippen": [
+        {"id": "account", "naam": "Account", "soort": "entiteit", "definitie": "d", "bron": "b"},
+        {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b"},
+        {"id": "koppeling", "naam": "Is gekoppeld aan", "soort": "relatie", "van": "account", "naar": "organisatie", "kardinaliteit_van": "0..*", "kardinaliteit_naar": "1..*", "relatieklasse": "Accountkoppeling",
+         "definitie": "d", "bron": "b", "attributen": [{"id": "rol", "naam": "Gebruikersrol", "definitie": "d", "type": "tekst", "kardinaliteit": "1..*", "bron": "b"}]},
+    ]}
+    model = im.laad(wiki(tmp_path, org))
+    assert im.controleer_model(model) == []
+    dot = im.plaat_dot(model, "organisatie")
+    assert '"account" -> "koppeling--punt"' in dot and '"koppeling--punt" -> "organisatie"' in dot and '"koppeling" -> "koppeling--punt" [style=dashed' in dot
+    assert "<B>Accountkoppeling</B>" in dot and "Gebruikersrol" in dot
+    assert "#### Attributen van Accountkoppeling" in im.render(model)
+    org["begrippen"][2].pop("attributen")
+    assert "Is gekoppeld aan: relatieklasse is een naam en hoort bij een relatie met attributen" in im.controleer_model(im.laad(wiki(tmp_path / "x", org)))
+
+
+def test_wijzigingen_staan_als_tabel_aan_het_eind(tmp_path):
+    pagina = {**PAGINA, "wijzigingen": {"tekst": ["Inzicht."], "rijen": [{"datum": "2026-12-11", "wijziging": "w", "reden": "r"}]}}
+    model = im.Model(pagina, im.laad(wiki(tmp_path)).secties)
+    assert im.render(model).endswith("## Wijzigingen\n\nInzicht.\n\n| Datum | Wijziging | Reden |\n|---|---|---|\n| 2026-12-11 | w | r |\n")

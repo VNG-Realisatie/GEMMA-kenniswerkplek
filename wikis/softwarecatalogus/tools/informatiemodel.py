@@ -51,6 +51,7 @@ WAARDENLIJSTKOLOMMEN = ("Waardenlijst en waarden", "Definitie", "Beheer", "Bron"
 GIVKOLOMMEN = ("Element", "GIV")
 VASTLEGGINGKOLOMMEN = ("Element", "Vastlegging")
 SOORTKOLOMMEN = ("Objecttype", "ArchiMate-type", "GEMMA type")
+WIJZIGINGKOLOMMEN = ("Datum", "Wijziging", "Reden")
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 TYPEN = {"tekst", "getal", "bedrag", "datum", "ja/nee", "URL", "e-mailadres", "telefoonnummer", "document", "waardenlijst", "open"}
@@ -167,8 +168,10 @@ def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
                 fouten += [f"{naam}: onbekende {v} {b[v]!r}" for v in EINDEN[2:] if v in b and not KARDINALITEIT.match(str(b[v]))]
             elif "terugnaam" in b:
                 fouten.append(f"{naam}: terugnaam hoort bij een relatie met uiteinden")
+            if "relatieklasse" in b and not (b.get("attributen") and isinstance(b["relatieklasse"], str) and b["relatieklasse"].strip()):
+                fouten.append(f"{naam}: relatieklasse is een naam en hoort bij een relatie met attributen")
         else:
-            fouten += [f"{naam}: veld {v} hoort bij een relatie" for v in (*EINDEN[1:], "terugnaam") if v in b]
+            fouten += [f"{naam}: veld {v} hoort bij een relatie" for v in (*EINDEN[1:], "terugnaam", "relatieklasse") if v in b]
         if soort == "regel":
             if not b.get("nummer"):
                 fouten.append(f"{naam}: veld nummer ontbreekt")
@@ -309,7 +312,7 @@ def relatieblok(model: Model, kop: str, relaties: list[dict]) -> list[str]:
     regels += tabel(RELATIEKOLOMMEN, [(r["naam"], met_andere_termen(relatiedefinitie(model, r), r), r["bron"]) for r in alfabetisch(relaties)])
     for r in alfabetisch(relaties):
         if r.get("attributen"):
-            regels += [f"#### Attributen van {r['naam']}", ""] + attribuuttabel(model, r["attributen"])
+            regels += [f"#### Attributen van {r.get('relatieklasse', r['naam'])}", ""] + attribuuttabel(model, r["attributen"])
     return regels
 
 
@@ -361,6 +364,11 @@ def render(model: Model) -> str:
         lijsten = [b for b in begrippen if b["soort"] == "waardenlijst"]
         if lijsten:
             regels += waardenlijstblok(model, kop["kop"], lijsten)
+    if p.get("wijzigingen"):
+        regels += ["## Wijzigingen", ""]
+        for alinea in p["wijzigingen"].get("tekst", []):
+            regels += [alinea, ""]
+        regels += tabel(WIJZIGINGKOLOMMEN, [(w["datum"], w["wijziging"], w["reden"]) for w in p["wijzigingen"]["rijen"]])
     return "\n".join(regels).rstrip("\n") + "\n"
 
 
@@ -425,11 +433,13 @@ def legenda(koppen: list[dict]) -> str:
 
 
 def overzicht_selectie(model: Model, relaties: list[dict], specialisaties: list[dict], objecten: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
-    """Het overzicht toont alleen de samenhang tussen de domeinen: een relatie alleen als zij een domeingrens overschrijdt, een specialisatie alleen als zij zo'n relatie heeft (van Organisatie alleen Aanbieder en Afnemer), en geen object zonder relatie of specialisatie."""
+    """Het overzicht toont de samenhang tussen de domeinen: een keuze (zoals deelname) alleen als een van haar specialisaties een relatie met een ander domein heeft, en dan met al haar specialisaties; een relatie alleen tussen getoonde objecten; en geen object zonder relatie of specialisatie."""
     domein = model.domein()
-    relaties = [r for r in relaties if domein[r["van"]] is not domein[r["naar"]]]
-    over_grens = {e for r in relaties for e in (r["van"], r["naar"])}
-    specialisaties = [b for b in specialisaties if b["id"] in over_grens]
+    over_grens = {e for r in relaties if domein[r["van"]] is not domein[r["naar"]] for e in (r["van"], r["naar"])}
+    keuzes = {(b["van"], b["keuze"]) for b in specialisaties if b["id"] in over_grens}
+    specialisaties = [b for b in specialisaties if (b["van"], b["keuze"]) in keuzes]
+    zichtbaar = {b["id"] for b in objecten if "van" not in b} | {b["id"] for b in specialisaties}
+    relaties = [r for r in relaties if r["van"] in zichtbaar and r["naar"] in zichtbaar]
     verbonden = {e for r in relaties for e in (r["van"], r["naar"])} | {e for b in specialisaties for e in (b["id"], b["van"])}
     return relaties, specialisaties, [b for b in objecten if b["id"] in verbonden]
 
@@ -472,7 +482,17 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         regels += [f'  "g{n}" -> "{k["id"]}" [arrowhead=none];' for k in alfabetisch(kinderen)]
     for r in alfabetisch(relaties):
         naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") and not overzicht else r["naam"]  # het overzicht spaart breedte
-        regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
+        if r.get("attributen") and not overzicht:
+            # relatieklasse (UML): de lijn loopt via een punt, waaraan het vak met de attributen met een stippellijn hangt
+            punt = f'{r["id"]}--punt'
+            regels.append(f'  "{punt}" [shape=point, width=0.05, label=""];')
+            regels.append(f'  "{r["van"]}" -> "{punt}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", arrowhead=none];')
+            regels.append(f'  "{punt}" -> "{r["naar"]}" [headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
+            klasse = {"id": r["id"], "naam": r.get("relatieklasse", r["naam"]), "attributen": r["attributen"]}
+            regels.append(f"  {knoop(klasse, True, domein[r['id']])}")
+            regels.append(f'  "{r["id"]}" -> "{punt}" [style=dashed, arrowhead=none];')
+        else:
+            regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
     if not overzicht:
         for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=lambda r: r["nummer"]):
             regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')
