@@ -18,7 +18,7 @@ PAGINA = {
     "secties": [{"kop": "Organisatie", "bestand": "organisatie"}, {"kop": "Waardenlijsten", "bestand": None}],
     "waardenlijsten_tekst": ["Slot."],
     "giv_pagina": {"titel": "Afbeelding op het GIV", "bijgewerkt": "2026-01-01", "inleiding": ["Naar het GIV."]},
-    "aanvullingen_pagina": {"titel": "Logische aanvullingen", "bijgewerkt": "2026-01-01", "inleiding": ["Wat het model niet zegt."]},
+    "aanvullingen_pagina": {"titel": "Eisen aan het logisch model", "bijgewerkt": "2026-01-01", "inleiding": ["Wat het model niet zegt."]},
 }
 ORGANISATIE = {"tekst": ["Uitleg."], "begrippen": [
     {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "Een d.", "bron": "[m](../x.md)", "andere_termen": "GIV: x"},
@@ -150,7 +150,7 @@ def test_pagina_afbeelding_op_het_giv_toont_elk_element_alfabetisch(tmp_path):
 
 def test_pagina_logische_aanvullingen_met_het_paar_archimate_en_gemma_type_bij_het_element(tmp_path):
     uit = im.render_aanvullingen(im.laad(wiki(tmp_path, GIV_MODEL)))
-    assert uit.startswith("---\nid: logische-aanvullingen\n")
+    assert uit.startswith("---\nid: eisen-aan-het-logisch-model\n")
     assert "## Aanvullingen per element\n\n| Element | Aanvulling |\n|---|---|\n| Gemeente | ArchiMate-type `BusinessActor`, GEMMA type *Gemeente*. organisatietype = Gemeente |\n| Organisatie: Korte beschrijving | Platte tekst" in uit
     assert "Soorten uit de referentiearchitectuur" not in uit
     leeg = im.render_aanvullingen(im.laad(wiki(tmp_path / "leeg")))
@@ -308,3 +308,9 @@ def test_praatplaat_toont_de_selectie_zonder_kardinaliteiten_en_schuift_een_rela
     assert "## Overzicht van alle domeinen\n\nAlles.\n\n![Overzicht van het GIV-Gemeenten](platen/overzicht.svg)" in uit
     model.pagina["praatplaat"] = {"objecten": ["organisatie", "software"], "relaties": ["eigenaar"]}
     assert '"organisatie" -> "software" [label="Is eigenaar van"' in im.plaat_dot(model, im.PRAATPLAAT)  # Aanbieder niet getoond: de relatie schuift door naar Organisatie
+
+
+def test_de_eis_uit_het_pve_staat_als_laatste_sectie(tmp_path):
+    pagina = {**PAGINA, "eis": {"kop": "Eis uit het PvE", "tekst": "### 93 Gebaseerd op\n\nTekst.\n"}}
+    model = im.Model(pagina, im.laad(wiki(tmp_path)).secties)
+    assert im.render(model).endswith("## Eis uit het PvE\n\n### 93 Gebaseerd op\n\nTekst.\n")

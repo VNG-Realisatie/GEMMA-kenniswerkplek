@@ -33,14 +33,16 @@ CATEGORIEEN = {"goedgekeurd", "vervallen", "twijfel", "niet-goedgekeurd", "geen-
 STATUSSEN = {"baseline", "voorgesteld", "vastgesteld"}
 # Functionaliteitgroepen die blok 3 en 4 overslaan (plan, besluiten van de redacteur 2026-12-01 en 2026-12-02), als
 # PvE-nummers. Voor issues: IBD wensen, Management informatie en de overige niet-functionele eisen (93 hoort bij
-# API en informatiemodel). GT inkoop wensen en Commen Ground wensen hebben geen specificatie (blok 4), wel (Commen
+# GIV-Gemeenten). GT inkoop wensen en Commen Ground wensen hebben geen specificatie (blok 4), wel (Commen
 # Ground) bronduidingen.
 OVERGESLAGEN_ISSUES = set(range(49, 63))
 # Pagina's zonder proces, dus zonder swimlane (besluit van de redacteur, 2026-12-03).
-ZONDER_SWIMLANE = {"niet-functioneel", "ux"}
+ZONDER_SWIMLANE = {"niet-functioneel", "ux", "giv-gemeenten"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen.
-GEEN_EISEN = {"begrippen", "informatiemodel", "data-migratie-omzetting", "procesoverzicht"}
+GEEN_EISEN = {"begrippen", "afbeelding-op-het-giv", "eisen-aan-het-logisch-model", "data-migratie-omzetting", "procesoverzicht"}
+# Gegenereerde pagina met een eis tussen andere koppen `###`: alleen een kop met een nummer is een eis.
+ALLEEN_GENUMMERDE_EISEN = {"giv-gemeenten"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 KOP_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 EIS_KOP_RE = re.compile(r"^###\s+(\S+)\s+(.+?)\s*$")
@@ -254,6 +256,8 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
         if pad.stem not in ZONDER_SWIMLANE and not re.search(r"!\[[^\]]*\]\([^)]*-proces\.svg\)", tekst):
             res.fout(f"{rel}: geen swimlane (SVG uit processen/)")
         eisen = secties(tekst)
+        if pad.stem in ALLEEN_GENUMMERDE_EISEN:
+            eisen = [e for e in eisen if e[0][:1].isdigit()]
         if not eisen:
             res.fout(f"{rel}: geen eisen (koppen `### <id> <titel>`)")
         for id_, titel, regels in eisen:

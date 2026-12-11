@@ -34,7 +34,7 @@ KLEUREN = {
     "Toegangsbeveiliging": ("#f9d2d6", "#b2323f"),
     "Aanbod": ("#dbefcd", "#3d7d28"),
     "Gebruik": ("#fbeeb5", "#9a7700"),
-    "API en informatiemodel": ("#e5e0d9", "#6b5c4d"),
+    "API": ("#e5e0d9", "#6b5c4d"),
 }
 FONT = "font-family=\"Liberation Sans, Arial, Helvetica, sans-serif\""
 TEKENBREEDTE = 6.2  # geschatte breedte van een teken bij 12px, voor het afbreken van tekst

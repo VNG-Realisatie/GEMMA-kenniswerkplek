@@ -1,4 +1,4 @@
-"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `informatiemodel.md`, `afbeelding-op-het-giv.md` en `logische-aanvullingen.md` en de platen in `platen/` worden eruit gegenereerd.
+"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `giv-gemeenten.md`, `afbeelding-op-het-giv.md` en `eisen-aan-het-logisch-model.md` en de platen in `platen/` worden eruit gegenereerd.
 
 Opdrachten:
   render   schrijf de pagina's en platen (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
@@ -32,13 +32,13 @@ KLEUREN = bpmn_svg.KLEUREN
 WIKI_ROOT = Path(__file__).resolve().parents[1]
 YAML_DIR = "werkwijze/informatiemodel"
 PAGINA_DIR = "specificaties/informatiemodel en begrippen"
-PAGINA = f"{PAGINA_DIR}/informatiemodel.md"
+PAGINA = f"{PAGINA_DIR}/giv-gemeenten.md"
 GIV_PAGINA = f"{PAGINA_DIR}/afbeelding-op-het-giv.md"
-AANVULLINGEN = f"{PAGINA_DIR}/logische-aanvullingen.md"
+AANVULLINGEN = f"{PAGINA_DIR}/eisen-aan-het-logisch-model.md"
 PLATEN_DIR = f"{PAGINA_DIR}/platen"
 OVERZICHT = "overzicht"
 PRAATPLAAT = "praatplaat"
-# Een sectie met `pagina: aanvullingen` in pagina.yaml bevat gegevens zonder tegenhanger in het GIV-Gemeenten; zij staat op de pagina Logische aanvullingen.
+# Een sectie met `pagina: aanvullingen` in pagina.yaml bevat gegevens zonder tegenhanger in het GIV-Gemeenten; zij staat op de pagina Eisen aan het logisch model.
 OP_AANVULLINGEN = "aanvullingen"
 SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde", "regel"}
 # Soorten die een plek in de structuur hebben: een relatie loopt ertussen, een specialisatie hoort bij een ervan, een regel hoort bij een ervan.
@@ -339,7 +339,7 @@ def plaatregel(model: Model, bestand: str | None, titel: str) -> list[str]:
 
 def render(model: Model) -> str:
     p = model.pagina
-    regels = ["---", "id: informatiemodel", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
+    regels = ["---", "id: giv-gemeenten", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
     for alinea in p["inleiding"]:
         regels += [alinea, ""]
     regels += plaatregel(model, PRAATPLAAT, "Praatplaat van het GIV-Gemeenten")
@@ -379,6 +379,8 @@ def render(model: Model) -> str:
         for alinea in p["wijzigingen"].get("tekst", []):
             regels += [alinea, ""]
         regels += tabel(WIJZIGINGKOLOMMEN, [(w["datum"], w["wijziging"], w["reden"]) for w in p["wijzigingen"]["rijen"]])
+    if p.get("eis"):  # de PvE-eis die het GIV-Gemeenten uitwerkt, als Markdown
+        regels += [f"## {p['eis']['kop']}", "", p["eis"]["tekst"].strip("\n"), ""]
     return "\n".join(regels).rstrip("\n") + "\n"
 
 
@@ -417,8 +419,8 @@ def aanvulling(e: dict) -> str:
 
 
 def render_aanvullingen(model: Model) -> str:
-    """De pagina Logische aanvullingen: per element wat de vastlegging nodig heeft, en de secties met `pagina: aanvullingen`."""
-    regels = kop_van_pagina("logische-aanvullingen", model.pagina["aanvullingen_pagina"])
+    """De pagina Eisen aan het logisch model: per element wat de vastlegging nodig heeft, en de secties met `pagina: aanvullingen`."""
+    regels = kop_van_pagina("eisen-aan-het-logisch-model", model.pagina["aanvullingen_pagina"])
     elementen = sorted(gegevenselementen(model), key=lambda e: e[0].casefold())
     rijen = [(naam, aanvulling(e)) for naam, e in elementen if "vastlegging" in e or "archimate_type" in e]
     if rijen:
