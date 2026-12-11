@@ -5,7 +5,7 @@ Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is
 ## Gedaan op 2026-12-10, branch `GIV-gemeenten`
 
 - Blok 1–3 van het [plan GIV-Gemeenten](werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md): regels, `tools/informatiemodel.py`, domein Organisatie.
-- Blok 4: Aanbod, Gebruik, Account en Referentiearchitectuur omgezet zoals Organisatie. Resultaat: [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md), [Vastlegging](specificaties/informatiemodel%20en%20begrippen/vastlegging.md), platen [Aanbod](specificaties/informatiemodel%20en%20begrippen/platen/aanbod.svg), [Gebruik](specificaties/informatiemodel%20en%20begrippen/platen/gebruik.svg), [Account](specificaties/informatiemodel%20en%20begrippen/platen/account.svg), [Referentiearchitectuur](specificaties/informatiemodel%20en%20begrippen/platen/referentiearchitectuur.svg) en [overzicht](specificaties/informatiemodel%20en%20begrippen/platen/overzicht.svg).
+- Blok 4: Aanbod, Gebruik, Account en Referentiearchitectuur omgezet zoals Organisatie. Resultaat: [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/informatiemodel.md), Vastlegging (nu twee pagina's), platen [Aanbod](specificaties/informatiemodel%20en%20begrippen/platen/aanbod.svg), [Gebruik](specificaties/informatiemodel%20en%20begrippen/platen/gebruik.svg), [Account](specificaties/informatiemodel%20en%20begrippen/platen/account.svg), [Referentiearchitectuur](specificaties/informatiemodel%20en%20begrippen/platen/referentiearchitectuur.svg) en [overzicht](specificaties/informatiemodel%20en%20begrippen/platen/overzicht.svg).
   - Elke relatie heeft uiteinden en kardinaliteiten, met het Archi-id waar het Archi-model haar kent; elk element heeft `giv`.
   - Tool: het overzicht toont alleen relaties die een domeingrens overschrijden; een sectie met `pagina: vastlegging` staat op *Vastlegging* in plaats van in het GIV-Gemeenten.
 
@@ -15,10 +15,12 @@ Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is
 - Secties in de volgorde van de specificaties, met een sectie Toegangsbeveiliging (was *Account, accountkoppeling en contactpersoon*; links aangepast); een sectie *Wijzigingen* met redenen en nieuwe inzichten.
 - Tool: een relatie met attributen is op de plaat een relatieklasse (Accountkoppeling, Vraagt); het overzicht toont een keuze helemaal of niet, en weer alle relaties tussen getoonde objecten.
 - Plan: blok 6, export naar Archi met per domein een grouping en view zoals de platen.
+- Pagina Vastlegging gesplitst in [Afbeelding op het GIV](specificaties/informatiemodel%20en%20begrippen/afbeelding-op-het-giv.md) en [Logische aanvullingen](specificaties/informatiemodel%20en%20begrippen/logische-aanvullingen.md); het paar ArchiMate-type en GEMMA type staat bij het element in de aanvullingen, de aparte tabel vervalt.
+- [Praatplaat](specificaties/informatiemodel%20en%20begrippen/platen/praatplaat.svg) bovenaan het GIV-Gemeenten, met een vaste selectie in `pagina.yaml`; het volledige overzicht staat achteraan.
 
 ## Ter beoordeling door de redacteur
 
-1. Het overzicht is compleet maar druk; alternatief is het overzicht per paar domeinen, of alleen de relaties tussen domeinen.
+1. De selectie van de praatplaat: zonder overeenkomst, softwareversie, sector en de soorten referentieconcept.
 2. Open vanuit blok 4: Overeenkomst *betreft* Softwareproduct en Dienst naast Gebruik (nodig?); één aanbieder per overeenkomst; contactpersoon `0..*`; Dienst *maakt gebruik van* Dienst niet overgenomen.
 3. Afbeelding op het GIV zonder definitie in het GIV: Systeemsoftware → voorzieningstype `infrastructuur`, Verbindingsrol → `Grondslaglijst` (verplicht, aanbevolen, geen). Alternatief: *ontbreekt in het GIV*.
 

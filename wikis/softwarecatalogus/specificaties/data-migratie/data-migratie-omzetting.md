@@ -22,7 +22,7 @@ De kolom *Basis* zegt waar een regel vandaan komt:
 | Huidig | Naar | Basis |
 |---|---|---|
 | GUID van een node | herleiding in het migratieverslag; elk object krijgt een eigen Object ID | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| GUID van een GEMMA-concept (`field_guid`, referentiecomponent-ID) | Object ID van het GEMMA-object | besluit, [Technische gegevens](../informatiemodel%20en%20begrippen/vastlegging.md#technische-gegevens) |
+| GUID van een GEMMA-concept (`field_guid`, referentiecomponent-ID) | Object ID van het GEMMA-object | besluit, [Technische gegevens](../informatiemodel%20en%20begrippen/logische-aanvullingen.md#technische-gegevens) |
 | Meer revisies van een node | de laatste revisie; verwijderde nodes gaan niet mee | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `created` van een node | geen gegeven in het model (historie is van de opdrachtnemer) | besluit, [93](../informatiemodel%20en%20begrippen/api-en-informatiemodel.md#93-gebaseerd-op-het-informatiemodel) |
 | `mutatiedatum_pakket`, `mutatiedatum_pakketversie`, `mutatiedatum_applicatieportfolio` | Mutatiedatum; een object zonder huidige mutatiedatum krijgt de datum van de migratie | besluit |
