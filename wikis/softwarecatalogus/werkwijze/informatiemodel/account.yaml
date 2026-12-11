@@ -136,13 +136,47 @@ begrippen:
   naam: Gebruikersrol
   soort: waardenlijst
   archi: id-1d834a1587dd498399d3c3bf94289616
-  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie; wie ze toekent: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Bezoeker is geen gebruikersrol: het is de toegang zonder account; een account zonder accountkoppeling bestaat niet ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). CISO en IBD-beheerder komen bij de IBD-wensen.'
+  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden: aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden: [Begrippen](begrippen.md#toegangsbeveiliging)), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie; wie ze toekent: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Bezoeker is geen gebruikersrol, maar de toegang zonder rol ([Begrippen](begrippen.md#personen-en-rollen)); een account zonder accountkoppeling bestaat niet ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). CISO en IBD-beheerder komen bij de IBD-wensen.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
   andere_termen: 'Document (vervangen): zes rollen, met bezoeker. PvE: ook aanbod-raadpleger (de bezoeker), CISO en IBD-beheerder'
   beheer: vast
   giv:
     element: Roltypelijst
     afwijking: 'vijf gebruikersrollen in plaats van administrator, beheerder en raadpleger (besluiten van de redacteur, 2026-12-02)'
+- id: aanbod-beheerder
+  naam: Aanbod-beheerder
+  soort: waarde
+  van: gebruikersrol
+  definitie: 'Rol van een gebruiker die het aanbod en de gegevens van een aanbieder beheert (afgeleid: PvE 63, 70 en 71 laten deze rol organisatiegegevens, contactpersonen en aanvullende informatie beheren). Organisatiegebonden.'
+  bron: 'PvE 63, 70, 71 (geciteerd in [#139](../../bronduidingen/issues/139.md), [#73](../../bronduidingen/issues/73.md), [#66](../../bronduidingen/issues/66.md))'
+  andere_termen: 'Archi-model: Aanbodbeheerder. Niet: aanbieder (de organisatie)'
+- id: gebruik-beheerder
+  naam: Gebruik-beheerder
+  soort: waarde
+  van: gebruikersrol
+  definitie: 'Rol van een gebruiker die het gebruik van een afnemer beheert (afgeleid: PvE 67 laat deze rol applicaties registreren voor zijn gemeente). Organisatiegebonden.'
+  bron: 'PvE 67 (geciteerd in [#143](../../bronduidingen/issues/143.md))'
+  andere_termen: 'Archi-model: Gebruikbeheerder'
+- id: gebruik-raadpleger
+  naam: Gebruik-raadpleger
+  soort: waarde
+  van: gebruikersrol
+  definitie: 'Rol van een gebruiker van een gemeente of samenwerking die het gebruik raadpleegt. Organisatiegebonden.'
+  bron: 'PvE 69 (geciteerd in [#74](../../bronduidingen/issues/74.md))'
+- id: functioneel-beheerder
+  naam: Functioneel beheerder
+  soort: waarde
+  van: gebruikersrol
+  definitie: 'Rol die de catalogus beheert: organisaties beoordelen, opvoeren en samenvoegen, en content en configuratie beheren. Voorzieningsbreed: toegekend in een accountkoppeling met VNG, de koepelorganisatie waarvan VNG Realisatie het functioneel beheer voert.'
+  bron: 'PvE 64–66 (geciteerd in [#140](../../bronduidingen/issues/140.md), [#141](../../bronduidingen/issues/141.md), [#142](../../bronduidingen/issues/142.md)); PvE 22–27; [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md), §12 (Beheren content, Beheren configuratie); besluit van de redacteur, 2026-12-02'
+  andere_termen: 'Document: functioneel beheer. [#447](../../bronduidingen/issues/447.md): VNG'
+- id: vng-raadpleger
+  naam: VNG-raadpleger
+  soort: waarde
+  van: gebruikersrol
+  definitie: 'Voorzieningsbrede rol bij VNG die raadpleegt volgens de autorisatiematrix; toegekend in een accountkoppeling met VNG.'
+  bron: '[document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md), §2, §12; besluit van de redacteur, 2026-12-02'
+  andere_termen: 'Niet in het PvE; in het Archi-model een waarde van Gebruikersrol (sinds de stand van 2026-12-03)'
 - id: accountstatus
   naam: Accountstatus
   soort: waardenlijst

@@ -381,7 +381,7 @@ begrippen:
   soort: waardenlijst
   definitie: Voorgesteld, bevestigd, afgewezen.
   bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
-  andere_termen: 'PvE 8: "als concept". Archi-model: ontbreekt. Zie *voorgesteld gebruik* ([Begrippen](begrippen.md))'
+  andere_termen: 'PvE 8: "als concept"; [#54](../../bronduidingen/issues/54.md) r6: suggestie. Archi-model: ontbreekt (Gebruik *geregistreerd door* Organisatie, zonder bevestigingsstatus). Een voorgesteld gebruik is een gebruik met bevestigingsstatus voorgesteld: het staat in het applicatieoverzicht van de afnemer tot die het bevestigt of afwijst, en telt pas na bevestiging mee'
   beheer: vast
   giv:
     ontbreekt: true

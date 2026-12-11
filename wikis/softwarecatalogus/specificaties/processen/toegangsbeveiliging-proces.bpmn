@@ -46,7 +46,7 @@
     <bpmn:task id="Taak_vragen" name="Beheerder om toegang vragen (82)" />
     <bpmn:task id="Taak_activeren" name="Account activeren en inloggen (78)" />
     <bpmn:task id="Taak_wisselen" name="Actieve organisatie kiezen of wisselen (83)" />
-    <bpmn:task id="Taak_werken" name="Werken binnen rol en organisatietype (79, 81, 84)" />
+    <bpmn:task id="Taak_werken" name="Werken binnen rol en soort organisatie (79, 81, 84)" />
     <bpmn:endEvent id="Einde_werk" name="Aan het werk" />
     <bpmn:sequenceFlow id="Stroom_1" sourceRef="Start_organisatie" targetRef="Taak_eerste" />
     <bpmn:sequenceFlow id="Stroom_2" sourceRef="Taak_eerste" targetRef="Taak_uitnodigen" />

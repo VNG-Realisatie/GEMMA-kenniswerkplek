@@ -24,7 +24,7 @@ bijgewerkt: 2026-12-08
 
 # Gebruik
 
-Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); organisaties en hun organisatierol afnemer staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
+Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); organisaties en hun deelname (aanbieder, afnemer) staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
 
 ## Proces
 
@@ -36,7 +36,7 @@ High-level swimlane (BPMN) van het proces rond het gebruik: wie welke stap uitvo
 
 Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
 
-Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) levert een gebruik *van* een applicatie, dienst of koppeling, met de versie als optie, een gebruiksstatus met datum, de referentieconcepten waarvoor het *gebruikt* wordt, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; en *registreert voor deelnemer* voor een samenwerking. Dat gebruik en koppelingen over een applicatie gaan en niet over een versie, is een *bewuste afwijking van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)*, met PvE 40 als reden. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) levert de referentiecomponenten, standaarden en buitengemeentelijke voorzieningen. Geen uitwerkingsdocument gaat over het gebruik zelf; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wie het gebruik van anderen ziet (§6) en wie wat mag (autorisatiematrix, §12).
+Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) heeft een gebruik dat een applicatie, dienst of koppeling *betreft*, met de versie als optie, een gebruiksstatus met datum, de referentieconcepten waarvoor het *wordt gebruikt*, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; en gebruik dat *is voor deelnemer* van een samenwerking. Dat gebruik en koppelingen over een applicatie gaan en niet over een versie, is een *bewuste afwijking van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)*, met PvE 40 als reden. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) levert de referentiecomponenten, standaarden en buitengemeentelijke voorzieningen. Geen uitwerkingsdocument gaat over het gebruik zelf; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wie het gebruik van anderen ziet (§6) en wie wat mag (autorisatiematrix, §12).
 
 ## Overzicht
 
@@ -69,7 +69,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 |---|---|
 | PvE 31 | "Als gebruik-raadpleger wil ik mijn pakketoverzicht kunnen filteren op meerdere eigenschappen, zodat ik een overzichtelijk lijst heb die ik kan plotten op architectuurplaten of kan exporteren. Het filteren van producten die tot een samenwerkingsverband behoren is een expliciete wens van gemeenten." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking filtert het applicatieoverzicht van zijn organisatie op meerdere eigenschappen, ook op wat een samenwerking voor de gemeente registreerde, en krijgt een lijst die hij kan plotten op een architectuurplaat of exporteren. Het applicatieoverzicht is al het gebruik van één afnemer; het gebruik van alle afnemers staat bij [32](#32-zoeken-en-filteren-in-al-het-gebruik). |
-| Informatiemodel | Gebruik van Software, Dienst of Koppeling, door een Afnemer; *registreert voor deelnemer* ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)). |
+| Informatiemodel | Gebruik van een Softwareproduct, Dienst of Koppeling door een Afnemer; Gebruik *is voor deelnemer* Gemeente ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -102,7 +102,7 @@ Geen.
 |---|---|
 | PvE 32 | "Als gebruik-raadpleger wil ik kunnen zoeken en filteren in alle gebruikte pakketten, zodat ik inzicht krijg in wat andere gemeenten gebruiken en ik referenties kan vinden voor het stellen van vragen" Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband, VNGR. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking zoekt en filtert in het gebruik van alle afnemers, om te zien wat andere gemeenten gebruiken en afnemers te vinden aan wie hij vragen kan stellen. Gemeenten en samenwerkingen zien alles van elkaar; daarvoor heeft de gebruiker een gebruiksrol bij een gemeente of samenwerking. Een aanbieder ziet alleen welke afnemers zijn eigen aanbod gebruiken, een bezoeker alleen aantallen. Hier staan de regels voor de inzage in het gebruik; de andere eisen verwijzen ernaar. |
-| Informatiemodel | Gebruik van Software, Dienst of Koppeling, door een Afnemer ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)); Organisatietype ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)). |
+| Informatiemodel | Gebruik van een Softwareproduct, Dienst of Koppeling door een Afnemer ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); de soort organisatie van die Afnemer ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — raadplegen; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -113,7 +113,7 @@ Geen.
 
 - Een gebruik-raadpleger kan zoeken en filteren in alle gebruikte applicaties, zodat hij inzicht krijgt in wat andere gemeenten gebruiken en referenties kan vinden voor het stellen van vragen ([PvE 32](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Bij een gevonden applicatie ziet hij welke afnemers haar gebruiken, met hun contactpersoon ([34](#34-afnemers-en-vergelijkbare-applicaties-bij-een-applicatie)) *(afgeleid: "referenties ... voor het stellen van vragen" zijn afnemers die hij kan benaderen)*.
-- Er zijn dezelfde filters als bij het eigen applicatieoverzicht ([31](#31-het-eigen-applicatieoverzicht-filteren)), en daarnaast op de afnemer, haar organisatietype en de samenwerkingen waarvan zij deelnemer is.
+- Er zijn dezelfde filters als bij het eigen applicatieoverzicht ([31](#31-het-eigen-applicatieoverzicht-filteren)), en daarnaast op de afnemer, haar soort organisatie en de samenwerkingen waarvan zij deelnemer is.
 - Er zijn twee ingangen op dezelfde gegevens: deze eis zoekt in al het gebruik, met de applicaties als resultaat en de afnemer als filter; het overzicht van afnemers ([Organisatie 69](organisatie.md#69-overzicht-van-afnemers)) leidt naar het applicatieoverzicht van één afnemer ([33](#33-gluren-bij-de-buren)).
 
 *Wie het gebruik van anderen ziet*
@@ -121,7 +121,7 @@ Geen.
 - "Gebruikers met de juiste gebruiksrechten kunnen het applicatielandschap van de eigen organisatie en dat van andere gemeenten en samenwerkingen raadplegen." ([document §6.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - "Samenwerkingen en gemeenten mogen alles van elkaar zien." ([#105](../../bronduidingen/issues/105.md) r5)
 - Uitzonderingen op "alles" (de interne notitie, de IBP-risicoanalyse, interne documenten): zie [37](#37-alle-informatie-over-de-eigen-applicaties); contractinformatie: zie [36](#36-contractinformatie).
-- Het organisatietype bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een organisatie van type Gemeente, Samenwerking of Koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een Leverancier of Community geeft die inzage niet, ook niet als de organisatie aanbieder is ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); deze specificatie volgt het organisatietype. Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
+- De soort organisatie bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een gemeente, samenwerking of koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een leverancier of community geeft die inzage niet, ook niet als de organisatie aanbieder is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); deze specificatie volgt de soort organisatie. Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
 - Binnen zo'n organisatie bepaalt de gebruikersrol of hij het gebruik raadpleegt: in §6.2 "Raadplegen met bevoegde gebruiksrol", in de autorisatiematrix bij "Raadplegen gebruik" "Ja" voor de gebruik-beheerder en de gebruik-raadpleger ([document §6.2, §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - De functioneel beheerder raadpleegt al het gebruik: "Raadplegen gebruik" "Ja" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Ook de VNG-raadpleger raadpleegt al het gebruik, met de contractinformatie ([PvE 32](../../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
@@ -136,7 +136,7 @@ Geen.
 
 **Open vragen**
 
-- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 33 Gluren bij de buren
 
@@ -144,7 +144,7 @@ Geen.
 |---|---|
 | PvE 33 | "Als gebruik-raadpleger wil ik kunnen "gluren bij de buren" om te bekijken welke pakketten bij een andere gemeente in gebruik zijn, zodat ik contact kan opnemen om kennis te delen." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking kiest een andere gemeente of samenwerking en bekijkt haar applicatieoverzicht, met dezelfde filters als het eigen overzicht, zodat hij contact kan opnemen om kennis te delen. Het scherm laat zien van welke organisatie de gegevens zijn. Wie wat ziet, staat bij [32](#32-zoeken-en-filteren-in-al-het-gebruik). |
-| Informatiemodel | Gebruik door een Afnemer, met Contactpersoon ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)); Organisatie met Contactgegevens ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)). |
+| Informatiemodel | Gebruik door een Afnemer, met Contactpersoon ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Organisatie met Contactgegevens ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -158,7 +158,7 @@ Geen.
 - Hij kiest de gemeente of samenwerking in het overzicht van afnemers ([Organisatie 69](organisatie.md#69-overzicht-van-afnemers)), of bij een applicatie in de lijst van afnemers ([34](#34-afnemers-en-vergelijkbare-applicaties-bij-een-applicatie)), en ziet dan haar applicatieoverzicht *(afgeleid: PvE 69 laat een afnemer selecteren "opdat ik ... het gebruik kan bekijken")*.
 - Het applicatieoverzicht van een andere afnemer heeft dezelfde filters als het eigen applicatieoverzicht ([31](#31-het-eigen-applicatieoverzicht-filteren)) *(afgeleid: het is hetzelfde overzicht van een andere organisatie)*.
 - Voorgestelde UX-uitwerking: "Toon bij het raadplegen van een andere gemeente duidelijk van welke organisatie de gegevens zijn en dat deze niet namens die gemeente worden bewerkt." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md))
-- Om contact op te nemen ziet hij bij een gebruik de contactpersoon ([37](#37-alle-informatie-over-de-eigen-applicaties)), en bij de organisatie haar contactgegevens ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)) *(afgeleid: een gebruik heeft in het [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik) een contactpersoon)*.
+- Om contact op te nemen ziet hij bij een gebruik de contactpersoon ([37](#37-alle-informatie-over-de-eigen-applicaties)), en bij de organisatie haar contactgegevens ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)) *(afgeleid: een gebruik heeft in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) een contactpersoon)*.
 - Heeft een gebruik geen contactpersoon, dan toont de catalogus het aanspreekpunt van de organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)).
 
 *Vergelijkbare gemeenten*
@@ -181,7 +181,7 @@ Geen.
 |---|---|
 | PvE 34 | "Als gebruik-raadpleger wil ik bij het bekijken van een pakket kunnen zien welke gemeenten haar gebruiken en welke andere pakketten vergelijkbaar zijn." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking ziet bij een applicatie hoeveel gemeenten en samenwerkingen haar gebruiken, en welke, en klikt door naar hun namen en de contactpersonen van hun gebruik, zodat hij ervaringen kan opvragen. Daarnaast ziet hij welke andere applicaties vergelijkbaar zijn. |
-| Informatiemodel | Software; Gebruik van Software door een Afnemer, met Contactpersoon ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)); Referentiecomponent waarvoor Software *geschikt* is ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)). |
+| Informatiemodel | Softwareproduct; Gebruik van een Softwareproduct door een Afnemer, met Contactpersoon ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Referentiecomponent waarvoor een Applicatie geschikt is (*is geschikt voor*) ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -202,7 +202,7 @@ Geen.
 
 *Vergelijkbare applicaties*
 
-- Vergelijkbare applicaties zijn applicaties voor dezelfde referentiecomponenten, gesorteerd op de mate van overlap. De catalogus gebruikt de referentiecomponenten waarvoor afnemers de applicatie gebruiken (*gebruikt voor*, [37](#37-alle-informatie-over-de-eigen-applicaties)); heeft geen afnemer die opgegeven, dan die waarvoor de aanbieder de applicatie geschikt opgaf (*geschikt voor*, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
+- Vergelijkbare applicaties zijn applicaties voor dezelfde referentiecomponenten, gesorteerd op de mate van overlap. De catalogus gebruikt de referentiecomponenten waarvoor afnemers de applicatie gebruiken (*wordt gebruikt voor*, [37](#37-alle-informatie-over-de-eigen-applicaties)); heeft geen afnemer die opgegeven, dan die waarvoor de aanbieder de applicatie geschikt opgaf (*is geschikt voor*, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
 - Vanuit de lijst kan de gebruiker applicaties naast elkaar zetten ([Aanbod 21](aanbod.md#21-applicaties-vergelijken)).
 
 **Conflicten**
@@ -219,7 +219,7 @@ Geen.
 |---|---|
 | PvE 35 | "Als gebruik-beheerder wil ik geregistreerde pakketten kunnen selecteren en toevoegen aan mijn pakketoverzicht, opdat ik inzicht heb en dit kan delen met andere afnemers" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder van een gemeente of samenwerking selecteert een geregistreerde applicatie en voegt haar toe aan het applicatieoverzicht van zijn organisatie: hij registreert een gebruik van de applicatie, met de versie als optie, en vult de gebruiksinformatie in ([37](#37-alle-informatie-over-de-eigen-applicaties)). Een dienst of koppeling voegt hij op dezelfde manier toe. Vindt hij de applicatie niet, dan voert hij haar op namens de aanbieder ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). |
-| Informatiemodel | Afnemer *registreert* Gebruik *van* Software, Dienst of Koppeling, *met versie* nul of meer Softwareversies ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)). Gebruik op applicatieniveau is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
+| Informatiemodel | Afnemer *registreert* Gebruik; Gebruik *betreft* een Softwareproduct, Dienst of Koppeling, en *betreft versie* nul of meer Softwareversies ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). Gebruik op applicatieniveau is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -230,9 +230,9 @@ Geen.
 
 - Een gebruik-beheerder kan geregistreerde applicaties selecteren en toevoegen aan zijn applicatieoverzicht ([PvE 35](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Andere afnemers zien het applicatieoverzicht volgens de regels van [32](#32-zoeken-en-filteren-in-al-het-gebruik) ([PvE 35](../../bronduidingen/documenten/pve-bijlage-1-2.md): "dit kan delen met andere afnemers").
-- Toevoegen is een gebruik registreren: een afnemer registreert een gebruik van een applicatie, een dienst of een koppeling, en kan er een of meer softwareversies bij opgeven ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)).
+- Toevoegen is een gebruik registreren: een afnemer registreert een gebruik van een applicatie, een dienst of een koppeling, en kan er een of meer softwareversies bij opgeven ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
 - Een gebruik gaat over de applicatie; de versie is optioneel, zodat een afnemer bij een upgrade niets hoeft te wijzigen *(afgeleid: PvE 40 "registreren op versies geeft veel beheer en weinig extra inzicht"; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#inzichten))*.
-- Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), Organisatierol).
+- Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), R1).
 - De autorisatiematrix geeft bij "Registreren gebruikte pakketten" de gebruik-beheerder en de functioneel beheerder "Ja", en de aanbod-beheerder en de gebruik-raadpleger "Nee" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Vindt hij de applicatie niet, dan voert hij haar op namens de aanbieder: zie [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder).
 - Een afgenomen dienst bij een applicatie: zie [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren); een koppeling: zie [40](#40-koppelingen-registreren).
@@ -254,7 +254,7 @@ Geen.
 |---|---|
 | PvE 36 | "Als gebruik-beheerder wil ik contractinformatie zoals looptijd, prijs en verlengingsopties kunnen toevoegen, zodat er meer markttransparantie is en gezamenlijke inkooptrajecten makkelijker te organiseren zijn. Deze informatie is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder legt bij een gebruik de overeenkomst met de aanbieder vast, met contractinformatie zoals looptijd, prijs en verlengingsopties, zodat er meer markttransparantie is en gezamenlijke inkoop makkelijker wordt. Alleen gemeenten, samenwerkingen en VNG zien die informatie; aanbieders niet. |
-| Informatiemodel | Overeenkomst met Overeenkomsttype, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Overeenkomst met Overeenkomsttype, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -286,7 +286,7 @@ Geen.
 |---|---|
 | PvE 37 | "Als gebruik-beheerder wil ik alle informatie over mijn applicaties in de softwarecatalogus kunnen invoeren, zodat ik een volledig overzicht heb van mijn applicatielandschap, dat ik kan gebruiken voor marktoriëntatie, architectuur, inkoop en leveranciersvraagstukken." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder legt bij elk gebruik de gegevens van het informatiemodel vast: gebruiksstatus met datum, versie, de referentiecomponenten waarvoor zijn organisatie de applicatie gebruikt, BIV-classificatie, risico's en maatregelen, contactpersoon, overeenkomsten en documenten. Wat daarin niet past, schrijft hij in een interne notitie. Andere gemeenten en samenwerkingen zien alles, behalve de notitie, de risico's en maatregelen en de documenten die hij intern houdt. |
-| Informatiemodel | Gebruik met status, Softwareversie, *gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse, Contactpersoon ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)); Overeenkomst en Document bij een Gebruik ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Gebruik met Gebruiksstatus, *betreft versie* Softwareversie, *wordt gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse en Contactpersoon ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Overeenkomst ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)) en Document ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)) bij een Gebruik. |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -296,12 +296,12 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan alle informatie over zijn applicaties invoeren, zodat hij een volledig overzicht heeft van zijn applicatielandschap voor marktoriëntatie, architectuur, inkoop en leveranciersvraagstukken ([PvE 37](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een gebruik legt hij de gegevens van het informatiemodel vast: een gebruiksstatus met datum (gepland, in productie, uit te faseren, uitgefaseerd), nul of meer softwareversies, de referentieconcepten waarvoor het gebruikt wordt, een BIV-classificatie, een IBP-risicoanalyse (risico en maatregel) en een contactpersoon ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)).
-- Hij geeft aan voor welke referentiecomponenten zijn organisatie de applicatie gebruikt, gekozen uit die waarvoor de aanbieder de applicatie *geschikt* opgaf ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik): *gebruikt voor*; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt").
-- Een gebruik heeft minstens één referentieconcept *gebruikt voor*; zonder kan het niet worden opgeslagen. Zo heeft elke applicatie uit het applicatieoverzicht een plek op een view ([Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view)) en in de export ([Referentiearchitectuur 72](referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand)).
-- Een gemigreerd gebruik zonder *gebruikt voor* gaat mee als onvolledig en krijgt het bij de eerstvolgende wijziging: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
-- Hij kan bij een gebruik een overeenkomst ([36](#36-contractinformatie)) en documenten vastleggen ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik): een verklaring, hier een document, kan over een gebruik gaan).
-- De contactpersoon van een gebruik hoort bij een account van de eigen organisatie *(afgeleid: in het [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie) hoort een contactpersoon bij een account, dat tot een organisatie behoort; zo ook bij een applicatie, [Aanbod 3](aanbod.md#3-contactpersoon-per-applicatie))*.
+- Bij een gebruik legt hij de gegevens van het GIV-Gemeenten vast: een gebruiksstatus met datum (gepland, in productie, uit te faseren, uitgefaseerd), nul of meer softwareversies, de referentieconcepten waarvoor het gebruikt wordt, een BIV-classificatie, een IBP-risicoanalyse (risico en maatregel) en een contactpersoon ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
+- Hij geeft aan voor welke referentiecomponenten zijn organisatie de applicatie gebruikt, gekozen uit die waarvoor de aanbieder de applicatie geschikt opgaf (*is geschikt voor*, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-gebruik): *wordt gebruikt voor*; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt").
+- Een gebruik *wordt gebruikt voor* minstens één referentieconcept; zonder kan het niet worden opgeslagen. Zo heeft elke applicatie uit het applicatieoverzicht een plek op een view ([Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view)) en in de export ([Referentiearchitectuur 72](referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand)).
+- Een gemigreerd gebruik zonder referentieconcept (*wordt gebruikt voor*) gaat mee als onvolledig en krijgt het bij de eerstvolgende wijziging: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
+- Hij kan bij een gebruik een overeenkomst ([36](#36-contractinformatie)) en documenten vastleggen ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#document): een document kan over een gebruik gaan, R5).
+- De contactpersoon van een gebruik hoort bij een account van de eigen organisatie *(afgeleid: in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging) hoort een contactpersoon bij een account, dat tot een organisatie behoort; zo ook bij een applicatie, [Aanbod 3](aanbod.md#3-contactpersoon-per-applicatie))*.
 
 *Interne notitie*
 
@@ -332,7 +332,7 @@ Geen.
 |---|---|
 | PvE 38 | "Als gebruik-beheerder wil ik ingevoerde pakketten door aanbod-beheerders eenvoudig kunnen koppelen aan mijn applicatielandschap, zodat ik niet veel tijd kwijt ben aan registratie." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder kan registreren dat een afnemer zijn applicatie gebruikt ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)). Zo'n voorgesteld gebruik komt in de werkvoorraad van de gebruik-beheerder van de afnemer, die het met één handeling bevestigt of afwijst. Bij bevestigen zijn applicatie en aanbieder al ingevuld, en vult hij alleen de gebruiksinformatie aan. |
-| Informatiemodel | Gebruik van Software door een Afnemer, *geregistreerd door* een Organisatie ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)). |
+| Informatiemodel | Gebruik van een Softwareproduct door een Afnemer; Gebruik *is geregistreerd door* een Organisatie ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -364,7 +364,7 @@ Geen.
 |---|---|
 | PvE 39 | "Als gebruik-beheerder van een samenwerkingsverband wil ik softwarepakketten kunnen opvoeren voor de gemeenten waarvoor we werken, zodat deze gemeenten een volledig applicatieportfolio hebben, inclusief de uitbestede diensten." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder van een samenwerking registreert een applicatie in het applicatieoverzicht van de samenwerking en geeft aan welke deelnemende gemeenten haar gebruiken, en of de samenwerking haar zelf gebruikt. Het gebruik verschijnt in het applicatieoverzicht van elke gekozen gemeente, herkenbaar als geregistreerd door de samenwerking. Zo heeft een gemeente een volledig applicatieoverzicht, ook met de diensten die zij aan de samenwerking uitbesteedde. Een gemeente kan deelnemer van meerdere samenwerkingen zijn. |
-| Informatiemodel | Afnemer *registreert voor deelnemer* Gebruik, met Eigen gebruik; Organisatie *is deelnemer van* Organisatie; Gebruik *van* een Dienst ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik); [organisatie](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)) |
+| Informatiemodel | Samenwerking *registreert* Gebruik; Gebruik *is voor deelnemer* Gemeente, met Eigen gebruik; Gemeente *is deelnemer van* Samenwerking; Gebruik *betreft* een Dienst ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -376,14 +376,14 @@ Geen.
 - Een gebruik-beheerder van een samenwerking kan applicaties opvoeren voor de gemeenten waarvoor de samenwerking werkt, zodat deze gemeenten een volledig applicatieportfolio hebben, inclusief de uitbestede diensten ([PvE 39](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - "Pakketten die samenwerkingen registreren worden getoond in het pakketoverzicht van de samenwerking. De samenwerking kan aangeven of en zo ja welke deelnemende gemeenten een pakket gebruiken [...]. De samenwerking kan ook aangeven het pakket zelf te gebruiken" ([#105](../../bronduidingen/issues/105.md) r5).
 - "Gemeenten kunnen deelnemer zijn van meerdere samenwerkingsverbanden." ([#105](../../bronduidingen/issues/105.md) r3)
-- De samenwerking kiest de deelnemers uit de organisaties die deelnemer van haar zijn (*registreert voor deelnemer* en *is deelnemer van*, [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)).
+- De samenwerking kiest de deelnemers uit de organisaties die deelnemer van haar zijn (Gebruik *is voor deelnemer* Gemeente en Gemeente *is deelnemer van* Samenwerking, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-gebruik)).
 - De gebruik-beheerder van een samenwerking beheert welke gemeenten deelnemer van haar zijn; een vastgelegde deelname geldt direct, zonder bevestiging.
 - De gebruik-beheerder van de gemeente krijgt een signaal in zijn werkvoorraad als een samenwerking haar als deelnemer vastlegt, en kan de deelname beëindigen.
 - De functioneel beheerder kan de deelnemers van elke samenwerking beheren: op verzoek, of als een samenwerking het niet goed doet.
-- De samenwerking registreert één gebruik en geeft aan welke deelnemers het gebruiken: alle deelnemers, of per deelnemer aangevinkt; en of zij het zelf gebruikt (*eigen gebruik*, [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
+- De samenwerking registreert één gebruik en geeft aan welke deelnemers het gebruiken: alle deelnemers, of per deelnemer aangevinkt; en of zij het zelf gebruikt (*eigen gebruik*, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
 - Het gebruik verschijnt in het applicatieoverzicht van elke gekozen gemeente, met de vermelding van de samenwerking die het registreerde *(afgeleid: PvE 39 "zodat deze gemeenten een volledig applicatieportfolio hebben"; het filter van [31](#31-het-eigen-applicatieoverzicht-filteren))*.
 - De samenwerking beheert het gebruik; een deelnemende gemeente kan het niet wijzigen of verwijderen, maar kan haar deelname eraan beëindigen, en de samenwerking ziet dat.
-- Een uitbestede dienst, zoals applicatiebeheer door de samenwerking, registreert zij als een gebruik van die dienst *(afgeleid: in het [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik) kan een gebruik van een dienst zijn; [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
+- Een uitbestede dienst, zoals applicatiebeheer door de samenwerking, registreert zij als een gebruik van die dienst *(afgeleid: in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) kan een gebruik van een dienst zijn; [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
 - Een samenwerking kan een voorgesteld gebruik voor haar deelnemers bevestigen of afwijzen ([38](#38-voorgestelde-gebruiken-bevestigen)).
 
 **Conflicten**
@@ -400,7 +400,7 @@ Geen.
 |---|---|
 | PvE 40 | "Als gebruik-beheerder wil ik koppelingen kunnen registreren tussen applicaties en/of buitengemeentelijke voorzieningen, zodat ik kan zien over welke koppelingen data wordt gedeeld en de kennis over bestaande koppelingen kan worden gedeeld. Let op! Op dit moment worden koppelingen geregistreerd tussen pakketversie, registreren op versies geeft veel beheer en weinig extra inzicht" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder registreert koppelingen tussen applicaties, of tussen een applicatie en een buitengemeentelijke voorziening uit de GEMMA, niet tussen versies. Per koppeling legt hij vast in welke richting gegevens gaan, met welk protocol, via welke intermediair en welke gegevens (bedrijfsobjecten). Een koppeling is één object dat meer afnemers gebruiken, zodat de kennis erover wordt gedeeld. Een aanbieder registreert zo de koppelingen die zij aanbiedt, ook met applicaties van andere aanbieders; die aanbieders kunnen zo'n koppeling afwijzen. |
-| Informatiemodel | Koppeling (intern, extern) met Richting gegevensuitwisseling, Protocol, status, *gerealiseerd met intermediair* Software, Bedrijfsobject als *gegevensuitwisseling van*; Buitengemeentelijke voorziening; Gebruik *van* een Koppeling; Aanbieder of Afnemer *is eigenaar van* Koppeling, *geregistreerd door* ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)); Koppeling met Afgewezen ([informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). Een koppeling tussen applicaties is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
+| Informatiemodel | Koppeling (Interne koppeling, Externe koppeling) met Richting, Protocol, Aanbodstatus en Afgewezen; Koppeling *loopt via* Softwareproduct, *wisselt uit* Bedrijfsobject en (Externe koppeling) *verbindt met* Buitengemeentelijke voorziening ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Gebruik *betreft* een Koppeling ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Aanbieder of Afnemer *is eigenaar van* Koppeling, Koppeling *is geregistreerd door* Organisatie ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Een koppeling tussen applicaties is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -410,12 +410,12 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan koppelingen registreren tussen applicaties en/of buitengemeentelijke voorzieningen, zodat hij kan zien over welke koppelingen data wordt gedeeld en de kennis over bestaande koppelingen kan worden gedeeld ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een koppeling verbindt applicaties, niet versies: "registreren op versies geeft veel beheer en weinig extra inzicht" ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)).
-- Een koppeling is intern, tussen twee applicaties, of extern, tussen een applicatie en een buitengemeentelijke voorziening zoals BAG of BRP ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)).
+- Een koppeling verbindt applicaties, niet versies: "registreren op versies geeft veel beheer en weinig extra inzicht" ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md); [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling)).
+- Een koppeling is intern, tussen twee applicaties, of extern, tussen een applicatie en een buitengemeentelijke voorziening zoals BAG of BRP ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling)).
 - De buitengemeentelijke voorzieningen "komen uit de GEMMA" ([#56](../../bronduidingen/issues/56.md) r4).
-- Bij een koppeling legt hij de richting van de gegevensuitwisseling vast, het protocol, de aanbodstatus met datum, een eventuele intermediair en de bedrijfsobjecten die worden uitgewisseld ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)).
-- Een intermediair is een applicatie met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)).
-- Een koppeling is een eigen object; een afnemer registreert haar gebruik ervan, en een andere afnemer kan dezelfde koppeling gebruiken *(afgeleid: in het [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#inzichten) kan een gebruik van een koppeling zijn; PvE 40 "de kennis over bestaande koppelingen kan worden gedeeld")*.
+- Bij een koppeling legt hij de richting van de gegevensuitwisseling vast, het protocol, de aanbodstatus met datum, een eventuele intermediair en de bedrijfsobjecten die worden uitgewisseld ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling)).
+- Een intermediair (*loopt via*) is een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)).
+- Een koppeling is een eigen object; een afnemer registreert haar gebruik ervan, en een andere afnemer kan dezelfde koppeling gebruiken *(afgeleid: in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) kan een gebruik van een koppeling zijn; PvE 40 "de kennis over bestaande koppelingen kan worden gedeeld")*.
 - De autorisatiematrix geeft bij "Registreren koppelingen" de gebruik-beheerder en de functioneel beheerder "Ja" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Een aanbieder ziet de koppelingen van afnemers niet: zie [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren).
 
@@ -449,7 +449,7 @@ Geen.
 |---|---|
 | PvE 41 | "Als gebruik-beheerder wil ik bij een koppeling kunnen aangeven of er gebruik wordt gemaakt van een standaard en een toelichting kunnen toevoegen, zodat ik kennis over de koppeling kan delen met collega's en andere gemeenten." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder geeft bij een koppeling aan of zij een standaard gebruikt, en welke standaardversie, gekozen uit de standaarden die de gekoppelde applicaties ondersteunen; hij kan een toelichting toevoegen. Collega's en andere gemeenten zien die kennis. |
-| Informatiemodel | Standaardversie *implementeert* Koppeling; Compliancy van Software met een Standaardversie ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [aanbod](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Koppeling *implementeert* Standaardversie; Compliancy van een Softwareproduct met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -461,7 +461,7 @@ Geen.
 - Een gebruik-beheerder kan bij een koppeling aangeven of er gebruik wordt gemaakt van een standaard, en een toelichting toevoegen ([PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Collega's en andere gemeenten zien deze kennis over de koppeling ([PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md)); wie wat ziet: [32](#32-zoeken-en-filteren-in-al-het-gebruik).
 - Hij kiest uit "de standaarden (o.a. StUF of API) gekoppeld ... aan de applicaties waar tussen de koppeling gemaakt wordt" ([#55](../../bronduidingen/issues/55.md) r3).
-- Hij legt de standaardversie vast; de standaard volgt uit de versie ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen): een standaardversie *implementeert* een koppeling).
+- Hij legt de standaardversie vast; de standaard volgt uit de versie ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod): een koppeling *implementeert* een standaardversie).
 - De keuzelijst bevat de standaardversies waarmee beide gekoppelde applicaties compliant zijn ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)). Is die doorsnede leeg, dan meldt de catalogus dat, en kiest de gebruik-beheerder uit de standaardversies in de GEMMA. Bij een koppeling met een buitengemeentelijke voorziening bevat de keuzelijst de standaardversies van de applicatie.
 - Een koppeling met een standaardversie gebruikt een standaard; een koppeling zonder standaardversie is maatwerk.
 - Wie de koppeling registreerde of er eigenaar van is, legt de standaardversie vast. Zo ook het Archi-model sinds de stand van 2026-12-03; daarvoor documenteerde het de relatie als "Leverancier registreert op welke standaard een koppeling is gerealiseerd".
@@ -480,7 +480,7 @@ Geen.
 |---|---|
 | PvE 42 | "Als gebruik-raadpleger wil ik statistieken kunnen zien over mijn pakketoverzicht en hoe dit zich verhoudt tot andere gemeenten, zodat ik mijn informatievoorziening kan verbeteren. Suggesties voor statistieken zijn: aantal pakketten met einde ondersteuning, pakketoverzichten die op het mijne lijken, voortgang van de cloudtransitie, aantal sterren, etc." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking ziet statistieken over het applicatieoverzicht van zijn organisatie en hoe het zich verhoudt tot andere gemeenten: onder meer het aantal gebruikte versies met einde ondersteuning en met de status teruggetrokken, koppelingen met maatwerk tegenover standaarden, het aantal applicaties, diensten en koppelingen, en hosting in de VS tegenover Europa. Statistieken over de hele catalogus en voor aanbieders staan bij [Aanbod 20](aanbod.md#20-statistieken). |
-| Informatiemodel | Gebruik met Softwareversie en haar status; Koppeling met Standaardversie; Software met Hostinglocatie en Cloud dienstverleningsmodel ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik); [aanbod](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)). |
+| Informatiemodel | Gebruik *betreft versie* Softwareversie, met haar Aanbodstatus; Koppeling *implementeert* Standaardversie; Softwareproduct met Hostinglocatie en Cloud dienstverleningsmodel ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -491,7 +491,7 @@ Geen.
 
 - Een gebruik-raadpleger ziet statistieken over zijn applicatieoverzicht en hoe dit zich verhoudt tot andere gemeenten ([PvE 42](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een gebruiker van een gemeente of samenwerking ziet minstens: "Het aantal opgevoerde applicatie versies waarvoor een leverancier heeft aangegeven, dat deze de status "Einde ondersteuning" hebben"; "Het aantal koppelingen met Maatwerk versus het aantal koppelingen met standaarden"; "Het aantal applicaties, diensten en koppelingen welke opgevoerd zijn in mijn softwarecatalogus"; "Het aantal applicaties waarvan de hosting in USA is versus in Europa" ([#54](../../bronduidingen/issues/54.md) r6).
-- Einde ondersteuning is de status van de softwareversie die de aanbieder opgaf, bij een gebruik met die versie; standaard of maatwerk volgt uit de koppeling ([41](#41-standaard-en-toelichting-bij-een-koppeling)); de hosting is de hostinglocatie van de applicatie ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) *(afgeleid: dat zijn de plekken van deze gegevens in het [informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik))*.
+- Einde ondersteuning is de status van de softwareversie die de aanbieder opgaf, bij een gebruik met die versie; standaard of maatwerk volgt uit de koppeling ([41](#41-standaard-en-toelichting-bij-een-koppeling)); de hosting is de hostinglocatie van de applicatie ([Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) *(afgeleid: dat zijn de plekken van deze gegevens in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik))*.
 - De voortgang van de cloudtransitie volgt uit het cloud dienstverleningsmodel dat de afnemer bij haar gebruik koos ([Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait)) *(afgeleid: PvE 15 registreert dat "opdat er inzicht is in de cloud-transitie")*.
 - De autorisatiematrix geeft bij "Tonen statistieken gebruik" de gebruik-beheerder en de gebruik-raadpleger "Ja", en de functioneel beheerder "Ja (alles)" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)); de VNG-raadpleger ziet statistieken ([Aanbod 20](aanbod.md#20-statistieken)).
 - Andere statistieken voor gemeenten en samenwerkingen, en die voor aanbieders: zie [Aanbod 20](aanbod.md#20-statistieken).
@@ -515,7 +515,7 @@ Geen.
 |---|---|
 | PvE 43 | "Als gebruik-raadpleger wil ik middels AI advisering op mijn applicatielandschap, opdat ik wordt geadviseerd in welke vervolgacties ik kan ondernemen (bijvoorbeeld een gezamenlijke inkoopactie,welke gemeente lijkt op mijn gemeente, advisering op passende pakketten voor onze organisatie, voor welke referentiecomponenten of functionaliteit ik nog geen pakketten heb , ..)" Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking krijgt met AI advies over het applicatieoverzicht van zijn organisatie en mogelijke vervolgacties, binnen wat hij in de catalogus mag zien. |
-| Informatiemodel | Gebruik, *gebruikt voor* Referentieconcept, Software, Overeenkomst ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)). |
+| Informatiemodel | Gebruik *wordt gebruikt voor* Referentieconcept, *betreft* een Softwareproduct, en Overeenkomst ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
 | Herkomst | bestaand |
@@ -526,7 +526,7 @@ Geen.
 
 - Een gebruik-raadpleger krijgt met AI advies over zijn applicatielandschap en de vervolgacties die hij kan ondernemen, zoals een gezamenlijke inkoopactie, welke gemeente op de zijne lijkt, passende applicaties voor zijn organisatie en voor welke referentiecomponenten of functionaliteit hij nog geen applicaties heeft ([PvE 43](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Het advies toont nooit meer dan de vrager in de catalogus mag zien: zie [Aanbod 11](aanbod.md#11-advies-met-ai) en [32](#32-zoeken-en-filteren-in-al-het-gebruik).
-- De referentiecomponenten zonder applicaties zijn die waarvoor de organisatie geen gebruik heeft dat ervoor *gebruikt* wordt; welke gemeente op de zijne lijkt, volgt [33](#33-gluren-bij-de-buren) *(afgeleid: [#53](../../bronduidingen/issues/53.md), Inzichten)*.
+- De referentiecomponenten zonder applicaties zijn die waarvoor de organisatie geen gebruik heeft dat voor die referentiecomponent *wordt gebruikt voor*; welke gemeente op de zijne lijkt, volgt [33](#33-gluren-bij-de-buren) *(afgeleid: [#53](../../bronduidingen/issues/53.md), Inzichten)*.
 
 **Conflicten**
 
@@ -542,7 +542,7 @@ Geen.
 |---|---|
 | PvE 44 | "Als gebruik-beheerder wil ik data over en weer kunnen bijwerken tussen de Softwarecatalogus en externe bronnen, zodat ik deze gegevens efficiënt kan beheren (bijvoorbeeld vanuit een CMDB)" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder werkt de gegevens van het gebruik van zijn organisatie over en weer bij tussen de catalogus en een bronsysteem, zoals een CMDB. |
-| Informatiemodel | Gebruik en Koppeling van een Afnemer ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik)). |
+| Informatiemodel | Gebruik en Koppeling van een Afnemer ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — integratie |
 | Prioriteit | Wens |
 | Herkomst | bestaand |
@@ -569,7 +569,7 @@ Geen.
 |---|---|
 | PvE 45 | "Als gebruik-raadpleger wil ik een diagram kunnen zien van informatiestromen tussen applicaties, inclusief gegevenskenmerken, zodat ik inzicht heb in deze stromen." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking ziet een diagram van de koppelingen in een applicatieoverzicht: de applicaties en buitengemeentelijke voorzieningen, de richting van de gegevens en welke gegevens worden uitgewisseld. |
-| Informatiemodel | Koppeling met Richting gegevensuitwisseling, Protocol, intermediair en Bedrijfsobject ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)). |
+| Informatiemodel | Koppeling met Richting, Protocol, *loopt via* Softwareproduct en *wisselt uit* Bedrijfsobject ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -598,7 +598,7 @@ Geen.
 |---|---|
 | PvE 46 | "Als gebruik-beheerder wil ik aan pakketten een rating en/of testimonial (score) kunnen geven,  zodat andere (potentiele) gebruiker deze kunnen meenemen bij het maken van een keuze" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder geeft een applicatie een rating of testimonial, die andere en toekomstige gebruikers meewegen bij hun keuze. |
-| Informatiemodel | Geen: het Archi-model kent geen beoordeling (zie Conflicten). Het GIV heeft een Review ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)). |
+| Informatiemodel | Geen: het GIV-Gemeenten kent geen beoordeling (zie Conflicten). Het GIV heeft een Review ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Wens |
 | Herkomst | bestaand |
@@ -612,7 +612,7 @@ Geen.
 
 **Conflicten**
 
-- **Beoordelingen in de catalogus of extern.** Zie [Aanbod 18](aanbod.md#18-dienstverleners-beoordelen): het Archi-model (leidend) kent geen beoordeling en noemt haar iets om extern te organiseren, het GIV (baseline) heeft een Review. Of beoordelingen in scope zijn, en wat een beoordeling is, is een *vraag aan de product owner* ([todo](../../todo.md), Vragen aan de product owner).
+- **Beoordelingen in de catalogus of extern.** Zie [Aanbod 18](aanbod.md#18-dienstverleners-beoordelen): het GIV-Gemeenten kent geen beoordeling, en het Archi-model noemt haar iets om extern te organiseren, het GIV (baseline) heeft een Review. Of beoordelingen in scope zijn, en wat een beoordeling is, is een *vraag aan de product owner* ([todo](../../todo.md), Vragen aan de product owner).
 
 **Open vragen**
 

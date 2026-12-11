@@ -229,7 +229,7 @@ begrippen:
   archi: id-ea43938826e945baaaf519f76ee6ccf9
   definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen (R4), met een diensttype, een omschrijving en een prijsmodel.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken))'
-  andere_termen: '#144 r4: dienstverlener (geen soort organisatie)'
+  andere_termen: '#144 r4: dienstverlener (geen soort organisatie). PvE 18: leverancier. PvE 12, 16 (geciteerd in [#14](../../bronduidingen/issues/14.md), [#36](../../bronduidingen/issues/36.md)): dienstverlener als aanbieder van een dienst'
   giv:
     element: Voorzieningaanbod
   attributen:
@@ -714,9 +714,9 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Is geïmplementeerd door
   archi: id-e5fd8c1c78464a3188b77d4894f4f24f
-  definitie: De standaardversie volgens welke de koppeling is gerealiseerd; wie de koppeling registreerde of er eigenaar van is, legt haar vast. Zonder standaardversie is een koppeling maatwerk ([Begrippen](begrippen.md)).
+  definitie: De standaardversie volgens welke de koppeling is gerealiseerd; wie de koppeling registreerde of er eigenaar van is, legt haar vast. Zonder standaardversie is een koppeling maatwerk; met een standaardversie gebruikt zij een standaard.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-02 ([Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
-  andere_termen: 'Archi-model: Standaardversie *implementeert* Koppeling; tot 2026-12-03 "Leverancier registreert"'
+  andere_termen: 'Archi-model: Standaardversie *implementeert* Koppeling; tot 2026-12-03 "Leverancier registreert". Maatwerk: PvE 41; [#54](../../bronduidingen/issues/54.md) r6 (maatwerk tegenover standaarden); huidige export: type *custom* (naast *norm* en *unknown*); besluit van de redacteur, 2026-12-02'
   giv:
     ontbreekt: true
 - id: software-heeft-contactpersoon
@@ -819,9 +819,9 @@ begrippen:
 - id: registratiebeheerder
   naam: Registratiebeheerder
   soort: waardenlijst
-  definitie: 'Aanbieder, derde, VNG. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf. Derde: een andere organisatie registreerde namens de aanbieder, die de registratie nog niet in beheer nam. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde. Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  definitie: 'Aanbieder, derde, VNG. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf. Derde: een andere organisatie dan de aanbieder en VNG, die de registratie maakte en beheert, namens de aanbieder; zij nam de registratie nog niet in beheer. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde. Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
   bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen))
-  andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. Archi-model: ontbreekt. Eerder in de wiki: Overnamestatus (niet overgenomen, overgenomen, geweigerd)'
+  andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. PvE 6, 9, 10: de derde is een gebruik-beheerder. Archi-model: ontbreekt. Eerder in de wiki: Overnamestatus (niet overgenomen, overgenomen, geweigerd)'
   beheer: vast
   giv:
     ontbreekt: true

@@ -9,7 +9,7 @@ bijgewerkt: 2026-12-08
 
 # Data-migratie: omzettingstabellen
 
-Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): per gegeven van de huidige catalogus waar het naartoe gaat in het [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md), en per waardenlijst welke huidige waarde welke waarde wordt. Een waarde zonder regel wordt niet geraden: het object komt met de waarde in het migratieverslag. De huidige namen zijn die van de exporttabellen en nodes die de [SQL-scripts van de datamigratie](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) lezen. Deze bijlage geldt; de scripts zijn alleen een vindplaats, en waar ze afwijken volgt de migratie de bijlage (besluit van de redacteur, 2026-12-03).
+Bijlage bij [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren): per gegeven van de huidige catalogus waar het naartoe gaat in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md), en per waardenlijst welke huidige waarde welke waarde wordt. Een waarde zonder regel wordt niet geraden: het object komt met de waarde in het migratieverslag. De huidige namen zijn die van de exporttabellen en nodes die de [SQL-scripts van de datamigratie](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) lezen. Deze bijlage geldt; de scripts zijn alleen een vindplaats, en waar ze afwijken volgt de migratie de bijlage (besluit van de redacteur, 2026-12-03).
 
 De kolom *Basis* zegt waar een regel vandaan komt:
 
@@ -34,11 +34,11 @@ Bron: de nodes municipality, collaboration en supplier, en de leveranciers van e
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| municipality | Organisatie, Organisatietype Gemeente, organisatierol afnemer | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| collaboration | Organisatie, Organisatietype Samenwerking, organisatierol afnemer | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| supplier | Organisatie, Organisatietype Leverancier, organisatierol aanbieder | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| leverancier van een extern product zonder supplier | Organisatie, Leverancier, aanbieder, *geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `title` | Naam | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| municipality | Gemeente, Afnemer | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| collaboration | Samenwerking, Afnemer | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| supplier | Leverancier, Aanbieder | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| leverancier van een extern product zonder supplier | Leverancier, Aanbieder, *is geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `title` | Organisatienaam | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_url` | Contactgegevens: Website | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_contact_email` | Contactgegevens: Algemeen e-mailadres | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_contact_tel` | Contactgegevens: Telefoonnummer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
@@ -82,21 +82,21 @@ Hoe een account wordt geactiveerd: zie [Data-migratie 30](data-migratie.md#30-ge
 | 9 | aanbod-beheerder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | 2, 3, 4 | geen gebruikersrol; het account in het migratieverslag | besluit |
 
-## Software en softwareversie
+## Softwareproduct en softwareversie
 
 Bron: software product en product version (applicaties van leveranciers) en external product (door een gemeente of samenwerking opgevoerd).
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| software product | Software | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `pakket_naam` | Naam | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| software product | Softwareproduct | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `pakket_naam` | Productnaam | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `pakket_beschrijving` | Omschrijving, ongesplitst | besluit, [Softwareproduct](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct) |
 | `pakket_url_productpagina` | URL productpagina | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| *provides product* | supplier is eigenaar van de software | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| (geen) | Softwaretype applicatie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| *provides product* | Aanbieder (de supplier) *is eigenaar van* het Softwareproduct | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| (geen) | Applicatie (het soort softwareproduct) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | (geen) | Licentie: Vorm open source bij *open source* in de naam van leverancier, applicatie of versie, anders gesloten | besluit |
 | `pakketversie_ondersteunde_technologieën` | Cloud dienstverleningsmodel, zie [Waarden: ondersteunde technologie](#waarden-ondersteunde-technologie) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| *covers reference component* (`referentiecomponent_id_leverancier`) | *geschikt voor*: de referentiecomponenten van alle versies van de leverancier die niet teruggetrokken zijn | besluit |
+| *covers reference component* (`referentiecomponent_id_leverancier`) | *is geschikt voor*: de referentiecomponenten van alle versies van de leverancier die niet teruggetrokken zijn | besluit |
 | product version | Softwareversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `pakketversie_naam` | Versienaam | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
 | `pakketversie_beschrijving` | Softwareversie: Omschrijving | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
@@ -131,13 +131,13 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| `leverancier_naam`, `pakket_naam`, `pakket_versie` | Organisatie, Software en Softwareversie, na het ontdubbelen | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `leverancier_naam`, `pakket_naam`, `pakket_versie` | Leverancier, Softwareproduct en Softwareversie, na het ontdubbelen | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `pakket_versie` met online, n.v.t., actueel, geen, of met portaal, cloud, saas of web erin; `pakket_naam` met saas, cloud of portaal | Versienaam Cloud, als voorbewerking van het ontdubbelen | besluit |
 | lege versie | Versienaam onbekend | besluit |
-| (geen) | Registratiebeheerder derde, *geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| (geen) | Registratiebeheerder derde, *is geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `gebruik_status` In productie, Uit te faseren | Aanbodstatus in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_status` Gepland, Uitgefaseerd, leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `referentiecomponenten_id` | *gebruikt voor* van het gebruik en *geschikt voor* van de software | besluit |
+| `referentiecomponenten_id` | *wordt gebruikt voor* van het gebruik en *is geschikt voor* van de applicatie | besluit |
 
 Een versie die een gemeente of samenwerking opvoerde, vervalt als de leverancier dezelfde versie registreerde (besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
 
@@ -147,10 +147,10 @@ Bron: de relatie *supports*.
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| *supports* (pakketversie, standaardversie) | Compliancy van de software met de standaardversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| compliancy van meer versies van een applicatie | de compliancy met elke standaardversie van alle versies die niet teruggetrokken zijn; verschilt de ondersteuningsindicatie, dan die van de laatste versie; de testrapporten van al die versies | besluit |
-| `compliancy_indicated` j | Ondersteuningsindicatie ja | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `compliancy_indicated` n | Ondersteuningsindicatie nee | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| *supports* (pakketversie, standaardversie) | Compliancy van het softwareproduct met de standaardversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| compliancy van meer versies van een applicatie | de compliancy met elke standaardversie van alle versies die niet teruggetrokken zijn; verschilt de ondersteuning (`compliancy_indicated` j of n) tussen de versies, dan telt die van de laatste versie; de testrapporten van al die versies | besluit |
+| `compliancy_indicated` j | Compliancy | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `compliancy_indicated` n | geen Compliancy: zonder ondersteuning is er geen compliancy ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#compliancy)) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `testrapport_url` | Document met Documenttype testrapport bij de compliancy, als Link | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `testrapport_url` naar www.softwarecatalogus.nl | het bestand ophalen en als Bestand bewaren, want de oude site verdwijnt | besluit |
 | beschrijving, opmerking, toelichting, bestand van *supports* | Document: Toelichting en Bestand; de scripts halen ze niet op, de migratie wel | besluit |
@@ -163,15 +163,15 @@ Bron: het applicatieportfolio (*Gemma uses product*).
 |---|---|---|
 | rij met een gemeente zonder samenwerking | Gebruik van de gemeente | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | rij met een samenwerking zonder gemeente | Gebruik van de samenwerking, Eigen gebruik ja als zij ook voor deelnemers registreert | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| rijen met een samenwerking en een gemeente | één Gebruik van de samenwerking per applicatie, met *registreert voor deelnemer* naar elke gemeente uit die rijen; Eigen gebruik ja als er ook een rij met alleen de samenwerking is, anders nee; een gemeente die geen deelnemer van de samenwerking is, in het migratieverslag (de scripts maken de gemeente de afnemer) | besluit |
-| `pakket_id` | Gebruik *van* software | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `pakketversie_id` | versie van het gebruik | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| rijen met een samenwerking en een gemeente | één Gebruik van de samenwerking per applicatie, met *is voor deelnemer* naar elke gemeente uit die rijen; Eigen gebruik ja als er ook een rij met alleen de samenwerking is, anders nee; een gemeente die geen deelnemer van de samenwerking is, in het migratieverslag (de scripts maken de gemeente de afnemer) | besluit |
+| `pakket_id` | Gebruik *betreft* Softwareproduct | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `pakketversie_id` | Gebruik *betreft versie* Softwareversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | rij zonder organisatie of zonder applicatie | gaat niet mee; in het migratieverslag | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_status` | Gebruiksstatus, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_datum_ingang_status` | Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_omschrijving` | Interne notitie; bij samenvoegen die van de rij met de laatste mutatiedatum, de andere in het migratieverslag | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `pakketversie_gebruik_technologie` | Hostingoptie, zelfde waarden als bij [ondersteunde technologie](#waarden-ondersteunde-technologie) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| *Gemma uses reference component* (`referentiecomponenten_id`) | *gebruikt voor*, alle van de samengevoegde regels | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| *Gemma uses reference component* (`referentiecomponenten_id`) | *wordt gebruikt voor*, alle van de samengevoegde regels | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | beschrijving van de oplossing bij die relatie | Interne notitie; de scripts halen haar niet op, de migratie wel | besluit |
 | *gemma product reference component* | niet migreren: de scripts gebruiken haar niet | besluit |
 | (geen) | Bevestigingsstatus leeg: het gebruik is bevestigd | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
@@ -192,20 +192,20 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| `product_version_id_1` | Koppeling: de eerste software (A) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `product_version_id_2`, een pakketversie | de tweede software (B); interne koppeling | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `product_version_id_2`, een external component | buitengemeentelijke voorziening op `field_guid`; externe koppeling | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `product_version_id_intermediair` | *gerealiseerd met intermediair*, op de software van die versie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `product_version_id_1` | Koppeling *verbindt* de eerste applicatie (A) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `product_version_id_2`, een pakketversie | Interne koppeling *verbindt met* de tweede applicatie (B) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `product_version_id_2`, een external component | Externe koppeling *verbindt met* de Buitengemeentelijke voorziening op `field_guid` | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `product_version_id_intermediair` | Koppeling *loopt via* het Softwareproduct van die versie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_direction` | Richting, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_protocol` | Protocol, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `norm_version_id` | Standaardversie *implementeert* de koppeling, op `field_guid` van de node norm version | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `norm_version_id` | Koppeling *implementeert* de Standaardversie op `field_guid` van de node norm version | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` | Gebruiksstatus van het gebruik van de koppeling, zie [Waarden: gebruiksstatus](#waarden-gebruiksstatus) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `state_date` | Datum gebruiksstatus; Datum aanbodstatus: de vroegste datum | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` In productie of Uit te faseren bij een van de gebruiken | Koppeling: Aanbodstatus in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `organisation_id`, `samenwerking_id` | afnemer: eigenaar, *geregistreerd door* en gebruik | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| type norm, custom, unknown | niet migreren; Koppelingtype volgt uit wat de koppeling verbindt | besluit, [Koppelingtype](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod) |
+| `organisation_id`, `samenwerking_id` | Afnemer *is eigenaar van* de Koppeling en *is geregistreerd door*; Gebruik van de Koppeling | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| type norm, custom, unknown | niet migreren; Interne koppeling of Externe koppeling volgt uit wat de koppeling verbindt | besluit, [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) |
 
 ### Waarden: richting
 

@@ -1,6 +1,6 @@
 # Todo
 
-Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerkt, de redacteur of de product owner moet beslissen, of een ander iets moet uitzoeken. Elk punt noemt de bron, de afwijking en waar de specificatie ernaar verwijst. Het Archi-model Softwarecatalogus is leidend ([Bronnen](docs/bronnen.md)) en conceptueel: entiteiten, relaties en hun namen moeten kloppen en compleet zijn; gegevens, waarden en kardinaliteiten staan in [Informatiemodel](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md), niet hier (besluit van de redacteur, 2026-12-02). Beantwoorde vragen en afgeronde punten staan hier niet meer; wat besloten is, staat in de specificaties, het informatiemodel en de bijlage met omzettingstabellen.
+Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerkt, de redacteur of de product owner moet beslissen, of een ander iets moet uitzoeken. Elk punt noemt de bron, de afwijking en waar de specificatie ernaar verwijst. Het [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md) is het model van de catalogus; het Archi-model is een bron en wordt niet meer bijgehouden ([Bronnen](docs/bronnen.md); besluit van de redacteur, 2026-12-10). Entiteiten, relaties, gegevens, waarden en kardinaliteiten staan daar, niet hier. Beantwoorde vragen en afgeronde punten staan hier niet meer; wat besloten is, staat in de specificaties, het GIV-Gemeenten en de bijlage met omzettingstabellen.
 
 ## Vragen aan de product owner
 
@@ -39,7 +39,7 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 
 Bevindingen uit [testronde 1 van Organisatie](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) die een criterium van [Organisatie 63](specificaties/eisen/organisatie.md#63-zelf-een-organisatie-aanmelden) raken en niet bij UX horen; voor een volgende ronde over Organisatie.
 
-- [ ] **Deelname op het publieke formulier** (ORG-B001, B014). Verbergt het publieke formulier de keuze van de organisatierol (altijd aanbieder, zoals 63-A35), en kan een leverancier of community ook afnemer zijn?
+- [ ] **Deelname op het publieke formulier** (ORG-B001, B014). Verbergt het publieke formulier de keuze van de deelname (altijd aanbieder, zoals 63-A35), en kan een leverancier of community ook afnemer zijn?
 - [ ] **Leden van een community** (ORG-B017 tegen 63-A33). Minstens één lid, of optioneel?
 - [ ] **Status Concept** (ORG-B005). Het criterium bij 63-A4 noemt Concept nog, terwijl de registratiestatus geen Concept kent.
 - [ ] **Inzage via een gedeelde link** (ORG-B010 tegen 63-A14). Mag de link naar een aanmelding Ter beoordeling werken voor wie haar krijgt?
@@ -55,23 +55,7 @@ ArchiXL is opdrachtnemer voor GEMMA Online.
 
 Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worden daar opgepakt.
 
-- [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) heeft daarvoor de Verklaring met een type.
+- [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#document) heeft daarvoor het Document met een Documenttype.
 - [ ] **IBD-wensen (overgeslagen): Rollen CISO en IBD-beheerder.** Het PvE noemt de CISO (PvE 50, 59, 92) en de IBD-beheerder (PvE 52, 56, 57, 60, 61), het Archi-model de CISO; besluit van de redacteur (2026-12-02): ze komen bij het uitwerken van de wensen. Dan vastleggen: hun rechten, of ze organisatiegebonden (CISO bij een afnemer) of voorzieningsbreed (IBD-beheerder) zijn, en wie ze toekent. Specificatie: 79.
-- [ ] **IBD-wensen (overgeslagen): Privacygevoelig, Bedrijfskritisch, BBN-score.** Het GIV kent ze bij het voorzieninggebruik, de huidige catalogus niet; besluit van de redacteur (2026-12-03): ze komen bij het uitwerken van PvE 50 (de CISO classificeert de applicaties in het eigen overzicht), en dan in [Informatiemodel](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) als attributen van Gebruik.
-- [ ] **IBD-wensen (overgeslagen): Kwetsbaarheid.** Het GIV heeft een Kwetsbaarheid (op te halen uit een externe bron, zoals CVE); het Archi-model niet, en zonder reden ([#96](bronduidingen/issues/96.md), Conflicten). Bij het uitwerken van PvE 59–61 vastleggen of zij terugkomt of een bewuste afwijking is. Specificatie: 93.
-
-## Archi-model aanpassen
-
-Bronduiding: [Archi-model](bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md). Wat het model nog moet aanpassen in entiteiten, relaties en namen, opdat het klopt en compleet is. Werkwijze (besluit van de redacteur, 2026-12-02): eerst per punt het besluit hier vastleggen; daarna verwerkt één jArchi-script alle besloten punten in het werkbestand van de coArchi-repository, dat de redacteur in Archi draait, nakijkt en via coArchi commit; het gewijzigde model wordt een nieuwe momentopname (skill `softwarecatalogus-bron-toevoegen`) en pas dan gaan de punten af.
-
-- [ ] **Wizards verwijderen.** De views *Wizard applicatie*, *Wizard koppeling* en *Wizard dienst* en de gebeurtenissen *Dashboard Applicatie toevoegen*, *Dashboard Dienst toevoegen* en *Dashboard Koppeling toevoegen* zijn schermen van de vorige ronde, geen informatiemodel; ze gaan uit het model (besluit van de redacteur, 2026-12-03).
-
-De view *Softwarecatalogus Pakket van Eisen* wijkt in rollen en toegang af van de autorisatiematrix in [Toegangsbeveiliging 79](specificaties/eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten), die voorgaat (vergelijking 2026-12-03):
-
-- [ ] **Rollen van VNG Realisatie.** In de view is VNG Realisatie aanbod- en gebruik-beheerder, gebruik-raadpleger en aanbod-raadpleger. Volgens 79 heeft VNG, een koepelorganisatie, alleen de voorzieningsbrede rollen functioneel beheerder en VNG-raadpleger; gebruik-rollen bestaan alleen bij een afnemer. De rol VNG-raadpleger ontbreekt in de view.
-- [ ] **Aanbod-raadpleger.** De view kent de aanbod-raadpleger als rol, toegewezen aan Publiek, Samenwerking, Open Source community en VNG Realisatie (elders in het model ook Gemeente). Volgens 79 is dat de bezoeker: geen rol, maar de toegang zonder rol.
-- [ ] **Samenwerking zonder gebruik-rollen.** In de view is een samenwerking alleen aanbod-raadpleger; volgens 79 kan zij gebruik-beheerder en gebruik-raadpleger hebben, en registreert zij ook voor haar deelnemers ([Gebruik 39](specificaties/eisen/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten)).
-- [ ] **Gecombineerde rol Aanbod- en gebruik-beheerder.** De view aggregeert aanbod-beheerder en gebruik-beheerder tot één rol, en Aanbod, Organisatie en Toegangsbeveiliging dienen alleen die combinatie: de aanbod-beheerder van een leverancier krijgt zo geen enkele dienst. De matrix kent geen gecombineerde rol; een accountkoppeling heeft één of meer gebruikersrollen.
-- [ ] **Serving-relaties onvolledig.** De view geeft minder toegang dan de matrix: Aanbod en Gebruik dienen de functioneel beheerder niet; Gebruik dient de aanbod-beheerder niet (voorstellen van een gebruik, koppelingen en statistieken van het eigen aanbod); Referentiearchitectuur dient alleen de functioneel beheerder (de matrix geeft concepten en plotten aan iedereen, exporteren aan elke rol); Organisatie dient de raadplegers en de bezoeker niet (overzicht van aanbieders en afnemers); de gebruik-raadpleger mist Filteren pakketoverzicht en Exporteren, de bezoeker de statistieken; Impersonatie dient niemand.
-- [ ] **Gebruik aggregeert zichzelf en Aanbod.** In de view heeft Gebruik een aggregatie naar zichzelf en naar Aanbod; daardoor krijgt de gebruik-beheerder alle functionaliteit van Aanbod.
-- [ ] **Dubbele Aanbod-beheerder.** Het model heeft twee elementen Aanbod-beheerder, één met een spatie achter de naam (in de schermviews).
+- [ ] **IBD-wensen (overgeslagen): Privacygevoelig, Bedrijfskritisch, BBN-score.** Het GIV kent ze bij het voorzieninggebruik, de huidige catalogus niet; besluit van de redacteur (2026-12-03): ze komen bij het uitwerken van PvE 50 (de CISO classificeert de applicaties in het eigen overzicht), en dan in het [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) als attributen van Gebruik.
+- [ ] **IBD-wensen (overgeslagen): Kwetsbaarheid.** Het GIV heeft een Kwetsbaarheid (op te halen uit een externe bron, zoals CVE); het GIV-Gemeenten niet, en zonder reden ([#96](bronduidingen/issues/96.md), Conflicten). Bij het uitwerken van PvE 59–61 vastleggen of zij terugkomt of een bewuste afwijking is. Specificatie: 93.

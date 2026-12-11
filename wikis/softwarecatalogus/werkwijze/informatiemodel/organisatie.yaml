@@ -326,7 +326,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is van
   archi: id-3584fc6315574807a78956d05903f545
-  definitie: De aanbieder die de dienst aanbiedt; staat los van wie haar registreerde.
+  definitie: De aanbieder die de dienst aanbiedt, de dienstverlener; hoeft niet de aanbieder van het softwareproduct of de eigenaar van de koppeling te zijn waarvoor de dienst is, en staat los van wie haar registreerde.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *is eigenaar van*'
   giv:
     element: Leveranciersorganisatie heeft Voorzieningaanbod

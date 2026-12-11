@@ -14,7 +14,7 @@ bijgewerkt: 2026-12-10
 
 # Beheren content en configuratie
 
-Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [Informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
+Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
 
 ## Proces
 
@@ -26,7 +26,7 @@ High-level swimlane (BPMN) van het inrichten en gebruiken van content en configu
 
 Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
 
-Geen uitwerkingsdocument gaat over content en configuratie. De autorisatiematrix in het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (§12; voorlopig, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) geeft *Beheren configuratie* en *Beheren content* alleen aan de functioneel beheerder. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) kent voor dit functiegebied geen objecten, alleen de applicatieservices *Beheren content*, *Beheren configuratie*, *Startpagina doelgroep* en *Zoeken configureren* en het dashboard van de gebruik-beheerder. Het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) kent geen begrippen voor content of configuratie. De issues herhalen het PvE, geven voorbeelden of gaan over de realisatie van toen; geen ervan is goedgekeurd. Content en configuratie zijn geen onderdeel van het informatiemodel: de rij *Informatiemodel* van een eis noemt wat het Archi-model erover zegt.
+Geen uitwerkingsdocument gaat over content en configuratie. De autorisatiematrix in het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (§12; voorlopig, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) geeft *Beheren configuratie* en *Beheren content* alleen aan de functioneel beheerder. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) kent voor dit functiegebied geen objecten, alleen de applicatieservices *Beheren content*, *Beheren configuratie*, *Startpagina doelgroep* en *Zoeken configureren* en het dashboard van de gebruik-beheerder. Het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) kent geen begrippen voor content of configuratie. De issues herhalen het PvE, geven voorbeelden of gaan over de realisatie van toen; geen ervan is goedgekeurd. Content en configuratie zijn geen onderdeel van het informatiemodel: de rij *Informatiemodel* van een eis noemt wat het Archi-model erover zegt (het GIV-Gemeenten laat dit functiegebied buiten het model).
 
 ## Overzicht
 
@@ -49,7 +49,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 |---|---|
 | PvE 22 | "Als functioneel beheerder wil ik de menustructuur kunnen aanpassen, zodat ik deze kan inrichten naar de behoeften van de bezoekers van de softwarecatalogus." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder past de menustructuur van de catalogus aan, zonder ontwikkelaar, zodat hij haar inricht naar de behoeften van de bezoekers: hij voegt menu-items toe, wijzigt, verwijdert en ordent ze, in twee niveaus. Een menu-item verwijst naar een contentpagina, een functie van de catalogus of een externe site. Het menu toont alleen wat de gebruiker mag gebruiken. |
-| Informatiemodel | Geen object. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) laat de applicatieservice *Beheren configuratie* de eis *Beheren menustructuur* realiseren. |
+| Informatiemodel | Geen object: buiten het GIV-Gemeenten. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) laat de applicatieservice *Beheren configuratie* de eis *Beheren menustructuur* realiseren. |
 | Type | Functioneel — beheer (configuratie) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -78,7 +78,7 @@ Geen.
 |---|---|
 | PvE 23 | "Als functioneel beheerder wil ik toelichtende teksten en foutmeldingen kunnen maken en wijzigen, zodat formulieren en andere functionaliteiten zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder maakt en wijzigt toelichtende teksten en foutmeldingen bij formulieren en andere functies, zonder ontwikkelaar. De formulieren zijn die voor het registreren van aanbod en gebruik (applicaties, koppelingen en diensten), het aanmeldformulier van organisaties en het gebruikersbeheer. Alle meldingen staan in de catalogus, zijn onderling consistent en door de functioneel beheerder te wijzigen; een melding zegt wat er misging en waarom, de controles volgen het informatiemodel. Hij beheert ook de waardenlijsten die niet uit de GEMMA komen. De uitleg bij GEMMA-concepten komt uit de GEMMA en is geen tekst van de functioneel beheerder. |
-| Informatiemodel | Geen object. De eis *Beheren toelichtingen en meldingen* wordt gerealiseerd door *Beheren configuratie*. De waardenlijsten, hun beginwaarden en hun beheer staan in het [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). |
+| Informatiemodel | Geen object: buiten het GIV-Gemeenten. De eis *Beheren toelichtingen en meldingen* wordt gerealiseerd door *Beheren configuratie*. De waardenlijsten, hun beginwaarden en hun beheer staan in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). |
 | Type | Functioneel — beheer (configuratie); niet-functioneel — bruikbaarheid |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -89,12 +89,12 @@ Geen.
 
 - De functioneel beheerder kan toelichtende teksten en foutmeldingen maken en wijzigen, zodat formulieren en andere functies zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden ([PvE 23](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- De formulieren zijn in elk geval die voor het registreren van applicaties, koppelingen en diensten, het aanmeldformulier van organisaties en het gebruikersbeheer *(afgeleid: PvE 2, 17 en 40 vragen registreren van aanbod en gebruik; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden) en [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven) hebben eigen formulieren)*. De toelichting per organisatietype in het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) is zo'n tekst.
+- De formulieren zijn in elk geval die voor het registreren van applicaties, koppelingen en diensten, het aanmeldformulier van organisaties en het gebruikersbeheer *(afgeleid: PvE 2, 17 en 40 vragen registreren van aanbod en gebruik; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden) en [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven) hebben eigen formulieren)*. De toelichting per soort organisatie in het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) is zo'n tekst.
 - Een foutmelding informeert de gebruiker op een juiste manier dat er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
 - De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
 - Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
-- De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
+- De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
 - Label, toelichting en aanvullende uitleg horen bij een attribuut of relatie uit het informatiemodel en zijn op elk formulier gelijk; het label is standaard de naam uit het informatiemodel, en de functioneel beheerder kan het per attribuut vervangen ([UX 88b](ux.md#88b-teksten); besluit van de redacteur, 2026-12-10).
 - De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
 
@@ -112,7 +112,7 @@ Geen.
 |---|---|
 | PvE 24 | "Als functioneel beheerder wil ik verschillende soorten content (tekst, video, nieuwsberichten, documenten, etc.) kunnen publiceren, zodat ik gebruikers kan informeren over de softwarecatalogus en hen uitleg kan geven over hoe deze te gebruiken." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder publiceert content (tekst, video, nieuwsberichten, documenten) om gebruikers te informeren over de catalogus en uit te leggen hoe zij die gebruiken. Hij maakt pagina's en nieuwsberichten, publiceert ze en trekt ze weer in. Content is openbaar, tenzij hij haar beperkt tot ingelogde gebruikers of bepaalde rollen. Content is bereikbaar via het menu ([22](#22-de-menustructuur-aanpassen)) en de tekst van het dashboard is content ([26](#26-beginschermen-per-rol)). Video zet geen cookies van derden vóór instemming. |
-| Informatiemodel | Geen object. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) laat de applicatieservice *Beheren content* de eis *Beheren content* realiseren. |
+| Informatiemodel | Geen object: buiten het GIV-Gemeenten. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) laat de applicatieservice *Beheren content* de eis *Beheren content* realiseren. |
 | Type | Functioneel — beheer (content) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -145,7 +145,7 @@ Geen.
 |---|---|
 | PvE 25 | "Als functioneel beheerder wil ik filteropties in overzichten kunnen toevoegen, aanpassen, of verwijderen, evenals de volgorde hiervan kunnen bepalen, zodat ik de gebruikerservaring kan verbeteren." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder voegt filteropties in overzichten toe, past ze aan, verwijdert ze en bepaalt hun volgorde. Een filteroptie filtert op een eigenschap of relatie van een object uit het informatiemodel, met de waarden uit de waardenlijst; welke filters een overzicht minstens heeft, bepalen de eisen van dat overzicht. Hij stelt de filters per overzicht in, met label en toelichting; een voorgeschreven filter kan hij niet verwijderen. |
-| Informatiemodel | De attributen, relaties en waardenlijsten van het [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); de eis *Beheren filters* wordt gerealiseerd door *Beheren configuratie*. |
+| Informatiemodel | De attributen, relaties en waardenlijsten van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); de eis *Beheren filters* wordt gerealiseerd door *Beheren configuratie*. |
 | Type | Functioneel — beheer (configuratie) |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -156,9 +156,9 @@ Geen.
 
 - De functioneel beheerder kan filteropties in overzichten toevoegen, aanpassen en verwijderen, en hun volgorde bepalen ([PvE 25](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); [#27](../../bronduidingen/issues/27.md), Inzichten)*.
+- Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); [#27](../../bronduidingen/issues/27.md), Inzichten)*.
 - De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../../bronduidingen/issues/27.md), Inzichten)*.
-- Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *geregistreerd door* alleen voor gebruikers van afnemers en van VNG ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
+- Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *is geregistreerd door* alleen voor gebruikers van afnemers en van VNG ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
 
 - De functioneel beheerder stelt per overzicht (aanbod, applicatieoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters zichtbaar zijn, in welke volgorde, en met welk label en welke toelichting ([23](#23-toelichtende-teksten-en-foutmeldingen)).
 - Een filter dat een eis voorschrijft, kan de functioneel beheerder verplaatsen en een ander label geven, maar niet verwijderen.
@@ -176,8 +176,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 26 | "Als functioneel beheerder wil ik default beginschermen van de verschillende rollen kunnen maken, zodat specifiek voor een bepaalde rol de belangrijkste informatie getoond wordt." Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | Voorlopig is er één dashboard voor iedereen, met een tekst die de functioneel beheerder als content beheert. Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie, zoals de werkvoorraad, en alleen wat rol en organisatietype toestaan. Of de functioneel beheerder beginschermen per rol maakt, zoals PvE 26 vraagt, en welke blokken er zijn, is een vraag aan de product owner. |
-| Informatiemodel | Geen object. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) kent de applicatieservice *Startpagina doelgroep* en de gebeurtenissen *Dashboard Applicatie toevoegen*, *Dashboard Dienst toevoegen* en *Dashboard Koppeling toevoegen* van de gebruik-beheerder. |
+| Omschrijving | Voorlopig is er één dashboard voor iedereen, met een tekst die de functioneel beheerder als content beheert. Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie, zoals de werkvoorraad, en alleen wat rol en soort organisatie toestaan. Of de functioneel beheerder beginschermen per rol maakt, zoals PvE 26 vraagt, en welke blokken er zijn, is een vraag aan de product owner. |
+| Informatiemodel | Geen object: buiten het GIV-Gemeenten. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) kent de applicatieservice *Startpagina doelgroep* en de gebeurtenissen *Dashboard Applicatie toevoegen*, *Dashboard Dienst toevoegen* en *Dashboard Koppeling toevoegen* van de gebruik-beheerder. |
 | Type | Functioneel — beheer (configuratie); niet-functioneel — bruikbaarheid |
 | Prioriteit | Wens |
 | Herkomst | gewijzigd |
@@ -195,7 +195,7 @@ Geen.
 *Blokken*
 
 - Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie; heeft het account daar meer rollen, dan de blokken van al die rollen, zonder dubbele blokken.
-- Een blok toont alleen wat de gebruikersrol en het organisatietype van de actieve organisatie toestaan *(afgeleid: inzage en rechten volgen de actieve organisatie, [Toegangsbeveiliging 83 en 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
+- Een blok toont alleen wat de gebruikersrol en de soort organisatie van de actieve organisatie toestaan *(afgeleid: inzage en rechten volgen de actieve organisatie, [Toegangsbeveiliging 83 en 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
 - De werkvoorraad van de gebruik-beheerder met de voorgestelde gebruiken ([Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen)) is een blok op het dashboard; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit.
 - De werkvoorraad van de functioneel beheerder met de aanmeldingen die op beoordeling wachten ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) en de signalen uit het register ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is een blok op het dashboard.
 - Na de migratie toont het blok *Aan te vullen* de beheerder de gemigreerde objecten van zijn organisatie waaraan een verplicht gegeven ontbreekt: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
@@ -216,7 +216,7 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 |---|---|
 | PvE 27 | "Als functioneel-beheerder wil ik een zoekmachine die zoekt over de door mij aangegeven velden en waarin ik invloed kan uitoefenen op de zoekresultaten door deze te waarderen, zodat ik de zoekervaring kan afstemmen op de behoeften van de gebruikers." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder bepaalt over welke velden de zoekmachine zoekt en waardeert de zoekresultaten, zodat hij de zoekervaring afstemt op de behoeften van de gebruikers. Waarderen is een gewicht per veld; een object bovenaan zetten kan niet. Het zoeken toont alleen wat de zoekende gebruiker mag zien. Filteren na het zoeken is [25](#25-filteropties-in-overzichten-beheren). |
-| Informatiemodel | De attributen van het [informatiemodel](../informatiemodel%20en%20begrippen/giv-gemeenten.md); het model kent de applicatieservice *Zoeken configureren*. |
+| Informatiemodel | De attributen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); het Archi-model kent de applicatieservice *Zoeken configureren*. |
 | Type | Functioneel — beheer (configuratie) |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |

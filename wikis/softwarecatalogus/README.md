@@ -7,7 +7,7 @@ Deze wiki werkt het programma van eisen (PvE, Bijlage 1.2 van de aanbesteding) v
 - [Procesoverzicht](specificaties/processen/procesoverzicht.md): alle processen van de catalogus in één plaat, met per functiegebied de swimlane en een korte toelichting.
 - [Bronnen](docs/bronnen.md): welke bronnen er zijn, hoe zwaar ze tellen en welke voorgaat.
 - [Begrippen](specificaties/informatiemodel%20en%20begrippen/begrippen.md): de termen die de specificaties gebruiken.
-- [Informatiemodel](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md): de gegevens van de catalogus, met hun betekenis en waardenlijsten.
+- [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md): het informatiemodel van de catalogus: objecttypen, relaties, gegevens en waardenlijsten, met hun betekenis.
 
 ## Specificaties
 
