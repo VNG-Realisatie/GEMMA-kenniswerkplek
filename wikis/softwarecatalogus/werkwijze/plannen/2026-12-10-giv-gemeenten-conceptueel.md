@@ -145,7 +145,7 @@ De YAML blijft wel de Archi-id's vasthouden, zodat een latere export naar Archi 
 - Een nieuw element zonder Archi-tegenhanger (zoals Gemeente of een gesplitste relatie) krijgt geen verzonnen id. De export maakt er een stabiel id voor, afgeleid van het YAML-id, en houdt dat bij elke volgende export gelijk.
 - Samengevoegde of gesplitste elementen: de YAML noemt de oude Archi-id bij het element dat haar opvolgt. *Organisatierol* vervalt bijvoorbeeld, en de id's van Aanbieder en Afnemer blijven.
 - `tools/informatiemodel.py dekking` wordt een controle de andere kant op: bestaat elke `archi`-id nog in het jongste Archi-model in de bronnen? De vergelijking "wat mist de YAML ten opzichte van Archi" vervalt.
-- De export zelf (skill `archimate-export`) valt buiten dit plan. Dit plan zorgt alleen dat de YAML er klaar voor is: id's, relaties met uiteinden, en per element het ArchiMate-type in *Vastlegging*.
+- De export zelf (skill `archimate-export`) is blok 6: per domein een grouping en een view met dezelfde indeling als de platen (besluit van de redacteur, 2026-12-11). De posities kunnen uit Graphviz komen (`dot -Tjson` op dezelfde DOT-bron); de DOT-bron wordt nu niet bewaard, `plaat_dot` maakt haar bij elke render uit de YAML.
 
 ## Wat verloren gaat
 
@@ -176,6 +176,7 @@ Het GIV dekt hiervan al veel; de leverancier vult aan wat het GIV niet heeft, en
 | 3 | Domein Organisatie omzetten en de plaat beoordelen (proef op leesbaarheid) | Hoog | Redacteur beoordeelt plaat en pagina |
 | 4 | Overige domeinen omzetten, relaties uit het Archi-model met uiteinden overnemen, technische gegevens naar *Vastlegging* | Hoog | Redacteur beoordeelt |
 | 5 | Eisen, begrippen, migratie, processen: termen en verwijzingen; `todo.md` opschonen | Middel | Redacteur beoordeelt de pagina's |
+| 6 | Export naar Archi (skill `archimate-export`): elementen en relaties met hun Archi-id's, per domein een grouping en een view met de indeling van de plaat | Middel | Redacteur importeert in Archi en beoordeelt |
 
 Overdracht na elk blok in `wikis/softwarecatalogus/handoff.md`, met commit (`rules:` blok 1, `tools:` blok 2, `update:` blok 3–5).
 
