@@ -1,4 +1,4 @@
-"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `informatiemodel.md` en `vastlegging.md` en de platen in `platen/` worden eruit gegenereerd.
+"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `informatiemodel.md`, `afbeelding-op-het-giv.md` en `logische-aanvullingen.md` en de platen in `platen/` worden eruit gegenereerd.
 
 Opdrachten:
   render   schrijf de pagina's en platen (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
@@ -33,11 +33,13 @@ WIKI_ROOT = Path(__file__).resolve().parents[1]
 YAML_DIR = "werkwijze/informatiemodel"
 PAGINA_DIR = "specificaties/informatiemodel en begrippen"
 PAGINA = f"{PAGINA_DIR}/informatiemodel.md"
-VASTLEGGING = f"{PAGINA_DIR}/vastlegging.md"
+GIV_PAGINA = f"{PAGINA_DIR}/afbeelding-op-het-giv.md"
+AANVULLINGEN = f"{PAGINA_DIR}/logische-aanvullingen.md"
 PLATEN_DIR = f"{PAGINA_DIR}/platen"
 OVERZICHT = "overzicht"
-# Een sectie met `pagina: vastlegging` in pagina.yaml bevat gegevens zonder tegenhanger in het GIV-Gemeenten; zij staat op de pagina Vastlegging.
-OP_VASTLEGGING = "vastlegging"
+PRAATPLAAT = "praatplaat"
+# Een sectie met `pagina: aanvullingen` in pagina.yaml bevat gegevens zonder tegenhanger in het GIV-Gemeenten; zij staat op de pagina Logische aanvullingen.
+OP_AANVULLINGEN = "aanvullingen"
 SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde", "regel"}
 # Soorten die een plek in de structuur hebben: een relatie loopt ertussen, een specialisatie hoort bij een ervan, een regel hoort bij een ervan.
 OBJECTEN = {"entiteit", "specialisatie"}
@@ -49,8 +51,7 @@ RELATIEKOLOMMEN = ("Relatie", "Definitie", "Bron")
 REGELKOLOMMEN = ("Regel", "Definitie", "Bron")
 WAARDENLIJSTKOLOMMEN = ("Waardenlijst en waarden", "Definitie", "Beheer", "Bron")
 GIVKOLOMMEN = ("Element", "GIV")
-VASTLEGGINGKOLOMMEN = ("Element", "Vastlegging")
-SOORTKOLOMMEN = ("Objecttype", "ArchiMate-type", "GEMMA type")
+AANVULLINGKOLOMMEN = ("Element", "Aanvulling")
 WIJZIGINGKOLOMMEN = ("Datum", "Wijziging", "Reden")
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
@@ -77,8 +78,8 @@ class Model:
     def per_id(self) -> dict[str, dict]:
         return {b["id"]: b for b in self.begrippen()}
 
-    def op_vastlegging(self, kop: dict) -> bool:
-        return kop.get("pagina") == OP_VASTLEGGING
+    def op_aanvullingen(self, kop: dict) -> bool:
+        return kop.get("pagina") == OP_AANVULLINGEN
 
     def domein(self) -> dict[str, dict]:
         """Per begrip-id de sectie (kop uit pagina.yaml) waarin het staat."""
@@ -207,7 +208,8 @@ def controleer_model(model: Model) -> list[str]:
         elif "beheer" in b and b["beheer"] not in BEHEER:
             fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
     fouten += controleer_begrippen(model, ids)
-    fouten += [f"sectie {kop['kop']}: pagina is {OP_VASTLEGGING!r} of ontbreekt, niet {kop['pagina']!r}" for kop, _ in model.secties if "pagina" in kop and not model.op_vastlegging(kop)]
+    fouten += [f"sectie {kop['kop']}: pagina is {OP_AANVULLINGEN!r} of ontbreekt, niet {kop['pagina']!r}" for kop, _ in model.secties if "pagina" in kop and not model.op_aanvullingen(kop)]
+    fouten += controleer_praatplaat(model, ids)
     fouten += [f"sectie {kop['kop']}: onbekend functiegebied {kop['functiegebied']!r}; kies uit KLEUREN in bpmn_svg.py" for kop, _ in model.secties if "functiegebied" in kop and kop["functiegebied"] not in KLEUREN]
     for eigenaar, attributen in model.attribuutgroepen():
         gezien: set[str] = set()
@@ -340,9 +342,11 @@ def render(model: Model) -> str:
     regels = ["---", "id: informatiemodel", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
     for alinea in p["inleiding"]:
         regels += [alinea, ""]
-    regels += plaatregel(model, OVERZICHT, "Overzicht van het GIV-Gemeenten")
+    regels += plaatregel(model, PRAATPLAAT, "Praatplaat van het GIV-Gemeenten")
+    for alinea in p.get("praatplaat", {}).get("tekst", []):
+        regels += [alinea, ""]
     for kop, inhoud in model.secties:
-        if model.op_vastlegging(kop):
+        if model.op_aanvullingen(kop):
             continue
         regels += [f"## {kop['kop']}", ""]
         if inhoud is None:
@@ -364,6 +368,12 @@ def render(model: Model) -> str:
         lijsten = [b for b in begrippen if b["soort"] == "waardenlijst"]
         if lijsten:
             regels += waardenlijstblok(model, kop["kop"], lijsten)
+    overzicht = plaatregel(model, OVERZICHT, "Overzicht van het GIV-Gemeenten")
+    if overzicht:
+        regels += ["## Overzicht van alle domeinen", ""]
+        for alinea in p.get("overzicht_tekst", []):
+            regels += [alinea, ""]
+        regels += overzicht
     if p.get("wijzigingen"):
         regels += ["## Wijzigingen", ""]
         for alinea in p["wijzigingen"].get("tekst", []):
@@ -383,24 +393,38 @@ def giv_tekst(giv: dict) -> str:
     return " — ".join(delen)
 
 
-def render_vastlegging(model: Model) -> str:
-    """De pagina Vastlegging: de afbeelding op het GIV, wat de vorm en opslag van een element vastlegt, de soorten uit de referentiearchitectuur, en de secties met `pagina: vastlegging`."""
-    p = model.pagina["vastlegging"]
-    regels = ["---", "id: vastlegging", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
+def kop_van_pagina(id_: str, p: dict) -> list[str]:
+    regels = ["---", f"id: {id_}", "type: specificaties", f"bijgewerkt: {p['bijgewerkt']}", "---", "", MARKERING, "", f"# {p['titel']}", ""]
     for alinea in p["inleiding"]:
         regels += [alinea, ""]
+    return regels
+
+
+def render_giv(model: Model) -> str:
+    """De pagina Afbeelding op het GIV: per element het GIV-element, *ontbreekt* of een *bewuste afwijking*."""
+    regels = kop_van_pagina("afbeelding-op-het-giv", model.pagina["giv_pagina"])
     elementen = sorted(gegevenselementen(model), key=lambda e: e[0].casefold())
     giv = [(naam, giv_tekst(e["giv"])) for naam, e in elementen if "giv" in e]
     if giv:
-        regels += ["## Afbeelding op het GIV", ""] + tabel(GIVKOLOMMEN, giv)
-    vastgelegd = [(naam, e["vastlegging"]) for naam, e in elementen if "vastlegging" in e]
-    if vastgelegd:
-        regels += ["## Vastlegging per element", ""] + tabel(VASTLEGGINGKOLOMMEN, vastgelegd)
-    soorten = [(b["naam"], b["archimate_type"], b["gemma_type"]) for b in alfabetisch(list(model.begrippen())) if "archimate_type" in b]
-    if soorten:
-        regels += ["## Soorten uit de referentiearchitectuur", ""] + tabel(SOORTKOLOMMEN, soorten)
+        regels += tabel(GIVKOLOMMEN, giv)
+    return "\n".join(regels).rstrip("\n") + "\n"
+
+
+def aanvulling(e: dict) -> str:
+    """Het veld `vastlegging`, en bij een soort uit de referentiearchitectuur het paar waaraan de catalogus haar herkent."""
+    delen = [f"ArchiMate-type `{e['archimate_type']}`, GEMMA type *{e['gemma_type']}*."] if "archimate_type" in e else []
+    return " ".join(delen + ([e["vastlegging"]] if "vastlegging" in e else []))
+
+
+def render_aanvullingen(model: Model) -> str:
+    """De pagina Logische aanvullingen: per element wat de vastlegging nodig heeft, en de secties met `pagina: aanvullingen`."""
+    regels = kop_van_pagina("logische-aanvullingen", model.pagina["aanvullingen_pagina"])
+    elementen = sorted(gegevenselementen(model), key=lambda e: e[0].casefold())
+    rijen = [(naam, aanvulling(e)) for naam, e in elementen if "vastlegging" in e or "archimate_type" in e]
+    if rijen:
+        regels += ["## Aanvullingen per element", ""] + tabel(AANVULLINGKOLOMMEN, rijen)
     for kop, inhoud in model.secties:
-        if model.op_vastlegging(kop) and inhoud:
+        if model.op_aanvullingen(kop) and inhoud:
             regels += [f"## {kop['kop']}", ""]
             for alinea in inhoud.get("tekst", []):
                 regels += [alinea, ""]
@@ -410,6 +434,46 @@ def render_vastlegging(model: Model) -> str:
 
 
 # Platen
+
+
+def getoond_eind(model: Model, eind: str, getoond: set[str]) -> str | None:
+    """Het getoonde object voor een uiteinde: het uiteinde zelf, of de dichtstbijzijnde getoonde generalisatie."""
+    namen = model.per_id()
+    while eind and eind not in getoond:
+        eind = namen[eind].get("van") if namen[eind]["soort"] == "specialisatie" else None
+    return eind
+
+
+def controleer_praatplaat(model: Model, ids: dict[str, str]) -> list[str]:
+    """`praatplaat` in pagina.yaml: bestaande objecten, relaties met uiteinden, en elk uiteinde getoond of met een getoonde generalisatie."""
+    pp = model.pagina.get("praatplaat")
+    if not pp:
+        return []
+    fouten = [f"praatplaat: {i} is geen entiteit of specialisatie" for i in pp.get("objecten", []) if ids.get(i) not in OBJECTEN]
+    namen = model.per_id()
+    for i in pp.get("relaties", []):
+        if ids.get(i) != "relatie" or "van" not in namen[i]:
+            fouten.append(f"praatplaat: {i} is geen relatie met uiteinden")
+            continue
+        getoond = {o for o in pp.get("objecten", []) if ids.get(o) in OBJECTEN}
+        fouten += [f"praatplaat: relatie {i} heeft uiteinde {namen[i][e]} zonder getoond object" for e in ("van", "naar") if getoond_eind(model, namen[i][e], getoond) is None]
+    return fouten
+
+
+def praatplaat_selectie(model: Model) -> tuple[list[dict], list[dict], list[dict]]:
+    """De vaste selectie uit pagina.yaml; een relatie vanaf of naar een niet-getoonde specialisatie schuift door naar haar getoonde generalisatie, en een dubbele relatie valt weg."""
+    pp, namen = model.pagina["praatplaat"], model.per_id()
+    getoond = set(pp["objecten"])
+    objecten = [namen[i] for i in pp["objecten"]]
+    specialisaties = [b for b in objecten if b.get("van") in getoond]
+    relaties, gezien = [], set()
+    for i in pp["relaties"]:
+        r = namen[i]
+        van, naar = getoond_eind(model, r["van"], getoond), getoond_eind(model, r["naar"], getoond)
+        if (van, r["naam"], naar) not in gezien:
+            gezien.add((van, r["naam"], naar))
+            relaties.append({**r, "van": van, "naar": naar})
+    return relaties, specialisaties, objecten
 
 
 def heeft_structuur(begrippen: list[dict]) -> bool:
@@ -445,8 +509,11 @@ def overzicht_selectie(model: Model, relaties: list[dict], specialisaties: list[
 
 
 def plaat_dot(model: Model, bestand: str | None) -> str | None:
-    """De DOT-bron van de plaat van een domein (`bestand` van de sectie), of van het overzicht zonder attributen (`OVERZICHT`); `None` als er niets te tekenen valt: geen specialisatie met 'van', relatie met uiteinden of regel."""
-    overzicht = bestand == OVERZICHT
+    """De DOT-bron van de plaat van een domein (`bestand` van de sectie), van het overzicht zonder attributen (`OVERZICHT`) of van de praatplaat met de selectie uit pagina.yaml (`PRAATPLAAT`); `None` als er niets te tekenen valt: geen specialisatie met 'van', relatie met uiteinden of regel."""
+    praatplaat = bestand == PRAATPLAAT
+    if praatplaat and not model.pagina.get("praatplaat"):
+        return None
+    overzicht = bestand in (OVERZICHT, PRAATPLAAT)  # zonder attributen, terugnamen en regels
     begrippen = [b for kop, inhoud in model.secties if inhoud and (overzicht or kop["bestand"] == bestand) for b in inhoud.get("begrippen", [])]
     if not heeft_structuur(begrippen):
         return None
@@ -456,7 +523,9 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
     getoond = set(eigen)
     relaties = [b for b in begrippen if b["soort"] == "relatie" and "van" in b]
     specialisaties = [b for b in objecten if "van" in b]
-    if overzicht:
+    if praatplaat:
+        relaties, specialisaties, objecten = praatplaat_selectie(model)
+    elif overzicht:
         relaties, specialisaties, objecten = overzicht_selectie(model, relaties, specialisaties, objecten)
     for b in relaties + specialisaties:  # een uiteinde in een ander domein staat erbij, zonder attributen
         for eind in (b["van"], b.get("naar")):
@@ -491,6 +560,8 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
             klasse = {"id": r["id"], "naam": r.get("relatieklasse", r["naam"]), "attributen": r["attributen"]}
             regels.append(f"  {knoop(klasse, True, domein[r['id']])}")
             regels.append(f'  "{r["id"]}" -> "{punt}" [style=dashed, arrowhead=none];')
+        elif praatplaat:  # een praatplaat zonder kardinaliteiten
+            regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", arrowhead=vee];')
         else:
             regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
     if not overzicht:
@@ -510,8 +581,8 @@ def dot_naar_svg(dot: str) -> str:
 
 def uitvoer(model: Model, svg: Callable[[str], str] = dot_naar_svg) -> dict[str, str]:
     """Alles wat `render` schrijft: pad (vanaf de wiki) → inhoud."""
-    bestanden = {PAGINA: render(model), VASTLEGGING: render_vastlegging(model)}
-    for bestand in [OVERZICHT] + [kop["bestand"] for kop, inhoud in model.secties if inhoud]:
+    bestanden = {PAGINA: render(model), GIV_PAGINA: render_giv(model), AANVULLINGEN: render_aanvullingen(model)}
+    for bestand in [PRAATPLAAT, OVERZICHT] + [kop["bestand"] for kop, inhoud in model.secties if inhoud]:
         dot = plaat_dot(model, bestand)
         if dot:
             bestanden[f"{PLATEN_DIR}/{bestand}.svg"] = svg(dot)

@@ -17,7 +17,8 @@ PAGINA = {
     "titel": "Informatiemodel", "bijgewerkt": "2026-01-01", "inleiding": ["Inleiding."],
     "secties": [{"kop": "Organisatie", "bestand": "organisatie"}, {"kop": "Waardenlijsten", "bestand": None}],
     "waardenlijsten_tekst": ["Slot."],
-    "vastlegging": {"titel": "Vastlegging", "bijgewerkt": "2026-01-01", "inleiding": ["Wat het model niet zegt."]},
+    "giv_pagina": {"titel": "Afbeelding op het GIV", "bijgewerkt": "2026-01-01", "inleiding": ["Naar het GIV."]},
+    "aanvullingen_pagina": {"titel": "Logische aanvullingen", "bijgewerkt": "2026-01-01", "inleiding": ["Wat het model niet zegt."]},
 }
 ORGANISATIE = {"tekst": ["Uitleg."], "begrippen": [
     {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "archi": "id-a", "definitie": "Een d.", "bron": "[m](../x.md)", "andere_termen": "GIV: x"},
@@ -140,14 +141,19 @@ def test_giv_model_is_geldig_en_rendert_generalisatie_relaties_regels_en_plaatve
     assert "![Overzicht van het GIV-Gemeenten](platen/overzicht.svg)\n" in uit
 
 
-def test_pagina_vastlegging_toont_giv_vastlegging_en_soorten_alfabetisch_zonder_lege_secties(tmp_path):
-    uit = im.render_vastlegging(im.laad(wiki(tmp_path, GIV_MODEL)))
-    assert uit.startswith("---\nid: vastlegging\ntype: specificaties\nbijgewerkt: 2026-01-01\n---\n")
-    assert "## Afbeelding op het GIV\n\n| Element | GIV |\n|---|---|\n| Aanbieder is eigenaar van Software | `Leveranciersorganisatie heeft Voorzieningaanbod` |\n| Gemeente | `Organisatie met organisatietype` — *bewuste afwijking:* een specialisatie in plaats van een codelijst |\n" in uit
+def test_pagina_afbeelding_op_het_giv_toont_elk_element_alfabetisch(tmp_path):
+    uit = im.render_giv(im.laad(wiki(tmp_path, GIV_MODEL)))
+    assert uit.startswith("---\nid: afbeelding-op-het-giv\ntype: specificaties\nbijgewerkt: 2026-01-01\n---\n") and "Naar het GIV." in uit
+    assert "| Element | GIV |\n|---|---|\n| Aanbieder is eigenaar van Software | `Leveranciersorganisatie heeft Voorzieningaanbod` |\n| Gemeente | `Organisatie met organisatietype` — *bewuste afwijking:* een specialisatie in plaats van een codelijst |\n" in uit
     assert "| Organisatie: Korte beschrijving | *ontbreekt in het GIV* |\n| Organisatie: Organisatienaam | `organisatienaam` |\n" in uit
-    assert "| Gemeente | organisatietype = Gemeente |\n| Organisatie: Korte beschrijving | Platte tekst" in uit
-    assert "## Soorten uit de referentiearchitectuur\n\n| Objecttype | ArchiMate-type | GEMMA type |\n|---|---|---|\n| Gemeente | BusinessActor | Gemeente |\n" in uit
-    leeg = im.render_vastlegging(im.laad(wiki(tmp_path / "leeg")))
+
+
+def test_pagina_logische_aanvullingen_met_het_paar_archimate_en_gemma_type_bij_het_element(tmp_path):
+    uit = im.render_aanvullingen(im.laad(wiki(tmp_path, GIV_MODEL)))
+    assert uit.startswith("---\nid: logische-aanvullingen\n")
+    assert "## Aanvullingen per element\n\n| Element | Aanvulling |\n|---|---|\n| Gemeente | ArchiMate-type `BusinessActor`, GEMMA type *Gemeente*. organisatietype = Gemeente |\n| Organisatie: Korte beschrijving | Platte tekst" in uit
+    assert "Soorten uit de referentiearchitectuur" not in uit
+    leeg = im.render_aanvullingen(im.laad(wiki(tmp_path / "leeg")))
     assert "##" not in leeg and "Wat het model niet zegt." in leeg
 
 
@@ -181,12 +187,12 @@ def test_overzichtsplaat_heeft_geen_attributen_en_een_domein_zonder_structuur_ge
     assert im.plaat_dot(im.laad(wiki(tmp_path / "leeg2")), im.OVERZICHT) is None
 
 
-def test_uitvoer_schrijft_en_controleert_pagina_vastlegging_en_platen_en_ruimt_een_oude_plaat_op(tmp_path):
+def test_uitvoer_schrijft_en_controleert_de_paginas_en_platen_en_ruimt_een_oude_plaat_op(tmp_path):
     root = wiki(tmp_path, GIV_MODEL)
     model = im.laad(root)
     bestanden = im.uitvoer(model, svg=lambda dot: "<svg/>")
-    assert set(bestanden) == {im.PAGINA, im.VASTLEGGING, f"{im.PLATEN_DIR}/organisatie.svg", f"{im.PLATEN_DIR}/overzicht.svg"}
-    assert len(im.verschillen(root, bestanden)) == 4
+    assert set(bestanden) == {im.PAGINA, im.GIV_PAGINA, im.AANVULLINGEN, f"{im.PLATEN_DIR}/organisatie.svg", f"{im.PLATEN_DIR}/overzicht.svg"}
+    assert len(im.verschillen(root, bestanden)) == 5
     im.schrijf(root, bestanden)
     assert im.verschillen(root, bestanden) == []
     (root / im.PLATEN_DIR / "oud.svg").write_text("<svg/>")
@@ -241,14 +247,14 @@ def test_platen_kleuren_per_domein_met_legenda_en_een_onbekend_functiegebied_is_
     assert im.controleer_model(fout) == ["sectie X: onbekend functiegebied 'Onbekend'; kies uit KLEUREN in bpmn_svg.py"]
 
 
-def test_een_sectie_met_pagina_vastlegging_staat_alleen_op_de_pagina_vastlegging(tmp_path):
+def test_een_sectie_met_pagina_aanvullingen_staat_alleen_op_de_pagina_logische_aanvullingen(tmp_path):
     techniek = {"tekst": ["Alleen vastlegging."], "attributen": [{"id": "m", "naam": "Mutatiedatum", "definitie": "d.", "type": "datum", "kardinaliteit": "1", "bron": "b"}]}
-    model = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, ORGANISATIE), ({"kop": "Technische gegevens", "bestand": "t", "pagina": "vastlegging"}, techniek)])
+    model = im.Model(PAGINA, [({"kop": "Organisatie", "bestand": "organisatie"}, ORGANISATIE), ({"kop": "Technische gegevens", "bestand": "t", "pagina": "aanvullingen"}, techniek)])
     assert im.controleer_model(model) == []
     assert "Technische gegevens" not in im.render(model) and "Mutatiedatum" not in im.render(model)
-    assert "## Technische gegevens\n\nAlleen vastlegging.\n\n| Attribuut |" in im.render_vastlegging(model) and "| Mutatiedatum | d. | datum, 1 | b |" in im.render_vastlegging(model)
+    assert "## Technische gegevens\n\nAlleen vastlegging.\n\n| Attribuut |" in im.render_aanvullingen(model) and "| Mutatiedatum | d. | datum, 1 | b |" in im.render_aanvullingen(model)
     fout = im.Model(PAGINA, [({"kop": "T", "bestand": "t", "pagina": "elders"}, techniek)])
-    assert "sectie T: pagina is 'vastlegging' of ontbreekt, niet 'elders'" in im.controleer_model(fout)
+    assert "sectie T: pagina is 'aanvullingen' of ontbreekt, niet 'elders'" in im.controleer_model(fout)
 
 
 def test_overzicht_toont_een_keuze_helemaal_en_relaties_tussen_getoonde_objecten(tmp_path):
@@ -286,3 +292,19 @@ def test_wijzigingen_staan_als_tabel_aan_het_eind(tmp_path):
     pagina = {**PAGINA, "wijzigingen": {"tekst": ["Inzicht."], "rijen": [{"datum": "2026-12-11", "wijziging": "w", "reden": "r"}]}}
     model = im.Model(pagina, im.laad(wiki(tmp_path)).secties)
     assert im.render(model).endswith("## Wijzigingen\n\nInzicht.\n\n| Datum | Wijziging | Reden |\n|---|---|---|\n| 2026-12-11 | w | r |\n")
+
+
+def test_praatplaat_toont_de_selectie_zonder_kardinaliteiten_en_schuift_een_relatie_door_naar_de_generalisatie(tmp_path):
+    model = im.laad(wiki(tmp_path, GIV_MODEL))
+    pagina = {**PAGINA, "praatplaat": {"objecten": ["organisatie"], "relaties": ["eigenaar", "onbekend"]}, "overzicht_tekst": ["Alles."]}
+    model = im.Model(pagina, model.secties)
+    assert im.controleer_model(model) == ["praatplaat: relatie eigenaar heeft uiteinde software zonder getoond object", "praatplaat: onbekend is geen relatie met uiteinden"]
+    model.pagina["praatplaat"] = {"objecten": ["organisatie", "aanbieder", "software"], "relaties": ["eigenaar"]}
+    assert im.controleer_model(model) == []
+    dot = im.plaat_dot(model, im.PRAATPLAAT)
+    assert '"aanbieder" -> "software" [label="Is eigenaar van", arrowhead=vee];' in dot and "headlabel" not in dot and '"gemeente"' not in dot
+    uit = im.render(model)
+    assert "![Praatplaat van het GIV-Gemeenten](platen/praatplaat.svg)" in uit
+    assert "## Overzicht van alle domeinen\n\nAlles.\n\n![Overzicht van het GIV-Gemeenten](platen/overzicht.svg)" in uit
+    model.pagina["praatplaat"] = {"objecten": ["organisatie", "software"], "relaties": ["eigenaar"]}
+    assert '"organisatie" -> "software" [label="Is eigenaar van"' in im.plaat_dot(model, im.PRAATPLAAT)  # Aanbieder niet getoond: de relatie schuift door naar Organisatie
