@@ -101,7 +101,7 @@ wijzigingen:
     wijziging: Software heet Softwareproduct; de relatie van gebruik naar referentieconcept heet *wordt gebruikt voor*; leden van een community zijn gemeenten, leveranciers en samenwerkingen; een compliancy heeft geen ondersteuningsindicatie; de secties volgen de indeling van de specificaties, met een sectie Toegangsbeveiliging; een praatplaat bovenaan en het volledige overzicht achteraan; de pagina Vastlegging is gesplitst in [Afbeelding op het GIV](afbeelding-op-het-giv.md) en [Eisen aan het logisch model](eisen-aan-het-logisch-model.md).
     reden: Besluiten van de redacteur, 2026-12-11.
   - datum: '2026-12-11'
-    wijziging: 'Eis 93 staat op deze pagina, niet meer op [API](api.md); het GIV-Gemeenten is het model waarop de catalogus wordt gebaseerd, niet het Archi-model. De pagina''s heten GIV-Gemeenten (`giv-gemeenten.md`) en [Eisen aan het logisch model](eisen-aan-het-logisch-model.md); Overeenkomst staat op de praatplaat.'
+    wijziging: 'Eis 93 staat op deze pagina, niet meer op [API](../eisen/api.md); het GIV-Gemeenten is het model waarop de catalogus wordt gebaseerd, niet het Archi-model. De pagina''s heten GIV-Gemeenten (`giv-gemeenten.md`) en [Eisen aan het logisch model](eisen-aan-het-logisch-model.md); Overeenkomst staat op de praatplaat.'
     reden: Besluiten van de redacteur, 2026-12-11.
 eis:
   kop: Eis uit het PvE

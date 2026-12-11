@@ -36,7 +36,7 @@ De besluiten van 2026-12-08 die de specificaties wijzigen, met hun belangrijkste
 
 | Besluit | Eisen |
 |---|---|
-| De publieke API levert geen aanbod dat een derde of VNG bijhoudt. | [104](../specificaties/informatiemodel%20en%20begrippen/api.md#104-het-aanbod-lezen-via-een-publieke-api) |
+| De publieke API levert geen aanbod dat een derde of VNG bijhoudt. | [104](../specificaties/eisen/api.md#104-het-aanbod-lezen-via-een-publieke-api) |
 | In het informatiemodel vervangt Registratiebeheerder de Overnamestatus (nu ook bij dienst en aanbieder) en heeft een account minstens één accountkoppeling. | [Informatiemodel](../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md) |
 
 ## Data-migratie
