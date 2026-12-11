@@ -126,7 +126,7 @@ Geen logisch model, wel één plek voor wat eisen en migratie nu al vastleggen o
 - Bij het GIV-Gemeenten-element een veld `vastlegging` (formaat, lengte, opmaak, code van een waarde, identificerend, historie), met een link naar de eis die het vraagt. Voorbeeld: Korte beschrijving — platte tekst, ten hoogste 300 tekens (Organisatie 71). Aanbodstatus — datum per status bewaren (Aanbod 2).
 - Gegevens zonder CIM-tegenhanger staan in `alle-objecten.yaml`, dat de rol krijgt van *alleen vastlegging*: Object ID, Mutatiedatum, Onvolledig, laatste inlog, laatste activiteit, bronsysteem.
 - Afbeeldingstabellen: per specialisatie het gegeven en de code waarmee ze wordt vastgelegd (soort organisatie → `organisatietype`, deelname → `organisatierol` 1..2), en per objecttype uit de referentiearchitectuur het paar ArchiMate-type + GEMMA type (zie 1b).
-- Gegenereerd als aparte pagina *Vastlegging* naast `informatiemodel.md`, zodat de CIM-pagina zuiver blijft en de leverancier één lijst heeft van wat haar LIM moet ondersteunen.
+- Gegenereerd als aparte pagina *Vastlegging* naast `informatiemodel.md` (sinds 2026-12-11 twee pagina's: *Afbeelding op het GIV* en *Logische aanvullingen*), zodat de CIM-pagina zuiver blijft en de leverancier één lijst heeft van wat haar LIM moet ondersteunen.
 - Alleen opnemen wat een eis, de migratie of de API nodig heeft; geen volledig LIM.
 
 ## Data-migratie: op welk niveau
