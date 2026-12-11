@@ -1,3 +1,5 @@
+tekst:
+- 'Wat een gebruiker mag zien en doen, volgt uit drie onderscheidingen (besluiten van de redacteur, 2026-12-01, 2026-12-02 en 2026-12-10): de **soort organisatie** waaraan zijn account gekoppeld is ([Organisatie](#organisatie)) bepaalt welke gegevens hij mag inzien, de **deelname** van die organisatie welke functies hij kan gebruiken, en de **gebruikersrollen** in de accountkoppeling welke rechten hij binnen die organisatie heeft. Elke accountkoppeling geeft de inzage van de soort van haar organisatie; de inzage en de rechten volgen de actieve organisatie. De rechten zelf zijn eisen: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Zichtbaarheid die een gebruiker zelf kiest, staat bij het element, zoals *Gedeeld* bij een [document](#document).'
 begrippen:
 - id: account
   naam: Account
@@ -74,7 +76,7 @@ begrippen:
   naam: Contactpersoon
   soort: entiteit
   archi: id-97b24d81b8334c3097e9895b13684958
-  definitie: 'Persoon die vragen beantwoordt over software, een dienst of een gebruik; hoort bij een account en heeft geen eigen gegevens: naam, e-mailadres, telefoonnummer en functie komen van het account (besluit van de redacteur, 2026-12-03).'
+  definitie: 'Persoon die vragen beantwoordt over een softwareproduct, een dienst of een gebruik; hoort bij een account en heeft geen eigen gegevens: naam, e-mailadres, telefoonnummer en functie komen van het account (besluit van de redacteur, 2026-12-03).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
   andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
   giv:
@@ -100,6 +102,7 @@ begrippen:
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 1..*
   terugnaam: Heeft account
+  relatieklasse: Accountkoppeling
   archi: id-73455d2ffa1e4cfe8017bf292d174dc9
   definitie: 'De accountkoppeling: de verbinding tussen een account en een organisatie, met de gebruikersrollen die voor die organisatie zijn toegekend (één of meer). Eén account kan aan meer organisaties gekoppeld zijn, ook aan een leverancier en een gemeente tegelijk; elke organisatie besluit zelf of zij een bestaand account koppelt of een nieuw account aanmaakt. Een account zonder accountkoppeling wordt verwijderd ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). In tekst heet de relatie altijd voluit accountkoppeling, niet *koppeling*.'
   bron: '[document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), *behoort tot* (Account naar Organisatie); besluiten van de redacteur, 2026-12-01 en 2026-12-02 (naam; [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)); besluit van de redacteur, 2026-12-03 (relatie, geen entiteit)'
@@ -133,7 +136,7 @@ begrippen:
   naam: Gebruikersrol
   soort: waardenlijst
   archi: id-1d834a1587dd498399d3c3bf94289616
-  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie; wie ze toekent: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Bezoeker is geen gebruikersrol: het is de toegang zonder rol, zonder account of met een account zonder accountkoppeling. CISO en IBD-beheerder komen bij de IBD-wensen.'
+  definitie: 'Welke rechten een gebruiker binnen een organisatie heeft: "De verantwoordelijkheid en daarbij benodigde toegangsrechten die aan een gebruiker toegewezen kunnen worden"; één of meer per accountkoppeling. Vijf waarden, met de betekenis uit [Begrippen](begrippen.md): aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger (organisatiegebonden), functioneel beheerder en VNG-raadpleger (voorzieningsbreed: alleen in een accountkoppeling met een koepelorganisatie; wie ze toekent: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Bezoeker is geen gebruikersrol: het is de toegang zonder account; een account zonder accountkoppeling bestaat niet ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). CISO en IBD-beheerder komen bij de IBD-wensen.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Gebruikersrol, en map *Business/Alliantiemodel*, Gebruikersrol (definitie); [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.3; besluiten van de redacteur, 2026-12-02 (rol vervalt als entiteit, [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))'
   andere_termen: 'Document (vervangen): zes rollen, met bezoeker. PvE: ook aanbod-raadpleger (de bezoeker), CISO en IBD-beheerder'
   beheer: vast

@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-10; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
+Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
 
 ## Gedaan op 2026-12-10, branch `GIV-gemeenten`
 
@@ -9,23 +9,22 @@ Overdracht van 2026-12-10; wordt bij elke overdracht overschreven. Wat gedaan is
   - Elke relatie heeft uiteinden en kardinaliteiten, met het Archi-id waar het Archi-model haar kent; elk element heeft `giv`.
   - Tool: het overzicht toont alleen relaties die een domeingrens overschrijden; een sectie met `pagina: vastlegging` staat op *Vastlegging* in plaats van in het GIV-Gemeenten.
 
+## Gedaan op 2026-12-11, correcties in blok 4
+
+- Software heet Softwareproduct (attribuut Productnaam, keuze *soort softwareproduct*); *wordt gebruikt voor*; leden van een community zijn gemeenten, leveranciers en samenwerkingen (drie relaties *is lid van*); Compliancy zonder ondersteuningsindicatie, het testrapport *gaat over* de compliancy; geen account zonder accountkoppeling.
+- Secties in de volgorde van de specificaties, met een sectie Toegangsbeveiliging (was *Account, accountkoppeling en contactpersoon*; links aangepast); een sectie *Wijzigingen* met redenen en nieuwe inzichten.
+- Tool: een relatie met attributen is op de plaat een relatieklasse (Accountkoppeling, Vraagt); het overzicht toont een keuze helemaal of niet, en weer alle relaties tussen getoonde objecten.
+- Plan: blok 6, export naar Archi met per domein een grouping en view zoals de platen.
+
 ## Ter beoordeling door de redacteur
 
-De platen en de pagina's, en deze keuzes van de AI:
-
-1. Specialisaties. Softwaretype wordt Applicatie en Systeemsoftware (*soort software*), Koppelingtype wordt Interne en Externe koppeling (*soort koppeling*): de gebruiker zegt "een externe koppeling", de lijst ligt vast, en de soort heeft een eigen relatie. Diensttype en Documenttype blijven waardenlijsten: de functioneel beheerder vult ze aan. Referentieconcept is verbreed, met zes specialisaties (*soort referentieconcept*, disjunct, niet volledig): Referentiecomponent, Technologiecomponent, Bedrijfsobject, Standaard, Standaardversie en Buitengemeentelijke voorziening (die verhuist van Gebruik naar Referentiearchitectuur). *Standaard, Standaardversie* is gesplitst.
-2. Relaties vanaf de specifiekste soort: Applicatie *is geschikt voor* Referentiecomponent en Systeemsoftware *is geschikt voor* Technologiecomponent; Applicatie *beheert of raadpleegt* Bedrijfsobject; een koppeling *verbindt* een applicatie (links) en, als interne koppeling, *verbindt met* een applicatie of, als externe koppeling, met een buitengemeentelijke voorziening (rechts).
-3. Vorm van drie begrippen. Compliancy blijft een objecttype, omdat een document (testrapport) erover gaat. Hostingoptie wordt een attribuut van Gebruik, omdat een relatie niet naar een waardenlijst wijst. *Registreert voor deelnemer* wordt Gebruik *is voor deelnemer* Gemeente, met R7.
-4. Relaties die alleen in het Archi-model of een definitie stonden: *sluit*, *betreft* (gebruik en overeenkomst), *heeft contactpersoon*, *hoort bij* (contactpersoon → account), *gaat over* (document), *is afkomstig uit*, *is ingedeeld in*, *vraagt*, *heeft versie*, *omvat*, *loopt via* en *wisselt uit*. Nieuwe regels R4–R7. Niet overgenomen: Dienst *maakt gebruik van* Dienst (in het Archi-model, geen eis noemt haar).
-5. Kardinaliteiten: één aanbieder en één afnemer per overeenkomst (GIV: een of meer); een account is aan een of meer organisaties gekoppeld (Toegangsbeveiliging 81), terwijl Gebruikersrol nog "een account zonder accountkoppeling" noemt; contactpersoon `0..*` aan beide kanten.
-6. Namen: Softwarenaam, Dienstnaam, Documentnaam, Documentdatum, Overeenkomstnaam, Referentiearchitectuurnaam, Conceptnaam, Domeinnaam, Versieaanduiding; relaties als zin. De accountkoppeling is de relatie Account *is gekoppeld aan* Organisatie; het woord accountkoppeling blijft in tekst.
-7. Naar *Technische gegevens* op de pagina Vastlegging: GEMMA type, laatste inlog, laatste activiteit en bronsysteem, naast Object ID, ArchiMate-type, Onvolledig en Mutatiedatum.
-8. Afbeelding op het GIV met een aanname: Systeemsoftware → `infrastructuur`, Verbindingsrol → Grondslaglijst, Diensttype → Leveranciersroltypelijst (met afwijking), Protocol → `typeKoppeling`.
-9. Archi: een *heeft waardenlijst*-relatie krijgt geen opvolger, zoals bij Organisatietype; de waardenlijsten Softwaretype en Koppelingtype vervallen, hun Archi-id's van Applicatie en Systeemsoftware staan bij de specialisaties.
+1. Het overzicht is compleet maar druk; alternatief is het overzicht per paar domeinen, of alleen de relaties tussen domeinen.
+2. Open vanuit blok 4: Overeenkomst *betreft* Softwareproduct en Dienst naast Gebruik (nodig?); één aanbieder per overeenkomst; contactpersoon `0..*`; Dienst *maakt gebruik van* Dienst niet overgenomen.
+3. Afbeelding op het GIV zonder definitie in het GIV: Systeemsoftware → voorzieningstype `infrastructuur`, Verbindingsrol → `Grondslaglijst` (verplicht, aanbevolen, geen). Alternatief: *ontbreekt in het GIV*.
 
 ## Volgende klus op `GIV-gemeenten`
 
-Na het oordeel van de redacteur: correcties in blok 4, daarna blok 5: eisen, begrippen, migratie en processen naar de termen van het GIV-Gemeenten (onder meer *organisatietype*, *organisatierol*, *registreert voor deelnemer*, *gebruikt voor*, Standaard van referentiecomponent, Hostingoptie, Softwaretype, Koppelingtype), de rijen *Informatiemodel* naar `informatiemodel.md`, en `todo.md` opschonen.
+Na het oordeel van de redacteur: blok 5: eisen, begrippen, migratie en processen naar de termen van het GIV-Gemeenten (onder meer *organisatietype*, *organisatierol*, *registreert voor deelnemer*, *gebruikt voor*, Standaard van referentiecomponent, Hostingoptie, Softwaretype, Koppelingtype, Software als Softwareproduct, ondersteuningsindicatie in Aanbod 4, bezoeker met een account zonder accountkoppeling), de rijen *Informatiemodel* naar `informatiemodel.md`, en `todo.md` opschonen. Daarna blok 6: export naar Archi.
 
 ## Volgende klus op `development` (ongewijzigd)
 
@@ -36,6 +35,6 @@ Na het oordeel van de redacteur: correcties in blok 4, daarna blok 5: eisen, beg
 
 ## Advies en startprompt
 
-Correcties van de redacteur in blok 4: in dezelfde Sessie. Blok 5 in een nieuwe Sessie, denkniveau middel: Sonnet 5.5 of Opus 5.5.
+Verdere correcties in blok 4: in dezelfde Sessie. Blok 5 in een nieuwe Sessie, denkniveau middel: Sonnet 5.5 of Opus 5.5.
 
 > Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en het plan werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md; voer blok 5 uit (eisen, begrippen, migratie en processen naar de termen van het GIV-Gemeenten; rijen Informatiemodel naar informatiemodel.md; todo.md opschonen), en leg de pagina's voor aan de redacteur. Commit met prefix update:.

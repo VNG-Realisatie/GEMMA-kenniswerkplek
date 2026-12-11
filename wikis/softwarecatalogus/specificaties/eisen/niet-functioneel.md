@@ -185,7 +185,7 @@ Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de ond
 |---|---|
 | PvE 92 | "Voor het beheren van gegevens hebben alleen geautoriseerde gebruikers toegang tot de Softwarecatalogus Inloggen met 2 factor authenticatie • Een username, password (iets weten) • Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben) Ondersteuning voor role based access control. • Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie Mogelijke rollen zijn bijvoorbeeld: Aanbod- en gebruik-beheerder, Ciso, …" Rol en organisatie: geen. |
 | Omschrijving | Alleen geautoriseerde gebruikers beheren gegevens. Elk account logt in met meerfactorauthenticatie: een wachtwoord en, als standaard, een TOTP-code uit een app; een andere tweede factor is er als terugval. Elk publiek formulier is beschermd tegen spam en misbruik. De toegang volgt een rol én een organisatie, uitgewerkt in [Toegangsbeveiliging](toegangsbeveiliging.md). |
-| Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#account-accountkoppeling-en-contactpersoon)). |
+| Informatiemodel | Account, Accountkoppeling met Gebruikersrol ([informatiemodel](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Informatiemodel](../informatiemodel%20en%20begrippen/informatiemodel.md#toegangsbeveiliging)). |
 | Type | Niet-functioneel — beveiliging (authenticatie, autorisatie) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |

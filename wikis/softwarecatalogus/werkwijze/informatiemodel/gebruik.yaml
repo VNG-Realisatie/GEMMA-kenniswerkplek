@@ -3,12 +3,12 @@ begrippen:
   naam: Gebruik
   soort: entiteit
   archi: id-339668af997f442290e485a73a5c72f2
-  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het betreft software, een dienst of een koppeling (R6), met nul of meer versies van die software, en heeft een gebruiksstatus met datum. Een afnemer heeft één gebruik per applicatie, dienst of koppeling ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)).'
+  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het betreft een softwareproduct, een dienst of een koppeling (R6), met nul of meer versies van dat softwareproduct, en heeft een gebruiksstatus met datum. Een afnemer heeft één gebruik per applicatie, dienst of koppeling ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik (voorzieninggebruik); besluit van de redacteur, 2026-12-03 (nul of meer versies; één gebruik per afnemer)'
   andere_termen: 'PvE: gebruikte pakketten. AMEFF-export: *is afnemer van*, afgeleid uit het gebruik'
   giv:
     element: Voorzieninggebruik
-    afwijking: 'over software, een dienst of een koppeling met nul of meer versies in plaats van over één versie; zonder `beheerder` (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../../todo.md)) (besluit van de redacteur, 2026-12-03)'
+    afwijking: 'over een softwareproduct, een dienst of een koppeling met nul of meer versies in plaats van over één versie; zonder `beheerder` (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../../todo.md)) (besluit van de redacteur, 2026-12-03)'
   attributen:
   - id: gebruiksstatus
     naam: Gebruiksstatus
@@ -39,8 +39,8 @@ begrippen:
       ontbreekt: true
   - id: hostingoptie
     naam: Hostingoptie
-    definitie: Hoe de afnemer de software afneemt.
-    regel: Precies één bij een gebruik van software, uit de cloud dienstverleningsmodellen van die software; bij IaaS, PaaS of SaaS betreft het gebruik ook de hostingdienst (R6, zie Hosting).
+    definitie: Hoe de afnemer het softwareproduct afneemt.
+    regel: Precies één bij een gebruik van een softwareproduct, uit de cloud dienstverleningsmodellen van dat softwareproduct; bij IaaS, PaaS of SaaS betreft het gebruik ook de hostingdienst (R6, zie Hosting).
     type: waardenlijst
     waardenlijst: cloud-dienstverleningsmodel
     kardinaliteit: 0..1
@@ -126,7 +126,7 @@ begrippen:
   naam: Overeenkomst
   soort: entiteit
   archi: id-20b7f683a2bc4be29dd1e72d4be22cbf
-  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een gebruik, software of een dienst. Eén overeenkomst kan meer gebruiken van dezelfde afnemer betreffen. Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
+  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een gebruik, een softwareproduct of een dienst. Eén overeenkomst kan meer gebruiken van dezelfde afnemer betreffen. Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Overeenkomst (Contract); PvE 36 (geciteerd in [#17](../../bronduidingen/issues/17.md)); besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
   andere_termen: 'PvE 36: contractinformatie'
   giv:
@@ -203,7 +203,7 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Heeft gebruik
   archi: id-41e2def42a4f46648081cf974c31402b
-  definitie: De software die de afnemer gebruikt (R6).
+  definitie: Het softwareproduct dat de afnemer gebruikt (R6).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *van*'
   giv:
     element: Voorzieninggebruik heeft betrekking op Voorzieningversie
@@ -216,7 +216,7 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Heeft gebruik
   archi: id-9f749ee2fbd24f04be1534f5f98947c7
-  definitie: De dienst die de afnemer gebruikt, ook de hostingdienst waarop de gebruikte software draait (R6).
+  definitie: De dienst die de afnemer gebruikt, ook de hostingdienst waarop het gebruikte softwareproduct draait (R6).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *van*; [PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md)'
   giv:
     ontbreekt: true
@@ -241,13 +241,13 @@ begrippen:
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Heeft gebruik
-  definitie: De versies die de afnemer gebruikt, van de software die het gebruik betreft; nul of meer.
+  definitie: De versies die de afnemer gebruikt, van het softwareproduct dat het gebruik betreft; nul of meer.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03 (nul of meer versies)'
   giv:
     element: Voorzieninggebruik heeft betrekking op Voorzieningversie
     afwijking: nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03)
 - id: is-voor
-  naam: Is voor
+  naam: Wordt gebruikt voor
   soort: relatie
   van: gebruik
   naar: referentieconcept
@@ -260,7 +260,7 @@ begrippen:
   - id-e16f26d6e63e4be58bf313f7cecfb04e
   definitie: De referentieconcepten waarvoor de afnemer de applicatie gebruikt, minstens één per gebruik; naast *is geschikt voor*, de opgave van de aanbieder.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *gebruikt voor*; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"; besluit van de redacteur, 2026-12-02 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
-  andere_termen: 'Eerder in de wiki: *gebruikt voor*. Huidige export en AMEFF-export: *wordt gebruikt voor*'
+  andere_termen: 'Archi-model: *gebruikt voor*. Huidige export en AMEFF-export: *wordt gebruikt voor*'
   giv:
     element: Referentieconcept beschrijft Voorzieninggebruik
 - id: is-voor-deelnemer
@@ -326,7 +326,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Heeft overeenkomst
   archi: id-e05ba845ba7140abb6eae30a778f9593
-  definitie: De software waarover de overeenkomst gaat.
+  definitie: Het softwareproduct waarover de overeenkomst gaat.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *betreft*'
   giv:
     ontbreekt: true
@@ -344,11 +344,11 @@ begrippen:
   giv:
     element: Contract betreft Voorzieningaanbod
 - id: r6-gebruik-betreft
-  naam: Een gebruik betreft precies één software, dienst of koppeling
+  naam: Een gebruik betreft precies één softwareproduct, dienst of koppeling
   soort: regel
   nummer: R6
   bij: gebruik
-  definitie: Uitzondering, PvE 15 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); een gebruik van software met hostingoptie IaaS, PaaS of SaaS betreft ook de hostingdienst waarop zij draait.
+  definitie: Uitzondering, PvE 15 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); een gebruik van een softwareproduct met hostingoptie IaaS, PaaS of SaaS betreft ook de hostingdienst waarop het draait.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-02 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); besluit van de redacteur, 2026-12-03 (één gebruik per afnemer)'
 - id: r7-gebruik-voor-deelnemer
   naam: Een gebruik is alleen voor een deelnemer van de samenwerking die het registreert

@@ -1,5 +1,5 @@
 tekst:
-- 'Drie onderscheidingen zijn de sleutel (besluiten van de redacteur, 2026-12-01, 2026-12-02 en 2026-12-10): de **soort organisatie** (gemeente, leverancier, samenwerking, community, koepelorganisatie) bepaalt welke gegevens een organisatie mag inzien, de **deelname** (aanbieder, afnemer) welke functie zij in de catalogus vervult, de **gebruikersrol** welke rechten een gebruiker binnen de organisatie heeft. Toegangsrechten worden primair bepaald door de soort van de organisatie waaraan het account is gekoppeld; elke accountkoppeling geeft de inzage van die soort, en de inzage en de rechten volgen de actieve organisatie. Het PvE haalt deze onderscheidingen door elkaar: het noemt de persoon naar zijn gebruikersrol (aanbod-beheerder) en de organisatie naar haar soort (Leverancier). Zo is een *aanbod-beheerder* een persoon met een gebruikersrol bij een *aanbieder*, en is niet elke aanbieder een *leverancier*.'
+- 'Twee indelingen van een organisatie zijn de sleutel (besluiten van de redacteur, 2026-12-01, 2026-12-02 en 2026-12-10): de **soort organisatie** (gemeente, leverancier, samenwerking, community, koepelorganisatie) zegt wat een organisatie is, en bepaalt welke gegevens zij mag inzien ([Toegangsbeveiliging](#toegangsbeveiliging)); de **deelname** (aanbieder, afnemer) zegt welke functie zij in de catalogus vervult. Het PvE haalt soort, deelname en gebruikersrol door elkaar: het noemt de persoon naar zijn gebruikersrol (aanbod-beheerder) en de organisatie naar haar soort (Leverancier). Zo is een *aanbod-beheerder* een persoon met een gebruikersrol bij een *aanbieder*, en is niet elke aanbieder een *leverancier*.'
 begrippen:
 - id: organisatie
   naam: Organisatie
@@ -43,7 +43,7 @@ begrippen:
   - id: algemeen-e-mailadres
     naam: Algemeen e-mailadres
     groep: Contactgegevens
-    definitie: Algemeen contactadres; vervangt het aanspreekpunt niet. De contactgegevens van de organisatie zijn niet de contactpersoon van software, een dienst of een gebruik.
+    definitie: Algemeen contactadres; vervangt het aanspreekpunt niet. De contactgegevens van de organisatie zijn niet de contactpersoon van een softwareproduct, een dienst of een gebruik.
     type: e-mailadres
     kardinaliteit: '1'
     bron: '[document Registratie van organisaties](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)'
@@ -153,7 +153,7 @@ begrippen:
   keuze: soort organisatie
   indeling: disjunct
   volledig: true
-  definitie: 'Groep organisaties en betrokkenen die gezamenlijk werkt aan de ontwikkeling, het beheer of de beschikbaarstelling van software, ook als die alleen uit gemeenten bestaat; hoeft geen rechtspersoon te zijn. Toets tegen samenwerking: wat vertegenwoordigt de registratie?'
+  definitie: 'Groep organisaties en betrokkenen die gezamenlijk werkt aan de ontwikkeling, het beheer of de beschikbaarstelling van software, ook als die alleen uit gemeenten bestaat; hoeft geen rechtspersoon te zijn. Leden zijn gemeenten, leveranciers en samenwerkingen, elk nul of meer (*is lid van*). Toets tegen samenwerking: wat vertegenwoordigt de registratie?'
   bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Organisatie'
   andere_termen: 'PvE 71: open source community. [#139](../../bronduidingen/issues/139.md) r11: beperkt tot gemeenten (vervangen door het document)'
   giv:
@@ -264,17 +264,43 @@ begrippen:
   andere_termen: 'AMEFF-export: *heeft deelnemers*. Document (vervangen): deelnemende gemeenten als aanvullende vraag'
   giv:
     element: is onderdeel van
-- id: is-lid-van
+- id: gemeente-is-lid-van
   naam: Is lid van
   soort: relatie
-  van: organisatie
+  van: gemeente
   naar: community
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Heeft lid
   archi: id-ff31ada3e59e4aa792bff88f776ab18f
-  definitie: Een organisatie werkt in een community mee aan software; een community heeft leden.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-03 (lid en leden bij een community)'
+  definitie: Een gemeente werkt in een community mee aan software; een community heeft nul of meer gemeenten als lid.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluiten van de redacteur, 2026-12-03 (lid en leden bij een community) en 2026-12-11 (leden: gemeenten, leveranciers en samenwerkingen)'
+  andere_termen: 'AMEFF-export: *is lid van*'
+  giv:
+    element: is onderdeel van
+- id: leverancier-is-lid-van
+  naam: Is lid van
+  soort: relatie
+  van: leverancier
+  naar: community
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Heeft lid
+  definitie: Een leverancier werkt in een community mee aan software; een community heeft nul of meer leveranciers als lid.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluiten van de redacteur, 2026-12-03 (lid en leden bij een community) en 2026-12-11 (leden: gemeenten, leveranciers en samenwerkingen)'
+  andere_termen: 'AMEFF-export: *is lid van*'
+  giv:
+    element: is onderdeel van
+- id: samenwerking-is-lid-van
+  naam: Is lid van
+  soort: relatie
+  van: samenwerking
+  naar: community
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Heeft lid
+  definitie: Een samenwerking werkt in een community mee aan software; een community heeft nul of meer samenwerkingen als lid.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluiten van de redacteur, 2026-12-03 (lid en leden bij een community) en 2026-12-11 (leden: gemeenten, leveranciers en samenwerkingen)'
   andere_termen: 'AMEFF-export: *is lid van*'
   giv:
     element: is onderdeel van
@@ -287,7 +313,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is van
   archi: id-9d983ef4a5004e02a68c60fa9cc63de5
-  definitie: De aanbieder die de software aanbiedt; staat los van wie haar registreerde.
+  definitie: De aanbieder die het softwareproduct aanbiedt; staat los van wie haar registreerde.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *is eigenaar van*; [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)'
   giv:
     element: Leveranciersorganisatie heeft Voorzieningaanbod

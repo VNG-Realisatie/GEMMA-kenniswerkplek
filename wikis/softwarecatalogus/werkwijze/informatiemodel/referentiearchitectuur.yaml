@@ -42,7 +42,7 @@ begrippen:
   naam: Referentieconcept
   soort: entiteit
   archi: id-9ef04e6a8c384c5e944032d4fab51817
-  definitie: 'Element uit een referentiearchitectuur dat de catalogus inleest, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Van een referentieconcept kan software geschikt zijn of een gebruik zijn (*is voor*), het kan een standaard zijn, of een voorziening buiten de gemeente; welke relaties het heeft, hangt af van zijn soort. De catalogus is voorbereid op meer soorten dan de referentiecomponent ([Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten)).'
+  definitie: 'Element uit een referentiearchitectuur dat de catalogus inleest, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Voor een referentieconcept kan een softwareproduct geschikt zijn of een gebruik worden gebruikt (*wordt gebruikt voor*), het kan een standaard zijn, of een voorziening buiten de gemeente; welke relaties het heeft, hangt af van zijn soort. De catalogus is voorbereid op meer soorten dan de referentiecomponent ([Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten)).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept; [document](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); besluit van de redacteur, 2026-12-10 (verbreed tot alles wat de catalogus inleest)'
   andere_termen: 'PvE 74: GEMMA architectuurconcepten'
   giv:
@@ -159,7 +159,7 @@ begrippen:
   archi: id-87a1095a49534dca88494de5c825ea98
   archimate_type: Constraint
   gemma_type: Standaard
-  definitie: Standaard uit de GEMMA, met versies die elk een eigen status hebben. Software ondersteunt een standaardversie (Compliancy); verplicht of aanbevolen is een eigenschap van de relatie *vraagt* van een referentiecomponent.
+  definitie: Standaard uit de GEMMA, met versies die elk een eigen status hebben. Een softwareproduct ondersteunt een standaardversie (Compliancy); verplicht of aanbevolen is een eigenschap van de relatie *vraagt* van een referentiecomponent.
   bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Standaard'
   andere_termen: 'PvE 1, 4: standaarden'
   giv:
@@ -174,7 +174,7 @@ begrippen:
   archi: id-4c9adc668f714a8ebb10567f66ffa5ef
   archimate_type: Constraint
   gemma_type: Standaardversie
-  definitie: Versie van een standaard, met een eigen status; software ondersteunt een standaardversie (Compliancy), en een koppeling *implementeert* er een.
+  definitie: Versie van een standaard, met een eigen status; een softwareproduct ondersteunt een standaardversie (Compliancy), en een koppeling *implementeert* er een.
   bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Standaardversie'
   giv:
     element: Standaardversie
