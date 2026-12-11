@@ -579,7 +579,7 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-raadpleger kan een diagram zien van informatiestromen tussen applicaties, inclusief gegevenskenmerken ([PvE 45](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een informatiestroom is een koppeling ([40](#40-koppelingen-registreren)) met haar richting; de gegevenskenmerken zijn de uitgewisselde bedrijfsobjecten en het protocol *(afgeleid: [#51](../../bronduidingen/issues/51.md), Inzichten)*.
+- Een gegevensuitwisseling is een koppeling ([40](#40-koppelingen-registreren)) met haar richting; de gegevenskenmerken zijn de uitgewisselde bedrijfsobjecten en het protocol *(afgeleid: [#51](../../bronduidingen/issues/51.md), Inzichten)*.
 - Het diagram is er voor het eigen applicatieoverzicht, en voor dat van een andere gemeente of samenwerking als de gebruiker dat mag zien ([33](#33-gluren-bij-de-buren)) *(afgeleid: het diagram toont gegevens die hij daar al ziet)*.
 
 - Een koppeling via een intermediair, zoals een servicebus, tekent het diagram als één stroom tussen de twee applicaties, met de intermediair als label.

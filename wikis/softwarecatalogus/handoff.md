@@ -19,8 +19,7 @@ Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is
 3. Open vanuit blok 4: Overeenkomst *betreft* Softwareproduct en Dienst naast Gebruik (nodig?); één aanbieder per overeenkomst; contactpersoon `0..*`; Dienst *maakt gebruik van* Dienst niet overgenomen.
 4. Afbeelding op het GIV zonder definitie in het GIV: Systeemsoftware → voorzieningstype `infrastructuur`, Verbindingsrol → `Grondslaglijst` (verplicht, aanbevolen, geen). Alternatief: *ontbreekt in het GIV*.
 5. Blok 5, keuzes van de AI die de redacteur kan terugdraaien:
-   - *Informatiestroom* blijft in Begrippen, als begrip van de views (het model kent het niet).
-   - [Bronnen](docs/bronnen.md) en de Voorrang-plaat noemen het Archi-model nog *leidend*; niet aangepast zonder besluit.
+   - Besluit van de redacteur, 2026-12-11: *Informatiestroom* vervalt (de term is *gegevensuitwisseling*); het Archi-model is historisch en deze wiki is leidend. Verwerkt in [Bronnen](docs/bronnen.md), de [Voorrang-plaat](specificaties/processen/voorrang.svg), de werkregels en de skill `softwarecatalogus-bron-toevoegen`; de bronduidingen van issues en documenten noemen het Archi-model nog *leidend*, als weergave van hun tijd.
    - De eerdere punten ter beoordeling zijn als akkoord aangenomen.
    - Alleen Organisatie en Toegangsbeveiliging kregen een Wijzigingen-rij; de andere eisenpagina's alleen een nieuwe term, zonder rij.
    - De compliancy-rij `compliancy_indicated` n in de migratie geeft nu "geen Compliancy".

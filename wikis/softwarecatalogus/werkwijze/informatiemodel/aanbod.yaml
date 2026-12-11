@@ -700,7 +700,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Wordt uitgewisseld door
   archi: id-46ecac8334c44488b80e935f5e8b08c3
-  definitie: De bedrijfsobjecten die een koppeling uitwisselt; met de richting en het protocol de gegevenskenmerken van een informatiestroom ([Gebruik 45](../eisen/gebruik.md#45-koppelingendiagram)).
+  definitie: De bedrijfsobjecten die een koppeling uitwisselt; met de richting en het protocol de gegevenskenmerken van een gegevensuitwisseling ([Gebruik 45](../eisen/gebruik.md#45-koppelingendiagram)).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gegevensuitwisseling van*; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-03'
   andere_termen: 'Archi-model: *gegevensuitwisseling van*'
   giv:

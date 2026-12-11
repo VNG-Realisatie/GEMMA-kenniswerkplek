@@ -11,12 +11,12 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 | Bron | Versie | Status | Levert | Functiegebieden |
 |---|---|---|---|---|
 | [PvE (Bijlage 1.2)](../bronduidingen/documenten/pve-bijlage-1-2.md) | 2026-11-26 | baseline | 108 eisen (1–107 en 12a) als user story van een rol | alle |
-| [PvE (Bijlage 1.1)](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) | 2024-10-18 | baseline | De tekst bij het PvE; werkt de data-migratie uit (PvE 30); de mapping gebruikt de termen van het GIV en gaat niet boven het Archi-model | Data-migratie |
+| [PvE (Bijlage 1.1)](../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) | 2024-10-18 | baseline | De tekst bij het PvE; werkt de data-migratie uit (PvE 30); de mapping gebruikt de termen van het GIV en gaat niet boven het [GIV-Gemeenten](../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md) | Data-migratie |
 | [SQL-scripts van de datamigratie](../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) | 2026-12-03 | historisch | De huidige gegevens en waarden en hun omzetting (uit een privérepository, zonder gegevens) | Data-migratie |
 | [Registratie van organisaties](../bronduidingen/documenten/registratie-van-organisaties-0.1.md) | 0.1 | vervangen | Aanmelden, beoordelen en beheren van organisaties; vervangen door de specificatie [Organisatie](../specificaties/eisen/organisatie.md) | Organisatie |
 | [Gebruikers en autorisatie](../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) | 2026-11-26 | vervangen | PvE 78–84: accounts, rollen, inzage, logging; autorisatiematrix (§12); vervangen door de specificatie [Toegangsbeveiliging](../specificaties/eisen/toegangsbeveiliging.md), met de matrix bij 79 | Toegangsbeveiliging; de matrix ook elders |
 | [Acceptatiecriteria referentiearchitectuur](../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) | 2024-12-17 | vastgesteld | Acceptatiecriteria per eis, de acceptatiebasis met de leverancier van de vorige realisatie | Referentiearchitectuur |
-| [Archi-model Softwarecatalogus](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) | 2026-12-03 (tweede stand) | leidend (concept) | Informatiemodel met de gemeentelijke blik: begrippen, objecten, gegevens, waardenlijsten, applicatieservices, interfaces | alle |
+| [Archi-model Softwarecatalogus](../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) | 2026-12-03 (tweede stand) | historisch | Het informatiemodel met de gemeentelijke blik van vóór het [GIV-Gemeenten](../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md), dat het vervangt: begrippen, objecten, gegevens, waardenlijsten, applicatieservices, interfaces | alle |
 | [GIV (CIM SWC 0.99)](../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) | 2022-10-11 | baseline | Informatiemodel voor alle sectoren: wat de catalogus minstens moet kennen | alle |
 | [GEMMA-model](../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) | 2026-10-02 | referentie | Referentiecomponenten, standaarden, standaardversies | Aanbod, Gebruik, Referentiearchitectuur, API, Niet-functioneel |
 | GitHub-issues ([overzicht](issues.md)) | 2026-12-03 (tweede stand): 130 issues (waarvan 2 contextissues), 7 PR's | historisch | Gezichtspunten, ideeën en eerdere besluiten | alle |
@@ -32,16 +32,17 @@ Wat de statussen betekenen:
 - **concept**: voortschrijdend inzicht bovenop het PvE, volledig overgenomen, kan nog wijzigen.
 - **vastgesteld**: als concept, maar wijzigt niet meer.
 - **vervangen**: een specificatie heeft de plaats van het document ingenomen; het wordt niet meer bijgewerkt. Een criterium dat het citeert, houdt het als herkomst; waar het afwijkt, geldt de specificatie (besluit van de redacteur, 2026-12-03, bij Registratie van organisaties en Gebruikers en autorisatie).
-- **leidend**: gaat voor bij begrippen, objecten, gegevens en waardenlijsten. Het Archi-model is conceptueel: het moet kloppen en compleet zijn in entiteiten, relaties en hun namen, en toont een deel van de gegevens; de gegevens, waarden en kardinaliteiten die de specificaties vragen, staan in [Informatiemodel](../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md) (besluit van de redacteur, 2026-12-02).
 - **referentie**: vastgesteld kader voor referentiecomponenten, standaarden en versies, en voor UX- en toegankelijkheidsrichtlijnen (besluit van de redacteur, 2026-12-10).
 - **bevinding**: de uitkomst van een acceptatietest van de nieuwe bouw. Signaleert waar een specificatie ontbreekt of niet klopt, maar bepaalt zelf niets; een besluit van de redacteur zet een bevinding om in een criterium (besluit van de redacteur, 2026-12-10).
-- **historisch**: vult aan waar documenten en modellen zwijgen; nooit boven een document.
+- **historisch**: wordt niet meer bijgehouden; vult aan waar documenten en specificaties zwijgen, nooit boven een document. Het Archi-model is historisch sinds 2026-12-11.
 
 Niet gebruikt: de overige inhoud van de GitHub-repository (docs, website) is grotendeels achterhaald; alleen bestanden die de redacteur aanwijst, worden opgehaald. Andere gedeelde bronnen dan het GIV en het GEMMA-model alleen op aanwijzing van de redacteur.
 
 ## Voorrang
 
 ![Voorrang van bronnen](../specificaties/processen/voorrang.svg)
+
+De specificaties van deze wiki zijn leidend voor begrippen, objecten, gegevens en waardenlijsten, met het [GIV-Gemeenten](../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md) als het informatiemodel (besluit van de redacteur, 2026-12-11; het Archi-model was dat sinds 2026-12-02 en is historisch geworden).
 
 Hoe de voorrang doorwerkt in een specificatie (conflicten, todo's, bewuste afwijking van het GIV, status): [werkregels voor specificaties](../werkwijze/regels/specificaties.md#voorrang).
 
