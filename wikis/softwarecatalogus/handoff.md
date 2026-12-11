@@ -25,9 +25,16 @@ Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is
    - De compliancy-rij `compliancy_indicated` n in de migratie geeft nu "geen Compliancy".
 6. De pagina's om te lezen: [Begrippen](specificaties/informatiemodel%20en%20begrippen/begrippen.md), [Organisatie](specificaties/eisen/organisatie.md), [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md), [Aanbod](specificaties/eisen/aanbod.md), [Gebruik](specificaties/eisen/gebruik.md), [Referentiearchitectuur](specificaties/eisen/referentiearchitectuur.md), [API](specificaties/eisen/api.md), [Data-migratie](specificaties/data-migratie/data-migratie.md) en het [proces Toegangsbeveiliging](specificaties/processen/toegangsbeveiliging-proces.svg).
 
+## Blok 6 (2026-12-11): export naar Archi
+
+- `tools/archi_export.py` zet het GIV-Gemeenten om naar de invoer van de skill `archimate-export` en roept haar aan; regel in `werkwijze/regels/specificaties.md`, test in `tools/tests/test_sc_archi_export.py`.
+- Besluiten van de redacteur: objecten en relaties (geen attributen), prefix `giv-gemeenten`, naam en documentatie van gekoppelde objecten komen uit het GIV-Gemeenten, per domein een Grouping en geen views (die maakt de redacteur in Archi op basis van de groupings).
+- Proefrun tegen het Archi-model van 2026-12-03b: 24 nieuwe en 37 gekoppelde elementen, 90 nieuwe en 41 gekoppelde relaties; het rapport noemt de 37 gekoppelde objecten waarvan naam of documentatie verandert. Een relatie wordt alleen gekoppeld als het Archi-model er een met dezelfde uiteinden heeft; de andere oude Archi-relaties blijven ongemoeid.
+
 ## Volgende klus op `GIV-gemeenten`
 
-Blok 6: export naar Archi met skill `archimate-export`, per domein een grouping en view zoals de platen (zie het plan). Daarna de branch na akkoord van de redacteur in `development` mergen.
+1. De redacteur exporteert tegen een actuele kopie van het Archi-model: `uv run python wikis/softwarecatalogus/tools/archi_export.py <kopie.archimate> -o export.archimate`, leest het rapport, importeert in Archi op een kopie (skill `archimate-export`, sectie Export and import), draait `archimate_sync.ajs` en maakt de views op de groupings.
+2. Daarna de branch na akkoord van de redacteur in `development` mergen.
 
 ## Volgende klus op `development` (ongewijzigd)
 
@@ -38,6 +45,6 @@ Blok 6: export naar Archi met skill `archimate-export`, per domein een grouping 
 
 ## Advies en startprompt
 
-Eerst het oordeel van de redacteur over blok 5. Blok 6 in een nieuwe Sessie, denkniveau middel: Sonnet 5.5 of Opus 5.5.
+Wacht op het oordeel van de redacteur over blok 5 en op de import in Archi. Verwerken van wat daaruit komt: nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
 
-> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en het plan werkwijze/plannen/2026-12-10-giv-gemeenten-conceptueel.md; voer blok 6 uit (export van het GIV-Gemeenten naar Archi met skill archimate-export, per domein een grouping en view zoals de platen), verwerk eerst de wijzigingen die de redacteur in blok 5 vraagt. Commit met prefix tools: of update:.
+> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; blok 6 (tools/archi_export.py) is klaar; verwerk de opmerkingen van de redacteur over blok 5 en over de import in Archi. Commit met prefix update: of tools:.
