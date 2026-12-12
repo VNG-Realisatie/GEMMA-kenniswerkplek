@@ -366,7 +366,7 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Zichtbaarheid na een voorgesteld gebruik van een koppeling.** Bevestigt een afnemer het gebruik van een koppeling dat een aanbieder voorstelde, dan weet die aanbieder dat zij ook de applicatie aan de andere kant of de intermediair gebruikt (PvE 84). *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 9 Overzicht van door derden geregistreerde applicaties en aanbieders
 
