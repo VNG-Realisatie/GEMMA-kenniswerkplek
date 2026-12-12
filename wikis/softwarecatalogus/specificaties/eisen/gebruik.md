@@ -280,7 +280,7 @@ Geen.
 **Open vragen**
 
 - **Eis of wens.** Een besluitnemer gaf [#17](../../bronduidingen/issues/17.md) het label `Buiten scope oplevering`, en de opdrachtnemer stelde voor er een wens van te maken. Blijft PvE 36 een eis, en komt de overeenkomst al in de eerste oplevering of later? *Vraag aan de product owner* ([todo](../../todo.md)).
-- **Delen van overeenkomsten en documenten.** Mag de afnemer zelf kiezen of zij een overeenkomst of document deelt met andere afnemers, en ziet de VNG-raadpleger ([32](#32-zoeken-en-filteren-in-al-het-gebruik)) ook wat niet gedeeld is? Geldt ook voor documenten ([37](#37-alle-informatie-over-de-eigen-applicaties)). *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Delen van overeenkomsten en documenten.** Wie bepaalt of een overeenkomst of document gedeeld wordt ([37](#37-alle-informatie-over-de-eigen-applicaties))? Suggestie: de functioneel beheerder stelt per documenttype en overeenkomsttype in of het standaard gedeeld wordt, of dat de gebruik-beheerder het kiest. *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 37 Alle informatie over de eigen applicaties
 
@@ -326,7 +326,7 @@ Geen.
 
 **Open vragen**
 
-- **Delen van documenten.** Of de afnemer zelf kiest wat zij deelt, en of de VNG-raadpleger interne documenten ziet: zie [36](#36-contractinformatie). *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Delen van documenten.** Wie bepaalt of een document gedeeld wordt: zie [36](#36-contractinformatie). *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 38 Voorgestelde gebruiken bevestigen
 

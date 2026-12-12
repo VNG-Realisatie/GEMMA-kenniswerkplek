@@ -33,7 +33,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 1. Gebruik 36 en 40 kregen geen Wijzigingen-rij: Gebruik is nog niet vrijgegeven en heeft geen sectie *Wijzigingen*. Voorstel: zo laten.
 
-Verwerkt (2026-12-12): R8 (voornaam en achternaam verplicht voor aanspreekpunt en contactpersoon) akkoord. Het delen van overeenkomsten en documenten (zelf kiezen, en wie ziet wat niet gedeeld is) ligt bij de product owner ([todo](todo.md)); het model houdt tot dan *Gedeeld* bij beide. De leeslijst in `todo.md` hoeft niet vóór de merge.
+Verwerkt (2026-12-12): R8 (voornaam en achternaam verplicht voor aanspreekpunt en contactpersoon) akkoord. Het delen van overeenkomsten en documenten ligt bij de product owner, met als suggestie een instelling per documenttype en overeenkomsttype door de functioneel beheerder ([todo](todo.md)); het model houdt tot dan *Gedeeld* bij beide. De leeslijst in `todo.md` hoeft niet vóór de merge.
 
 ## Volgende klus op `GIV-gemeenten`
 
