@@ -51,28 +51,6 @@ begrippen:
     archi: id-93f541d4e79e41c387e3b632beea8f5b
     giv:
       ontbreekt: true
-  - id: hostinglocatie
-    naam: Hostinglocatie
-    definitie: Waar de applicatie wordt gehost.
-    type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
-    kardinaliteit: 0..*
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    archi: id-2c50cde9641a4f828b8d3769fbf86b1c
-    regel: Minstens één bij cloud dienstverleningsmodel IaaS, PaaS of SaaS ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)).
-    giv:
-      ontbreekt: true
-  - id: jurisdictie
-    naam: Jurisdictie
-    definitie: Onder welk recht de applicatie wordt gehost.
-    type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
-    kardinaliteit: 0..*
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    archi: id-99219d94c7cc4495aba58d85013173bc
-    regel: Minstens één bij cloud dienstverleningsmodel IaaS, PaaS of SaaS ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)).
-    giv:
-      ontbreekt: true
   - id: licentievorm
     naam: Vorm
     groep: Licentie
@@ -267,6 +245,28 @@ begrippen:
     bron: '[Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
     giv:
       ontbreekt: true
+  - id: hostinglocatie
+    naam: Hostinglocatie
+    groep: Hosting
+    definitie: Waar de hostingdienst kan hosten; de aanbieder van een softwareproduct dat op de dienst *draait*, kiest hieruit.
+    regel: Minstens één bij diensttype hosting; anders geen.
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 0..*
+    bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
+  - id: jurisdictie
+    naam: Jurisdictie
+    groep: Hosting
+    definitie: Onder welk recht de hostingdienst kan hosten; de aanbieder van een softwareproduct dat op de dienst *draait*, kiest hieruit.
+    regel: Minstens één bij diensttype hosting; anders geen.
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 0..*
+    bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
     definitie: Wie de registratie van de dienst nu beheert.
@@ -459,11 +459,37 @@ begrippen:
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Is hosting voor
-  definitie: 'De hostingdiensten waarop de aanbieder het softwareproduct levert; de aanbieder van het softwareproduct legt dit vast, niet de cloudprovider (R12).'
+  relatieklasse: Hosting van softwareproduct
+  definitie: 'De hostingdiensten waarop de aanbieder het softwareproduct levert, per hostingdienst met de hostinglocaties en jurisdicties waarmee hij het aanbiedt; de aanbieder van het softwareproduct legt dit vast, niet de cloudprovider (R12).'
   bron: '[PvE 14](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12 (vervangt *is aangeboden voor* bij hosting)'
   andere_termen: 'Tot 2026-12-12: hostingdienst *is aangeboden voor* Softwareproduct'
   giv:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
+  attributen:
+  - id: hostinglocatie
+    naam: Hostinglocatie
+    definitie: Waar het softwareproduct bij deze hostingdienst wordt gehost.
+    regel: Uit de hostinglocaties van de hostingdienst.
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 1..*
+    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit); besluit van de redacteur, 2026-12-12 (bij *draait op*, uit de hostingdienst)'
+    archi: id-2c50cde9641a4f828b8d3769fbf86b1c
+    andere_termen: 'Tot 2026-12-12: Hostinglocatie van Softwareproduct'
+    giv:
+      ontbreekt: true
+  - id: jurisdictie
+    naam: Jurisdictie
+    definitie: Onder welk recht het softwareproduct bij deze hostingdienst wordt gehost.
+    regel: Uit de jurisdicties van de hostingdienst.
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 1..*
+    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit); besluit van de redacteur, 2026-12-12 (bij *draait op*, uit de hostingdienst)'
+    archi: id-99219d94c7cc4495aba58d85013173bc
+    andere_termen: 'Tot 2026-12-12: Jurisdictie van Softwareproduct'
+    giv:
+      ontbreekt: true
 - id: dienst-maakt-gebruik-van
   naam: Maakt gebruik van
   soort: relatie
@@ -672,7 +698,7 @@ begrippen:
   soort: regel
   nummer: R12
   bij: software
-  definitie: '*Draait op* wijst naar een dienst met diensttype hosting; minstens één bij cloud dienstverleningsmodel PaaS of SaaS, waarbij de aanbieder het softwareproduct levert. Bij IaaS en On-premises (self managed) installeert de afnemer het zelf; dan legt het gebruik de hostingdienst vast, als die er is (R13).'
+  definitie: '*Draait op* wijst naar een dienst met diensttype hosting; minstens één bij cloud dienstverleningsmodel SaaS, met de hostinglocaties en jurisdicties waarmee de aanbieder het softwareproduct aanbiedt, waarbij de aanbieder de applicatie als dienst levert. Bij IaaS, PaaS en On-premises (self managed) installeert de afnemer het softwareproduct zelf en beheert zij het deel boven de infrastructuur of het platform, of alles; dan legt het gebruik de hostingdienst vast, als die er is (R13).'
   bron: besluit van de redacteur, 2026-12-12 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
 - id: aanbodstatus
   naam: Aanbodstatus

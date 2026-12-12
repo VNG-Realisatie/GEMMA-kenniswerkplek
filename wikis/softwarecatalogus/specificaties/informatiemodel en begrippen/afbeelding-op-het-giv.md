@@ -58,6 +58,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Dienst maakt gebruik van Dienst | `Voorzieningaanbod omvat Voorzieningaanbod` |
 | Dienst: Dienstnaam | `naam` |
 | Dienst: Diensttype | `leveranciersorganisatierol` |
+| Dienst: Hosting: Hostinglocatie | *ontbreekt in het GIV* |
+| Dienst: Hosting: Jurisdictie | *ontbreekt in het GIV* |
 | Dienst: Omschrijving | `omschrijving` |
 | Dienst: Prijsmodel | *ontbreekt in het GIV* |
 | Dienst: Registratiebeheerder | *ontbreekt in het GIV* |
@@ -78,6 +80,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Document: Toelichting | *ontbreekt in het GIV* |
 | Documenttype | *ontbreekt in het GIV* |
 | Doelgroep | *ontbreekt in het GIV* |
+| Draait op: Hostinglocatie | *ontbreekt in het GIV* |
+| Draait op: Jurisdictie | *ontbreekt in het GIV* |
 | Gebruik | `Voorzieninggebruik` — *bewuste afwijking:* over een softwareproduct, een dienst of een koppeling met nul of meer versies in plaats van over één versie; zonder `beheerder` (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../../todo.md)) (besluit van de redacteur, 2026-12-03) |
 | Gebruik betreft Dienst | *ontbreekt in het GIV* |
 | Gebruik betreft Koppeling | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
@@ -200,8 +204,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Softwareproduct is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Softwareproduct omvat Softwareproduct | `Voorzieningversie omvat Voorzieningversie` |
 | Softwareproduct: Cloud dienstverleningsmodel | *ontbreekt in het GIV* |
-| Softwareproduct: Hostinglocatie | *ontbreekt in het GIV* |
-| Softwareproduct: Jurisdictie | *ontbreekt in het GIV* |
 | Softwareproduct: Licentie: Naam | *ontbreekt in het GIV* |
 | Softwareproduct: Licentie: Verwijzing | *ontbreekt in het GIV* |
 | Softwareproduct: Licentie: Vorm | *ontbreekt in het GIV* |
