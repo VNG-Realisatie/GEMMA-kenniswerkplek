@@ -659,7 +659,7 @@ Geen.
 |---|---|
 | PvE 17 | "Als gebruik-beheerder wil ik kunnen registreren welke diensten ik afneem voor de pakketten in mijn pakketoverzicht, zodat ik overzicht heb en kennis over dienstverlening kan delen met andere afnemers." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder registreert welke diensten zijn organisatie afneemt voor de applicaties in haar applicatieoverzicht, zodat zij overzicht heeft en andere afnemers kunnen zien welke dienstverleners zij gebruikt. |
-| Informatiemodel | Gebruik *betreft* een Dienst en *is afgenomen voor* het Gebruik van een Softwareproduct; regel R14 ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
+| Informatiemodel | Gebruik *betreft* een Dienst en *is afgenomen voor* het Gebruik van een Softwareproduct of Koppeling; regel R14 ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -670,9 +670,9 @@ Geen.
 
 - Een gebruik-beheerder kan registreren welke diensten hij afneemt voor de applicaties in zijn applicatieoverzicht ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Andere afnemers zien welke diensten hij afneemt ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md): "kennis over dienstverlening kan delen met andere afnemers").
-- Een afgenomen dienst is een eigen gebruik van die dienst, met een eigen gebruiksstatus en overeenkomst, dat *is afgenomen voor* het gebruik van een applicatie van dezelfde afnemer ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
-- De gebruik-beheerder legt dat vast vanuit beide kanten: bij het gebruik van de dienst kiest hij de gebruiken uit het eigen applicatieoverzicht waarvoor hij haar afneemt, en bij het gebruik van een applicatie kiest hij de afgenomen diensten, of registreert hij een nieuw gebruik van een dienst; beide tonen de relatie (besluit van de redacteur, 2026-12-12).
-- *Is afgenomen voor* is optioneel bij een [adviesdienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#adviesdienst): die kan een afnemer afnemen zonder applicatie, zoals advies bij de keuze van software (besluit van de redacteur, 2026-12-12). Bij een andere dienst kiest de gebruik-beheerder minstens één gebruik van een applicatie of systeemsoftware waarvoor hij haar afneemt ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
+- Een afgenomen dienst is een eigen gebruik van die dienst, met een eigen gebruiksstatus en overeenkomst, dat *is afgenomen voor* het gebruik van een applicatie of koppeling van dezelfde afnemer ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
+- De gebruik-beheerder legt dat vast vanuit beide kanten: bij het gebruik van de dienst kiest hij de gebruiken van applicaties en koppelingen uit het eigen applicatieoverzicht waarvoor hij haar afneemt, en bij het gebruik van een applicatie of koppeling kiest hij de afgenomen diensten, of registreert hij een nieuw gebruik van een dienst; beide tonen de relatie (besluit van de redacteur, 2026-12-12).
+- *Is afgenomen voor* is optioneel bij een [adviesdienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#adviesdienst): die kan een afnemer afnemen zonder applicatie, zoals advies bij de keuze van software (besluit van de redacteur, 2026-12-12). Bij een andere dienst kiest de gebruik-beheerder minstens één gebruik van een applicatie, systeemsoftware of koppeling waarvoor hij haar afneemt ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
 - Een hostingdienst is geen afgenomen dienst: zie [15](#15-waar-een-gebruikte-applicatie-draait).
 
 **Conflicten**

@@ -127,7 +127,7 @@ wijzigingen:
     wijziging: R12 en R13 worden afgedwongen, en een SaaS-softwareproduct of -gebruik zonder hostingdienst geldt als onvolledig, zodra de wensen Aanbod 14 en 15 zijn opgeleverd; tot dan is het niet onvolledig, ook niet na de migratie.
     reden: 'Aanbod 14 en 15 zijn wensen en de huidige catalogus kent geen hostingdiensten: zonder de wens kon niemand het aanvullen. Besluit van de redacteur, 2026-12-12.'
   - datum: '2026-12-12'
-    wijziging: Nieuwe specialisatie [Adviesdienst](#adviesdienst) van Dienst, die los van een softwareproduct of koppeling kan staan (R4); consultancy/advies is geen diensttype meer. Een gebruik van een andere dienst *is afgenomen voor* minstens één gebruik van een softwareproduct (R14).
+    wijziging: Nieuwe specialisatie [Adviesdienst](#adviesdienst) van Dienst, die los van een softwareproduct of koppeling kan staan (R4); consultancy/advies is geen diensttype meer. Een gebruik van een andere dienst *is afgenomen voor* minstens één gebruik van een softwareproduct of koppeling (R14).
     reden: 'Een adviesdienst, zoals advies bij de keuze van software, hoort niet altijd bij een softwareproduct, voor de aanbieder noch voor de afnemer. Besluit van de redacteur, 2026-12-12; of adviesdiensten gewenst zijn, ligt bij de product owner.'
 eis:
   kop: Eis uit het PvE

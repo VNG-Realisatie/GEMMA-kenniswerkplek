@@ -144,7 +144,7 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Heeft gebruik
   archi: id-9f749ee2fbd24f04be1534f5f98947c7
-  definitie: De dienst die de afnemer afneemt (R6); neemt zij haar af voor een applicatie, dan *is* het gebruik *afgenomen voor* het gebruik van die applicatie (R14).
+  definitie: De dienst die de afnemer afneemt (R6); neemt zij haar af voor een applicatie of koppeling, dan *is* het gebruik *afgenomen voor* het gebruik daarvan (R14).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *van*; [PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-12 (niet de hostingdienst)'
   giv:
     ontbreekt: true
@@ -248,7 +248,7 @@ begrippen:
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Heeft afgenomen dienst
-  definitie: Het gebruik van een applicatie waarvoor de afnemer een dienst afneemt; de afname zelf is het gebruik van de dienst, met zijn eigen status en overeenkomst (R14).
+  definitie: Het gebruik van een softwareproduct of koppeling waarvoor de afnemer een dienst afneemt; de afname zelf is het gebruik van de dienst, met zijn eigen status en overeenkomst (R14).
   bron: '[PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren); besluit van de redacteur, 2026-12-12'
   giv:
     ontbreekt: true
@@ -283,7 +283,7 @@ begrippen:
   soort: regel
   nummer: R6
   bij: gebruik
-  definitie: Zonder uitzondering. Waar een gebruik van een softwareproduct draait, zegt *draait op* (R13); een dienst die de afnemer voor een applicatie afneemt, is een eigen gebruik (R14).
+  definitie: Zonder uitzondering. Waar een gebruik van een softwareproduct draait, zegt *draait op* (R13); een dienst die de afnemer voor een applicatie of koppeling afneemt, is een eigen gebruik (R14).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03 (één gebruik per afnemer); besluit van de redacteur, 2026-12-12 (geen uitzondering voor de hostingdienst)'
 - id: r7-gebruik-voor-deelnemer
   naam: Een gebruik is alleen voor een deelnemer van de samenwerking die het registreert
@@ -307,12 +307,12 @@ begrippen:
   definitie: '*Draait op* alleen bij een gebruik van een softwareproduct; de afnemer kiest de hostingdienst, de hostinglocaties en de jurisdicties zoals een aanbieder dat doet bij het softwareproduct. Bij hostingoptie SaaS levert de aanbieder de applicatie als dienst: het gebruik draait op een van de hostingdiensten waarop het softwareproduct *draait* (R12), en is dat er één, dan op die, met de locaties en jurisdicties die de aanbieder daar aanbiedt. Bij IaaS of PaaS installeert de afnemer het softwareproduct zelf bij een hostingdienst die zij kiest, en beheert zij het deel erboven; bij On-premises (self managed) beheert zij alles en draait het gebruik op geen hostingdienst. Afdwingen en onvolledig melden gelden zodra de wens Aanbod 15 is opgeleverd; tot dan niet, ook niet na de migratie.'
   bron: besluit van de redacteur, 2026-12-12 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
 - id: r14-dienst-afgenomen-voor
-  naam: Een dienst wordt afgenomen voor een eigen gebruik van een softwareproduct
+  naam: Een dienst wordt afgenomen voor een eigen gebruik van een softwareproduct of koppeling
   soort: regel
   nummer: R14
   bij: gebruik
-  definitie: 'Bij *is afgenomen voor* betreft het eerste gebruik een dienst en het tweede een softwareproduct, en beide zijn van dezelfde afnemer. Een gebruik van een dienst die geen [adviesdienst](#adviesdienst) is, *is afgenomen voor* minstens één gebruik van een softwareproduct; een gebruik van een adviesdienst hoeft dat niet.'
-  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren)); besluit van de redacteur, 2026-12-12 (minstens één, behalve bij een adviesdienst)
+  definitie: 'Bij *is afgenomen voor* betreft het eerste gebruik een dienst en het tweede een softwareproduct of koppeling, en beide zijn van dezelfde afnemer. Een gebruik van een dienst die geen [adviesdienst](#adviesdienst) is, *is afgenomen voor* minstens één gebruik van een softwareproduct of koppeling; een gebruik van een adviesdienst hoeft dat niet.'
+  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren)); besluit van de redacteur, 2026-12-12 (minstens één, behalve bij een adviesdienst; ook voor een koppeling)
 - id: gebruiksstatus
   naam: Gebruiksstatus
   soort: waardenlijst

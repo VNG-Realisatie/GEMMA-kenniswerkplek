@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="2657pt" height="610pt"
- viewBox="0.00 0.00 2657.00 610.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2718pt" height="610pt"
+ viewBox="0.00 0.00 2718.00 610.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 588.88)">
 <title>giv_gemeenten</title>
-<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-588.88 2635.72,-588.88 2635.72,21.6 -21.6,21.6"/>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-588.88 2696.72,-588.88 2696.72,21.6 -21.6,21.6"/>
 <g id="node1" class="node">
 <title>gebruik</title>
 <path fill="#fbeeb5" stroke="#9a7700" d="M1273.25,-400.14C1273.25,-400.14 1090.5,-400.14 1090.5,-400.14 1084.5,-400.14 1078.5,-394.14 1078.5,-388.14 1078.5,-388.14 1078.5,-167.5 1078.5,-167.5 1078.5,-161.5 1084.5,-155.5 1090.5,-155.5 1090.5,-155.5 1273.25,-155.5 1273.25,-155.5 1279.25,-155.5 1285.25,-161.5 1285.25,-167.5 1285.25,-167.5 1285.25,-388.14 1285.25,-388.14 1285.25,-394.14 1279.25,-400.14 1273.25,-400.14"/>
@@ -152,26 +152,26 @@
 </g>
 <g id="node11" class="node">
 <title>legenda</title>
-<polygon fill="#dbefcd" stroke="none" points="2457.62,-539.46 2457.62,-558.96 2477.62,-558.96 2477.62,-539.46 2457.62,-539.46"/>
-<polygon fill="none" stroke="#3d7d28" points="2457.62,-539.46 2457.62,-558.96 2477.62,-558.96 2477.62,-539.46 2457.62,-539.46"/>
-<text xml:space="preserve" text-anchor="start" x="2466.12" y="-545.46" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2483.62" y="-545.46" font-family="Helvetica,sans-Serif" font-size="11.00">Aanbod</text>
-<polygon fill="#fbeeb5" stroke="none" points="2457.62,-515.96 2457.62,-535.46 2477.62,-535.46 2477.62,-515.96 2457.62,-515.96"/>
-<polygon fill="none" stroke="#9a7700" points="2457.62,-515.96 2457.62,-535.46 2477.62,-535.46 2477.62,-515.96 2457.62,-515.96"/>
-<text xml:space="preserve" text-anchor="start" x="2466.12" y="-521.96" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2483.62" y="-521.96" font-family="Helvetica,sans-Serif" font-size="11.00">Gebruik</text>
-<polygon fill="#fde0c5" stroke="none" points="2457.62,-492.46 2457.62,-511.96 2477.62,-511.96 2477.62,-492.46 2457.62,-492.46"/>
-<polygon fill="none" stroke="#bf5f1c" points="2457.62,-492.46 2457.62,-511.96 2477.62,-511.96 2477.62,-492.46 2457.62,-492.46"/>
-<text xml:space="preserve" text-anchor="start" x="2466.12" y="-498.46" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2483.62" y="-498.46" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatie</text>
-<polygon fill="#f9d2d6" stroke="none" points="2457.62,-468.96 2457.62,-488.46 2477.62,-488.46 2477.62,-468.96 2457.62,-468.96"/>
-<polygon fill="none" stroke="#b2323f" points="2457.62,-468.96 2457.62,-488.46 2477.62,-488.46 2477.62,-468.96 2457.62,-468.96"/>
-<text xml:space="preserve" text-anchor="start" x="2466.12" y="-474.96" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2483.62" y="-474.96" font-family="Helvetica,sans-Serif" font-size="11.00">Toegangsbeveiliging</text>
-<polygon fill="#d2eee8" stroke="none" points="2457.62,-445.46 2457.62,-464.96 2477.62,-464.96 2477.62,-445.46 2457.62,-445.46"/>
-<polygon fill="none" stroke="#1d7c70" points="2457.62,-445.46 2457.62,-464.96 2477.62,-464.96 2477.62,-445.46 2457.62,-445.46"/>
-<text xml:space="preserve" text-anchor="start" x="2466.12" y="-451.46" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2483.62" y="-451.46" font-family="Helvetica,sans-Serif" font-size="11.00">Referentiearchitectuur</text>
+<polygon fill="#dbefcd" stroke="none" points="2518.62,-539.46 2518.62,-558.96 2538.62,-558.96 2538.62,-539.46 2518.62,-539.46"/>
+<polygon fill="none" stroke="#3d7d28" points="2518.62,-539.46 2518.62,-558.96 2538.62,-558.96 2538.62,-539.46 2518.62,-539.46"/>
+<text xml:space="preserve" text-anchor="start" x="2527.12" y="-545.46" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2544.62" y="-545.46" font-family="Helvetica,sans-Serif" font-size="11.00">Aanbod</text>
+<polygon fill="#fbeeb5" stroke="none" points="2518.62,-515.96 2518.62,-535.46 2538.62,-535.46 2538.62,-515.96 2518.62,-515.96"/>
+<polygon fill="none" stroke="#9a7700" points="2518.62,-515.96 2518.62,-535.46 2538.62,-535.46 2538.62,-515.96 2518.62,-515.96"/>
+<text xml:space="preserve" text-anchor="start" x="2527.12" y="-521.96" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2544.62" y="-521.96" font-family="Helvetica,sans-Serif" font-size="11.00">Gebruik</text>
+<polygon fill="#fde0c5" stroke="none" points="2518.62,-492.46 2518.62,-511.96 2538.62,-511.96 2538.62,-492.46 2518.62,-492.46"/>
+<polygon fill="none" stroke="#bf5f1c" points="2518.62,-492.46 2518.62,-511.96 2538.62,-511.96 2538.62,-492.46 2518.62,-492.46"/>
+<text xml:space="preserve" text-anchor="start" x="2527.12" y="-498.46" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2544.62" y="-498.46" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatie</text>
+<polygon fill="#f9d2d6" stroke="none" points="2518.62,-468.96 2518.62,-488.46 2538.62,-488.46 2538.62,-468.96 2518.62,-468.96"/>
+<polygon fill="none" stroke="#b2323f" points="2518.62,-468.96 2518.62,-488.46 2538.62,-488.46 2538.62,-468.96 2518.62,-468.96"/>
+<text xml:space="preserve" text-anchor="start" x="2527.12" y="-474.96" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2544.62" y="-474.96" font-family="Helvetica,sans-Serif" font-size="11.00">Toegangsbeveiliging</text>
+<polygon fill="#d2eee8" stroke="none" points="2518.62,-445.46 2518.62,-464.96 2538.62,-464.96 2538.62,-445.46 2518.62,-445.46"/>
+<polygon fill="none" stroke="#1d7c70" points="2518.62,-445.46 2518.62,-464.96 2538.62,-464.96 2538.62,-445.46 2518.62,-445.46"/>
+<text xml:space="preserve" text-anchor="start" x="2527.12" y="-451.46" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2544.62" y="-451.46" font-family="Helvetica,sans-Serif" font-size="11.00">Referentiearchitectuur</text>
 </g>
 <g id="edge6" class="edge">
 <title>gebruik&#45;draait&#45;op&#45;&#45;punt&#45;&gt;hostingdienst</title>
@@ -237,14 +237,14 @@
 </g>
 <g id="node18" class="node">
 <title>r14&#45;dienst&#45;afgenomen&#45;voor</title>
-<polygon fill="none" stroke="black" points="2412,-520.21 1983.75,-520.21 1983.75,-484.21 2418,-484.21 2418,-514.21 2412,-520.21"/>
-<polyline fill="none" stroke="black" points="2412,-520.21 2412,-514.21"/>
-<polyline fill="none" stroke="black" points="2418,-514.21 2412,-514.21"/>
-<text xml:space="preserve" text-anchor="middle" x="2200.88" y="-498.51" font-family="Helvetica,sans-Serif" font-size="11.00">R14: Een dienst wordt afgenomen voor een eigen gebruik van een softwareproduct</text>
+<polygon fill="none" stroke="black" points="2472.38,-520.21 1983.38,-520.21 1983.38,-484.21 2478.38,-484.21 2478.38,-514.21 2472.38,-520.21"/>
+<polyline fill="none" stroke="black" points="2472.38,-520.21 2472.38,-514.21"/>
+<polyline fill="none" stroke="black" points="2478.38,-514.21 2472.38,-514.21"/>
+<text xml:space="preserve" text-anchor="middle" x="2230.88" y="-498.51" font-family="Helvetica,sans-Serif" font-size="11.00">R14: Een dienst wordt afgenomen voor een eigen gebruik van een softwareproduct of koppeling</text>
 </g>
 <g id="edge17" class="edge">
 <title>r14&#45;dienst&#45;afgenomen&#45;voor&#45;&gt;gebruik</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2144.08,-483.76C2098.57,-470.11 2032.96,-451.15 1974.88,-437.14 1729.56,-377.98 1437.78,-323.84 1285.73,-296.84"/>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2164.78,-483.74C2113.21,-470.33 2039.69,-451.71 1974.88,-437.14 1728.67,-381.79 1437.25,-326.11 1285.49,-297.86"/>
 </g>
 </g>
 </svg>
