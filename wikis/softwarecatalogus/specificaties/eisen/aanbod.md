@@ -107,7 +107,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Het filter werkt op de standaardversies die aanbieders als ondersteund opgaven *(afgeleid: de ondersteuning van een standaard legt de aanbieder vast als compliancy met een standaardversie, [4](#4-ondersteunde-standaarden-en-testrapporten); [#3](../../bronduidingen/issues/3.md) verbindt het filter met die opgave)*.
 - De bezoeker kan filteren op een standaard, waarbij elke versie meetelt, en op een standaardversie *(afgeleid: een referentiecomponent vraagt een standaard, een applicatie ondersteunt een versie; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), Inzichten)*.
 - Ondersteunt een applicatie alleen een standaardversie met de beheerstatus Einde ondersteuning of Teruggetrokken, dan toont de catalogus die beheerstatus bij de applicatie en in het filter.
-- Bij een standaard in het filter toont de catalogus de beheerder, zoals Logius, en een link naar de standaard bij de beheerder ([Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL).
+- Bij een standaard toont de catalogus de beheerder, zoals Logius, en een link naar de standaard bij de beheerder als aanvullende uitleg ([UX 88b](ux.md#88b-teksten)), niet in het filter zelf (besluit van de redacteur, 2026-12-12; [Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL).
 
 *Goed samenwerken met de eigen applicaties*
 
@@ -212,7 +212,7 @@ Geen.
 - De aanbod-beheerder legt de ondersteuning vast per standaardversie, niet per standaard ([#6](../../bronduidingen/issues/6.md) r13; [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#compliancy): compliancy met een standaardversie).
 - Bij een ondersteunde standaardversie kan de aanbod-beheerder een testrapport toevoegen om aan te tonen dat het applicatie eraan voldoet ([#6](../../bronduidingen/issues/6.md) r3).
 - Wat een testrapport is: zie [Compliancy](../informatiemodel%20en%20begrippen/giv-gemeenten.md#compliancy) in het GIV-Gemeenten.
-- Bij een ondersteunde standaardversie toont de catalogus de beheerder van de standaard, een link naar de standaard bij de beheerder, en hoe een aanbieder de ondersteuning aantoont, met een link daarnaar ([Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL, Toetsing, Toetsing-URL); de aanbod-beheerder ziet dat ook in de keuzelijst.
+- Bij een ondersteunde standaardversie toont de catalogus de beheerder van de standaard, een link naar de standaard bij de beheerder, en hoe een aanbieder de ondersteuning aantoont, met een link daarnaar ([Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL, Toetsing, Toetsing-URL); in de keuzelijst van de aanbod-beheerder staat dat als aanvullende uitleg ([UX 88b](ux.md#88b-teksten); besluit van de redacteur, 2026-12-12).
 - Testrapporten worden niet gecontroleerd: de aanbieder is ervoor verantwoordelijk, en de catalogus toont het rapport met de datum en de aanbieder.
 - Bezoekers zien bij een applicatie de ondersteunde standaardversies en de testrapporten ([PvE 4](../../bronduidingen/documenten/pve-bijlage-1-2.md)); zoeken en filteren: zie [1](#1-zoeken-en-filteren-op-standaarden).
 - Onder verplicht en aanbevolen staat bij een applicatie alleen een ondersteunde standaardversie met de beheerstatus in ontwikkeling of in gebruik ([#284](../../bronduidingen/issues/284.md) r5).
@@ -267,7 +267,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 6 | "Als aanbod-beheerder zie ik de door gebruik-beheerders onder mijn organisatie toegevoegde pakketten, opdat ik het beheer van deze registratie kan overnemen, aanvullen en verbeteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder ziet de applicaties en koppelingen die een derde onder zijn organisatie registreerde ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan de registratie in beheer nemen; daarna is de aanbieder registratiebeheerder. Wie de registrator is, blijft vastgelegd, los van wie eigenaar is. |
+| Omschrijving | Een aanbod-beheerder ziet de applicaties, diensten en koppelingen die een derde onder zijn organisatie registreerde ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [16](#16-diensten-bij-een-applicatie), [Gebruik 40](gebruik.md#40-koppelingen-registreren)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan de registratie in beheer nemen; daarna is de aanbieder registratiebeheerder. Wie de registrator is, blijft vastgelegd, los van wie eigenaar is. |
 | Informatiemodel | Softwareproduct *is geregistreerd door* Organisatie; Aanbieder *is eigenaar van* Softwareproduct ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -641,7 +641,7 @@ Geen.
 - De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../../bronduidingen/issues/36.md) r3, r8); hosting is geen diensttype maar een hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)).
 - Een dienst kan contactpersonen hebben: accounts die aan de aanbieder van de dienst gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9); aanwijzen gaat zoals bij een applicatie ([3](#3-contactpersoon-per-applicatie)).
 - De aanbod-beheerder kan vastleggen van welke andere diensten de dienst gebruikmaakt, ook van een andere aanbieder (*maakt gebruik van*); de catalogus toont ze bij de dienst.
-- Registratiebeheerder van een dienst is de aanbieder, of VNG als die niet meer deelneemt ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)); een derde registreert geen dienst *(afgeleid: een aanbod-beheerder legt alleen de diensten vast die zijn eigen organisatie biedt, [PvE 16](../../bronduidingen/documenten/pve-bijlage-1-2.md); een afnemer registreert een afgenomen dienst als gebruik, [17](#17-afgenomen-diensten-registreren))*.
+- Een gebruik-beheerder, of een aanbod-beheerder van een andere aanbieder, kan een ontbrekende dienst als concept opvoeren namens de aanbieder die hij kiest, zoals een ontbrekende applicatie ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)): de dienst krijgt registratiebeheerder derde, de registrator wordt vastgelegd, en de aanbieder kan de registratie in beheer nemen ([6](#6-registraties-van-derden-in-beheer-nemen)). Registratiebeheerder van een dienst is dus de aanbieder, een derde, of VNG als de aanbieder niet meer deelneemt ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-12).
 - De functioneel beheerder beheert de lijst van diensttypen in de catalogus.
 
 **Conflicten**
@@ -670,7 +670,8 @@ Geen.
 - Een gebruik-beheerder kan registreren welke diensten hij afneemt voor de applicaties in zijn applicatieoverzicht ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Andere afnemers zien welke diensten hij afneemt ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md): "kennis over dienstverlening kan delen met andere afnemers").
 - Een afgenomen dienst is een eigen gebruik van die dienst, met een eigen gebruiksstatus en overeenkomst, dat *is afgenomen voor* het gebruik van een applicatie van dezelfde afnemer ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
-- De gebruik-beheerder kiest bij het gebruik van de dienst de gebruiken uit het eigen applicatieoverzicht waarvoor hij haar afneemt; de catalogus toont de afgenomen diensten bij het gebruik van de applicatie.
+- De gebruik-beheerder legt dat vast vanuit beide kanten: bij het gebruik van de dienst kiest hij de gebruiken uit het eigen applicatieoverzicht waarvoor hij haar afneemt, en bij het gebruik van een applicatie kiest hij de afgenomen diensten, of registreert hij een nieuw gebruik van een dienst; beide tonen de relatie (besluit van de redacteur, 2026-12-12).
+- *Is afgenomen voor* is optioneel: een dienst, zoals advies, kan worden afgenomen zonder dat zij voor een applicatie in het eigen applicatieoverzicht is, ook al biedt de aanbieder haar altijd aan voor een softwareproduct of koppeling ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#dienst), R4) (besluit van de redacteur, 2026-12-12).
 - Een hostingdienst is geen afgenomen dienst: zie [15](#15-waar-een-gebruikte-applicatie-draait).
 
 **Conflicten**

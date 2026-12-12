@@ -55,6 +55,7 @@ Onderdelen van 88:
 
 - Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
+- Een scherm toont de informatie die minimaal nodig is voor de taak, en niet meer; wat daarnaast nuttig is, zoals de beheerder van een standaard in een filter of keuzelijst, staat als aanvullende uitleg ([88b](#88b-teksten)) of op de detailpagina (besluit van de redacteur, 2026-12-12).
 - De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](niet-functioneel.md#102-informeren-bij-een-fout).
 
