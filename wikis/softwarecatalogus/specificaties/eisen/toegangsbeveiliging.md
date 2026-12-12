@@ -53,7 +53,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 |---|---|
 | PvE 78 | "Als aanbod- en gebruik-beheerder van een organisatie wil ik mijn collega's toegang kunnen geven tot de softwarecatalogus, opdat ik dit onafhankelijk van VNGR kan beheren" Rol: Aanbod- en gebruik-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | De beheerder van een organisatie (een aanbod-beheerder of gebruik-beheerder) geeft collega's zelf toegang: hij maakt een gebruiker aan, of koppelt een bestaand account aan de eigen organisatie, met een rol. Een nieuwe gebruiker krijgt een uitnodiging, een bestaand account een melding; elk account logt in met twee factoren. De beheerder ziet wanneer gebruikers van de eigen organisatie het laatst inlogden en namens zijn organisatie werkten, en trekt rollen en koppelingen direct in, ook in een lopende sessie, zonder de koppelingen met andere organisaties te raken. Elke wijziging in rechten wordt vastgelegd. De organisatie is zelf verantwoordelijk voor de continuïteit van het beheer. Hier staan ook het intrekken en de logging, die alle eisen van deze functionaliteitgroep raken. |
-| Informatiemodel | Account met Accountstatus, Accountkoppeling, Organisatie ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); Laatste inlog en Laatste activiteit staan in de [eisen aan het logisch model](../informatiemodel%20en%20begrippen/eisen-aan-het-logisch-model.md#technische-gegevens). De logging van rechten is gedrag, geen gegeven van het informatiemodel (besluit van de redacteur, 2026-12-03). |
+| Informatiemodel | Gebruikersaccount met Accountstatus, Accountkoppeling, Organisatie ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); Laatste inlog en Laatste activiteit staan in de [eisen aan het logisch model](../informatiemodel%20en%20begrippen/eisen-aan-het-logisch-model.md#technische-gegevens). De logging van rechten is gedrag, geen gegeven van het informatiemodel (besluit van de redacteur, 2026-12-03). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging (intrekken, logging) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -83,7 +83,8 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen. Tot de activering heeft het account de accountstatus uitgenodigd.
 - Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
 - "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
-- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres, telefoonnummer en functie ([#65](../../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Account; een contactpersoon heeft geen eigen gegevens ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)).
+- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres en telefoonnummer ([#65](../../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Gebruikersaccount; een contactpersoon of aanspreekpunt heeft geen eigen gegevens ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount)).
+- De catalogus legt geen functie van een gebruiker vast: een functie hoort bij één organisatie, en een gebruikersaccount kan aan meer organisaties gekoppeld zijn.
 - Elk account logt in met twee factoren, ook een raadpleger; welke factoren, staat in [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
 
 *Continuïteit en inactiviteit*
@@ -137,7 +138,7 @@ Geen.
 |---|---|
 | PvE 79 | "Als functioneel beheerder wil ik dat er meerdere type gebruikersrollen komen met bijbehorende rechten, zodat ieder in zijn rol de juiste werkzaamheden kan uitvoeren (zie ook informatiemodel voorzieningencatalogus)." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De catalogus kent vijf gebruikersrollen met elk hun rechten, en de toegang van de bezoeker zonder rol, volgens de autorisatiematrix van deze eis, met per recht een reikwijdte. Organisatiegebonden rollen (aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger) worden per organisatie toegekend; voorzieningsbrede rollen (functioneel beheerder, VNG-raadpleger) worden toegekend in een accountkoppeling met VNG, een koepelorganisatie, en gelden in de hele catalogus. Drie onderscheidingen bepalen samen wat iemand mag: de soort organisatie de inzage, de deelname de functie, de gebruikersrol de rechten binnen de organisatie. |
-| Informatiemodel | Account, Accountkoppeling met Gebruikersrol (de vijf rollen: [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)), Organisatie met soort organisatie, Aanbieder, Afnemer ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
+| Informatiemodel | Gebruikersaccount, Accountkoppeling met Gebruikersrol (de vijf rollen: [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)), Organisatie met soort organisatie, Aanbieder, Afnemer ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — beheer (autorisatie); niet-functioneel — beveiliging |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -234,7 +235,7 @@ Geen.
 |---|---|
 | PvE 80 | "Als functioneel beheerder wil ik het eerste (beheer)account aanmaken of fiateren voor een organisatie, opdat de relevante gebruikers de juiste toegangsrechten hebben tot de softwarecatalogus" Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder maakt voor een organisatie het eerste account met een beheerdersrol aan, of fiatteert het: bij een aangemelde organisatie het account van de aanmelder, bij een organisatie die hij zelf opvoert dat van het aanspreekpunt. Hij controleert of het e-mailadres van de aanvrager het domein van de website van de organisatie heeft; een afwijking legt hij vast met een reden, en de controle geeft niet vanzelf beheerdersrechten. Daarna voegt de organisatie zelf collega's toe ([78](#78-collegas-toegang-geven)). |
-| Informatiemodel | Account, Accountkoppeling met Gebruikersrol, Organisatie met Contactgegevens (website) ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
+| Informatiemodel | Gebruikersaccount, Accountkoppeling met Gebruikersrol, Organisatie met Contactgegevens (website) ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -271,7 +272,7 @@ Geen.
 |---|---|
 | PvE 81 | "Als functioneel beheerder wil ik dat aanbod, gebruik-beheerder en gebruik-raadpleger altijd gekoppeld zijn aan een organisatie, zodat duidelijk is waar deze gebruiker van is. Een ongekoppelde gebruiker heeft dezelfde toegang als een bezoeker zonder gebruikersaccount." Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | Een organisatiegebonden rol bestaat alleen in een accountkoppeling met een organisatie, zodat altijd duidelijk is van welke organisatie een gebruiker is. Een account hoort altijd bij een of meer organisaties; is er geen organisatie meer over, dan wordt het account verwijderd. |
-| Informatiemodel | Accountkoppeling: Account *is gekoppeld aan* Organisatie ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); zie [79](#79-gebruikersrollen-en-rechten). |
+| Informatiemodel | Accountkoppeling: Gebruikersaccount *is gekoppeld aan* Organisatie ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); zie [79](#79-gebruikersrollen-en-rechten). |
 | Type | Functioneel — autorisatie; niet-functioneel — beveiliging |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -303,7 +304,7 @@ Geen.
 |---|---|
 | PvE 82 | "Als beheerder wil ik dat nieuwe gebruikers van bestaande organisaties zich kunnen aanmelden bij die organisatie, zodat de beheerder van de organisatie hun aanmelding kan fiatteren. Hierdoor wordt de beheerlast geminimaliseerd, wordt misbruik voorkomen, kunnen aanmeldingen snel worden verwerkt, en wordt de kwaliteit van informatie verbeterd." Rol: Functioneel, aanbod en gebruiks beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband, VNGR. |
 | Omschrijving | Een nieuwe gebruiker van een organisatie die al in de catalogus staat, vraagt toegang met een formulier en bevestigt zijn e-mailadres. Een beheerder van die organisatie keurt de aanvraag goed, met een rol, of wijst haar af; de aanvrager hoeft niet te weten wie de beheerder is. Een beheerder kan ook zelf een gebruiker toevoegen ([78](#78-collegas-toegang-geven)). |
-| Informatiemodel | Account ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Organisatie ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
+| Informatiemodel | Gebruikersaccount ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Organisatie ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — beheer (gebruikers) |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -338,7 +339,7 @@ Geen.
 |---|---|
 | PvE 83 | "Als gebruik-beheerder wil ik voor meerdere organisaties met één account de pakketoverzichten kunnen bewerken, opdat ik zonder uit -en inloggen kan schakelen tussen organisaties." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Eén account kan aan meerdere organisaties gekoppeld zijn, met per organisatie eigen gebruikersrollen; dat geldt voor elke organisatiegebonden rol, en ook voor een accountkoppeling met een leverancier naast een gemeente. De gebruiker werkt steeds namens één actieve organisatie, ziet welke dat is en wisselt zonder opnieuw in te loggen; wisselen geeft geen extra rechten. |
-| Informatiemodel | Accountkoppeling: Account *is gekoppeld aan* Organisatie, met Gebruikersrol per organisatie ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [79](#79-gebruikersrollen-en-rechten)). De actieve organisatie is gedrag, geen gegeven. |
+| Informatiemodel | Accountkoppeling: Gebruikersaccount *is gekoppeld aan* Organisatie, met Gebruikersrol per organisatie ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [79](#79-gebruikersrollen-en-rechten)). De actieve organisatie is gedrag, geen gegeven. |
 | Type | Functioneel — autorisatie; niet-functioneel — bruikbaarheid |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -420,7 +421,7 @@ Geen.
 |---|---|
 | PvE 85 | "Als functioneel beheerder wil ik me kunnen voordoen als een ander account, opdat ik ondersteuning kan bieden aan een organisatie, zonder te hoeven uit -en in te loggen. (Impersonation)" Rol: Functioneel beheerder; organisatie: VNGR. |
 | Omschrijving | De functioneel beheerder doet zich voor als een ander account, om een organisatie te ondersteunen zonder uit- en in te loggen, met alleen de rechten van dat account; de logging legt beide accounts vast, en de organisatie ziet achteraf dat er is meegekeken. Dat is iets anders dan wisselen van organisatie ([83](#83-meerdere-organisaties-met-één-account)). |
-| Informatiemodel | Account ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
+| Informatiemodel | Gebruikersaccount ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
 | Type | Functioneel — beheer (ondersteuning) |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -447,3 +448,4 @@ Geen.
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
 | 2026-12-11 | 78–84 | Termen van het GIV-Gemeenten: soort organisatie en deelname in plaats van organisatietype en organisatierol; de rij *Informatiemodel* noemt de elementen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). Geen wijziging van de inhoud. | Besluiten van de redacteur, 2026-12-10 en 2026-12-11. |
+| 2026-12-12 | 78–83, 85 | De rij *Informatiemodel*: Account heet Gebruikersaccount, zoals in het GIV en het PvE. Bij 78 vervalt de functie van een gebruiker. | Besluit van de redacteur, 2026-12-12 ([GIV-Gemeenten, Wijzigingen](../informatiemodel%20en%20begrippen/giv-gemeenten.md#wijzigingen)). |

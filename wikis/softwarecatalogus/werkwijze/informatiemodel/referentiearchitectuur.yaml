@@ -47,7 +47,7 @@ begrippen:
   andere_termen: 'PvE 74: GEMMA architectuurconcepten'
   giv:
     element: Referentieconcept
-    afwijking: 'zonder `status`: de catalogus leest alleen de actuele release (besluit van de redacteur, 2026-12-03); ook standaarden en buitengemeentelijke voorzieningen (besluit van de redacteur, 2026-12-10)'
+    afwijking: 'de catalogus leest alleen de actuele release (besluit van de redacteur, 2026-12-03); de status van een concept in die release is de Architectuurstatus (besluit van de redacteur, 2026-12-12); ook standaarden en buitengemeentelijke voorzieningen (besluit van de redacteur, 2026-12-10)'
   attributen:
   - id: naam
     naam: Conceptnaam
@@ -58,13 +58,33 @@ begrippen:
     giv:
       element: naam
   - id: omschrijving
-    naam: Omschrijving
-    definitie: Definitie uit het ingelezen model.
+    naam: Definitie
+    definitie: Definitie van het concept, uit de documentatie in het ingelezen model.
     type: tekst
     kardinaliteit: 0..1
     bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Referentiearchitectuur 75](../eisen/referentiearchitectuur.md#75-uitleg-bij-gemma-concepten); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    andere_termen: 'GIV en eerder in de wiki: omschrijving. GEMMA: documentation'
     giv:
       element: omschrijving
+  - id: toelichting
+    naam: Toelichting
+    definitie: 'Toelichting bij het concept naast de definitie, zoals een voorbeeld of een afbakening.'
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Toelichting; besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
+  - id: architectuurstatus
+    naam: Architectuurstatus
+    definitie: 'Status van het concept in de referentiearchitectuur, zoals de beheerder van de referentiearchitectuur haar vaststelt; niet de status van de release en niet de [beheerstatus](#standaardversie) van een standaardversie.'
+    regel: Een standaardversie heeft geen architectuurstatus; de GEMMA geeft haar niet.
+    type: waardenlijst
+    waardenlijst: architectuurstatus
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap GEMMA status (bij alle referentiecomponenten, technologiecomponenten, standaarden en buitengemeentelijke voorzieningen op enkele na); besluit van de redacteur, 2026-12-12'
+    andere_termen: 'GEMMA: GEMMA status'
+    giv:
+      element: status
   - id: externe-url
     naam: Externe URL
     definitie: Link naar de pagina van het concept op GEMMA Online.
@@ -119,6 +139,67 @@ begrippen:
   andere_termen: 'PvE 2: classificeren op referentiearchitecturen'
   giv:
     element: 'Referentieconcepttypelijst: referentiecomponent'
+  attributen:
+  - id: referentie-beschikbaarheid
+    naam: Beschikbaarheid
+    groep: BIV-referentie
+    definitie: 'Referentiewaarde van de GEMMA voor de beschikbaarheid van applicaties die deze referentiecomponent invullen: het startpunt voor een afnemer bij de eigen BIV-classificatie van een gebruik, niet die classificatie zelf.'
+    type: waardenlijst
+    waardenlijst: biv-niveau
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Beschikbaarheid (168 van de 171 referentiecomponenten); besluit van de redacteur, 2026-12-12'
+    andere_termen: 'GEMMA: eigenschap Beschikbaarheid, waarde 1, 2 of 3'
+    giv:
+      ontbreekt: true
+  - id: reden-beschikbaarheid
+    naam: 'Reden: Beschikbaarheid'
+    groep: BIV-referentie
+    definitie: 'Belangrijkste reden voor de referentiewaarde van de beschikbaarheid, zoals de schade als de beschikbaarheid tekortschiet; helpt de afnemer bij de eigen inschatting.'
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Beschikbaarheid (belangrijkste reden); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
+  - id: referentie-integriteit
+    naam: Integriteit
+    groep: BIV-referentie
+    definitie: 'Referentiewaarde van de GEMMA voor de integriteit van applicaties die deze referentiecomponent invullen: het startpunt voor een afnemer bij de eigen BIV-classificatie van een gebruik, niet die classificatie zelf.'
+    type: waardenlijst
+    waardenlijst: biv-niveau
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Integriteit (168 van de 171 referentiecomponenten); besluit van de redacteur, 2026-12-12'
+    andere_termen: 'GEMMA: eigenschap Integriteit, waarde 1, 2 of 3'
+    giv:
+      ontbreekt: true
+  - id: reden-integriteit
+    naam: 'Reden: Integriteit'
+    groep: BIV-referentie
+    definitie: 'Belangrijkste reden voor de referentiewaarde van de integriteit, zoals de schade als de integriteit tekortschiet; helpt de afnemer bij de eigen inschatting.'
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Integriteit (belangrijkste reden); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
+  - id: referentie-vertrouwelijkheid
+    naam: Vertrouwelijkheid
+    groep: BIV-referentie
+    definitie: 'Referentiewaarde van de GEMMA voor de vertrouwelijkheid van applicaties die deze referentiecomponent invullen: het startpunt voor een afnemer bij de eigen BIV-classificatie van een gebruik, niet die classificatie zelf.'
+    type: waardenlijst
+    waardenlijst: biv-niveau
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Vertrouwelijkheid (168 van de 171 referentiecomponenten); besluit van de redacteur, 2026-12-12'
+    andere_termen: 'GEMMA: eigenschap Vertrouwelijkheid, waarde 1, 2 of 3'
+    giv:
+      ontbreekt: true
+  - id: reden-vertrouwelijkheid
+    naam: 'Reden: Vertrouwelijkheid'
+    groep: BIV-referentie
+    definitie: 'Belangrijkste reden voor de referentiewaarde van de vertrouwelijkheid, zoals de schade als de vertrouwelijkheid tekortschiet; helpt de afnemer bij de eigen inschatting.'
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Vertrouwelijkheid (belangrijkste reden); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
 - id: technologiecomponent
   naam: Technologiecomponent
   soort: specialisatie
@@ -164,7 +245,46 @@ begrippen:
   andere_termen: 'PvE 1, 4: standaarden'
   giv:
     element: Standaard
-    afwijking: 'zonder beheerorganisatie, standaardtype, grondslag, modelverwijzing en de statusgegevens van Forum Standaardisatie: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03)'
+    afwijking: 'zonder standaardtype, grondslag, modelverwijzing en de statusgegevens van Forum Standaardisatie: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03)'
+  attributen:
+  - id: beheerder
+    naam: Beheerder
+    definitie: Organisatie die de standaard beheert, zoals Logius of het Kadaster.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Beheerder (197 van de 202 standaarden); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), `beheerorganisatie`; besluit van de redacteur, 2026-12-12'
+    giv:
+      element: beheerorganisatie
+  - id: standaard-url
+    naam: URL
+    definitie: Link naar de standaard bij de beheerder; de [Externe URL](#referentieconcept) wijst naar GEMMA Online.
+    type: URL
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap URL (198 van de 202 standaarden); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
+  - id: toetsing
+    naam: Toetsing
+    groep: Compliancy
+    definitie: 'Hoe een aanbieder aantoont dat zijn softwareproduct de standaard ondersteunt, zoals StUF Testplatform of Groene Vink.'
+    type: tekst
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Compliancy; [Aanbod 4](../eisen/aanbod.md#4-ondersteunde-standaarden-en-testrapporten); besluit van de redacteur, 2026-12-12'
+    andere_termen: 'GEMMA: eigenschap Compliancy'
+    giv:
+      element: compliancy-instrument
+      afwijking: bij de standaard in plaats van bij de standaardversie, zoals in de GEMMA
+  - id: toetsing-url
+    naam: Toetsing-URL
+    groep: Compliancy
+    definitie: Link naar de toetsing.
+    type: URL
+    kardinaliteit: 0..1
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap Compliancy URL; besluit van de redacteur, 2026-12-12'
+    andere_termen: 'GEMMA: eigenschap Compliancy URL'
+    giv:
+      element: compliancy-instrument
+      afwijking: bij de standaard in plaats van bij de standaardversie, zoals in de GEMMA
 - id: standaardversie
   naam: Standaardversie
   soort: specialisatie
@@ -178,7 +298,7 @@ begrippen:
   bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Standaardversie'
   giv:
     element: Standaardversie
-    afwijking: 'zonder compliancy-instrument en `testrapportMoetGecontroleerdWorden`: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03)'
+    afwijking: 'zonder `testrapportMoetGecontroleerdWorden`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03); het compliancy-instrument is de Toetsing bij de standaard'
   attributen:
   - id: versie
     naam: Versieaanduiding
@@ -189,15 +309,16 @@ begrippen:
     giv:
       element: standaardversie
   - id: status
-    naam: Status
-    definitie: Status van de standaardversie in de GEMMA.
+    naam: Beheerstatus
+    definitie: 'Status die de beheerder van de standaard aan de versie toekent; de GEMMA neemt haar over. Niet de [architectuurstatus](#referentieconcept) van de standaard in de referentiearchitectuur.'
     type: waardenlijst
     waardenlijst: status-standaardversie
     kardinaliteit: '1'
-    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 1](../eisen/aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03 (waardenlijst)'
+    bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 1](../eisen/aanbod.md#1-zoeken-en-filteren-op-standaarden); besluit van de redacteur, 2026-12-03 (waardenlijst); besluit van de redacteur, 2026-12-12 (beheerstatus)'
+    andere_termen: 'GEMMA: eigenschap Status van de standaardversie. Eerder in de wiki: Status'
     giv:
       element: Statusgegevens
-      afwijking: 'de status in de GEMMA in plaats van de statussen van Forum Standaardisatie (besluit van de redacteur, 2026-12-03)'
+      afwijking: 'de status van de beheerder, zoals de GEMMA haar opgeeft, in plaats van de statussen van Forum Standaardisatie (besluit van de redacteur, 2026-12-03)'
 - id: buitengemeentelijke-voorziening
   naam: Buitengemeentelijke voorziening
   soort: specialisatie
@@ -358,11 +479,21 @@ begrippen:
     element: Grondslaglijst
     afwijking: zonder de waarde *geen*
 - id: status-standaardversie
-  naam: Status standaardversie
+  naam: Beheerstatus
   soort: waardenlijst
   beheer: GEMMA
-  definitie: 'Status van een standaardversie in de GEMMA: in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken.'
-  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03'
+  definitie: 'Status die de beheerder van een standaard aan een versie toekent: in ontwikkeling (nog niet vastgesteld), in gebruik (een geldende versie), einde ondersteuning (geldt nog, wordt niet meer onderhouden), teruggetrokken (geldt niet meer). De catalogus neemt de waarden over uit de GEMMA; de betekenis per waarde is *afgeleid*.'
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (naam)'
+  andere_termen: 'Eerder in de wiki: Status standaardversie'
   giv:
     element: Statuslijst
     afwijking: 'de statussen van de GEMMA in plaats van archief, geldend, in behandeling en in ontwikkeling (besluit van de redacteur, 2026-12-03)'
+- id: architectuurstatus
+  naam: Architectuurstatus
+  soort: waardenlijst
+  beheer: GEMMA
+  definitie: 'Status van een concept in de referentiearchitectuur: in ontwikkeling (nog geen vastgesteld onderdeel), in gebruik (vastgesteld onderdeel), einde ondersteuning (blijft beschreven, wordt niet meer aanbevolen). De catalogus neemt de waarden over uit de GEMMA (*afgeleid* uit de waarden in het model; de betekenis ter bevestiging aan de beheerder van de GEMMA, [todo](../../todo.md)).'
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap GEMMA status; besluit van de redacteur, 2026-12-12'
+  andere_termen: 'GEMMA: GEMMA status'
+  giv:
+    element: Statuslijst

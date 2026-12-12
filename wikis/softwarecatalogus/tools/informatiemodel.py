@@ -26,8 +26,8 @@ import yaml
 _bpmn = importlib.util.spec_from_file_location("sc_bpmn_svg", Path(__file__).with_name("bpmn_svg.py"))
 bpmn_svg = importlib.util.module_from_spec(_bpmn)
 _bpmn.loader.exec_module(bpmn_svg)
-# Functiegebied → (vulling, rand); de platen gebruiken dezelfde kleuren als de processen.
-KLEUREN = bpmn_svg.KLEUREN
+# Functiegebied → (vulling, rand); de platen gebruiken dezelfde kleuren als de processen, plus een domein dat geen functiegebied is.
+KLEUREN = {**bpmn_svg.KLEUREN, "Documentatie": ("#f3dcef", "#9b3b8a")}
 
 WIKI_ROOT = Path(__file__).resolve().parents[1]
 YAML_DIR = "werkwijze/informatiemodel"
@@ -550,8 +550,9 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
                 getoond.add(eind)
     domein = model.domein()
     # Alleen vorm en kleur; de indeling laat de plaat aan Graphviz over.
-    regels = ['digraph giv_gemeenten {',
-              '  node [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11];', '  edge [fontname="Helvetica", fontsize=9];']
+    # Marges: de browser zet Helvetica breder dan Graphviz rekent, dus ruimte in elk vak (margin) en rond de plaat (pad).
+    regels = ['digraph giv_gemeenten {', '  graph [pad="0.3"];',
+              '  node [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11, margin="0.25,0.06"];', '  edge [fontname="Helvetica", fontsize=9, labeldistance=2.2, labelangle=30];']
     regels += [f"  {knoop(b, not overzicht and b['id'] in eigen, domein[b['id']])}" for b in objecten]
     koppen = [kop for kop, _ in model.secties if kop.get("functiegebied") and any(domein[b["id"]] is kop for b in objecten)]
     if len(koppen) > 1:

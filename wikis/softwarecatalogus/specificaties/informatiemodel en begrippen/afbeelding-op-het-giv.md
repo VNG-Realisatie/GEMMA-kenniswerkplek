@@ -25,15 +25,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Aanbieder: Ondersteunende link: Linknaam | *ontbreekt in het GIV* |
 | Aanbieder: Registratiebeheerder | *ontbreekt in het GIV* |
 | Aanbodstatus | *ontbreekt in het GIV* |
-| Account | `Gebruikersaccount` — *bewuste afwijking:* zonder `wachtwoord`: authenticatie valt buiten het model |
-| Account is gekoppeld aan Organisatie | `Gebruikersrol` |
-| Account: Accountstatus | *ontbreekt in het GIV* |
-| Account: E-mailadres | `email, gebruikersnaam` |
-| Account: Functie | *ontbreekt in het GIV* |
-| Account: Naam: Achternaam | `achternaam` |
-| Account: Naam: Tussenvoegsel | `tussenvoegsel` |
-| Account: Naam: Voornaam | `voornaam` |
-| Account: Telefoonnummer | *ontbreekt in het GIV* |
 | Accountstatus | *ontbreekt in het GIV* |
 | Afnemer | `Gebruikersorganisatie` |
 | Afnemer behoort tot Sector | `Organisatie behoort tot Sector` |
@@ -48,8 +39,10 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Applicatie heeft interne koppeling met Applicatie | `Voorzieningversie heeft koppeling met Voorzieningversie` |
 | Applicatie is geschikt voor Referentiecomponent | `Referentieconcept beschrijft Voorzieningversie` |
 | Applicatieservice | `Referentieconcepttypelijst: applicatieservice` |
+| Architectuurstatus | `Statuslijst` |
 | Bedrijfsfunctie | `Referentieconcepttypelijst: bedrijfsfunctie` |
 | Bedrijfsobject | `Referentieconcepttypelijst: bedrijfsobject` |
+| Beheerstatus | `Statuslijst` — *bewuste afwijking:* de statussen van de GEMMA in plaats van archief, geldend, in behandeling en in ontwikkeling (besluit van de redacteur, 2026-12-03) |
 | Bevestigingsstatus | *ontbreekt in het GIV* |
 | BIV-niveau | `BIV-classificatiegegevens` |
 | Buitengemeentelijke voorziening | *ontbreekt in het GIV* |
@@ -57,13 +50,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Community | `Organisatietype` |
 | Compliancy | `Voorzieningversie ondersteunt Standaardversie` — *bewuste afwijking:* een objecttype tussen softwareproduct en standaardversie, waarover een testrapport gaat, in plaats van een relatie vanaf de voorzieningversie (besluiten van de redacteur, 2026-12-02 en 2026-12-03) |
 | Compliancy betreft Standaardversie | `Voorzieningversie ondersteunt Standaardversie` |
-| Contactpersoon | *ontbreekt in het GIV* |
-| Contactpersoon hoort bij Account | *ontbreekt in het GIV* |
-| Contactpersoon: Aanspreekpunt | `isAanspreekpunt` — *bewuste afwijking:* in het GIV bij de gebruikersrol, "contactpersoon die een Organisatie vertegenwoordigd"; hier bij de contactpersoon |
-| Contactpersoon: Naam | *ontbreekt in het GIV* |
-| Contactpersoon: Telefoonnummer | *ontbreekt in het GIV* |
 | Dienst | `Voorzieningaanbod` |
-| Dienst heeft contactpersoon Contactpersoon | *ontbreekt in het GIV* |
+| Dienst heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
 | Dienst is aangeboden voor Koppeling | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Dienst is aangeboden voor Softwareproduct | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Dienst is geregistreerd door Organisatie | *ontbreekt in het GIV* |
@@ -95,7 +83,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik betreft Koppeling | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
 | Gebruik betreft Softwareproduct | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
 | Gebruik betreft versie Softwareversie | `Voorzieninggebruik heeft betrekking op Voorzieningversie` — *bewuste afwijking:* nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03) |
-| Gebruik heeft contactpersoon Contactpersoon | *ontbreekt in het GIV* |
+| Gebruik heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
 | Gebruik is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Gebruik is voor deelnemer Gemeente | *ontbreekt in het GIV* |
 | Gebruik wordt gebruikt voor Referentieconcept | `Referentieconcept beschrijft Voorzieninggebruik` |
@@ -110,6 +98,14 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik: IBP-risicoanalyse: Maatregel | `maatregelBeschrijving` |
 | Gebruik: IBP-risicoanalyse: Risico | `risicobeschrijving` |
 | Gebruik: Interne notitie | *ontbreekt in het GIV* |
+| Gebruikersaccount | `Gebruikersaccount` — *bewuste afwijking:* zonder `wachtwoord`: authenticatie valt buiten het model |
+| Gebruikersaccount is gekoppeld aan Organisatie | `Gebruikersrol` |
+| Gebruikersaccount: Accountstatus | *ontbreekt in het GIV* |
+| Gebruikersaccount: E-mailadres | `email, gebruikersnaam` |
+| Gebruikersaccount: Naam: Achternaam | `achternaam` |
+| Gebruikersaccount: Naam: Tussenvoegsel | `tussenvoegsel` |
+| Gebruikersaccount: Naam: Voornaam | `voornaam` |
+| Gebruikersaccount: Telefoonnummer | *ontbreekt in het GIV* |
 | Gebruikersrol | `Roltypelijst` — *bewuste afwijking:* vijf gebruikersrollen in plaats van administrator, beheerder en raadpleger (besluiten van de redacteur, 2026-12-02) |
 | Gebruiksstatus | `Gebruikstatuslijst` — *bewuste afwijking:* vier statussen in plaats van inGebruik en uitgefaseerd, zoals het Archi-model |
 | Gemeente | `Organisatietype` |
@@ -139,6 +135,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Licentie | *ontbreekt in het GIV* |
 | Licentievorm | *ontbreekt in het GIV* |
 | Organisatie | `Organisatie` — *bewuste afwijking:* geen `kvk-nummer` als unieke aanduiding: een community is geen rechtspersoon, en de keuze tussen holding en werkmaatschappij verdwijnt (besluit van de redacteur, 2026-12-01) |
+| Organisatie heeft aanspreekpunt Gebruikersaccount | `Gebruikersrol, isAanspreekpunt` |
 | Organisatie: Contactgegevens: Algemeen e-mailadres | *ontbreekt in het GIV* |
 | Organisatie: Contactgegevens: Telefoonnummer | *ontbreekt in het GIV* |
 | Organisatie: Contactgegevens: Website | *ontbreekt in het GIV* |
@@ -167,15 +164,23 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Referentiearchitectuur: Release: Versie | *ontbreekt in het GIV* |
 | Referentiecomponent | `Referentieconcepttypelijst: referentiecomponent` |
 | Referentiecomponent vraagt Standaard | *ontbreekt in het GIV* |
-| Referentieconcept | `Referentieconcept` — *bewuste afwijking:* zonder `status`: de catalogus leest alleen de actuele release (besluit van de redacteur, 2026-12-03); ook standaarden en buitengemeentelijke voorzieningen (besluit van de redacteur, 2026-12-10) |
+| Referentiecomponent: BIV-referentie: Beschikbaarheid | *ontbreekt in het GIV* |
+| Referentiecomponent: BIV-referentie: Integriteit | *ontbreekt in het GIV* |
+| Referentiecomponent: BIV-referentie: Reden: Beschikbaarheid | *ontbreekt in het GIV* |
+| Referentiecomponent: BIV-referentie: Reden: Integriteit | *ontbreekt in het GIV* |
+| Referentiecomponent: BIV-referentie: Reden: Vertrouwelijkheid | *ontbreekt in het GIV* |
+| Referentiecomponent: BIV-referentie: Vertrouwelijkheid | *ontbreekt in het GIV* |
+| Referentieconcept | `Referentieconcept` — *bewuste afwijking:* de catalogus leest alleen de actuele release (besluit van de redacteur, 2026-12-03); de status van een concept in die release is de Architectuurstatus (besluit van de redacteur, 2026-12-12); ook standaarden en buitengemeentelijke voorzieningen (besluit van de redacteur, 2026-12-10) |
 | Referentieconcept is afkomstig uit Referentiearchitectuur | `Referentieconcept afkomstig uit Referentiearchitectuur` |
 | Referentieconcept is ingedeeld in GEMMA-domein | *ontbreekt in het GIV* |
 | Referentieconcept: Applicatieservice | *ontbreekt in het GIV* |
+| Referentieconcept: Architectuurstatus | `status` |
 | Referentieconcept: Bedrijfsfunctie | *ontbreekt in het GIV* |
 | Referentieconcept: Conceptnaam | `naam` |
+| Referentieconcept: Definitie | `omschrijving` |
 | Referentieconcept: Doelgroep | *ontbreekt in het GIV* |
 | Referentieconcept: Externe URL | `externeURL` |
-| Referentieconcept: Omschrijving | `omschrijving` |
+| Referentieconcept: Toelichting | *ontbreekt in het GIV* |
 | Registratiebeheerder | *ontbreekt in het GIV* |
 | Registratiestatus | *ontbreekt in het GIV* |
 | Richting gegevensuitwisseling | *ontbreekt in het GIV* |
@@ -187,7 +192,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Sector: Sectornaam | `volledigeNaam` |
 | Softwareproduct | `Voorziening` |
 | Softwareproduct heeft Compliancy | `Voorzieningversie ondersteunt Standaardversie` |
-| Softwareproduct heeft contactpersoon Contactpersoon | *ontbreekt in het GIV* |
+| Softwareproduct heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
 | Softwareproduct heeft versie Softwareversie | `Voorziening wordt uitgegeven als Voorzieningversie` |
 | Softwareproduct is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Softwareproduct omvat Softwareproduct | `Voorzieningversie omvat Voorzieningversie` |
@@ -210,12 +215,15 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Softwareversie: Datum per aanbodstatus: Teruggetrokken | *ontbreekt in het GIV* |
 | Softwareversie: Omschrijving | `versieomschrijving` — *bewuste afwijking:* samengevoegd met `releaseNotes` (besluit van de redacteur, 2026-12-03) |
 | Softwareversie: Versienaam | `versienaam` — *bewuste afwijking:* `versienummer` niet overgenomen: één aanduiding per versie volstaat (besluit van de redacteur, 2026-12-03) |
-| Standaard | `Standaard` — *bewuste afwijking:* zonder beheerorganisatie, standaardtype, grondslag, modelverwijzing en de statusgegevens van Forum Standaardisatie: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03) |
+| Standaard | `Standaard` — *bewuste afwijking:* zonder standaardtype, grondslag, modelverwijzing en de statusgegevens van Forum Standaardisatie: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03) |
 | Standaard heeft versie Standaardversie | `Standaard wordt uitgegeven als Standaardversie` |
-| Standaardversie | `Standaardversie` — *bewuste afwijking:* zonder compliancy-instrument en `testrapportMoetGecontroleerdWorden`: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03) |
-| Standaardversie: Status | `Statusgegevens` — *bewuste afwijking:* de status in de GEMMA in plaats van de statussen van Forum Standaardisatie (besluit van de redacteur, 2026-12-03) |
+| Standaard: Beheerder | `beheerorganisatie` |
+| Standaard: Compliancy: Toetsing | `compliancy-instrument` — *bewuste afwijking:* bij de standaard in plaats van bij de standaardversie, zoals in de GEMMA |
+| Standaard: Compliancy: Toetsing-URL | `compliancy-instrument` — *bewuste afwijking:* bij de standaard in plaats van bij de standaardversie, zoals in de GEMMA |
+| Standaard: URL | *ontbreekt in het GIV* |
+| Standaardversie | `Standaardversie` — *bewuste afwijking:* zonder `testrapportMoetGecontroleerdWorden`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03); het compliancy-instrument is de Toetsing bij de standaard |
+| Standaardversie: Beheerstatus | `Statusgegevens` — *bewuste afwijking:* de status van de beheerder, zoals de GEMMA haar opgeeft, in plaats van de statussen van Forum Standaardisatie (besluit van de redacteur, 2026-12-03) |
 | Standaardversie: Versieaanduiding | `standaardversie` |
-| Status standaardversie | `Statuslijst` — *bewuste afwijking:* de statussen van de GEMMA in plaats van archief, geldend, in behandeling en in ontwikkeling (besluit van de redacteur, 2026-12-03) |
 | Systeemsoftware | `Voorzieningstypelijst: infrastructuur` |
 | Systeemsoftware is geschikt voor Technologiecomponent | `Referentieconcept beschrijft Voorzieningversie` |
 | Technologiecomponent | *ontbreekt in het GIV* |

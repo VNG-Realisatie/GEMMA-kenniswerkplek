@@ -2,12 +2,13 @@ tekst:
 - 'Wat een gebruiker mag zien en doen, volgt uit drie onderscheidingen (besluiten van de redacteur, 2026-12-01, 2026-12-02 en 2026-12-10): de **soort organisatie** waaraan zijn account gekoppeld is ([Organisatie](#organisatie)) bepaalt welke gegevens hij mag inzien, de **deelname** van die organisatie welke functies hij kan gebruiken, en de **gebruikersrollen** in de accountkoppeling welke rechten hij binnen die organisatie heeft. Elke accountkoppeling geeft de inzage van de soort van haar organisatie; de inzage en de rechten volgen de actieve organisatie. De rechten zelf zijn eisen: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Zichtbaarheid die een gebruiker zelf kiest, staat bij het element, zoals *Gedeeld* bij een [document](#document).'
 begrippen:
 - id: account
-  naam: Account
+  naam: Gebruikersaccount
   soort: entiteit
   archi: id-69bbb559622b4095a33936cc66b047f6
-  definitie: 'Digitale identiteit van een persoon die de catalogus gebruikt; is via een of meer accountkoppelingen met organisaties verbonden ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)).'
+  definitie: 'Een persoon die de catalogus gebruikt, met zijn digitale identiteit en contactgegevens; treedt via een of meer accountkoppelingen op namens organisaties ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). Namens een organisatie kan hij haar aanspreekpunt zijn, en contactpersoon voor een softwareproduct, een dienst of een gebruik; of hij bij die organisatie in dienst is, legt de catalogus niet vast (besluit van de redacteur, 2026-12-12).'
   bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
-  andere_termen: 'PvE: gebruikersaccount'
+  andere_termen: 'Eerder in de wiki en Archi-model: Account. Contactpersoon en aanspreekpunt zijn rollen van een gebruikersaccount, geen eigen objecten. In de catalogus: gebruiker'
+  vastlegging: 'Het onderliggende platform bepaalt wat in een account verplicht is; de verplichte naam van een aanspreekpunt of contactpersoon (R8) mag daarom apart van het account worden vastgelegd (besluit van de redacteur, 2026-12-03).'
   giv:
     element: Gebruikersaccount
     afwijking: 'zonder `wachtwoord`: authenticatie valt buiten het model'
@@ -55,14 +56,6 @@ begrippen:
     bron: '[#65](../../bronduidingen/issues/65.md) r6; besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     giv:
       ontbreekt: true
-  - id: functie
-    naam: Functie
-    definitie: Functie van de persoon.
-    type: tekst
-    kardinaliteit: 0..1
-    bron: '[#65](../../bronduidingen/issues/65.md) r6; besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    giv:
-      ontbreekt: true
   - id: accountstatus
     naam: Accountstatus
     definitie: Status van het account.
@@ -72,44 +65,6 @@ begrippen:
     bron: '[Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven); besluit van de redacteur, 2026-12-03'
     giv:
       ontbreekt: true
-- id: contactpersoon
-  naam: Contactpersoon
-  soort: entiteit
-  archi: id-97b24d81b8334c3097e9895b13684958
-  definitie: 'Persoon die vragen beantwoordt over een softwareproduct, een dienst of een gebruik; hoort bij precies één account, en een account heeft precies één contactpersoon. Naam en telefoonnummer staan bij de contactpersoon, omdat het onderliggende platform bepaalt wat in een account verplicht is; het e-mailadres komt van het account (besluiten van de redacteur, 2026-12-03 en 2026-12-12).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
-  andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
-  giv:
-    ontbreekt: true
-  attributen:
-  - id: naam
-    naam: Naam
-    definitie: Naam van de contactpersoon, zoals die bij vragen getoond wordt.
-    type: tekst
-    kardinaliteit: '1'
-    bron: besluit van de redacteur, 2026-12-12
-    giv:
-      ontbreekt: true
-  - id: telefoonnummer
-    naam: Telefoonnummer
-    definitie: Telefoonnummer waarop de contactpersoon bereikbaar is.
-    type: telefoonnummer
-    kardinaliteit: 0..1
-    bron: besluit van de redacteur, 2026-12-12
-    giv:
-      ontbreekt: true
-  - id: is-aanspreekpunt
-    naam: Aanspreekpunt
-    definitie: Of de contactpersoon benaderd kan worden over de organisatieregistratie.
-    regel: Elke organisatie heeft minstens één aanspreekpunt.
-    type: ja/nee
-    kardinaliteit: '1'
-    bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; besluit van de redacteur, 2026-12-01'
-    archi: id-7431027ad59c42f4a72711407757c5fe
-    andere_termen: 'Document §6 stap 7: contactpersoon. [#73](../../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../../todo.md))'
-    giv:
-      element: isAanspreekpunt
-      afwijking: 'in het GIV bij de gebruikersrol, "contactpersoon die een Organisatie vertegenwoordigd"; hier bij de contactpersoon'
 - id: is-gekoppeld-aan
   naam: Is gekoppeld aan
   soort: relatie
@@ -135,19 +90,20 @@ begrippen:
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie); [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)'
     giv:
       element: roltype
-- id: hoort-bij
-  naam: Hoort bij
-  soort: relatie
-  van: contactpersoon
-  naar: account
-  kardinaliteit_van: '1'
-  kardinaliteit_naar: '1'
-  terugnaam: Is contactpersoon
-  archi: id-b66c3ad4c1d14f0ea4a1aecfdc3ce970
-  definitie: Het account van de contactpersoon, waaruit het e-mailadres komt; een account heeft precies één contactpersoon.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon; besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (1..1)'
-  giv:
-    ontbreekt: true
+- id: r8-naam-contactpersoon
+  naam: Een gebruikersaccount dat aanspreekpunt of contactpersoon is, heeft een voornaam en achternaam
+  soort: regel
+  nummer: R8
+  bij: account
+  definitie: Wie gebruikers met vragen benaderen, wordt bij naam getoond; voor andere gebruikersaccounts is de naam optioneel.
+  bron: besluit van de redacteur, 2026-12-12 (naam van de contactpersoon verplicht)
+- id: r9-namens-de-eigen-organisatie
+  naam: Een aanspreekpunt of contactpersoon treedt op namens de organisatie waarvoor hij die rol heeft
+  soort: regel
+  nummer: R9
+  bij: account
+  definitie: 'Het gebruikersaccount is gekoppeld aan (accountkoppeling): de organisatie waarvan het aanspreekpunt is; de aanbieder die eigenaar is van het softwareproduct of de dienst waarvoor het contactpersoon is; de afnemer die het gebruik registreert waarvoor het contactpersoon is. Zo kan iemand die bij een gemeente werkt, contactpersoon zijn voor een gebruik van een samenwerking, en aanspreekpunt van een community.'
+  bron: besluit van de redacteur, 2026-12-12
 - id: gebruikersrol
   naam: Gebruikersrol
   soort: waardenlijst

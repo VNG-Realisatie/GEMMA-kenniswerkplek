@@ -20,7 +20,10 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 - Koppeling is de relatieklasse van twee relaties: Applicatie *heeft interne koppeling met* Applicatie (self-loop) en Applicatie *heeft externe koppeling met* Buitengemeentelijke voorziening, zoals in het Archi-model; de specialisaties Interne en Externe koppeling en *verbindt (met)* vervallen. `informatiemodel.py` kent `relatieklasse: <id van een entiteit>` (plaat: de lijn via een punt, gestippeld naar het vak van de entiteit); `archi_export.py` maakt een Association van Koppeling naar de relatie en koppelt een bestaande. Aangepast: Gebruik 40, de omzettingstabel van de migratie, de praatplaat.
 - Overeenkomst is optioneel, kan gedeeld worden (attribuut Gedeeld) en betreft alleen gebruiken; *betreft* Softwareproduct en Dienst vervallen. Gebruik 36 aangepast; vragen aan de product owner: nu of later, en ziet de VNG-raadpleger een overeenkomst die niet gedeeld is ([todo](todo.md)).
-- Contactpersoon heeft Naam (1) en Telefoonnummer (0..1) en hoort 1..1 bij een account.
+- Account heet Gebruikersaccount (GIV, PvE). Contactpersoon is geen entiteit meer maar een rol: Softwareproduct, Dienst en Gebruik *heeft contactpersoon* Gebruikersaccount, Organisatie *heeft aanspreekpunt* Gebruikersaccount (1..\*, vervangt het ja/nee-gegeven). R8: wie aanspreekpunt of contactpersoon is, heeft voornaam en achternaam; R9: het account is gekoppeld aan de organisatie waarvoor het die rol heeft. Getoetst aan: iemand van een gemeente die gebruik-beheerder is bij een samenwerking, en aanspreekpunt en aanbod-beheerder van een community. Het platformargument voor naam en telefoon apart staat als vastlegging bij Gebruikersaccount. Functie vervalt (Toegangsbeveiliging 78); `account.yaml` heet `toegangsbeveiliging.yaml`, en de Grouping in de Archi-export daarmee `domein-toegangsbeveiliging`.
+- Domein Documentatie: Document en Overeenkomst met hun relaties (ook *sluit*) en waardenlijsten, eigen kleur in `informatiemodel.py` (geen functiegebied). Rijen *Informatiemodel* in Aanbod, Gebruik, Organisatie en API verwijzen naar de nieuwe secties; Wijzigingen-rij bij Organisatie en het GIV-Gemeenten.
+- Referentiearchitectuur: Referentiecomponent heeft een BIV-referentie uit de GEMMA (waarde en reden per aspect), het startpunt voor de eigen BIV-classificatie van een gebruik (dezelfde waardenlijst; de GEMMA gebruikt 1–3, vraag in [todo](todo.md)). Referentieconcept heeft Definitie (was Omschrijving), Toelichting en Architectuurstatus (de GEMMA status); Standaard heeft Beheerder, URL, Toetsing en Toetsing-URL; de status van een standaardversie heet Beheerstatus (Aanbod 1 en 4 mee). Compliancy: het testrapport is een link of een bestand.
+- Platen: marge in elk vak en rond de plaat, kardinaliteiten buiten de vakken (`labeldistance`, `labelangle`).
 - Dienst *maakt gebruik van* Dienst, op het GIV afgebeeld als Voorzieningaanbod *omvat* Voorzieningaanbod; gekoppeld aan de Archi-relatie *maakt gebruikt van*.
 - De waardenlijsten van het GIV zijn voorbeelden; de afbeelding erop heeft wijzigingen van het GIV tot gevolg (inleiding van [Afbeelding op het GIV](specificaties/informatiemodel%20en%20begrippen/afbeelding-op-het-giv.md) en van het GIV-Gemeenten).
 - Punten 2 en 5 akkoord; de pagina's om te lezen staan in [todo](todo.md#te-lezen-door-de-redacteur).
@@ -28,10 +31,9 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Ter beoordeling door de redacteur
 
-1. Contactpersoon–Account 1..1 is gelezen als: elke contactpersoon hoort bij precies één account en elk account heeft precies één contactpersoon. Bedoeld was misschien: een account heeft hoogstens één contactpersoon (0..1).
-2. Telefoonnummer van de contactpersoon is optioneel (0..1), naam verplicht.
-3. Een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf (tot de product owner over de VNG-raadpleger beslist).
-4. Gebruik 36 en 40 kregen geen Wijzigingen-rij (de pagina heeft er geen).
+1. R8 maakt voornaam en achternaam verplicht voor een aanspreekpunt of contactpersoon (eerder: Naam bij de contactpersoon); telefoonnummer blijft optioneel.
+2. Een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf (tot de product owner over de VNG-raadpleger beslist).
+3. Gebruik 36 en 40 kregen geen Wijzigingen-rij (de pagina heeft er geen).
 
 ## Volgende klus op `GIV-gemeenten`
 

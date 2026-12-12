@@ -24,6 +24,7 @@ Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waar
 | Bedrijfsobject | ArchiMate-type `BusinessObject`, GEMMA type *Bedrijfsobject*. |
 | Buitengemeentelijke voorziening | ArchiMate-type `ApplicationComponent`, GEMMA type *Buitengemeentelijke voorziening*. |
 | Community | Organisatietype Community. |
+| Gebruikersaccount | Het onderliggende platform bepaalt wat in een account verplicht is; de verplichte naam van een aanspreekpunt of contactpersoon (R8) mag daarom apart van het account worden vastgelegd (besluit van de redacteur, 2026-12-03). |
 | Gemeente | Organisatietype Gemeente; het GIV heeft de codelijst zonder waarden. |
 | Koepelorganisatie | Organisatietype Koepelorganisatie. |
 | Leverancier | Organisatietype Leverancier. |

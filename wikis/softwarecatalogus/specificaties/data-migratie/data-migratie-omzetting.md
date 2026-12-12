@@ -42,7 +42,7 @@ Bron: de nodes municipality, collaboration en supplier, en de leveranciers van e
 | `field_url` | Contactgegevens: Website | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_contact_email` | Contactgegevens: Algemeen e-mailadres | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_contact_tel` | Contactgegevens: Telefoonnummer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `field_contact` | Contactpersoon met Aanspreekpunt ja | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `field_contact` | Organisatie *heeft aanspreekpunt* Gebruikersaccount (het account met het e-mailadres uit `field_contact_email`, hieronder) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `field_cbs_code` | CBS-nummer (alleen Gemeente) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `field_collaboration_type` | Samenwerkingtype, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `organisations_id` van een samenwerking | *is deelnemer van* | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
@@ -56,7 +56,7 @@ Een samenwerking zonder type gaat mee zonder Samenwerkingtype en is *onvolledig*
 |---|---|---|
 | ICT (bijvoorbeeld Shared Service Center); Shared Service Center; Belastingsamenwerking; Omgevingsdienst; Gemeenschappelijke Regeling; Gemeenschappelijke Regeling (samenwerking meerdere domeinen); Ambtelijke fusie; Sociaal Domein samenwerking; Uitvoeringsorganisatie; Bedrijfsvoeringsorganisatie; Archiefdienst (regionaal); Gemeentelijke herindeling (gepland); Centrumgemeenteregeling; DVO | een waarde met dezelfde naam, die de migratie aan de waardenlijst toevoegt | besluit |
 
-## Account, accountkoppeling en contactpersoon
+## Gebruikersaccount, accountkoppeling en aanspreekpunt
 
 Hoe een account wordt geactiveerd: zie [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 
@@ -64,11 +64,11 @@ Hoe een account wordt geactiveerd: zie [Data-migratie 30](data-migratie.md#30-ge
 |---|---|---|
 | account dat in de 3 jaar vóór de definitieve migratie niet heeft ingelogd (`last_access`) | gaat niet mee; in het migratieverslag | besluit |
 | account zonder organisatie | gaat niet mee; in het migratieverslag | afgeleid: een account heeft altijd een organisatie ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)) |
-| `mail` | Account: E-mailadres | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `name` | Account: Voornaam, Tussenvoegsel, Achternaam; is `name` gelijk aan het e-mailadres van de organisatie, dan de naam uit `field_contact` | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `field_contact_tel` van de organisatie | Account: Telefoonnummer, alleen bij het account van de contactpersoon (`mail` gelijk aan `field_contact_email`): in de huidige catalogus heeft een gebruiker geen eigen telefoonnummer, en het nummer bij de organisatie is dat van de contactpersoon (de scripts geven het aan elk account) | besluit |
+| `mail` | Gebruikersaccount: E-mailadres | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `name` | Gebruikersaccount: Voornaam, Tussenvoegsel, Achternaam; is `name` gelijk aan het e-mailadres van de organisatie, dan de naam uit `field_contact` | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `field_contact_tel` van de organisatie | Gebruikersaccount: Telefoonnummer, alleen bij het account van het aanspreekpunt (`mail` gelijk aan `field_contact_email`): in de huidige catalogus heeft een gebruiker geen eigen telefoonnummer, en het nummer bij de organisatie is dat van de contactpersoon (de scripts geven het aan elk account) | besluit |
 | `field_gemeente`, `field_leverancier`, `field_collaborations` | Accountkoppeling, één per organisatie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `mail` gelijk aan `field_contact_email` van de organisatie | Contactpersoon met Aanspreekpunt ja | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `mail` gelijk aan `field_contact_email` van de organisatie | Organisatie *heeft aanspreekpunt* dit Gebruikersaccount | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `field_notification_subscribe` | gaat niet mee: de catalogus kent geen notificaties waarop een gebruiker zich abonneert | besluit |
 
 ### Waarden: rol

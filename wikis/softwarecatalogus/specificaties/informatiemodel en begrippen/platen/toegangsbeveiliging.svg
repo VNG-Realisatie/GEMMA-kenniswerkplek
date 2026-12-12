@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1300pt" height="410pt"
+ viewBox="0.00 0.00 1300.00 410.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 388.48)">
+<title>giv_gemeenten</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-388.48 1278.35,-388.48 1278.35,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>account</title>
+<path fill="#f9d2d6" stroke="#b2323f" d="M602.62,-270.24C602.62,-270.24 476.12,-270.24 476.12,-270.24 470.12,-270.24 464.12,-264.24 464.12,-258.24 464.12,-258.24 464.12,-135.1 464.12,-135.1 464.12,-129.1 470.12,-123.1 476.12,-123.1 476.12,-123.1 602.62,-123.1 602.62,-123.1 608.62,-123.1 614.62,-129.1 614.62,-135.1 614.62,-135.1 614.62,-258.24 614.62,-258.24 614.62,-264.24 608.62,-270.24 602.62,-270.24"/>
+<polygon fill="#b2323f" stroke="#b2323f" points="482.12,-245.42 482.12,-245.42 596.62,-245.42 596.62,-245.42 482.12,-245.42"/>
+<text xml:space="preserve" text-anchor="start" x="489.5" y="-252.47" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gebruikersaccount</text>
+<text xml:space="preserve" text-anchor="start" x="486.12" y="-231.92" font-family="Helvetica,sans-Serif" font-size="11.00">Accountstatus</text>
+<text xml:space="preserve" text-anchor="start" x="486.12" y="-212.42" font-family="Helvetica,sans-Serif" font-size="11.00">E&#45;mailadres</text>
+<text xml:space="preserve" text-anchor="start" x="486.12" y="-192.92" font-family="Helvetica,sans-Serif" font-size="11.00">Naam: Achternaam</text>
+<text xml:space="preserve" text-anchor="start" x="486.12" y="-173.42" font-family="Helvetica,sans-Serif" font-size="11.00">Naam: Tussenvoegsel</text>
+<text xml:space="preserve" text-anchor="start" x="486.12" y="-153.92" font-family="Helvetica,sans-Serif" font-size="11.00">Naam: Voornaam</text>
+<text xml:space="preserve" text-anchor="start" x="486.12" y="-134.42" font-family="Helvetica,sans-Serif" font-size="11.00">Telefoonnummer</text>
+</g>
+<g id="node4" class="node">
+<title>is&#45;gekoppeld&#45;aan&#45;&#45;punt</title>
+<ellipse fill="white" stroke="black" cx="392.38" cy="-74.8" rx="1.8" ry="1.8"/>
+</g>
+<g id="edge1" class="edge">
+<title>account&#45;&gt;is&#45;gekoppeld&#45;aan&#45;&#45;punt</title>
+<path fill="none" stroke="black" d="M464.03,-130.15C461.12,-127.75 458.23,-125.4 455.38,-123.1 430.67,-103.19 399,-80.52 393.28,-76.44"/>
+<text xml:space="preserve" text-anchor="middle" x="498.2" y="-96.55" font-family="Helvetica,sans-Serif" font-size="9.00">Is gekoppeld aan / Heeft account</text>
+<text xml:space="preserve" text-anchor="middle" x="456.29" y="-106.25" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+</g>
+<g id="node2" class="node">
+<title>organisatie</title>
+<path fill="#fde0c5" stroke="#bf5f1c" d="M432.38,-36C432.38,-36 352.38,-36 352.38,-36 346.38,-36 340.38,-30 340.38,-24 340.38,-24 340.38,-12 340.38,-12 340.38,-6 346.38,0 352.38,0 352.38,0 432.38,0 432.38,0 438.38,0 444.38,-6 444.38,-12 444.38,-12 444.38,-24 444.38,-24 444.38,-30 438.38,-36 432.38,-36"/>
+<text xml:space="preserve" text-anchor="start" x="362.38" y="-15.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Organisatie</text>
+</g>
+<g id="node3" class="node">
+<title>legenda</title>
+<polygon fill="#fde0c5" stroke="none" points="1110,-339.06 1110,-358.56 1130,-358.56 1130,-339.06 1110,-339.06"/>
+<polygon fill="none" stroke="#bf5f1c" points="1110,-339.06 1110,-358.56 1130,-358.56 1130,-339.06 1110,-339.06"/>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-345.06" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1136" y="-345.06" font-family="Helvetica,sans-Serif" font-size="11.00">Organisatie</text>
+<polygon fill="#f9d2d6" stroke="none" points="1110,-315.56 1110,-335.06 1130,-335.06 1130,-315.56 1110,-315.56"/>
+<polygon fill="none" stroke="#b2323f" points="1110,-315.56 1110,-335.06 1130,-335.06 1130,-315.56 1110,-315.56"/>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-321.56" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1136" y="-321.56" font-family="Helvetica,sans-Serif" font-size="11.00">Toegangsbeveiliging</text>
+</g>
+<g id="edge2" class="edge">
+<title>is&#45;gekoppeld&#45;aan&#45;&#45;punt&#45;&gt;organisatie</title>
+<path fill="none" stroke="black" d="M392.38,-72.85C392.38,-69.61 392.38,-58.58 392.38,-47.33"/>
+<polygon fill="black" stroke="black" points="392.38,-37.52 396.88,-47.52 392.38,-41.3 392.38,-47.52 392.38,-47.52 392.38,-47.52 392.38,-41.3 387.88,-47.52 392.38,-37.52"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-52.05" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
+</g>
+<g id="node5" class="node">
+<title>is&#45;gekoppeld&#45;aan</title>
+<path fill="#f9d2d6" stroke="#b2323f" d="M434.38,-221.49C434.38,-221.49 318.38,-221.49 318.38,-221.49 312.38,-221.49 306.38,-215.49 306.38,-209.49 306.38,-209.49 306.38,-183.85 306.38,-183.85 306.38,-177.85 312.38,-171.85 318.38,-171.85 318.38,-171.85 434.38,-171.85 434.38,-171.85 440.38,-171.85 446.38,-177.85 446.38,-183.85 446.38,-183.85 446.38,-209.49 446.38,-209.49 446.38,-215.49 440.38,-221.49 434.38,-221.49"/>
+<polygon fill="#b2323f" stroke="#b2323f" points="324.38,-196.67 324.38,-196.67 428.38,-196.67 428.38,-196.67 324.38,-196.67"/>
+<text xml:space="preserve" text-anchor="start" x="328.38" y="-203.72" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Accountkoppeling</text>
+<text xml:space="preserve" text-anchor="start" x="328.38" y="-183.17" font-family="Helvetica,sans-Serif" font-size="11.00">Gebruikersrol</text>
+</g>
+<g id="edge3" class="edge">
+<title>is&#45;gekoppeld&#45;aan&#45;&gt;is&#45;gekoppeld&#45;aan&#45;&#45;punt</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M379.61,-171.41C383.92,-139.12 391.13,-85.11 392.23,-76.87"/>
+</g>
+<g id="node6" class="node">
+<title>r8&#45;naam&#45;contactpersoon</title>
+<polygon fill="none" stroke="black" points="528.75,-355.06 0,-355.06 0,-319.06 534.75,-319.06 534.75,-349.06 528.75,-355.06"/>
+<polyline fill="none" stroke="black" points="528.75,-355.06 528.75,-349.06"/>
+<polyline fill="none" stroke="black" points="534.75,-349.06 528.75,-349.06"/>
+<text xml:space="preserve" text-anchor="middle" x="267.38" y="-333.36" font-family="Helvetica,sans-Serif" font-size="11.00">R8: Een gebruikersaccount dat aanspreekpunt of contactpersoon is, heeft een voornaam en achternaam</text>
+</g>
+<g id="edge4" class="edge">
+<title>r8&#45;naam&#45;contactpersoon&#45;&gt;account</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M336.62,-318.61C373.36,-307.7 418.41,-291.63 455.38,-270.24 458.21,-268.6 461.04,-266.86 463.85,-265.03"/>
+</g>
+<g id="node7" class="node">
+<title>r9&#45;namens&#45;de&#45;eigen&#45;organisatie</title>
+<polygon fill="none" stroke="black" points="1063.75,-355.06 553,-355.06 553,-319.06 1069.75,-319.06 1069.75,-349.06 1063.75,-355.06"/>
+<polyline fill="none" stroke="black" points="1063.75,-355.06 1063.75,-349.06"/>
+<polyline fill="none" stroke="black" points="1069.75,-349.06 1063.75,-349.06"/>
+<text xml:space="preserve" text-anchor="middle" x="811.38" y="-333.36" font-family="Helvetica,sans-Serif" font-size="11.00">R9: Een aanspreekpunt of contactpersoon treedt op namens de organisatie waarvoor hij die rol heeft</text>
+</g>
+<g id="edge5" class="edge">
+<title>r9&#45;namens&#45;de&#45;eigen&#45;organisatie&#45;&gt;account</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M777.2,-318.67C736.75,-298.09 668.18,-263.2 615.03,-236.16"/>
+</g>
+</g>
+</svg>

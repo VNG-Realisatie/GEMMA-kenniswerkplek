@@ -52,7 +52,7 @@ begrippen:
   - id: beschikbaarheid
     naam: Beschikbaarheid
     groep: BIV-classificatie
-    definitie: Classificatie van de beschikbaarheid.
+    definitie: 'Eigen classificatie van de beschikbaarheid door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
     waardenlijst: biv-niveau
     kardinaliteit: 0..1
@@ -63,7 +63,7 @@ begrippen:
   - id: integriteit
     naam: Integriteit
     groep: BIV-classificatie
-    definitie: Classificatie van de integriteit.
+    definitie: 'Eigen classificatie van de integriteit door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
     waardenlijst: biv-niveau
     kardinaliteit: 0..1
@@ -74,7 +74,7 @@ begrippen:
   - id: vertrouwelijkheid
     naam: Vertrouwelijkheid
     groep: BIV-classificatie
-    definitie: Classificatie van de vertrouwelijkheid.
+    definitie: 'Eigen classificatie van de vertrouwelijkheid door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
     waardenlijst: biv-niveau
     kardinaliteit: 0..1
@@ -120,86 +120,6 @@ begrippen:
     type: ja/nee
     kardinaliteit: 0..1
     bron: '[#105](../../bronduidingen/issues/105.md) r5; [Gebruik 39](../eisen/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten); besluit van de redacteur, 2026-12-03'
-    giv:
-      ontbreekt: true
-- id: overeenkomst
-  naam: Overeenkomst
-  soort: entiteit
-  archi: id-20b7f683a2bc4be29dd1e72d4be22cbf
-  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een of meer gebruiken van dezelfde afnemer, en via die gebruiken het softwareproduct, de dienst of de koppeling. Optioneel: de afnemer kiest of zij bij een gebruik een overeenkomst vastlegt, en of zij die deelt met andere afnemers (*Gedeeld*). Of de overeenkomst nu al in de catalogus komt of later, is een vraag aan de product owner ([todo](../../todo.md)). Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Overeenkomst (Contract); PvE 36 (geciteerd in [#17](../../bronduidingen/issues/17.md)); besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)); besluit van de redacteur, 2026-12-12 (optioneel, delen, alleen via gebruik)'
-  andere_termen: 'PvE 36: contractinformatie'
-  giv:
-    element: Contract
-    afwijking: 'zonder `contractnummer`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03)'
-  attributen:
-  - id: overeenkomsttype
-    naam: Overeenkomsttype
-    definitie: Soort overeenkomst.
-    type: waardenlijst
-    waardenlijst: overeenkomsttype
-    kardinaliteit: '1'
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie)'
-    giv:
-      ontbreekt: true
-  - id: ingangsdatum
-    naam: Ingangsdatum
-    groep: Looptijd
-    definitie: Begin van de looptijd.
-    type: datum
-    kardinaliteit: '1'
-    bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    giv:
-      element: ingangsdatum
-  - id: afloopdatum
-    naam: Afloopdatum
-    groep: Looptijd
-    definitie: Einde van de looptijd.
-    type: datum
-    kardinaliteit: 0..1
-    bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
-    giv:
-      element: afloopdatum
-  - id: eenmalige-kosten
-    naam: Eenmalige kosten
-    groep: Prijs
-    definitie: Bedrag.
-    type: bedrag
-    kardinaliteit: 0..1
-    bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    giv:
-      ontbreekt: true
-  - id: jaarlijkse-kosten
-    naam: Jaarlijkse kosten
-    groep: Prijs
-    definitie: Bedrag per jaar.
-    type: bedrag
-    kardinaliteit: 0..1
-    bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    giv:
-      ontbreekt: true
-  - id: verlengingsopties
-    naam: Verlengingsopties
-    definitie: Mogelijkheden om de overeenkomst te verlengen.
-    type: tekst
-    kardinaliteit: 0..1
-    bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
-    giv:
-      ontbreekt: true
-  - id: naam
-    naam: Overeenkomstnaam
-    definitie: Naam waaronder de afnemer de overeenkomst herkent, om haar bij meer gebruiken te kiezen.
-    type: tekst
-    kardinaliteit: '1'
-    bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (overgenomen uit het GIV)'
-    giv:
-      element: titel
-  - id: gedeeld
-    naam: Gedeeld
-    definitie: Of de afnemer de overeenkomst deelt met andere afnemers; een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf.
-    type: ja/nee
-    kardinaliteit: '1'
-    bron: besluit van de redacteur, 2026-12-12 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))
     giv:
       ontbreekt: true
 - id: gebruik-betreft-software
@@ -289,7 +209,7 @@ begrippen:
   naam: Heeft contactpersoon
   soort: relatie
   van: gebruik
-  naar: contactpersoon
+  naar: account
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Is contactpersoon voor
@@ -311,20 +231,6 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *geregistreerd door*'
   giv:
     ontbreekt: true
-- id: overeenkomst-betreft-gebruik
-  naam: Betreft
-  soort: relatie
-  van: overeenkomst
-  naar: gebruik
-  kardinaliteit_van: 0..*
-  kardinaliteit_naar: 1..*
-  terugnaam: Heeft overeenkomst
-  archi: id-f1fb832920374085adea0f4088b52961
-  definitie: De gebruiken van dezelfde afnemer die de overeenkomst betreft; bij een raamovereenkomst voor meer afnemers registreert elke afnemer haar eigen overeenkomst ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)).
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *betreft*; besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
-  giv:
-    element: Contract betreft Voorzieninggebruik
-    afwijking: een of meer gebruiken in plaats van één ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))
 - id: r6-gebruik-betreft
   naam: Een gebruik betreft precies één softwareproduct, dienst of koppeling
   soort: regel
@@ -354,7 +260,7 @@ begrippen:
   naam: BIV-niveau
   soort: waardenlijst
   beheer: functioneel beheerder
-  definitie: 'Niveau van beschikbaarheid, integriteit en vertrouwelijkheid in een BIV-classificatie: laag, midden, hoog. *Afgeleid:* het GIV heeft vrije tekst, en laag, midden, hoog is een gangbare indeling; ter bevestiging aan de product owner ([todo](../../todo.md)).'
+  definitie: 'Niveau van beschikbaarheid, integriteit en vertrouwelijkheid in een BIV-classificatie: laag, midden, hoog. *Afgeleid:* het GIV heeft vrije tekst, en laag, midden, hoog is een gangbare indeling; de GEMMA geeft de BIV-referentie van een referentiecomponent als 1, 2 of 3; ter bevestiging aan de product owner ([todo](../../todo.md)). Dezelfde lijst voor de BIV-classificatie van een gebruik en de BIV-referentie van een referentiecomponent, zodat de referentie als startpunt dient (besluit van de redacteur, 2026-12-12).'
   bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03'
   giv:
     element: BIV-classificatiegegevens
@@ -365,15 +271,5 @@ begrippen:
   bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
   andere_termen: 'PvE 8: "als concept"; [#54](../../bronduidingen/issues/54.md) r6: suggestie. Archi-model: ontbreekt (Gebruik *geregistreerd door* Organisatie, zonder bevestigingsstatus). Een voorgesteld gebruik is een gebruik met bevestigingsstatus voorgesteld: het staat in het applicatieoverzicht van de afnemer tot die het bevestigt of afwijst, en telt pas na bevestiging mee'
   beheer: vast
-  giv:
-    ontbreekt: true
-- id: overeenkomsttype
-  naam: Overeenkomsttype
-  soort: waardenlijst
-  archi: id-d1f4e58b456f4034a330406bc7955618
-  definitie: 'Gebruiksrecht, abonnement, verwerkersovereenkomst, dienstverleningsovereenkomst (bij het gebruik van een dienst). Contract is geen type: het is de GIV-naam van de hele overeenkomst.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
-  andere_termen: 'Archi-model tot 2026-12-03: ook Contract, als groep boven gebruiksrecht en abonnement'
-  beheer: functioneel beheerder
   giv:
     ontbreekt: true
