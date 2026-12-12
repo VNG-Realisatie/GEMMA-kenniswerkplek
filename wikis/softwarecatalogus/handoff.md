@@ -31,9 +31,9 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Ter beoordeling door de redacteur
 
-1. R8 maakt voornaam en achternaam verplicht voor een aanspreekpunt of contactpersoon (eerder: Naam bij de contactpersoon); telefoonnummer blijft optioneel.
-2. Een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf (tot de product owner over de VNG-raadpleger beslist).
-3. Gebruik 36 en 40 kregen geen Wijzigingen-rij (de pagina heeft er geen).
+1. Gebruik 36 en 40 kregen geen Wijzigingen-rij: Gebruik is nog niet vrijgegeven en heeft geen sectie *Wijzigingen*. Voorstel: zo laten.
+
+Verwerkt (2026-12-12): R8 (voornaam en achternaam verplicht voor aanspreekpunt en contactpersoon) akkoord. Het delen van overeenkomsten en documenten (zelf kiezen, en wie ziet wat niet gedeeld is) ligt bij de product owner ([todo](todo.md)); het model houdt tot dan *Gedeeld* bij beide. De leeslijst in `todo.md` hoeft niet vóór de merge.
 
 ## Volgende klus op `GIV-gemeenten`
 
