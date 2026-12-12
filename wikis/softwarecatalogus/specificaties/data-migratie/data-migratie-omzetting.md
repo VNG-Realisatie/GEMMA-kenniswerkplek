@@ -192,9 +192,9 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| `product_version_id_1` | Koppeling *verbindt* de eerste applicatie (A) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `product_version_id_2`, een pakketversie | Interne koppeling *verbindt met* de tweede applicatie (B) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `product_version_id_2`, een external component | Externe koppeling *verbindt met* de Buitengemeentelijke voorziening op `field_guid` | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `product_version_id_1` | de applicatie links in de koppeling (A): zij *heeft interne* of *externe koppeling met* wat rechts staat | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `product_version_id_2`, een pakketversie | Applicatie A *heeft interne koppeling met* de tweede applicatie (B), met de Koppeling als relatieklasse | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `product_version_id_2`, een external component | Applicatie A *heeft externe koppeling met* de Buitengemeentelijke voorziening op `field_guid`, met de Koppeling als relatieklasse | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `product_version_id_intermediair` | Koppeling *loopt via* het Softwareproduct van die versie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_direction` | Richting, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_protocol` | Protocol, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
@@ -205,7 +205,7 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `organisation_id`, `samenwerking_id` | Afnemer *is eigenaar van* de Koppeling en *is geregistreerd door*; Gebruik van de Koppeling | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| type norm, custom, unknown | niet migreren; Interne koppeling of Externe koppeling volgt uit wat de koppeling verbindt | besluit, [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) |
+| type norm, custom, unknown | niet migreren; interne of externe koppeling volgt uit wat de koppeling verbindt | besluit, [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) |
 
 ### Waarden: richting
 

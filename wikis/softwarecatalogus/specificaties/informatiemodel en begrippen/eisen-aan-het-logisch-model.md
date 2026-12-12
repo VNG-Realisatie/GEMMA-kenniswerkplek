@@ -1,7 +1,7 @@
 ---
 id: eisen-aan-het-logisch-model
 type: specificaties
-bijgewerkt: 2026-12-11
+bijgewerkt: 2026-12-12
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -19,12 +19,12 @@ Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waar
 | Aanbieder | Organisatierol aanbieder; een organisatie heeft een of twee organisatierollen, een koepelorganisatie ook geen. |
 | Afnemer | Organisatierol afnemer. |
 | Applicatie | Softwaretype Applicatie. |
+| Applicatie heeft externe koppeling met Buitengemeentelijke voorziening | Koppelingtype Extern; volgt uit wat de koppeling verbindt. |
+| Applicatie heeft interne koppeling met Applicatie | Koppelingtype Intern; volgt uit wat de koppeling verbindt. |
 | Bedrijfsobject | ArchiMate-type `BusinessObject`, GEMMA type *Bedrijfsobject*. |
 | Buitengemeentelijke voorziening | ArchiMate-type `ApplicationComponent`, GEMMA type *Buitengemeentelijke voorziening*. |
 | Community | Organisatietype Community. |
-| Externe koppeling | Koppelingtype Extern; volgt uit wat de koppeling verbindt. |
 | Gemeente | Organisatietype Gemeente; het GIV heeft de codelijst zonder waarden. |
-| Interne koppeling | Koppelingtype Intern; volgt uit wat de koppeling verbindt. |
 | Koepelorganisatie | Organisatietype Koepelorganisatie. |
 | Leverancier | Organisatietype Leverancier. |
 | Organisatie | Een intern, uniek ID dat de catalogus toekent (Object ID); geen KvK-nummer ([document Registratie van organisaties](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4, §9). |

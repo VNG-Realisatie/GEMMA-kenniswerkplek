@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
+Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
 
 ## Gedaan op `GIV-gemeenten`
 
@@ -12,24 +12,26 @@ Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is
   - Wijzigingen-rij van 2026-12-11 bij [Organisatie](specificaties/eisen/organisatie.md#wijzigingen), [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md#wijzigingen) en eis 93; geen wijziging van de inhoud.
   - Controles: `llmwiki lint`, `validate --schema page`, `informatiemodel.py render --controleer`, een eigen controle van links en ankers, pytest.
 
-## Ter beoordeling door de redacteur
-
-1. De selectie van de praatplaat: met overeenkomst, zonder softwareversie, sector en de soorten referentieconcept.
-2. Eis 93: het GIV-Gemeenten is het model van de catalogus, het Archi-model een bron.
-3. Open vanuit blok 4: Overeenkomst *betreft* Softwareproduct en Dienst naast Gebruik (nodig?); één aanbieder per overeenkomst; contactpersoon `0..*`; Dienst *maakt gebruik van* Dienst niet overgenomen.
-4. Afbeelding op het GIV zonder definitie in het GIV: Systeemsoftware → voorzieningstype `infrastructuur`, Verbindingsrol → `Grondslaglijst` (verplicht, aanbevolen, geen). Alternatief: *ontbreekt in het GIV*.
-5. Blok 5, keuzes van de AI die de redacteur kan terugdraaien:
-   - Besluit van de redacteur, 2026-12-11: *Informatiestroom* vervalt (de term is *gegevensuitwisseling*); het Archi-model is historisch en deze wiki is leidend. Verwerkt in [Bronnen](docs/bronnen.md), de [Voorrang-plaat](specificaties/processen/voorrang.svg), de werkregels en de skill `softwarecatalogus-bron-toevoegen`; de bronduidingen van issues en documenten noemen het Archi-model nog *leidend*, als weergave van hun tijd.
-   - De eerdere punten ter beoordeling zijn als akkoord aangenomen.
-   - Alleen Organisatie en Toegangsbeveiliging kregen een Wijzigingen-rij; de andere eisenpagina's alleen een nieuwe term, zonder rij.
-   - De compliancy-rij `compliancy_indicated` n in de migratie geeft nu "geen Compliancy".
-6. De pagina's om te lezen: [Begrippen](specificaties/informatiemodel%20en%20begrippen/begrippen.md), [Organisatie](specificaties/eisen/organisatie.md), [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md), [Aanbod](specificaties/eisen/aanbod.md), [Gebruik](specificaties/eisen/gebruik.md), [Referentiearchitectuur](specificaties/eisen/referentiearchitectuur.md), [API](specificaties/eisen/api.md), [Data-migratie](specificaties/data-migratie/data-migratie.md) en het [proces Toegangsbeveiliging](specificaties/processen/toegangsbeveiliging-proces.svg).
-
 ## Blok 6 (2026-12-11): export naar Archi
 
-- `tools/archi_export.py` zet het GIV-Gemeenten om naar de invoer van de skill `archimate-export` en roept haar aan; regel in `werkwijze/regels/specificaties.md`, test in `tools/tests/test_sc_archi_export.py`.
-- Besluiten van de redacteur: objecten en relaties (geen attributen), prefix `giv-gemeenten`, naam en documentatie van gekoppelde objecten komen uit het GIV-Gemeenten, per domein een Grouping en geen views (die maakt de redacteur in Archi op basis van de groupings).
-- Proefrun tegen het Archi-model van 2026-12-03b: 24 nieuwe en 37 gekoppelde elementen, 90 nieuwe en 41 gekoppelde relaties; het rapport noemt de 37 gekoppelde objecten waarvan naam of documentatie verandert. Een relatie wordt alleen gekoppeld als het Archi-model er een met dezelfde uiteinden heeft; de andere oude Archi-relaties blijven ongemoeid.
+- `tools/archi_export.py` zet het GIV-Gemeenten om naar de invoer van de skill `archimate-export`; regel in `werkwijze/regels/specificaties.md`, test in `tools/tests/test_sc_archi_export.py`. Objecten en relaties zonder attributen, prefix `giv-gemeenten`, per domein een Grouping, geen views.
+
+## Oordeel van de redacteur verwerkt (2026-12-12)
+
+- Koppeling is de relatieklasse van twee relaties: Applicatie *heeft interne koppeling met* Applicatie (self-loop) en Applicatie *heeft externe koppeling met* Buitengemeentelijke voorziening, zoals in het Archi-model; de specialisaties Interne en Externe koppeling en *verbindt (met)* vervallen. `informatiemodel.py` kent `relatieklasse: <id van een entiteit>` (plaat: de lijn via een punt, gestippeld naar het vak van de entiteit); `archi_export.py` maakt een Association van Koppeling naar de relatie en koppelt een bestaande. Aangepast: Gebruik 40, de omzettingstabel van de migratie, de praatplaat.
+- Overeenkomst is optioneel, kan gedeeld worden (attribuut Gedeeld) en betreft alleen gebruiken; *betreft* Softwareproduct en Dienst vervallen. Gebruik 36 aangepast; vragen aan de product owner: nu of later, en ziet de VNG-raadpleger een overeenkomst die niet gedeeld is ([todo](todo.md)).
+- Contactpersoon heeft Naam (1) en Telefoonnummer (0..1) en hoort 1..1 bij een account.
+- Dienst *maakt gebruik van* Dienst, op het GIV afgebeeld als Voorzieningaanbod *omvat* Voorzieningaanbod; gekoppeld aan de Archi-relatie *maakt gebruikt van*.
+- De waardenlijsten van het GIV zijn voorbeelden; de afbeelding erop heeft wijzigingen van het GIV tot gevolg (inleiding van [Afbeelding op het GIV](specificaties/informatiemodel%20en%20begrippen/afbeelding-op-het-giv.md) en van het GIV-Gemeenten).
+- Punten 2 en 5 akkoord; de pagina's om te lezen staan in [todo](todo.md#te-lezen-door-de-redacteur).
+- Proefexport tegen het Archi-model van 2026-12-03b: 22 nieuwe en 37 gekoppelde elementen, 87 nieuwe en 40 gekoppelde relaties. De interne en externe koppeling worden nieuwe relaties: in Archi lopen ze tussen Software (en BGV → Software), in het GIV-Gemeenten vanaf Applicatie; de oude Archi-relaties blijven ongemoeid.
+
+## Ter beoordeling door de redacteur
+
+1. Contactpersoon–Account 1..1 is gelezen als: elke contactpersoon hoort bij precies één account en elk account heeft precies één contactpersoon. Bedoeld was misschien: een account heeft hoogstens één contactpersoon (0..1).
+2. Telefoonnummer van de contactpersoon is optioneel (0..1), naam verplicht.
+3. Een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf (tot de product owner over de VNG-raadpleger beslist).
+4. Gebruik 36 en 40 kregen geen Wijzigingen-rij (de pagina heeft er geen).
 
 ## Volgende klus op `GIV-gemeenten`
 
@@ -45,6 +47,6 @@ Overdracht van 2026-12-11; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Advies en startprompt
 
-Wacht op het oordeel van de redacteur over blok 5 en op de import in Archi. Verwerken van wat daaruit komt: nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
+Wacht op het oordeel van de redacteur over de punten hierboven en op de import in Archi. Verwerken: nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
 
-> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; blok 6 (tools/archi_export.py) is klaar; verwerk de opmerkingen van de redacteur over blok 5 en over de import in Archi. Commit met prefix update: of tools:.
+> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; het oordeel over blok 5 is verwerkt (koppeling als relatieklasse, overeenkomst optioneel); verwerk de opmerkingen van de redacteur over de punten ter beoordeling en over de import in Archi. Commit met prefix update: of tools:.

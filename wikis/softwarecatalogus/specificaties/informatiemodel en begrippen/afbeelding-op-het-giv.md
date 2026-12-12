@@ -1,7 +1,7 @@
 ---
 id: afbeelding-op-het-giv
 type: specificaties
-bijgewerkt: 2026-12-11
+bijgewerkt: 2026-12-12
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -9,6 +9,8 @@ bijgewerkt: 2026-12-11
 # Afbeelding op het GIV
 
 Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), *ontbreekt in het GIV*, of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De opdrachtnemer gebruikt de tabel om het GIV-Gemeenten om te zetten naar het GIV ([93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)) (afspraak met de opdrachtnemer, 2026-12-10).
+
+De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gemeenten is afgebeeld op een waarde die het GIV niet definieert, zoals Systeemsoftware op voorzieningstype `infrastructuur` en Verbindingsrol op de `Grondslaglijst`, heeft de afbeelding een wijziging van het GIV tot gevolg; de opdrachtnemer neemt die op in de omzetting (besluit van de redacteur, 2026-12-12).
 
 | Element | GIV |
 |---|---|
@@ -42,6 +44,8 @@ Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](
 | Alle objecten: Mutatiedatum | `mutatiedatum` — *bewuste afwijking:* bij elk object in plaats van alleen bij Voorzieninggebruik (besluit van de redacteur, 2026-12-03) |
 | Applicatie | `Voorzieningstypelijst: software` |
 | Applicatie beheert of raadpleegt Bedrijfsobject | *ontbreekt in het GIV* |
+| Applicatie heeft externe koppeling met Buitengemeentelijke voorziening | *ontbreekt in het GIV* |
+| Applicatie heeft interne koppeling met Applicatie | `Voorzieningversie heeft koppeling met Voorzieningversie` |
 | Applicatie is geschikt voor Referentiecomponent | `Referentieconcept beschrijft Voorzieningversie` |
 | Applicatieservice | `Referentieconcepttypelijst: applicatieservice` |
 | Bedrijfsfunctie | `Referentieconcepttypelijst: bedrijfsfunctie` |
@@ -56,11 +60,14 @@ Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](
 | Contactpersoon | *ontbreekt in het GIV* |
 | Contactpersoon hoort bij Account | *ontbreekt in het GIV* |
 | Contactpersoon: Aanspreekpunt | `isAanspreekpunt` — *bewuste afwijking:* in het GIV bij de gebruikersrol, "contactpersoon die een Organisatie vertegenwoordigd"; hier bij de contactpersoon |
+| Contactpersoon: Naam | *ontbreekt in het GIV* |
+| Contactpersoon: Telefoonnummer | *ontbreekt in het GIV* |
 | Dienst | `Voorzieningaanbod` |
 | Dienst heeft contactpersoon Contactpersoon | *ontbreekt in het GIV* |
 | Dienst is aangeboden voor Koppeling | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Dienst is aangeboden voor Softwareproduct | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Dienst is geregistreerd door Organisatie | *ontbreekt in het GIV* |
+| Dienst maakt gebruik van Dienst | `Voorzieningaanbod omvat Voorzieningaanbod` |
 | Dienst: Dienstnaam | `naam` |
 | Dienst: Diensttype | `leveranciersorganisatierol` |
 | Dienst: Omschrijving | `omschrijving` |
@@ -83,8 +90,6 @@ Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](
 | Document: Toelichting | *ontbreekt in het GIV* |
 | Documenttype | *ontbreekt in het GIV* |
 | Doelgroep | *ontbreekt in het GIV* |
-| Externe koppeling | *ontbreekt in het GIV* |
-| Externe koppeling verbindt met Buitengemeentelijke voorziening | *ontbreekt in het GIV* |
 | Gebruik | `Voorzieninggebruik` — *bewuste afwijking:* over een softwareproduct, een dienst of een koppeling met nul of meer versies in plaats van over één versie; zonder `beheerder` (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../../todo.md)) (besluit van de redacteur, 2026-12-03) |
 | Gebruik betreft Dienst | *ontbreekt in het GIV* |
 | Gebruik betreft Koppeling | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
@@ -115,15 +120,12 @@ Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](
 | GEMMA-domein is afkomstig uit Referentiearchitectuur | *ontbreekt in het GIV* |
 | GEMMA-domein: Domeinnaam | *ontbreekt in het GIV* |
 | Hostinglocatie, jurisdictie | *ontbreekt in het GIV* |
-| Interne koppeling | *ontbreekt in het GIV* |
-| Interne koppeling verbindt met Applicatie | `Voorzieningversie heeft koppeling met Voorzieningversie` |
 | Is gekoppeld aan: Gebruikersrol | `roltype` |
 | Koepelorganisatie | `Organisatietype` |
 | Koppeling | `Koppeling` |
 | Koppeling implementeert Standaardversie | *ontbreekt in het GIV* |
 | Koppeling is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Koppeling loopt via Softwareproduct | *ontbreekt in het GIV* |
-| Koppeling verbindt Applicatie | `Voorzieningversie heeft koppeling met Voorzieningversie` |
 | Koppeling wisselt uit Bedrijfsobject | *ontbreekt in het GIV* |
 | Koppeling: Aanbodstatus | *ontbreekt in het GIV* |
 | Koppeling: Afgewezen | *ontbreekt in het GIV* |
@@ -146,9 +148,8 @@ Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](
 | Organisatie: Organisatienaam | `organisatienaam` |
 | Organisatie: Registratiestatus | *ontbreekt in het GIV* |
 | Overeenkomst | `Contract` — *bewuste afwijking:* zonder `contractnummer`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03) |
-| Overeenkomst betreft Dienst | `Contract betreft Voorzieningaanbod` |
 | Overeenkomst betreft Gebruik | `Contract betreft Voorzieninggebruik` — *bewuste afwijking:* een of meer gebruiken in plaats van één ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)) |
-| Overeenkomst betreft Softwareproduct | *ontbreekt in het GIV* |
+| Overeenkomst: Gedeeld | *ontbreekt in het GIV* |
 | Overeenkomst: Looptijd: Afloopdatum | `afloopdatum` |
 | Overeenkomst: Looptijd: Ingangsdatum | `ingangsdatum` |
 | Overeenkomst: Overeenkomstnaam | `titel` |

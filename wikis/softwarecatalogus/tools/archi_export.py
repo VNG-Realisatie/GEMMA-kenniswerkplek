@@ -1,7 +1,7 @@
 """Export van het GIV-Gemeenten naar Archi: zet de YAML in `werkwijze/informatiemodel/` om naar de invoer (JSON) van de skill `archimate-export`.
 
 Afspraken (besluiten van de redacteur, 2026-12-11):
-- Entiteiten, specialisaties en waardenlijsten worden DataObjects; een specialisatie krijgt een Specialization-relatie naar haar generalisatie; elke relatie met uiteinden wordt een relatie tussen die objecten. Attributen en waarden staan alleen in de documentatie van hun object.
+- Entiteiten, specialisaties en waardenlijsten worden DataObjects; een specialisatie krijgt een Specialization-relatie naar haar generalisatie; elke relatie met uiteinden wordt een relatie tussen die objecten. Een entiteit die de relatieklasse van een relatie is (Koppeling), krijgt een Association naar die relatie (besluit van de redacteur, 2026-12-12). Attributen en waarden staan alleen in de documentatie van hun object.
 - Per domein (sectie van pagina.yaml) een Grouping met een Aggregation-relatie naar elk object van het domein. De views maakt de redacteur in Archi zelf op basis van de groupings; de export schrijft er geen.
 - Wat al een Archi-id heeft (`archi`) wordt gekoppeld (naam en documentatie komen uit het GIV-Gemeenten, dat leidend is); de rest is nieuw. Een relatie wordt alleen gekoppeld als het Archi-model een relatie met dezelfde uiteinden heeft; anders is zij nieuw, en blijft de oude Archi-relatie ongemoeid.
 - Prefix `giv-gemeenten`; de namespace verandert nooit.
@@ -71,7 +71,7 @@ def documentatie(model, b: dict) -> str:
 
 def bouw(model, doel: dict[str, ET.Element]) -> dict:
     """De invoer van de skill. `doel`: de objecten van het Archi-model dat de export bijwerkt."""
-    namen = model.per_id()
+    namen, soorten = model.per_id(), model.soorten()
     domein_van = {i: kop for i, kop in model.domein().items()}
     folders = [
         {"key": DOMEIN_MAP, "name": "GIV-Gemeenten", "parent": "application"},
@@ -114,9 +114,22 @@ def bouw(model, doel: dict[str, ET.Element]) -> dict:
             relaties.append(r)
         elif b["soort"] == "relatie" and b.get("van"):
             r = {"key": b["id"], "type": "Association", "source": b["van"], "target": b["naar"], "name": b["naam"], "documentation": documentatie(model, b), "properties": {"id": b["id"], "soort": "relatie"}, "directed": True}
-            if gevonden := archi_relatie(b, None, b["van"], b["naar"]):
+            gevonden = archi_relatie(b, None, b["van"], b["naar"])
+            if gevonden:
                 r = {"key": b["id"], "type": doel[gevonden].get(XSI).removeprefix("archimate:").removesuffix("Relationship"), "source": b["van"], "target": b["naar"], "id": gevonden}
             relaties.append(r)
+            if klasse := informatiemodel.relatieklasse_object(b, soorten):
+                # relatieklasse (UML): een Association van het object naar de relatie, zoals in het Archi-model
+                sleutel = f"relatieklasse-{b['id']}"
+                k = {"key": sleutel, "type": "Association", "source": klasse, "target": b["id"], "properties": {"id": b["id"], "soort": "relatieklasse"}}
+                if gevonden and klasse in gekoppeld:  # een bestaande Association tussen het object en de gekoppelde relatie, in welke richting ook
+                    for i in archi_ids(b):
+                        a = doel.get(i)
+                        if a is not None and a.get(XSI) == "archimate:AssociationRelationship" and {a.get("source"), a.get("target")} == {gekoppeld[klasse], gevonden}:
+                            van_object = a.get("source") == gekoppeld[klasse]
+                            k = {"key": sleutel, "type": "Association", "source": klasse if van_object else b["id"], "target": b["id"] if van_object else klasse, "id": i}
+                            break
+                relaties.append(k)
 
     for kop, inhoud in model.secties:
         if kop.get("bestand") is None or model.op_aanvullingen(kop):

@@ -78,6 +78,9 @@ class Model:
     def per_id(self) -> dict[str, dict]:
         return {b["id"]: b for b in self.begrippen()}
 
+    def soorten(self) -> dict[str, str]:
+        return {b["id"]: b["soort"] for b in self.begrippen()}
+
     def op_aanvullingen(self, kop: dict) -> bool:
         return kop.get("pagina") == OP_AANVULLINGEN
 
@@ -130,6 +133,12 @@ def controleer_giv(naam: str, giv) -> list[str]:
     return fouten
 
 
+def relatieklasse_object(r: dict, ids: dict[str, str]) -> str | None:
+    """De entiteit die de relatieklasse van een relatie is (UML: een associatieklasse die zelf relaties heeft, zoals Koppeling), of None. Een relatieklasse die alleen een naam is, hoort bij de attributen van de relatie zelf."""
+    k = r.get("relatieklasse")
+    return k if isinstance(k, str) and ids.get(k) == "entiteit" else None
+
+
 def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
     """Specialisatie met generalisatie, relatie met uiteinden, regel bij een object, ArchiMate- en GEMMA-type."""
     fouten: list[str] = []
@@ -169,8 +178,10 @@ def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
                 fouten += [f"{naam}: onbekende {v} {b[v]!r}" for v in EINDEN[2:] if v in b and not KARDINALITEIT.match(str(b[v]))]
             elif "terugnaam" in b:
                 fouten.append(f"{naam}: terugnaam hoort bij een relatie met uiteinden")
-            if "relatieklasse" in b and not (b.get("attributen") and isinstance(b["relatieklasse"], str) and b["relatieklasse"].strip()):
-                fouten.append(f"{naam}: relatieklasse is een naam en hoort bij een relatie met attributen")
+            if "relatieklasse" in b and not relatieklasse_object(b, ids) and not (b.get("attributen") and isinstance(b["relatieklasse"], str) and b["relatieklasse"].strip()):
+                fouten.append(f"{naam}: relatieklasse is de id van een entiteit (zonder attributen bij de relatie), of een naam bij een relatie met attributen")
+            if relatieklasse_object(b, ids) and ("van" not in b or b.get("attributen")):
+                fouten.append(f"{naam}: een entiteit als relatieklasse hoort bij een relatie met uiteinden en zonder eigen attributen")
         else:
             fouten += [f"{naam}: veld {v} hoort bij een relatie" for v in (*EINDEN[1:], "terugnaam", "relatieklasse") if v in b]
         if soort == "regel":
@@ -306,6 +317,8 @@ def relatiedefinitie(model: Model, r: dict) -> str:
     zin = f"{namen[r['van']]['naam']} ({r['kardinaliteit_van']}) {r['naam'].lower()} {namen[r['naar']]['naam']} ({r['kardinaliteit_naar']})."
     if r.get("terugnaam"):
         zin += f" Terug: {namen[r['naar']]['naam']} {r['terugnaam'].lower()} {namen[r['van']]['naam']}."
+    if klasse := relatieklasse_object(r, model.soorten()):
+        zin += f" Relatieklasse: {namen[klasse]['naam']}."
     return f"{zin} {r['definitie']}"
 
 
@@ -529,8 +542,9 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         relaties, specialisaties, objecten = praatplaat_selectie(model)
     elif overzicht:
         relaties, specialisaties, objecten = overzicht_selectie(model, relaties, specialisaties, objecten)
-    for b in relaties + specialisaties:  # een uiteinde in een ander domein staat erbij, zonder attributen
-        for eind in (b["van"], b.get("naar")):
+    soorten = model.soorten()
+    for b in relaties + specialisaties:  # een uiteinde of relatieklasse in een ander domein staat erbij, zonder attributen
+        for eind in (b["van"], b.get("naar"), relatieklasse_object(b, soorten)):
             if eind and eind not in getoond:
                 objecten.append(namen[eind])
                 getoond.add(eind)
@@ -553,15 +567,19 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         regels += [f'  "g{n}" -> "{k["id"]}" [arrowhead=none];' for k in alfabetisch(kinderen)]
     for r in alfabetisch(relaties):
         naam = f"{r['naam']} / {r['terugnaam']}" if r.get("terugnaam") and not overzicht else r["naam"]  # het overzicht spaart breedte
-        if r.get("attributen") and not overzicht:
-            # relatieklasse (UML): de lijn loopt via een punt, waaraan het vak met de attributen met een stippellijn hangt
+        klasse_object = relatieklasse_object(r, soorten)
+        if klasse_object or (r.get("attributen") and not overzicht):
+            # relatieklasse (UML): de lijn loopt via een punt, waaraan het vak van de klasse met een stippellijn hangt;
+            # een entiteit als relatieklasse staat al als vak op de plaat, een relatie met attributen krijgt een eigen vak
             punt = f'{r["id"]}--punt'
+            van, naar = ("", "") if praatplaat else (f', taillabel="{r["kardinaliteit_van"]}"', f'headlabel="{r["kardinaliteit_naar"]}", ')
             regels.append(f'  "{punt}" [shape=point, width=0.05, label=""];')
-            regels.append(f'  "{r["van"]}" -> "{punt}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", arrowhead=none];')
-            regels.append(f'  "{punt}" -> "{r["naar"]}" [headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
-            klasse = {"id": r["id"], "naam": r.get("relatieklasse", r["naam"]), "attributen": r["attributen"]}
-            regels.append(f"  {knoop(klasse, True, domein[r['id']])}")
-            regels.append(f'  "{r["id"]}" -> "{punt}" [style=dashed, arrowhead=none];')
+            regels.append(f'  "{r["van"]}" -> "{punt}" [label="{naam}"{van}, arrowhead=none];')
+            regels.append(f'  "{punt}" -> "{r["naar"]}" [{naar}arrowhead=vee];')
+            if not klasse_object:
+                klasse = {"id": r["id"], "naam": r.get("relatieklasse", r["naam"]), "attributen": r["attributen"]}
+                regels.append(f"  {knoop(klasse, True, domein[r['id']])}")
+            regels.append(f'  "{klasse_object or r["id"]}" -> "{punt}" [style=dashed, arrowhead=none];')
         elif praatplaat:  # een praatplaat zonder kardinaliteiten
             regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", arrowhead=vee];')
         else:

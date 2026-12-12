@@ -367,8 +367,8 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee applicaties (interne koppeling), of tussen een applicatie en een buitengemeentelijke voorziening (externe koppeling); een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde (R3). De applicatie die zij *verbindt* staat links, wat zij ermee *verbindt* rechts; de richting zegt welke kant gegevens levert. Heeft een protocol, een aanbodstatus met datum, een registratiebeheerder, een toelichting, of zij is afgewezen, en kan via een softwareproduct lopen (*loopt via*) en bedrijfsobjecten uitwisselen (*wisselt uit*).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))'
+  definitie: 'Verbinding tussen twee applicaties (*heeft interne koppeling met*), of tussen een applicatie en een buitengemeentelijke voorziening (*heeft externe koppeling met*): de relatieklasse van die twee relaties, en een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde (R3). Elke koppeling hoort bij precies één van de twee relaties. De applicatie die de koppeling heeft, staat links, wat zij ermee koppelt rechts; de richting zegt welke kant gegevens levert. Heeft een protocol, een aanbodstatus met datum, een registratiebeheerder, een toelichting, of zij is afgewezen, en kan via een softwareproduct lopen (*loopt via*) en bedrijfsobjecten uitwisselen (*wisselt uit*).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (relatieklasse)'
   andere_termen: 'PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   giv:
     element: Koppeling
@@ -433,32 +433,6 @@ begrippen:
     bron: besluit van de redacteur, 2026-12-03 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
     giv:
       ontbreekt: true
-- id: interne-koppeling
-  naam: Interne koppeling
-  soort: specialisatie
-  van: koppeling
-  keuze: soort koppeling
-  indeling: disjunct
-  volledig: true
-  definitie: Koppeling tussen twee applicaties.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppelingtype; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-10 (specialisatie in plaats van waardenlijst)'
-  andere_termen: 'Huidige export: binnengemeentelijk'
-  giv:
-    ontbreekt: true
-  vastlegging: Koppelingtype Intern; volgt uit wat de koppeling verbindt.
-- id: externe-koppeling
-  naam: Externe koppeling
-  soort: specialisatie
-  van: koppeling
-  keuze: soort koppeling
-  indeling: disjunct
-  volledig: true
-  definitie: Koppeling tussen een applicatie en een buitengemeentelijke voorziening.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppelingtype; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-10 (specialisatie in plaats van waardenlijst)'
-  andere_termen: 'Huidige export: buitengemeentelijk'
-  giv:
-    ontbreekt: true
-  vastlegging: Koppelingtype Extern; volgt uit wat de koppeling verbindt.
 - id: software-heeft-versie
   naam: Heeft versie
   soort: relatie
@@ -553,6 +527,19 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *aanbieden voor*'
   giv:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
+- id: dienst-maakt-gebruik-van
+  naam: Maakt gebruik van
+  soort: relatie
+  van: dienst
+  naar: dienst
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Wordt gebruikt door
+  archi: id-675742b8dc914447ab3fe7b5f27371c3
+  definitie: Een andere dienst waarvan de dienstverlener onder water gebruikmaakt om de dienst te leveren, ook van een andere aanbieder.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *maakt gebruikt van*; besluit van de redacteur, 2026-12-12'
+  giv:
+    element: Voorzieningaanbod omvat Voorzieningaanbod
 - id: software-heeft-compliancy
   naam: Heeft
   soort: relatie
@@ -639,44 +626,41 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Document; besluit van de redacteur, 2026-12-02 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
   giv:
     ontbreekt: true
-- id: koppeling-verbindt
-  naam: Verbindt
+- id: interne-koppeling
+  naam: Heeft interne koppeling met
   soort: relatie
-  van: koppeling
+  van: applicatie
   naar: applicatie
   kardinaliteit_van: 0..*
-  kardinaliteit_naar: '1'
-  terugnaam: Heeft koppeling
-  definitie: De applicatie links in de koppeling.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *interne koppeling*, *externe koppeling*; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)'
+  kardinaliteit_naar: 0..*
+  relatieklasse: koppeling
+  archi:
+  - id-6e3c3ee0e41e418891747ae0f9f0f303
+  - id-b0320ad9b1c14382ac8b8ce5e68c5e92
+  definitie: 'De interne koppeling tussen twee applicaties, een relatie van Applicatie met zichzelf; haar gegevens staan in de relatieklasse [Koppeling](#koppeling). De applicatie die de koppeling heeft, staat links, de applicatie waarmee zij gekoppeld is rechts.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *interne koppeling* met Koppeling als relatieklasse; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-12 (relatie met relatieklasse in plaats van specialisatie)'
+  andere_termen: 'Huidige export: binnengemeentelijk'
   giv:
     element: Voorzieningversie heeft koppeling met Voorzieningversie
-- id: interne-koppeling-verbindt-met
-  naam: Verbindt met
+  vastlegging: Koppelingtype Intern; volgt uit wat de koppeling verbindt.
+- id: externe-koppeling
+  naam: Heeft externe koppeling met
   soort: relatie
-  van: interne-koppeling
-  naar: applicatie
-  kardinaliteit_van: 0..*
-  kardinaliteit_naar: '1'
-  terugnaam: Is gekoppeld via
-  archi: id-6e3c3ee0e41e418891747ae0f9f0f303
-  definitie: De applicatie rechts in de koppeling.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *interne koppeling*; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)'
-  giv:
-    element: Voorzieningversie heeft koppeling met Voorzieningversie
-- id: externe-koppeling-verbindt-met
-  naam: Verbindt met
-  soort: relatie
-  van: externe-koppeling
+  van: applicatie
   naar: buitengemeentelijke-voorziening
   kardinaliteit_van: 0..*
-  kardinaliteit_naar: '1'
-  terugnaam: Is gekoppeld via
-  archi: id-27e2c6681a144255b5d177b71212fb3d
-  definitie: De buitengemeentelijke voorziening rechts in de koppeling.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *externe koppeling*; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)'
+  kardinaliteit_naar: 0..*
+  terugnaam: Heeft externe koppeling met
+  relatieklasse: koppeling
+  archi:
+  - id-27e2c6681a144255b5d177b71212fb3d
+  - id-4c5659b7185647bb8250565c2c32ef26
+  definitie: 'De externe koppeling tussen een applicatie (links) en een buitengemeentelijke voorziening (rechts); haar gegevens staan in de relatieklasse [Koppeling](#koppeling).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *externe koppeling* met Koppeling als relatieklasse; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-12 (relatie met relatieklasse in plaats van specialisatie)'
+  andere_termen: 'Huidige export: buitengemeentelijk'
   giv:
     ontbreekt: true
+  vastlegging: Koppelingtype Extern; volgt uit wat de koppeling verbindt.
 - id: loopt-via
   naam: Loopt via
   soort: relatie

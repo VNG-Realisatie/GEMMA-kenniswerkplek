@@ -253,8 +253,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 36 | "Als gebruik-beheerder wil ik contractinformatie zoals looptijd, prijs en verlengingsopties kunnen toevoegen, zodat er meer markttransparantie is en gezamenlijke inkooptrajecten makkelijker te organiseren zijn. Deze informatie is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder legt bij een gebruik de overeenkomst met de aanbieder vast, met contractinformatie zoals looptijd, prijs en verlengingsopties, zodat er meer markttransparantie is en gezamenlijke inkoop makkelijker wordt. Alleen gemeenten, samenwerkingen en VNG zien die informatie; aanbieders niet. |
-| Informatiemodel | Overeenkomst met Overeenkomsttype, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
+| Omschrijving | Een gebruik-beheerder kan bij een gebruik de overeenkomst met de aanbieder vastleggen, met contractinformatie zoals looptijd, prijs en verlengingsopties, zodat er meer markttransparantie is en gezamenlijke inkoop makkelijker wordt. Hij kiest of hij de overeenkomst deelt met andere afnemers. Alleen gemeenten, samenwerkingen en VNG zien die informatie; aanbieders niet. |
+| Informatiemodel | Overeenkomst met Overeenkomsttype en Gedeeld, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -264,9 +264,10 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan contractinformatie toevoegen, zoals looptijd, prijs en verlengingsopties ([PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Deze informatie is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG ([PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Een overeenkomst is optioneel: de afnemer kiest of zij bij een gebruik een overeenkomst vastlegt, en of zij die deelt met andere afnemers; een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf (besluit van de redacteur, 2026-12-12).
+- Een gedeelde overeenkomst is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG ([PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een aanbieder ziet de contractinformatie niet, ook niet van een overeenkomst waarbij hij partij is *(afgeleid: PvE 36 "alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG")*.
-- Contractinformatie hoort bij een overeenkomst die het gebruik betreft, met een overeenkomsttype (gebruiksrecht, abonnement, verwerkersovereenkomst; contract is geen type, besluit van de redacteur, 2026-12-03), gesloten tussen aanbieder en afnemer ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
+- Contractinformatie hoort bij een overeenkomst die het gebruik betreft, en via het gebruik het softwareproduct, de dienst of de koppeling, met een overeenkomsttype (gebruiksrecht, abonnement, verwerkersovereenkomst; contract is geen type, besluit van de redacteur, 2026-12-03), gesloten tussen aanbieder en afnemer ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik)).
 - De looptijd is een ingangsdatum en een afloopdatum *(afgeleid: het Contract in het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) heeft contractnummer, titel, ingangsdatum en afloopdatum)*.
 - De prijs bestaat uit twee bedragen: de eenmalige kosten en de jaarlijkse kosten.
 - Eén overeenkomst kan meer gebruiken van dezelfde afnemer betreffen; bij een raamovereenkomst voor meer afnemers registreert elke afnemer haar eigen overeenkomst.
@@ -278,7 +279,8 @@ Geen.
 
 **Open vragen**
 
-- **Eis of wens.** Een besluitnemer gaf [#17](../../bronduidingen/issues/17.md) het label `Buiten scope oplevering`, en de opdrachtnemer stelde voor er een wens van te maken. Blijft PvE 36 een eis? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Eis of wens.** Een besluitnemer gaf [#17](../../bronduidingen/issues/17.md) het label `Buiten scope oplevering`, en de opdrachtnemer stelde voor er een wens van te maken. Blijft PvE 36 een eis, en komt de overeenkomst al in de eerste oplevering of later? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Overeenkomst die niet gedeeld is.** Ziet de VNG-raadpleger ([32](#32-zoeken-en-filteren-in-al-het-gebruik)) ook een overeenkomst die de afnemer niet deelt? *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 37 Alle informatie over de eigen applicaties
 
@@ -400,7 +402,7 @@ Geen.
 |---|---|
 | PvE 40 | "Als gebruik-beheerder wil ik koppelingen kunnen registreren tussen applicaties en/of buitengemeentelijke voorzieningen, zodat ik kan zien over welke koppelingen data wordt gedeeld en de kennis over bestaande koppelingen kan worden gedeeld. Let op! Op dit moment worden koppelingen geregistreerd tussen pakketversie, registreren op versies geeft veel beheer en weinig extra inzicht" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder registreert koppelingen tussen applicaties, of tussen een applicatie en een buitengemeentelijke voorziening uit de GEMMA, niet tussen versies. Per koppeling legt hij vast in welke richting gegevens gaan, met welk protocol, via welke intermediair en welke gegevens (bedrijfsobjecten). Een koppeling is één object dat meer afnemers gebruiken, zodat de kennis erover wordt gedeeld. Een aanbieder registreert zo de koppelingen die zij aanbiedt, ook met applicaties van andere aanbieders; die aanbieders kunnen zo'n koppeling afwijzen. |
-| Informatiemodel | Koppeling (Interne koppeling, Externe koppeling) met Richting, Protocol, Aanbodstatus en Afgewezen; Koppeling *loopt via* Softwareproduct, *wisselt uit* Bedrijfsobject en (Externe koppeling) *verbindt met* Buitengemeentelijke voorziening ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Gebruik *betreft* een Koppeling ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Aanbieder of Afnemer *is eigenaar van* Koppeling, Koppeling *is geregistreerd door* Organisatie ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Een koppeling tussen applicaties is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
+| Informatiemodel | Applicatie *heeft interne koppeling met* Applicatie en *heeft externe koppeling met* Buitengemeentelijke voorziening, met Koppeling als relatieklasse; Koppeling met Richting, Protocol, Aanbodstatus en Afgewezen, *loopt via* Softwareproduct en *wisselt uit* Bedrijfsobject ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Gebruik *betreft* een Koppeling ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Aanbieder of Afnemer *is eigenaar van* Koppeling, Koppeling *is geregistreerd door* Organisatie ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Een koppeling tussen applicaties is een *bewuste afwijking van het GIV* ([GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Conflicten 2). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |

@@ -2,6 +2,10 @@
 
 Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
 
+## 2026-12-12
+
+- GIV-Gemeenten, oordeel van de redacteur over blok 5 verwerkt: Koppeling is de relatieklasse van *heeft interne koppeling met* en *heeft externe koppeling met*; Overeenkomst optioneel en te delen, alleen via gebruik; Contactpersoon met naam en telefoonnummer, 1..1 met Account; Dienst *maakt gebruik van* Dienst; GIV-waardenlijsten als voorbeelden. `informatiemodel.py` en `archi_export.py` kennen een entiteit als relatieklasse.
+
 ## 2026-12-11
 
 - GIV-Gemeenten: correcties, praatplaat (met overeenkomst), pagina's Afbeelding op het GIV en Eisen aan het logisch model; *API en informatiemodel* heet API, eis 93 staat in het GIV-Gemeenten.

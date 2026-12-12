@@ -17,7 +17,8 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 - [ ] **Diensten voor een koppeling van een afnemer.** Een aanbieder ziet de koppelingen van afnemers niet (PvE 40, 84), maar kan wel een dienst vastleggen voor een koppeling die een afnemer zelf realiseerde (PvE 16). Voorstel: dat laatste vervalt, want de eigenaar verraadt wie de koppeling gebruikt.
 - [ ] **Beoordelingen in scope?** PvE 18 en 46 (Wens) vragen ratings en testimonials. Zo ja: wat is een beoordeling (cijfer, sterren of tekst), wie ziet hem, kan de aanbieder reageren, is hij anoniem, en mag alleen een afnemer die de dienst gebruikt beoordelen?
 - [ ] **Sterren.** Wat is "voortgang gemeenten (sterren)", en hoe verdient een gemeente een ster? PvE 20, 42.
-- [ ] **Eis of wens.** Een besluitnemer gaf contractinformatie het label *Buiten scope oplevering*, en de leverancier stelde voor er een wens van te maken. Blijft PvE 36 een eis?
+- [ ] **Eis of wens, nu of later.** Een besluitnemer gaf contractinformatie het label *Buiten scope oplevering*, en de leverancier stelde voor er een wens van te maken. Blijft PvE 36 een eis, en moet de overeenkomst al in de eerste oplevering worden toegevoegd, of is zij voor later? Een afnemer legt een overeenkomst optioneel vast en kiest of zij haar deelt met andere afnemers (besluit van de redacteur, 2026-12-12). [Gebruik 36](specificaties/eisen/gebruik.md#36-contractinformatie).
+- [ ] **Overeenkomst die niet gedeeld is.** Ziet de VNG-raadpleger ook een overeenkomst die de afnemer niet deelt? PvE 32, 36.
 - [ ] **Beginwaarden van de prijsvorm van een dienst.** De prijsvorm is verplicht (PvE 16), maar geen bron noemt waarden. Voorstel: vaste prijs, per uur, abonnement, op aanvraag, kosteloos.
 - [ ] **BIV-niveau.** Het model kent laag, midden en hoog voor beschikbaarheid, integriteit en vertrouwelijkheid; geen bron bevestigt dat. Klopt dat, of gebruiken gemeenten een andere indeling (zoals de BBN-niveaus van de BIO)? PvE 37.
 - [ ] **Herkomst van de bedrijfsobjecten.** Komt de lijst bedrijfsobjecten (zoals Zaak, Natuurlijk persoon) met de GEMMA-release mee, zodat de import van PvE 73 haar bijwerkt, of komt ze uit het GGM, met een eigen beheer? PvE 21, 40, 45.
@@ -34,6 +35,20 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 
 - [ ] **Wanneer een wizard.** Welke formulieren worden een wizard (een formulier in stappen), en vanaf welk criterium: een keuze die bepaalt wat er verder gevraagd wordt, meer objecten in één handeling, of een aantal velden? Kandidaten: organisatie aanmelden (PvE 63), applicatie registreren (PvE 2), applicaties toevoegen aan het applicatieoverzicht (PvE 35). NL DS vraagt eerst gebruikersonderzoek. [UX 88e](specificaties/eisen/ux.md#88e-patronen).
 - [ ] **Beginwaarden van het samenwerkingtype.** De testbevinding ORG-B016 stelt een lijst voor: ICT (Shared Service Center), omgevingsdienst, ambtelijke fusie, sociaal domein, belastingsamenwerking, gemeenschappelijke regeling (meerdere domeinen), uitvoeringsorganisatie, archiefdienst, bedrijfsvoeringsorganisatie, centrumgemeenteregeling, DVO, gemeentelijke herindeling (gepland). Het informatiemodel heeft nu belastingsamenwerking, ICT-samenwerking en omgevingsdienst als beginlijst. Overnemen? [Informatiemodel](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-organisatie); [testbevindingen](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md).
+
+## Te lezen door de redacteur
+
+Pagina's die na de omzetting naar het GIV-Gemeenten (blok 5, 2026-12-11) nog door de redacteur gelezen worden.
+
+- [ ] [Begrippen](specificaties/informatiemodel%20en%20begrippen/begrippen.md)
+- [ ] [Organisatie](specificaties/eisen/organisatie.md)
+- [ ] [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md)
+- [ ] [Aanbod](specificaties/eisen/aanbod.md)
+- [ ] [Gebruik](specificaties/eisen/gebruik.md)
+- [ ] [Referentiearchitectuur](specificaties/eisen/referentiearchitectuur.md)
+- [ ] [API](specificaties/eisen/api.md)
+- [ ] [Data-migratie](specificaties/data-migratie/data-migratie.md)
+- [ ] [Proces Toegangsbeveiliging](specificaties/processen/toegangsbeveiliging-proces.svg)
 
 ## Testbevindingen verwerken
 

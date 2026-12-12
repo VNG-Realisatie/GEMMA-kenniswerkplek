@@ -76,12 +76,28 @@ begrippen:
   naam: Contactpersoon
   soort: entiteit
   archi: id-97b24d81b8334c3097e9895b13684958
-  definitie: 'Persoon die vragen beantwoordt over een softwareproduct, een dienst of een gebruik; hoort bij een account en heeft geen eigen gegevens: naam, e-mailadres, telefoonnummer en functie komen van het account (besluit van de redacteur, 2026-12-03).'
+  definitie: 'Persoon die vragen beantwoordt over een softwareproduct, een dienst of een gebruik; hoort bij precies één account, en een account heeft precies één contactpersoon. Naam en telefoonnummer staan bij de contactpersoon, omdat het onderliggende platform bepaalt wat in een account verplicht is; het e-mailadres komt van het account (besluiten van de redacteur, 2026-12-03 en 2026-12-12).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
   andere_termen: 'PvE 70: contactpersonen gekoppeld aan pakketten'
   giv:
     ontbreekt: true
   attributen:
+  - id: naam
+    naam: Naam
+    definitie: Naam van de contactpersoon, zoals die bij vragen getoond wordt.
+    type: tekst
+    kardinaliteit: '1'
+    bron: besluit van de redacteur, 2026-12-12
+    giv:
+      ontbreekt: true
+  - id: telefoonnummer
+    naam: Telefoonnummer
+    definitie: Telefoonnummer waarop de contactpersoon bereikbaar is.
+    type: telefoonnummer
+    kardinaliteit: 0..1
+    bron: besluit van de redacteur, 2026-12-12
+    giv:
+      ontbreekt: true
   - id: is-aanspreekpunt
     naam: Aanspreekpunt
     definitie: Of de contactpersoon benaderd kan worden over de organisatieregistratie.
@@ -124,12 +140,12 @@ begrippen:
   soort: relatie
   van: contactpersoon
   naar: account
-  kardinaliteit_van: 0..*
+  kardinaliteit_van: '1'
   kardinaliteit_naar: '1'
   terugnaam: Is contactpersoon
   archi: id-b66c3ad4c1d14f0ea4a1aecfdc3ce970
-  definitie: Het account van de contactpersoon, waaruit zijn naam en contactgegevens komen.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon; besluit van de redacteur, 2026-12-03'
+  definitie: Het account van de contactpersoon, waaruit het e-mailadres komt; een account heeft precies één contactpersoon.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon; besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (1..1)'
   giv:
     ontbreekt: true
 - id: gebruikersrol

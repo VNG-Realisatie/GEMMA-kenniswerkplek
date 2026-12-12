@@ -1,7 +1,7 @@
 titel: GIV-Gemeenten
-bijgewerkt: '2026-12-11'
+bijgewerkt: '2026-12-12'
 inleiding:
-- 'Het GIV-Gemeenten (eerder: conceptueel informatiemodel gemeenten) is het conceptueel informatiemodel (MIM niveau 2) van hoe gemeenten de Softwarecatalogus gebruiken: objecttypen, specialisaties, relaties, attributen, waardenlijsten en regels, in de termen van de gebruiker; die termen zijn de labels en teksten van de catalogus. Het legt vast wat de bronnen en de besluiten zeggen, en is de bron voor de structuur; het [Archi-model Softwarecatalogus](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) is een bron en wordt niet meer bijgehouden. Het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) is het vastgestelde alliantiemodel en verandert niet; de [afbeelding op het GIV](afbeelding-op-het-giv.md) staat op een eigen pagina, net als de [eisen aan het logisch model](eisen-aan-het-logisch-model.md): wat de vastlegging nodig heeft (formaat, lengte, codes, identificatie, technische gegevens). De opdrachtnemer maakt het logisch model en zet het GIV-Gemeenten om naar het GIV ([93](#93-gebaseerd-op-het-informatiemodel)) (besluiten van de redacteur, 2026-12-03 en 2026-12-10).'
+- 'Het GIV-Gemeenten (eerder: conceptueel informatiemodel gemeenten) is het conceptueel informatiemodel (MIM niveau 2) van hoe gemeenten de Softwarecatalogus gebruiken: objecttypen, specialisaties, relaties, attributen, waardenlijsten en regels, in de termen van de gebruiker; die termen zijn de labels en teksten van de catalogus. Het legt vast wat de bronnen en de besluiten zeggen, en is de bron voor de structuur; het [Archi-model Softwarecatalogus](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) is een bron en wordt niet meer bijgehouden. Het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) is het vastgestelde alliantiemodel en verandert alleen via de omzetting door de opdrachtnemer, zoals bij de waardenlijsten, die in het GIV voorbeelden zijn; de [afbeelding op het GIV](afbeelding-op-het-giv.md) staat op een eigen pagina, net als de [eisen aan het logisch model](eisen-aan-het-logisch-model.md): wat de vastlegging nodig heeft (formaat, lengte, codes, identificatie, technische gegevens). De opdrachtnemer maakt het logisch model en zet het GIV-Gemeenten om naar het GIV ([93](#93-gebaseerd-op-het-informatiemodel)) (besluiten van de redacteur, 2026-12-03 en 2026-12-10).'
 - Waar het model geen definitie geeft, komt die uit een document, het GIV of het PvE; een definitie zonder citaat is *afgeleid*, met de redenering. Begrippen die geen deel zijn van het informatiemodel (rollen als personen, handelingen, schermen, migratie en API's) staan in [Begrippen](begrippen.md). Buiten het model vallen het ingelezen ArchiMate-model zelf (views en hun eigenschappen), content en configuratie, logging en gebeurtenissen, authenticatie, identificatie en historie, en de vaste eigenschappen van een exportbestand ([93](#93-gebaseerd-op-het-informatiemodel)).
 - 'De praatplaat hieronder toont de kern; een plaat per informatiedomein toont de structuur, en het [overzicht van alle domeinen](#overzicht-van-alle-domeinen) achteraan de samenhang tussen de domeinen, zonder attributen. De domeinen volgen de indeling van de specificaties. Per domein heeft elke entiteit en specialisatie een eigen kop, met de definitie, een tabel met de attributen in alfabetische volgorde en de regels die erbij horen; daarna volgen de relaties en de waardenlijsten, elk in een alfabetische tabel, met de waarden van een lijst direct onder de lijst. Soort: *entiteit*, *specialisatie* (van een entiteit, met de naam van de keuze, disjunct of overlappend, en volledig of niet), *relatie*, *gegeven* (nog niet ingedeeld), *waardenlijst*, *waarde* (van een waardenlijst) of *regel* (genummerd, bij een entiteit of specialisatie). Een relatie leest als zin in beide richtingen, met de kardinaliteit bij elk uiteinde. Type van een attribuut: tekst, getal, bedrag, datum, ja/nee, URL, e-mailadres, telefoonnummer, document of waardenlijst. Kardinaliteit: `1` precies één, `0..1` optioneel, `1..*` een of meer, `0..*` nul of meer; `?` is de kant die nog niet is beslist (`?..1`). *Open* betekent: nog niet beslist. Verplicht geldt voor de eindtoestand.'
 secties:
@@ -30,18 +30,19 @@ waardenlijsten_tekst:
 - 'Nog open: de beginwaarden van Prijsmodel en de bevestiging van BIV-niveau, vragen aan de product owner ([todo](../../todo.md)).'
 giv_pagina:
   titel: Afbeelding op het GIV
-  bijgewerkt: '2026-12-11'
+  bijgewerkt: '2026-12-12'
   inleiding:
   - 'Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), *ontbreekt in het GIV*, of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De opdrachtnemer gebruikt de tabel om het GIV-Gemeenten om te zetten naar het GIV ([93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)) (afspraak met de opdrachtnemer, 2026-12-10).'
+  - 'De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gemeenten is afgebeeld op een waarde die het GIV niet definieert, zoals Systeemsoftware op voorzieningstype `infrastructuur` en Verbindingsrol op de `Grondslaglijst`, heeft de afbeelding een wijziging van het GIV tot gevolg; de opdrachtnemer neemt die op in de omzetting (besluit van de redacteur, 2026-12-12).'
 aanvullingen_pagina:
   titel: Eisen aan het logisch model
-  bijgewerkt: '2026-12-11'
+  bijgewerkt: '2026-12-12'
   inleiding:
   - 'Wat het [GIV-Gemeenten](giv-gemeenten.md) bewust niet bevat, omdat het conceptueel is, maar wat eisen, de data-migratie of de API wel nodig hebben: formaat, lengte, opmaak, de code van een waarde, identificatie, historie en technische gegevens, met een link naar de eis die het vraagt. Wat het GIV al logisch vastlegt, staat hier niet; zie de [afbeelding op het GIV](afbeelding-op-het-giv.md). Geen volledig logisch model; het logisch model maakt de leverancier (besluit van de redacteur, 2026-12-10).'
   - 'Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waaraan de catalogus haar herkent bij inlezen en exporteren; het GIV-Gemeenten zelf noemt alleen de soort.'
 praatplaat:
   tekst:
-  - 'De praatplaat toont de kern: wie aanbiedt en afneemt, wat er wordt aangeboden, afgesproken en gebruikt, en waarvoor. Weggelaten zijn attributen, kardinaliteiten, regels, de soorten organisatie, software en koppeling, en de objecten die details uitwerken: softwareversie, compliancy, document, contactpersoon, sector, GEMMA-domein en de soorten referentieconcept. Een relatie vanaf een weggelaten soort staat bij het algemene objecttype, zoals Softwareproduct *is geschikt voor* Referentieconcept. Het volledige overzicht staat [achteraan](#overzicht-van-alle-domeinen).'
+  - 'De praatplaat toont de kern: wie aanbiedt en afneemt, wat er wordt aangeboden, afgesproken en gebruikt, en waarvoor. Weggelaten zijn attributen, kardinaliteiten, regels, de soorten organisatie en software, en de objecten die details uitwerken: softwareversie, compliancy, document, contactpersoon, sector, GEMMA-domein en de soorten referentieconcept. Een relatie vanaf een weggelaten soort staat bij het algemene objecttype, zoals Softwareproduct *is geschikt voor* Referentieconcept. Het volledige overzicht staat [achteraan](#overzicht-van-alle-domeinen).'
   objecten:
   - organisatie
   - aanbieder
@@ -66,7 +67,8 @@ praatplaat:
   - gebruik-betreft-dienst
   - gebruik-betreft-koppeling
   - dienst-is-aangeboden-voor-software
-  - koppeling-verbindt
+  - interne-koppeling
+  - externe-koppeling
   - applicatie-is-geschikt-voor
   - systeemsoftware-is-geschikt-voor
   - is-voor
@@ -106,6 +108,9 @@ wijzigingen:
   - datum: '2026-12-11'
     wijziging: 'Eisen, data-migratie, processen en [Begrippen](begrippen.md) gebruiken de termen van het GIV-Gemeenten: soort organisatie en deelname in plaats van organisatietype en organisatierol, Softwareproduct, *wordt gebruikt voor*. Begrippen vult het model alleen aan: de definities van de vijf gebruikersrollen staan als waarden van de waardenlijst Gebruikersrol, en die van registrator, derde, dienstverlener, voorgesteld gebruik en maatwerk bij de relatie of waardenlijst waar ze bij horen; de naam *conceptueel informatiemodel gemeenten* vervalt.'
     reden: Een definitie staat op één plek (besluit van de redacteur, 2026-12-11).
+  - datum: '2026-12-12'
+    wijziging: 'Interne en Externe koppeling zijn geen specialisaties meer, maar de relaties Applicatie *heeft interne koppeling met* Applicatie en Applicatie *heeft externe koppeling met* Buitengemeentelijke voorziening, met Koppeling als relatieklasse; *verbindt* en *verbindt met* vervallen. Overeenkomst is optioneel, kan gedeeld worden met andere afnemers en betreft alleen gebruiken, niet meer rechtstreeks een softwareproduct of dienst. Contactpersoon heeft een naam en een telefoonnummer, en hoort 1..1 bij een account. Dienst *maakt gebruik van* Dienst is opgenomen.'
+    reden: Besluiten van de redacteur, 2026-12-12.
 eis:
   kop: Eis uit het PvE
   tekst: |

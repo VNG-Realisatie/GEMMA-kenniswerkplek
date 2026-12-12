@@ -126,8 +126,8 @@ begrippen:
   naam: Overeenkomst
   soort: entiteit
   archi: id-20b7f683a2bc4be29dd1e72d4be22cbf
-  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een gebruik, een softwareproduct of een dienst. Eén overeenkomst kan meer gebruiken van dezelfde afnemer betreffen. Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Overeenkomst (Contract); PvE 36 (geciteerd in [#17](../../bronduidingen/issues/17.md)); besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een of meer gebruiken van dezelfde afnemer, en via die gebruiken het softwareproduct, de dienst of de koppeling. Optioneel: de afnemer kiest of zij bij een gebruik een overeenkomst vastlegt, en of zij die deelt met andere afnemers (*Gedeeld*). Of de overeenkomst nu al in de catalogus komt of later, is een vraag aan de product owner ([todo](../../todo.md)). Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Overeenkomst (Contract); PvE 36 (geciteerd in [#17](../../bronduidingen/issues/17.md)); besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)); besluit van de redacteur, 2026-12-12 (optioneel, delen, alleen via gebruik)'
   andere_termen: 'PvE 36: contractinformatie'
   giv:
     element: Contract
@@ -194,6 +194,14 @@ begrippen:
     bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (overgenomen uit het GIV)'
     giv:
       element: titel
+  - id: gedeeld
+    naam: Gedeeld
+    definitie: Of de afnemer de overeenkomst deelt met andere afnemers; een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf.
+    type: ja/nee
+    kardinaliteit: '1'
+    bron: besluit van de redacteur, 2026-12-12 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))
+    giv:
+      ontbreekt: true
 - id: gebruik-betreft-software
   naam: Betreft
   soort: relatie
@@ -317,32 +325,6 @@ begrippen:
   giv:
     element: Contract betreft Voorzieninggebruik
     afwijking: een of meer gebruiken in plaats van één ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))
-- id: overeenkomst-betreft-software
-  naam: Betreft
-  soort: relatie
-  van: overeenkomst
-  naar: software
-  kardinaliteit_van: 0..*
-  kardinaliteit_naar: 0..*
-  terugnaam: Heeft overeenkomst
-  archi: id-e05ba845ba7140abb6eae30a778f9593
-  definitie: Het softwareproduct waarover de overeenkomst gaat.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *betreft*'
-  giv:
-    ontbreekt: true
-- id: overeenkomst-betreft-dienst
-  naam: Betreft
-  soort: relatie
-  van: overeenkomst
-  naar: dienst
-  kardinaliteit_van: 0..*
-  kardinaliteit_naar: 0..*
-  terugnaam: Heeft overeenkomst
-  archi: id-a19d050b6e944877b13feb0a1afda49d
-  definitie: De dienst waarover de overeenkomst gaat, zoals bij een dienstverleningsovereenkomst.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *betreft*; besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
-  giv:
-    element: Contract betreft Voorzieningaanbod
 - id: r6-gebruik-betreft
   naam: Een gebruik betreft precies één softwareproduct, dienst of koppeling
   soort: regel
@@ -389,7 +371,7 @@ begrippen:
   naam: Overeenkomsttype
   soort: waardenlijst
   archi: id-d1f4e58b456f4034a330406bc7955618
-  definitie: 'Gebruiksrecht, abonnement, verwerkersovereenkomst, dienstverleningsovereenkomst (een overeenkomst kan een dienst betreffen). Contract is geen type: het is de GIV-naam van de hele overeenkomst.'
+  definitie: 'Gebruiksrecht, abonnement, verwerkersovereenkomst, dienstverleningsovereenkomst (bij het gebruik van een dienst). Contract is geen type: het is de GIV-naam van de hele overeenkomst.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
   andere_termen: 'Archi-model tot 2026-12-03: ook Contract, als groep boven gebruiksrecht en abonnement'
   beheer: functioneel beheerder

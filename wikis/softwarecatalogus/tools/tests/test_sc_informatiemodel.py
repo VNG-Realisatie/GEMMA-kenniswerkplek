@@ -285,7 +285,23 @@ def test_relatie_met_attributen_is_op_de_plaat_een_relatieklasse(tmp_path):
     assert "<B>Accountkoppeling</B>" in dot and "Gebruikersrol" in dot
     assert "#### Attributen van Accountkoppeling" in im.render(model)
     org["begrippen"][2].pop("attributen")
-    assert "Is gekoppeld aan: relatieklasse is een naam en hoort bij een relatie met attributen" in im.controleer_model(im.laad(wiki(tmp_path / "x", org)))
+    assert "Is gekoppeld aan: relatieklasse is de id van een entiteit (zonder attributen bij de relatie), of een naam bij een relatie met attributen" in im.controleer_model(im.laad(wiki(tmp_path / "x", org)))
+
+
+def test_een_entiteit_als_relatieklasse_hangt_aan_een_relatie_met_zichzelf(tmp_path):
+    org = {"begrippen": [
+        {"id": "applicatie", "naam": "Applicatie", "soort": "entiteit", "definitie": "d", "bron": "b"},
+        {"id": "koppeling", "naam": "Koppeling", "soort": "entiteit", "definitie": "d", "bron": "b", "attributen": [{"id": "richting", "naam": "Richting", "definitie": "d", "type": "tekst", "kardinaliteit": "1", "bron": "b"}]},
+        {"id": "intern", "naam": "Heeft interne koppeling met", "soort": "relatie", "van": "applicatie", "naar": "applicatie", "kardinaliteit_van": "0..*", "kardinaliteit_naar": "0..*", "relatieklasse": "koppeling", "definitie": "d", "bron": "b"},
+    ]}
+    model = im.laad(wiki(tmp_path, org))
+    assert im.controleer_model(model) == []
+    dot = im.plaat_dot(model, "organisatie")
+    assert '"applicatie" -> "intern--punt"' in dot and '"intern--punt" -> "applicatie"' in dot and '"koppeling" -> "intern--punt" [style=dashed' in dot
+    assert dot.count("<B>Koppeling</B>") == 1  # het vak van de entiteit, geen tweede vak voor de relatie
+    assert "Applicatie (0..*) heeft interne koppeling met Applicatie (0..*). Relatieklasse: Koppeling. d" in im.render(model)
+    org["begrippen"][2]["attributen"] = org["begrippen"][1]["attributen"]
+    assert "Heeft interne koppeling met: een entiteit als relatieklasse hoort bij een relatie met uiteinden en zonder eigen attributen" in im.controleer_model(im.laad(wiki(tmp_path / "x", org)))
 
 
 def test_wijzigingen_staan_als_tabel_aan_het_eind(tmp_path):
