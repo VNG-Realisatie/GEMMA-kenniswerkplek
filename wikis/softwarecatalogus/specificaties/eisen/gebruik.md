@@ -348,7 +348,7 @@ Geen.
 - De werkvoorraad is een blok op het dashboard van de gebruik-beheerder; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit ([Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol)).
 - De organisatie bij wie het gebruik is voorgesteld, bevestigt of wijst af; een samenwerking kan dat ook voor haar deelnemers ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
 - Na bevestigen is het een gewoon gebruik van de afnemer en telt het mee als afnemer van de applicatie; na afwijzen kan de aanbieder het niet opnieuw voorstellen, en kan de afnemer het later zelf registreren ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
-- Bij bevestigen zijn applicatie en aanbieder al ingevuld; de gebruik-beheerder vult alleen de gebruiksinformatie aan ([37](#37-alle-informatie-over-de-eigen-applicaties)) *(afgeleid: PvE 38 "zodat ik niet veel tijd kwijt ben aan registratie")*.
+- Bij bevestigen zijn applicatie en aanbieder, of de koppeling, al ingevuld; de gebruik-beheerder vult alleen de gebruiksinformatie aan ([37](#37-alle-informatie-over-de-eigen-applicaties)) *(afgeleid: PvE 38 "zodat ik niet veel tijd kwijt ben aan registratie")*.
 - Een applicatie direct vanuit de zoekresultaten toevoegen: zie [35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht).
 
 **Conflicten**
@@ -429,7 +429,7 @@ Geen.
 
 *Zekerheidsniveau*
 
-- Betrokken is de aanbieder van de applicatie links, van de applicatie rechts of van de intermediair (R15). Zijn aanbod-beheerder ziet de koppelingen met de applicaties van zijn organisatie, zodat hij een zekerheidsniveau kan geven, maar niet welke afnemers ze gebruiken ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md), [84](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
+- Betrokken is de aanbieder van de applicatie links, van de applicatie rechts of van de intermediair (R15). Zijn aanbod-beheerder ziet de koppelingen met de applicaties van zijn organisatie, zodat hij een zekerheidsniveau kan geven, maar niet welke afnemers ze gebruiken; hij kan een afnemer het gebruik van zo'n koppeling voorstellen ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md), [84](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
 - Registreert een afnemer een nieuwe koppeling, dan krijgen de aanbod-beheerders van de betrokken aanbieders een signaal in hun werkvoorraad, zonder de naam van de afnemer *(afgeleid: zonder signaal weet een aanbieder niet dat er een koppeling is om zekerheid over te geven; bij de migratie besloot de redacteur zo'n signaal)*.
 - Hij geeft per koppeling hoogstens één zekerheidsniveau, met een optionele toelichting, en kan het wijzigen of intrekken (R15). Geen zekerheidsniveau is geen uitspraak. Een andere aanbieder, zoals een dienstverlener voor de koppeling, geeft geen zekerheidsniveau.
 - De waarden zijn vast: Niet ondersteund, Bevestiging, Inspanningsverklaring en Toezegging. De catalogus toont bij elke waarde haar betekenis ([Zekerheidsniveau](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod)) als aanvullende uitleg ([UX 88b](ux.md#88b-teksten)).
