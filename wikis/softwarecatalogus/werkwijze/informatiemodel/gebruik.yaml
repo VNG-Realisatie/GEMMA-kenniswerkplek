@@ -209,15 +209,37 @@ begrippen:
   naam: Draait op
   soort: relatie
   van: gebruik
-  naar: dienst
+  naar: hostingdienst
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..1
   terugnaam: Is hosting voor
-  definitie: De hostingdienst waarop het gebruikte softwareproduct voor de afnemer draait, bij een cloudprovider (R13).
+  relatieklasse: Hosting van gebruik
+  definitie: De hostingdienst waarop het gebruikte softwareproduct voor de afnemer draait, met de hostinglocaties en jurisdicties, zoals bij een softwareproduct (R13).
   bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait); besluit van de redacteur, 2026-12-12 (vervangt de uitzondering in R6)'
   andere_termen: 'Tot 2026-12-12: een gebruik van een softwareproduct *betreft* ook de hostingdienst'
   giv:
     ontbreekt: true
+  attributen:
+  - id: hostinglocatie
+    naam: Hostinglocatie
+    definitie: Waar het softwareproduct voor de afnemer bij deze hostingdienst wordt gehost.
+    regel: Uit die van de hostingdienst; bij hostingoptie SaaS uit die waarmee de aanbieder het softwareproduct op deze hostingdienst aanbiedt (R13).
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 1..*
+    bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait); besluit van de redacteur, 2026-12-12 (zoals bij het softwareproduct)'
+    giv:
+      ontbreekt: true
+  - id: jurisdictie
+    naam: Jurisdictie
+    definitie: Onder welk recht het softwareproduct voor de afnemer bij deze hostingdienst wordt gehost.
+    regel: Uit die van de hostingdienst; bij hostingoptie SaaS uit die waarmee de aanbieder het softwareproduct op deze hostingdienst aanbiedt (R13).
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 1..*
+    bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait); besluit van de redacteur, 2026-12-12 (zoals bij het softwareproduct)'
+    giv:
+      ontbreekt: true
 - id: is-afgenomen-voor
   naam: Is afgenomen voor
   soort: relatie
@@ -282,7 +304,7 @@ begrippen:
   soort: regel
   nummer: R13
   bij: gebruik
-  definitie: '*Draait op* wijst naar een dienst met diensttype hosting, alleen bij een gebruik van een softwareproduct. Bij hostingoptie SaaS levert de aanbieder de applicatie als dienst: het gebruik draait op een van de hostingdiensten waarop het softwareproduct *draait* (R12), en is dat er één, dan op die. Bij IaaS of PaaS installeert de afnemer het softwareproduct zelf bij een hostingdienst die zij kiest, en beheert zij het deel erboven; bij On-premises (self managed) beheert zij alles en draait het gebruik op geen hostingdienst.'
+  definitie: '*Draait op* alleen bij een gebruik van een softwareproduct; de afnemer kiest de hostingdienst, de hostinglocaties en de jurisdicties zoals een aanbieder dat doet bij het softwareproduct. Bij hostingoptie SaaS levert de aanbieder de applicatie als dienst: het gebruik draait op een van de hostingdiensten waarop het softwareproduct *draait* (R12), en is dat er één, dan op die, met de locaties en jurisdicties die de aanbieder daar aanbiedt. Bij IaaS of PaaS installeert de afnemer het softwareproduct zelf bij een hostingdienst die zij kiest, en beheert zij het deel erboven; bij On-premises (self managed) beheert zij alles en draait het gebruik op geen hostingdienst.'
   bron: besluit van de redacteur, 2026-12-12 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
 - id: r14-dienst-afgenomen-voor
   naam: Een dienst wordt afgenomen voor een eigen gebruik van een softwareproduct

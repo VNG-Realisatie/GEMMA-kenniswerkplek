@@ -58,8 +58,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Dienst maakt gebruik van Dienst | `Voorzieningaanbod omvat Voorzieningaanbod` |
 | Dienst: Dienstnaam | `naam` |
 | Dienst: Diensttype | `leveranciersorganisatierol` |
-| Dienst: Hosting: Hostinglocatie | *ontbreekt in het GIV* |
-| Dienst: Hosting: Jurisdictie | *ontbreekt in het GIV* |
 | Dienst: Omschrijving | `omschrijving` |
 | Dienst: Prijsmodel | *ontbreekt in het GIV* |
 | Dienst: Registratiebeheerder | *ontbreekt in het GIV* |
@@ -81,13 +79,15 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Documenttype | *ontbreekt in het GIV* |
 | Doelgroep | *ontbreekt in het GIV* |
 | Draait op: Hostinglocatie | *ontbreekt in het GIV* |
+| Draait op: Hostinglocatie | *ontbreekt in het GIV* |
+| Draait op: Jurisdictie | *ontbreekt in het GIV* |
 | Draait op: Jurisdictie | *ontbreekt in het GIV* |
 | Gebruik | `Voorzieninggebruik` — *bewuste afwijking:* over een softwareproduct, een dienst of een koppeling met nul of meer versies in plaats van over één versie; zonder `beheerder` (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../../todo.md)) (besluit van de redacteur, 2026-12-03) |
 | Gebruik betreft Dienst | *ontbreekt in het GIV* |
 | Gebruik betreft Koppeling | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
 | Gebruik betreft Softwareproduct | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
 | Gebruik betreft versie Softwareversie | `Voorzieninggebruik heeft betrekking op Voorzieningversie` — *bewuste afwijking:* nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03) |
-| Gebruik draait op Dienst | *ontbreekt in het GIV* |
+| Gebruik draait op Hostingdienst | *ontbreekt in het GIV* |
 | Gebruik heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
 | Gebruik is afgenomen voor Gebruik | *ontbreekt in het GIV* |
 | Gebruik is geregistreerd door Organisatie | *ontbreekt in het GIV* |
@@ -121,6 +121,9 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | GEMMA-domein | *ontbreekt in het GIV* |
 | GEMMA-domein is afkomstig uit Referentiearchitectuur | *ontbreekt in het GIV* |
 | GEMMA-domein: Domeinnaam | *ontbreekt in het GIV* |
+| Hostingdienst | `Voorzieningaanbod` |
+| Hostingdienst: Hostinglocatie | *ontbreekt in het GIV* |
+| Hostingdienst: Jurisdictie | *ontbreekt in het GIV* |
 | Hostinglocatie, jurisdictie | *ontbreekt in het GIV* |
 | Is gekoppeld aan: Gebruikersrol | `roltype` |
 | Koepelorganisatie | `Organisatietype` |
@@ -197,7 +200,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Sector | `Sector` — *bewuste afwijking:* zonder `omschrijving`: geen eis gebruikt haar (besluit van de redacteur, 2026-12-03) |
 | Sector: Sectornaam | `volledigeNaam` |
 | Softwareproduct | `Voorziening` |
-| Softwareproduct draait op Dienst | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
+| Softwareproduct draait op Hostingdienst | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Softwareproduct heeft Compliancy | `Voorzieningversie ondersteunt Standaardversie` |
 | Softwareproduct heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
 | Softwareproduct heeft versie Softwareversie | `Voorziening wordt uitgegeven als Voorzieningversie` |

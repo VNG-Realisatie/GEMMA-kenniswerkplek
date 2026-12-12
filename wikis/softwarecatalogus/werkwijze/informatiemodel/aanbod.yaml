@@ -205,7 +205,7 @@ begrippen:
   naam: Dienst
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
-  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of als hostingdienst waarop softwareproducten en gebruiken draaien (R4), met een diensttype, een omschrijving en een prijsmodel.'
+  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien (R4), met een omschrijving en een prijsmodel, en een diensttype als het geen hostingdienst is.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken))'
   andere_termen: '#144 r4: dienstverlener (geen soort organisatie). PvE 18: leverancier. PvE 12, 16 (geciteerd in [#14](../../bronduidingen/issues/14.md), [#36](../../bronduidingen/issues/36.md)): dienstverlener als aanbieder van een dienst'
   giv:
@@ -222,9 +222,10 @@ begrippen:
   - id: diensttype
     naam: Diensttype
     definitie: Soort dienst.
+    regel: Precies één bij een dienst die geen hostingdienst is; een hostingdienst heeft er geen.
     type: waardenlijst
     waardenlijst: diensttype
-    kardinaliteit: '1'
+    kardinaliteit: 0..1
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
     giv:
       element: leveranciersorganisatierol
@@ -245,28 +246,6 @@ begrippen:
     bron: '[Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
     giv:
       ontbreekt: true
-  - id: hostinglocatie
-    naam: Hostinglocatie
-    groep: Hosting
-    definitie: Waar de hostingdienst kan hosten; de aanbieder van een softwareproduct dat op de dienst *draait*, kiest hieruit.
-    regel: Minstens één bij diensttype hosting; anders geen.
-    type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
-    kardinaliteit: 0..*
-    bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
-    giv:
-      ontbreekt: true
-  - id: jurisdictie
-    naam: Jurisdictie
-    groep: Hosting
-    definitie: Onder welk recht de hostingdienst kan hosten; de aanbieder van een softwareproduct dat op de dienst *draait*, kiest hieruit.
-    regel: Minstens één bij diensttype hosting; anders geen.
-    type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
-    kardinaliteit: 0..*
-    bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
-    giv:
-      ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
     definitie: Wie de registratie van de dienst nu beheert.
@@ -274,6 +253,38 @@ begrippen:
     waardenlijst: registratiebeheerder
     kardinaliteit: '1'
     bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen))
+    giv:
+      ontbreekt: true
+- id: hostingdienst
+  naam: Hostingdienst
+  soort: specialisatie
+  van: dienst
+  keuze: soort dienst
+  indeling: disjunct
+  volledig: false
+  definitie: 'Dienst die de infrastructuur of het platform levert waarop software draait, met de hostinglocaties en jurisdicties die zij beschikbaar heeft. De aanbieder van een hostingdienst is de *cloudprovider*: een rol, geen soort organisatie en geen eigen begrip; elke organisatie kan het zijn, zoals een leverancier (Azure), een gemeente of een samenwerking. Een softwareproduct *draait op* de hostingdiensten waarop de aanbieder het levert (PvE 14, R12), een gebruik op de hostingdienst waar het voor de afnemer draait (PvE 15, R13); beide kiezen daarbij uit haar locaties en jurisdicties.'
+  bron: '[#38](../../bronduidingen/issues/38.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst); besluit van de redacteur, 2026-12-12 (specialisatie, *draait op*)'
+  andere_termen: 'PvE 14: cloud-provider. Tot 2026-12-12: Dienst met diensttype Hosting'
+  giv:
+    element: Voorzieningaanbod
+  vastlegging: Diensttype Hosting.
+  attributen:
+  - id: hostinglocatie
+    naam: Hostinglocatie
+    definitie: Waar de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 1..*
+    bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
+    giv:
+      ontbreekt: true
+  - id: jurisdictie
+    naam: Jurisdictie
+    definitie: Onder welk recht de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
+    type: waardenlijst
+    waardenlijst: hostinglocatie-jurisdictie
+    kardinaliteit: 1..*
+    bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
     giv:
       ontbreekt: true
 - id: compliancy
@@ -434,7 +445,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Heeft dienst
   archi: id-8e5f48eab7664672bc2e83852e99f11b
-  definitie: 'Het softwareproduct waarvoor de dienstverlener de dienst aanbiedt (R4). Niet voor hosting: daarvoor *draait* het softwareproduct *op* de hostingdienst.'
+  definitie: 'Het softwareproduct waarvoor de dienstverlener de dienst aanbiedt (R4). Niet voor een hostingdienst: daarop *draait* het softwareproduct.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *aanbieden voor*; [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie); besluit van de redacteur, 2026-12-12 (niet voor hosting)'
   giv:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
@@ -455,7 +466,7 @@ begrippen:
   naam: Draait op
   soort: relatie
   van: software
-  naar: dienst
+  naar: hostingdienst
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Is hosting voor
@@ -680,11 +691,11 @@ begrippen:
   definitie: 'Een aanbieder, of een afnemer die de koppeling zelf realiseerde, met registratiebeheerder afnemer: zij registreert haar niet om haar aan te bieden, maar om kennis te delen met afnemers die haar ook zelf willen realiseren. Registreert een afnemer een ontbrekende koppeling die zij niet zelf realiseerde, dan is de aanbieder die zij kiest de eigenaar, met registratiebeheerder derde, tot die aanbieder de registratie in beheer neemt ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren), [Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)).'
   bron: besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (concept naar een gekozen aanbieder, registratiebeheerder afnemer)
 - id: r4-dienst-aangeboden-voor
-  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, of is hosting voor minstens één softwareproduct of gebruik
+  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik
   soort: regel
   nummer: R4
   bij: dienst
-  definitie: Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden, of bij de softwareproducten en gebruiken die op haar draaien (hosting).
+  definitie: Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting)'
 - id: r10-een-koppeling-per-paar
   naam: Een paar heeft hoogstens één koppeling van een aanbieder
@@ -694,11 +705,11 @@ begrippen:
   definitie: 'Een paar is twee applicaties, in welke volgorde ook, of een applicatie en een buitengemeentelijke voorziening. Per paar is er hoogstens één koppeling waarvan een aanbieder eigenaar is; afnemers die haar gebruiken, registreren dat met een gebruik dat haar *betreft*. Een koppeling die een afnemer zelf realiseerde, telt niet mee: daarvan kunnen er per paar meer zijn, naast die van een aanbieder. Daarin wijkt Koppeling af van een gewone relatieklasse, die één per paar toestaat.'
   bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
 - id: r12-software-draait-op-hosting
-  naam: Een softwareproduct draait alleen op een hostingdienst
+  naam: Een softwareproduct onder SaaS draait op minstens één hostingdienst
   soort: regel
   nummer: R12
   bij: software
-  definitie: '*Draait op* wijst naar een dienst met diensttype hosting; minstens één bij cloud dienstverleningsmodel SaaS, met de hostinglocaties en jurisdicties waarmee de aanbieder het softwareproduct aanbiedt, waarbij de aanbieder de applicatie als dienst levert. Bij IaaS, PaaS en On-premises (self managed) installeert de afnemer het softwareproduct zelf en beheert zij het deel boven de infrastructuur of het platform, of alles; dan legt het gebruik de hostingdienst vast, als die er is (R13).'
+  definitie: 'Bij cloud dienstverleningsmodel SaaS levert de aanbieder de applicatie als dienst: het softwareproduct *draait op* minstens één hostingdienst, met de hostinglocaties en jurisdicties waarmee de aanbieder het aanbiedt. Bij IaaS, PaaS en On-premises (self managed) installeert de afnemer het softwareproduct zelf en beheert zij het deel boven de infrastructuur of het platform, of alles; dan legt het gebruik de hostingdienst vast, als die er is (R13).'
   bron: besluit van de redacteur, 2026-12-12 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
 - id: aanbodstatus
   naam: Aanbodstatus
@@ -764,20 +775,13 @@ begrippen:
   naam: Diensttype
   soort: waardenlijst
   archi: id-921fa0969a124034811f3213216ac761
-  definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, consultancy/advies, informatiebeveiliging, helpdesk en support, en hosting; alle tien vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting is een vaste waarde: de cloudprovider hangt ervan af. Een waardenlijst en geen specialisatie: de functioneel beheerder vult haar aan.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst, vaste waarde)'
+  definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, consultancy/advies, informatiebeveiliging, en helpdesk en support; alle negen vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting is geen diensttype maar een specialisatie van Dienst, [Hostingdienst](#hostingdienst), want zij heeft eigen gegevens en relaties. Een waardenlijst en geen specialisatie: de functioneel beheerder vult haar aan.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
   andere_termen: '[#36](../../bronduidingen/issues/36.md) r8: type ondersteuning, ondersteunende diensten (voor het label in het formulier). [#36](../../bronduidingen/issues/36.md) r6: "de eerste zes" als beginlijst'
   beheer: functioneel beheerder
   giv:
     element: Leveranciersroltypelijst
     afwijking: 'soorten dienst in plaats van de rollen producent, leverancier en beheerder: de rol van de aanbieder volgt uit het diensttype (besluit van de redacteur, 2026-12-03)'
-- id: hosting
-  naam: Hosting
-  soort: waarde
-  van: diensttype
-  definitie: 'Diensttype van een dienst die de infrastructuur levert waarop software draait. De aanbieder van een hostingdienst is de *cloudprovider*: een rol, geen soort organisatie en geen eigen begrip; elke organisatie kan het zijn, zoals een leverancier (Azure), een gemeente of een samenwerking. Een softwareproduct *draait op* de hostingdiensten waarop de aanbieder het levert (PvE 14, R12), een gebruik op de hostingdienst waar het voor de afnemer draait (PvE 15, R13); beide terug: de hostingdienst *is hosting voor*.'
-  bron: '[#38](../../bronduidingen/issues/38.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst); besluit van de redacteur, 2026-12-12 (*draait op*)'
-  andere_termen: 'PvE 14: cloud-provider'
 - id: prijsmodel
   naam: Prijsmodel
   soort: waardenlijst

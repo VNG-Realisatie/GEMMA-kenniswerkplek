@@ -26,6 +26,7 @@ Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waar
 | Community | Organisatietype Community. |
 | Gebruikersaccount | Het onderliggende platform bepaalt wat in een account verplicht is; de verplichte naam van een aanspreekpunt of contactpersoon (R8) mag daarom apart van het account worden vastgelegd (besluit van de redacteur, 2026-12-03). |
 | Gemeente | Organisatietype Gemeente; het GIV heeft de codelijst zonder waarden. |
+| Hostingdienst | Diensttype Hosting. |
 | Koepelorganisatie | Organisatietype Koepelorganisatie. |
 | Leverancier | Organisatietype Leverancier. |
 | Organisatie | Een intern, uniek ID dat de catalogus toekent (Object ID); geen KvK-nummer ([document Registratie van organisaties](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4, §9). |

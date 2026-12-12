@@ -181,7 +181,7 @@ begrippen:
   archi:
   - id-03b6d5a76eec4683b85b89073a34ed99
   - id-ddcb98256d634d719878066aed979a82
-  definitie: 'Organisatie die softwareproducten of diensten aanbiedt: "De organisatie biedt softwareproducten of diensten aan". Haar rol (in het GIV producent, leverancier of beheerder) volgt uit *is eigenaar van* en uit het diensttype van de diensten die zij aanbiedt, zoals hosting.'
+  definitie: 'Organisatie die softwareproducten of diensten aanbiedt: "De organisatie biedt softwareproducten of diensten aan". Haar rol (in het GIV producent, leverancier of beheerder) volgt uit *is eigenaar van* en uit de soort en het diensttype van de diensten die zij aanbiedt, zoals een hostingdienst.'
   bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §3; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md), Aanbieder (leveranciersorganisatie)'
   andere_termen: 'PvE: "organisaties die pakketten of diensten aanbieden" (68)'
   giv:
