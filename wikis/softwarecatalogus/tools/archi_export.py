@@ -1,7 +1,7 @@
 """Export van het GIV-Gemeenten naar Archi: zet de YAML in `werkwijze/informatiemodel/` om naar de invoer (JSON) van de skill `archimate-export`.
 
 Afspraken (besluiten van de redacteur, 2026-12-11):
-- Entiteiten, specialisaties en waardenlijsten worden DataObjects; een specialisatie krijgt een Specialization-relatie naar haar generalisatie; elke relatie met uiteinden wordt een relatie tussen die objecten. Een entiteit die de relatieklasse van een relatie is (Koppeling), krijgt een Association naar die relatie (besluit van de redacteur, 2026-12-12). Attributen en waarden staan alleen in de documentatie van hun object.
+- Entiteiten en specialisaties worden DataObjects, dezelfde objecten als op de platen; waardenlijsten niet (besluit van de redacteur, 2026-12-12, vervangt dat van 2026-12-11); een specialisatie krijgt een Specialization-relatie naar haar generalisatie; elke relatie met uiteinden wordt een relatie tussen die objecten. Een entiteit die de relatieklasse van een relatie is (Koppeling), krijgt een Association naar die relatie (besluit van de redacteur, 2026-12-12). Attributen en waarden staan alleen in de documentatie van hun object.
 - Per domein (sectie van pagina.yaml) een Grouping met een Aggregation-relatie naar elk object van het domein. De views maakt de redacteur in Archi zelf op basis van de groupings; de export schrijft er geen.
 - Wat al een Archi-id heeft (`archi`) wordt gekoppeld (naam en documentatie komen uit het GIV-Gemeenten, dat leidend is); de rest is nieuw. Een relatie wordt alleen gekoppeld als het Archi-model een relatie met dezelfde uiteinden heeft; anders is zij nieuw, en blijft de oude Archi-relatie ongemoeid.
 - Prefix `giv-gemeenten`; de namespace verandert nooit.
@@ -32,7 +32,7 @@ SKILL = Path.home() / ".claude/skills/archimate-export/scripts/archimate_export.
 PREFIX = "giv-gemeenten"
 NAMESPACE = "https://github.com/VNG-Realisatie/second-brain/softwarecatalogus/giv-gemeenten"
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
-OBJECTSOORTEN = {"entiteit", "specialisatie", "waardenlijst"}
+OBJECTSOORTEN = informatiemodel.OBJECTEN  # zoals op de platen
 DOMEIN_MAP = "domein"
 
 
@@ -137,7 +137,7 @@ def bouw(model, doel: dict[str, ET.Element]) -> dict:
         sleutel = f"domein-{kop['bestand']}"
         leden = [b["id"] for b in inhoud.get("begrippen", []) if b["soort"] in OBJECTSOORTEN]
         elementen.append({"key": sleutel, "type": "Grouping", "name": f"GIV-Gemeenten: {kop['kop']}", "folder": "domeinen",
-                          "documentation": f"De objecten, specialisaties en waardenlijsten van het domein {kop['kop']} in het GIV-Gemeenten; bouw hierop de view van het domein.",
+                          "documentation": f"De objecten en specialisaties van het domein {kop['kop']} in het GIV-Gemeenten; bouw hierop de view van het domein.",
                           "properties": {"domein": kop["kop"]}})
         relaties += [{"key": f"{sleutel}-{i}", "type": "Aggregation", "source": sleutel, "target": i} for i in leden]
     return {

@@ -27,7 +27,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 - Dienst *maakt gebruik van* Dienst, op het GIV afgebeeld als Voorzieningaanbod *omvat* Voorzieningaanbod; gekoppeld aan de Archi-relatie *maakt gebruikt van*.
 - De waardenlijsten van het GIV zijn voorbeelden; de afbeelding erop heeft wijzigingen van het GIV tot gevolg (inleiding van [Afbeelding op het GIV](specificaties/informatiemodel%20en%20begrippen/afbeelding-op-het-giv.md) en van het GIV-Gemeenten).
 - Punten 2 en 5 akkoord; de pagina's om te lezen staan in [todo](todo.md#te-lezen-door-de-redacteur).
-- Proefexport tegen het Archi-model van 2026-12-03b: 22 nieuwe en 37 gekoppelde elementen, 87 nieuwe en 40 gekoppelde relaties. De interne en externe koppeling worden nieuwe relaties: in Archi lopen ze tussen Software (en BGV → Software), in het GIV-Gemeenten vanaf Applicatie; de oude Archi-relaties blijven ongemoeid.
+- De export bevat dezelfde objecten als de platen: entiteiten en specialisaties, geen waardenlijsten (besluit van de redacteur, 2026-12-12). Export tegen het Archi-model van 2026-12-03b in `wikis/softwarecatalogus/.work/archi-export/` (gitignored): 11 nieuwe en 24 gekoppelde elementen (waarvan 6 groupings nieuw), 65 nieuwe en 37 gekoppelde relaties; de DataObjects van de waardenlijsten in Archi blijven ongemoeid. De interne en externe koppeling worden nieuwe relaties: in Archi lopen ze tussen Software (en BGV → Software), in het GIV-Gemeenten vanaf Applicatie; de oude Archi-relaties blijven ongemoeid.
 
 ## Ter beoordeling door de redacteur
 
@@ -37,7 +37,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Volgende klus op `GIV-gemeenten`
 
-1. De redacteur exporteert tegen een actuele kopie van het Archi-model: `uv run python wikis/softwarecatalogus/tools/archi_export.py <kopie.archimate> -o export.archimate`, leest het rapport, importeert in Archi op een kopie (skill `archimate-export`, sectie Export and import), draait `archimate_sync.ajs` en maakt de views op de groupings.
+1. De redacteur exporteert tegen een actuele kopie van het Archi-model: `uv run python wikis/softwarecatalogus/tools/archi_export.py <kopie.archimate> -o wikis/softwarecatalogus/.work/archi-export/giv-gemeenten.archimate` (of de export van 2026-12-12 in die map gebruiken), leest het rapport, importeert in Archi op een kopie (skill `archimate-export`, sectie Export and import), draait `archimate_sync.ajs` en maakt de views op de groupings.
 2. Daarna de branch na akkoord van de redacteur in `development` mergen.
 
 ## Volgende klus op `development` (ongewijzigd)

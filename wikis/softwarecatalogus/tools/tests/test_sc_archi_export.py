@@ -41,3 +41,10 @@ def test_relatieklasse_wordt_gekoppeld_aan_de_bestaande_association_naar_de_rela
     relaties = {r["key"]: r for r in archi_export.bouw(model, doel)["relations"]}
     assert relaties["intern"]["id"] == "id-rel"
     assert relaties["relatieklasse-intern"] == {"key": "relatieklasse-intern", "type": "Association", "source": "intern", "target": "koppeling", "id": "id-klasse"}
+
+
+def test_export_bevat_dezelfde_objecten_als_de_platen():
+    model = archi_export.informatiemodel.laad()
+    invoer = archi_export.bouw(model, {})
+    soorten = {e["properties"]["soort"] for e in invoer["elements"] if e["type"] == "DataObject"}
+    assert soorten == archi_export.informatiemodel.OBJECTEN
