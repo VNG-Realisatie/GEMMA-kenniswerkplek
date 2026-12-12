@@ -17,6 +17,7 @@ Na de omzetting naar het [GIV-Gemeenten](../../specificaties/informatiemodel%20e
 - **Organisatie 68.** Het filter op gedeelde documenten wordt een filter op documenttype en een filter op overeenkomsttype; het onderscheid tussen document en overeenkomst was in het issue nog niet helder.
 - **Nieuwe modelelementen krijgen een criterium:** Standaard Beheerder en URL (Aanbod 1, 4; Referentiearchitectuur 75), Standaard Toetsing en Toetsing-URL (Aanbod 4), Toelichting van een referentieconcept (Referentiearchitectuur 75), Dienst *maakt gebruik van* Dienst (Aanbod 16).
 - **R8** wordt afgedwongen bij aanwijzen en wijzigen: een account zonder naam is niet te kiezen als contactpersoon of aanspreekpunt, en wie die rol heeft, maakt zijn naam niet leeg; bij migratie onvolledig.
+- **Blok 1 (2026-12-12).** Namen: Softwareproduct en Gebruik *draait op* Dienst, terug *is hosting voor*; Gebruik (van een dienst) *is afgenomen voor* Gebruik (van een softwareproduct), terug *heeft afgenomen dienst*. Een hostingdienst *is* niet meer *aangeboden voor* een softwareproduct (R4, R12). Bij PaaS of SaaS draait een gebruik op een van de hostingdiensten van het softwareproduct, bij één op die; bij IaaS kiest de afnemer, bij On-premises geen (R13; IaaS als zelf installeren is een interpretatie, ter bevestiging). Registratiebeheerder krijgt de waarde Afnemer, voor zelfbouw: de afnemer registreert om kennis te delen, niet om aan te bieden (R3). Nieuwe regels R10–R14.
 - **Naar de product owner** ([todo](../../todo.md)): wat van een contactpersoon openbaar is, en hoe de BIV-referentie als startpunt werkt.
 
 ## Bevindingen en gevolg
@@ -75,4 +76,4 @@ Blok 1 en 2 in één nieuwe Sessie als de context het toelaat; anders een nieuwe
 
 ## Handoff
 
-Gedaan: analyse en interview (2026-12-12), besluiten hierboven, twee vragen in de [todo](../../todo.md). Volgende: blok 1. De redacteur: bevestigt de interpretatie bij Referentiearchitectuur 72 en legt de twee vragen voor aan de product owner.
+Gedaan: analyse en interview (2026-12-12), besluiten hierboven, twee vragen in de [todo](../../todo.md); blok 1 (model, render, tests). Volgende: blok 2; daarin ook Aanbod 14 en 15 (*draait op* in plaats van *is aangeboden voor* en *betreft*) en de waarde Afnemer van Registratiebeheerder in [Begrippen](../../specificaties/informatiemodel%20en%20begrippen/begrippen.md) en Gebruik 40. De redacteur: bevestigt de interpretatie bij Referentiearchitectuur 72 en legt de twee vragen voor aan de product owner.

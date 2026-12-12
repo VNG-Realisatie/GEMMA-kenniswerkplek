@@ -40,11 +40,11 @@ begrippen:
   - id: hostingoptie
     naam: Hostingoptie
     definitie: Hoe de afnemer het softwareproduct afneemt.
-    regel: Precies één bij een gebruik van een softwareproduct, uit de cloud dienstverleningsmodellen van dat softwareproduct; bij IaaS, PaaS of SaaS betreft het gebruik ook de hostingdienst (R6, zie Hosting).
+    regel: Precies één bij een gebruik van een softwareproduct, uit de cloud dienstverleningsmodellen van dat softwareproduct; bij IaaS, PaaS of SaaS draait het gebruik op een hostingdienst (R13).
     type: waardenlijst
     waardenlijst: cloud-dienstverleningsmodel
     kardinaliteit: 0..1
-    bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *wordt afgenomen als*; besluit van de redacteur, 2026-12-02 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); besluit van de redacteur, 2026-12-10 (een attribuut: een relatie wijst niet naar een waardenlijst)'
+    bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *wordt afgenomen als*; besluit van de redacteur, 2026-12-02 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); besluit van de redacteur, 2026-12-10 (een attribuut: een relatie wijst niet naar een waardenlijst); besluit van de redacteur, 2026-12-12 (*draait op*)'
     archi: id-c995adaced944b7abc76aff6b635e55d
     andere_termen: 'AMEFF-export: *wordt afgenomen als*'
     giv:
@@ -144,8 +144,8 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Heeft gebruik
   archi: id-9f749ee2fbd24f04be1534f5f98947c7
-  definitie: De dienst die de afnemer gebruikt, ook de hostingdienst waarop het gebruikte softwareproduct draait (R6).
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *van*; [PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md)'
+  definitie: De dienst die de afnemer afneemt (R6); neemt zij haar af voor een applicatie, dan *is* het gebruik *afgenomen voor* het gebruik van die applicatie (R14).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *van*; [PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-12 (niet de hostingdienst)'
   giv:
     ontbreekt: true
 - id: gebruik-betreft-koppeling
@@ -180,14 +180,14 @@ begrippen:
   van: gebruik
   naar: referentieconcept
   kardinaliteit_van: 0..*
-  kardinaliteit_naar: 1..*
+  kardinaliteit_naar: 0..*
   terugnaam: Heeft gebruik
   archi:
   - id-1bfed6a6aa284d11b0162e38d21d18d6
   - id-905561238b9749099419263fe532808c
   - id-e16f26d6e63e4be58bf313f7cecfb04e
-  definitie: De referentieconcepten waarvoor de afnemer de applicatie gebruikt, minstens één per gebruik; naast *is geschikt voor*, de opgave van de aanbieder.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *gebruikt voor*; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"; besluit van de redacteur, 2026-12-02 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+  definitie: De referentieconcepten waarvoor de afnemer het softwareproduct gebruikt, minstens één bij een gebruik van een softwareproduct (R11); naast *is geschikt voor*, de opgave van de aanbieder.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *gebruikt voor*; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"; besluit van de redacteur, 2026-12-02 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties)); besluit van de redacteur, 2026-12-12 (alleen bij een softwareproduct)'
   andere_termen: 'Archi-model: *gebruikt voor*. Huidige export en AMEFF-export: *wordt gebruikt voor*'
   giv:
     element: Referentieconcept beschrijft Voorzieninggebruik
@@ -203,6 +203,31 @@ begrippen:
   definitie: 'Een samenwerking registreert een gebruik voor de gemeenten die deelnemer van haar zijn: een relatie van het gebruik met elke gekozen deelnemer (R7). Beëindigt een deelnemer haar deelname, dan vervalt haar relatie ([Gebruik 39](../eisen/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten)); of de samenwerking het zelf gebruikt, zegt Eigen gebruik.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *registreert voor deelnemer*; PvE 39 (geciteerd in [#57](../../bronduidingen/issues/57.md)); besluit van de redacteur, 2026-12-03 (per deelnemer)'
   andere_termen: 'Archi-model en eerder in de wiki: *registreert voor deelnemer*. [#57](../../bronduidingen/issues/57.md) r3: deelneming'
+  giv:
+    ontbreekt: true
+- id: gebruik-draait-op
+  naam: Draait op
+  soort: relatie
+  van: gebruik
+  naar: dienst
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..1
+  terugnaam: Is hosting voor
+  definitie: De hostingdienst waarop het gebruikte softwareproduct voor de afnemer draait, bij een cloudprovider (R13).
+  bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait); besluit van de redacteur, 2026-12-12 (vervangt de uitzondering in R6)'
+  andere_termen: 'Tot 2026-12-12: een gebruik van een softwareproduct *betreft* ook de hostingdienst'
+  giv:
+    ontbreekt: true
+- id: is-afgenomen-voor
+  naam: Is afgenomen voor
+  soort: relatie
+  van: gebruik
+  naar: gebruik
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Heeft afgenomen dienst
+  definitie: Het gebruik van een applicatie waarvoor de afnemer een dienst afneemt; de afname zelf is het gebruik van de dienst, met zijn eigen status en overeenkomst (R14).
+  bron: '[PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren); besluit van de redacteur, 2026-12-12'
   giv:
     ontbreekt: true
 - id: gebruik-heeft-contactpersoon
@@ -236,8 +261,8 @@ begrippen:
   soort: regel
   nummer: R6
   bij: gebruik
-  definitie: Uitzondering, PvE 15 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); een gebruik van een softwareproduct met hostingoptie IaaS, PaaS of SaaS betreft ook de hostingdienst waarop het draait.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-02 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); besluit van de redacteur, 2026-12-03 (één gebruik per afnemer)'
+  definitie: Zonder uitzondering. Waar een gebruik van een softwareproduct draait, zegt *draait op* (R13); een dienst die de afnemer voor een applicatie afneemt, is een eigen gebruik (R14).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03 (één gebruik per afnemer); besluit van de redacteur, 2026-12-12 (geen uitzondering voor de hostingdienst)'
 - id: r7-gebruik-voor-deelnemer
   naam: Een gebruik is alleen voor een deelnemer van de samenwerking die het registreert
   soort: regel
@@ -245,6 +270,27 @@ begrippen:
   bij: gebruik
   definitie: Het gebruik is van een samenwerking (*registreert*), en de gemeente is deelnemer van die samenwerking (*is deelnemer van*).
   bron: PvE 39 (geciteerd in [#57](../../bronduidingen/issues/57.md)); besluit van de redacteur, 2026-12-03 ([Gebruik 39](../eisen/gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten))
+- id: r11-wordt-gebruikt-voor
+  naam: Een gebruik van een softwareproduct wordt gebruikt voor minstens één referentiecomponent of technologiecomponent
+  soort: regel
+  nummer: R11
+  bij: gebruik
+  definitie: 'Bij een gebruik van een applicatie minstens één referentiecomponent, bij een gebruik van systeemsoftware minstens één technologiecomponent; een gebruik van een dienst of een koppeling *wordt* nergens *voor gebruikt*.'
+  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))
+- id: r13-gebruik-draait-op
+  naam: Een gebruik draait op een hostingdienst als het softwareproduct in de cloud draait
+  soort: regel
+  nummer: R13
+  bij: gebruik
+  definitie: '*Draait op* wijst naar een dienst met diensttype hosting, alleen bij een gebruik van een softwareproduct. Bij hostingoptie PaaS of SaaS levert de aanbieder het softwareproduct: het gebruik draait op een van de hostingdiensten waarop het softwareproduct *draait* (R12), en is dat er één, dan op die. Bij IaaS installeert de afnemer het softwareproduct zelf bij een hostingdienst die zij kiest; bij On-premises (self managed) draait het gebruik op geen hostingdienst.'
+  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
+- id: r14-dienst-afgenomen-voor
+  naam: Een dienst wordt afgenomen voor een eigen gebruik van een softwareproduct
+  soort: regel
+  nummer: R14
+  bij: gebruik
+  definitie: Bij *is afgenomen voor* betreft het eerste gebruik een dienst en het tweede een softwareproduct, en beide zijn van dezelfde afnemer.
+  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren))
 - id: gebruiksstatus
   naam: Gebruiksstatus
   soort: waardenlijst

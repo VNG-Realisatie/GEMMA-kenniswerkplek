@@ -227,7 +227,7 @@ begrippen:
   naam: Dienst
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
-  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen (R4), met een diensttype, een omschrijving en een prijsmodel.'
+  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of als hostingdienst waarop softwareproducten en gebruiken draaien (R4), met een diensttype, een omschrijving en een prijsmodel.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken))'
   andere_termen: '#144 r4: dienstverlener (geen soort organisatie). PvE 18: leverancier. PvE 12, 16 (geciteerd in [#14](../../bronduidingen/issues/14.md), [#36](../../bronduidingen/issues/36.md)): dienstverlener als aanbieder van een dienst'
   giv:
@@ -290,7 +290,7 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee applicaties (*heeft interne koppeling met*), of tussen een applicatie en een buitengemeentelijke voorziening (*heeft externe koppeling met*): de relatieklasse van die twee relaties, en een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde (R3). Elke koppeling hoort bij precies één van de twee relaties. De applicatie die de koppeling heeft, staat links, wat zij ermee koppelt rechts; de richting zegt welke kant gegevens levert. Heeft een protocol, een aanbodstatus met datum, een registratiebeheerder, een toelichting, of zij is afgewezen, en kan via een softwareproduct lopen (*loopt via*) en bedrijfsobjecten uitwisselen (*wisselt uit*).'
+  definitie: 'Verbinding tussen twee applicaties (*heeft interne koppeling met*), of tussen een applicatie en een buitengemeentelijke voorziening (*heeft externe koppeling met*): de relatieklasse van die twee relaties, en een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde (R3). Een paar heeft hoogstens één koppeling van een aanbieder; afnemers die haar gebruiken, registreren een gebruik (R10). Elke koppeling hoort bij precies één van de twee relaties. De applicatie die de koppeling heeft, staat links, wat zij ermee koppelt rechts; de richting zegt welke kant gegevens levert. Heeft een protocol, een aanbodstatus met datum, een registratiebeheerder, een toelichting, of zij is afgewezen, en kan via een softwareproduct lopen (*loopt via*) en bedrijfsobjecten uitwisselen (*wisselt uit*).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (relatieklasse)'
   andere_termen: 'PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   giv:
@@ -342,10 +342,11 @@ begrippen:
   - id: registratiebeheerder
     naam: Registratiebeheerder
     definitie: Wie de registratie van de koppeling nu beheert.
+    regel: Afnemer bij een koppeling die een afnemer zelf realiseerde; anders aanbieder, derde of VNG (R3).
     type: waardenlijst
     waardenlijst: registratiebeheerder
     kardinaliteit: '1'
-    bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen))
+    bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer)
     giv:
       ontbreekt: true
   - id: afgewezen
@@ -433,8 +434,8 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Heeft dienst
   archi: id-8e5f48eab7664672bc2e83852e99f11b
-  definitie: 'Het softwareproduct waarvoor de dienst wordt aangeboden (R4), ook de hostingdienst waarop het draait: die kan ook de aanbieder van het softwareproduct vastleggen (zie Hosting).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *aanbieden voor*; [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
+  definitie: 'Het softwareproduct waarvoor de dienstverlener de dienst aanbiedt (R4). Niet voor hosting: daarvoor *draait* het softwareproduct *op* de hostingdienst.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *aanbieden voor*; [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie); besluit van de redacteur, 2026-12-12 (niet voor hosting)'
   giv:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
 - id: dienst-is-aangeboden-voor-koppeling
@@ -448,6 +449,19 @@ begrippen:
   archi: id-ede93ec723b64bb8b6bb9d6ef56c04e7
   definitie: De koppeling waarvoor de dienst wordt aangeboden (R4).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *aanbieden voor*'
+  giv:
+    element: Voorzieningaanbod heeft betrekking op Voorzieningversie
+- id: software-draait-op
+  naam: Draait op
+  soort: relatie
+  van: software
+  naar: dienst
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Is hosting voor
+  definitie: 'De hostingdiensten waarop de aanbieder het softwareproduct levert; de aanbieder van het softwareproduct legt dit vast, niet de cloudprovider (R12).'
+  bron: '[PvE 14](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12 (vervangt *is aangeboden voor* bij hosting)'
+  andere_termen: 'Tot 2026-12-12: hostingdienst *is aangeboden voor* Softwareproduct'
   giv:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
 - id: dienst-maakt-gebruik-van
@@ -637,15 +651,29 @@ begrippen:
   soort: regel
   nummer: R3
   bij: koppeling
-  definitie: Een aanbieder, of een afnemer die de koppeling zelf realiseerde.
-  bron: besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+  definitie: 'Een aanbieder, of een afnemer die de koppeling zelf realiseerde, met registratiebeheerder afnemer: zij registreert haar niet om haar aan te bieden, maar om kennis te delen met afnemers die haar ook zelf willen realiseren. Registreert een afnemer een ontbrekende koppeling die zij niet zelf realiseerde, dan is de aanbieder die zij kiest de eigenaar, met registratiebeheerder derde, tot die aanbieder de registratie in beheer neemt ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren), [Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)).'
+  bron: besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (concept naar een gekozen aanbieder, registratiebeheerder afnemer)
 - id: r4-dienst-aangeboden-voor
-  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling
+  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, of is hosting voor minstens één softwareproduct of gebruik
   soort: regel
   nummer: R4
   bij: dienst
-  definitie: Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken))'
+  definitie: Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden, of bij de softwareproducten en gebruiken die op haar draaien (hosting).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting)'
+- id: r10-een-koppeling-per-paar
+  naam: Een paar heeft hoogstens één koppeling van een aanbieder
+  soort: regel
+  nummer: R10
+  bij: koppeling
+  definitie: 'Een paar is twee applicaties, in welke volgorde ook, of een applicatie en een buitengemeentelijke voorziening. Per paar is er hoogstens één koppeling waarvan een aanbieder eigenaar is; afnemers die haar gebruiken, registreren dat met een gebruik dat haar *betreft*. Een koppeling die een afnemer zelf realiseerde, telt niet mee: daarvan kunnen er per paar meer zijn, naast die van een aanbieder. Daarin wijkt Koppeling af van een gewone relatieklasse, die één per paar toestaat.'
+  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+- id: r12-software-draait-op-hosting
+  naam: Een softwareproduct draait alleen op een hostingdienst
+  soort: regel
+  nummer: R12
+  bij: software
+  definitie: '*Draait op* wijst naar een dienst met diensttype hosting; minstens één bij cloud dienstverleningsmodel PaaS of SaaS, waarbij de aanbieder het softwareproduct levert. Bij IaaS en On-premises (self managed) installeert de afnemer het zelf; dan legt het gebruik de hostingdienst vast, als die er is (R13).'
+  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
 - id: aanbodstatus
   naam: Aanbodstatus
   soort: waardenlijst
@@ -659,8 +687,8 @@ begrippen:
 - id: registratiebeheerder
   naam: Registratiebeheerder
   soort: waardenlijst
-  definitie: 'Aanbieder, derde, VNG. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf. Derde: een andere organisatie dan de aanbieder en VNG, die de registratie maakte en beheert, namens de aanbieder; zij nam de registratie nog niet in beheer. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde. Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
-  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen))
+  definitie: 'Aanbieder, derde, VNG, afnemer. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf. Derde: een andere organisatie dan de aanbieder en VNG, die de registratie maakte en beheert, namens de aanbieder; zij nam de registratie nog niet in beheer. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde. Afnemer: alleen bij een koppeling die een afnemer zelf realiseerde en zelf beheert (R3). Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer)
   andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. PvE 6, 9, 10: de derde is een gebruik-beheerder. Archi-model: ontbreekt. Eerder in de wiki: Overnamestatus (niet overgenomen, overgenomen, geweigerd)'
   beheer: vast
   giv:
@@ -721,8 +749,8 @@ begrippen:
   naam: Hosting
   soort: waarde
   van: diensttype
-  definitie: 'Diensttype van een dienst die de infrastructuur levert waarop software draait. De aanbieder van een hostingdienst is de *cloudprovider*: een rol, geen soort organisatie en geen eigen begrip; elke organisatie kan het zijn, zoals een leverancier (Azure), een gemeente of een samenwerking. Bestaande relaties, semantisch minder zuiver maar eenvoudiger: de hostingdienst *is aangeboden voor* het softwareproduct (PvE 14, ook vast te leggen door de aanbieder van het softwareproduct), en een gebruik van een softwareproduct kan ook de hostingdienst *betreffen* (PvE 15, R6). Alleen bij IaaS, PaaS of SaaS.'
-  bron: '[#38](../../bronduidingen/issues/38.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst)'
+  definitie: 'Diensttype van een dienst die de infrastructuur levert waarop software draait. De aanbieder van een hostingdienst is de *cloudprovider*: een rol, geen soort organisatie en geen eigen begrip; elke organisatie kan het zijn, zoals een leverancier (Azure), een gemeente of een samenwerking. Een softwareproduct *draait op* de hostingdiensten waarop de aanbieder het levert (PvE 14, R12), een gebruik op de hostingdienst waar het voor de afnemer draait (PvE 15, R13); beide terug: de hostingdienst *is hosting voor*.'
+  bron: '[#38](../../bronduidingen/issues/38.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype; besluiten van de redacteur, 2026-12-02 (PvE 14 in scope, [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)) en 2026-12-03 (hostingdienst); besluit van de redacteur, 2026-12-12 (*draait op*)'
   andere_termen: 'PvE 14: cloud-provider'
 - id: prijsmodel
   naam: Prijsmodel

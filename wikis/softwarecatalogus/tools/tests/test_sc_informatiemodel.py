@@ -226,6 +226,7 @@ def test_structuurfouten_van_het_giv_model(tmp_path):
     assert "nummer R1 komt twee keer voor" in fouten({"id": "r2", "naam": "R2", "soort": "regel", "nummer": "R1", "bij": "organisatie", "definitie": "d", "bron": "b"})
     assert "'bij' (software2) is geen entiteit of specialisatie" in fouten(r1={"bij": "software2"})
     assert "veld nummer ontbreekt" in fouten(r1={"nummer": ""})
+    assert "nummer is R met een getal, niet 'Regel 1'" in fouten(r1={"nummer": "Regel 1"})
     assert "veld nummer hoort bij een regel" in fouten(software={"nummer": "R9"})
     assert "archimate_type en gemma_type horen samen" in fouten(software={"archimate_type": "Node"})
     assert "veld keuze hoort bij een specialisatie met 'van'" in fouten(software={"keuze": "x"})
@@ -330,3 +331,10 @@ def test_de_eis_uit_het_pve_staat_als_laatste_sectie(tmp_path):
     pagina = {**PAGINA, "eis": {"kop": "Eis uit het PvE", "tekst": "### 93 Gebaseerd op\n\nTekst.\n"}}
     model = im.Model(pagina, im.laad(wiki(tmp_path)).secties)
     assert im.render(model).endswith("## Eis uit het PvE\n\n### 93 Gebaseerd op\n\nTekst.\n")
+
+
+def test_regels_staan_op_volgorde_van_hun_getal(tmp_path):
+    regels = [{"id": f"r{n}", "naam": f"Regel {n}", "soort": "regel", "nummer": f"R{n}", "bij": "organisatie", "definitie": "d", "bron": "b"} for n in (10, 2)]
+    model = im.laad(wiki(tmp_path, {**ORGANISATIE, "begrippen": ORGANISATIE["begrippen"] + regels}))
+    uit = im.render(model)
+    assert uit.index("R2: Regel 2") < uit.index("R10: Regel 10")

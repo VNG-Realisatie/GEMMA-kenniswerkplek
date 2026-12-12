@@ -83,7 +83,9 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik betreft Koppeling | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
 | Gebruik betreft Softwareproduct | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
 | Gebruik betreft versie Softwareversie | `Voorzieninggebruik heeft betrekking op Voorzieningversie` — *bewuste afwijking:* nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03) |
+| Gebruik draait op Dienst | *ontbreekt in het GIV* |
 | Gebruik heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
+| Gebruik is afgenomen voor Gebruik | *ontbreekt in het GIV* |
 | Gebruik is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Gebruik is voor deelnemer Gemeente | *ontbreekt in het GIV* |
 | Gebruik wordt gebruikt voor Referentieconcept | `Referentieconcept beschrijft Voorzieninggebruik` |
@@ -191,6 +193,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Sector | `Sector` — *bewuste afwijking:* zonder `omschrijving`: geen eis gebruikt haar (besluit van de redacteur, 2026-12-03) |
 | Sector: Sectornaam | `volledigeNaam` |
 | Softwareproduct | `Voorziening` |
+| Softwareproduct draait op Dienst | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Softwareproduct heeft Compliancy | `Voorzieningversie ondersteunt Standaardversie` |
 | Softwareproduct heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
 | Softwareproduct heeft versie Softwareversie | `Voorziening wordt uitgegeven als Voorzieningversie` |

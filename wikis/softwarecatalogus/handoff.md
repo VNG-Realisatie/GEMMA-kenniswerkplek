@@ -38,7 +38,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Volgende klus op `development`
 
-0. Impact van het GIV-Gemeenten op de eisen: analyse, interview en besluiten (2026-12-12) staan in het [plan](werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md); volgende stap is blok 1 (model, denkniveau hoog, Opus 5.5), daarna blok 2 (eisen, middel).
+0. Impact van het GIV-Gemeenten op de eisen: analyse, interview en besluiten (2026-12-12) staan in het [plan](werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md); blok 1 (model) is af; volgende stap is blok 2 (eisen, denkniveau middel, Sonnet 5.5 of Opus 5.5).
 1. De redacteur beoordeelt [UX](specificaties/eisen/ux.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md).
 2. De vragen aan de product owner voorleggen, met de nieuwe over UX (wanneer een wizard, beginwaarden samenwerkingtype), en de antwoorden verwerken.
 3. Organisatie 63 bijstellen met de functionele testbevindingen ([todo](todo.md#testbevindingen-verwerken)).
@@ -46,6 +46,6 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Advies en startprompt
 
-Volgende stap op `development`: de redacteur leest de pagina's van de leeslijst en beoordeelt UX en Niet-functionele eisen; daarna de vragen aan de product owner. Nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
+Volgende stap op `development`: blok 2 van het plan impact GIV-Gemeenten (eisen bijwerken). Nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; GIV-gemeenten is gemergd. Verwerk de opmerkingen van de redacteur over de leeslijst in todo.md en over UX en Niet-functionele eisen. Commit met prefix update:.
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md. Blok 1 (model) is af; voer blok 2 uit (eisen, data-migratie, Wijzigingen-rijen bij Organisatie en Toegangsbeveiliging), met llmwiki lint en validate --schema page. Commit met prefix update:.

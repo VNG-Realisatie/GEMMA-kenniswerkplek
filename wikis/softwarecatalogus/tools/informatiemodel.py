@@ -55,6 +55,7 @@ AANVULLINGKOLOMMEN = ("Element", "Aanvulling")
 WIJZIGINGKOLOMMEN = ("Datum", "Wijziging", "Reden")
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
+REGELNUMMER = re.compile(r"R[1-9][0-9]*")
 TYPEN = {"tekst", "getal", "bedrag", "datum", "ja/nee", "URL", "e-mailadres", "telefoonnummer", "document", "waardenlijst", "open"}
 # Hoe de specialisaties van één keuze zich verhouden: een instantie is van één ervan, of van meer.
 INDELINGEN = {"disjunct", "overlappend"}
@@ -187,6 +188,8 @@ def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
         if soort == "regel":
             if not b.get("nummer"):
                 fouten.append(f"{naam}: veld nummer ontbreekt")
+            elif not REGELNUMMER.fullmatch(str(b["nummer"])):
+                fouten.append(f"{naam}: nummer is R met een getal, niet {b['nummer']!r}")
             elif b["nummer"] in nummers:
                 fouten.append(f"{naam}: nummer {b['nummer']} komt twee keer voor")
             nummers.add(b.get("nummer"))
@@ -284,11 +287,16 @@ def attribuuttabel(model: Model, attributen: list[dict]) -> list[str]:
     return tabel(ATTRIBUUTKOLOMMEN, rijen)
 
 
+def regelvolgorde(r: dict) -> int:
+    """Regels op volgorde van hun getal: R2 vóór R10."""
+    return int(r["nummer"][1:])
+
+
 def regeltabel(model: Model, b: dict) -> list[str]:
     regels = [r for r in model.begrippen() if r["soort"] == "regel" and r["bij"] == b["id"]]
     if not regels:
         return []
-    rijen = [(f"{r['nummer']}: {r['naam']}", met_andere_termen(r["definitie"], r), r["bron"]) for r in sorted(regels, key=lambda r: r["nummer"])]
+    rijen = [(f"{r['nummer']}: {r['naam']}", met_andere_termen(r["definitie"], r), r["bron"]) for r in sorted(regels, key=regelvolgorde)]
     return ["#### Regels", ""] + tabel(REGELKOLOMMEN, rijen)
 
 
@@ -586,7 +594,7 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
         else:
             regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
     if not overzicht:
-        for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=lambda r: r["nummer"]):
+        for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=regelvolgorde):
             regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')
             regels.append(f'  "{r["id"]}" -> "{r["bij"]}" [style=dashed, arrowhead=none];')
     return "\n".join(regels + ["}"]) + "\n"
