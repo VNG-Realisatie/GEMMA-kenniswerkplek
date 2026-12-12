@@ -123,6 +123,9 @@ wijzigingen:
   - datum: '2026-12-12'
     wijziging: 'Een paar heeft hoogstens één koppeling van een aanbieder; afnemers registreren dat zij haar gebruiken, een koppeling die een afnemer zelf realiseerde valt erbuiten (R10), met de nieuwe registratiebeheerder Afnemer (R3). Softwareproduct en Gebruik *draaien op* een hostingdienst (R12, R13); de hostingdienst *is* niet meer *aangeboden voor* het softwareproduct, en de uitzondering in R6 vervalt. Hosting is geen diensttype meer maar de specialisatie [Hostingdienst](#hostingdienst) van Dienst. Hostinglocatie en Jurisdictie staan niet meer bij Softwareproduct: een hostingdienst heeft de beschikbare, en de aanbieder en de afnemer kiezen daaruit op *draait op*. Een dienst die een afnemer voor een applicatie afneemt, is een eigen gebruik dat *is afgenomen voor* het gebruik van de applicatie (R14). *Wordt gebruikt voor* is alleen verplicht bij een gebruik van een softwareproduct (R11).'
     reden: 'Uit de analyse van de impact van het GIV-Gemeenten op de eisen: de relatieklasse Koppeling stond één per paar toe terwijl de eisen meer toestonden, een gebruik betrof soms twee dingen, en een gebruik van een dienst of koppeling kon niet voor een referentieconcept worden gebruikt. Besluiten van de redacteur, 2026-12-12.'
+  - datum: '2026-12-12'
+    wijziging: R12 en R13 worden afgedwongen, en een SaaS-softwareproduct of -gebruik zonder hostingdienst geldt als onvolledig, zodra de wensen Aanbod 14 en 15 zijn opgeleverd; tot dan is het niet onvolledig, ook niet na de migratie.
+    reden: 'Aanbod 14 en 15 zijn wensen en de huidige catalogus kent geen hostingdiensten: zonder de wens kon niemand het aanvullen. Besluit van de redacteur, 2026-12-12.'
 eis:
   kop: Eis uit het PvE
   tekst: |

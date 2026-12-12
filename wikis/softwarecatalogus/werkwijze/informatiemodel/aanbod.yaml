@@ -709,7 +709,7 @@ begrippen:
   soort: regel
   nummer: R12
   bij: software
-  definitie: 'Bij cloud dienstverleningsmodel SaaS levert de aanbieder de applicatie als dienst: het softwareproduct *draait op* minstens één hostingdienst, met de hostinglocaties en jurisdicties waarmee de aanbieder het aanbiedt. Bij IaaS, PaaS en On-premises (self managed) installeert de afnemer het softwareproduct zelf en beheert zij het deel boven de infrastructuur of het platform, of alles; dan legt het gebruik de hostingdienst vast, als die er is (R13).'
+  definitie: 'Bij cloud dienstverleningsmodel SaaS levert de aanbieder de applicatie als dienst: het softwareproduct *draait op* minstens één hostingdienst, met de hostinglocaties en jurisdicties waarmee de aanbieder het aanbiedt. Bij IaaS, PaaS en On-premises (self managed) installeert de afnemer het softwareproduct zelf en beheert zij het deel boven de infrastructuur of het platform, of alles; dan legt het gebruik de hostingdienst vast, als die er is (R13). De catalogus dwingt de regel af en meldt een SaaS-softwareproduct zonder hostingdienst als onvolledig zodra de wens Aanbod 14 is opgeleverd; tot dan niet, ook niet na de migratie.'
   bron: besluit van de redacteur, 2026-12-12 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
 - id: aanbodstatus
   naam: Aanbodstatus
