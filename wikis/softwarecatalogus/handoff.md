@@ -29,18 +29,14 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 - Punten 2 en 5 akkoord; de pagina's om te lezen staan in [todo](todo.md#te-lezen-door-de-redacteur).
 - De export bevat dezelfde objecten als de platen: entiteiten en specialisaties, geen waardenlijsten (besluit van de redacteur, 2026-12-12). Export tegen het Archi-model van 2026-12-03b in `wikis/softwarecatalogus/.work/archi-export/` (gitignored): 11 nieuwe en 24 gekoppelde elementen (waarvan 6 groupings nieuw), 65 nieuwe en 37 gekoppelde relaties; de DataObjects van de waardenlijsten in Archi blijven ongemoeid. De interne en externe koppeling worden nieuwe relaties: in Archi lopen ze tussen Software (en BGV → Software), in het GIV-Gemeenten vanaf Applicatie; de oude Archi-relaties blijven ongemoeid.
 
-## Ter beoordeling door de redacteur
+## Afgerond (2026-12-12)
 
-1. Gebruik 36 en 40 kregen geen Wijzigingen-rij: Gebruik is nog niet vrijgegeven en heeft geen sectie *Wijzigingen*. Voorstel: zo laten.
+- R8 (voornaam en achternaam verplicht voor aanspreekpunt en contactpersoon) akkoord. Gebruik 36 en 40 krijgen geen Wijzigingen-rij: Gebruik is nog niet vrijgegeven.
+- Het delen van overeenkomsten en documenten ligt bij de product owner, met als suggestie een instelling per documenttype en overeenkomsttype door de functioneel beheerder ([todo](todo.md)); het model houdt tot dan *Gedeeld* bij beide.
+- De export is in Archi geïmporteerd en gesynchroniseerd; de views op de groupings maakt de redacteur in Archi.
+- Na akkoord van de redacteur is `GIV-gemeenten` in `development` gemergd. De leeslijst in [todo](todo.md#te-lezen-door-de-redacteur) staat nog open en hoort af te zijn vóór een vrijgave op `main`.
 
-Verwerkt (2026-12-12): R8 (voornaam en achternaam verplicht voor aanspreekpunt en contactpersoon) akkoord. Het delen van overeenkomsten en documenten ligt bij de product owner, met als suggestie een instelling per documenttype en overeenkomsttype door de functioneel beheerder ([todo](todo.md)); het model houdt tot dan *Gedeeld* bij beide. De leeslijst in `todo.md` hoeft niet vóór de merge.
-
-## Volgende klus op `GIV-gemeenten`
-
-1. De redacteur exporteert tegen een actuele kopie van het Archi-model: `uv run python wikis/softwarecatalogus/tools/archi_export.py <kopie.archimate> -o wikis/softwarecatalogus/.work/archi-export/giv-gemeenten.archimate` (of de export van 2026-12-12 in die map gebruiken), leest het rapport, importeert in Archi op een kopie (skill `archimate-export`, sectie Export and import), draait `archimate_sync.ajs` en maakt de views op de groupings.
-2. Daarna de branch na akkoord van de redacteur in `development` mergen.
-
-## Volgende klus op `development` (ongewijzigd)
+## Volgende klus op `development`
 
 1. De redacteur beoordeelt [UX](specificaties/eisen/ux.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md).
 2. De vragen aan de product owner voorleggen, met de nieuwe over UX (wanneer een wizard, beginwaarden samenwerkingtype), en de antwoorden verwerken.
@@ -49,6 +45,6 @@ Verwerkt (2026-12-12): R8 (voornaam en achternaam verplicht voor aanspreekpunt e
 
 ## Advies en startprompt
 
-Wacht op het oordeel van de redacteur over de punten hierboven en op de import in Archi. Verwerken: nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
+Volgende stap op `development`: de redacteur leest de pagina's van de leeslijst en beoordeelt UX en Niet-functionele eisen; daarna de vragen aan de product owner. Nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
 
-> Wiki softwarecatalogus, branch GIV-gemeenten: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; het oordeel over blok 5 is verwerkt (koppeling als relatieklasse, overeenkomst optioneel); verwerk de opmerkingen van de redacteur over de punten ter beoordeling en over de import in Archi. Commit met prefix update: of tools:.
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md; GIV-gemeenten is gemergd. Verwerk de opmerkingen van de redacteur over de leeslijst in todo.md en over UX en Niet-functionele eisen. Commit met prefix update:.
