@@ -76,7 +76,7 @@ begrippen:
       ontbreekt: true
   - id: architectuurstatus
     naam: Architectuurstatus
-    definitie: 'Status van het concept in de referentiearchitectuur, zoals de beheerder van de referentiearchitectuur haar vaststelt; niet de status van de release en niet de [beheerstatus](#standaardversie) van een standaardversie.'
+    definitie: 'Status van het concept in de referentiearchitectuur, zoals de beheerder van de referentiearchitectuur haar vaststelt; niet de status van de release en niet de [beheerstatus](#standaardversie) van een standaardversie. Welke concepten de catalogus toont en wat te kiezen is, volgt uit de architectuurstatus: [Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten).'
     regel: Een standaardversie heeft geen architectuurstatus; de GEMMA geeft haar niet.
     type: waardenlijst
     waardenlijst: architectuurstatus

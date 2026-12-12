@@ -190,6 +190,13 @@ Geen.
 - Zolang de GEMMA `GEMMA subtype` gebruikt (in de release van 2026-10-02 voor Doelgroep en Domein), herkent de catalogus doelgroepen daaraan; daarna aan `GEMMA type` ([#146](../../bronduidingen/issues/146.md) r4: "We gaan GEMMA subtype specifiek voor de nieuwe SWC al uitfaseren"; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)).
 - Filteren op een applicatieservice, doelgroep of bedrijfsfunctie toont de applicaties die gekoppeld zijn aan een referentiecomponent die daarbij hoort *(afgeleid: een applicatie is gekoppeld aan referentiecomponenten, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren); de andere concepten hangen daar in de GEMMA aan, [#146](../../bronduidingen/issues/146.md), Inzichten)*.
 
+*Architectuurstatus*
+
+- De catalogus toont in filters, zoeken en keuzelijsten alleen concepten met de [architectuurstatus](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept) *in gebruik* of *einde ondersteuning*; een concept *in ontwikkeling* ziet een gebruiker niet.
+- Een concept met de architectuurstatus *einde ondersteuning* blijft getoond waar het eerder is gekozen (een classificatie, een gebruik, een compliancy), maar is niet meer te kiezen voor een nieuwe toekenning.
+- Krijgt een gekozen concept in een nieuwe release de architectuurstatus *einde ondersteuning*, dan blijft de toekenning staan *(afgeleid: het vorige criterium; zo ook de beheerstatus van een standaardversie, [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten))*.
+- De functioneel beheerder ziet in de beheerschermen de concepten met elke architectuurstatus.
+
 *API*
 
 - "De GEMMA-architectuur is opvraagbaar met een API" en "De API is testbaar" ([document, rij 74](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-74-ontsluiten-architectuurconcepten-aanvullend)).
@@ -213,7 +220,9 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Concepten zonder architectuurstatus.** In de release van 2026-10-02 hebben alle 83 bedrijfsobjecten, 2 referentiecomponenten, 1 technologiecomponent en 1 buitengemeentelijke voorziening geen GEMMA status ([GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)). Toont de catalogus ze, of vult de GEMMA de status aan ([todo](../../todo.md))?
+- **Technologiecomponenten.** Alle 47 technologiecomponenten met een status zijn *in ontwikkeling*; met het eerste criterium kan systeemsoftware nergens op worden geclassificeerd en is het filter leeg ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)). Geldt een uitzondering tot de GEMMA ze vaststelt ([todo](../../todo.md))?
+- **API.** Levert de API ook concepten *in ontwikkeling*? De API leest de ingelezen modellen; de criteria hierboven gaan over de schermen.
 
 ### 75 Uitleg bij GEMMA-concepten
 
