@@ -38,6 +38,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Volgende klus op `development`
 
+0. Impact van het GIV-Gemeenten op de eisen: analyse, interview en besluiten (2026-12-12) staan in het [plan](werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md); volgende stap is blok 1 (model, denkniveau hoog, Opus 5.5), daarna blok 2 (eisen, middel).
 1. De redacteur beoordeelt [UX](specificaties/eisen/ux.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md).
 2. De vragen aan de product owner voorleggen, met de nieuwe over UX (wanneer een wizard, beginwaarden samenwerkingtype), en de antwoorden verwerken.
 3. Organisatie 63 bijstellen met de functionele testbevindingen ([todo](todo.md#testbevindingen-verwerken)).
