@@ -205,7 +205,7 @@ begrippen:
   naam: Dienst
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
-  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien (R4), met een omschrijving en een prijsmodel, en een diensttype als het geen hostingdienst is.'
+  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien, of een [adviesdienst](#adviesdienst) die los van een softwareproduct kan staan (R4), met een omschrijving en een prijsmodel, en een diensttype als het geen hostingdienst of adviesdienst is.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken))'
   andere_termen: '#144 r4: dienstverlener (geen soort organisatie). PvE 18: leverancier. PvE 12, 16 (geciteerd in [#14](../../bronduidingen/issues/14.md), [#36](../../bronduidingen/issues/36.md)): dienstverlener als aanbieder van een dienst'
   giv:
@@ -222,7 +222,7 @@ begrippen:
   - id: diensttype
     naam: Diensttype
     definitie: Soort dienst.
-    regel: Precies één bij een dienst die geen hostingdienst is; een hostingdienst heeft er geen.
+    regel: Precies één bij een dienst die geen hostingdienst of adviesdienst is; die hebben er geen.
     type: waardenlijst
     waardenlijst: diensttype
     kardinaliteit: 0..1
@@ -287,6 +287,19 @@ begrippen:
     bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
     giv:
       ontbreekt: true
+- id: adviesdienst
+  naam: Adviesdienst
+  soort: specialisatie
+  van: dienst
+  keuze: soort dienst
+  indeling: disjunct
+  volledig: false
+  definitie: 'Dienst die advies of consultancy levert, zoals advies bij de keuze van software, een architectuur of een aanbesteding. Een adviesdienst kan voor softwareproducten of koppelingen worden aangeboden, maar hoeft dat niet: zij staat ook los in de catalogus, en een afnemer kan haar afnemen zonder dat haar gebruik *is afgenomen voor* een gebruik van een softwareproduct (R4, R14).'
+  bron: '[Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie), [17](../eisen/aanbod.md#17-afgenomen-diensten-registreren); besluit van de redacteur, 2026-12-12 (adviesdienst); of adviesdiensten gewenst zijn, ligt bij de product owner ([todo](../../todo.md))'
+  andere_termen: 'Tot 2026-12-12: Dienst met diensttype consultancy/advies'
+  giv:
+    element: Voorzieningaanbod
+  vastlegging: Diensttype consultancy/advies.
 - id: compliancy
   naam: Compliancy
   soort: entiteit
@@ -691,12 +704,12 @@ begrippen:
   definitie: 'Een aanbieder, of een afnemer die de koppeling zelf realiseerde, met registratiebeheerder afnemer: zij registreert haar niet om haar aan te bieden, maar om kennis te delen met afnemers die haar ook zelf willen realiseren. Registreert een afnemer een ontbrekende koppeling die zij niet zelf realiseerde, dan is de aanbieder die zij kiest de eigenaar, met registratiebeheerder derde, tot die aanbieder de registratie in beheer neemt ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren), [Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)).'
   bron: besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (concept naar een gekozen aanbieder, registratiebeheerder afnemer)
 - id: r4-dienst-aangeboden-voor
-  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik
+  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik, een adviesdienst kan los staan
   soort: regel
   nummer: R4
   bij: dienst
-  definitie: Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting)'
+  definitie: 'Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling. Een adviesdienst is de uitzondering: zij kan los staan.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting); besluit van de redacteur, 2026-12-12 (adviesdienst)'
 - id: r10-een-koppeling-per-paar
   naam: Een paar heeft hoogstens één koppeling van een aanbieder
   soort: regel
@@ -775,8 +788,8 @@ begrippen:
   naam: Diensttype
   soort: waardenlijst
   archi: id-921fa0969a124034811f3213216ac761
-  definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, consultancy/advies, informatiebeveiliging, en helpdesk en support; alle negen vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting is geen diensttype maar een specialisatie van Dienst, [Hostingdienst](#hostingdienst), want zij heeft eigen gegevens en relaties. Een waardenlijst en geen specialisatie: de functioneel beheerder vult haar aan.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
+  definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, informatiebeveiliging, en helpdesk en support; alle acht vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting en advies zijn geen diensttype maar specialisaties van Dienst, [Hostingdienst](#hostingdienst) en [Adviesdienst](#adviesdienst), want zij hebben eigen gegevens, relaties of regels. Een waardenlijst en geen specialisatie: de functioneel beheerder vult haar aan.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
   andere_termen: '[#36](../../bronduidingen/issues/36.md) r8: type ondersteuning, ondersteunende diensten (voor het label in het formulier). [#36](../../bronduidingen/issues/36.md) r6: "de eerste zes" als beginlijst'
   beheer: functioneel beheerder
   giv:

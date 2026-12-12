@@ -26,6 +26,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Aanbieder: Registratiebeheerder | *ontbreekt in het GIV* |
 | Aanbodstatus | *ontbreekt in het GIV* |
 | Accountstatus | *ontbreekt in het GIV* |
+| Adviesdienst | `Voorzieningaanbod` |
 | Afnemer | `Gebruikersorganisatie` |
 | Afnemer behoort tot Sector | `Organisatie behoort tot Sector` |
 | Afnemer is eigenaar van Koppeling | *ontbreekt in het GIV* |
