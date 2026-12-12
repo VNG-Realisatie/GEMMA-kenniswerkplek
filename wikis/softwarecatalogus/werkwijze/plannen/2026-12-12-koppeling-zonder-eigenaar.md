@@ -46,4 +46,6 @@ Blok 1 en 2 in één nieuwe Sessie als de context het toelaat. De redacteur besl
 
 ## Handoff
 
-Gedaan: besluiten hierboven (2026-12-12). Volgende: blok 1, nieuwe Sessie, denkniveau hoog.
+Gedaan (2026-12-12): besluiten hierboven; blok 1 en 2. Besluiten van de redacteur in blok 1: de relatieklasse heet Zekerheidsniveau; de richting hoort bij de identiteit (links en rechts omwisselen met de richting omgekeerd geeft dezelfde koppeling); een koppeling loopt via hoogstens één intermediair; Niet ondersteund is een zichtbare uitspraak zonder werking op bestaan, status en registratiebeheerder, en kan door de aanbieders van beide kanten gegeven zijn.
+
+Volgende: blok 3. De redacteur leest Gebruik 40 en Data-migratie 30, en beoordeelt wat in blok 2 is afgeleid (lijst in [handoff](../../handoff.md#advies-en-startprompt)).

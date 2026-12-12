@@ -61,7 +61,7 @@ praatplaat:
   relaties:
   - aanbieder-is-eigenaar-van-software
   - aanbieder-is-eigenaar-van-dienst
-  - aanbieder-is-eigenaar-van-koppeling
+  - geeft-zekerheid-over
   - registreert
   - aanbieder-sluit
   - afnemer-sluit
@@ -129,6 +129,9 @@ wijzigingen:
   - datum: '2026-12-12'
     wijziging: Nieuwe specialisatie [Adviesdienst](#adviesdienst) van Dienst, die los van een softwareproduct of koppeling kan staan (R4); consultancy/advies is geen diensttype meer. Een gebruik van een andere dienst *is afgenomen voor* minstens één gebruik van een softwareproduct of koppeling (R14).
     reden: 'Een adviesdienst, zoals advies bij de keuze van software, hoort niet altijd bij een softwareproduct, voor de aanbieder noch voor de afnemer. Besluit van de redacteur, 2026-12-12; of adviesdiensten gewenst zijn, ligt bij de product owner.'
+  - datum: '2026-12-12'
+    wijziging: 'Een koppeling heeft geen eigenaar: Aanbieder en Afnemer *is eigenaar van* Koppeling, Afgewezen en de aanbodstatus van een koppeling vervallen. Een betrokken aanbieder (van de applicatie links of rechts, of van de intermediair) *geeft zekerheid over* een koppeling, met de relatieklasse Zekerheidsniveau: Niet ondersteund, Bevestiging, Inspanningsverklaring of Toezegging, en een toelichting (R15). Er is één koppeling per combinatie van kanten, richting en intermediair, zonder uitzondering (R10); een koppeling loopt via hoogstens één intermediair. Zij bestaat zolang een gebruik haar betreft of een aanbieder een ander niveau dan Niet ondersteund geeft, en haar koppelingstatus (in gebruik, aangeboden) volgt daaruit (R16). De registratiebeheerder is de afnemer die haar registreerde, de aanbieders met zo''n niveau, of VNG; nooit een derde (R3). Dit vervangt wat eerder op deze dag over R3 en R10 is vastgelegd.'
+    reden: 'Een koppeling met een eigenaar liep vast: een concept bij een gekozen aanbieder, weigeren en opnieuw kiezen, zelfbouw als aparte soort, en bij de migratie samenvoegen naar een aanbieder die bij een intermediair vaak de verkeerde is. Een koppeling is gedeelde kennis: een gebruik bewijst dat zij bestaat, en elke betrokken aanbieder zegt hoeveel zekerheid hij erover biedt. Besluiten van de redacteur, 2026-12-12.'
 eis:
   kop: Eis uit het PvE
   tekst: |

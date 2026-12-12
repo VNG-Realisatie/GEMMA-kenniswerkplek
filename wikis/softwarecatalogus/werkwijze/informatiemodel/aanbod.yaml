@@ -314,8 +314,8 @@ begrippen:
   naam: Koppeling
   soort: entiteit
   archi: id-8b1d8bc6b8574533900f7a63723cde34
-  definitie: 'Verbinding tussen twee applicaties (*heeft interne koppeling met*), of tussen een applicatie en een buitengemeentelijke voorziening (*heeft externe koppeling met*): de relatieklasse van die twee relaties, en een eigen object met een eigenaar: een aanbieder, of een afnemer die haar zelf realiseerde (R3). Een paar heeft hoogstens één koppeling van een aanbieder; afnemers die haar gebruiken, registreren een gebruik (R10). Elke koppeling hoort bij precies één van de twee relaties. De applicatie die de koppeling heeft, staat links, wat zij ermee koppelt rechts; de richting zegt welke kant gegevens levert. Heeft een protocol, een aanbodstatus met datum, een registratiebeheerder, een toelichting, of zij is afgewezen, en kan via een softwareproduct lopen (*loopt via*) en bedrijfsobjecten uitwisselen (*wisselt uit*).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-02 (eigenaar, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (relatieklasse)'
+  definitie: 'Verbinding tussen twee applicaties (*heeft interne koppeling met*), of tussen een applicatie en een buitengemeentelijke voorziening (*heeft externe koppeling met*): de relatieklasse van die twee relaties, en een eigen object. Een koppeling is gedeelde kennis zonder eigenaar: een gebruik bewijst dat zij bestaat en geïmplementeerd is, en elke betrokken aanbieder kan aangeven hoeveel zekerheid hij erover biedt (*geeft zekerheid over*, R15). Er is één koppeling per combinatie van kanten, richting en intermediair (R10), en zij bestaat zolang zij gebruikt of aangeboden wordt (R16). Elke koppeling hoort bij precies één van de twee relaties. Links staat de applicatie die bij het registreren als eerste is gekozen, rechts wat zij ermee koppelt; de richting zegt welke kant gegevens levert. Heeft een richting, een protocol, een koppelingstatus, een registratiebeheerder en een toelichting, en kan via een softwareproduct lopen (*loopt via*) en bedrijfsobjecten uitwisselen (*wisselt uit*).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Koppeling; [PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md) (toelichting); besluit van de redacteur, 2026-12-12 (relatieklasse); besluit van de redacteur, 2026-12-12 (geen eigenaar, zekerheidsniveau per aanbieder, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'PvE 40: koppelingen tussen applicaties en/of buitengemeentelijke voorzieningen. Huidige export: binnen- en buitengemeentelijk'
   giv:
     element: Koppeling
@@ -346,39 +346,25 @@ begrippen:
     bron: '[PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling)'
     giv:
       ontbreekt: true
-  - id: aanbodstatus
-    naam: Aanbodstatus
-    definitie: Status volgens de eigenaar.
+  - id: koppelingstatus
+    naam: Koppelingstatus
+    definitie: Of de koppeling in gebruik is, aangeboden wordt, of beide (R16); vervangt de aanbodstatus van een koppeling.
+    afgeleid: uit de gebruiken die de koppeling betreffen en de zekerheidsniveaus van de betrokken aanbieders.
     type: waardenlijst
-    waardenlijst: aanbodstatus
-    kardinaliteit: '1'
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)'
-    giv:
-      ontbreekt: true
-  - id: datum-aanbodstatus
-    naam: Datum aanbodstatus
-    definitie: Datum waarop de status inging.
-    type: datum
-    kardinaliteit: 0..1
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
+    waardenlijst: koppelingstatus
+    kardinaliteit: 1..*
+    bron: besluit van de redacteur, 2026-12-12 (status volgt uit gebruik en zekerheidsniveau, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+    andere_termen: 'Archi-model en eerder in de wiki: Aanbodstatus en Datum aanbodstatus, volgens de eigenaar van de koppeling'
     giv:
       ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
     definitie: Wie de registratie van de koppeling nu beheert.
-    regel: Afnemer bij een koppeling die een afnemer zelf realiseerde; anders aanbieder, derde of VNG (R3).
+    regel: Aanbieder, afnemer of VNG, nooit derde (R3).
     type: waardenlijst
     waardenlijst: registratiebeheerder
     kardinaliteit: '1'
-    bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer)
-    giv:
-      ontbreekt: true
-  - id: afgewezen
-    naam: Afgewezen
-    definitie: 'Of de koppeling is afgewezen door de aanbieder van een gekoppelde applicatie die niet de eigenaar van de koppeling is. Voorbeeld: aanbieder A registreert een koppeling tussen haar applicatie A en applicatie B van aanbieder B; aanbieder A is eigenaar van de koppeling, en aanbieder B wijst haar af. Wat er daarna gebeurt, staat in [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
-    type: ja/nee
-    kardinaliteit: '1'
-    bron: besluit van de redacteur, 2026-12-03 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+    bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer, aanbieder met een zekerheidsniveau, VNG)
     giv:
       ontbreekt: true
 - id: software-heeft-versie
@@ -564,7 +550,7 @@ begrippen:
   archi:
   - id-6e3c3ee0e41e418891747ae0f9f0f303
   - id-b0320ad9b1c14382ac8b8ce5e68c5e92
-  definitie: 'De interne koppeling tussen twee applicaties, een relatie van Applicatie met zichzelf; haar gegevens staan in de relatieklasse [Koppeling](#koppeling). De applicatie die de koppeling heeft, staat links, de applicatie waarmee zij gekoppeld is rechts.'
+  definitie: 'De interne koppeling tussen twee applicaties, een relatie van Applicatie met zichzelf; haar gegevens staan in de relatieklasse [Koppeling](#koppeling). Links staat de applicatie die bij het registreren als eerste is gekozen, rechts de applicatie waarmee zij gekoppeld is (R10).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *interne koppeling* met Koppeling als relatieklasse; [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-12 (relatie met relatieklasse in plaats van specialisatie)'
   andere_termen: 'Huidige export: binnengemeentelijk'
   giv:
@@ -594,11 +580,11 @@ begrippen:
   van: koppeling
   naar: software
   kardinaliteit_van: 0..*
-  kardinaliteit_naar: 0..*
+  kardinaliteit_naar: 0..1
   terugnaam: Is intermediair van
   archi: id-23f3445a519f48bd9315e59a5de36ada
-  definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*'
+  definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*; besluit van de redacteur, 2026-12-12 (hoogstens één)'
   andere_termen: 'Archi-model: *gerealiseerd met intermediair*; eerder in de wiki: Intermediair'
   giv:
     ontbreekt: true
@@ -625,7 +611,7 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Is geïmplementeerd door
   archi: id-e5fd8c1c78464a3188b77d4894f4f24f
-  definitie: De standaardversie volgens welke de koppeling is gerealiseerd; wie de koppeling registreerde of er eigenaar van is, legt haar vast. Zonder standaardversie is een koppeling maatwerk; met een standaardversie gebruikt zij een standaard.
+  definitie: De standaardversie volgens welke de koppeling is gerealiseerd; de registratiebeheerder legt haar vast (R3). Zonder standaardversie is een koppeling maatwerk; met een standaardversie gebruikt zij een standaard.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-02 ([Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
   andere_termen: 'Archi-model: Standaardversie *implementeert* Koppeling; tot 2026-12-03 "Leverancier registreert". Maatwerk: PvE 41; [#54](../../bronduidingen/issues/54.md) r6 (maatwerk tegenover standaarden); huidige export: type *custom* (naast *norm* en *unknown*); besluit van de redacteur, 2026-12-02'
   giv:
@@ -692,17 +678,17 @@ begrippen:
   kardinaliteit_naar: '1'
   terugnaam: Heeft geregistreerd
   archi: id-031d3b0d2cea4159b45735acdca7079f
-  definitie: De organisatie die de koppeling registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is.
+  definitie: De organisatie die de koppeling registreerde (de registrator), een afnemer, een aanbieder of, bij een gemigreerde koppeling, VNG; verandert nooit. Of zij de registratie ook beheert, zegt R3.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *geregistreerd door*'
   giv:
     ontbreekt: true
-- id: r3-eigenaar-koppeling
-  naam: Een koppeling heeft precies één eigenaar
+- id: r3-registratiebeheerder-koppeling
+  naam: De registratiebeheerder van een koppeling volgt uit wie haar registreerde en wie er zekerheid over geeft
   soort: regel
   nummer: R3
   bij: koppeling
-  definitie: 'Een aanbieder, of een afnemer die de koppeling zelf realiseerde, met registratiebeheerder afnemer: zij registreert haar niet om haar aan te bieden, maar om kennis te delen met afnemers die haar ook zelf willen realiseren. Registreert een afnemer een ontbrekende koppeling die zij niet zelf realiseerde, dan is de aanbieder die zij kiest de eigenaar, met registratiebeheerder derde, tot die aanbieder de registratie in beheer neemt ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren), [Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)).'
-  bron: besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-12 (concept naar een gekozen aanbieder, registratiebeheerder afnemer)
+  definitie: 'Aanbieder: minstens één betrokken aanbieder geeft een zekerheidsniveau anders dan Niet ondersteund (R15); die aanbieders houden de gegevens van de koppeling bij (protocol, standaardversie, bedrijfsobjecten, toelichting), en een afnemer die haar registreerde, verliest het schrijfrecht, zoals bij het in beheer nemen van een registratie ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)). Afnemer: een afnemer registreerde de koppeling en geen betrokken aanbieder geeft zo''n zekerheidsniveau; die afnemer houdt de gegevens bij. VNG: de functioneel beheerder, bij een conflict, als geen betrokken aanbieder met zo''n zekerheidsniveau meer deelneemt, of bij een gemigreerde koppeling tot een betrokken aanbieder zo''n zekerheidsniveau geeft ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)). Derde komt bij een koppeling niet voor. De kanten, de richting en de intermediair wijzigt niemand: zij bepalen welke koppeling het is (R10). Wie wat mag en wanneer: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
+  bron: besluit van de redacteur, 2026-12-12 (geen eigenaar; registratiebeheerder afnemer, aanbieder of VNG; Niet ondersteund zonder werking, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
 - id: r4-dienst-aangeboden-voor
   naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik, een adviesdienst kan los staan
   soort: regel
@@ -710,13 +696,27 @@ begrippen:
   bij: dienst
   definitie: 'Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling. Een adviesdienst is de uitzondering: zij kan los staan.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting); besluit van de redacteur, 2026-12-12 (adviesdienst)'
-- id: r10-een-koppeling-per-paar
-  naam: Een paar heeft hoogstens één koppeling van een aanbieder
+- id: r10-een-koppeling-per-combinatie
+  naam: Er is één koppeling per combinatie van kanten, richting en intermediair
   soort: regel
   nummer: R10
   bij: koppeling
-  definitie: 'Een paar is twee applicaties, in welke volgorde ook, of een applicatie en een buitengemeentelijke voorziening. Per paar is er hoogstens één koppeling waarvan een aanbieder eigenaar is; afnemers die haar gebruiken, registreren dat met een gebruik dat haar *betreft*. Een koppeling die een afnemer zelf realiseerde, telt niet mee: daarvan kunnen er per paar meer zijn, naast die van een aanbieder. Daarin wijkt Koppeling af van een gewone relatieklasse, die één per paar toestaat.'
-  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+  definitie: 'Zonder uitzondering: twee koppelingen verschillen in een kant, in de richting of in de intermediair (of het ontbreken ervan). Links en rechts omwisselen en de richting omkeren geeft dezelfde koppeling: A links en B rechts met de richting van links naar rechts is dezelfde koppeling als B links en A rechts met de richting van rechts naar links. Links staat de applicatie die bij het registreren als eerste is gekozen; zij blijft op het scherm links. Twee applicaties kunnen dus meer koppelingen hebben, met een andere richting of intermediair. Afnemers die een koppeling gebruiken, registreren een gebruik dat haar *betreft*, geen eigen koppeling. Daarin wijkt Koppeling af van een gewone relatieklasse, die één per paar toestaat.'
+  bron: besluit van de redacteur, 2026-12-12 (geen eigenaar; richting en intermediair horen bij de identiteit, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+- id: r15-betrokken-aanbieder
+  naam: Alleen een betrokken aanbieder geeft zekerheid over een koppeling, hoogstens één keer
+  soort: regel
+  nummer: R15
+  bij: koppeling
+  definitie: 'Betrokken is de aanbieder die eigenaar is van de applicatie links, van de applicatie rechts of van de intermediair; een buitengemeentelijke voorziening heeft geen aanbieder in de catalogus. Elke betrokken aanbieder geeft hoogstens één zekerheidsniveau, ook als hij eigenaar is van meer kanten; de aanbieders van beide kanten kunnen elk een ander niveau geven, ook allebei Niet ondersteund. Een andere aanbieder, zoals een dienstverlener voor de koppeling, geeft geen zekerheidsniveau: zijn dienst is dienstverlening (R4, R14).'
+  bron: besluit van de redacteur, 2026-12-12 (zekerheidsniveau per betrokken aanbieder, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+- id: r16-bestaan-koppeling
+  naam: Een koppeling bestaat zolang zij gebruikt of aangeboden wordt
+  soort: regel
+  nummer: R16
+  bij: koppeling
+  definitie: 'Een gebruik dat de koppeling *betreft*, bewijst dat zij bestaat en geïmplementeerd is; een betrokken aanbieder kan haar ook opvoeren voordat iemand haar gebruikt. Zij bestaat zolang minstens één gebruik haar betreft of minstens één betrokken aanbieder een zekerheidsniveau anders dan Niet ondersteund geeft. Niet ondersteund blijft zichtbaar, maar houdt de koppeling niet in stand. De koppelingstatus volgt daaruit: *in gebruik*, *aangeboden*, of beide; een koppeling heeft geen eigen aanbodstatus. Wat er gebeurt als de laatste reden vervalt: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
+  bron: besluit van de redacteur, 2026-12-12 (bestaan en status, Niet ondersteund zonder werking, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
 - id: r12-software-draait-op-hosting
   naam: Een softwareproduct onder SaaS draait op minstens één hostingdienst
   soort: regel
@@ -728,8 +728,8 @@ begrippen:
   naam: Aanbodstatus
   soort: waardenlijst
   archi: id-cca3207b126640e38a8cb5ecd5f6aa4b
-  definitie: 'Status van een softwareversie of een koppeling volgens de aanbieder, met de datum waarop zij inging (bij een softwareversie een datum per status): in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie of koppeling levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus). Een applicatie is teruggetrokken als al haar versies teruggetrokken zijn ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie)'
+  definitie: 'Status van een softwareversie volgens de aanbieder, met een datum per status: in ontwikkeling, in gebruik, einde ondersteuning, teruggetrokken. *In gebruik* betekent dat de aanbieder de versie levert, niet dat een afnemer haar gebruikt (zie Gebruiksstatus). Een applicatie is teruggetrokken als al haar versies teruggetrokken zijn ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft)'
   andere_termen: 'Archi-model tot 2026-12-03: Status en datum aanbod'
   beheer: vast
   giv:
@@ -737,12 +737,53 @@ begrippen:
 - id: registratiebeheerder
   naam: Registratiebeheerder
   soort: waardenlijst
-  definitie: 'Aanbieder, derde, VNG, afnemer. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf. Derde: een andere organisatie dan de aanbieder en VNG, die de registratie maakte en beheert, namens de aanbieder; zij nam de registratie nog niet in beheer. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde. Afnemer: alleen bij een koppeling die een afnemer zelf realiseerde en zelf beheert (R3). Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
-  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer)
+  definitie: 'Aanbieder, derde, VNG, afnemer. Aanbieder: de eigenaar van het aanbod beheert de registratie zelf; bij een koppeling, die geen eigenaar heeft, de betrokken aanbieders die er zekerheid over geven (R3). Derde: een andere organisatie dan de aanbieder en VNG, die de registratie maakte en beheert, namens de aanbieder; zij nam de registratie nog niet in beheer; niet bij een koppeling. VNG: de functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde; bij een koppeling ook bij een conflict of na de migratie (R3). Afnemer: alleen bij een koppeling die een afnemer registreerde en waarover geen aanbieder zekerheid geeft (R3). Welke vermelding daarbij hoort: [Begrippen](begrippen.md#aanbod); wie het aanbod dan ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer); besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar)
   andere_termen: 'PvE 10: concept-status; PvE 9: concept-pakket. PvE 6, 9, 10: de derde is een gebruik-beheerder. Archi-model: ontbreekt. Eerder in de wiki: Overnamestatus (niet overgenomen, overgenomen, geweigerd)'
   beheer: vast
   giv:
     ontbreekt: true
+- id: koppelingstatus
+  naam: Koppelingstatus
+  soort: waardenlijst
+  definitie: 'In gebruik: minstens één gebruik betreft de koppeling. Aangeboden: minstens één betrokken aanbieder geeft een zekerheidsniveau anders dan Niet ondersteund. Een koppeling heeft een of beide (R16).'
+  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+  beheer: vast
+  giv:
+    ontbreekt: true
+- id: zekerheidsniveau
+  naam: Zekerheidsniveau
+  soort: waardenlijst
+  definitie: 'Hoeveel zekerheid een betrokken aanbieder biedt over een koppeling: Niet ondersteund, Bevestiging, Inspanningsverklaring, Toezegging. Geen Garantie: de verantwoordelijkheid voor nakoming hoort in de overeenkomst tussen afnemer en aanbieder, niet in een openbaar register. Een vaste lijst; waar de catalogus de betekenis van de waarden toont: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
+  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+  beheer: vast
+  giv:
+    ontbreekt: true
+- id: niet-ondersteund
+  naam: Niet ondersteund
+  soort: waarde
+  van: zekerheidsniveau
+  definitie: 'De aanbieder kent de koppeling, maar werkt er niet aan mee en doet geen uitspraak over de werking. Een zichtbare uitspraak zonder werking: zij houdt een koppeling niet in stand, maakt haar niet aangeboden en de aanbieder geen registratiebeheerder (R3, R16).'
+  bron: besluit van de redacteur, 2026-12-12
+  andere_termen: 'Eerder in de wiki: Afgewezen (ja/nee bij de koppeling)'
+- id: bevestiging
+  naam: Bevestiging
+  soort: waarde
+  van: zekerheidsniveau
+  definitie: De aanbieder bevestigt dat de koppeling nu werkt, zonder toezegging over de toekomst.
+  bron: besluit van de redacteur, 2026-12-12
+- id: inspanningsverklaring
+  naam: Inspanningsverklaring
+  soort: waarde
+  van: zekerheidsniveau
+  definitie: De aanbieder spant zich in om de koppeling werkend te houden.
+  bron: besluit van de redacteur, 2026-12-12
+- id: toezegging
+  naam: Toezegging
+  soort: waarde
+  van: zekerheidsniveau
+  definitie: De aanbieder houdt de koppeling werkend bij nieuwe releases en wijzigt niets eenzijdig; implementeert de koppeling een standaard, dan voert hij wijzigingen in die standaard binnen een redelijke termijn door; waar nodig maakt hij afspraken met de aanbieders aan de andere kant.
+  bron: besluit van de redacteur, 2026-12-12
 - id: licentie
   naam: Licentie
   soort: waardenlijst

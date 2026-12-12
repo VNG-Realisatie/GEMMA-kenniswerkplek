@@ -326,36 +326,42 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is van
   archi: id-3584fc6315574807a78956d05903f545
-  definitie: De aanbieder die de dienst aanbiedt, de dienstverlener; hoeft niet de aanbieder van het softwareproduct of de eigenaar van de koppeling te zijn waarvoor de dienst is, en staat los van wie haar registreerde.
+  definitie: De aanbieder die de dienst aanbiedt, de dienstverlener; hoeft niet de aanbieder van het softwareproduct of een betrokken aanbieder van de koppeling te zijn waarvoor de dienst is, en staat los van wie haar registreerde.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *is eigenaar van*'
   giv:
     element: Leveranciersorganisatie heeft Voorzieningaanbod
-- id: aanbieder-is-eigenaar-van-koppeling
-  naam: Is eigenaar van
+- id: geeft-zekerheid-over
+  naam: Geeft zekerheid over
   soort: relatie
   van: aanbieder
   naar: koppeling
-  kardinaliteit_van: 0..1
+  kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
-  terugnaam: Is van
-  archi: id-bccb749e4e584f499f8de7789c14b797
-  definitie: De aanbieder die de koppeling aanbiedt (R3).
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *is eigenaar van*; besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))'
+  terugnaam: Heeft zekerheid van
+  relatieklasse: Zekerheidsniveau
+  definitie: 'Hoeveel zekerheid een betrokken aanbieder biedt over een koppeling: hoogstens één zekerheidsniveau per aanbieder en koppeling, met een toelichting (R15). Geen relatie is geen uitspraak. Het zekerheidsniveau is aanbod, en staat los van een dienst voor de koppeling, die dienstverlening is (R4, R14). Wie het ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  bron: besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+  andere_termen: 'Archi-model en eerder in de wiki: Aanbieder en Afnemer *is eigenaar van* Koppeling, en Afgewezen bij de koppeling; vervallen (besluit van de redacteur, 2026-12-12)'
   giv:
     ontbreekt: true
-- id: afnemer-is-eigenaar-van-koppeling
-  naam: Is eigenaar van
-  soort: relatie
-  van: afnemer
-  naar: koppeling
-  kardinaliteit_van: 0..1
-  kardinaliteit_naar: 0..*
-  terugnaam: Is van
-  archi: id-6b00b808ef8940e7a486fb7774aaf241
-  definitie: De afnemer die de koppeling zelf realiseerde (R3).
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *is eigenaar van*; besluit van de redacteur, 2026-12-02 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))'
-  giv:
-    ontbreekt: true
+  attributen:
+  - id: zekerheidsniveau
+    naam: Zekerheidsniveau
+    definitie: Hoeveel zekerheid de aanbieder over de koppeling biedt.
+    type: waardenlijst
+    waardenlijst: zekerheidsniveau
+    kardinaliteit: '1'
+    bron: besluit van de redacteur, 2026-12-12
+    giv:
+      ontbreekt: true
+  - id: toelichting
+    naam: Toelichting
+    definitie: Uitleg van de aanbieder bij zijn zekerheidsniveau, zoals voor welke versies het geldt of waarom hij de koppeling niet ondersteunt.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: besluit van de redacteur, 2026-12-12
+    giv:
+      ontbreekt: true
 - id: registreert
   naam: Registreert
   soort: relatie

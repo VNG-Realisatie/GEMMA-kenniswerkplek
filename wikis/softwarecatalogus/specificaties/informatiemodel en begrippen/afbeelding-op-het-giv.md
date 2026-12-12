@@ -16,8 +16,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 |---|---|
 | Aanbieder | `Leveranciersorganisatie` — *bewuste afwijking:* geen leveranciersrol (producent, leverancier, beheerder): de rol volgt uit *is eigenaar van* en uit het diensttype (besluit van de redacteur, 2026-12-03) |
 | Aanbieder biedt aan voor Sector | `Organisatie behoort tot Sector` |
+| Aanbieder geeft zekerheid over Koppeling | *ontbreekt in het GIV* |
 | Aanbieder is eigenaar van Dienst | `Leveranciersorganisatie heeft Voorzieningaanbod` |
-| Aanbieder is eigenaar van Koppeling | *ontbreekt in het GIV* |
 | Aanbieder is eigenaar van Softwareproduct | `Leveranciersorganisatie heeft Voorzieningaanbod` |
 | Aanbieder is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Aanbieder sluit Overeenkomst | `Contract wordt afgesloten door Leveranciersorganisatie` — *bewuste afwijking:* één aanbieder per overeenkomst in plaats van een of meer: de overeenkomst is "tussen aanbieder en afnemer" |
@@ -29,7 +29,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Adviesdienst | `Voorzieningaanbod` |
 | Afnemer | `Gebruikersorganisatie` |
 | Afnemer behoort tot Sector | `Organisatie behoort tot Sector` |
-| Afnemer is eigenaar van Koppeling | *ontbreekt in het GIV* |
 | Afnemer registreert Gebruik | `Gebruikersorganisatie registreert Voorzieninggebruik` |
 | Afnemer sluit Overeenkomst | `Contract wordt afgesloten door Gebruikersorganisatie` — *bewuste afwijking:* één afnemer per overeenkomst in plaats van een of meer: bij een raamovereenkomst registreert elke afnemer haar eigen overeenkomst ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)) |
 | Alle objecten: GEMMA type | `referentieconcepttype` |
@@ -115,6 +114,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruikersaccount: Telefoonnummer | *ontbreekt in het GIV* |
 | Gebruikersrol | `Roltypelijst` — *bewuste afwijking:* vijf gebruikersrollen in plaats van administrator, beheerder en raadpleger (besluiten van de redacteur, 2026-12-02) |
 | Gebruiksstatus | `Gebruikstatuslijst` — *bewuste afwijking:* vier statussen in plaats van inGebruik en uitgefaseerd, zoals het Archi-model |
+| Geeft zekerheid over: Toelichting | *ontbreekt in het GIV* |
+| Geeft zekerheid over: Zekerheidsniveau | *ontbreekt in het GIV* |
 | Gemeente | `Organisatietype` |
 | Gemeente is deelnemer van Samenwerking | `is onderdeel van` |
 | Gemeente is lid van Community | `is onderdeel van` |
@@ -133,13 +134,12 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Koppeling is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Koppeling loopt via Softwareproduct | *ontbreekt in het GIV* |
 | Koppeling wisselt uit Bedrijfsobject | *ontbreekt in het GIV* |
-| Koppeling: Aanbodstatus | *ontbreekt in het GIV* |
-| Koppeling: Afgewezen | *ontbreekt in het GIV* |
-| Koppeling: Datum aanbodstatus | *ontbreekt in het GIV* |
+| Koppeling: Koppelingstatus | *ontbreekt in het GIV* |
 | Koppeling: Protocol | `typeKoppeling` |
 | Koppeling: Registratiebeheerder | *ontbreekt in het GIV* |
 | Koppeling: Richting | *ontbreekt in het GIV* |
 | Koppeling: Toelichting | *ontbreekt in het GIV* |
+| Koppelingstatus | *ontbreekt in het GIV* |
 | Leverancier | `Organisatietype` |
 | Leverancier is lid van Community | `is onderdeel van` |
 | Licentie | *ontbreekt in het GIV* |
@@ -238,3 +238,4 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Technologiecomponent | *ontbreekt in het GIV* |
 | Verbindingsrol | `Grondslaglijst` — *bewuste afwijking:* zonder de waarde *geen* |
 | Vraagt: Verbindingsrol | `grondslag` — *bewuste afwijking:* bij de relatie met een referentiecomponent in plaats van bij de standaard: dezelfde standaard kan bij de ene verplicht en bij de andere aanbevolen zijn (besluit van de redacteur, 2026-12-03) |
+| Zekerheidsniveau | *ontbreekt in het GIV* |

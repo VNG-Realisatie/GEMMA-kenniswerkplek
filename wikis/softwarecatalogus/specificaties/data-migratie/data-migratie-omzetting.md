@@ -200,11 +200,9 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `connection_protocol` | Protocol, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `norm_version_id` | Koppeling *implementeert* de Standaardversie op `field_guid` van de node norm version | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` | Gebruiksstatus van het gebruik van de koppeling, zie [Waarden: gebruiksstatus](#waarden-gebruiksstatus) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `state_date` | Datum gebruiksstatus; Datum aanbodstatus: de vroegste datum | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `connection_state` In productie of Uit te faseren bij een van de gebruiken | Koppeling: Aanbodstatus in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `state_date` | Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; de koppelingen van een paar worden één Koppeling van een Aanbieder, met Registratiebeheerder derde | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; registraties met dezelfde kanten, richting en intermediair, ook met A en B omgewisseld en de richting omgekeerd, worden één Koppeling (R10), zonder zekerheidsniveaus, met als registrator VNG en Registratiebeheerder VNG (R3) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | type norm, custom, unknown | niet migreren; interne of externe koppeling volgt uit wat de koppeling verbindt | besluit, [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) |
 
 ### Waarden: richting
