@@ -25,7 +25,7 @@ pve:
 - '19'
 - '20'
 - '21'
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-12
 ---
 
 # Aanbod
@@ -42,7 +42,7 @@ High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoe
 
 Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
 
-Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod) heeft softwareproducten (applicaties en systeemsoftware) en hun versies, licentie, cloud dienstverleningsmodel, hostinglocatie en jurisdictie, diensten met een diensttype, compliancy met een standaardversie, en *is geregistreerd door* naast *is eigenaar van*. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) bepaalt welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard bij een referentiecomponent verplicht of aanbevolen is. Geen uitwerkingsdocument gaat over het aanbod zelf; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wat aanbieders van hun afnemers zien (§6) en wie wat mag (autorisatiematrix, §12).
+Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod) heeft softwareproducten (applicaties en systeemsoftware) en hun versies, licentie, cloud dienstverleningsmodel, de hostingdiensten waarop zij draaien met hostinglocatie en jurisdictie, diensten met een diensttype, compliancy met een standaardversie, en *is geregistreerd door* naast *is eigenaar van*. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) bepaalt welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard bij een referentiecomponent verplicht of aanbevolen is. Geen uitwerkingsdocument gaat over het aanbod zelf; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wat aanbieders van hun afnemers zien (§6) en wie wat mag (autorisatiematrix, §12).
 
 ## Overzicht
 
@@ -81,7 +81,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 |---|---|
 | PvE 1 | "Als aanbod-raadpleger wil ik pakketten kunnen zoeken en filteren op ondersteuning van verplichte en aanbevolen standaarden, zodat ik pakketten kan selecteren die goed samenwerken met de door mij gebruikte pakketten en voorzieningen." Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
 | Omschrijving | Elke bezoeker (in het PvE: aanbod-raadpleger) zoekt en filtert applicaties op de standaarden die zij ondersteunen. Welke standaarden verplicht of aanbevolen zijn, komt uit de GEMMA: daar zijn standaarden aan referentiecomponenten gekoppeld, en is dezelfde standaard bij de ene referentiecomponent verplicht en bij de andere aanbevolen. Het filter werkt op wat aanbieders bij hun applicaties opgeven ([4](#4-ondersteunde-standaarden-en-testrapporten)), per standaardversie. |
-| Informatiemodel | Softwareproduct, Compliancy met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Referentiecomponent, Standaard en Standaardversie met Beheerstatus uit de GEMMA ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)). |
+| Informatiemodel | Softwareproduct, Compliancy met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Referentiecomponent, Standaard met Beheerder en URL, en Standaardversie met Beheerstatus uit de GEMMA ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -107,6 +107,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Het filter werkt op de standaardversies die aanbieders als ondersteund opgaven *(afgeleid: de ondersteuning van een standaard legt de aanbieder vast als compliancy met een standaardversie, [4](#4-ondersteunde-standaarden-en-testrapporten); [#3](../../bronduidingen/issues/3.md) verbindt het filter met die opgave)*.
 - De bezoeker kan filteren op een standaard, waarbij elke versie meetelt, en op een standaardversie *(afgeleid: een referentiecomponent vraagt een standaard, een applicatie ondersteunt een versie; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), Inzichten)*.
 - Ondersteunt een applicatie alleen een standaardversie met de beheerstatus Einde ondersteuning of Teruggetrokken, dan toont de catalogus die beheerstatus bij de applicatie en in het filter.
+- Bij een standaard in het filter toont de catalogus de beheerder, zoals Logius, en een link naar de standaard bij de beheerder ([Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL).
 
 *Goed samenwerken met de eigen applicaties*
 
@@ -137,14 +138,12 @@ Geen.
 
 - Een aanbod-beheerder kan de applicaties van zijn organisatie registreren en classificeren op basis van de referentiearchitecturen van de voor hem relevante sector(en) ([PvE 2](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een applicatie wordt eenmalig geregistreerd en is daarna vindbaar voor afnemers uit meerdere sectoren, met hun eigen filteringangen ([PvE 2](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De aanbieder is eigenaar van het softwareproduct; een softwareproduct is een applicatie of systeemsoftware ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct)).
 - Classificeren is de applicatie koppelen aan referentiecomponenten uit het GEMMA-model, met hun unieke ID's; een applicatie kan aan meerdere referentiecomponenten worden gekoppeld ([#4](../../bronduidingen/issues/4.md) r5).
 - Een applicatie wordt gekoppeld aan referentiecomponenten, systeemsoftware aan technologiecomponenten; elk referentieconcept komt uit een referentiearchitectuur bij een sector ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)).
 - De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste.
-- Een applicatie heeft minimaal één versie, standaard de actuele versie ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie)).
+- Wat een softwareproduct is en heeft, staat in het GIV-Gemeenten: een applicatie of systeemsoftware, met de aanbieder als eigenaar, minstens één versie (standaard de actuele versie) en eventueel een logo ([Softwareproduct](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct), [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie)); de catalogus dwingt het af bij het registreren en wijzigen, en via de API ([API 106](api.md#106-aanbod-registreren-via-een-besloten-api)).
 - Kan de afnemer de applicatie zelf hosten, dan kan de aanbod-beheerder meerdere versies met elk een status opvoeren, eventueel naast de actuele versie; anders heeft de applicatie één versie, de actuele, met de status In gebruik ([#4](../../bronduidingen/issues/4.md) r10).
 - De afnemer kan een applicatie zelf hosten als zij wordt geleverd als On-premises/self managed, IaaS of PaaS ([7](#7-on-premise-of-cloud)).
-- Een applicatie kan een logo hebben ([#4](../../bronduidingen/issues/4.md) r10).
 - Een aanbod-beheerder trekt een applicatie van zijn organisatie terug door alle versies de aanbodstatus teruggetrokken te geven, met een datum die in de toekomst mag liggen; een applicatie is teruggetrokken als al haar versies dat zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod), Aanbodstatus).
 - Verwijst een gebruik, een koppeling of een dienst naar de applicatie, dan kan hij haar niet verwijderen, alleen terugtrekken. Argumenten: gebruik, koppelingen en diensten van anderen verwijzen naar de applicatie, niet naar een versie, en zijn gegevens van afnemers en andere aanbieders (gebruiksstatus, BIV-classificatie, risico's, overeenkomst), die een aanbieder niet wijzigt; het applicatieoverzicht van een afnemer moet blijven kloppen; en de catalogus bewaart de geschiedenis, zoals teruggetrokken versies en uitgefaseerd gebruik ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
 - Verwijst niets naar de applicatie, bijvoorbeeld omdat zij per vergissing is geregistreerd, dan kan hij haar verwijderen. Vóór het terugtrekken of verwijderen toont de catalogus welke gebruiken, koppelingen en diensten naar de applicatie verwijzen.
@@ -178,10 +177,9 @@ Geen.
 
 - Een aanbod-beheerder kan voor elke applicatie een contactpersoon aanwijzen ([PvE 3](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een contactpersoon mag een gebruiker van de catalogus zijn, zodat hij de gegevens waarvoor hij verantwoordelijk is zelf bijwerkt; bij grotere aanbieders zijn dat vaak meerdere personen ([#5](../../bronduidingen/issues/5.md) r3).
-- Een contactpersoon is een gebruikersaccount dat aan een applicatie, een dienst of een gebruik wordt gekoppeld ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount)).
+- Een contactpersoon is een gebruikersaccount dat aan de aanbieder gekoppeld is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9); de aanbod-beheerder kiest hem uit de accounts van de eigen organisatie. Een account zonder voornaam en achternaam is niet te kiezen (R8): zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
 - Een contactpersoon is niet verplicht: een applicatie kan zonder contactpersoon worden geregistreerd.
-- De aanbod-beheerder kiest de contactpersoon uit de accounts van de eigen organisatie.
-- Meerdere contactpersonen, koppelen aan applicaties, waarschuwen bij verwijderen en wie de contactpersoon ziet: zie [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie).
+- Meerdere contactpersonen, koppelen aan applicaties en wie de contactpersoon ziet: zie [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie); wat er gebeurt als de accountkoppeling wordt ingetrokken: zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
 
 **Conflicten**
 
@@ -197,7 +195,7 @@ Geen.
 |---|---|
 | PvE 4 | "Als aanbod-beheerder wil ik kunnen registreren welke standaarden door mijn pakket worden ondersteund en eventueel testrapporten beschikbaar stellen, zodat gebruikers deze informatie kunnen inzien en erop kunnen zoeken en filteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een aanbod-beheerder legt per applicatie vast welke standaardversies zij ondersteunt, en kan per standaardversie een testrapport beschikbaar stellen. Hij kiest uit de standaarden die in de GEMMA gekoppeld zijn aan de referentiecomponenten waarop hij de applicatie classificeerde ([2](#2-software-registreren-en-classificeren)). Bezoekers zien de ondersteunde standaarden bij de applicatie en zoeken en filteren erop ([1](#1-zoeken-en-filteren-op-standaarden)). |
-| Informatiemodel | Compliancy van een Softwareproduct met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Document met Documenttype testrapport *gaat over* de Compliancy ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
+| Informatiemodel | Compliancy van een Softwareproduct met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Standaard met Beheerder, URL, Toetsing en Toetsing-URL ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard)); Document met Documenttype testrapport *gaat over* de Compliancy ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -213,7 +211,8 @@ Geen.
 - De aanbod-beheerder kan ook een standaard opgeven die niet aan een gekozen referentiecomponent hangt, als zij in de GEMMA-release in de catalogus staat.
 - De aanbod-beheerder legt de ondersteuning vast per standaardversie, niet per standaard ([#6](../../bronduidingen/issues/6.md) r13; [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#compliancy): compliancy met een standaardversie).
 - Bij een ondersteunde standaardversie kan de aanbod-beheerder een testrapport toevoegen om aan te tonen dat het applicatie eraan voldoet ([#6](../../bronduidingen/issues/6.md) r3).
-- Een testrapport is een document van het type testrapport, als link of als bestand, gekoppeld aan de ondersteuning van een standaardversie.
+- Wat een testrapport is: zie [Compliancy](../informatiemodel%20en%20begrippen/giv-gemeenten.md#compliancy) in het GIV-Gemeenten.
+- Bij een ondersteunde standaardversie toont de catalogus de beheerder van de standaard, een link naar de standaard bij de beheerder, en hoe een aanbieder de ondersteuning aantoont, met een link daarnaar ([Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL, Toetsing, Toetsing-URL); de aanbod-beheerder ziet dat ook in de keuzelijst.
 - Testrapporten worden niet gecontroleerd: de aanbieder is ervoor verantwoordelijk, en de catalogus toont het rapport met de datum en de aanbieder.
 - Bezoekers zien bij een applicatie de ondersteunde standaardversies en de testrapporten ([PvE 4](../../bronduidingen/documenten/pve-bijlage-1-2.md)); zoeken en filteren: zie [1](#1-zoeken-en-filteren-op-standaarden).
 - Onder verplicht en aanbevolen staat bij een applicatie alleen een ondersteunde standaardversie met de beheerstatus in ontwikkeling of in gebruik ([#284](../../bronduidingen/issues/284.md) r5).
@@ -247,9 +246,8 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan per applicatie de licentievorm registreren, ook een open source licentie ([PvE 5](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Een licentie is open source of gesloten, met een licentienaam en een verwijzing ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct)); de licentienaam is verplicht bij open source, de verwijzing is optioneel ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct), besluit van de redacteur, 2026-12-03).
+- Wat een licentie is (precies één per applicatie, open source of gesloten, de licentienaam verplicht bij open source, een verwijzing optioneel): zie [Softwareproduct](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct) in het GIV-Gemeenten; de catalogus dwingt het af bij het registreren en wijzigen.
 - De licenties komen niet uit de GEMMA, maar uit een waardenlijst van de catalogus ([#7](../../bronduidingen/issues/7.md) r3).
-- Elke applicatie heeft precies één licentie; die is verplicht.
 - De lijst van open source licenties bevat minstens MIT License, GNU General Public License (GPL), Apache License, BSD Licentie (Berkeley Software Distribution) en European Union Public Licence (EUPL) ([#7](../../bronduidingen/issues/7.md) r11).
 - De lijst noemt licentiefamilies, zonder versie, zodat zij zo weinig mogelijk beheer vraagt.
 - De meest voorkomende licenties staan bovenaan de lijst ([#7](../../bronduidingen/issues/7.md) r8).
@@ -269,7 +267,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 6 | "Als aanbod-beheerder zie ik de door gebruik-beheerders onder mijn organisatie toegevoegde pakketten, opdat ik het beheer van deze registratie kan overnemen, aanvullen en verbeteren." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder ziet de applicaties die een derde onder zijn organisatie registreerde ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan de registratie in beheer nemen; daarna is de aanbieder registratiebeheerder. Wie de registrator is, blijft vastgelegd, los van wie eigenaar is. |
+| Omschrijving | Een aanbod-beheerder ziet de applicaties en koppelingen die een derde onder zijn organisatie registreerde ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder), [Gebruik 40](gebruik.md#40-koppelingen-registreren)), krijgt daarvan een signaal, bijvoorbeeld op zijn dashboard, en kan de registratie in beheer nemen; daarna is de aanbieder registratiebeheerder. Wie de registrator is, blijft vastgelegd, los van wie eigenaar is. |
 | Informatiemodel | Softwareproduct *is geregistreerd door* Organisatie; Aanbieder *is eigenaar van* Softwareproduct ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -283,6 +281,7 @@ Geen.
 - De aanbod-beheerder krijgt een signaal, op zijn dashboard of iets dergelijks, van een applicatie die een derde voor zijn organisatie registreerde, en kan de registratie in beheer nemen en de applicatie toevoegen aan zijn lijst van applicaties ([#8](../../bronduidingen/issues/8.md) r14).
 - De aanbieder is dan registratiebeheerder ([#8](../../bronduidingen/issues/8.md) r14): de vermelding *Gegevens bijgehouden door derde* vervalt, en de aanbod-beheerder kan de registratie aanvullen en verbeteren ([PvE 6](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Zo neemt een aanbieder ook een registratie in beheer waarvan VNG de registratiebeheerder is.
+- Zo neemt een aanbieder ook een koppeling in beheer die een afnemer als concept bij haar registreerde, met haar als eigenaar en registratiebeheerder derde ([Gebruik 40](gebruik.md#40-koppelingen-registreren); [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling), R3).
 - Een applicatie houdt vast welke organisatie de registrator is, los van de aanbieder die er eigenaar van is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)); de registrator verandert nooit, en een aanbieder ziet hem niet, ook niet na het in beheer nemen ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)).
 - Na het in beheer nemen wijzigt alleen de aanbieder de registratie; de derde die haar maakte, kan dat niet meer. Het gebruik van een afnemer blijft staan *(afgeleid: het gebruik is van de applicatie, niet van de registratie, [#8](../../bronduidingen/issues/8.md))*.
 - De aanbod-beheerder kan weigeren een registratie in beheer te nemen, met een reden; VNG wordt dan registratiebeheerder en de functioneel beheerder handelt de registratie af ([9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)).
@@ -564,8 +563,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 14 | "Als aanbod-beheerder wil ik bij SaaS voorzieningen kunnen aangeven bij  welke cloud-provider (Microsoft, Azure, de Gemeente,etc.) deze draait, zodat ik kan aantonen waar de data van mijn pakketten is opgeslagen en kan aantonen dat we voldoen aan de wetgeving." Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder legt bij een applicatie die als IaaS, PaaS of SaaS wordt aangeboden vast bij welke cloudprovider zij draait, en waar en onder welk recht zij wordt gehost (hostinglocatie en jurisdictie), zodat hij kan aantonen waar de data staat en dat aan de wetgeving wordt voldaan. |
-| Informatiemodel | Softwareproduct met Hostinglocatie en Jurisdictie; Dienst met Diensttype Hosting *is aangeboden voor* Softwareproduct ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). Uitzondering: de waarden van hostinglocatie en jurisdictie (EU, US) worden Nederland, overige EU, VS en overig buiten EU ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
+| Omschrijving | Een aanbod-beheerder legt bij een applicatie die als SaaS wordt aangeboden vast op welke hostingdiensten zij draait, bij welke cloudproviders dus, en per hostingdienst waar en onder welk recht zij wordt gehost (hostinglocatie en jurisdictie), gekozen uit wat de hostingdienst beschikbaar heeft, zodat hij kan aantonen waar de data staat en dat aan de wetgeving wordt voldaan. Bij IaaS, PaaS en On-premises installeert de afnemer de applicatie zelf, en legt zij de hostingdienst vast bij haar gebruik ([15](#15-waar-een-gebruikte-applicatie-draait)). |
+| Informatiemodel | Hostingdienst (een Dienst) met Hostinglocatie en Jurisdictie; Softwareproduct *draait op* Hostingdienst, met Hostinglocatie en Jurisdictie (Hosting van softwareproduct); regel R12 ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -575,9 +574,10 @@ Geen.
 **Acceptatiecriteria**
 
 - Een aanbod-beheerder kan aangeven bij welke cloudprovider een applicatie draait ([PvE 14](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De cloudprovider is een organisatie in de catalogus, van elke soort organisatie, die een dienst met diensttype hosting aanbiedt; de aanbod-beheerder legt vast dat die hostingdienst *is aangeboden voor* de applicatie ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod), Hosting; besluit van de redacteur, 2026-12-03).
-- Daarnaast legt hij de hostinglocatie en de jurisdictie vast ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct); [#38](../../bronduidingen/issues/38.md) r13: "Verfijning op jurisdictie en locatie").
-- Cloudprovider, hostinglocatie en jurisdictie gelden voor elke applicatie die als IaaS, PaaS of SaaS wordt aangeboden ([7](#7-on-premise-of-cloud)); bij alleen On-premises/self managed zijn ze niet van toepassing.
+- De cloudprovider is de aanbieder van een hostingdienst, een organisatie van elke soort organisatie; de aanbod-beheerder legt vast dat de applicatie *draait op* die hostingdienst ([Hostingdienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#hostingdienst); besluit van de redacteur, 2026-12-03).
+- Per hostingdienst kiest hij de hostinglocaties en jurisdicties waarmee hij de applicatie aanbiedt, uit die de hostingdienst beschikbaar heeft ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod), Hosting van softwareproduct; [#38](../../bronduidingen/issues/38.md) r13: "Verfijning op jurisdictie en locatie").
+- Een applicatie met cloud dienstverleningsmodel SaaS draait op minstens één hostingdienst ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct), R12); de catalogus dwingt dat af bij het registreren en wijzigen, en via de API ([API 106](api.md#106-aanbod-registreren-via-een-besloten-api)). Een gemigreerde applicatie met SaaS heeft geen hostingdienst en is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+- Bij IaaS, PaaS en On-premises/self managed ([7](#7-on-premise-of-cloud)) installeert de afnemer de applicatie zelf; de hostingdienst legt zij vast bij haar gebruik ([15](#15-waar-een-gebruikte-applicatie-draait)).
 - Daarmee kan de aanbieder aantonen waar de data van zijn applicaties is opgeslagen en dat aan de wetgeving wordt voldaan ([PvE 14](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 **Conflicten**
@@ -593,8 +593,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 15 | "Als gebruik-beheerder wil ik kunnen registreren waar mijn pakketten draaien (on-premise, bij gecontracteerde cloud-providers), opdat er inzicht is in de cloud-transitie van gemeenten en samenwerkingen en de Ciso kan aantonen dat we voldoen aan wetgeving" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder registreert bij zijn gebruik van een applicatie waar het draait: hij kiest de hostingoptie uit de opties die de aanbieder voor de applicatie opgaf, en bij een cloudoptie de cloudprovider. Zo is er inzicht in de cloudtransitie van gemeenten en samenwerkingen en kan de CISO aantonen dat aan de wetgeving wordt voldaan. |
-| Informatiemodel | Gebruik van een Softwareproduct, met Hostingoptie, en *betreft* een hostingdienst ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
+| Omschrijving | Een gebruik-beheerder registreert bij zijn gebruik van een applicatie waar het draait: hij kiest de hostingoptie uit de opties die de aanbieder voor de applicatie opgaf, en bij een cloudoptie de hostingdienst, met hostinglocatie en jurisdictie. Zo is er inzicht in de cloudtransitie van gemeenten en samenwerkingen en kan de CISO aantonen dat aan de wetgeving wordt voldaan. |
+| Informatiemodel | Gebruik van een Softwareproduct, met Hostingoptie, *draait op* Hostingdienst, met Hostinglocatie en Jurisdictie (Hosting van gebruik); regel R13 ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -604,7 +604,11 @@ Geen.
 **Acceptatiecriteria**
 
 - Een gebruik-beheerder kan registreren waar zijn applicaties draaien: on-premise of bij gecontracteerde cloudproviders ([PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Bij een gebruik kiest de gebruik-beheerder één cloud dienstverleningsmodel uit de modellen die de aanbieder voor de applicatie opgaf ([7](#7-on-premise-of-cloud)); bij IaaS, PaaS of SaaS ook de cloudprovider, als een gebruik dat haar hostingdienst *betreft* ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie); [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03).
+- Bij een gebruik kiest de gebruik-beheerder één hostingoptie uit de cloud dienstverleningsmodellen die de aanbieder voor de applicatie opgaf ([7](#7-on-premise-of-cloud)); bij IaaS, PaaS of SaaS ook de hostingdienst waarop het gebruik *draait*, met de hostinglocaties en jurisdicties ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R13).
+- Bij SaaS kiest hij uit de hostingdiensten waarop de applicatie draait ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)), en de locaties en jurisdicties uit die waarmee de aanbieder haar daar aanbiedt; is er één hostingdienst, dan vult de catalogus haar in *(afgeleid: R13, "is dat er één, dan op die")*.
+- Bij IaaS of PaaS kiest hij de hostingdienst uit de catalogus, met locaties en jurisdicties uit die van de hostingdienst; bij On-premises/self managed kiest hij geen hostingdienst.
+- De catalogus dwingt R13 af bij het registreren en wijzigen van een gebruik, en via de API ([API 107](api.md#107-gebruik-registreren-via-een-besloten-api)); een gemigreerd gebruik met hostingoptie SaaS heeft geen hostingdienst en is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+- Een hostingdienst is geen afgenomen dienst ([17](#17-afgenomen-diensten-registreren)): waar een applicatie draait, zegt *draait op* ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R6).
 - De registratie geeft inzicht in de cloudtransitie van gemeenten en samenwerkingen ([PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 
 **Conflicten**
@@ -620,8 +624,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 16 | "Als aanbod-beheerder wil ik voor een pakket, van mezelf of een andere aanbieder, kunnen vastleggen welke diensten ik bied voor dit pakket, zodat aan gebruikers per pakket een overzicht kan worden getoond van beschikbare diensten en dienstverleners" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder legt voor een applicatie of een koppeling, van zijn eigen organisatie of van een andere, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, een prijsmodel en een contactpersoon. Bij elke applicatie en elke koppeling ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
-| Informatiemodel | Dienst met Diensttype en *heeft contactpersoon* Gebruikersaccount, *is aangeboden voor* Softwareproduct of Koppeling; Aanbieder *is eigenaar van* Dienst ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
+| Omschrijving | Een aanbod-beheerder legt voor een applicatie of een koppeling, van zijn eigen organisatie of van een andere, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, een prijsmodel, contactpersonen en de diensten waarvan zij gebruikmaakt. Een hostingdienst legt hij vast bij [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). Bij elke applicatie en elke koppeling ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
+| Informatiemodel | Dienst met Diensttype, Omschrijving, Prijsmodel en Registratiebeheerder, *heeft contactpersoon* Gebruikersaccount, *is aangeboden voor* Softwareproduct of Koppeling, *maakt gebruik van* Dienst; Aanbieder *is eigenaar van* Dienst ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -633,10 +637,11 @@ Geen.
 - Een aanbod-beheerder kan voor een applicatie, van zijn eigen organisatie of van een andere aanbieder, vastleggen welke diensten hij ervoor biedt ([PvE 16](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Zo legt hij ook diensten vast voor een koppeling: van zijn eigen organisatie, van een andere aanbieder of van een afnemer die haar zelf realiseerde.
 - Bij een applicatie toont de catalogus een overzicht van de beschikbare diensten en dienstverleners ([PvE 16](../../bronduidingen/documenten/pve-bijlage-1-2.md)); bij een koppeling ook.
-- Een dienst wordt aangeboden voor een applicatie of een koppeling; de aanbieder van de dienst is er eigenaar van, los van de eigenaar van de applicatie of de koppeling ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)).
-- De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../../bronduidingen/issues/36.md) r3, r8).
-- Een dienst heeft een contactpersoon ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)).
-- Een dienst heeft een omschrijving en een prijsmodel.
+- Wat een dienst is en heeft (aangeboden voor een applicatie of koppeling, de aanbieder als eigenaar, dienstnaam, omschrijving, prijsmodel): zie [Dienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#dienst) in het GIV-Gemeenten; de catalogus dwingt het af bij het registreren en wijzigen.
+- De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../../bronduidingen/issues/36.md) r3, r8); hosting is geen diensttype maar een hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)).
+- Een dienst kan contactpersonen hebben: accounts die aan de aanbieder van de dienst gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9); aanwijzen gaat zoals bij een applicatie ([3](#3-contactpersoon-per-applicatie)).
+- De aanbod-beheerder kan vastleggen van welke andere diensten de dienst gebruikmaakt, ook van een andere aanbieder (*maakt gebruik van*); de catalogus toont ze bij de dienst.
+- Registratiebeheerder van een dienst is de aanbieder, of VNG als die niet meer deelneemt ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)); een derde registreert geen dienst *(afgeleid: een aanbod-beheerder legt alleen de diensten vast die zijn eigen organisatie biedt, [PvE 16](../../bronduidingen/documenten/pve-bijlage-1-2.md); een afnemer registreert een afgenomen dienst als gebruik, [17](#17-afgenomen-diensten-registreren))*.
 - De functioneel beheerder beheert de lijst van diensttypen in de catalogus.
 
 **Conflicten**
@@ -653,7 +658,7 @@ Geen.
 |---|---|
 | PvE 17 | "Als gebruik-beheerder wil ik kunnen registreren welke diensten ik afneem voor de pakketten in mijn pakketoverzicht, zodat ik overzicht heb en kennis over dienstverlening kan delen met andere afnemers." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruik-beheerder registreert welke diensten zijn organisatie afneemt voor de applicaties in haar applicatieoverzicht, zodat zij overzicht heeft en andere afnemers kunnen zien welke dienstverleners zij gebruikt. |
-| Informatiemodel | Gebruik *betreft* een Dienst ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
+| Informatiemodel | Gebruik *betreft* een Dienst en *is afgenomen voor* het Gebruik van een Softwareproduct; regel R14 ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -664,8 +669,9 @@ Geen.
 
 - Een gebruik-beheerder kan registreren welke diensten hij afneemt voor de applicaties in zijn applicatieoverzicht ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Andere afnemers zien welke diensten hij afneemt ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md): "kennis over dienstverlening kan delen met andere afnemers").
-- Een afgenomen dienst wordt geregistreerd als gebruik van die dienst *(afgeleid: in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) is een gebruik van een applicatie, een dienst of een koppeling)*.
-- Een afgenomen dienst hoort bij een applicatie in het eigen applicatieoverzicht, en staat bij dat gebruik.
+- Een afgenomen dienst is een eigen gebruik van die dienst, met een eigen gebruiksstatus en overeenkomst, dat *is afgenomen voor* het gebruik van een applicatie van dezelfde afnemer ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
+- De gebruik-beheerder kiest bij het gebruik van de dienst de gebruiken uit het eigen applicatieoverzicht waarvoor hij haar afneemt; de catalogus toont de afgenomen diensten bij het gebruik van de applicatie.
+- Een hostingdienst is geen afgenomen dienst: zie [15](#15-waar-een-gebruikte-applicatie-draait).
 
 **Conflicten**
 
@@ -781,7 +787,7 @@ Geen.
 |---|---|
 | PvE 21 | "Als aanbod-raadpleger wil ik meerdere pakketten kunnen selecteren en deze in een overzichtelijke tabel naast elkaar vergelijken op basis van eigenschappen en statistieken, zodat ik eenvoudig een goed geïnformeerde keuze kan maken, vergelijkbaar met platforms zoals kieskeurig.nl." Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
 | Omschrijving | Een bezoeker selecteert twee tot vier applicaties uit de zoekresultaten en vergelijkt ze naast elkaar in een tabel, op eigenschappen (onder meer referentiecomponenten, standaarden, cloud dienstverleningsmodellen, licentie en bedrijfsobjecten) en op het aantal afnemers. Diensten vergelijkt hij op dezelfde manier, in een eigen vergelijking. |
-| Informatiemodel | Softwareproduct met de Referentiecomponenten waarvoor het geschikt is, Compliancy, Licentie, Cloud dienstverleningsmodel, Hostinglocatie, Jurisdictie en de Bedrijfsobjecten die het beheert of raadpleegt; Dienst; het aantal Gebruiken ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur); [GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
+| Informatiemodel | Softwareproduct met de Referentiecomponenten waarvoor het geschikt is, Compliancy, Licentie, Cloud dienstverleningsmodel, *draait op* Hostingdienst met Hostinglocatie en Jurisdictie, en de Bedrijfsobjecten die het beheert of raadpleegt; Dienst; het aantal Gebruiken ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur); [GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -797,7 +803,7 @@ Geen.
 - Een bezoeker ziet het aantal afnemers, niet wie het zijn *(afgeleid: PvE 20, "aanbod-raadplegers niet" gemeente-specifiek; de inzage volgt de soort organisatie, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie))*.
 - De bezoeker kiest de applicaties vanuit de zoekresultaten ([1](#1-zoeken-en-filteren-op-standaarden)); een vergelijking heeft minstens twee en hoogstens vier applicaties.
 - Een bezoeker kan ook diensten met elkaar vergelijken, in een eigen vergelijking, los van de vergelijking van applicaties.
-- Diensten worden vergeleken op diensttype, naam, omschrijving, aanbieder, de applicaties en koppelingen waarvoor de dienst is (één of meer), prijsmodel ([16](#16-diensten-bij-een-applicatie)) en het aantal afnemers.
+- Diensten worden vergeleken op diensttype (of hostingdienst), naam, omschrijving, aanbieder, de applicaties en koppelingen waarvoor de dienst is (één of meer), prijsmodel ([16](#16-diensten-bij-een-applicatie)) en het aantal afnemers.
 - Wie het aanbod raadpleegt: zie [1](#1-zoeken-en-filteren-op-standaarden).
 
 **Conflicten**

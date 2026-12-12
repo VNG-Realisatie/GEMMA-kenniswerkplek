@@ -12,7 +12,7 @@ pve:
 - '69'
 - '70'
 - '71'
-bijgewerkt: 2026-12-10
+bijgewerkt: 2026-12-12
 ---
 
 # Organisatie
@@ -54,7 +54,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 63 | "Als aanbod-beheerder wil ik zelf mijn organisatiegegevens in concept kunnen registreren, zodat mijn aanmelden snel en zonder fouten afgehandeld kan worden." Organisatie: Leverancier, Gemeente, Samenwerkingsverband. Reden Eis: "Zelfde functionaliteit die nodig is voor gemeenten". |
-| Omschrijving | Een aanmelder (in het PvE: de aanbod-beheerder) registreert zelf een organisatie die nog niet in de catalogus staat, met het registratieformulier, als Leverancier of Community, en als aanbieder. Eén registratieformulier dient voor alle soorten organisatie. Een organisatie is van precies één soort (Gemeente, Leverancier, Samenwerking, Community of Koepelorganisatie) en, los daarvan, aanbieder, afnemer of beide (de deelname); elke soort organisatie kan aanbieder zijn, alleen een gemeente of samenwerking afnemer; programma, project, open source en rechtsvorm zijn geen soort organisatie. Het formulier legt de organisatiegegevens vast, met de contactgegevens van de organisatie en een aanspreekpunt, los van de gegevens van personen, en kan per soort organisatie aanvullende vragen stellen. De organisatie krijgt automatisch een organisatie-ID; er wordt geen KvK-nummer of ander extern nummer gevraagd. De aanmelder controleert eerst of de organisatie al bestaat. Een registratie wordt pas bewaard als de aanmelder haar instuurt; na de bevestiging van zijn e-mailadres is zij Ter beoordeling bij de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren)). Gemeenten en samenwerkingen kunnen zich niet zelf aanmelden, ook niet om aanbieder te worden. |
+| Omschrijving | Een aanmelder (in het PvE: de aanbod-beheerder) registreert zelf een organisatie die nog niet in de catalogus staat, met het registratieformulier, als Leverancier of Community, en als aanbieder. Eén registratieformulier dient voor alle soorten organisatie. Een organisatie is van precies één soort (Gemeente, Leverancier, Samenwerking, Community of Koepelorganisatie) en, los daarvan, aanbieder, afnemer of beide (de deelname); elke soort organisatie kan aanbieder zijn, alleen een gemeente of samenwerking afnemer; programma, project, open source en rechtsvorm zijn geen soort organisatie. Het formulier legt de organisatiegegevens vast, met de contactgegevens van de organisatie, los van de gegevens van personen; de aanmelder is het aanspreekpunt. Het formulier kan per soort organisatie aanvullende vragen stellen. De organisatie krijgt automatisch een organisatie-ID; er wordt geen KvK-nummer of ander extern nummer gevraagd. De aanmelder controleert eerst of de organisatie al bestaat. Een registratie wordt pas bewaard als de aanmelder haar instuurt; na de bevestiging van zijn e-mailadres is zij Ter beoordeling bij de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren)). Gemeenten en samenwerkingen kunnen zich niet zelf aanmelden, ook niet om aanbieder te worden. |
 | Informatiemodel | Organisatie met soort organisatie (Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie), deelname (Aanbieder, Afnemer) en Contactgegevens; Organisatie *heeft aanspreekpunt* Gebruikersaccount ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). Uitzondering: geen KvK-nummer, bewuste afwijking van het GIV. |
 | Type | Functioneel — registratie en gegevens; niet-functioneel — beveiliging (autorisatie bij verwerking) |
 | Prioriteit | Eis |
@@ -109,6 +109,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 - De toelichting bij de soorten organisatie legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen soort organisatie: een vereniging of stichting registreert zich als de soort organisatie die zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](../informatiemodel%20en%20begrippen/begrippen.md), Rechtsvorm). De rechtsvorm wordt niet geregistreerd.
 - Na indienen ziet de aanmelder dat de aanmelding is ontvangen en na bevestiging van zijn e-mailadres door een beheerder wordt beoordeeld; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../../bronduidingen/issues/139.md) r11).
 - Een samenwerking die niet in de catalogus staat, wordt verwezen naar de functioneel beheerder; zij kan zich niet via het formulier aanmelden.
+- De aanmelder is het aanspreekpunt: het formulier vraagt zijn voornaam, achternaam en e-mailadres, en geen apart aanspreekpunt. Bij het activeren ([64](#64-aanmeldingen-beoordelen-en-activeren)) wordt zijn account het eerste beheeraccount en het eerste aanspreekpunt ([Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount)); een ander aanspreekpunt wijst de beheerder daarna aan ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)).
 - Statussen en zichtbaarheid vóór beoordeling: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
 
 **Conflicten**
@@ -152,7 +153,7 @@ Geen.
 - "Functioneel beheer controleert vóór activering de gegevens, het organisatietype en mogelijke dubbele registraties." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
 - Bij de beoordeling toont de catalogus de functioneel beheerder mogelijke dubbele registraties: organisaties met dezelfde naam of website.
 - "Aanmeldingen van aanbieders worden door functioneel beheer beoordeeld." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
-- Bij goedkeuring wordt de organisatie geactiveerd: de status wordt Actief ([document §6, §8](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)).
+- Bij goedkeuring wordt de organisatie geactiveerd: de status wordt Actief ([document §6, §8](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)). De aanmelder wordt dan het eerste beheeraccount en het eerste aanspreekpunt ([63](#63-zelf-een-organisatie-aanmelden); [Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount)).
 - De functioneel beheerder kan een aanmelding wijzigen, en samenvoegen met een bestaande organisatie ([PvE 64](../../bronduidingen/documenten/pve-bijlage-1-2.md)); samenvoegen werkt zoals in [65](#65-organisaties-samenvoegen).
 - De functioneel beheerder kan een aanmelding afwijzen, met een verplichte toelichting. De aanmelder krijgt die toelichting per e-mail, en de aanmelding met de persoonsgegevens wordt verwijderd; er is geen status Afgewezen. De aanmelder kan zich opnieuw aanmelden.
 - Het afwijzen staat in de audit-logging ([Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten)).
@@ -230,6 +231,8 @@ Geen.
 - De functioneel beheerder kan in het registratieformulier alle soorten organisatie selecteren, inclusief Gemeente en Samenwerking ([document §5](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd)).
 - Bij een gemeente of samenwerking legt de functioneel beheerder vast of zij als afnemer, aanbieder of beide deelneemt ([document §5, §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd)).
 - De functioneel beheerder controleert eerst of de organisatie al bestaat, vult de organisatiegegevens, het aanspreekpunt en eventuele aanvullende gegevens in, controleert de registratie en activeert de organisatie ([document §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd)).
+- Het aanspreekpunt is een gebruikersaccount: de functioneel beheerder kiest een bestaand account of maakt er een aan, met voornaam, achternaam en e-mailadres (R8), en dat account wordt het eerste beheeraccount ([Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount)).
+- Een afnemer behoort tot de sector gemeenten; de catalogus legt dat vast met de deelname als afnemer, zonder dat de functioneel beheerder het kiest *(afgeleid: een afnemer is een gemeente of samenwerking, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), R1; Afnemer *behoort tot* Sector; of andere sectoren volgen, staat in de [todo](../../todo.md))*.
 - "Een bestaande gemeente of samenwerking kan ook aanbieder worden zonder nieuwe organisatieregistratie." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd))
 - "Het toevoegen van deelname als aanbieder verandert het organisatietype en organisatie-ID niet." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd))
 - De functioneel beheerder kan bij een opgevoerde organisatie de bijbehorende accounts aanmaken ([PvE 66](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
@@ -282,8 +285,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 68 | "Als gebruiker van de Softwarecatalogus wil ik een overzicht met zoek- en filteropties van alle organisaties die pakketten of diensten aanbieden, opdat ik deze kan selecteren en het aanbod kan bekijken." |
-| Omschrijving | Elke bezoeker (in het PvE: gebruiker van de Softwarecatalogus, rol Alle) heeft een overzicht van alle aanbieders, met zoek- en filteropties, waaruit een aanbieder te selecteren is om haar aanbod te bekijken. Gebruikers van een gemeente zien alle contactgegevens; gebruikers van een leverancier zien de contactgegevens van gemeenten niet. Er is een filter op soort organisatie en op gedeelde documenten. |
-| Informatiemodel | Aanbieder met Contactgegevens ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); Document ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
+| Omschrijving | Elke bezoeker (in het PvE: gebruiker van de Softwarecatalogus, rol Alle) heeft een overzicht van alle aanbieders, met zoek- en filteropties, waaruit een aanbieder te selecteren is om haar aanbod te bekijken. Gebruikers van een gemeente zien alle contactgegevens; gebruikers van een leverancier zien de contactgegevens van gemeenten niet. Er zijn filters op soort organisatie, documenttype en overeenkomsttype. |
+| Informatiemodel | Aanbieder met Contactgegevens ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); Document met Documenttype, Overeenkomst met Overeenkomsttype en Gedeeld ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
 | Type | Functioneel — raadplegen; niet-functioneel — beveiliging (autorisatie per gegeven) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -300,7 +303,9 @@ Geen.
 - Gebruikers van een gemeente zien alle contactgegevens ([#144](../../bronduidingen/issues/144.md) r4).
 - De contactgegevens van een aanbieder zijn openbaar; die van een gemeente of samenwerking zien alleen ingelogde gebruikers van gemeenten en samenwerkingen. Dit geldt ook voor de detailpagina, de export en de API.
 - Er is een filter op soort organisatie ([#144](../../bronduidingen/issues/144.md) r4), met als waarden de soorten organisatie van [63](#63-zelf-een-organisatie-aanmelden).
-- Er is een filter op gedeelde documenten, zoals certificaten en verwerkersovereenkomsten, met ja of nee ([#144](../../bronduidingen/issues/144.md) r4).
+- In plaats van een filter op gedeelde documenten, zoals certificaten en verwerkersovereenkomsten ([#144](../../bronduidingen/issues/144.md) r4), zijn er twee filters: een op documenttype en een op overeenkomsttype ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)).
+- Het filter op documenttype toont de aanbieders met een document van dat type over de aanbieder, zoals een ISO-certificering *(afgeleid: alleen een document over de organisatie zegt iets over de aanbieder; een document over een gebruik hoort bij de afnemer, R5)*.
+- Het filter op overeenkomsttype toont de aanbieders die een gedeelde overeenkomst van dat type sloten, zoals een verwerkersovereenkomst; het telt alleen gedeelde overeenkomsten en is er alleen voor wie ze mag zien ([Gebruik 36](gebruik.md#36-contractinformatie)).
 - Welke organisaties zichtbaar zijn: zie [64](#64-aanmeldingen-beoordelen-en-activeren), en voor aanbieders waarvan een derde of VNG de gegevens bijhoudt de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 
 **Conflicten**
@@ -348,7 +353,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 70 | "Als aanbod-beheerder wil ik meerdere contactpersonen kunnen registreren en deze aan specifieke pakketten kunnen koppelen, zodat gebruikersvragen direct bij de juiste persoon terechtkomen en sneller afgehandeld kunnen worden." |
-| Omschrijving | Een aanbod-beheerder kan voor de aanbieder meerdere contactpersonen registreren en elk aan specifieke applicaties koppelen, zodat vragen van bezoekers bij de juiste persoon terechtkomen. |
+| Omschrijving | Een aanbod-beheerder kan meer gebruikersaccounts van de aanbieder als contactpersoon aanwijzen, elk voor specifieke applicaties, zodat vragen van bezoekers bij de juiste persoon terechtkomen. Een contactpersoon is geen eigen gegeven, maar een account dat aan de aanbieder gekoppeld is. |
 | Informatiemodel | Softwareproduct *heeft contactpersoon* Gebruikersaccount, gekoppeld aan de Aanbieder (R9) ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); het aanspreekpunt van [63](#63-zelf-een-organisatie-aanmelden) is Organisatie *heeft aanspreekpunt* Gebruikersaccount ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -358,9 +363,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- Een aanbod-beheerder kan meerdere contactpersonen voor de aanbieder registreren ([PvE 70](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- Een aanbod-beheerder kan meerdere contactpersonen voor de aanbieder registreren ([PvE 70](../../bronduidingen/documenten/pve-bijlage-1-2.md)): hij wijst accounts die aan de aanbieder gekoppeld zijn, aan als contactpersoon ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9).
 - Een aanbod-beheerder kan een contactpersoon aan één of meer specifieke applicaties van de aanbieder koppelen ([PvE 70](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Verwijdert een aanbod-beheerder een contactpersoon die aan een applicatie is gekoppeld, dan waarschuwt de catalogus en noemt hij die applicaties.
+- Een account zonder voornaam en achternaam is niet aan te wijzen (R8): zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
+- Wordt de accountkoppeling van een contactpersoon ingetrokken, dan vervalt zijn rol na een waarschuwing die de applicaties noemt; een applicatie zonder contactpersoon valt terug op het aanspreekpunt van de aanbieder: zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
 - Bij een applicatie ziet elke bezoeker de contactpersoon die eraan is gekoppeld; de contactpersonen van een aanbieder zijn openbaar, net als haar contactgegevens ([68](#68-overzicht-van-aanbieders)).
 
 **Conflicten**
@@ -368,7 +374,7 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Wat van een contactpersoon openbaar is.** Een contactpersoon is een gebruikersaccount, en het e-mailadres van een account is de gebruikersnaam. Welke gegevens ziet een bezoeker? *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 71 Aanvullende informatie over de organisatie
 
@@ -376,7 +382,7 @@ Geen.
 |---|---|
 | PvE 71 | "Als aanbod-beheerder wil ik aanvullende informatie over mijn organisatie kunnen delen, een overzicht van de diensten, en links naar ondersteunende pagina's (zoals het support-portaal en handleidingen), zodat gebruikers een compleet beeld krijgen van onze organisatie en de kwaliteit van ons aanbod." Organisatie: Leverancier, open source community. |
 | Omschrijving | Een aanbod-beheerder deelt aanvullende informatie over de aanbieder: een korte beschrijving en een lange beschrijving met opmaak, en links naar ondersteunende pagina's. De organisatiepagina toont in tabbladen de applicaties (applicaties), contactpersonen, diensten en koppelingen van de aanbieder, zodat bezoekers een compleet beeld krijgen van de aanbieder en haar aanbod. |
-| Informatiemodel | Organisatie, met haar Softwareproducten, Contactpersonen, Diensten en Koppelingen en de relatie *is deelnemer van* ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
+| Informatiemodel | Organisatie, met haar Softwareproducten, Diensten en Koppelingen, en hun contactpersonen (*heeft contactpersoon* Gebruikersaccount) en de relatie *is deelnemer van* ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -389,6 +395,7 @@ Geen.
 - De lange beschrijving mag koppen, vet, cursief, lijsten en links bevatten.
 - De korte beschrijving is platte tekst van ten hoogste 300 tekens en staat in overzichten en zoekresultaten.
 - De organisatiepagina toont in tabbladen de applicaties, contactpersonen, diensten en koppelingen van de organisatie ([#66](../../bronduidingen/issues/66.md) r18).
+- Het tabblad contactpersonen toont de accounts die contactpersoon zijn voor een applicatie of dienst van de aanbieder, met de applicaties en diensten waarvoor *(afgeleid: een contactpersoon is een account dat aan de aanbieder gekoppeld is, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9; de catalogus kent geen lijst van contactpersonen los daarvan)*.
 - De organisatiepagina toont de samenwerkingen en communities waarvan de organisatie deelnemer is.
 - Een aanbod-beheerder kan links naar ondersteunende pagina's van de aanbieder delen, zoals het support-portaal en handleidingen ([PvE 71](../../bronduidingen/documenten/pve-bijlage-1-2.md)), als een lijst van links met elk een naam en een URL, getoond op de organisatiepagina.
 - De aanvullende informatie en de organisatiepagina gelden voor elke aanbieder, van elke soort organisatie.
@@ -409,3 +416,4 @@ Geen.
 | 2026-12-10 | [63](#63-zelf-een-organisatie-aanmelden) | Niet de verplichte velden worden gemarkeerd, maar de velden die niet verplicht zijn ("(niet verplicht)"); in de stappen heet de beoordelaar *VNG*; vorm en plaats van teksten, het naamveld als zoekveld en de keuze van deelnemers en leden verwijzen naar [UX](ux.md). | [Testbevindingen Organisatie, testronde 1](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md); NL Design System; besluiten van de redacteur, 2026-12-10 |
 | 2026-12-11 | 63–71 | Termen van het GIV-Gemeenten: soort organisatie en deelname in plaats van organisatietype en organisatierol; de rij *Informatiemodel* noemt de elementen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). Geen wijziging van de inhoud. | Besluiten van de redacteur, 2026-12-10 en 2026-12-11. |
 | 2026-12-12 | 63, 66, 68, 70 | De rij *Informatiemodel*: Account heet Gebruikersaccount; het aanspreekpunt is Organisatie *heeft aanspreekpunt* Gebruikersaccount en de contactpersoon Softwareproduct *heeft contactpersoon* Gebruikersaccount, gekoppeld aan de aanbieder; Document staat in het nieuwe domein Documentatie. Geen wijziging van de criteria. | Contactpersoon en aanspreekpunt zijn rollen van een gebruikersaccount namens een organisatie; Document en Overeenkomst horen bij meer domeinen ([GIV-Gemeenten, Wijzigingen](../informatiemodel%20en%20begrippen/giv-gemeenten.md#wijzigingen)). |
+| 2026-12-12 | [63](#63-zelf-een-organisatie-aanmelden), [64](#64-aanmeldingen-beoordelen-en-activeren), [66](#66-organisaties-opvoeren), [68](#68-overzicht-van-aanbieders), [70](#70-contactpersonen-per-applicatie), [71](#71-aanvullende-informatie-over-de-organisatie) | De aanmelder is het aanspreekpunt: het formulier vraagt geen apart aanspreekpunt, en bij het activeren wordt hij het eerste beheeraccount en aanspreekpunt. Bij het opvoeren is het aanspreekpunt een account, en een afnemer behoort tot de sector gemeenten. Het filter op gedeelde documenten wordt een filter op documenttype en een op overeenkomsttype. Een contactpersoon is een account van de aanbieder dat de aanbod-beheerder aanwijst, met een naam (R8); intrekken staat in [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven); wat openbaar is, is een open vraag. | Een aanspreekpunt is een gebruikersaccount, dat pas bij het activeren ontstaat; *Gedeeld* bestaat alleen bij een document over een gebruik, en een verwerkersovereenkomst is een overeenkomsttype; het model kent geen lijst van contactpersonen los van de accounts. Besluiten van de redacteur, 2026-12-12 ([plan impact GIV-Gemeenten](../../werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)). |

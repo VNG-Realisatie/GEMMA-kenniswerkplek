@@ -38,7 +38,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Volgende klus op `development`
 
-0. Impact van het GIV-Gemeenten op de eisen: analyse, interview en besluiten (2026-12-12) staan in het [plan](werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md); blok 1 (model) is af; volgende stap is blok 2 (eisen, denkniveau middel, Sonnet 5.5 of Opus 5.5).
+0. Impact van het GIV-Gemeenten op de eisen: blok 1 (model) en blok 2 (eisen, data-migratie, Wijzigingen-rijen) zijn af ([plan](werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)); volgende stap is blok 3: de redacteur leest de gewijzigde eisen (Aanbod 1–6, 14–17, 21; Gebruik 31, 36, 37, 40–42; Organisatie 63, 64, 66, 68, 70, 71; Toegangsbeveiliging 78–81; Referentiearchitectuur 72, 74, 75; API 86, 104–107; Data-migratie 30). Aandachtspunt: een gemigreerde applicatie of gebruik met SaaS heeft geen hostingdienst en is daarmee onvolledig (R12, R13), terwijl Aanbod 14 en 15 wensen zijn; past dat, of geldt de regel pas als de wens is gebouwd?
 1. De redacteur beoordeelt [UX](specificaties/eisen/ux.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md).
 2. De vragen aan de product owner voorleggen, met de nieuwe over UX (wanneer een wizard, beginwaarden samenwerkingtype), en de antwoorden verwerken.
 3. Organisatie 63 bijstellen met de functionele testbevindingen ([todo](todo.md#testbevindingen-verwerken)).
@@ -46,6 +46,6 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Advies en startprompt
 
-Volgende stap op `development`: blok 2 van het plan impact GIV-Gemeenten (eisen bijwerken). Nieuwe Sessie, denkniveau middel (Sonnet 5.5 of Opus 5.5).
+Volgende stap op `development`: blok 3 van het plan impact GIV-Gemeenten (de redacteur leest; zijn oordeel verwerken). Nieuwe Sessie, denkniveau middel (Sonnet 5.5).
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md. Blok 1 (model) is af; voer blok 2 uit (eisen, data-migratie, Wijzigingen-rijen bij Organisatie en Toegangsbeveiliging), met llmwiki lint en validate --schema page. Commit met prefix update:.
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md. Blok 1 en 2 zijn af; voer blok 3 uit: verwerk het oordeel van de redacteur over de gewijzigde eisen (en de antwoorden van de product owner als ze er zijn), met llmwiki lint en validate --schema page. Commit met prefix update:.

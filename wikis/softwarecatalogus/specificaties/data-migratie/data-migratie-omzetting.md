@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-12
 ---
 
 # Data-migratie: omzettingstabellen
@@ -204,7 +204,7 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `connection_state` In productie of Uit te faseren bij een van de gebruiken | Koppeling: Aanbodstatus in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` alleen Gepland, Uitgefaseerd of leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `organisation_id`, `samenwerking_id` | Afnemer *is eigenaar van* de Koppeling en *is geregistreerd door*; Gebruik van de Koppeling | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; de koppelingen van een paar worden één Koppeling van een Aanbieder, met Registratiebeheerder derde | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | type norm, custom, unknown | niet migreren; interne of externe koppeling volgt uit wat de koppeling verbindt | besluit, [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) |
 
 ### Waarden: richting
