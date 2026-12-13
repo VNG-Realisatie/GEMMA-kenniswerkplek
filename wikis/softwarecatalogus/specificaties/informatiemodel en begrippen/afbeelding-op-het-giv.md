@@ -25,6 +25,12 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Aanbieder: Ondersteunende link: Linknaam | *ontbreekt in het GIV* |
 | Aanbieder: Registratiebeheerder | *ontbreekt in het GIV* |
 | Aanbodstatus | *ontbreekt in het GIV* |
+| Aansluiting | *ontbreekt in het GIV* |
+| Aansluiting ondersteunt Standaardversie | *ontbreekt in het GIV* |
+| Aansluiting: Beschrijving maatwerk | *ontbreekt in het GIV* |
+| Aansluiting: Kant | *ontbreekt in het GIV* |
+| Aansluiting: Maatwerk | *ontbreekt in het GIV* |
+| Aansluiting: Protocol | `typeKoppeling` |
 | Accountstatus | *ontbreekt in het GIV* |
 | Adviesdienst | `Voorzieningaanbod` |
 | Afnemer | `Gebruikersorganisatie` |
@@ -89,6 +95,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik betreft versie Softwareversie | `Voorzieninggebruik heeft betrekking op Voorzieningversie` — *bewuste afwijking:* nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03) |
 | Gebruik draait op Hostingdienst | *ontbreekt in het GIV* |
 | Gebruik heeft contactpersoon Gebruikersaccount | *ontbreekt in het GIV* |
+| Gebruik implementeert Standaardversie | *ontbreekt in het GIV* |
 | Gebruik is afgenomen voor Gebruik | *ontbreekt in het GIV* |
 | Gebruik is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Gebruik is voor deelnemer Gemeente | *ontbreekt in het GIV* |
@@ -104,6 +111,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik: IBP-risicoanalyse: Maatregel | `maatregelBeschrijving` |
 | Gebruik: IBP-risicoanalyse: Risico | `risicobeschrijving` |
 | Gebruik: Interne notitie | *ontbreekt in het GIV* |
+| Gebruik: Maatwerk | *ontbreekt in het GIV* |
+| Gebruik: Protocol | *ontbreekt in het GIV* |
 | Gebruikersaccount | `Gebruikersaccount` — *bewuste afwijking:* zonder `wachtwoord`: authenticatie valt buiten het model |
 | Gebruikersaccount is gekoppeld aan Organisatie | `Gebruikersrol` |
 | Gebruikersaccount: Accountstatus | *ontbreekt in het GIV* |
@@ -128,14 +137,14 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Hostingdienst: Jurisdictie | *ontbreekt in het GIV* |
 | Hostinglocatie, jurisdictie | *ontbreekt in het GIV* |
 | Is gekoppeld aan: Gebruikersrol | `roltype` |
+| Kant | *ontbreekt in het GIV* |
 | Koepelorganisatie | `Organisatietype` |
 | Koppeling | `Koppeling` |
-| Koppeling implementeert Standaardversie | *ontbreekt in het GIV* |
+| Koppeling heeft aansluiting Aansluiting | *ontbreekt in het GIV* |
 | Koppeling is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Koppeling loopt via Softwareproduct | *ontbreekt in het GIV* |
 | Koppeling wisselt uit Bedrijfsobject | *ontbreekt in het GIV* |
 | Koppeling: Koppelingstatus | *ontbreekt in het GIV* |
-| Koppeling: Protocol | `typeKoppeling` |
 | Koppeling: Registratiebeheerder | *ontbreekt in het GIV* |
 | Koppeling: Richting | *ontbreekt in het GIV* |
 | Koppeling: Toelichting | *ontbreekt in het GIV* |

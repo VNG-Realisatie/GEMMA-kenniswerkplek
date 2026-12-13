@@ -37,6 +37,25 @@ begrippen:
     bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
     giv:
       ontbreekt: true
+  - id: protocol
+    naam: Protocol
+    definitie: Protocol waarmee de afnemer de koppeling heeft gebouwd.
+    regel: Alleen bij een gebruik van een koppeling (R18).
+    type: waardenlijst
+    waardenlijst: protocol
+    kardinaliteit: 0..*
+    bron: 'Huidige export: transportprotocol per registratie ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
+    giv:
+      ontbreekt: true
+  - id: maatwerk
+    naam: Maatwerk
+    definitie: Of de afnemer met de koppeling ook gegevens buiten een standaard uitwisselt, als enige vorm of als uitbreiding op een standaard.
+    regel: Alleen bij een gebruik van een koppeling (R18); niet ingevuld is onbekend.
+    type: ja/nee
+    kardinaliteit: 0..1
+    bron: '[PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md); huidige export: type *custom* ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
+    giv:
+      ontbreekt: true
   - id: hostingoptie
     naam: Hostingoptie
     definitie: Hoe de afnemer het softwareproduct afneemt.
@@ -161,6 +180,19 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *van*'
   giv:
     element: Voorzieninggebruik heeft betrekking op Voorzieningversie
+- id: gebruik-implementeert
+  naam: Implementeert
+  soort: relatie
+  van: gebruik
+  naar: standaardversie
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Wordt geïmplementeerd door
+  definitie: 'De standaardversies volgens welke de afnemer de koppeling heeft gebouwd (R18); ook een versie die geen aansluiting van de koppeling ondersteunt. Zonder standaardversie en zonder Maatwerk is onbekend hoe de afnemer de koppeling gebruikt.'
+  bron: 'Huidige export: standaardversie per registratie ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
+  andere_termen: 'Tot 2026-12-13: Koppeling *implementeert* Standaardversie'
+  giv:
+    ontbreekt: true
 - id: betreft-versie
   naam: Betreft versie
   soort: relatie
@@ -278,6 +310,13 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), *geregistreerd door*'
   giv:
     ontbreekt: true
+- id: r18-gebruik-koppeling
+  naam: Een gebruik van een koppeling zegt hoe de afnemer haar heeft gebouwd
+  soort: regel
+  nummer: R18
+  bij: gebruik
+  definitie: 'Alleen een gebruik van een koppeling *implementeert* standaardversies en heeft Protocol en Maatwerk, zonder kant: de kant volgt uit de aansluitingen van de koppeling (R17). De afnemer houdt ze zelf bij, ook als een aanbieder of VNG registratiebeheerder van de koppeling is (R3), en kiest vrij, ook een standaardversie of protocol dat geen aansluiting van de koppeling ondersteunt. Niets ingevuld is onbekend. Hoe de catalogus wat alleen in gebruik is bij de koppeling toont: [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling).'
+  bron: besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
 - id: r6-gebruik-betreft
   naam: Een gebruik betreft precies één softwareproduct, dienst of koppeling
   soort: regel

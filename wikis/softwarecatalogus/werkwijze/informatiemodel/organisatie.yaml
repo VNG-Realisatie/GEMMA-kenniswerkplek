@@ -356,7 +356,7 @@ begrippen:
       ontbreekt: true
   - id: toelichting
     naam: Toelichting
-    definitie: Uitleg van de aanbieder bij zijn zekerheidsniveau, zoals voor welke versies het geldt of waarom hij de koppeling niet ondersteunt.
+    definitie: Uitleg van de aanbieder bij zijn zekerheidsniveau, zoals waarom hij de koppeling niet ondersteunt; de standaardversies waarvoor het geldt, staan in de aansluitingen.
     type: tekst
     kardinaliteit: 0..1
     bron: besluit van de redacteur, 2026-12-12

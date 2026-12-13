@@ -294,7 +294,7 @@ begrippen:
   archi: id-4c9adc668f714a8ebb10567f66ffa5ef
   archimate_type: Constraint
   gemma_type: Standaardversie
-  definitie: Versie van een standaard, met een eigen status; een softwareproduct ondersteunt een standaardversie (Compliancy), en een koppeling *implementeert* er een.
+  definitie: Versie van een standaard, met een eigen status; een softwareproduct ondersteunt een standaardversie (Compliancy), een aansluiting van een koppeling *ondersteunt* haar, en een gebruik van een koppeling *implementeert* haar.
   bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Standaardversie'
   giv:
     element: Standaardversie
