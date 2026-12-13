@@ -21,7 +21,7 @@ Bij het beoordelen van [Gebruik 41](../../specificaties/eisen/gebruik.md#41-stan
 
 - Besloten (2026-12-13): wie zekerheid geeft (opvoeren of aanvullen), legt per kant minstens één standaardversie of maatwerk vast: de aanbieder legt uit hoe de koppeling werkt. Bij een buitengemeentelijke voorziening, die geen aanbieder of account heeft, legt de aanbieder aan de andere kant of van de intermediair haar aansluiting vast (R17).
 - Besloten (2026-12-13): de keuzelijst aan de kant van een buitengemeentelijke voorziening komt uit de GEMMA, waar de voorziening een applicatieservice realiseert die een standaard realiseert (32 van de 52 voorzieningen); de import vat dat samen tot Buitengemeentelijke voorziening *realiseert* Standaard. Applicatieservices als eigen referentieconcept kunnen later, als wens.
-- Aanbod 1: kan het filter op standaarden ook applicaties tonen die een standaard via een intermediair ondersteunen? Genoemd, niet besloten.
+- Besloten (2026-12-13): het filter op standaarden van Aanbod 1 toont ook applicaties die een standaard via een intermediair ondersteunen, expliciet gemarkeerd met de intermediair. Een afnemer en een aanbieder kunnen bij een koppeling een standaardversie kiezen die een kant niet als ondersteund opgaf, omdat applicaties die afnemers registreerden vaak onvolledig zijn.
 
 ## Gevolgen
 
