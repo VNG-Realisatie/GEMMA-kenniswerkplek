@@ -56,6 +56,6 @@ Blok 3 van het [plan aansluiting van een koppeling](werkwijze/plannen/2026-12-13
 
 Werkwijze van de redacteur (2026-12-13): hij leest de pagina's niet zelf; leg de vragen per drie voor in de chat, zo dat ze zonder de pagina te beantwoorden zijn.
 
-Verwerkt (2026-12-13): Toegangsbeveiliging 79 zonder vraag; 81 laatste aanspreekpunt naar de product owner; Referentiearchitectuur 74: de API levert elke architectuurstatus, en concepten zonder status zijn een todo voor de beheerder van de GEMMA. Volgende: API 86, 104–107, per drie vragen in de chat.
+Verwerkt (2026-12-13): Toegangsbeveiliging 79 zonder vraag; 81 laatste aanspreekpunt naar de product owner; Referentiearchitectuur 74: de API levert elke architectuurstatus, en concepten zonder status zijn een todo voor de beheerder van de GEMMA. API 104 (zonder sleutel akkoord; van personen levert de API wat het scherm toont) en 106 (onvolledig aanbod komt binnen en wordt pas gedeeld als het is aangevuld). Volgende: drie vragen in de chat (aanspreekpunt bij een applicatie, onvolledig gebruik delen, termijn in API 86).
 
 > Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Leg de overige eisen uit blok 3 van het impactplan voor, per drie vragen in de chat die zonder de pagina te beantwoorden zijn. Controles: informatiemodel.py render --controleer, pytest, llmwiki lint, validate --schema page. Commit met prefix update:.
