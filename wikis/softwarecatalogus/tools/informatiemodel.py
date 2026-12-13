@@ -1,4 +1,4 @@
-"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `giv-gemeenten.md`, `afbeelding-op-het-giv.md` en `eisen-aan-het-logisch-model.md` en de platen in `platen/` worden eruit gegenereerd.
+"""GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `giv-gemeenten.md`, `afbeelding-op-het-giv.md`, `eisen-aan-het-logisch-model.md` en `ux-teksten.md` en de platen in `platen/` worden eruit gegenereerd.
 
 Opdrachten:
   render   schrijf de pagina's en platen (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
@@ -36,6 +36,7 @@ PAGINA_DIR = "specificaties/informatiemodel en begrippen"
 PAGINA = f"{PAGINA_DIR}/giv-gemeenten.md"
 GIV_PAGINA = f"{PAGINA_DIR}/afbeelding-op-het-giv.md"
 AANVULLINGEN = f"{PAGINA_DIR}/eisen-aan-het-logisch-model.md"
+UX_TEKSTEN = "specificaties/eisen/ux-teksten.md"
 PLATEN_DIR = f"{PAGINA_DIR}/platen"
 OVERZICHT = "overzicht"
 PRAATPLAAT = "praatplaat"
@@ -55,6 +56,10 @@ WAARDENLIJSTKOLOMMEN = ("Waardenlijst en waarden", "Definitie", "Beheer", "Bron"
 GIVKOLOMMEN = ("Element", "GIV")
 AANVULLINGKOLOMMEN = ("Element", "Aanvulling")
 WIJZIGINGKOLOMMEN = ("Datum", "Wijziging", "Reden")
+UX_KOLOMMEN = ("Veld", "Verplicht", "Soort invoer", "Toelichting", "Aanvullende uitleg")
+UX_WAARDEKOLOMMEN = ("Waarde", "Aanvullende uitleg")
+# Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX 88b); `terug_label` alleen bij een relatie met uiteinden.
+UI_SLEUTELS = {"label", "terug_label", "uitleg", "toelichting"}
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 REGELNUMMER = re.compile(r"R[1-9][0-9]*")
@@ -205,6 +210,31 @@ def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
     return fouten
 
 
+def controleer_ui(naam: str, e: dict) -> list[str]:
+    """Het veld `ui`: bekende sleutels, niet-lege tekst op één regel, een label dat afwijkt van de naam en geen dubbele punt eindigt, een toelichting zonder link."""
+    ui = e["ui"]
+    if not isinstance(ui, dict) or not ui or set(ui) - UI_SLEUTELS:
+        return [f"{naam}: ui is een tabel met {', '.join(sorted(UI_SLEUTELS))}"]
+    fouten = []
+    if e.get("soort") == "regel":
+        fouten.append(f"{naam}: een regel heeft geen ui")
+    if e.get("soort") == "waarde" and "label" in ui:
+        fouten.append(f"{naam}: een waarde heeft geen ui.label; een andere naam is een andere waarde in het model")
+    if "terug_label" in ui and not (e.get("soort") == "relatie" and "van" in e):
+        fouten.append(f"{naam}: ui.terug_label hoort bij een relatie met uiteinden")
+    for sleutel, tekst in ui.items():
+        if not (isinstance(tekst, str) and tekst.strip()) or "\n" in tekst.strip():
+            fouten.append(f"{naam}: ui.{sleutel} is tekst op één regel")
+    if ui.get("label") == e.get("naam"):
+        fouten.append(f"{naam}: ui.label is gelijk aan de naam; laat het weg")
+    if ui.get("terug_label") and ui["terug_label"] == e.get("terugnaam"):
+        fouten.append(f"{naam}: ui.terug_label is gelijk aan de terugnaam; laat het weg")
+    fouten += [f"{naam}: ui.{s} eindigt op een dubbele punt" for s in ("label", "terug_label") if str(ui.get(s, "")).rstrip().endswith(":")]
+    if "](" in str(ui.get("toelichting", "")) or "http" in str(ui.get("toelichting", "")):
+        fouten.append(f"{naam}: ui.toelichting bevat geen link (UX 88b)")
+    return fouten
+
+
 def controleer_model(model: Model) -> list[str]:
     """Structuur van de YAML: unieke id's, bekende soorten, verwijzingen naar bestaande elementen, lege cellen verboden."""
     fouten: list[str] = []
@@ -250,6 +280,8 @@ def controleer_model(model: Model) -> list[str]:
             fouten += controleer_giv(naam, element["giv"])
         if "vastlegging" in element and not (isinstance(element["vastlegging"], str) and element["vastlegging"].strip()):
             fouten.append(f"{naam}: vastlegging is leeg")
+        if "ui" in element:
+            fouten += controleer_ui(naam, element)
     return fouten
 
 
@@ -458,6 +490,81 @@ def render_aanvullingen(model: Model) -> str:
     return "\n".join(regels).rstrip("\n") + "\n"
 
 
+# UX-teksten
+
+
+def verplicht_tekst(kardinaliteit) -> str:
+    k = str(kardinaliteit)
+    return "ja" if k in ("1", "1..*") else "nee" if k in ("0..1", "0..*") else "nog niet beslist"
+
+
+def veldnaam(label: str | None, naam: str) -> str:
+    """Het label; wijkt het af van de naam in het model, dan staat die naam erachter."""
+    return f"{label} *(model: {naam})*" if label else naam
+
+
+def invoer_tekst(model: Model, e: dict, kardinaliteit, doel: str | None = None) -> str:
+    """De soort invoer zoals het model hem vraagt: het type, bij een waardenlijst of relatie de keuze, en `meer dan één` bij `*`."""
+    if doel:
+        soort = f"keuze uit {doel}"
+    elif e["type"] == "waardenlijst":
+        soort = f"keuze uit {model.per_id()[e['waardenlijst']]['naam']}"
+    else:
+        soort = e["type"]
+    return soort + (" (meer dan één)" if str(kardinaliteit).endswith("*") else "")
+
+
+def uxrij(model: Model, e: dict, naam: str, label: str | None, kardinaliteit, doel: str | None = None) -> tuple[str, ...]:
+    ui = e.get("ui", {})
+    return (veldnaam(label, naam), verplicht_tekst(kardinaliteit), invoer_tekst(model, e, kardinaliteit, doel), ui.get("toelichting", ""), ui.get("uitleg", ""))
+
+
+def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
+    """De velden van een object in de volgorde van de YAML: zijn attributen, de relaties vanaf het object en, met de terugnaam, de relaties ernaartoe."""
+    namen = model.per_id()
+    rijen = [uxrij(model, a, attribuutnaam(a), a.get("ui", {}).get("label"), a["kardinaliteit"]) for a in b.get("attributen", [])]
+    for r in model.begrippen():
+        if r["soort"] != "relatie" or "van" not in r:
+            continue
+        heen = r.get("ui", {})
+        if r["van"] == b["id"]:
+            rij_ = (veldnaam(heen.get("label"), r["naam"]), verplicht_tekst(r["kardinaliteit_naar"]), f"keuze uit {namen[r['naar']]['naam']}" + (" (meer dan één)" if r["kardinaliteit_naar"].endswith("*") else ""), heen.get("toelichting", ""), heen.get("uitleg", ""))
+            rijen.append(rij_)
+            rijen += [uxrij(model, a, f"{r['naam']}: {a['naam']}", f"{heen['label']}: {a['ui']['label']}" if heen.get("label") and a.get("ui", {}).get("label") else None, a["kardinaliteit"]) for a in r.get("attributen", [])]
+        if r["naar"] == b["id"] and (r.get("terugnaam") or r["van"] != r["naar"]):
+            terug = r.get("terugnaam") or r["naam"]
+            rijen.append((veldnaam(heen.get("terug_label"), terug), verplicht_tekst(r["kardinaliteit_van"]), f"keuze uit {namen[r['van']]['naam']}" + (" (meer dan één)" if str(r["kardinaliteit_van"]).endswith("*") else ""), heen.get("toelichting", ""), heen.get("uitleg", "")))
+    return rijen
+
+
+def render_ux(model: Model) -> str:
+    """De pagina UX-teksten: per object de velden met label, toelichting en aanvullende uitleg, en de waarden met hun uitleg."""
+    regels = kop_van_pagina("ux-teksten", model.pagina["ux_pagina"])
+    for kop, inhoud in model.secties:
+        if not inhoud or model.op_aanvullingen(kop):
+            continue
+        blokken = []
+        for b in inhoud["begrippen"]:
+            if b["soort"] in OBJECTSOORTEN and (rijen := uxrijen(model, b)):
+                label = b.get("ui", {}).get("label")
+                blokken += [f"### {veldnaam(label, b['naam'])}", ""]
+                if uitleg := b.get("ui", {}).get("uitleg"):
+                    blokken += [uitleg, ""]
+                blokken += tabel(UX_KOLOMMEN, rijen)
+        if blokken:
+            regels += [f"## {kop['kop']}", ""] + blokken
+    waarden = {}
+    for b in model.begrippen():
+        if b["soort"] == "waarde":
+            waarden.setdefault(b["van"], []).append(b)
+    if waarden:
+        regels += ["## Waarden", ""]
+        namen = model.per_id()
+        for lijst in sorted(waarden, key=lambda i: namen[i]["naam"].casefold()):
+            regels += [f"### {namen[lijst]['naam']}", ""] + tabel(UX_WAARDEKOLOMMEN, [(w["naam"], w.get("ui", {}).get("uitleg", "")) for w in waarden[lijst]])
+    return "\n".join(regels).rstrip("\n") + "\n"
+
+
 # Platen
 
 
@@ -617,7 +724,7 @@ def dot_naar_svg(dot: str) -> str:
 
 def uitvoer(model: Model, svg: Callable[[str], str] = dot_naar_svg) -> dict[str, str]:
     """Alles wat `render` schrijft: pad (vanaf de wiki) → inhoud."""
-    bestanden = {PAGINA: render(model), GIV_PAGINA: render_giv(model), AANVULLINGEN: render_aanvullingen(model)}
+    bestanden = {PAGINA: render(model), GIV_PAGINA: render_giv(model), AANVULLINGEN: render_aanvullingen(model), UX_TEKSTEN: render_ux(model)}
     for bestand in [PRAATPLAAT, OVERZICHT] + [kop["bestand"] for kop, inhoud in model.secties if inhoud]:
         dot = plaat_dot(model, bestand)
         if dot:

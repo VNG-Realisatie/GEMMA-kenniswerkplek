@@ -37,6 +37,13 @@ giv_pagina:
   inleiding:
   - 'Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), *ontbreekt in het GIV*, of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De opdrachtnemer gebruikt de tabel om het GIV-Gemeenten om te zetten naar het GIV ([93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)) (afspraak met de opdrachtnemer, 2026-12-10).'
   - 'De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gemeenten is afgebeeld op een waarde die het GIV niet definieert, zoals Systeemsoftware op voorzieningstype `infrastructuur` en Verbindingsrol op de `Grondslaglijst`, heeft de afbeelding een wijziging van het GIV tot gevolg; de opdrachtnemer neemt die op in de omzetting (besluit van de redacteur, 2026-12-12).'
+ux_pagina:
+  titel: UX-teksten
+  bijgewerkt: '2026-12-13'
+  inleiding:
+  - 'De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88b](ux.md#88b-teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).'
+  - 'Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. *Verplicht* en *soort invoer* volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model.'
+  - '*Werk in uitvoering:* de teksten worden per onderwerp geschreven ([plan](../../werkwijze/plannen/2026-12-13-ux-teksten-uit-het-informatiemodel.md)); een lege cel is nog niet geschreven of niet nodig.'
 aanvullingen_pagina:
   titel: Eisen aan het logisch model
   bijgewerkt: '2026-12-12'

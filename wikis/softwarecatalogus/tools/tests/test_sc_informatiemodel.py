@@ -18,6 +18,7 @@ PAGINA = {
     "secties": [{"kop": "Organisatie", "bestand": "organisatie"}, {"kop": "Waardenlijsten", "bestand": None}],
     "waardenlijsten_tekst": ["Slot."],
     "giv_pagina": {"titel": "Afbeelding op het GIV", "bijgewerkt": "2026-01-01", "inleiding": ["Naar het GIV."]},
+    "ux_pagina": {"titel": "UX-teksten", "bijgewerkt": "2026-01-01", "inleiding": ["De teksten."]},
     "aanvullingen_pagina": {"titel": "Eisen aan het logisch model", "bijgewerkt": "2026-01-01", "inleiding": ["Wat het model niet zegt."]},
 }
 ORGANISATIE = {"tekst": ["Uitleg."], "begrippen": [
@@ -191,8 +192,8 @@ def test_uitvoer_schrijft_en_controleert_de_paginas_en_platen_en_ruimt_een_oude_
     root = wiki(tmp_path, GIV_MODEL)
     model = im.laad(root)
     bestanden = im.uitvoer(model, svg=lambda dot: "<svg/>")
-    assert set(bestanden) == {im.PAGINA, im.GIV_PAGINA, im.AANVULLINGEN, f"{im.PLATEN_DIR}/organisatie.svg", f"{im.PLATEN_DIR}/overzicht.svg"}
-    assert len(im.verschillen(root, bestanden)) == 5
+    assert set(bestanden) == {im.PAGINA, im.GIV_PAGINA, im.AANVULLINGEN, im.UX_TEKSTEN, f"{im.PLATEN_DIR}/organisatie.svg", f"{im.PLATEN_DIR}/overzicht.svg"}
+    assert len(im.verschillen(root, bestanden)) == 6
     im.schrijf(root, bestanden)
     assert im.verschillen(root, bestanden) == []
     (root / im.PLATEN_DIR / "oud.svg").write_text("<svg/>")
@@ -338,3 +339,46 @@ def test_regels_staan_op_volgorde_van_hun_getal(tmp_path):
     model = im.laad(wiki(tmp_path, {**ORGANISATIE, "begrippen": ORGANISATIE["begrippen"] + regels}))
     uit = im.render(model)
     assert uit.index("R2: Regel 2") < uit.index("R10: Regel 10")
+
+
+UI_ORGANISATIE = {"begrippen": [
+    {"id": "organisatie", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "attributen": [
+        {"id": "naam", "naam": "Organisatienaam", "definitie": "d", "type": "tekst", "kardinaliteit": "1", "bron": "b", "ui": {"label": "Naam van de organisatie", "toelichting": "Zoals de organisatie zich noemt."}},
+        {"id": "sort", "naam": "Soort", "definitie": "d", "type": "waardenlijst", "waardenlijst": "soort", "kardinaliteit": "0..*", "bron": "b"},
+    ]},
+    {"id": "sector", "naam": "Sector", "soort": "entiteit", "definitie": "d", "bron": "b"},
+    {"id": "behoort", "naam": "Behoort tot", "soort": "relatie", "van": "organisatie", "naar": "sector", "kardinaliteit_van": "0..*", "kardinaliteit_naar": "1", "terugnaam": "Omvat", "definitie": "d", "bron": "b",
+     "ui": {"label": "Sector", "terug_label": "Organisaties", "uitleg": "De sector waarin de organisatie werkt."}},
+    {"id": "soort", "naam": "Soort", "soort": "waardenlijst", "beheer": "vast", "definitie": "d", "bron": "b"},
+    {"id": "gemeente", "naam": "Gemeente", "soort": "waarde", "van": "soort", "definitie": "d", "bron": "b", "ui": {"uitleg": "Een gemeente."}},
+]}
+
+
+def test_ux_teksten_tonen_per_object_de_velden_met_label_toelichting_en_uitleg(tmp_path):
+    model = im.laad(wiki(tmp_path, UI_ORGANISATIE))
+    assert im.controleer_model(model) == []
+    uit = im.render_ux(model)
+    assert "### Organisatie\n\n| Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |\n|---|---|---|---|---|\n" in uit
+    assert "| Naam van de organisatie *(model: Organisatienaam)* | ja | tekst | Zoals de organisatie zich noemt. | |\n" in uit
+    assert "| Soort | nee | keuze uit Soort (meer dan één) | | |\n" in uit
+    assert "| Sector *(model: Behoort tot)* | ja | keuze uit Sector | | De sector waarin de organisatie werkt. |\n" in uit
+    assert "### Sector\n" in uit and "| Organisaties *(model: Omvat)* | nee | keuze uit Organisatie (meer dan één) | | De sector waarin de organisatie werkt. |\n" in uit
+    assert "## Waarden\n\n### Soort\n\n| Waarde | Aanvullende uitleg |\n|---|---|\n| Gemeente | Een gemeente. |\n" in uit
+    assert "Zoals de organisatie zich noemt." not in im.render(model)
+
+
+def test_ui_fouten(tmp_path):
+    slecht = {"begrippen": [
+        {"id": "o", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "ui": {"label": "Organisatie", "kleur": "rood"}, "attributen": [
+            {"id": "n", "naam": "Naam", "definitie": "d", "type": "tekst", "kardinaliteit": "1", "bron": "b", "ui": {"label": "Naam:", "toelichting": "Zie [hier](x.md).", "terug_label": "Terug"}},
+            {"id": "m", "naam": "Motto", "definitie": "d", "type": "tekst", "kardinaliteit": "1", "bron": "b", "ui": {"uitleg": "regel een\nregel twee"}},
+        ]},
+        {"id": "w", "naam": "W", "soort": "waarde", "van": "o", "definitie": "d", "bron": "b", "ui": {"label": "Waarde"}},
+        {"id": "r1", "naam": "R1", "soort": "regel", "nummer": "R1", "bij": "o", "definitie": "d", "bron": "b", "ui": {"label": "Regel"}},
+    ]}
+    fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path, slecht))))
+    assert "Organisatie: ui is een tabel met" in fouten
+    assert "ui.label eindigt op een dubbele punt" in fouten and "ui.toelichting bevat geen link" in fouten and "ui.terug_label hoort bij een relatie" in fouten
+    assert "ui.uitleg is tekst op één regel" in fouten and "een regel heeft geen ui" in fouten and "een waarde heeft geen ui.label" in fouten
+    gelijk = {"begrippen": [{"id": "o", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "ui": {"label": "Organisatie"}}]}
+    assert "ui.label is gelijk aan de naam" in "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", gelijk))))

@@ -54,7 +54,7 @@ PvE 88 uit [Niet-functionele eisen](niet-functioneel.md), voor elk scherm, formu
 *Eén tekst per gegeven*
 
 - Label, toelichting en aanvullende uitleg staan één keer per attribuut of relatie in de catalogus, zijn overal gelijk en worden beheerd door de functioneel beheerder ([23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). Een andere tekst op één formulier is een vraag aan het informatiemodel.
-- Het label is standaard de naam uit het informatiemodel, door de functioneel beheerder te vervangen. De aanvullende uitleg zegt de definitie in gewone taal ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B011, B013).
+- De beginstand van alle labels, toelichtingen en aanvullende uitleg staat in [UX-teksten](ux-teksten.md), uit het informatiemodel gegenereerd. Het label is de naam uit het informatiemodel, tenzij die voor een gebruiker niet duidelijk is; dan heeft het gegeven een eigen label, ook per richting van een relatie en per soort gebruik. De functioneel beheerder kan elk label vervangen. De aanvullende uitleg zegt de definitie in gewone taal ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B011, B013).
 
 *Per soort tekst*
 
