@@ -20,7 +20,7 @@ Bron: [momentopname](../../bronnen/richtlijnen/nl-design-system-2026-12-10/) · 
 
 ## Kern
 
-NL Design System (NL DS) is het referentiekader van de overheid voor de vormgeving en de interactie van websites en webapplicaties. De richtlijnen voor formulieren maken *gangbare UX-principes* uit PvE 88 concreet en toetsbaar: waar een label, toelichting en foutmelding staan, hoe verplichte velden worden gemarkeerd, hoe een formulier in stappen werkt en waarom invoer niet in een vast patroon wordt gedwongen. Het componentenoverzicht zegt welke bouwstenen er zijn en hoe rijp ze zijn. De catalogus bouwt op NL DS ([UX 88a](../../specificaties/eisen/ux.md#88a-toetsing-en-nl-design-system)).
+NL Design System (NL DS) is het referentiekader van de overheid voor de vormgeving en de interactie van websites en webapplicaties. De richtlijnen voor formulieren maken *gangbare UX-principes* uit PvE 88 concreet en toetsbaar: waar een label, toelichting en foutmelding staan, hoe verplichte velden worden gemarkeerd, hoe een formulier in stappen werkt en waarom invoer niet in een vast patroon wordt gedwongen. Het componentenoverzicht zegt welke bouwstenen er zijn en hoe rijp ze zijn. De catalogus bouwt op NL DS ([UX 88a](../../specificaties/eisen/ux.md#88a-nl-design-system-als-uitgangspunt)).
 
 ## Inhoud
 
