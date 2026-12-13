@@ -9,7 +9,6 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 ### Sectoren en referentiearchitecturen
 
 - [ ] **Andere referentiearchitecturen.** Meerdere sectoren zijn in scope, de GEMMA eerst. Welke referentiearchitecturen volgen, en hoe kiest een aanbieder welke sectoren voor hem relevant zijn? PvE 2.
-- [ ] **Afnemers uit andere sectoren.** Alleen een gemeente of samenwerking kan afnemer zijn. Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? PvE 32.
 
 ### Aanbod en gebruik
 
