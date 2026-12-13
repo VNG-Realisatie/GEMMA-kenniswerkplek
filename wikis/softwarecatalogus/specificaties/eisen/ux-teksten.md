@@ -16,7 +16,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 ## Aanbod
 
-### Softwareproduct
+### Applicatie of systeemsoftware *(model: Softwareproduct)*
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
@@ -30,8 +30,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Licentie: Licentietekst | nee | URL | | |
 | Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
 | Heeft versie | ja | keuze uit Softwareversie (meer dan één) | | |
-| Omvat | nee | keuze uit Softwareproduct (meer dan één) | | |
-| Maakt deel uit van | nee | keuze uit Softwareproduct (meer dan één) | | |
+| Omvat | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
+| Maakt deel uit van | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Heeft dienst | nee | keuze uit Dienst (meer dan één) | | |
 | Draait op | nee | keuze uit Hostingdienst (meer dan één) | | |
 | Draait op: Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
@@ -70,7 +70,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Datum per aanbodstatus: Beschikbaar | nee | datum | | |
 | Datum per aanbodstatus: Einde ondersteuning | nee | datum | | |
 | Datum per aanbodstatus: Teruggetrokken | nee | datum | | |
-| Is versie van | ja | keuze uit Softwareproduct | | |
+| Is versie van | ja | keuze uit Applicatie of systeemsoftware | | |
 | Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
 
 ### Dienst
@@ -82,7 +82,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Omschrijving | ja | tekst | | |
 | Prijsmodel | ja | keuze uit Prijsmodel | | |
 | Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
-| Is aangeboden voor | nee | keuze uit Softwareproduct (meer dan één) | | |
+| Is aangeboden voor | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is aangeboden voor | nee | keuze uit Koppeling (meer dan één) | | |
 | Maakt gebruik van | nee | keuze uit Dienst (meer dan één) | | |
 | Wordt gebruikt door | nee | keuze uit Dienst (meer dan één) | | |
@@ -98,14 +98,14 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
-| Is hosting voor | nee | keuze uit Softwareproduct (meer dan één) | | |
+| Is hosting voor | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is hosting voor | nee | keuze uit Gebruik (meer dan één) | | |
 
 ### Compliancy
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Is van | ja | keuze uit Softwareproduct | | |
+| Is van | ja | keuze uit Applicatie of systeemsoftware | | |
 | Betreft | ja | keuze uit Standaardversie | | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
 
@@ -119,7 +119,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
 | Heeft aansluiting | nee | keuze uit Aansluiting (meer dan één) | | |
 | Heeft dienst | nee | keuze uit Dienst (meer dan één) | | |
-| Loopt via | nee | keuze uit Softwareproduct | | |
+| Intermediair *(model: Loopt via)* | nee | keuze uit Applicatie of systeemsoftware | | |
 | Wisselt uit | nee | keuze uit Bedrijfsobject (meer dan één) | | |
 | Is geregistreerd door | ja | keuze uit Organisatie | | |
 | Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
@@ -155,12 +155,12 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | IBP-risicoanalyse: Maatregel | nee | tekst (meer dan één) | | |
 | Interne notitie | nee | tekst | | |
 | Eigen gebruik | nee | ja/nee | | |
-| Betreft | nee | keuze uit Softwareproduct | | |
+| Betreft | nee | keuze uit Applicatie of systeemsoftware | | |
 | Betreft | nee | keuze uit Dienst | | |
 | Betreft | nee | keuze uit Koppeling | | |
 | Implementeert | nee | keuze uit Standaardversie (meer dan één) | | |
 | Betreft versie | nee | keuze uit Softwareversie (meer dan één) | | |
-| Wordt gebruikt voor | nee | keuze uit Referentieconcept (meer dan één) | | |
+| Wordt gebruikt voor | nee | keuze uit GEMMA-concept (meer dan één) | | |
 | Is voor deelnemer | nee | keuze uit Gemeente (meer dan één) | | |
 | Draait op | nee | keuze uit Hostingdienst | | |
 | Draait op: Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
@@ -187,7 +187,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Korte beschrijving | nee | tekst | | |
 | Lange beschrijving | nee | tekst | | |
 | Logo | nee | document | | |
-| Heeft geregistreerd | nee | keuze uit Softwareproduct (meer dan één) | | |
+| Heeft geregistreerd | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Heeft geregistreerd | nee | keuze uit Dienst (meer dan één) | | |
 | Heeft geregistreerd | nee | keuze uit Koppeling (meer dan één) | | |
 | Heeft geregistreerd | nee | keuze uit Gebruik (meer dan één) | | |
@@ -234,7 +234,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
 | Ondersteunende link: Linknaam | nee | tekst (meer dan één) | | |
 | Ondersteunende link: Link-URL | nee | URL (meer dan één) | | |
-| Is eigenaar van | nee | keuze uit Softwareproduct (meer dan één) | | |
+| Is eigenaar van | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is eigenaar van | nee | keuze uit Dienst (meer dan één) | | |
 | Geeft zekerheid over | nee | keuze uit Koppeling (meer dan één) | | |
 | Geeft zekerheid over: Zekerheidsniveau | ja | keuze uit Zekerheidsniveau | | |
@@ -272,7 +272,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | E-mailadres | ja | e-mailadres | | |
 | Telefoonnummer | nee | telefoonnummer | | |
 | Accountstatus | ja | keuze uit Accountstatus | | |
-| Is contactpersoon voor | nee | keuze uit Softwareproduct (meer dan één) | | |
+| Is contactpersoon voor | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is contactpersoon voor | nee | keuze uit Dienst (meer dan één) | | |
 | Is contactpersoon voor | nee | keuze uit Gebruik (meer dan één) | | |
 | Is contactpersoon voor | nee | keuze uit Organisatie (meer dan één) | | |
@@ -297,7 +297,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Gaat over | nee | keuze uit Dienst | | |
 | Gaat over | nee | keuze uit Gebruik | | |
 | Gaat over | nee | keuze uit Organisatie | | |
-| Gaat over | nee | keuze uit Softwareproduct | | |
+| Gaat over | nee | keuze uit Applicatie of systeemsoftware | | |
 
 ### Overeenkomst
 
@@ -324,11 +324,11 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Referentiearchitectuurnaam | ja | tekst | | |
 | Release: Versie | ja | tekst | | |
 | Release: Datum | ja | datum | | |
-| Bevat | nee | keuze uit Referentieconcept (meer dan één) | | |
+| Bevat | nee | keuze uit GEMMA-concept (meer dan één) | | |
 | Behoort tot | ja | keuze uit Sector | | |
 | Bevat | nee | keuze uit GEMMA-domein (meer dan één) | | |
 
-### Referentieconcept
+### GEMMA-concept *(model: Referentieconcept)*
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
@@ -407,7 +407,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Domeinnaam | ja | tekst | | |
 | Is afkomstig uit | ja | keuze uit Referentiearchitectuur | | |
-| Omvat | nee | keuze uit Referentieconcept (meer dan één) | | |
+| Omvat | nee | keuze uit GEMMA-concept (meer dan één) | | |
 
 ## Waarden
 

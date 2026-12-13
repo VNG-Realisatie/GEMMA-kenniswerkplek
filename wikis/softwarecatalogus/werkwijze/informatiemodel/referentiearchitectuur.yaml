@@ -41,6 +41,8 @@ begrippen:
 - id: referentieconcept
   naam: Referentieconcept
   soort: entiteit
+  ui:
+    label: GEMMA-concept
   archi: id-9ef04e6a8c384c5e944032d4fab51817
   definitie: 'Element uit een referentiearchitectuur dat de catalogus inleest, "ingedeeld in applicatieservices, bedrijfsfuncties, GEMMA-domeinen". Voor een referentieconcept kan een softwareproduct geschikt zijn of een gebruik worden gebruikt (*wordt gebruikt voor*), het kan een standaard zijn, of een voorziening buiten de gemeente; welke relaties het heeft, hangt af van zijn soort. De catalogus is voorbereid op meer soorten dan de referentiecomponent ([Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten)).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), Referentieconcept; [document](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); besluit van de redacteur, 2026-12-10 (verbreed tot alles wat de catalogus inleest)'

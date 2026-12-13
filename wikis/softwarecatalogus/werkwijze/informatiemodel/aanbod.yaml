@@ -2,6 +2,8 @@ begrippen:
 - id: software
   naam: Softwareproduct
   soort: entiteit
+  ui:
+    label: Applicatie of systeemsoftware
   archi: id-2dfaa33875934cfc95d82bcffa193bee
   definitie: Applicatie of systeemsoftware die een aanbieder als eenheid aanbiedt; kan andere softwareproducten omvatten (suite). Wat het PvE een *pakket* noemt; in lopende tekst heet het een applicatie, en een softwareproduct waar applicatie en systeemsoftware naast elkaar staan of het verschil ertoe doet. Is precies één van beide.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Software; besluiten van de redacteur, 2026-12-03 (definitie; Product vervalt) en 2026-12-11 (naam: een ding, zodat het in tekst loopt)'
@@ -629,6 +631,8 @@ begrippen:
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..1
   terugnaam: Is intermediair van
+  ui:
+    label: Intermediair
   archi: id-23f3445a519f48bd9315e59a5de36ada
   definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*; besluit van de redacteur, 2026-12-12 (hoogstens één)'
