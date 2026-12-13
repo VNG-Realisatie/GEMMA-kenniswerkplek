@@ -201,6 +201,7 @@ Geen.
 *API*
 
 - "De GEMMA-architectuur is opvraagbaar met een API" en "De API is testbaar" ([document, rij 74](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-74-ontsluiten-architectuurconcepten-aanvullend)).
+- De API levert de concepten met elke architectuurstatus, met de status erbij; wie de API gebruikt, filtert zelf. Zo blijft de API gelijk aan het ingelezen model, en verwijst geen relatie naar een concept dat ontbreekt (besluit van de redacteur, 2026-12-13).
 - De API leest alleen: "update is geen eis, update van gehele model via de import" ([#70](../../bronduidingen/issues/70.md) r14).
 - De API is openbaar: iedereen leest de modellen, ook zonder account.
 - Testbaar betekent gedocumenteerd: "De AMEFF API kan ik niet testen zolang deze niet gedocumenteerd is." ([#70](../../bronduidingen/issues/70.md) r18); de documentatie legt elke operatie, elke queryparameter en de betekenis van elk ID uit, ook hoe je filtert op een eigenschap ([#70](../../bronduidingen/issues/70.md) r14; [#148](../../bronduidingen/issues/148.md)).
@@ -221,9 +222,7 @@ Geen.
 
 **Open vragen**
 
-- **Concepten zonder architectuurstatus.** In de release van 2026-10-02 hebben alle 83 bedrijfsobjecten, 2 referentiecomponenten, 1 technologiecomponent en 1 buitengemeentelijke voorziening geen GEMMA status ([GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)). Toont de catalogus ze, of vult de GEMMA de status aan ([todo](../../todo.md))?
-- **Technologiecomponenten.** Alle 47 technologiecomponenten met een status zijn *in ontwikkeling*; met het eerste criterium kan systeemsoftware nergens op worden geclassificeerd en is het filter leeg ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)). Geldt een uitzondering tot de GEMMA ze vaststelt ([todo](../../todo.md))?
-- **API.** Levert de API ook concepten *in ontwikkeling*? De API leest de ingelezen modellen; de criteria hierboven gaan over de schermen.
+- **Concepten zonder of met een voorlopige status.** In de release van 2026-10-02 hebben alle bedrijfsobjecten en enkele andere concepten geen GEMMA status, en zijn alle technologiecomponenten *in ontwikkeling*; met het eerste criterium van *Architectuurstatus* toont de catalogus ze niet. De GEMMA moet ze een status geven ([todo](../../todo.md), voor de beheerder van de GEMMA; besluit van de redacteur, 2026-12-13).
 
 ### 75 Uitleg bij GEMMA-concepten
 

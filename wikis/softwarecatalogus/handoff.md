@@ -50,12 +50,12 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 Verwerkt (besluiten van de redacteur, 2026-12-13): Aanbod 2 (zekerheidsniveaus vervallen op de datum van de terugtrekking, het signaal gaat meteen), 3, 5 (lijstinhoud verwijst naar de waardenlijst Licentie), 21; Gebruik 31, 36 (de VNG-raadpleger ziet gedeelde overeenkomsten, ook in Gebruik 32).
 
-Volgende stap: vragen over Toegangsbeveiliging 79, 81 en Referentiearchitectuur 74; daarna API 86, 104–107. Denkniveau middel (Opus 5.5 of Sonnet 5.5).
+Volgende stap: vragen over API 86 en 104–107. Denkniveau middel (Opus 5.5 of Sonnet 5.5).
 
 Blok 3 van het [plan aansluiting van een koppeling](werkwijze/plannen/2026-12-13-aansluiting-van-een-koppeling.md) af (2026-12-13): de redacteur keurde goed dat de standaardvraag verplicht is met *weet ik niet*, en wie een signaal krijgt als een aanbieder een standaardversie laat vallen. Het type (norm, custom, unknown) wordt niet gemigreerd, want het is afgeleid: zonder standaardversie is een gemigreerd gebruik maatwerk.
 
 Werkwijze van de redacteur (2026-12-13): hij leest de pagina's niet zelf; leg de vragen per drie voor in de chat, zo dat ze zonder de pagina te beantwoorden zijn.
 
-Volgende: de overige eisen van blok 3 van het impactplan (Toegangsbeveiliging 79, 81; Referentiearchitectuur 74; API 86, 104–107), per drie vragen in de chat.
+Verwerkt (2026-12-13): Toegangsbeveiliging 79 zonder vraag; 81 laatste aanspreekpunt naar de product owner; Referentiearchitectuur 74: de API levert elke architectuurstatus, en concepten zonder status zijn een todo voor de beheerder van de GEMMA. Volgende: API 86, 104–107, per drie vragen in de chat.
 
 > Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Leg de overige eisen uit blok 3 van het impactplan voor, per drie vragen in de chat die zonder de pagina te beantwoorden zijn. Controles: informatiemodel.py render --controleer, pytest, llmwiki lint, validate --schema page. Commit met prefix update:.
