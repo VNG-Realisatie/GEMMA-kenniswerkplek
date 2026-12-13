@@ -348,7 +348,7 @@ UI_ORGANISATIE = {"begrippen": [
     ]},
     {"id": "sector", "naam": "Sector", "soort": "entiteit", "definitie": "d", "bron": "b"},
     {"id": "behoort", "naam": "Behoort tot", "soort": "relatie", "van": "organisatie", "naar": "sector", "kardinaliteit_van": "0..*", "kardinaliteit_naar": "1", "terugnaam": "Omvat", "definitie": "d", "bron": "b",
-     "ui": {"label": "Sector", "terug_label": "Organisaties", "uitleg": "De sector waarin de organisatie werkt."}},
+     "ui": {"label": "Sector", "terug_label": "Organisaties", "toelichting": "Kies er één.", "uitleg": "De sector waarin de organisatie werkt."}},
     {"id": "soort", "naam": "Soort", "soort": "waardenlijst", "beheer": "vast", "definitie": "d", "bron": "b"},
     {"id": "gemeente", "naam": "Gemeente", "soort": "waarde", "van": "soort", "definitie": "d", "bron": "b", "ui": {"uitleg": "Een gemeente."}},
 ]}
@@ -361,7 +361,7 @@ def test_ux_teksten_tonen_per_object_de_velden_met_label_toelichting_en_uitleg(t
     assert "### Organisatie\n\n| Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |\n|---|---|---|---|---|\n" in uit
     assert "| Naam van de organisatie *(model: Organisatienaam)* | ja | tekst | Zoals de organisatie zich noemt. | |\n" in uit
     assert "| Soort | nee | keuze uit Soort (meer dan één) | | |\n" in uit
-    assert "| Sector *(model: Behoort tot)* | ja | keuze uit Sector | | De sector waarin de organisatie werkt. |\n" in uit
+    assert "| Sector *(model: Behoort tot)* | ja | keuze uit Sector | Kies er één. | De sector waarin de organisatie werkt. |\n" in uit
     assert "### Sector\n" in uit and "| Organisaties *(model: Omvat)* | nee | keuze uit Organisatie (meer dan één) | | De sector waarin de organisatie werkt. |\n" in uit
     assert "## Waarden\n\n### Soort\n\n| Waarde | Aanvullende uitleg |\n|---|---|\n| Gemeente | Een gemeente. |\n" in uit
     assert "Zoals de organisatie zich noemt." not in im.render(model)

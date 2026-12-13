@@ -276,10 +276,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | E-mailadres | ja | e-mailadres | | |
 | Telefoonnummer | nee | telefoonnummer | | |
 | Accountstatus | ja | keuze uit Accountstatus | | |
-| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
-| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Dienst (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
-| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Gebruik (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
-| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Organisatie (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Dienst (meer dan één) | | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Gebruik (meer dan één) | | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Organisatie (meer dan één) | | |
 | Is gekoppeld aan | ja | keuze uit Organisatie (meer dan één) | | |
 | Is gekoppeld aan: Gebruikersrol | ja | keuze uit Gebruikersrol (meer dan één) | | |
 
