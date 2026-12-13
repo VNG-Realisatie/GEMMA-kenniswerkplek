@@ -60,6 +60,8 @@ UX_KOLOMMEN = ("Veld", "Verplicht", "Soort invoer", "Toelichting", "Aanvullende 
 UX_WAARDEKOLOMMEN = ("Waarde", "Aanvullende uitleg")
 # Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX 88b); `terug_label` alleen bij een relatie met uiteinden.
 UI_SLEUTELS = {"label", "terug_label", "uitleg", "toelichting"}
+# `ui.keuzes` van een generalisatie: per naam van een keuze (soort organisatie) de teksten van het keuzeveld, zonder terug_label.
+UI_KEUZE_SLEUTELS = UI_SLEUTELS - {"terug_label"}
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 REGELNUMMER = re.compile(r"R[1-9][0-9]*")
@@ -212,10 +214,20 @@ def controleer_begrippen(model: Model, ids: dict[str, str]) -> list[str]:
 
 def controleer_ui(naam: str, e: dict) -> list[str]:
     """Het veld `ui`: bekende sleutels, niet-lege tekst op één regel, een label dat afwijkt van de naam en geen dubbele punt eindigt, een toelichting zonder link."""
-    ui = e["ui"]
-    if not isinstance(ui, dict) or not ui or set(ui) - UI_SLEUTELS:
-        return [f"{naam}: ui is een tabel met {', '.join(sorted(UI_SLEUTELS))}"]
+    ui = dict(e["ui"]) if isinstance(e["ui"], dict) else e["ui"]
+    keuzes = ui.pop("keuzes", None) if isinstance(ui, dict) else None
+    if not isinstance(ui, dict) or not (ui or keuzes) or set(ui) - UI_SLEUTELS:
+        return [f"{naam}: ui is een tabel met {', '.join(sorted(UI_SLEUTELS | {'keuzes'}))}"]
     fouten = []
+    if keuzes is not None:
+        if not isinstance(keuzes, dict) or not keuzes:
+            fouten.append(f"{naam}: ui.keuzes is een tabel per keuze")
+        else:
+            for keuze, teksten in keuzes.items():
+                if not isinstance(teksten, dict) or not teksten or set(teksten) - UI_KEUZE_SLEUTELS:
+                    fouten.append(f"{naam}: ui.keuzes.{keuze} is een tabel met {', '.join(sorted(UI_KEUZE_SLEUTELS))}")
+                else:
+                    fouten += controleer_ui(f"{naam}, keuze {keuze}", {"ui": teksten, "naam": keuze})
     if e.get("soort") == "regel":
         fouten.append(f"{naam}: een regel heeft geen ui")
     if e.get("soort") == "waarde" and "label" in ui:
@@ -232,6 +244,17 @@ def controleer_ui(naam: str, e: dict) -> list[str]:
     fouten += [f"{naam}: ui.{s} eindigt op een dubbele punt" for s in ("label", "terug_label") if str(ui.get(s, "")).rstrip().endswith(":")]
     if "](" in str(ui.get("toelichting", "")) or "http" in str(ui.get("toelichting", "")):
         fouten.append(f"{naam}: ui.toelichting bevat geen link (UX 88b)")
+    return fouten
+
+
+def controleer_keuzes(model: Model) -> list[str]:
+    """Een keuze in ui.keuzes bestaat: een specialisatie van dit object heeft haar als keuze."""
+    fouten = []
+    keuzes = {(b["van"], b["keuze"]) for b in model.begrippen() if b["soort"] == "specialisatie" and b.get("van") and b.get("keuze")}
+    for b in model.begrippen():
+        k = b.get("ui", {}).get("keuzes") if isinstance(b.get("ui"), dict) else None
+        if isinstance(k, dict):
+            fouten += [f"{b['naam']}: ui.keuzes noemt {keuze!r}, geen keuze van zijn specialisaties" for keuze in k if (b["id"], keuze) not in keuzes]
     return fouten
 
 
@@ -254,6 +277,7 @@ def controleer_model(model: Model) -> list[str]:
         elif "beheer" in b and b["beheer"] not in BEHEER:
             fouten.append(f"{naam}: onbekend beheer {b['beheer']!r}")
     fouten += controleer_begrippen(model, ids)
+    fouten += controleer_keuzes(model)
     fouten += [f"sectie {kop['kop']}: pagina is {OP_AANVULLINGEN!r} of ontbreekt, niet {kop['pagina']!r}" for kop, _ in model.secties if "pagina" in kop and not model.op_aanvullingen(kop)]
     fouten += controleer_praatplaat(model, ids)
     fouten += [f"sectie {kop['kop']}: onbekend functiegebied {kop['functiegebied']!r}; kies uit KLEUREN in bpmn_svg.py" for kop, _ in model.secties if "functiegebied" in kop and kop["functiegebied"] not in KLEUREN]
@@ -527,7 +551,16 @@ def uxrij(model: Model, e: dict, naam: str, label: str | None, kardinaliteit, do
 def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
     """De velden van een object in de volgorde van de YAML: zijn attributen, de relaties vanaf het object en, met de terugnaam, de relaties ernaartoe."""
     namen = model.per_id()
-    rijen = [uxrij(model, a, attribuutnaam(a), a.get("ui", {}).get("label"), a["kardinaliteit"]) for a in b.get("attributen", [])]
+    rijen = []
+    specialisaties: dict[str, list[dict]] = {}
+    for s in model.begrippen():
+        if s["soort"] == "specialisatie" and s.get("van") == b["id"] and s.get("keuze"):
+            specialisaties.setdefault(s["keuze"], []).append(s)
+    for keuze, soorten in specialisaties.items():
+        teksten = b.get("ui", {}).get("keuzes", {}).get(keuze, {})
+        meer = soorten[0].get("indeling") == "overlappend"
+        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:]), "ja" if soorten[0].get("volledig") else "nee", f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), teksten.get("toelichting", ""), teksten.get("uitleg", "")))
+    rijen += [uxrij(model, a, attribuutnaam(a), a.get("ui", {}).get("label"), a["kardinaliteit"]) for a in b.get("attributen", [])]
     for r in model.begrippen():
         if r["soort"] != "relatie" or "van" not in r:
             continue

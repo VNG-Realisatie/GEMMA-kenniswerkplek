@@ -382,3 +382,20 @@ def test_ui_fouten(tmp_path):
     assert "ui.uitleg is tekst op één regel" in fouten and "een regel heeft geen ui" in fouten and "een waarde heeft geen ui.label" in fouten
     gelijk = {"begrippen": [{"id": "o", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "ui": {"label": "Organisatie"}}]}
     assert "ui.label is gelijk aan de naam" in "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", gelijk))))
+
+
+def test_een_keuze_tussen_specialisaties_is_een_veld_met_eigen_teksten(tmp_path):
+    org = {"begrippen": [
+        {"id": "o", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "ui": {"keuzes": {"soort organisatie": {"label": "Wat voor organisatie is het", "toelichting": "Kies er één."}}}},
+        {"id": "g", "naam": "Gemeente", "soort": "specialisatie", "van": "o", "keuze": "soort organisatie", "indeling": "disjunct", "volledig": True, "definitie": "d", "bron": "b"},
+        {"id": "l", "naam": "Leverancier", "soort": "specialisatie", "van": "o", "keuze": "soort organisatie", "indeling": "disjunct", "volledig": True, "definitie": "d", "bron": "b", "ui": {"uitleg": "Een bedrijf."}},
+        {"id": "a", "naam": "Aanbieder", "soort": "specialisatie", "van": "o", "keuze": "deelname", "indeling": "overlappend", "definitie": "d", "bron": "b"},
+    ]}
+    model = im.laad(wiki(tmp_path, org))
+    assert im.controleer_model(model) == []
+    uit = im.render_ux(model)
+    assert "| Wat voor organisatie is het *(model: Soort organisatie)* | ja | keuze uit Gemeente, Leverancier | Kies er één. | |\n| Deelname | nee | keuze uit Aanbieder (meer dan één) | | |\n" in uit
+    assert "### Leverancier\n\nEen bedrijf.\n" not in uit  # een specialisatie zonder velden krijgt geen eigen blok
+    org["begrippen"][0]["ui"] = {"keuzes": {"bestaat niet": {"label": "X"}, "deelname": {"terug_label": "Y"}}}
+    fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", org))))
+    assert "noemt 'bestaat niet'" in fouten and "ui.keuzes.deelname is een tabel met" in fouten

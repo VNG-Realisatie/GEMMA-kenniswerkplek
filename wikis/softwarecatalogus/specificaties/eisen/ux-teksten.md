@@ -20,6 +20,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
+| Soort softwareproduct | ja | keuze uit Applicatie, Systeemsoftware | | |
 | Productnaam | ja | tekst | | |
 | Omschrijving | ja | tekst | | |
 | URL productpagina | nee | URL | | |
@@ -77,6 +78,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
+| Soort dienst | nee | keuze uit Hostingdienst, Adviesdienst | | |
 | Dienstnaam | ja | tekst | | |
 | Diensttype | nee | keuze uit Diensttype | | |
 | Omschrijving | ja | tekst | | |
@@ -179,6 +181,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
+| Soort organisatie | ja | keuze uit Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie | | |
+| Deelname | nee | keuze uit Aanbieder, Afnemer (meer dan één) | | |
 | Organisatienaam | ja | tekst | | |
 | Registratiestatus | ja | keuze uit Registratiestatus | | |
 | Contactgegevens: Website | ja | URL | | |
@@ -332,6 +336,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
+| Soort referentieconcept | nee | keuze uit Referentiecomponent, Technologiecomponent, Bedrijfsobject, Standaard, Standaardversie, Buitengemeentelijke voorziening | | |
 | Conceptnaam | ja | tekst | | |
 | Definitie | nee | tekst | | |
 | Toelichting | nee | tekst | | |
