@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -38,6 +39,7 @@ AANVULLINGEN = f"{PAGINA_DIR}/eisen-aan-het-logisch-model.md"
 PLATEN_DIR = f"{PAGINA_DIR}/platen"
 OVERZICHT = "overzicht"
 PRAATPLAAT = "praatplaat"
+REGELBREEDTE = 40  # tekens per regel in het notitievak van een regel op een plaat
 # Een sectie met `pagina: aanvullingen` in pagina.yaml bevat gegevens zonder tegenhanger in het GIV-Gemeenten; zij staat op de pagina Eisen aan het logisch model.
 OP_AANVULLINGEN = "aanvullingen"
 SOORTEN = {"entiteit", "specialisatie", "relatie", "gegeven", "waardenlijst", "waarde", "regel"}
@@ -595,9 +597,14 @@ def plaat_dot(model: Model, bestand: str | None) -> str | None:
             regels.append(f'  "{r["van"]}" -> "{r["naar"]}" [label="{naam}", taillabel="{r["kardinaliteit_van"]}", headlabel="{r["kardinaliteit_naar"]}", arrowhead=vee];')
     if not overzicht:
         for r in sorted((b for b in begrippen if b["soort"] == "regel"), key=regelvolgorde):
-            regels.append(f'  "{r["id"]}" [shape=note, style="", label="{r["nummer"]}: {r["naam"]}"];')
+            regels.append(f'  "{r["id"]}" [shape=note, style="", label="{regeltekst(r)}"];')
             regels.append(f'  "{r["id"]}" -> "{r["bij"]}" [style=dashed, arrowhead=none];')
     return "\n".join(regels + ["}"]) + "\n"
+
+
+def regeltekst(r: dict) -> str:
+    """Nummer en naam van een regel, links uitgelijnd en gewrapt, zodat een lange regel de plaat niet breed maakt."""
+    return "".join(f"{regel}\\l" for regel in textwrap.wrap(f"{r['nummer']}: {r['naam']}", REGELBREEDTE))
 
 
 def dot_naar_svg(dot: str) -> str:

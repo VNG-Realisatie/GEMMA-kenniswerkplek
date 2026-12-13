@@ -167,7 +167,7 @@ def test_plaat_toont_vakken_generalisaties_relaties_en_regels(tmp_path):
     model = im.Model(PAGINA, [({"kop": "Basis", "bestand": "basis"}, {"begrippen": [org]}), ({"kop": "Organisatie", "bestand": "organisatie"}, {"begrippen": rest})])
     buiten = im.plaat_dot(model, "organisatie")  # een uiteinde uit een ander domein staat erbij, zonder attributen
     assert "Organisatienaam" not in buiten and '"organisatie" [label=' in buiten
-    assert '"r1" [shape=note, style="", label="R1: Afnemer is gemeente of samenwerking"];' in dot and '"r1" -> "organisatie" [style=dashed' in dot
+    assert '"r1" [shape=note, style="", label="R1: Afnemer is gemeente of samenwerking\\l"];' in dot and '"r1" -> "organisatie" [style=dashed' in dot
 
 
 def test_overzichtsplaat_heeft_geen_attributen_en_een_domein_zonder_structuur_geen_plaat(tmp_path):
