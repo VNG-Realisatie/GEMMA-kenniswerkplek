@@ -10,9 +10,7 @@ bijgewerkt: 2026-12-13
 
 De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88b](ux.md#88b-teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).
 
-Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. *Verplicht* en *soort invoer* volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model.
-
-*Werk in uitvoering:* de teksten worden per onderwerp geschreven ([plan](../../werkwijze/plannen/2026-12-13-ux-teksten-uit-het-informatiemodel.md)); een lege cel is nog niet geschreven of niet nodig.
+Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. *Verplicht* en *soort invoer* volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).
 
 ## Aanbod
 
@@ -39,11 +37,11 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Draait op: Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Ondersteunde standaarden *(model: Heeft)* | nee | keuze uit Ondersteunde standaard (meer dan één) | | |
 | Intermediair voor *(model: Is intermediair van)* | nee | keuze uit Koppeling (meer dan één) | | |
-| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruiker (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
 | Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Aanbieder *(model: Is van)* | ja | keuze uit Aanbieder | | |
-| Heeft document | nee | keuze uit Document (meer dan één) | | |
+| Documenten *(model: Heeft document)* | nee | keuze uit Document (meer dan één) | | |
 
 ### Applicatie
 
@@ -88,11 +86,11 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Aangeboden voor *(model: Is aangeboden voor)* | nee | keuze uit Koppeling (meer dan één) | De software of koppelingen waarvoor je de dienst levert. | |
 | Onderliggende diensten *(model: Maakt gebruik van)* | nee | keuze uit Dienst (meer dan één) | | Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
 | Gebruikt door diensten *(model: Wordt gebruikt door)* | nee | keuze uit Dienst (meer dan één) | | Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
-| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruiker (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
 | Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Aanbieder *(model: Is van)* | ja | keuze uit Aanbieder | | |
-| Heeft document | nee | keuze uit Document (meer dan één) | | |
+| Documenten *(model: Heeft document)* | nee | keuze uit Document (meer dan één) | | |
 
 ### Hostingdienst
 
@@ -109,7 +107,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Software *(model: Is van)* | ja | keuze uit Applicatie of systeemsoftware | | |
 | Standaardversie *(model: Betreft)* | ja | keuze uit Standaardversie | Kies de standaard en versie die de software ondersteunt. | |
-| Heeft document | nee | keuze uit Document (meer dan één) | | |
+| Documenten *(model: Heeft document)* | nee | keuze uit Document (meer dan één) | | |
 
 ### Koppeling
 
@@ -169,11 +167,11 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Draait op: Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Afgenomen voor *(model: Is afgenomen voor)* | nee | keuze uit Gebruik (meer dan één) | De applicatie of koppeling waarvoor je organisatie de dienst afneemt. | |
 | Afgenomen diensten *(model: Heeft afgenomen dienst)* | nee | keuze uit Gebruik (meer dan één) | | |
-| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruiker (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
 | Afnemer *(model: Is van)* | ja | keuze uit Afnemer | | |
-| Heeft document | nee | keuze uit Document (meer dan één) | | |
-| Heeft overeenkomst | nee | keuze uit Overeenkomst (meer dan één) | | |
+| Documenten *(model: Heeft document)* | nee | keuze uit Document (meer dan één) | | |
+| Overeenkomsten *(model: Heeft overeenkomst)* | nee | keuze uit Overeenkomst (meer dan één) | | |
 
 ## Organisatie
 
@@ -196,9 +194,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Registraties *(model: Heeft geregistreerd)* | nee | keuze uit Koppeling (meer dan één) | | |
 | Registraties *(model: Heeft geregistreerd)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Registraties *(model: Heeft geregistreerd)* | nee | keuze uit Aanbieder (meer dan één) | | |
-| Contactpersonen *(model: Heeft contactpersoon)* | ja | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
-| Heeft account | nee | keuze uit Gebruikersaccount (meer dan één) | | |
-| Heeft document | nee | keuze uit Document (meer dan één) | | |
+| Contactpersonen *(model: Heeft contactpersoon)* | ja | keuze uit Gebruiker (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Gebruikers *(model: Heeft account)* | nee | keuze uit Gebruiker (meer dan één) | | De organisaties waarvoor deze gebruiker toegang heeft. |
+| Documenten *(model: Heeft document)* | nee | keuze uit Document (meer dan één) | | |
 
 ### Gemeente
 
@@ -245,7 +243,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Zekerheid over koppelingen: Toelichting op de zekerheid *(model: Geeft zekerheid over: Toelichting)* | nee | tekst | | |
 | Biedt aan voor | nog niet beslist | keuze uit Sector (meer dan één) | | |
 | Geregistreerd door *(model: Is geregistreerd door)* | nee | keuze uit Organisatie | | |
-| Sluit | nee | keuze uit Overeenkomst (meer dan één) | | |
+| Overeenkomsten *(model: Sluit)* | nee | keuze uit Overeenkomst (meer dan één) | | |
 
 ### Afnemer
 
@@ -253,7 +251,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Gebruik *(model: Registreert)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Behoort tot | ja | keuze uit Sector | | |
-| Sluit | nee | keuze uit Overeenkomst (meer dan één) | | |
+| Overeenkomsten *(model: Sluit)* | nee | keuze uit Overeenkomst (meer dan één) | | |
 
 ### Sector
 
@@ -266,22 +264,22 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 ## Toegangsbeveiliging
 
-### Gebruikersaccount
+### Gebruiker *(model: Gebruikersaccount)*
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Naam: Voornaam | nee | tekst | | |
 | Naam: Tussenvoegsel | nee | tekst | | |
 | Naam: Achternaam | nee | tekst | | |
-| E-mailadres | ja | e-mailadres | | |
+| E-mailadres | ja | e-mailadres | Je persoonlijke werkadres waarmee je inlogt. | |
 | Telefoonnummer | nee | telefoonnummer | | |
-| Accountstatus | ja | keuze uit Accountstatus | | |
+| Status van het account *(model: Accountstatus)* | ja | keuze uit Accountstatus | | Uitgenodigd: het account is aangemaakt, maar nog niet geactiveerd. Actief: je kunt inloggen en de catalogus gebruiken. Geblokkeerd: VNG heeft het account geblokkeerd. |
 | Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Dienst (meer dan één) | | |
 | Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Organisatie (meer dan één) | | |
-| Is gekoppeld aan | ja | keuze uit Organisatie (meer dan één) | | |
-| Is gekoppeld aan: Gebruikersrol | ja | keuze uit Gebruikersrol (meer dan één) | | |
+| Organisaties *(model: Is gekoppeld aan)* | ja | keuze uit Organisatie (meer dan één) | | De organisaties waarvoor deze gebruiker toegang heeft. |
+| Organisaties: Rollen *(model: Is gekoppeld aan: Gebruikersrol)* | ja | keuze uit Gebruikersrol (meer dan één) | Kies één of meer rollen bij deze organisatie. | |
 
 ## Documentatie
 
@@ -289,14 +287,14 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Documenttype | ja | keuze uit Documenttype | | |
-| Documentnaam | ja | tekst | | |
-| Toelichting | nee | tekst | | |
-| Documentdatum | nee | datum | | |
+| Soort document *(model: Documenttype)* | ja | keuze uit Documenttype | | |
+| Documentnaam | ja | tekst | Bijvoorbeeld DPIA zaaksysteem 2025. | |
+| Toelichting | nee | tekst | Beschrijf waar het document over gaat als dat niet uit de naam blijkt. | |
+| Datum van het document *(model: Documentdatum)* | nee | datum | | |
 | Auteur | nee | tekst | | |
-| Link | nee | URL | | |
+| Link | nee | URL | Geef een link of voeg een bestand toe. | |
 | Bestand | nee | document | | |
-| Gedeeld | nee | ja/nee | | |
+| Delen met andere afnemers? *(model: Gedeeld)* | nee | ja/nee | | |
 | Gaat over | nee | keuze uit Ondersteunde standaard | | |
 | Gaat over | nee | keuze uit Dienst | | |
 | Gaat over | nee | keuze uit Gebruik | | |
@@ -307,17 +305,17 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Overeenkomsttype | ja | keuze uit Overeenkomsttype | | |
+| Soort overeenkomst *(model: Overeenkomsttype)* | ja | keuze uit Overeenkomsttype | | |
 | Looptijd: Ingangsdatum | ja | datum | | |
 | Looptijd: Afloopdatum | nee | datum | | |
 | Prijs: Eenmalige kosten | nee | bedrag | | |
 | Prijs: Jaarlijkse kosten | nee | bedrag | | |
-| Verlengingsopties | nee | tekst | | |
-| Overeenkomstnaam | ja | tekst | | |
-| Gedeeld | ja | ja/nee | | |
-| Betreft | ja | keuze uit Gebruik (meer dan één) | | |
-| Is gesloten door | ja | keuze uit Aanbieder | | |
-| Is gesloten door | ja | keuze uit Afnemer | | |
+| Verlengingsopties | nee | tekst | Bijvoorbeeld: twee keer stilzwijgend met een jaar verlengen. | |
+| Overeenkomstnaam | ja | tekst | Een herkenbare naam voor de overeenkomst, ook als deze voor meerdere applicaties geldt. | |
+| Delen met andere afnemers? *(model: Gedeeld)* | ja | ja/nee | | |
+| Gebruik *(model: Betreft)* | ja | keuze uit Gebruik (meer dan één) | Kies het gebruik waarvoor de overeenkomst geldt. | |
+| Aanbieder *(model: Is gesloten door)* | ja | keuze uit Aanbieder | | |
+| Afnemer *(model: Is gesloten door)* | ja | keuze uit Afnemer | | |
 
 ## Referentiearchitectuur
 
@@ -336,32 +334,32 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Soort referentieconcept | nee | keuze uit Referentiecomponent, Technologiecomponent, Bedrijfsobject, Standaard, Standaardversie, Buitengemeentelijke voorziening | | |
+| Soort referentieconcept | nee | keuze uit Referentiecomponent, Technologiecomponent, Bedrijfsobject, Standaard, Standaardversie, Buitengemeentelijke voorziening | | *Buitengemeentelijke voorziening:* Een voorziening buiten de gemeente, zoals de BRP of de BAG. |
 | Conceptnaam | ja | tekst | | |
 | Definitie | nee | tekst | | |
 | Toelichting | nee | tekst | | |
-| Architectuurstatus | nee | keuze uit Architectuurstatus | | |
-| Externe URL | ja | URL | | |
+| Status in de GEMMA *(model: Architectuurstatus)* | nee | keuze uit Architectuurstatus | | In ontwikkeling: nog geen vastgesteld onderdeel van de GEMMA. In gebruik: vastgesteld en actueel onderdeel van de GEMMA. Einde ondersteuning: wordt niet meer aanbevolen. |
+| Pagina op GEMMA Online *(model: Externe URL)* | ja | URL | | |
 | Applicatieservice | nee | keuze uit Applicatieservice (meer dan één) | | |
 | Bedrijfsfunctie | nee | keuze uit Bedrijfsfunctie (meer dan één) | | |
 | Doelgroep | nee | keuze uit Doelgroep (meer dan één) | | |
 | Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Is afkomstig uit | ja | keuze uit Referentiearchitectuur | | |
-| Is ingedeeld in | nee | keuze uit GEMMA-domein (meer dan één) | | |
+| GEMMA-domeinen *(model: Is ingedeeld in)* | nee | keuze uit GEMMA-domein (meer dan één) | | |
 
 ### Referentiecomponent
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| BIV-referentie: Beschikbaarheid | nee | keuze uit BIV-niveau | | |
+| BIV-referentie: Beschikbaarheid | nee | keuze uit BIV-niveau | | De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. |
 | BIV-referentie: Reden: Beschikbaarheid | nee | tekst | | |
-| BIV-referentie: Integriteit | nee | keuze uit BIV-niveau | | |
+| BIV-referentie: Integriteit | nee | keuze uit BIV-niveau | | De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. |
 | BIV-referentie: Reden: Integriteit | nee | tekst | | |
-| BIV-referentie: Vertrouwelijkheid | nee | keuze uit BIV-niveau | | |
+| BIV-referentie: Vertrouwelijkheid | nee | keuze uit BIV-niveau | | De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. |
 | BIV-referentie: Reden: Vertrouwelijkheid | nee | tekst | | |
 | Geschikte applicaties *(model: Heeft geschikte applicatie)* | nee | keuze uit Applicatie (meer dan één) | | Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem. |
-| Vraagt | nee | keuze uit Standaard (meer dan één) | | |
-| Vraagt: Verbindingsrol | ja | keuze uit Verbindingsrol | | |
+| Gevraagde standaarden *(model: Vraagt)* | nee | keuze uit Standaard (meer dan één) | | |
+| Gevraagde standaarden: Verplicht of aanbevolen *(model: Vraagt: Verbindingsrol)* | ja | keuze uit Verbindingsrol | | |
 
 ### Technologiecomponent
 
@@ -381,30 +379,30 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Beheerder | nee | tekst | | |
-| URL | nee | URL | | |
-| Compliancy: Toetsing | nee | tekst | | |
-| Compliancy: Toetsing-URL | nee | URL | | |
-| Wordt gerealiseerd door | nee | keuze uit Buitengemeentelijke voorziening (meer dan één) | | |
-| Wordt gevraagd door | nee | keuze uit Referentiecomponent (meer dan één) | | |
-| Heeft versie | ja | keuze uit Standaardversie (meer dan één) | | |
+| Website van de standaard *(model: URL)* | nee | URL | | |
+| Hoe naleving wordt getoetst *(model: Compliancy: Toetsing)* | nee | tekst | | |
+| Link naar de toetsvoorziening *(model: Compliancy: Toetsing-URL)* | nee | URL | | |
+| Buitengemeentelijke voorzieningen *(model: Wordt gerealiseerd door)* | nee | keuze uit Buitengemeentelijke voorziening (meer dan één) | | |
+| Gevraagd door referentiecomponenten *(model: Wordt gevraagd door)* | nee | keuze uit Referentiecomponent (meer dan één) | | |
+| Versies *(model: Heeft versie)* | ja | keuze uit Standaardversie (meer dan één) | | |
 
 ### Standaardversie
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Versieaanduiding | ja | tekst | | |
-| Beheerstatus | ja | keuze uit Beheerstatus | | |
+| Versie *(model: Versieaanduiding)* | ja | tekst | | |
+| Status van de standaardversie *(model: Beheerstatus)* | ja | keuze uit Beheerstatus | | In ontwikkeling: nog niet vastgesteld. In gebruik: geldende versie. Einde ondersteuning: de versie geldt nog, maar wordt niet meer onderhouden. Teruggetrokken: de versie geldt niet meer. |
 | Heeft compliancy | nee | keuze uit Ondersteunde standaard (meer dan één) | | |
 | Ondersteund in aansluitingen *(model: Wordt ondersteund door)* | nee | keuze uit Aansluiting (meer dan één) | | |
 | Gebruikt in koppelingen *(model: Wordt geïmplementeerd door)* | nee | keuze uit Gebruik (meer dan één) | | |
-| Is versie van | ja | keuze uit Standaard | | |
+| Versie van *(model: Is versie van)* | ja | keuze uit Standaard | | |
 
 ### Buitengemeentelijke voorziening
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Koppelingen met applicaties *(model: Heeft externe koppeling met)* | nee | keuze uit Applicatie (meer dan één) | | |
-| Realiseert | nee | keuze uit Standaard (meer dan één) | | |
+| Standaarden *(model: Realiseert)* | nee | keuze uit Standaard (meer dan één) | | |
 
 ### GEMMA-domein
 
@@ -412,7 +410,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Domeinnaam | ja | tekst | | |
 | Is afkomstig uit | ja | keuze uit Referentiearchitectuur | | |
-| Omvat | nee | keuze uit GEMMA-concept (meer dan één) | | |
+| GEMMA-concepten *(model: Omvat)* | nee | keuze uit GEMMA-concept (meer dan één) | | |
 
 ## Waarden
 
@@ -420,17 +418,17 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Waarde | Aanvullende uitleg |
 |---|---|
-| Testrapport | |
+| Testrapport | Een rapport dat aantoont dat de software een standaardversie ondersteunt. |
 
 ### Gebruikersrol
 
 | Waarde | Aanvullende uitleg |
 |---|---|
-| Aanbod-beheerder | |
-| Gebruik-beheerder | |
-| Gebruik-raadpleger | |
-| Functioneel beheerder | |
-| VNG-raadpleger | |
+| Aanbod-beheerder | Beheert aanbod en organisatiegegevens. |
+| Gebruik-beheerder | Registreert en beheert gebruik. |
+| Gebruik-raadpleger | Bekijkt geregistreerd gebruik. |
+| Functioneel beheerder | Beheert de catalogus namens VNG. |
+| VNG-raadpleger | Bekijkt organisatiegegevens namens VNG. |
 
 ### Registratiestatus
 

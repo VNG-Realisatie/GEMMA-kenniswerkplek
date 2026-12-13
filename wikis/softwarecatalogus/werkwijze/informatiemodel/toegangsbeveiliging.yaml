@@ -3,6 +3,8 @@ tekst:
 begrippen:
 - id: account
   naam: Gebruikersaccount
+  ui:
+    label: Gebruiker
   soort: entiteit
   archi: id-69bbb559622b4095a33936cc66b047f6
   definitie: 'Een persoon die de catalogus gebruikt, met zijn digitale identiteit en contactgegevens; treedt via een of meer accountkoppelingen op namens organisaties ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). Namens een organisatie kan hij contactpersoon zijn voor de organisatie, een softwareproduct, een dienst of een gebruik; of hij bij die organisatie in dienst is, legt de catalogus niet vast (besluit van de redacteur, 2026-12-12).'
@@ -42,6 +44,8 @@ begrippen:
       element: achternaam
   - id: e-mailadres
     naam: E-mailadres
+    ui:
+      toelichting: Je persoonlijke werkadres waarmee je inlogt.
     definitie: Persoonlijk e-mailadres; is de gebruikersnaam.
     type: e-mailadres
     kardinaliteit: '1'
@@ -58,6 +62,9 @@ begrippen:
       ontbreekt: true
   - id: accountstatus
     naam: Accountstatus
+    ui:
+      label: Status van het account
+      uitleg: 'Uitgenodigd: het account is aangemaakt, maar nog niet geactiveerd. Actief: je kunt inloggen en de catalogus gebruiken. Geblokkeerd: VNG heeft het account geblokkeerd.'
     definitie: Status van het account.
     type: waardenlijst
     waardenlijst: accountstatus
@@ -67,6 +74,10 @@ begrippen:
       ontbreekt: true
 - id: is-gekoppeld-aan
   naam: Is gekoppeld aan
+  ui:
+    label: Organisaties
+    terug_label: Gebruikers
+    uitleg: De organisaties waarvoor deze gebruiker toegang heeft.
   soort: relatie
   van: account
   naar: organisatie
@@ -83,6 +94,9 @@ begrippen:
   attributen:
   - id: gebruikersrollen
     naam: Gebruikersrol
+    ui:
+      label: Rollen
+      toelichting: Kies één of meer rollen bij deze organisatie.
     definitie: De rollen die voor de organisatie zijn toegekend.
     type: waardenlijst
     waardenlijst: gebruikersrol
@@ -124,6 +138,8 @@ begrippen:
     afwijking: 'vijf gebruikersrollen in plaats van administrator, beheerder en raadpleger (besluiten van de redacteur, 2026-12-02)'
 - id: aanbod-beheerder
   naam: Aanbod-beheerder
+  ui:
+    uitleg: Beheert aanbod en organisatiegegevens.
   soort: waarde
   van: gebruikersrol
   definitie: 'Rol van een gebruiker die het aanbod en de gegevens van een aanbieder beheert (afgeleid: PvE 63, 70 en 71 laten deze rol organisatiegegevens, contactpersonen en aanvullende informatie beheren). Organisatiegebonden.'
@@ -131,6 +147,8 @@ begrippen:
   andere_termen: 'Archi-model: Aanbodbeheerder. Niet: aanbieder (de organisatie)'
 - id: gebruik-beheerder
   naam: Gebruik-beheerder
+  ui:
+    uitleg: Registreert en beheert gebruik.
   soort: waarde
   van: gebruikersrol
   definitie: 'Rol van een gebruiker die het gebruik van een afnemer beheert (afgeleid: PvE 67 laat deze rol applicaties registreren voor zijn gemeente). Organisatiegebonden.'
@@ -138,12 +156,16 @@ begrippen:
   andere_termen: 'Archi-model: Gebruikbeheerder'
 - id: gebruik-raadpleger
   naam: Gebruik-raadpleger
+  ui:
+    uitleg: Bekijkt geregistreerd gebruik.
   soort: waarde
   van: gebruikersrol
   definitie: 'Rol van een gebruiker van een gemeente of samenwerking die het gebruik raadpleegt. Organisatiegebonden.'
   bron: 'PvE 69 (geciteerd in [#74](../../bronduidingen/issues/74.md))'
 - id: functioneel-beheerder
   naam: Functioneel beheerder
+  ui:
+    uitleg: Beheert de catalogus namens VNG.
   soort: waarde
   van: gebruikersrol
   definitie: 'Rol die de catalogus beheert: organisaties beoordelen, opvoeren en samenvoegen, en content en configuratie beheren. Voorzieningsbreed: toegekend in een accountkoppeling met VNG, de koepelorganisatie waarvan VNG Realisatie het functioneel beheer voert.'
@@ -151,6 +173,8 @@ begrippen:
   andere_termen: 'Document: functioneel beheer. [#447](../../bronduidingen/issues/447.md): VNG'
 - id: vng-raadpleger
   naam: VNG-raadpleger
+  ui:
+    uitleg: Bekijkt organisatiegegevens namens VNG.
   soort: waarde
   van: gebruikersrol
   definitie: 'Voorzieningsbrede rol bij VNG die raadpleegt volgens de autorisatiematrix; toegekend in een accountkoppeling met VNG.'

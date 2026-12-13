@@ -29,6 +29,13 @@ De definities zijn als aanvullende uitleg voor gebruikers vrijwel nergens bruikb
 - **Licentie**: Vorm, Naam en Verwijzing heten Licentievorm, Licentienaam en Licentietekst.
 - **Hostingoptie** blijft voorlopig: de naam is voor een gebruiker duidelijker dan *Cloud dienstverleningsmodel* en staat in veel eisen; het label bij het softwareproduct en het gebruik komt in blok 3.
 
+## Besluiten bij de uitwerking (2026-12-13)
+
+- Een generalisatie die een gebruiker niet op zichzelf tegenkomt, krijgt een label met de soorten (Softwareproduct: Applicatie of systeemsoftware; Referentieconcept: GEMMA-concept); Organisatie en Dienst houden hun naam.
+- Een keuze tussen specialisaties (soort organisatie, deelname) is een veld, met teksten in `ui.keuzes`; de uitleg van een optie staat bij het keuzeveld. Een toelichting staat alleen in de richting waarin de gebruiker invult.
+- Soort dienst en Diensttype zijn op het formulier één keuzelijst; de titel van een gebruik volgt wat het betreft (UX 88c, Uitzonderingen).
+- Open bij de product owner: bestandssoorten en grootte van een logo, btw bij de kosten van een overeenkomst, wie een gedeeld document of gedeelde overeenkomst ziet ([todo](../../todo.md)).
+
 ## Voorstel
 
 - Bron: een optioneel blok `ui` per element in `werkwijze/informatiemodel/*.yaml`, met `label` (alleen waar het afwijkt van de naam), bij een relatie `terug_label`, bij Gebruik een label per soort, `uitleg` (de definitie in gewone taal, waar de definitie modelinhoud bevat) en `toelichting` (een invulinstructie, alleen waar nodig).
@@ -40,8 +47,8 @@ De definities zijn als aanvullende uitleg voor gebruikers vrijwel nergens bruikb
 | Blok | Wat | Denkniveau | Model |
 |---|---|---|---|
 | 1 (af, 2026-12-13) | Model verbeteren: namen en waarden volgens de besluiten, met de eisen, de data-migratie en Begrippen die ernaar verwijzen; verzoek aan het GEMMA-beheer in `todo.md`. `informatiemodel.py render`, `render --controleer`, pytest. | Hoog | Opus 5.5 |
-| 2 | Blok `ui` in `informatiemodel.py` (controle, render van `ux-teksten.md`), test; verwijzing in UX 88b en eis 23. | Middel | Sonnet 5.5 |
-| 3 | Teksten schrijven per domein, voorgelegd per drie in de chat. | Hoog | Opus 5.5 |
-| 4 | `llmwiki lint`, `validate --schema page`, Wijzigingen-rij bij UX en GIV-Gemeenten, commit `update:`. | Laag | Sonnet 5.5 |
+| 2 (af, 2026-12-13) | Blok `ui` in `informatiemodel.py` (controle, render van `ux-teksten.md`), test; verwijzing in UX 88b en eis 23. | Middel | Sonnet 5.5 |
+| 3 (af, 2026-12-13) | Teksten schrijven per domein, voorgelegd per drie in de chat. | Hoog | Opus 5.5 |
+| 4 (af, 2026-12-13) | `llmwiki lint`, `validate --schema page`, Wijzigingen-rij bij UX en GIV-Gemeenten, commit `update:`. | Laag | Sonnet 5.5 |
 
 De redacteur beslist in de chat; tussen de blokken is geen nieuwe sessie nodig.

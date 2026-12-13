@@ -13,6 +13,8 @@ begrippen:
   attributen:
   - id: documenttype
     naam: Documenttype
+    ui:
+      label: Soort document
     definitie: Soort document.
     type: waardenlijst
     waardenlijst: documenttype
@@ -22,6 +24,8 @@ begrippen:
       ontbreekt: true
   - id: naam
     naam: Documentnaam
+    ui:
+      toelichting: Bijvoorbeeld DPIA zaaksysteem 2025.
     definitie: Naam van het document.
     type: tekst
     kardinaliteit: '1'
@@ -30,6 +34,8 @@ begrippen:
       ontbreekt: true
   - id: toelichting
     naam: Toelichting
+    ui:
+      toelichting: Beschrijf waar het document over gaat als dat niet uit de naam blijkt.
     definitie: Toelichting op het document.
     type: tekst
     kardinaliteit: 0..1
@@ -38,6 +44,8 @@ begrippen:
       ontbreekt: true
   - id: datum
     naam: Documentdatum
+    ui:
+      label: Datum van het document
     definitie: Datum van het document.
     type: datum
     kardinaliteit: 0..1
@@ -54,6 +62,8 @@ begrippen:
       ontbreekt: true
   - id: link
     naam: Link
+    ui:
+      toelichting: Geef een link of voeg een bestand toe.
     definitie: Adres waar het document staat.
     regel: Een document is een link of een bestand.
     type: URL
@@ -71,6 +81,8 @@ begrippen:
       ontbreekt: true
   - id: gedeeld
     naam: Gedeeld
+    ui:
+      label: Delen met andere afnemers?
     definitie: Of het document met andere afnemers wordt gedeeld of intern is.
     regel: 'Precies één bij een document over een gebruik; wie een intern document ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
     type: ja/nee
@@ -91,6 +103,8 @@ begrippen:
   attributen:
   - id: overeenkomsttype
     naam: Overeenkomsttype
+    ui:
+      label: Soort overeenkomst
     definitie: Soort overeenkomst.
     type: waardenlijst
     waardenlijst: overeenkomsttype
@@ -136,6 +150,8 @@ begrippen:
       ontbreekt: true
   - id: verlengingsopties
     naam: Verlengingsopties
+    ui:
+      toelichting: 'Bijvoorbeeld: twee keer stilzwijgend met een jaar verlengen.'
     definitie: Mogelijkheden om de overeenkomst te verlengen.
     type: tekst
     kardinaliteit: 0..1
@@ -144,6 +160,8 @@ begrippen:
       ontbreekt: true
   - id: naam
     naam: Overeenkomstnaam
+    ui:
+      toelichting: Een herkenbare naam voor de overeenkomst, ook als deze voor meerdere applicaties geldt.
     definitie: Naam waaronder de afnemer de overeenkomst herkent, om haar bij meer gebruiken te kiezen.
     type: tekst
     kardinaliteit: '1'
@@ -152,6 +170,8 @@ begrippen:
       element: titel
   - id: gedeeld
     naam: Gedeeld
+    ui:
+      label: Delen met andere afnemers?
     definitie: Of de afnemer de overeenkomst deelt met andere afnemers; een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf.
     type: ja/nee
     kardinaliteit: '1'
@@ -160,6 +180,8 @@ begrippen:
       ontbreekt: true
 - id: document-gaat-over-compliancy
   naam: Gaat over
+  ui:
+    terug_label: Documenten
   soort: relatie
   van: document
   naar: compliancy
@@ -172,6 +194,8 @@ begrippen:
     ontbreekt: true
 - id: document-gaat-over-dienst
   naam: Gaat over
+  ui:
+    terug_label: Documenten
   soort: relatie
   van: document
   naar: dienst
@@ -184,6 +208,8 @@ begrippen:
     ontbreekt: true
 - id: document-gaat-over-gebruik
   naam: Gaat over
+  ui:
+    terug_label: Documenten
   soort: relatie
   van: document
   naar: gebruik
@@ -196,6 +222,8 @@ begrippen:
     ontbreekt: true
 - id: document-gaat-over-organisatie
   naam: Gaat over
+  ui:
+    terug_label: Documenten
   soort: relatie
   van: document
   naar: organisatie
@@ -208,6 +236,8 @@ begrippen:
     ontbreekt: true
 - id: document-gaat-over-software
   naam: Gaat over
+  ui:
+    terug_label: Documenten
   soort: relatie
   van: document
   naar: software
@@ -220,6 +250,10 @@ begrippen:
     ontbreekt: true
 - id: overeenkomst-betreft-gebruik
   naam: Betreft
+  ui:
+    label: Gebruik
+    terug_label: Overeenkomsten
+    toelichting: Kies het gebruik waarvoor de overeenkomst geldt.
   soort: relatie
   van: overeenkomst
   naar: gebruik
@@ -234,6 +268,9 @@ begrippen:
     afwijking: een of meer gebruiken in plaats van één ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))
 - id: aanbieder-sluit
   naam: Sluit
+  ui:
+    label: Overeenkomsten
+    terug_label: Aanbieder
   soort: relatie
   van: aanbieder
   naar: overeenkomst
@@ -248,6 +285,9 @@ begrippen:
     afwijking: 'één aanbieder per overeenkomst in plaats van een of meer: de overeenkomst is "tussen aanbieder en afnemer"'
 - id: afnemer-sluit
   naam: Sluit
+  ui:
+    label: Overeenkomsten
+    terug_label: Afnemer
   soort: relatie
   van: afnemer
   naar: overeenkomst
@@ -279,6 +319,8 @@ begrippen:
     ontbreekt: true
 - id: testrapport
   naam: Testrapport
+  ui:
+    uitleg: Een rapport dat aantoont dat de software een standaardversie ondersteunt.
   soort: waarde
   van: documenttype
   definitie: Document van het type testrapport, als bewijs dat een softwareproduct een standaardversie ondersteunt; het document *gaat over* de compliancy.

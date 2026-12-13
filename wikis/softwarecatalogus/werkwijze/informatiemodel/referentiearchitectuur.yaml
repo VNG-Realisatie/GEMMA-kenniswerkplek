@@ -78,6 +78,9 @@ begrippen:
       ontbreekt: true
   - id: architectuurstatus
     naam: Architectuurstatus
+    ui:
+      label: Status in de GEMMA
+      uitleg: 'In ontwikkeling: nog geen vastgesteld onderdeel van de GEMMA. In gebruik: vastgesteld en actueel onderdeel van de GEMMA. Einde ondersteuning: wordt niet meer aanbevolen.'
     definitie: 'Status van het concept in de referentiearchitectuur, zoals de beheerder van de referentiearchitectuur haar vaststelt; niet de status van de release en niet de [beheerstatus](#standaardversie) van een standaardversie. Welke concepten de catalogus toont en wat te kiezen is, volgt uit de architectuurstatus: [Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten).'
     regel: Een standaardversie heeft geen architectuurstatus; de GEMMA geeft haar niet.
     type: waardenlijst
@@ -89,6 +92,8 @@ begrippen:
       element: status
   - id: externe-url
     naam: Externe URL
+    ui:
+      label: Pagina op GEMMA Online
     definitie: Link naar de pagina van het concept op GEMMA Online.
     afgeleid: uit de basis-URL en het Object ID.
     type: URL
@@ -144,6 +149,8 @@ begrippen:
   attributen:
   - id: referentie-beschikbaarheid
     naam: Beschikbaarheid
+    ui:
+      uitleg: 'De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer.'
     groep: BIV-referentie
     definitie: 'Referentiewaarde van de GEMMA voor de beschikbaarheid van applicaties die deze referentiecomponent invullen: het startpunt voor een afnemer bij de eigen BIV-classificatie van een gebruik, niet die classificatie zelf.'
     type: waardenlijst
@@ -164,6 +171,8 @@ begrippen:
       ontbreekt: true
   - id: referentie-integriteit
     naam: Integriteit
+    ui:
+      uitleg: 'De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer.'
     groep: BIV-referentie
     definitie: 'Referentiewaarde van de GEMMA voor de integriteit van applicaties die deze referentiecomponent invullen: het startpunt voor een afnemer bij de eigen BIV-classificatie van een gebruik, niet die classificatie zelf.'
     type: waardenlijst
@@ -184,6 +193,8 @@ begrippen:
       ontbreekt: true
   - id: referentie-vertrouwelijkheid
     naam: Vertrouwelijkheid
+    ui:
+      uitleg: 'De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer.'
     groep: BIV-referentie
     definitie: 'Referentiewaarde van de GEMMA voor de vertrouwelijkheid van applicaties die deze referentiecomponent invullen: het startpunt voor een afnemer bij de eigen BIV-classificatie van een gebruik, niet die classificatie zelf.'
     type: waardenlijst
@@ -259,6 +270,8 @@ begrippen:
       element: beheerorganisatie
   - id: standaard-url
     naam: URL
+    ui:
+      label: Website van de standaard
     definitie: Link naar de standaard bij de beheerder; de [Externe URL](#referentieconcept) wijst naar GEMMA Online.
     type: URL
     kardinaliteit: 0..1
@@ -267,6 +280,8 @@ begrippen:
       ontbreekt: true
   - id: toetsing
     naam: Toetsing
+    ui:
+      label: Hoe naleving wordt getoetst
     groep: Compliancy
     definitie: 'Hoe een aanbieder aantoont dat zijn softwareproduct de standaard ondersteunt, zoals StUF Testplatform of Groene Vink.'
     type: tekst
@@ -278,6 +293,8 @@ begrippen:
       afwijking: bij de standaard in plaats van bij de standaardversie, zoals in de GEMMA
   - id: toetsing-url
     naam: Toetsing-URL
+    ui:
+      label: Link naar de toetsvoorziening
     groep: Compliancy
     definitie: Link naar de toetsing.
     type: URL
@@ -304,6 +321,8 @@ begrippen:
   attributen:
   - id: versie
     naam: Versieaanduiding
+    ui:
+      label: Versie
     definitie: Aanduiding van de standaardversie.
     type: tekst
     kardinaliteit: '1'
@@ -312,6 +331,9 @@ begrippen:
       element: standaardversie
   - id: status
     naam: Beheerstatus
+    ui:
+      label: Status van de standaardversie
+      uitleg: 'In ontwikkeling: nog niet vastgesteld. In gebruik: geldende versie. Einde ondersteuning: de versie geldt nog, maar wordt niet meer onderhouden. Teruggetrokken: de versie geldt niet meer.'
     definitie: 'Status die de beheerder van de standaard aan de versie toekent; de GEMMA neemt haar over. Niet de [architectuurstatus](#referentieconcept) van de standaard in de referentiearchitectuur.'
     type: waardenlijst
     waardenlijst: status-standaardversie
@@ -323,6 +345,8 @@ begrippen:
       afwijking: 'de status van de beheerder, zoals de GEMMA haar opgeeft, in plaats van de statussen van Forum Standaardisatie (besluit van de redacteur, 2026-12-03)'
 - id: buitengemeentelijke-voorziening
   naam: Buitengemeentelijke voorziening
+  ui:
+    uitleg: Een voorziening buiten de gemeente, zoals de BRP of de BAG.
   soort: specialisatie
   van: referentieconcept
   keuze: soort referentieconcept
@@ -397,6 +421,9 @@ begrippen:
     ontbreekt: true
 - id: is-ingedeeld-in
   naam: Is ingedeeld in
+  ui:
+    label: GEMMA-domeinen
+    terug_label: GEMMA-concepten
   soort: relatie
   van: referentieconcept
   naar: gemma-domein
@@ -410,6 +437,9 @@ begrippen:
     ontbreekt: true
 - id: buitengemeentelijke-voorziening-realiseert
   naam: Realiseert
+  ui:
+    label: Standaarden
+    terug_label: Buitengemeentelijke voorzieningen
   soort: relatie
   van: buitengemeentelijke-voorziening
   naar: standaard
@@ -423,6 +453,9 @@ begrippen:
     ontbreekt: true
 - id: vraagt
   naam: Vraagt
+  ui:
+    label: Gevraagde standaarden
+    terug_label: Gevraagd door referentiecomponenten
   soort: relatie
   van: referentiecomponent
   naar: standaard
@@ -438,6 +471,8 @@ begrippen:
   attributen:
   - id: verbindingsrol
     naam: Verbindingsrol
+    ui:
+      label: Verplicht of aanbevolen
     definitie: Of de standaard bij de referentiecomponent verplicht of aanbevolen is.
     type: waardenlijst
     waardenlijst: verbindingsrol
@@ -448,6 +483,9 @@ begrippen:
       afwijking: 'bij de relatie met een referentiecomponent in plaats van bij de standaard: dezelfde standaard kan bij de ene verplicht en bij de andere aanbevolen zijn (besluit van de redacteur, 2026-12-03)'
 - id: heeft-versie
   naam: Heeft versie
+  ui:
+    label: Versies
+    terug_label: Versie van
   soort: relatie
   van: standaard
   naar: standaardversie
