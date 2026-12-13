@@ -85,6 +85,9 @@ begrippen:
       ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
+    ui:
+      label: Gegevens bijgehouden door
+      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
     definitie: Wie de registratie van de applicatie nu beheert.
     type: waardenlijst
     waardenlijst: registratiebeheerder
@@ -250,6 +253,9 @@ begrippen:
       ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
+    ui:
+      label: Gegevens bijgehouden door
+      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
     definitie: Wie de registratie van de dienst nu beheert.
     type: waardenlijst
     waardenlijst: registratiebeheerder
@@ -352,6 +358,9 @@ begrippen:
       ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
+    ui:
+      label: Gegevens bijgehouden door
+      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
     definitie: Wie de registratie van de koppeling nu beheert.
     regel: Aanbieder, afnemer of VNG, nooit derde (R3).
     type: waardenlijst

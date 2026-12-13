@@ -29,7 +29,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Licentie: Licentievorm | ja | keuze uit Licentievorm | | |
 | Licentie: Licentienaam | nee | keuze uit Licentie | | |
 | Licentie: Licentietekst | nee | URL | | |
-| Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Heeft versie | ja | keuze uit Softwareversie (meer dan één) | | |
 | Omvat | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Maakt deel uit van | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
@@ -83,7 +83,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Diensttype | nee | keuze uit Diensttype | | |
 | Omschrijving | ja | tekst | | |
 | Prijsmodel | ja | keuze uit Prijsmodel | | |
-| Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Is aangeboden voor | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is aangeboden voor | nee | keuze uit Koppeling (meer dan één) | | |
 | Maakt gebruik van | nee | keuze uit Dienst (meer dan één) | | |
@@ -118,7 +118,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Richting | ja | keuze uit Richting gegevensuitwisseling | | |
 | Toelichting | nee | tekst | | |
 | Koppelingstatus | ja | keuze uit Koppelingstatus (meer dan één) | | |
-| Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Heeft aansluiting | nee | keuze uit Aansluiting (meer dan één) | | |
 | Heeft dienst | nee | keuze uit Dienst (meer dan één) | | |
 | Intermediair *(model: Loopt via)* | nee | keuze uit Applicatie of systeemsoftware | | |
@@ -181,8 +181,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Soort organisatie | ja | keuze uit Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie | | |
-| Deelname | nee | keuze uit Aanbieder, Afnemer (meer dan één) | | |
+| Soort organisatie | ja | keuze uit Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie | | *Leverancier:* Een bedrijf dat software of diensten levert. *Samenwerking:* Een samenwerkingsverband van gemeenten, bijvoorbeeld voor ICT of belastingen. *Community:* Een groep organisaties die samen software ontwikkelt of beheert. Een community hoeft geen rechtspersoon te zijn. *Koepelorganisatie:* Een organisatie die de belangen van gemeenten vertegenwoordigt, zoals VNG. |
+| Wat doet je organisatie in de catalogus? *(model: Deelname)* | nee | keuze uit Aanbieder, Afnemer (meer dan één) | Je kunt beide kiezen. | *Aanbieder:* Je organisatie biedt software of diensten aan. *Afnemer:* Je organisatie registreert welke software zij gebruikt. |
 | Organisatienaam | ja | tekst | | |
 | Registratiestatus | ja | keuze uit Registratiestatus | | |
 | Contactgegevens: Website | ja | URL | | |
@@ -235,7 +235,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Registratiebeheerder | ja | keuze uit Registratiebeheerder | | |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Ondersteunende link: Linknaam | nee | tekst (meer dan één) | | |
 | Ondersteunende link: Link-URL | nee | URL (meer dan één) | | |
 | Is eigenaar van | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |

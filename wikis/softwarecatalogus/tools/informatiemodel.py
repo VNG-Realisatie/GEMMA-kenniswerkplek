@@ -559,7 +559,7 @@ def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
     for keuze, soorten in specialisaties.items():
         teksten = b.get("ui", {}).get("keuzes", {}).get(keuze, {})
         meer = soorten[0].get("indeling") == "overlappend"
-        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:]), "ja" if soorten[0].get("volledig") else "nee", f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), teksten.get("toelichting", ""), teksten.get("uitleg", "")))
+        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:]), "ja" if soorten[0].get("volledig") else "nee", f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), teksten.get("toelichting", ""), " ".join([teksten.get("uitleg", "")] + [f"*{toonnaam(s)}:* {s['ui']['uitleg']}" for s in soorten if s.get("ui", {}).get("uitleg")]).strip()))
     rijen += [uxrij(model, a, attribuutnaam(a), a.get("ui", {}).get("label"), a["kardinaliteit"]) for a in b.get("attributen", [])]
     for r in model.begrippen():
         if r["soort"] != "relatie" or "van" not in r:
@@ -586,7 +586,7 @@ def render_ux(model: Model) -> str:
             if b["soort"] in OBJECTSOORTEN and (rijen := uxrijen(model, b)):
                 label = b.get("ui", {}).get("label")
                 blokken += [f"### {veldnaam(label, b['naam'])}", ""]
-                if uitleg := b.get("ui", {}).get("uitleg"):
+                if (uitleg := b.get("ui", {}).get("uitleg")) and b["soort"] != "specialisatie":  # de uitleg van een specialisatie staat bij haar keuze
                     blokken += [uitleg, ""]
                 blokken += tabel(UX_KOLOMMEN, rijen)
         if blokken:

@@ -4,6 +4,11 @@ begrippen:
 - id: organisatie
   naam: Organisatie
   soort: entiteit
+  ui:
+    keuzes:
+      deelname:
+        label: Wat doet je organisatie in de catalogus?
+        toelichting: Je kunt beide kiezen.
   archi: id-c45378e3b8014377a90da8344f7d6fca
   definitie: '"Rechtspersoon die diensten of applicaties aanbiedt of gebruikt. Uitzondering is de community, dit hoeft geen rechtspersoon". Is van precies één soort, en aanbieder, afnemer of beide (R2).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; [document Registratie van organisaties](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4'
@@ -113,6 +118,8 @@ begrippen:
 - id: leverancier
   naam: Leverancier
   soort: specialisatie
+  ui:
+    uitleg: Een bedrijf dat software of diensten levert.
   van: organisatie
   keuze: soort organisatie
   indeling: disjunct
@@ -126,6 +133,8 @@ begrippen:
 - id: samenwerking
   naam: Samenwerking
   soort: specialisatie
+  ui:
+    uitleg: Een samenwerkingsverband van gemeenten, bijvoorbeeld voor ICT of belastingen.
   van: organisatie
   keuze: soort organisatie
   indeling: disjunct
@@ -149,6 +158,8 @@ begrippen:
 - id: community
   naam: Community
   soort: specialisatie
+  ui:
+    uitleg: Een groep organisaties die samen software ontwikkelt of beheert. Een community hoeft geen rechtspersoon te zijn.
   van: organisatie
   keuze: soort organisatie
   indeling: disjunct
@@ -162,6 +173,8 @@ begrippen:
 - id: koepelorganisatie
   naam: Koepelorganisatie
   soort: specialisatie
+  ui:
+    uitleg: Een organisatie die de belangen van gemeenten vertegenwoordigt, zoals VNG.
   van: organisatie
   keuze: soort organisatie
   indeling: disjunct
@@ -175,6 +188,8 @@ begrippen:
 - id: aanbieder
   naam: Aanbieder
   soort: specialisatie
+  ui:
+    uitleg: Je organisatie biedt software of diensten aan.
   van: organisatie
   keuze: deelname
   indeling: overlappend
@@ -191,6 +206,9 @@ begrippen:
   attributen:
   - id: registratiebeheerder
     naam: Registratiebeheerder
+    ui:
+      label: Gegevens bijgehouden door
+      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
     definitie: Wie de registratie van de aanbieder nu beheert.
     type: waardenlijst
     waardenlijst: registratiebeheerder
@@ -220,6 +238,8 @@ begrippen:
 - id: afnemer
   naam: Afnemer
   soort: specialisatie
+  ui:
+    uitleg: Je organisatie registreert welke software zij gebruikt.
   van: organisatie
   keuze: deelname
   indeling: overlappend
