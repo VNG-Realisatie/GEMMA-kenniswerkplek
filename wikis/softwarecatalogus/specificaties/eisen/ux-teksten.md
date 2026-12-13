@@ -204,32 +204,32 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| CBS-nummer | ja | tekst | | |
+| Gemeentecode (CBS) *(model: CBS-nummer)* | ja | tekst | Vier cijfers, bijvoorbeeld 0344 voor Utrecht. | |
 | Heeft gebruik via samenwerking | nee | keuze uit Gebruik (meer dan één) | | |
-| Is deelnemer van | nee | keuze uit Samenwerking (meer dan één) | | |
-| Is lid van | nee | keuze uit Community (meer dan één) | | |
+| Samenwerkingen *(model: Is deelnemer van)* | nee | keuze uit Samenwerking (meer dan één) | | |
+| Communities *(model: Is lid van)* | nee | keuze uit Community (meer dan één) | | |
 
 ### Leverancier
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Is lid van | nee | keuze uit Community (meer dan één) | | |
+| Communities *(model: Is lid van)* | nee | keuze uit Community (meer dan één) | | |
 
 ### Samenwerking
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Samenwerkingtype | ja | keuze uit Samenwerkingtype | | |
-| Heeft deelnemer | nee | keuze uit Gemeente (meer dan één) | | |
-| Is lid van | nee | keuze uit Community (meer dan één) | | |
+| Soort samenwerking *(model: Samenwerkingtype)* | ja | keuze uit Samenwerkingtype | | |
+| Deelnemende gemeenten *(model: Heeft deelnemer)* | nee | keuze uit Gemeente (meer dan één) | | |
+| Communities *(model: Is lid van)* | nee | keuze uit Community (meer dan één) | | |
 
 ### Community
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Heeft lid | nee | keuze uit Gemeente (meer dan één) | | |
-| Heeft lid | nee | keuze uit Leverancier (meer dan één) | | |
-| Heeft lid | nee | keuze uit Samenwerking (meer dan één) | | |
+| Leden *(model: Heeft lid)* | nee | keuze uit Gemeente (meer dan één) | | |
+| Leden *(model: Heeft lid)* | nee | keuze uit Leverancier (meer dan één) | | |
+| Leden *(model: Heeft lid)* | nee | keuze uit Samenwerking (meer dan één) | | |
 
 ### Aanbieder
 

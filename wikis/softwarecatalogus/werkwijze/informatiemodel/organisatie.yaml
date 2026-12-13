@@ -121,6 +121,9 @@ begrippen:
   attributen:
   - id: cbs-nummer
     naam: CBS-nummer
+    ui:
+      label: Gemeentecode (CBS)
+      toelichting: Vier cijfers, bijvoorbeeld 0344 voor Utrecht.
     definitie: Het nummer van de gemeente bij het CBS; een bewuste uitzondering op "geen KvK-nummer of ander extern nummer".
     type: tekst
     kardinaliteit: '1'
@@ -160,6 +163,8 @@ begrippen:
   attributen:
   - id: samenwerkingtype
     naam: Samenwerkingtype
+    ui:
+      label: Soort samenwerking
     definitie: Soort samenwerking.
     type: waardenlijst
     waardenlijst: samenwerkingtype
@@ -284,6 +289,9 @@ begrippen:
       element: volledigeNaam
 - id: is-deelnemer-van
   naam: Is deelnemer van
+  ui:
+    label: Samenwerkingen
+    terug_label: Deelnemende gemeenten
   soort: relatie
   van: gemeente
   naar: samenwerking
@@ -298,6 +306,9 @@ begrippen:
     element: is onderdeel van
 - id: gemeente-is-lid-van
   naam: Is lid van
+  ui:
+    label: Communities
+    terug_label: Leden
   soort: relatie
   van: gemeente
   naar: community
@@ -312,6 +323,9 @@ begrippen:
     element: is onderdeel van
 - id: leverancier-is-lid-van
   naam: Is lid van
+  ui:
+    label: Communities
+    terug_label: Leden
   soort: relatie
   van: leverancier
   naar: community
@@ -325,6 +339,9 @@ begrippen:
     element: is onderdeel van
 - id: samenwerking-is-lid-van
   naam: Is lid van
+  ui:
+    label: Communities
+    terug_label: Leden
   soort: relatie
   van: samenwerking
   naar: community
