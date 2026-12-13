@@ -52,6 +52,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Bevestigingsstatus | *ontbreekt in het GIV* |
 | BIV-niveau | `BIV-classificatiegegevens` |
 | Buitengemeentelijke voorziening | *ontbreekt in het GIV* |
+| Buitengemeentelijke voorziening realiseert Standaard | *ontbreekt in het GIV* |
 | Cloud dienstverleningsmodel | *ontbreekt in het GIV* |
 | Community | `Organisatietype` |
 | Compliancy | `Voorzieningversie ondersteunt Standaardversie` — *bewuste afwijking:* een objecttype tussen softwareproduct en standaardversie, waarover een testrapport gaat, in plaats van een relatie vanaf de voorzieningversie (besluiten van de redacteur, 2026-12-02 en 2026-12-03) |

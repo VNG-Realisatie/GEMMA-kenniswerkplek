@@ -406,6 +406,19 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur), *ingedeeld in*; [#146](../../bronduidingen/issues/146.md) r3'
   giv:
     ontbreekt: true
+- id: buitengemeentelijke-voorziening-realiseert
+  naam: Realiseert
+  soort: relatie
+  van: buitengemeentelijke-voorziening
+  naar: standaard
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Wordt gerealiseerd door
+  definitie: 'De standaarden waarmee een buitengemeentelijke voorziening gegevens uitwisselt, zoals StUF HR bij het Handelsregister. Uit de GEMMA, waar de voorziening een applicatieservice realiseert die de standaard realiseert; de import vat die route samen ([Referentiearchitectuur 73](../eisen/referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)). Hieruit komt de keuzelijst voor de aansluiting aan de kant van de voorziening ([Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling)).'
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (32 van de 52 voorzieningen); besluit van de redacteur, 2026-12-13 (route samengevat, geen applicatieservice in de catalogus)'
+  andere_termen: 'GEMMA: Buitengemeentelijke voorziening *realiseert* Application Service *realiseert* Standaard'
+  giv:
+    ontbreekt: true
 - id: vraagt
   naam: Vraagt
   soort: relatie

@@ -19,7 +19,8 @@ Bij het beoordelen van [Gebruik 41](../../specificaties/eisen/gebruik.md#41-stan
 
 ## Open
 
-- Is bij zekerheid (opvoeren of aanvullen) per kant minstens één standaardversie of maatwerk verplicht? Voorgesteld, nog niet bevestigd.
+- Besloten (2026-12-13): wie zekerheid geeft (opvoeren of aanvullen), legt per kant minstens één standaardversie of maatwerk vast: de aanbieder legt uit hoe de koppeling werkt. Bij een buitengemeentelijke voorziening, die geen aanbieder of account heeft, legt de aanbieder aan de andere kant of van de intermediair haar aansluiting vast (R17).
+- Besloten (2026-12-13): de keuzelijst aan de kant van een buitengemeentelijke voorziening komt uit de GEMMA, waar de voorziening een applicatieservice realiseert die een standaard realiseert (32 van de 52 voorzieningen); de import vat dat samen tot Buitengemeentelijke voorziening *realiseert* Standaard. Applicatieservices als eigen referentieconcept kunnen later, als wens.
 - Aanbod 1: kan het filter op standaarden ook applicaties tonen die een standaard via een intermediair ondersteunen? Genoemd, niet besloten.
 
 ## Gevolgen
@@ -28,7 +29,7 @@ Bij het beoordelen van [Gebruik 41](../../specificaties/eisen/gebruik.md#41-stan
 |---|---|
 | Model (`aanbod.yaml`, `gebruik.yaml`, `referentiearchitectuur.yaml`, `pagina.yaml`) | Aansluiting met attributen en relaties, waardenlijst Kant; Protocol weg bij Koppeling; *implementeert* van Koppeling wordt *ondersteunt* van Aansluiting; Gebruik *implementeert*, Protocol, Maatwerk; regels R3, R15 en Zekerheidsniveau bijgewerkt, nieuwe regels voor de aansluitingen en het gebruik van een koppeling; definitie Standaardversie; Wijzigingen-rij |
 | `tools/informatiemodel.py`, `tools/archi_export.py`, tests | Render, platen, export |
-| Eisen | Gebruik 40, 41, 42 (maatwerk telt per gebruik), 45; API 106, 107; Referentiearchitectuur 72 (export); Aanbod 1 (open) |
+| Eisen | Gebruik 40, 41, 42 (maatwerk telt per gebruik), 45; API 106, 107; Referentiearchitectuur 72 (export), 73 (import leidt *realiseert* af); Aanbod 1 (open) |
 | Data-migratie | Data-migratie 30 en de omzetting (transportprotocol, standaardversie, type) |
 | Overig | Begrippen, `docs/issues.md` (#55), procesplaat Gebruik |
 
@@ -44,4 +45,4 @@ Blok 1 en 2 in deze Sessie als de context het toelaat.
 
 ## Handoff
 
-Gedaan (2026-12-13): besluiten hierboven; blok 1 (model, render, pytest, Archi-export: 1 nieuw element, 4 nieuwe relaties, *implementeert* van Koppeling vervalt in de export). Volgende: het open punt over verplichte aansluitingen, dan blok 2.
+Gedaan (2026-12-13): besluiten hierboven; blok 1 (model, render, pytest, Archi-export: 1 nieuw element, 4 nieuwe relaties, *implementeert* van Koppeling vervalt in de export). Daarna: verplichte aansluiting en *realiseert* Standaard bij een voorziening (model). Volgende: blok 2.
