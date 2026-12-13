@@ -21,8 +21,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Aanbieder is eigenaar van Softwareproduct | `Leveranciersorganisatie heeft Voorzieningaanbod` |
 | Aanbieder is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Aanbieder sluit Overeenkomst | `Contract wordt afgesloten door Leveranciersorganisatie` — *bewuste afwijking:* één aanbieder per overeenkomst in plaats van een of meer: de overeenkomst is "tussen aanbieder en afnemer" |
-| Aanbieder: Ondersteunende link: Link-URL | *ontbreekt in het GIV* |
-| Aanbieder: Ondersteunende link: Linknaam | *ontbreekt in het GIV* |
+| Aanbieder: Ondersteunende pagina: Link-URL | *ontbreekt in het GIV* |
+| Aanbieder: Ondersteunende pagina: Linknaam | *ontbreekt in het GIV* |
 | Aanbieder: Registratiebeheerder | *ontbreekt in het GIV* |
 | Aanbodstatus | *ontbreekt in het GIV* |
 | Aansluiting | *ontbreekt in het GIV* |

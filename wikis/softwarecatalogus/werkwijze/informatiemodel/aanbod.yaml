@@ -678,6 +678,10 @@ begrippen:
     ontbreekt: true
 - id: software-heeft-contactpersoon
   naam: Heeft contactpersoon
+  ui:
+    label: Contactpersonen
+    terug_label: Contactpersoon voor
+    toelichting: Wie gebruikers met vragen kunnen benaderen.
   soort: relatie
   van: software
   naar: account
@@ -691,6 +695,10 @@ begrippen:
     ontbreekt: true
 - id: dienst-heeft-contactpersoon
   naam: Heeft contactpersoon
+  ui:
+    label: Contactpersonen
+    terug_label: Contactpersoon voor
+    toelichting: Wie gebruikers met vragen kunnen benaderen.
   soort: relatie
   van: dienst
   naar: account

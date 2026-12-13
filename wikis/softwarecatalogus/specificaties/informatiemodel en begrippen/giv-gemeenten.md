@@ -408,8 +408,8 @@ Andere termen: PvE: "organisaties die pakketten of diensten aanbieden" (68)
 
 | Attribuut | Definitie en regels | Type en kardinaliteit | Bron |
 |---|---|---|---|
-| Ondersteunende link: Link-URL | Adres van de ondersteunende pagina. | URL, 0..* | [PvE 71](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Organisatie 71](../eisen/organisatie.md#71-aanvullende-informatie-over-de-organisatie) |
-| Ondersteunende link: Linknaam | Naam van een ondersteunende pagina, zoals een support-portaal of handleiding. Een link heeft een linknaam en een link-URL. | tekst, 0..* | [PvE 71](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Organisatie 71](../eisen/organisatie.md#71-aanvullende-informatie-over-de-organisatie) |
+| Ondersteunende pagina: Link-URL | Adres van de ondersteunende pagina. | URL, 0..* | [PvE 71](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Organisatie 71](../eisen/organisatie.md#71-aanvullende-informatie-over-de-organisatie) |
+| Ondersteunende pagina: Linknaam | Naam van een ondersteunende pagina, zoals een support-portaal of handleiding. Een link heeft een linknaam en een link-URL. | tekst, 0..* | [PvE 71](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Organisatie 71](../eisen/organisatie.md#71-aanvullende-informatie-over-de-organisatie) |
 | Registratiebeheerder | Wie de registratie van de aanbieder nu beheert. | waardenlijst Registratiebeheerder, 1 | besluit van de product owner, 2026-12-08 ([Organisatie 64](../eisen/organisatie.md#64-aanmeldingen-beoordelen-en-activeren), [67](../eisen/organisatie.md#67-een-ontbrekende-aanbieder-registreren)); besluit van de redacteur, 2026-12-10 (bij Aanbieder) |
 
 ### Afnemer

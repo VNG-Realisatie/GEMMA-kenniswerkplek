@@ -39,7 +39,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Draait op: Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Heeft | nee | keuze uit Compliancy (meer dan één) | | |
 | Is intermediair van | nee | keuze uit Koppeling (meer dan één) | | |
-| Heeft contactpersoon | nee | keuze uit Gebruikersaccount (meer dan één) | | |
+| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Is geregistreerd door | ja | keuze uit Organisatie | | |
 | Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
 | Is van | ja | keuze uit Aanbieder | | |
@@ -88,7 +88,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Is aangeboden voor | nee | keuze uit Koppeling (meer dan één) | | |
 | Maakt gebruik van | nee | keuze uit Dienst (meer dan één) | | |
 | Wordt gebruikt door | nee | keuze uit Dienst (meer dan één) | | |
-| Heeft contactpersoon | nee | keuze uit Gebruikersaccount (meer dan één) | | |
+| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Is geregistreerd door | ja | keuze uit Organisatie | | |
 | Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
 | Is van | ja | keuze uit Aanbieder | | |
@@ -169,7 +169,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Draait op: Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Is afgenomen voor | nee | keuze uit Gebruik (meer dan één) | | |
 | Heeft afgenomen dienst | nee | keuze uit Gebruik (meer dan één) | | |
-| Heeft contactpersoon | nee | keuze uit Gebruikersaccount (meer dan één) | | |
+| Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Is geregistreerd door | ja | keuze uit Organisatie | | |
 | Is van | ja | keuze uit Afnemer | | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
@@ -196,7 +196,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Heeft geregistreerd | nee | keuze uit Koppeling (meer dan één) | | |
 | Heeft geregistreerd | nee | keuze uit Gebruik (meer dan één) | | |
 | Heeft geregistreerd | nee | keuze uit Aanbieder (meer dan één) | | |
-| Heeft contactpersoon | ja | keuze uit Gebruikersaccount (meer dan één) | | |
+| Contactpersonen *(model: Heeft contactpersoon)* | ja | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Heeft account | nee | keuze uit Gebruikersaccount (meer dan één) | | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
 
@@ -236,8 +236,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
-| Ondersteunende link: Linknaam | nee | tekst (meer dan één) | | |
-| Ondersteunende link: Link-URL | nee | URL (meer dan één) | | |
+| Naam van de pagina *(model: Ondersteunende pagina: Linknaam)* | nee | tekst (meer dan één) | Bijvoorbeeld Supportportaal of Handleiding. | |
+| Adres van de pagina *(model: Ondersteunende pagina: Link-URL)* | nee | URL (meer dan één) | | |
 | Is eigenaar van | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is eigenaar van | nee | keuze uit Dienst (meer dan één) | | |
 | Geeft zekerheid over | nee | keuze uit Koppeling (meer dan één) | | |
@@ -276,10 +276,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | E-mailadres | ja | e-mailadres | | |
 | Telefoonnummer | nee | telefoonnummer | | |
 | Accountstatus | ja | keuze uit Accountstatus | | |
-| Is contactpersoon voor | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
-| Is contactpersoon voor | nee | keuze uit Dienst (meer dan één) | | |
-| Is contactpersoon voor | nee | keuze uit Gebruik (meer dan één) | | |
-| Is contactpersoon voor | nee | keuze uit Organisatie (meer dan één) | | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Dienst (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Gebruik (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
+| Contactpersoon voor *(model: Is contactpersoon voor)* | nee | keuze uit Organisatie (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Is gekoppeld aan | ja | keuze uit Organisatie (meer dan één) | | |
 | Is gekoppeld aan: Gebruikersrol | ja | keuze uit Gebruikersrol (meer dan één) | | |
 
@@ -436,9 +436,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Waarde | Aanvullende uitleg |
 |---|---|
-| Ter beoordeling | |
-| Actief | |
-| Inactief | |
+| Ter beoordeling | Je aanmelding wacht op beoordeling door VNG. |
+| Actief | Je organisatie neemt deel aan de catalogus. |
+| Inactief | Je organisatie neemt niet meer deel; de gegevens blijven bewaard. |
 
 ### Zekerheidsniveau
 

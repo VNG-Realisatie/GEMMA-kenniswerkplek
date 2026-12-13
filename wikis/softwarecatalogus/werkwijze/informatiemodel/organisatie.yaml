@@ -235,7 +235,10 @@ begrippen:
       ontbreekt: true
   - id: link-naam
     naam: Linknaam
-    groep: Ondersteunende link
+    groep: Ondersteunende pagina
+    ui:
+      label: Naam van de pagina
+      toelichting: Bijvoorbeeld Supportportaal of Handleiding.
     definitie: Naam van een ondersteunende pagina, zoals een support-portaal of handleiding.
     regel: Een link heeft een linknaam en een link-URL.
     type: tekst
@@ -245,7 +248,9 @@ begrippen:
       ontbreekt: true
   - id: link-url
     naam: Link-URL
-    groep: Ondersteunende link
+    groep: Ondersteunende pagina
+    ui:
+      label: Adres van de pagina
     definitie: Adres van de ondersteunende pagina.
     type: URL
     kardinaliteit: 0..*
@@ -465,6 +470,10 @@ begrippen:
     ontbreekt: true
 - id: organisatie-heeft-contactpersoon
   naam: Heeft contactpersoon
+  ui:
+    label: Contactpersonen
+    terug_label: Contactpersoon voor
+    toelichting: Wie gebruikers met vragen kunnen benaderen.
   soort: relatie
   van: organisatie
   naar: account
@@ -510,6 +519,8 @@ begrippen:
     ontbreekt: true
 - id: ter-beoordeling
   naam: Ter beoordeling
+  ui:
+    uitleg: Je aanmelding wacht op beoordeling door VNG.
   soort: waarde
   van: registratiestatus
   definitie: Ingestuurde aanmelding die wacht op beoordeling door functioneel beheer.
@@ -517,6 +528,8 @@ begrippen:
   andere_termen: 'PvE 64 en #139 r5: ''concept'''
 - id: actief
   naam: Actief
+  ui:
+    uitleg: Je organisatie neemt deel aan de catalogus.
   soort: waarde
   van: registratiestatus
   definitie: Goedgekeurd en geregistreerd voor deelname aan de catalogus.
@@ -524,6 +537,8 @@ begrippen:
   andere_termen: '#139 r5: geaccepteerd'
 - id: inactief
   naam: Inactief
+  ui:
+    uitleg: Je organisatie neemt niet meer deel; de gegevens blijven bewaard.
   soort: waarde
   van: registratiestatus
   definitie: Neemt niet langer actief deel; de registratie blijft behouden.

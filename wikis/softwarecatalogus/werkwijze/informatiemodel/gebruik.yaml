@@ -286,6 +286,10 @@ begrippen:
     ontbreekt: true
 - id: gebruik-heeft-contactpersoon
   naam: Heeft contactpersoon
+  ui:
+    label: Contactpersonen
+    terug_label: Contactpersoon voor
+    toelichting: Wie gebruikers met vragen kunnen benaderen.
   soort: relatie
   van: gebruik
   naar: account
