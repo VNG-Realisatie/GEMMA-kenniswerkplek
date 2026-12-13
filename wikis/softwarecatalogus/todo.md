@@ -28,6 +28,7 @@ De redacteur legt ze voor aan de product owner, per onderwerp. *PvE n* is eis n 
 
 ### Besloten API's
 
+- [ ] **Termijn voor een nieuwe versie van de API-standaarden.** [API 86](specificaties/eisen/api.md#86-api-first-volgens-de-nl-api-strategie) laat de opdrachtnemer een nieuwe versie van de OpenAPI Specification of de REST-API Design Rules op de lijst van het Forum Standaardisatie doorvoeren "binnen een afgesproken termijn". Welke termijn, en waar staat die? Voorstel: in het contract met de opdrachtnemer, bijvoorbeeld twaalf maanden na plaatsing op de lijst. PvE 86.
 - [ ] **Toegang voor een externe toepassing.** Een toepassing, zoals een CMDB van een gemeente, leest en registreert via de besloten API's. Wie geeft haar toegang, namens welke organisatie en met welke rechten, en hoe meldt zij zich aan, nu elk account met twee factoren inlogt (PvE 92)? Voorstel: de beheerder van een organisatie registreert de toepassing met één rol van die organisatie; aanmelden met OAuth 2.0 volgens het NL GOV Assurance profile, met een geheim dat verloopt en direct in te trekken is; elke aanroep wordt vastgelegd. Alternatieven: een persoonlijk token van een account, of toegang per toepassing via de functioneel beheerder. PvE 105, 106, 107.
 
 ### Beginschermen en teksten

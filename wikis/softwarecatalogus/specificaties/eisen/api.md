@@ -74,6 +74,7 @@ Geen.
 **Open vragen**
 
 - **Welke toepassingen.** Welke API's een externe toepassing mag gebruiken, en met welke autorisatie, is een vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+- **Termijn voor een nieuwe versie.** Binnen welke termijn voert de opdrachtnemer een nieuwe versie van de OpenAPI Specification of de REST-API Design Rules door, nadat die op de lijst van het Forum Standaardisatie staat? Voorstel: de termijn staat in het contract, bijvoorbeeld twaalf maanden. *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ## API's
 
@@ -160,7 +161,7 @@ Geen.
 - Registreren is toevoegen, wijzigen en beëindigen van applicaties, versies en diensten, zoals in het scherm ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)–[17](aanbod.md#17-afgenomen-diensten-registreren)), en van zekerheidsniveaus en aansluitingen van koppelingen en de gegevens van koppelingen waarvan de aanbieder registratiebeheerder is ([Gebruik 40](gebruik.md#40-koppelingen-registreren)) *(afgeleid: de applicatie gebruikt dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie))*.
 - Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier, zoals de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel))*, met één uitzondering: aanbod zonder een verplicht gegeven wordt niet geweigerd (besluit van de redacteur, 2026-12-13).
 - Aanbod dat zonder een verplicht gegeven binnenkomt, wordt opgeslagen en gemarkeerd als onvolledig; de API meldt welke gegevens ontbreken. De aanbod-beheerder vult het aan in het formulier, en het staat in het blok *Aan te vullen* op het dashboard ([Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol)) (besluit van de redacteur, 2026-12-13).
-- Onvolledig aanbod wordt pas gedeeld als het is aangevuld: tot dan ziet alleen de aanbieder het, ook niet in de publieke API van [104](#104-het-aanbod-lezen-via-een-publieke-api) (besluit van de redacteur, 2026-12-13).
+- Onvolledig aanbod wordt pas gedeeld als het is aangevuld: tot dan ziet alleen de aanbieder het, ook niet in de publieke API van [104](#104-het-aanbod-lezen-via-een-publieke-api); gemigreerd aanbod van de aanbieder blijft publiek, ook als het onvolledig is ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); besluit van de redacteur, 2026-12-13).
 - Wat een externe toepassing mag registreren, volgt uit haar autorisatie ([105](#105-het-gebruik-lezen-via-een-besloten-api)).
 
 **Conflicten**
@@ -202,6 +203,7 @@ Geen.
 
 - Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier, zoals de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel))*, met één uitzondering: een gebruik zonder een verplicht gegeven wordt niet geweigerd.
 - Een gebruik dat zonder een verplicht gegeven binnenkomt, zoals *wordt gebruikt voor* ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), wordt opgeslagen en gemarkeerd als onvolledig, zoals een gemigreerd object ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); de API meldt welke gegevens ontbreken.
+- Een onvolledig gebruik wordt gedeeld zoals elk gebruik, met de markering *onvolledig*: het is kennis van de afnemer, geen formeel aanbod ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); besluit van de redacteur, 2026-12-13).
 - Een onvolledig gebruik staat in het blok *Aan te vullen* op het dashboard ([Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol)).
 
 **Conflicten**
