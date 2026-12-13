@@ -18,12 +18,12 @@ pve:
 - '101'
 - '102'
 - '103'
-bijgewerkt: 2026-12-10
+bijgewerkt: 2026-12-13
 ---
 
 # Niet-functionele eisen
 
-Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Drie ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API](api.md), en *Gebruikersvriendelijk* (88), in [UX](ux.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces.
+Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Drie ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API](api.md), en *Gebruikersvriendelijk* (88), in [UX](ux.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces. Beschikbaarheid, back-up en herstel staan niet in deze specificatie maar in de SLA met de opdrachtnemer (besluit van de redacteur, 2026-12-13).
 
 ## Bronnen
 
@@ -104,7 +104,7 @@ Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de ond
 
 - De catalogus voldoet aan de eisen van Digitoegankelijk ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)): "Het doel is om uiteindelijk digitaal toegankelijk te zijn en te voldoen aan de wet, waarbij het minimale niveau B is." ([#100](../../bronduidingen/issues/100.md) r5). Niveau B is de status *voldoet gedeeltelijk* van de toegankelijkheidsverklaring; de wettelijke norm is EN 301 549 met WCAG 2.1, de versie van Digitoegankelijk in het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
 - De catalogus voldoet aan WCAG 2.2 niveau AA; dat omvat WCAG 2.1 en voegt onder meer 2.5.8 (doelgrootte), 3.3.7 (geen dubbele invoer) en 3.3.8 (toegankelijk inloggen) toe (besluit van de redacteur, 2026-12-10). De WCAG-criteria in [UX](ux.md) gelden via deze eis.
-- Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../../bronduidingen/issues/100.md) r5), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../../bronduidingen/issues/100.md) r3).
+- Een aantal pagina's wordt technisch getoetst met de Axe accessibility checker en WAVE ([#100](../../bronduidingen/issues/100.md) r5): bij elke oplevering elk soort scherm, zoals de startpagina, zoeken, een detailpagina, een formulier, een tabel en een view (besluit van de redacteur, 2026-12-13), met een score van 100%: "Inhoudelijk zullen we het zelf moeten doen, maar dan is het technisch gedeelte in ieder geval afgerond." ([#100](../../bronduidingen/issues/100.md) r3).
 - De huisstijl wordt toegepast met kleuren die voldoen aan het contrastcriterium van WCAG: "er zijn meer opties qua kleuren mogelijk waardoor de contrastratio verbeterd" ([#100](../../bronduidingen/issues/100.md) r3).
 - Gepubliceerde content: zie [Beheren content en configuratie 24](beheren-content-en-configuratie.md#24-content-publiceren); bediening van views met het toetsenbord: zie [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view).
 
@@ -249,7 +249,7 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 
 **Acceptatiecriteria**
 
-- De leverancier levert een beschrijving van de architectuur en van de componenten van de catalogus.
+- De leverancier levert een beschrijving van de architectuur en van de componenten van de catalogus, bij de eerste oplevering; hij werkt haar bij bij elke oplevering die de architectuur of een component wijzigt, en VNG kan haar altijd inzien (besluit van de redacteur, 2026-12-13).
 - Open source met een EUPL-licentie en beheer in een git-repository van VNG Realisatie ([PvE 95](../../bronduidingen/documenten/pve-bijlage-1-2.md)) vervallen: de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is, en de broncode van het maatwerk heeft zonder dat platform weinig meerwaarde.
 
 ### 96 Modulariteit
@@ -348,7 +348,7 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 | Kenmerk | Waarde |
 |---|---|
 | PvE 101 | "Voor de softwarecatalogus is een ontwikkel, test, acceptatie en productie-omgeving (OTAP) ingericht waarbij VNG en gemeenten toegang hebben tot de acceptatie en productieomgeving." Rol en organisatie: geen. |
-| Omschrijving | Er zijn een ontwikkel-, test-, acceptatie- en productieomgeving, centraal ingericht met elk een vast adres; VNG en gemeenten hebben toegang tot acceptatie en productie. Acceptatie draait de versie die naar productie gaat, zonder persoonsgegevens uit productie. |
+| Omschrijving | Er zijn een ontwikkel-, test-, acceptatie- en productieomgeving; ontwikkel en test zijn van de opdrachtnemer. Acceptatie en productie zijn centraal ingericht met elk een vast adres, en VNG en gemeenten hebben er toegang toe. Acceptatie draait de versie die naar productie gaat, zonder persoonsgegevens uit productie. |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — overdraagbaarheid (omgevingen) |
 | Prioriteit | Eis |
@@ -359,7 +359,8 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 **Acceptatiecriteria**
 
 - Voor de catalogus is een ontwikkel-, test-, acceptatie- en productieomgeving (OTAP) ingericht; VNG en gemeenten hebben toegang tot de acceptatie- en de productieomgeving ([PvE 101](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Elke omgeving is centraal ingericht, met een vast adres dat VNG kent.
+- De ontwikkel- en de testomgeving zijn van de opdrachtnemer, die ze naar eigen inzicht inricht (besluit van de redacteur, 2026-12-13).
+- De acceptatie- en de productieomgeving zijn centraal ingericht, elk met een vast adres dat VNG kent.
 - De acceptatieomgeving draait de versie die naar productie gaat.
 - De acceptatieomgeving werkt met een geanonimiseerde kopie van productie of met testgegevens, niet met persoonsgegevens uit productie.
 
@@ -370,7 +371,7 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 | Kenmerk | Waarde |
 |---|---|
 | PvE 102 | "Als gebruiker wil ik op een juiste manier geïnformeerd worden door het systeem wanneer er een fout optreedt en wat de oorzaak hier van is, zodat ik op basis van deze informatie de juiste actie kan inzetten." Rol en organisatie: geen. |
-| Omschrijving | Bij een fout ziet de gebruiker in het scherm wat er misging en wat hij kan doen (tekst: [UX 88b](ux.md#88b-teksten); plaats en werking: [UX 88d](ux.md#88d-formulieren)), bij het veld als de fout in een veld zit; zijn invoer blijft bewaard. Duurt een handeling lang, zoals het opbouwen van een view, dan ziet hij dat het systeem bezig is. De tekst van een foutmelding beheert de functioneel beheerder ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). |
+| Omschrijving | Bij een fout ziet de gebruiker in het scherm wat er misging en wat hij kan doen (tekst: [UX 88b](ux.md#88b-teksten); plaats en werking: [UX 88d](ux.md#88d-formulieren)), bij het veld als de fout in een veld zit; zijn invoer blijft bewaard. Elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view. Duurt een handeling langer dan 1 seconde, zoals het opbouwen van een view, dan ziet hij dat het systeem bezig is, na 10 seconden ook de voortgang. De tekst van een foutmelding beheert de functioneel beheerder ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — bruikbaarheid (meldingen) |
 | Prioriteit | Eis |
@@ -382,7 +383,8 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 
 - De gebruiker wordt op een juiste manier geïnformeerd wanneer er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Het gaat om meldingen in het scherm, niet om de logging van het systeem: "dit gaat meer over de voorkant van de softwarecatalogus" ([#87](../../bronduidingen/issues/87.md) r3). Wat het systeem vastlegt, staat in [90](#90-logging-van-activiteiten).
-- Een handeling die lang duurt, laat zien dat het systeem bezig is: "een timer voor het opbouwen van een view als deze erg lang duurt of iets dat laat zien dat het systeem bezig is" ([#87](../../bronduidingen/issues/87.md) r3).
+- Een handeling die lang duurt, laat zien dat het systeem bezig is: "een timer voor het opbouwen van een view als deze erg lang duurt of iets dat laat zien dat het systeem bezig is" ([#87](../../bronduidingen/issues/87.md) r3). Na 1 seconde ziet de gebruiker dat het systeem bezig is, na 10 seconden de voortgang of hoe lang het nog duurt (besluit van de redacteur, 2026-12-13).
+- Elke pagina en elke handeling is binnen 2 seconden klaar, gemeten op de productieomgeving; voor het plotten van een view geldt de norm van [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view) (besluit van de redacteur, 2026-12-13).
 - Een melding zegt in gewone taal wat er misging en wat de gebruiker kan doen; een technische foutcode is nooit de enige uitleg.
 - Een fout in een veld staat bij dat veld; de tekst, de plaats en de samenvatting boven het formulier staan in [UX 88b](ux.md#88b-teksten) en [88d](ux.md#88d-formulieren).
 - Na een fout blijft de invoer van de gebruiker bewaard.

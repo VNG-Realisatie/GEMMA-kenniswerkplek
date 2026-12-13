@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Gebruikersvriendelijkheid (UX)
 pve:
 - '88'
-bijgewerkt: 2026-12-10
+bijgewerkt: 2026-12-13
 ---
 
 # Gebruikersvriendelijkheid (UX)
@@ -27,7 +27,7 @@ Onderdelen van 88:
 
 | Onderdeel | Titel |
 |---|---|
-| [88a](#88a-toetsing-en-nl-design-system) | Toetsing en NL Design System |
+| [88a](#88a-nl-design-system-als-uitgangspunt) | NL Design System als uitgangspunt |
 | [88b](#88b-teksten) | Teksten |
 | [88c](#88c-invoervelden-uit-het-informatiemodel) | Invoervelden uit het informatiemodel |
 | [88d](#88d-formulieren) | Formulieren |
@@ -43,7 +43,7 @@ Onderdelen van 88:
 | Kenmerk | Waarde |
 |---|---|
 | PvE 88 | "De gebruikersinterface moet intuïtief en eenvoudig te gebruiken zijn, zodat gebruikers zonder uitgebreide training of technische kennis zelfstandig kunnen navigeren en taken uitvoeren. Het ontwerp moet consistent zijn met gangbare UX-principes, met duidelijke visuele feedback en logische workflows, en mag geen onnodige complexiteit bevatten. Voorkomen gebruikersfouten - De Softwarecatalogus valideert de invoer van metadata - Bij fouten worden aanwijzingen gegeven hoe de fout hersteld kan worden" Rol en organisatie: geen. |
-| Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training; dat wordt aangetoond met een gebruikerstest per groep op de acceptatieomgeving. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. Wat dat betekent voor teksten, invoervelden, formulieren, patronen, vormgeving en componenten, staat in de onderdelen 88a–88h; die gelden voor elk scherm, elk formulier en elke tekst. Onderdeel 88h is een wens. |
+| Omschrijving | Gebruikers voeren hun taken zelfstandig uit, zonder training. De catalogus controleert invoer tegen het informatiemodel en meldt een fout bij het veld, met een aanwijzing voor herstel. Wat dat betekent voor teksten, invoervelden, formulieren, patronen, vormgeving en componenten, staat in de onderdelen 88a–88h; die gelden voor elk scherm, elk formulier en elke tekst. Onderdeel 88h is een wens. |
 | Informatiemodel | De verplichte gegevens, formaten en waardenlijsten van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md) bepalen de controle van invoer; type en kardinaliteit van elk attribuut en elke relatie bepalen het invoerveld ([88c](#88c-invoervelden-uit-het-informatiemodel)). |
 | Type | Niet-functioneel — bruikbaarheid; 88h functioneel — navigatie |
 | Prioriteit | Eis |
@@ -54,19 +54,17 @@ Onderdelen van 88:
 **Acceptatiecriteria**
 
 - Gebruikers kunnen zonder uitgebreide training of technische kennis zelfstandig navigeren en taken uitvoeren; het ontwerp volgt gangbare UX-principes, met duidelijke visuele feedback en logische workflows, zonder onnodige complexiteit ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Dat wordt aangetoond met een gebruikerstest op de acceptatieomgeving, met minstens vijf gebruikers per groep (aanbieder, gemeente, bezoeker), die zonder uitleg vooraf de taken van hun rol uitvoeren, zoals zoeken en vergelijken, een applicatie registreren, gebruik registreren en een collega toegang geven. VNG stelt de taken en de drempel vast.
 - Een scherm toont de informatie die minimaal nodig is voor de taak, en niet meer; wat daarnaast nuttig is, zoals de beheerder van een standaard in een filter of keuzelijst, staat als aanvullende uitleg ([88b](#88b-teksten)) of op de detailpagina (besluit van de redacteur, 2026-12-12).
 - De catalogus valideert de invoer van metadata, en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst); de melding staat bij het veld. Hoe een fout wordt gemeld, staat in [102](niet-functioneel.md#102-informeren-bij-een-fout).
 
-#### 88a Toetsing en NL Design System
+#### 88a NL Design System als uitgangspunt
 
-De gebruikersinterface volgt het NL Design System. Bij elke oplevering toetst een UX-deskundige van VNG de schermen aan de richtlijnen van NL DS en aan de criteria op deze pagina; een afwijking kan alleen met een besluit. De gebruikerstest van 88 blijft de toets van het geheel.
+Het NL Design System is het uitgangspunt en de referentie voor de gebruikersinterface, geen voorschrift: een betere UX-oplossing gaat voor.
 
 - Het ontwerp is consistent met gangbare UX-principes ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)); gangbaar betekent hier: de richtlijnen voor formulieren van NL DS, in de stand van de [momentopname](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), en de criteria 88b–88h.
-- Bij elke oplevering toetst een UX-deskundige van VNG de nieuwe en gewijzigde schermen aan die richtlijnen en criteria; het resultaat staat per criterium in het testrapport van [103](niet-functioneel.md#103-eerst-volledig-testen).
-- Een afwijking van een richtlijn van NL DS kan alleen met een besluit van VNG, dat bij het criterium wordt vastgelegd.
-- De gebruikerstest van [88](#88-intuïtief-en-eenvoudig-te-gebruiken) blijft de toets of gebruikers zonder training hun taken uitvoeren.
+- De catalogus volgt NL DS, tot er een betere UX-oplossing is; dan gaat die voor (besluit van de redacteur, 2026-12-13).
+- De criteria op deze pagina worden getoetst zoals elk acceptatiecriterium, in het testrapport van [103](niet-functioneel.md#103-eerst-volledig-testen).
 
 #### 88b Teksten
 
@@ -124,8 +122,8 @@ Het soort invoerveld volgt uit het type en de kardinaliteit van het attribuut of
 
 | Attribuut of relatie (informatiemodel) | Invoer |
 |---|---|
-| [Is geschikt voor](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod), [Wordt gebruikt voor](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-gebruik) (referentiecomponenten en andere referentieconcepten) | Een zoekbare keuzelijst die zoekt op naam en definitie, met de definitie bij elke optie ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)); daarnaast een boom per GEMMA-domein, waarin de gebruiker dezelfde keuze maakt. Kiezen op de plaat is een wens ([88h](#88h-plaat-als-menu)). |
-| [Bedrijfsfunctie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept) | Een zoekbare keuzelijst of een boom volgens de hiërarchie onder de GEMMA-domeinen. |
+| [Is geschikt voor](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod), [Wordt gebruikt voor](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-gebruik) (referentiecomponenten en andere referentieconcepten) | Een zoekbare keuzelijst die zoekt op naam en definitie, met de definitie bij elke optie ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)); de catalogus begint met alleen deze keuzelijst (besluit van de redacteur, 2026-12-13). Kiezen op de plaat is een wens ([88h](#88h-plaat-als-menu)). |
+| [Bedrijfsfunctie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept) | Een zoekbare keuzelijst, zoals bij referentiecomponenten. |
 | [Compliancy](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod), [Implementeert (standaardversie)](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod) | Een zoekbare keuzelijst van standaarden die zoekt op naam, met per standaard de versies; de gebruiker kiest een versie. |
 | [Is deelnemer van, is lid van](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-organisatie) | Een zoekbare keuzelijst van de organisaties in de catalogus, met de soort organisatie bij elke optie; bij de deelnemers van een samenwerking alleen gemeenten ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B008). |
 
@@ -218,19 +216,18 @@ De catalogus is zakelijk vormgegeven in de huisstijl van VNG, via de design toke
 
 #### 88g Componenten en bediening
 
-De catalogus bouwt met de componenten van NL DS die bruikbaar zijn (status Candidate, Community of Hall of Fame). Waar NL DS nog geen bruikbaar component heeft, zoals de zoekbare keuzelijst, de aanvullende uitleg en de boom, volgt het component het patroon van de W3C APG. Elk component is volledig met het toetsenbord te bedienen.
+De catalogus bouwt met de componenten van NL DS die bruikbaar zijn (status Candidate, Community of Hall of Fame). Waar NL DS nog geen bruikbaar component heeft, zoals de zoekbare keuzelijst en de aanvullende uitleg, volgt het component het patroon van de W3C APG. Elk component is volledig met het toetsenbord te bedienen.
 
 - Heeft NL DS een component met status Candidate, Community of Hall of Fame, dan gebruikt de catalogus dat, zoals Text Input, Select, Checkbox Group, Form Field Description, Form Field Error Message, Button, Data Summary en Table ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), componenten).
-- Heeft NL DS geen bruikbaar component, dan volgt het component het patroon van de APG ([W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md)). Nu zijn dat: de zoekbare keuzelijst (APG *Combobox*; NL DS *Select Combobox* is Help Wanted), de aanvullende uitleg (APG *Disclosure*; NL DS *Toggletip* is Help Wanted) en de boom (APG *Tree View*; niet in NL DS).
+- Heeft NL DS geen bruikbaar component, dan volgt het component het patroon van de APG ([W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md)). Nu zijn dat: de zoekbare keuzelijst (APG *Combobox*; NL DS *Select Combobox* is Help Wanted) en de aanvullende uitleg (APG *Disclosure*; NL DS *Toggletip* is Help Wanted).
 - Elk van die componenten is volledig met het toetsenbord te bedienen en wordt door een schermlezer voorgelezen zoals de APG beschrijft.
-- Krijgt NL DS zo'n component met status Candidate, dan stapt de catalogus erop over bij de eerstvolgende wijziging van dat scherm *(afgeleid: 88a, NL DS als basis)*.
 
 #### 88h Plaat als menu
 
 Op de startpagina staat een klikbare plaat van de GEMMA-applicatiearchitectuur als ingang: wie op een referentiecomponent klikt, ziet de applicaties die ervoor geschikt zijn. Ook referentiecomponenten kiezen op de plaat, in een formulier, hoort erbij. Dit onderdeel is een wens.
 
 - De startpagina toont een plaat van de GEMMA-applicatiearchitectuur waarin elke referentiecomponent klikbaar is; een klik toont de applicaties die geschikt zijn voor die referentiecomponent. De plaat wordt getoond zoals in [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view); de beginschermen per rol staan in [Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol).
-- In een formulier kan de gebruiker referentiecomponenten kiezen door ze aan te klikken op dezelfde plaat, naast de keuzelijst en de boom van [88c](#88c-invoervelden-uit-het-informatiemodel).
+- In een formulier kan de gebruiker referentiecomponenten kiezen door ze aan te klikken op dezelfde plaat, naast de keuzelijst van [88c](#88c-invoervelden-uit-het-informatiemodel).
 
 **Conflicten**
 

@@ -4,6 +4,7 @@ Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../
 
 ## 2026-12-13
 
+- UX en Niet-functioneel beoordeeld door de redacteur: NL DS is uitgangspunt, geen voorschrift; geen gebruikerstest en geen UX-deskundige in de specificatie; referentiecomponenten eerst alleen met een zoekbare keuzelijst; Axe en WAVE op elk soort scherm; ontwikkel en test zijn van de opdrachtnemer; elke pagina en handeling binnen 2 seconden, bezig-teken na 1 en voortgang na 10 seconden; documentatie bijgewerkt bij elke oplevering; beschikbaarheid, back-up en herstel in de SLA.
 - Aansluiting van een koppeling, blok 1 en 2 ([plan](plannen/2026-12-13-aansluiting-van-een-koppeling.md)): Aansluiting per kant met Kant, Protocol, Maatwerk, Beschrijving maatwerk en *ondersteunt* Standaardversie (R17); Gebruik *implementeert* Standaardversie, met Protocol en Maatwerk (R18); Buitengemeentelijke voorziening *realiseert* Standaard uit de GEMMA. Gebruik 40, 41, 42 en 45, Referentiearchitectuur 72 en 73, API 104, 106 en 107, Toegangsbeveiliging 79, Data-migratie 30 met de omzetting en Begrippen bijgewerkt.
 - Impact GIV-Gemeenten, blok 3: Aanbod 2, 3, 5 en 21, Gebruik 31 en 36, Organisatie 66 en 71 (ook 68 en 70), Toegangsbeveiliging 79 en 81, Referentiearchitectuur 74 en API 86, 104, 106 en 107 beoordeeld en verwerkt. Formeel aanbod is publiek, wat afnemers registreren niet. Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon, zichtbaar zoals datgene waarvoor hij contactpersoon is (R19).
 
