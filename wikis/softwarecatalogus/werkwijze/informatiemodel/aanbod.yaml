@@ -4,6 +4,9 @@ begrippen:
   soort: entiteit
   ui:
     label: Applicatie of systeemsoftware
+    keuzes:
+      soort softwareproduct:
+        label: Soort software
   archi: id-2dfaa33875934cfc95d82bcffa193bee
   definitie: Applicatie of systeemsoftware die een aanbieder als eenheid aanbiedt; kan andere softwareproducten omvatten (suite). Wat het PvE een *pakket* noemt; in lopende tekst heet het een applicatie, en een softwareproduct waar applicatie en systeemsoftware naast elkaar staan of het verschil ertoe doet. Is precies één van beide.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Software; besluiten van de redacteur, 2026-12-03 (definitie; Product vervalt) en 2026-12-11 (naam: een ding, zodat het in tekst loopt)'
@@ -13,6 +16,8 @@ begrippen:
   attributen:
   - id: naam
     naam: Productnaam
+    ui:
+      toelichting: De naam waaronder de software bekendstaat, zonder versienummer.
     definitie: Korte naam van het softwareproduct.
     type: tekst
     kardinaliteit: '1'
@@ -21,6 +26,8 @@ begrippen:
       element: voorzieningnaam
   - id: omschrijving
     naam: Omschrijving
+    ui:
+      toelichting: Beschrijf in een paar zinnen wat de software doet.
     definitie: Beschrijving in een aantal zinnen.
     type: tekst
     kardinaliteit: '1'
@@ -29,6 +36,9 @@ begrippen:
       element: objectomschrijving
   - id: url-productpagina
     naam: URL productpagina
+    ui:
+      label: Productpagina
+      toelichting: De webpagina waarop je de software beschrijft.
     definitie: Webpagina met de beschrijving van de applicatie.
     type: URL
     kardinaliteit: 0..1
@@ -45,6 +55,10 @@ begrippen:
       ontbreekt: true
   - id: cloud-dienstverleningsmodel
     naam: Cloud dienstverleningsmodel
+    ui:
+      label: Hostingopties
+      toelichting: Kies alle manieren waarop je de software levert.
+      uitleg: Op servers van de afnemer (on-premises) of in de cloud (IaaS, PaaS of SaaS).
     definitie: Hoe de applicatie wordt geleverd.
     type: waardenlijst
     waardenlijst: cloud-dienstverleningsmodel
@@ -65,6 +79,9 @@ begrippen:
       ontbreekt: true
   - id: licentienaam
     naam: Licentienaam
+    ui:
+      label: Licentie
+      toelichting: Bijvoorbeeld MIT of GPL.
     groep: Licentie
     definitie: Naam van de licentie.
     type: waardenlijst
@@ -76,6 +93,8 @@ begrippen:
       ontbreekt: true
   - id: licentieverwijzing
     naam: Licentietekst
+    ui:
+      label: Link naar de licentietekst
     groep: Licentie
     definitie: Link naar de tekst van de licentie.
     type: URL
@@ -97,6 +116,8 @@ begrippen:
       ontbreekt: true
 - id: applicatie
   naam: Applicatie
+  ui:
+    uitleg: Software die gemeentelijke taken ondersteunt, zoals een zaaksysteem.
   soort: specialisatie
   van: software
   keuze: soort softwareproduct
@@ -113,6 +134,8 @@ begrippen:
   vastlegging: Softwaretype Applicatie.
 - id: systeemsoftware
   naam: Systeemsoftware
+  ui:
+    uitleg: Software waarop andere software draait of waarlangs zij communiceert, zoals een database of servicebus.
   soort: specialisatie
   van: software
   keuze: soort softwareproduct
@@ -139,6 +162,8 @@ begrippen:
   attributen:
   - id: versienaam
     naam: Versienaam
+    ui:
+      toelichting: Bijvoorbeeld 2024.1, of Cloud als er één doorlopende versie is.
     definitie: Naam waarmee de aanbieder de versie aanduidt, zoals 2024.1 of cloud.
     regel: Heeft een softwareproduct geen eigen versies, dan is er de actuele versie.
     type: tekst
@@ -150,6 +175,8 @@ begrippen:
       afwijking: '`versienummer` niet overgenomen: één aanduiding per versie volstaat (besluit van de redacteur, 2026-12-03)'
   - id: omschrijving
     naam: Omschrijving
+    ui:
+      toelichting: Wat er in deze versie is veranderd.
     definitie: Beschrijving van de versie, zoals wat erin is veranderd.
     type: tekst
     kardinaliteit: 0..1
@@ -160,6 +187,9 @@ begrippen:
       afwijking: samengevoegd met `releaseNotes` (besluit van de redacteur, 2026-12-03)
   - id: aanbodstatus
     naam: Aanbodstatus
+    ui:
+      label: Status van de versie
+      uitleg: 'In ontwikkeling: nog niet te leveren. Beschikbaar: de aanbieder levert de versie. Einde ondersteuning: de aanbieder onderhoudt de versie niet meer. Teruggetrokken: de aanbieder levert de versie niet meer.'
     definitie: Status volgens de aanbieder.
     type: waardenlijst
     waardenlijst: aanbodstatus
@@ -169,6 +199,9 @@ begrippen:
       ontbreekt: true
   - id: datum-in-ontwikkeling
     naam: In ontwikkeling
+    ui:
+      label: Datum in ontwikkeling
+      toelichting: Mag in de toekomst liggen.
     groep: Datum per aanbodstatus
     definitie: Datum waarop de versie de aanbodstatus *in ontwikkeling* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
@@ -179,6 +212,9 @@ begrippen:
       ontbreekt: true
   - id: datum-beschikbaar
     naam: Beschikbaar
+    ui:
+      label: Datum beschikbaar
+      toelichting: Mag in de toekomst liggen.
     groep: Datum per aanbodstatus
     definitie: Datum waarop de versie de aanbodstatus *beschikbaar* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
@@ -189,6 +225,9 @@ begrippen:
       element: productieDatum
   - id: datum-einde-ondersteuning
     naam: Einde ondersteuning
+    ui:
+      label: Datum einde ondersteuning
+      toelichting: Mag in de toekomst liggen.
     groep: Datum per aanbodstatus
     definitie: Datum waarop de versie de aanbodstatus *einde ondersteuning* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
@@ -199,6 +238,9 @@ begrippen:
       element: einddatumOndersteuning
   - id: datum-teruggetrokken
     naam: Teruggetrokken
+    ui:
+      label: Datum teruggetrokken
+      toelichting: Mag in de toekomst liggen.
     groep: Datum per aanbodstatus
     definitie: Datum waarop de versie de aanbodstatus *teruggetrokken* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
@@ -218,6 +260,8 @@ begrippen:
   attributen:
   - id: naam
     naam: Dienstnaam
+    ui:
+      toelichting: De naam waaronder je de dienst aanbiedt.
     definitie: Korte naam van de dienst, zoals Azure voor een hostingdienst; zonder naam is een dienst niet te kiezen ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie)).
     type: tekst
     kardinaliteit: '1'
@@ -236,6 +280,8 @@ begrippen:
       element: leveranciersorganisatierol
   - id: omschrijving
     naam: Omschrijving
+    ui:
+      toelichting: Beschrijf in een paar zinnen wat de dienst inhoudt.
     definitie: Beschrijving van de dienst in een aantal zinnen.
     type: tekst
     kardinaliteit: '1'
@@ -265,6 +311,8 @@ begrippen:
       ontbreekt: true
 - id: hostingdienst
   naam: Hostingdienst
+  ui:
+    uitleg: Infrastructuur of platform waarop software draait, zoals Azure.
   soort: specialisatie
   van: dienst
   keuze: soort dienst
@@ -279,6 +327,8 @@ begrippen:
   attributen:
   - id: hostinglocatie
     naam: Hostinglocatie
+    ui:
+      toelichting: Kies alle gebieden waar de dienst kan hosten.
     definitie: Waar de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
@@ -288,6 +338,8 @@ begrippen:
       ontbreekt: true
   - id: jurisdictie
     naam: Jurisdictie
+    ui:
+      uitleg: Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht.
     definitie: Onder welk recht de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
@@ -297,6 +349,8 @@ begrippen:
       ontbreekt: true
 - id: adviesdienst
   naam: Adviesdienst
+  ui:
+    uitleg: Advies, bijvoorbeeld bij de keuze van software of een aanbesteding.
   soort: specialisatie
   van: dienst
   keuze: soort dienst
@@ -310,6 +364,8 @@ begrippen:
   vastlegging: Diensttype consultancy/advies.
 - id: compliancy
   naam: Compliancy
+  ui:
+    label: Ondersteunde standaard
   soort: entiteit
   archi: id-8532b652793d4f36846d32dd585fd2c8
   definitie: 'Opgave van de aanbieder dat een softwareproduct een standaardversie ondersteunt; ondersteunt het haar niet, dan is er geen compliancy. Een eigen objecttype en geen relatie, omdat een document erover *gaat*: het testrapport, een document met documenttype testrapport, dat een link of een bestand is; nul of meer per compliancy (besluit van de redacteur, 2026-12-12).'
@@ -330,6 +386,8 @@ begrippen:
   attributen:
   - id: richting
     naam: Richting
+    ui:
+      label: Richting van de gegevens
     definitie: Richting van de gegevensuitwisseling.
     type: waardenlijst
     waardenlijst: richting-gegevensuitwisseling
@@ -347,6 +405,9 @@ begrippen:
       ontbreekt: true
   - id: koppelingstatus
     naam: Koppelingstatus
+    ui:
+      label: Status van de koppeling
+      uitleg: 'In gebruik: minstens één afnemer gebruikt de koppeling. Aangeboden: een aanbieder biedt de koppeling aan.'
     definitie: Of de koppeling in gebruik is, aangeboden wordt, of beide (R16); vervangt de aanbodstatus van een koppeling.
     afgeleid: uit de gebruiken die de koppeling betreffen en de zekerheidsniveaus van de betrokken aanbieders.
     type: waardenlijst
@@ -389,6 +450,8 @@ begrippen:
       ontbreekt: true
   - id: protocol
     naam: Protocol
+    ui:
+      toelichting: Bijvoorbeeld API of bestandsoverdracht.
     definitie: Protocol waarmee deze kant gegevens uitwisselt; een intermediair kan het vertalen, zoals van bestandsoverdracht naar een API.
     type: waardenlijst
     waardenlijst: protocol
@@ -398,6 +461,8 @@ begrippen:
       element: typeKoppeling
   - id: maatwerk
     naam: Maatwerk
+    ui:
+      label: Worden er ook gegevens buiten een standaard uitgewisseld?
     definitie: Of deze kant ook gegevens buiten een standaard uitwisselt, als enige vorm of als uitbreiding op een standaard.
     type: ja/nee
     kardinaliteit: '1'
@@ -406,6 +471,8 @@ begrippen:
       ontbreekt: true
   - id: beschrijving-maatwerk
     naam: Beschrijving maatwerk
+    ui:
+      label: Beschrijving van het maatwerk
     definitie: Welke gegevens of welke werking buiten een standaard vallen.
     regel: Verplicht bij Maatwerk ja.
     type: tekst
@@ -415,6 +482,9 @@ begrippen:
       ontbreekt: true
 - id: heeft-aansluiting
   naam: Heeft aansluiting
+  ui:
+    label: Aansluitingen
+    uitleg: 'Hoe elke kant gegevens uitwisselt: protocol, standaarden en maatwerk.'
   soort: relatie
   van: koppeling
   naar: aansluiting
@@ -427,6 +497,9 @@ begrippen:
     ontbreekt: true
 - id: software-heeft-versie
   naam: Heeft versie
+  ui:
+    label: Versies
+    terug_label: Versie van
   soort: relatie
   van: software
   naar: softwareversie
@@ -440,6 +513,10 @@ begrippen:
     element: Voorziening wordt uitgegeven als Voorzieningversie
 - id: omvat
   naam: Omvat
+  ui:
+    label: Onderdelen
+    terug_label: Onderdeel van
+    uitleg: Een suite bestaat uit meer applicaties of systeemsoftware.
   soort: relatie
   van: software
   naar: software
@@ -453,6 +530,11 @@ begrippen:
     element: Voorzieningversie omvat Voorzieningversie
 - id: applicatie-is-geschikt-voor
   naam: Is geschikt voor
+  ui:
+    label: Referentiecomponenten
+    terug_label: Geschikte applicaties
+    toelichting: Kies de referentiecomponenten waarvoor de applicatie geschikt is.
+    uitleg: Een referentiecomponent beschrijft in de GEMMA een soort applicatie, zoals een zaaksysteem.
   soort: relatie
   van: applicatie
   naar: referentiecomponent
@@ -469,6 +551,10 @@ begrippen:
     element: Referentieconcept beschrijft Voorzieningversie
 - id: systeemsoftware-is-geschikt-voor
   naam: Is geschikt voor
+  ui:
+    label: Technologiecomponenten
+    terug_label: Geschikte systeemsoftware
+    toelichting: Kies de technologiecomponenten waarvoor de systeemsoftware geschikt is.
   soort: relatie
   van: systeemsoftware
   naar: technologiecomponent
@@ -482,6 +568,11 @@ begrippen:
     element: Referentieconcept beschrijft Voorzieningversie
 - id: beheert-of-raadpleegt
   naam: Beheert of raadpleegt
+  ui:
+    label: Bedrijfsobjecten
+    terug_label: Applicaties
+    toelichting: Kies de soorten gegevens die de applicatie beheert of raadpleegt.
+    uitleg: Een bedrijfsobject is in de GEMMA een soort gegevens, zoals Zaak of Natuurlijk persoon.
   soort: relatie
   van: applicatie
   naar: bedrijfsobject
@@ -495,6 +586,10 @@ begrippen:
     ontbreekt: true
 - id: dienst-is-aangeboden-voor-software
   naam: Is aangeboden voor
+  ui:
+    label: Aangeboden voor
+    terug_label: Diensten
+    toelichting: De software of koppelingen waarvoor je de dienst levert.
   soort: relatie
   van: dienst
   naar: software
@@ -508,6 +603,10 @@ begrippen:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
 - id: dienst-is-aangeboden-voor-koppeling
   naam: Is aangeboden voor
+  ui:
+    label: Aangeboden voor
+    terug_label: Diensten
+    toelichting: De software of koppelingen waarvoor je de dienst levert.
   soort: relatie
   van: dienst
   naar: koppeling
@@ -521,6 +620,10 @@ begrippen:
     element: Voorzieningaanbod heeft betrekking op Voorzieningversie
 - id: software-draait-op
   naam: Draait op
+  ui:
+    label: Hostingdiensten
+    terug_label: Software op deze dienst
+    toelichting: De hostingdiensten waarop je de software in de cloud levert.
   soort: relatie
   van: software
   naar: hostingdienst
@@ -560,6 +663,10 @@ begrippen:
       ontbreekt: true
 - id: dienst-maakt-gebruik-van
   naam: Maakt gebruik van
+  ui:
+    label: Onderliggende diensten
+    terug_label: Gebruikt door diensten
+    uitleg: Een andere dienst die je gebruikt om deze dienst te leveren, ook van een andere aanbieder.
   soort: relatie
   van: dienst
   naar: dienst
@@ -573,6 +680,9 @@ begrippen:
     element: Voorzieningaanbod omvat Voorzieningaanbod
 - id: software-heeft-compliancy
   naam: Heeft
+  ui:
+    label: Ondersteunde standaarden
+    terug_label: Software
   soort: relatie
   van: software
   naar: compliancy
@@ -586,6 +696,9 @@ begrippen:
     element: Voorzieningversie ondersteunt Standaardversie
 - id: compliancy-betreft
   naam: Betreft
+  ui:
+    label: Standaardversie
+    toelichting: Kies de standaard en de versie die de software ondersteunt.
   soort: relatie
   van: compliancy
   naar: standaardversie
@@ -599,6 +712,8 @@ begrippen:
     element: Voorzieningversie ondersteunt Standaardversie
 - id: interne-koppeling
   naam: Heeft interne koppeling met
+  ui:
+    label: Koppelingen met applicaties
   soort: relatie
   van: applicatie
   naar: applicatie
@@ -616,6 +731,9 @@ begrippen:
   vastlegging: Koppelingtype Intern; volgt uit wat de koppeling verbindt.
 - id: externe-koppeling
   naam: Heeft externe koppeling met
+  ui:
+    label: Koppelingen met buitengemeentelijke voorzieningen
+    terug_label: Koppelingen met applicaties
   soort: relatie
   van: applicatie
   naar: buitengemeentelijke-voorziening
@@ -642,6 +760,8 @@ begrippen:
   terugnaam: Is intermediair van
   ui:
     label: Intermediair
+    toelichting: De software waarlangs de koppeling loopt, zoals een servicebus; leeg als de applicaties rechtstreeks koppelen.
+    terug_label: Intermediair voor
   archi: id-23f3445a519f48bd9315e59a5de36ada
   definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*; besluit van de redacteur, 2026-12-12 (hoogstens één)'
@@ -650,6 +770,10 @@ begrippen:
     ontbreekt: true
 - id: wisselt-uit
   naam: Wisselt uit
+  ui:
+    label: Uitgewisselde gegevens
+    terug_label: Uitgewisseld in koppelingen
+    toelichting: Kies de bedrijfsobjecten die de koppeling uitwisselt.
   soort: relatie
   van: koppeling
   naar: bedrijfsobject
@@ -664,6 +788,10 @@ begrippen:
     ontbreekt: true
 - id: ondersteunt
   naam: Ondersteunt
+  ui:
+    label: Standaarden
+    terug_label: Ondersteund in aansluitingen
+    toelichting: Kies de standaardversies waarmee deze kant gegevens uitwisselt.
   soort: relatie
   van: aansluiting
   naar: standaardversie
@@ -712,6 +840,9 @@ begrippen:
     ontbreekt: true
 - id: software-is-geregistreerd-door
   naam: Is geregistreerd door
+  ui:
+    label: Geregistreerd door
+    terug_label: Registraties
   soort: relatie
   van: software
   naar: organisatie
@@ -726,6 +857,9 @@ begrippen:
     ontbreekt: true
 - id: dienst-is-geregistreerd-door
   naam: Is geregistreerd door
+  ui:
+    label: Geregistreerd door
+    terug_label: Registraties
   soort: relatie
   van: dienst
   naar: organisatie
@@ -739,6 +873,9 @@ begrippen:
     ontbreekt: true
 - id: koppeling-is-geregistreerd-door
   naam: Is geregistreerd door
+  ui:
+    label: Geregistreerd door
+    terug_label: Registraties
   soort: relatie
   van: koppeling
   naar: organisatie
@@ -836,6 +973,8 @@ begrippen:
     ontbreekt: true
 - id: niet-ondersteund
   naam: Niet ondersteund
+  ui:
+    uitleg: De aanbieder kent de koppeling, maar werkt er niet aan mee.
   soort: waarde
   van: zekerheidsniveau
   definitie: 'De aanbieder kent de koppeling, maar werkt er niet aan mee en doet geen uitspraak over de werking. Een zichtbare uitspraak zonder werking: zij houdt een koppeling niet in stand, maakt haar niet aangeboden en de aanbieder geen registratiebeheerder (R3, R16).'
@@ -843,18 +982,24 @@ begrippen:
   andere_termen: 'Eerder in de wiki: Afgewezen (ja/nee bij de koppeling)'
 - id: bevestiging
   naam: Bevestiging
+  ui:
+    uitleg: De aanbieder bevestigt dat de koppeling nu werkt.
   soort: waarde
   van: zekerheidsniveau
   definitie: De aanbieder bevestigt dat de koppeling nu werkt, zonder toezegging over de toekomst.
   bron: besluit van de redacteur, 2026-12-12
 - id: inspanningsverklaring
   naam: Inspanningsverklaring
+  ui:
+    uitleg: De aanbieder spant zich in om de koppeling werkend te houden.
   soort: waarde
   van: zekerheidsniveau
   definitie: De aanbieder spant zich in om de koppeling werkend te houden.
   bron: besluit van de redacteur, 2026-12-12
 - id: toezegging
   naam: Toezegging
+  ui:
+    uitleg: De aanbieder houdt de koppeling werkend bij nieuwe versies.
   soort: waarde
   van: zekerheidsniveau
   definitie: De aanbieder houdt de koppeling werkend bij nieuwe releases en wijzigt niets eenzijdig; ondersteunt een aansluiting een standaard, dan voert hij wijzigingen in die standaard binnen een redelijke termijn door; waar nodig maakt hij afspraken met de aanbieders aan de andere kant.

@@ -303,6 +303,9 @@ begrippen:
     ontbreekt: true
 - id: gebruik-is-geregistreerd-door
   naam: Is geregistreerd door
+  ui:
+    label: Geregistreerd door
+    terug_label: Registraties
   soort: relatie
   van: gebruik
   naar: organisatie

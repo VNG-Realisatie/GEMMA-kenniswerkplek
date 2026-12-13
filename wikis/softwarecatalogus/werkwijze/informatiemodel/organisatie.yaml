@@ -360,6 +360,9 @@ begrippen:
     element: is onderdeel van
 - id: aanbieder-is-eigenaar-van-software
   naam: Is eigenaar van
+  ui:
+    label: Applicaties en systeemsoftware
+    terug_label: Aanbieder
   soort: relatie
   van: aanbieder
   naar: software
@@ -373,6 +376,9 @@ begrippen:
     element: Leveranciersorganisatie heeft Voorzieningaanbod
 - id: aanbieder-is-eigenaar-van-dienst
   naam: Is eigenaar van
+  ui:
+    label: Diensten
+    terug_label: Aanbieder
   soort: relatie
   van: aanbieder
   naar: dienst
@@ -386,6 +392,9 @@ begrippen:
     element: Leveranciersorganisatie heeft Voorzieningaanbod
 - id: geeft-zekerheid-over
   naam: Geeft zekerheid over
+  ui:
+    label: Zekerheid over koppelingen
+    terug_label: Zekerheid van aanbieders
   soort: relatie
   van: aanbieder
   naar: koppeling
@@ -410,6 +419,8 @@ begrippen:
       ontbreekt: true
   - id: toelichting
     naam: Toelichting
+    ui:
+      label: Toelichting op de zekerheid
     definitie: Uitleg van de aanbieder bij zijn zekerheidsniveau, zoals waarom hij de koppeling niet ondersteunt; de standaardversies waarvoor het geldt, staan in de aansluitingen.
     type: tekst
     kardinaliteit: 0..1
@@ -457,6 +468,9 @@ begrippen:
     element: Organisatie behoort tot Sector
 - id: aanbieder-is-geregistreerd-door
   naam: Is geregistreerd door
+  ui:
+    label: Geregistreerd door
+    terug_label: Registraties
   soort: relatie
   van: aanbieder
   naar: organisatie
