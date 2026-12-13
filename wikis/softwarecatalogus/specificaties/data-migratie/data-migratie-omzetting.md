@@ -197,13 +197,13 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `product_version_id_2`, een external component | Applicatie A *heeft externe koppeling met* de Buitengemeentelijke voorziening op `field_guid`, met de Koppeling als relatieklasse | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | `product_version_id_intermediair` | Koppeling *loopt via* het Softwareproduct van die versie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_direction` | Richting, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `connection_protocol` | Protocol, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `norm_version_id` | Koppeling *implementeert* de Standaardversie op `field_guid` van de node norm version | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `connection_protocol` | Protocol van het gebruik van de koppeling door die afnemer, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `norm_version_id` | Het gebruik van de koppeling door die afnemer *implementeert* de Standaardversie op `field_guid` van de node norm version (besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); de koppeling krijgt geen aansluiting | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` | Gebruiksstatus van het gebruik van de koppeling, zie [Waarden: gebruiksstatus](#waarden-gebruiksstatus) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `state_date` | Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; registraties met dezelfde kanten, richting en intermediair, ook met A en B omgewisseld en de richting omgekeerd, worden één Koppeling (R10), zonder zekerheidsniveaus, met als registrator VNG en Registratiebeheerder VNG (R3) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| type norm, custom, unknown | niet migreren; interne of externe koppeling volgt uit wat de koppeling verbindt | besluit, [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) |
+| type norm, custom, unknown | Maatwerk van het gebruik van de koppeling: custom ja, norm nee, unknown leeg; interne of externe koppeling volgt uit wat de koppeling verbindt | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 
 ### Waarden: richting
 
@@ -217,7 +217,7 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| Webservices; Digikoppeling-WUS; Digikoppeling-ebMS; Digikoppeling-grote-berichten; Bestandsoverdracht; Upload naar portaal; Message Queue; Database koppeling | een waarde met dezelfde naam, die de migratie aan de waardenlijst toevoegt; hebben de gebruiken van een koppeling verschillende protocollen, dan het alfabetisch eerste | besluit |
+| Webservices; Digikoppeling-WUS; Digikoppeling-ebMS; Digikoppeling-grote-berichten; Bestandsoverdracht; Upload naar portaal; Message Queue; Database koppeling | een waarde met dezelfde naam, die de migratie aan de waardenlijst toevoegt; elk gebruik houdt het protocol van de eigen registratie | besluit |
 | leeg | geen Protocol (optioneel) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 
 ## Addendum en overig

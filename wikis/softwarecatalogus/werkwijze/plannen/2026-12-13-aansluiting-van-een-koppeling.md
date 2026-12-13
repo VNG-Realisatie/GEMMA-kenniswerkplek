@@ -45,4 +45,4 @@ Blok 1 en 2 in deze Sessie als de context het toelaat.
 
 ## Handoff
 
-Gedaan (2026-12-13): besluiten hierboven; blok 1 (model, render, pytest, Archi-export: 1 nieuw element, 4 nieuwe relaties, *implementeert* van Koppeling vervalt in de export). Daarna: verplichte aansluiting en *realiseert* Standaard bij een voorziening (model). Volgende: blok 2.
+Gedaan (2026-12-13): besluiten hierboven; blok 1 (model, render, pytest, Archi-export in `.work/archi-export/`: Aansluiting nieuw, *heeft aansluiting*, *ondersteunt*, Gebruik *implementeert* en Buitengemeentelijke voorziening *realiseert* Standaard nieuw, Koppeling *implementeert* vervalt); blok 2 (Gebruik 40, 41, 42, 45; Referentiearchitectuur 72, 73; API 104, 106, 107; Toegangsbeveiliging 79 met Wijzigingen-rij; Data-migratie 30 en de omzetting; Begrippen). Volgende: blok 3, de redacteur leest Gebruik 40 en 41 en Data-migratie 30 (controlelijst in de [handoff](../../handoff.md#advies-en-startprompt)).

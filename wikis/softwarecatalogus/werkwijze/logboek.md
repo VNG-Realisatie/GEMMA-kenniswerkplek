@@ -2,6 +2,11 @@
 
 Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
 
+## 2026-12-13
+
+- Aansluiting van een koppeling, blok 1 en 2 ([plan](plannen/2026-12-13-aansluiting-van-een-koppeling.md)): Aansluiting per kant met Kant, Protocol, Maatwerk, Beschrijving maatwerk en *ondersteunt* Standaardversie (R17); Gebruik *implementeert* Standaardversie, met Protocol en Maatwerk (R18); Buitengemeentelijke voorziening *realiseert* Standaard uit de GEMMA. Gebruik 40, 41, 42 en 45, Referentiearchitectuur 72 en 73, API 104, 106 en 107, Toegangsbeveiliging 79, Data-migratie 30 met de omzetting en Begrippen bijgewerkt.
+- Impact GIV-Gemeenten, blok 3: Aanbod 2, 3, 5 en 21, Gebruik 31 en 36, Organisatie 66 en 71 (ook 68 en 70) beoordeeld en verwerkt.
+
 ## 2026-12-12
 
 - Koppeling zonder eigenaar, blok 3: de redacteur las Gebruik 40 en Data-migratie 30 en keurde de afgeleide punten goed, met twee wijzigingen: een betrokken aanbieder kan een afnemer het gebruik van een koppeling voorstellen (Aanbod 8, Gebruik 38 en 40, Toegangsbeveiliging 79 en 84), en na het samenvoegen van aanbieders bepaalt de resulterende aanbieder welk zekerheidsniveau blijft (Organisatie 65).
