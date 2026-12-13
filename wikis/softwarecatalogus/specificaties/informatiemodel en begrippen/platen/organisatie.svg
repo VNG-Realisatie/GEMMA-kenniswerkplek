@@ -22,16 +22,16 @@
 </g>
 <g id="node14" class="node">
 <title>account</title>
-<path fill="#f9d2d6" stroke="#b2323f" d="M222.5,-365.78C222.5,-365.78 102.75,-365.78 102.75,-365.78 96.75,-365.78 90.75,-359.78 90.75,-353.78 90.75,-353.78 90.75,-341.78 90.75,-341.78 90.75,-335.78 96.75,-329.78 102.75,-329.78 102.75,-329.78 222.5,-329.78 222.5,-329.78 228.5,-329.78 234.5,-335.78 234.5,-341.78 234.5,-341.78 234.5,-353.78 234.5,-353.78 234.5,-359.78 228.5,-365.78 222.5,-365.78"/>
-<text xml:space="preserve" text-anchor="start" x="112.75" y="-345.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gebruikersaccount</text>
+<path fill="#f9d2d6" stroke="#b2323f" d="M216.5,-365.78C216.5,-365.78 96.75,-365.78 96.75,-365.78 90.75,-365.78 84.75,-359.78 84.75,-353.78 84.75,-353.78 84.75,-341.78 84.75,-341.78 84.75,-335.78 90.75,-329.78 96.75,-329.78 96.75,-329.78 216.5,-329.78 216.5,-329.78 222.5,-329.78 228.5,-335.78 228.5,-341.78 228.5,-341.78 228.5,-353.78 228.5,-353.78 228.5,-359.78 222.5,-365.78 216.5,-365.78"/>
+<text xml:space="preserve" text-anchor="start" x="106.75" y="-345.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Gebruikersaccount</text>
 </g>
 <g id="edge15" class="edge">
 <title>organisatie&#45;&gt;account</title>
-<path fill="none" stroke="black" d="M302.69,-483.41C250.96,-467.88 195.27,-440.93 163.62,-394.28 160.19,-389.21 158.74,-383.04 158.39,-376.9"/>
-<polygon fill="black" stroke="black" points="158.72,-367.35 162.87,-377.5 158.59,-371.13 158.38,-377.34 158.38,-377.34 158.38,-377.34 158.59,-371.13 153.88,-377.19 158.72,-367.35"/>
-<text xml:space="preserve" text-anchor="middle" x="253.62" y="-385.73" font-family="Helvetica,sans-Serif" font-size="9.00">Heeft aanspreekpunt / Is aanspreekpunt van</text>
-<text xml:space="preserve" text-anchor="middle" x="147.11" y="-381.49" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
-<text xml:space="preserve" text-anchor="middle" x="287.91" y="-463.81" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<path fill="none" stroke="black" d="M302.73,-484.92C249.05,-469.67 190.65,-442.53 157.62,-394.28 154.17,-389.23 152.71,-383.06 152.36,-376.92"/>
+<polygon fill="black" stroke="black" points="152.69,-367.37 156.84,-377.52 152.56,-371.14 152.35,-377.36 152.35,-377.36 152.35,-377.36 152.56,-371.14 147.85,-377.2 152.69,-367.37"/>
+<text xml:space="preserve" text-anchor="middle" x="250.62" y="-385.73" font-family="Helvetica,sans-Serif" font-size="9.00">Heeft contactpersoon / Is contactpersoon voor</text>
+<text xml:space="preserve" text-anchor="middle" x="141.08" y="-381.51" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
+<text xml:space="preserve" text-anchor="middle" x="287.71" y="-465.54" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="node16" class="node">
 <title>g0</title>

@@ -43,7 +43,7 @@ begrippen:
   - id: algemeen-e-mailadres
     naam: Algemeen e-mailadres
     groep: Contactgegevens
-    definitie: Algemeen contactadres; vervangt het aanspreekpunt niet. De contactgegevens van de organisatie zijn niet de contactpersoon van een softwareproduct, een dienst of een gebruik.
+    definitie: Algemeen contactadres; vervangt de contactpersoon van de organisatie niet, en ook niet de contactpersoon van een softwareproduct, een dienst of een gebruik.
     type: e-mailadres
     kardinaliteit: '1'
     bron: '[document Registratie van organisaties](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)'
@@ -414,17 +414,17 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-01 ([Organisatie 67](../eisen/organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   giv:
     ontbreekt: true
-- id: heeft-aanspreekpunt
-  naam: Heeft aanspreekpunt
+- id: organisatie-heeft-contactpersoon
+  naam: Heeft contactpersoon
   soort: relatie
   van: organisatie
   naar: account
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 1..*
-  terugnaam: Is aanspreekpunt van
-  definitie: 'Wie de organisatie vertegenwoordigt bij de catalogus en benaderd kan worden over haar registratie; elke organisatie heeft er minstens één. Het gebruikersaccount is aan de organisatie gekoppeld (R9); aanspreekpunt zijn geeft geen rechten, die volgen uit de gebruikersrollen in de accountkoppeling.'
-  bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersrol `isAanspreekpunt`; besluiten van de redacteur, 2026-12-01 en 2026-12-12 (relatie, geen ja/nee bij de contactpersoon)'
-  andere_termen: 'Archi-model en eerder in de wiki: Contactpersoon met `isAanspreekpunt`. Document §6 stap 7: contactpersoon. [#65](../../bronduidingen/issues/65.md) r13: "Contactpersoon namens de organisatie". [#73](../../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../../todo.md))'
+  terugnaam: Is contactpersoon voor
+  definitie: 'Wie de organisatie vertegenwoordigt bij de catalogus en benaderd kan worden over de organisatie en haar registratie; elke organisatie heeft er minstens één. Het gebruikersaccount is aan de organisatie gekoppeld (R9); contactpersoon zijn geeft geen rechten, die volgen uit de gebruikersrollen in de accountkoppeling. Zichtbaar zoals de organisatie (R19).'
+  bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersrol `isAanspreekpunt`; besluiten van de redacteur, 2026-12-01 en 2026-12-12 (relatie, geen ja/nee bij de contactpersoon) en 2026-12-13 (één rol Contactpersoon)'
+  andere_termen: 'Document §4 en §9 en eerder in de wiki: aanspreekpunt (*heeft aanspreekpunt*). Archi-model: Contactpersoon met `isAanspreekpunt`. Document §6 stap 7: contactpersoon. [#65](../../bronduidingen/issues/65.md) r13: "Contactpersoon namens de organisatie". [#73](../../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../../todo.md))'
   giv:
     element: Gebruikersrol, isAanspreekpunt
 - id: r1-afnemer

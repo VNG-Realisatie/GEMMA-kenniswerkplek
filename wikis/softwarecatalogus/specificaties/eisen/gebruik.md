@@ -142,7 +142,7 @@ Geen.
 |---|---|
 | PvE 33 | "Als gebruik-raadpleger wil ik kunnen "gluren bij de buren" om te bekijken welke pakketten bij een andere gemeente in gebruik zijn, zodat ik contact kan opnemen om kennis te delen." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
 | Omschrijving | Een gebruiker van een gemeente of samenwerking kiest een andere gemeente of samenwerking en bekijkt haar applicatieoverzicht, met dezelfde filters als het eigen overzicht, zodat hij contact kan opnemen om kennis te delen. Het scherm laat zien van welke organisatie de gegevens zijn. Wie wat ziet, staat bij [32](#32-zoeken-en-filteren-in-al-het-gebruik). |
-| Informatiemodel | Gebruik door een Afnemer, *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Organisatie met Contactgegevens, *heeft aanspreekpunt* Gebruikersaccount ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
+| Informatiemodel | Gebruik door een Afnemer, *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Organisatie met Contactgegevens, *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -157,7 +157,7 @@ Geen.
 - Het applicatieoverzicht van een andere afnemer heeft dezelfde filters als het eigen applicatieoverzicht ([31](#31-het-eigen-applicatieoverzicht-filteren)) *(afgeleid: het is hetzelfde overzicht van een andere organisatie)*.
 - Voorgestelde UX-uitwerking: "Toon bij het raadplegen van een andere gemeente duidelijk van welke organisatie de gegevens zijn en dat deze niet namens die gemeente worden bewerkt." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md))
 - Om contact op te nemen ziet hij bij een gebruik de contactpersoon ([37](#37-alle-informatie-over-de-eigen-applicaties)), en bij de organisatie haar contactgegevens ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)) *(afgeleid: een gebruik heeft in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) een contactpersoon)*.
-- Heeft een gebruik geen contactpersoon, dan toont de catalogus het aanspreekpunt van de organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)).
+- Heeft een gebruik geen contactpersoon, dan toont de catalogus de contactpersonen van de organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)).
 
 *Vergelijkbare gemeenten*
 

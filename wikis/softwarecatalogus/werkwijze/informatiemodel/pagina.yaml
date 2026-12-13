@@ -45,7 +45,7 @@ aanvullingen_pagina:
   - 'Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waaraan de catalogus haar herkent bij inlezen en exporteren; het GIV-Gemeenten zelf noemt alleen de soort.'
 praatplaat:
   tekst:
-  - 'De praatplaat toont de kern: wie aanbiedt en afneemt, wat er wordt aangeboden, afgesproken en gebruikt, en waarvoor. Weggelaten zijn attributen, kardinaliteiten, regels, de soorten organisatie en software, en de objecten die details uitwerken: softwareversie, compliancy, aansluiting, document, sector, GEMMA-domein en de soorten referentieconcept, en de relaties voor aanspreekpunt en contactpersoon. Een relatie vanaf een weggelaten soort staat bij het algemene objecttype, zoals Softwareproduct *is geschikt voor* Referentieconcept. Het volledige overzicht staat [achteraan](#overzicht-van-alle-domeinen).'
+  - 'De praatplaat toont de kern: wie aanbiedt en afneemt, wat er wordt aangeboden, afgesproken en gebruikt, en waarvoor. Weggelaten zijn attributen, kardinaliteiten, regels, de soorten organisatie en software, en de objecten die details uitwerken: softwareversie, compliancy, aansluiting, document, sector, GEMMA-domein en de soorten referentieconcept, en de relaties voor de contactpersoon. Een relatie vanaf een weggelaten soort staat bij het algemene objecttype, zoals Softwareproduct *is geschikt voor* Referentieconcept. Het volledige overzicht staat [achteraan](#overzicht-van-alle-domeinen).'
   objecten:
   - organisatie
   - aanbieder
@@ -135,6 +135,9 @@ wijzigingen:
   - datum: '2026-12-13'
     wijziging: 'Nieuw objecttype [Aansluiting](#aansluiting): hoe een kant van een koppeling gegevens uitwisselt, met Kant, Protocol, Maatwerk, Beschrijving maatwerk en *ondersteunt* Standaardversie; één zonder intermediair, één per kant met een intermediair, vastgelegd door een betrokken aanbieder die zekerheid geeft (R17, R3). Protocol gaat van Koppeling naar Aansluiting; Koppeling *implementeert* Standaardversie (hoogstens één) wordt Aansluiting *ondersteunt* Standaardversie (meer). Een gebruik van een koppeling *implementeert* standaardversies en heeft Protocol en Maatwerk: wat de afnemer zelf heeft gebouwd (R18). Het zekerheidsniveau geldt voor de koppeling met haar aansluitingen, niet per standaardversie. Nieuwe relatie Buitengemeentelijke voorziening *realiseert* Standaard, uit de GEMMA, voor de keuzelijst aan de kant van een voorziening.'
     reden: 'Afnemers gebruiken op dezelfde koppeling verschillende standaarden en versies, een intermediair vertaalt tussen standaarden, versies en protocollen of van een standaard naar maatwerk, en aanbieders voegen gegevens buiten de standaard toe; een koppeling met hoogstens één standaardversie kon dat niet uitdrukken. Besluiten van de redacteur, 2026-12-13.'
+  - datum: '2026-12-13'
+    wijziging: 'Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon: Organisatie *heeft contactpersoon* Gebruikersaccount (minstens één) vervangt *heeft aanspreekpunt*, naast Softwareproduct, Dienst en Gebruik *heeft contactpersoon*. Nieuwe regel R19: een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is.'
+    reden: 'Voor de redacteur is er geen verschil tussen aanspreekpunt en contactpersoon; de relatie bepaalt waarvoor iemand contactpersoon is en wie hem ziet. Besluit van de redacteur, 2026-12-13.'
 eis:
   kop: Eis uit het PvE
   tekst: |

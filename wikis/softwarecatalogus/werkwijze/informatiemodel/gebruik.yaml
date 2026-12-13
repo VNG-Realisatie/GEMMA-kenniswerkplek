@@ -293,7 +293,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is contactpersoon voor
   archi: id-e610a0dcd7fd4e6dab327a6fa3685ede
-  definitie: Wie bij de afnemer vragen over het gebruik beantwoordt.
+  definitie: Wie bij de afnemer vragen over het gebruik beantwoordt; zichtbaar zoals het gebruik (R19).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Contactpersoon'
   giv:
     ontbreekt: true

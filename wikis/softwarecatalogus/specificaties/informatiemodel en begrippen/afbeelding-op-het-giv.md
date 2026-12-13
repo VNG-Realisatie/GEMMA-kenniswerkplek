@@ -155,7 +155,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Licentie | *ontbreekt in het GIV* |
 | Licentievorm | *ontbreekt in het GIV* |
 | Organisatie | `Organisatie` — *bewuste afwijking:* geen `kvk-nummer` als unieke aanduiding: een community is geen rechtspersoon, en de keuze tussen holding en werkmaatschappij verdwijnt (besluit van de redacteur, 2026-12-01) |
-| Organisatie heeft aanspreekpunt Gebruikersaccount | `Gebruikersrol, isAanspreekpunt` |
+| Organisatie heeft contactpersoon Gebruikersaccount | `Gebruikersrol, isAanspreekpunt` |
 | Organisatie: Contactgegevens: Algemeen e-mailadres | *ontbreekt in het GIV* |
 | Organisatie: Contactgegevens: Telefoonnummer | *ontbreekt in het GIV* |
 | Organisatie: Contactgegevens: Website | *ontbreekt in het GIV* |

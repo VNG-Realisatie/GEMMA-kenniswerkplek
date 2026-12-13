@@ -5,10 +5,10 @@ begrippen:
   naam: Gebruikersaccount
   soort: entiteit
   archi: id-69bbb559622b4095a33936cc66b047f6
-  definitie: 'Een persoon die de catalogus gebruikt, met zijn digitale identiteit en contactgegevens; treedt via een of meer accountkoppelingen op namens organisaties ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). Namens een organisatie kan hij haar aanspreekpunt zijn, en contactpersoon voor een softwareproduct, een dienst of een gebruik; of hij bij die organisatie in dienst is, legt de catalogus niet vast (besluit van de redacteur, 2026-12-12).'
+  definitie: 'Een persoon die de catalogus gebruikt, met zijn digitale identiteit en contactgegevens; treedt via een of meer accountkoppelingen op namens organisaties ([Toegangsbeveiliging 81](../eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie)). Namens een organisatie kan hij contactpersoon zijn voor de organisatie, een softwareproduct, een dienst of een gebruik; of hij bij die organisatie in dienst is, legt de catalogus niet vast (besluit van de redacteur, 2026-12-12).'
   bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersaccount; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Account (Gebruikersaccount); [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §10'
-  andere_termen: 'Eerder in de wiki en Archi-model: Account. Contactpersoon en aanspreekpunt zijn rollen van een gebruikersaccount, geen eigen objecten. In de catalogus: gebruiker'
-  vastlegging: 'Het onderliggende platform bepaalt wat in een account verplicht is; de verplichte naam van een aanspreekpunt of contactpersoon (R8) mag daarom apart van het account worden vastgelegd (besluit van de redacteur, 2026-12-03).'
+  andere_termen: 'Eerder in de wiki en Archi-model: Account. Contactpersoon is een rol van een gebruikersaccount, geen eigen object; aanspreekpunt heet nu contactpersoon van de organisatie. In de catalogus: gebruiker'
+  vastlegging: 'Het onderliggende platform bepaalt wat in een account verplicht is; de verplichte naam van een contactpersoon (R8) mag daarom apart van het account worden vastgelegd (besluit van de redacteur, 2026-12-03).'
   giv:
     element: Gebruikersaccount
     afwijking: 'zonder `wachtwoord`: authenticatie valt buiten het model'
@@ -91,19 +91,26 @@ begrippen:
     giv:
       element: roltype
 - id: r8-naam-contactpersoon
-  naam: Een gebruikersaccount dat aanspreekpunt of contactpersoon is, heeft een voornaam en achternaam
+  naam: Een gebruikersaccount dat contactpersoon is, heeft een voornaam en achternaam
   soort: regel
   nummer: R8
   bij: account
   definitie: Wie gebruikers met vragen benaderen, wordt bij naam getoond; voor andere gebruikersaccounts is de naam optioneel.
   bron: besluit van de redacteur, 2026-12-12 (naam van de contactpersoon verplicht)
 - id: r9-namens-de-eigen-organisatie
-  naam: Een aanspreekpunt of contactpersoon treedt op namens de organisatie waarvoor hij die rol heeft
+  naam: Een contactpersoon treedt op namens de organisatie waarvoor hij die rol heeft
   soort: regel
   nummer: R9
   bij: account
-  definitie: 'Het gebruikersaccount is gekoppeld aan (accountkoppeling): de organisatie waarvan het aanspreekpunt is; de aanbieder die eigenaar is van het softwareproduct of de dienst waarvoor het contactpersoon is; de afnemer die het gebruik registreert waarvoor het contactpersoon is. Zo kan iemand die bij een gemeente werkt, contactpersoon zijn voor een gebruik van een samenwerking, en aanspreekpunt van een community.'
+  definitie: 'Het gebruikersaccount is gekoppeld aan (accountkoppeling): de organisatie waarvoor het contactpersoon is; de aanbieder die eigenaar is van het softwareproduct of de dienst waarvoor het contactpersoon is; de afnemer die het gebruik registreert waarvoor het contactpersoon is. Zo kan iemand die bij een gemeente werkt, contactpersoon zijn voor een gebruik van een samenwerking en voor een community.'
   bron: besluit van de redacteur, 2026-12-12
+- id: r19-zichtbaarheid-contactpersoon
+  naam: Een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is
+  soort: regel
+  nummer: R19
+  bij: account
+  definitie: 'De relatie bepaalt de zichtbaarheid: de contactpersoon van een organisatie met deelname Aanbieder, en van een softwareproduct of dienst waarvan de aanbieder de gegevens bijhoudt, is publiek; die van een organisatie die alleen afnemer is, en van een gebruik, wordt gedeeld met andere gemeenten en samenwerkingen, zoals het gebruik. Een gebruikersaccount dat nergens contactpersoon voor is, is alleen zichtbaar binnen de eigen organisatie. Het formulier toont bij elke contactpersoon voor wie hij zichtbaar is.'
+  bron: besluit van de redacteur, 2026-12-13 ([Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten))
 - id: gebruikersrol
   naam: Gebruikersrol
   soort: waardenlijst

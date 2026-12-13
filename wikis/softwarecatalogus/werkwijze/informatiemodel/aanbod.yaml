@@ -672,7 +672,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is contactpersoon voor
   archi: id-54292beee01e4174a662fc701b0eeeee
-  definitie: Wie vragen over het softwareproduct beantwoordt.
+  definitie: Wie vragen over het softwareproduct beantwoordt; zichtbaar zoals het softwareproduct (R19).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon; [PvE 70](../../bronduidingen/documenten/pve-bijlage-1-2.md)'
   giv:
     ontbreekt: true
@@ -685,7 +685,7 @@ begrippen:
   kardinaliteit_naar: 0..*
   terugnaam: Is contactpersoon voor
   archi: id-152b83ae74cf47f990c12be4a41e0543
-  definitie: Wie vragen over de dienst beantwoordt.
+  definitie: Wie vragen over de dienst beantwoordt; zichtbaar zoals de dienst (R19).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Contactpersoon'
   giv:
     ontbreekt: true

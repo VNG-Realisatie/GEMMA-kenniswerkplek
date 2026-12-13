@@ -83,13 +83,16 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen. Tot de activering heeft het account de accountstatus uitgenodigd.
 - Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
 - "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
-- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres en telefoonnummer ([#65](../../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Gebruikersaccount; een contactpersoon of aanspreekpunt heeft geen eigen gegevens ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount)).
+- De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres en telefoonnummer ([#65](../../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Gebruikersaccount; een contactpersoon heeft geen eigen gegevens ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount)).
 - De catalogus legt geen functie van een gebruiker vast: een functie hoort bij één organisatie, en een gebruikersaccount kan aan meer organisaties gekoppeld zijn.
 
-*Aanspreekpunt en contactpersoon*
+*Contactpersoon*
 
-- Een beheerder wijst de aanspreekpunten van de eigen organisatie aan, een aanbod-beheerder of gebruik-beheerder de contactpersonen van haar applicaties, diensten of gebruiken, steeds uit de accounts die aan de eigen organisatie gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9).
-- Een account zonder voornaam en achternaam is niet te kiezen als aanspreekpunt of contactpersoon, en wie die rol heeft, maakt zijn naam niet leeg ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R8). Een gemigreerd aanspreekpunt of contactpersoon zonder naam is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+- Contactpersoon is één rol; de relatie bepaalt waarvoor iemand contactpersoon is: de organisatie, een applicatie, een dienst of een gebruik (besluit van de redacteur, 2026-12-13).
+- Een beheerder wijst de contactpersonen van de eigen organisatie aan, een aanbod-beheerder of gebruik-beheerder de contactpersonen van haar applicaties, diensten of gebruiken, steeds uit de accounts die aan de eigen organisatie gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9).
+- Een account zonder voornaam en achternaam is niet te kiezen als contactpersoon, en wie die rol heeft, maakt zijn naam niet leeg ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R8). Een gemigreerde contactpersoon zonder naam is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+- Een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R19): die van een aanbieder, en van een applicatie of dienst waarvan de aanbieder de gegevens bijhoudt, is publiek; die van een organisatie die alleen afnemer is, en van een gebruik, wordt gedeeld met andere gemeenten en samenwerkingen. Een account dat nergens contactpersoon voor is, ziet alleen de eigen organisatie (besluit van de redacteur, 2026-12-13).
+- Het formulier toont bij elke contactpersoon voor wie hij zichtbaar is: bij een aanbieder "Publiek zichtbaar", bij een afnemer "Gedeeld met andere gemeenten en samenwerkingen" (besluit van de redacteur, 2026-12-13).
 - Elk account logt in met twee factoren, ook een raadpleger; welke factoren, staat in [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
 
 *Continuïteit en inactiviteit*
@@ -108,15 +111,15 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - "Het intrekken van rechten werkt direct, ook binnen een bestaande sessie." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
 - "Het intrekken van één rol laat alleen de overige, nog geldige rechten bestaan." ([document §7.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
 - "Verwijdering van een organisatiekoppeling laat de rechten bij andere organisaties intact." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)) Voorbeeld: "een gebruiker beheert gemeente A, gemeente B en samenwerking C. De beheerder van gemeente A trekt de toegang tot A in. De gebruiker kan daarna nog werken voor B en C, volgens de daar toegekende rechten" ([document §7.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)).
-- Trekt een beheerder een accountkoppeling met de eigen organisatie in, dan waarschuwt de catalogus vooraf en noemt hij waar het account voor die organisatie aanspreekpunt of contactpersoon is; na bevestiging vervallen die rollen (R9).
+- Trekt een beheerder een accountkoppeling met de eigen organisatie in, dan waarschuwt de catalogus vooraf en noemt hij waar het account voor die organisatie contactpersoon is; na bevestiging vervallen die rollen (R9).
 - Een applicatie, dienst of gebruik waarvan de contactpersoon vervalt, is een object zonder contactpersoon, zoals een dat er nooit een had ([Aanbod 3](aanbod.md#3-contactpersoon-per-applicatie)); er is geen terugval. Wat vervalt, ziet alleen de organisatie zelf, bij de waarschuwing (besluit van de redacteur, 2026-12-12).
-- Het laatste aanspreekpunt van een organisatie kan niet worden ingetrokken zonder opvolger.
+- De laatste contactpersoon van een organisatie kan niet worden ingetrokken zonder opvolger.
 - "Het verwijderen van organisatierechten is een andere handeling dan het verwijderen of blokkeren van het gehele account." ([document §7.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
 - De functioneel beheerder blokkeert (accountstatus geblokkeerd) en verwijdert accounts; een gebruiker kan zijn eigen account verwijderen.
 
 *Eigen gegevens*
 
-- Naam en e-mailadres beheert de gebruiker zelf; een nieuw e-mailadres geldt pas na bevestiging. Een aanspreekpunt of contactpersoon maakt zijn voornaam en achternaam niet leeg (R8). Een beheerder beheert alleen de accountkoppeling en de gebruikersrollen bij de eigen organisatie.
+- Naam en e-mailadres beheert de gebruiker zelf; een nieuw e-mailadres geldt pas na bevestiging. Een contactpersoon maakt zijn voornaam en achternaam niet leeg (R8). Een beheerder beheert alleen de accountkoppeling en de gebruikersrollen bij de eigen organisatie.
 
 *Logging*
 
@@ -245,7 +248,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 80 | "Als functioneel beheerder wil ik het eerste (beheer)account aanmaken of fiateren voor een organisatie, opdat de relevante gebruikers de juiste toegangsrechten hebben tot de softwarecatalogus" Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | De functioneel beheerder maakt voor een organisatie het eerste account met een beheerdersrol aan, of fiatteert het: bij een aangemelde organisatie het account van de aanmelder, die ook het eerste aanspreekpunt wordt, bij een organisatie die hij zelf opvoert dat van het aanspreekpunt. Hij controleert of het e-mailadres van de aanvrager het domein van de website van de organisatie heeft; een afwijking legt hij vast met een reden, en de controle geeft niet vanzelf beheerdersrechten. Daarna voegt de organisatie zelf collega's toe ([78](#78-collegas-toegang-geven)). |
+| Omschrijving | De functioneel beheerder maakt voor een organisatie het eerste account met een beheerdersrol aan, of fiatteert het: bij een aangemelde organisatie het account van de aanmelder, die ook de eerste contactpersoon van de organisatie wordt, bij een organisatie die hij zelf opvoert dat van de contactpersoon van de organisatie. Hij controleert of het e-mailadres van de aanvrager het domein van de website van de organisatie heeft; een afwijking legt hij vast met een reden, en de controle geeft niet vanzelf beheerdersrechten. Daarna voegt de organisatie zelf collega's toe ([78](#78-collegas-toegang-geven)). |
 | Informatiemodel | Gebruikersaccount, Accountkoppeling met Gebruikersrol, Organisatie met Contactgegevens (website) ([GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — beheer (gebruikers); niet-functioneel — beveiliging |
 | Prioriteit | Eis |
@@ -265,8 +268,8 @@ Geen.
 
 *Eerste beheeraccount en registratie van de organisatie*
 
-- De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount en het eerste aanspreekpunt; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling.
-- Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is het account van het aanspreekpunt dat hij vastlegt, het eerste beheeraccount.
+- De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount en de eerste contactpersoon van de organisatie; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling.
+- Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is het account van de contactpersoon van de organisatie dat hij vastlegt, het eerste beheeraccount.
 - De aanmelder bevestigt zijn e-mailadres na het insturen van de aanmelding ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)); tot het activeren komt hij bij zijn registratie via een beperkt geldige link, zonder account.
 
 **Conflicten**
@@ -297,7 +300,7 @@ Geen.
 - Een account is altijd aan minstens één organisatie gekoppeld, en kan aan meer organisaties gekoppeld zijn.
 - Verwijdert de functioneel beheerder een organisatie ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), of wordt VNG registratiebeheerder omdat haar aanbod nog wordt gebruikt, dan vervallen haar accountkoppelingen en worden de accounts verwijderd die daarna geen organisatie meer hebben. De catalogus toont hem vooraf welke accounts dat zijn en vraagt om bevestiging. Een account dat ook aan een andere organisatie is gekoppeld, blijft bestaan.
 - Trekt een beheerder de laatste accountkoppeling van een account in, dan vraagt de catalogus om bevestiging en wordt het account verwijderd *(afgeleid: een account heeft altijd een organisatie)*.
-- Wordt een account verwijderd, door de functioneel beheerder, door de gebruiker zelf of omdat het geen organisatie meer heeft, dan vervallen na een waarschuwing zijn rollen als aanspreekpunt en contactpersoon, zoals bij het intrekken van een accountkoppeling ([78](#78-collegas-toegang-geven)). Is het het laatste aanspreekpunt van een organisatie die blijft, dan kan het pas weg als er een opvolger is.
+- Wordt een account verwijderd, door de functioneel beheerder, door de gebruiker zelf of omdat het geen organisatie meer heeft, dan vervallen na een waarschuwing zijn rollen als contactpersoon, zoals bij het intrekken van een accountkoppeling ([78](#78-collegas-toegang-geven)). Is het de laatste contactpersoon van een organisatie die blijft, dan kan het pas weg als er een opvolger is.
 - Ook een functioneel beheerder en een VNG-raadpleger zijn gekoppeld aan een organisatie: VNG, met soort organisatie Koepelorganisatie ([79](#79-gebruikersrollen-en-rechten)).
 - Bij samenvoegen ([Organisatie 65](organisatie.md#65-organisaties-samenvoegen)) gaan de accountkoppelingen, met hun gebruikersrollen, mee naar de organisatie die blijft.
 - Wordt een organisatie Inactief ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), dan geeft een accountkoppeling met haar geen rechten meer; de accountkoppeling blijft bewaard en geldt weer als de organisatie opnieuw Actief wordt.
@@ -308,7 +311,7 @@ Geen.
 
 **Open vragen**
 
-- **Het laatste aanspreekpunt verwijdert zijn account.** Mag dat zonder opvolger, met een signaal aan de functioneel beheerder? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **De laatste contactpersoon van een organisatie verwijdert zijn account.** Mag dat zonder opvolger, met een signaal aan de functioneel beheerder? *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 82 Toegang vragen bij een bestaande organisatie
 
@@ -465,3 +468,4 @@ Geen.
 | 2026-12-12 | [79](#79-gebruikersrollen-en-rechten), [84](#84-afscherming-voor-aanbieders) | Een koppeling heeft geen eigenaar. De aanbod-beheerder geeft een zekerheidsniveau over een koppeling met een eigen applicatie of intermediair, in plaats van koppelingen te bezitten of af te wijzen; de gebruik-beheerder registreert geen concept meer namens een aanbieder. Wie welke koppeling ziet, staat onder de tabel *Wie ziet welk aanbod*: een aanbieder ziet de koppelingen met zijn applicaties, maar niet welke afnemers ze gebruiken, behalve de afnemers aan wie hij het gebruik zelf voorstelde; dat voorstellen kan hij ook bij een koppeling (*Registreren gebruikte pakketten*). | Besluit van de redacteur, 2026-12-12 ([Gebruik 40](gebruik.md#40-koppelingen-registreren); [GIV-Gemeenten, Wijzigingen](../informatiemodel%20en%20begrippen/giv-gemeenten.md#wijzigingen)). |
 | 2026-12-13 | [79](#79-gebruikersrollen-en-rechten), [81](#81-altijd-gekoppeld-aan-een-organisatie) | *Registreren koppelingen*: de aanbod-beheerder legt met zijn zekerheidsniveau de aansluitingen van de koppeling vast; de gebruik-beheerder legt standaard, protocol en maatwerk vast bij het eigen gebruik. Bij 81 *soort organisatie* in plaats van *type*, zonder wijziging van de inhoud. Bij 81 een vraag aan de product owner over het laatste aanspreekpunt dat zijn account verwijdert. | Besluiten van de redacteur, 2026-12-13 ([Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling); [GIV-Gemeenten, Wijzigingen](../informatiemodel%20en%20begrippen/giv-gemeenten.md#wijzigingen)). |
 | 2026-12-13 | [79](#79-gebruikersrollen-en-rechten) | *Wie ziet welk aanbod*: aanbod dat een derde of VNG bijhoudt en koppelingen die een afnemer bijhoudt, ziet een aanbieder alleen als het over zijn eigen aanbod gaat; onvolledig aanbod van de aanbieder dat via de API binnenkwam, is pas na aanvullen te zien. *Raadplegen aanbod* volgt daarop. | Onderscheid tussen formeel aanbod en kennis die afnemers delen, voor handmatig opvoeren, migratie en API's gelijk (besluit van de redacteur, 2026-12-13). |
+| 2026-12-13 | [78](#78-collegas-toegang-geven), [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount), [81](#81-altijd-gekoppeld-aan-een-organisatie) | Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon; het aanspreekpunt heet contactpersoon van de organisatie. Een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is (R19), en het formulier toont voor wie. | De relatie bepaalt waarvoor iemand contactpersoon is en wie hem ziet (besluit van de redacteur, 2026-12-13). |

@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
+Overdracht van 2026-12-13; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
 
 ## Gedaan op `GIV-gemeenten`
 
@@ -40,7 +40,7 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 0. Impact van het GIV-Gemeenten op de eisen ([plan](werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)): blok 1 en 2 af; blok 3 loopt. De redacteur beoordeelt per drie wijzigingen met een controlelijst (wat het besluit was, wat er nu staat, waarop te letten). Beoordeeld en verwerkt (2026-12-12): SaaS-hosting pas afgedwongen na de wensen Aanbod 14 en 15; aanmelder als aanspreekpunt; statistiek hosting met On-premises; vervallen contactpersoon zonder terugval; minimale informatie en kolommen naar keuze (UX 88, 88f), meldingen met reden en oplossing (UX 88b); Standaard met beheerder en toetsing als aanvullende uitleg; concept-dienst door een afnemer; Adviesdienst als specialisatie (vraag aan de product owner) en R14 (minstens één gebruik van een softwareproduct of koppeling, behalve bij een adviesdienst); afgenomen diensten van beide kanten; Gebruik 37 akkoord; zoeken op documenttype en overeenkomsttype (vorm open, Organisatie 68); export met alle koppelingen (Referentiearchitectuur 72).
    - Koppelingen: [plan koppeling zonder eigenaar](werkwijze/plannen/2026-12-12-koppeling-zonder-eigenaar.md) af (2026-12-12). Bij blok 3 besloot de redacteur: een betrokken aanbieder kan een afnemer het gebruik van een koppeling voorstellen, één gebruik per afnemer ([Aanbod 8](specificaties/eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren)); na het samenvoegen van aanbieders bepaalt de resulterende aanbieder welk zekerheidsniveau blijft, zonder keuze als de niveaus gelijk waren ([Organisatie 65](specificaties/eisen/organisatie.md#65-organisaties-samenvoegen)). De zichtbaarheid na een voorgesteld gebruik van een koppeling ligt bij de product owner ([todo](todo.md)).
-   - Verwerkt (2026-12-13): Aanbod 2, 3, 5, 21; Gebruik 31, 36. Ter beoordeling: Gebruik 41; Organisatie 66, 71 (controlelijst hieronder). Daarna: Toegangsbeveiliging 79, 81; Referentiearchitectuur 74; API 86, 104–107.
+   - Blok 3 af (2026-12-13): Aanbod 1–5, 8 en 21, Gebruik 31, 32, 36, 38 en 40–45, Organisatie 65, 66, 68, 70 en 71, Toegangsbeveiliging 79 en 81, Referentiearchitectuur 72–74, API 86 en 104–107 beoordeeld en verwerkt, met het [plan aansluiting van een koppeling](werkwijze/plannen/2026-12-13-aansluiting-van-een-koppeling.md). Het plan is afgerond.
 1. De redacteur beoordeelt [UX](specificaties/eisen/ux.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md).
 2. De vragen aan de product owner voorleggen, met de nieuwe over UX (wanneer een wizard, beginwaarden samenwerkingtype), en de antwoorden verwerken.
 3. Organisatie 63 bijstellen met de functionele testbevindingen ([todo](todo.md#testbevindingen-verwerken)).
@@ -48,14 +48,12 @@ Overdracht van 2026-12-12; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Advies en startprompt
 
-Verwerkt (besluiten van de redacteur, 2026-12-13): Aanbod 2 (zekerheidsniveaus vervallen op de datum van de terugtrekking, het signaal gaat meteen), 3, 5 (lijstinhoud verwijst naar de waardenlijst Licentie), 21; Gebruik 31, 36 (de VNG-raadpleger ziet gedeelde overeenkomsten, ook in Gebruik 32).
-
-Volgende stap: vragen over API 86 en 104–107. Denkniveau middel (Opus 5.5 of Sonnet 5.5).
-
-Blok 3 van het [plan aansluiting van een koppeling](werkwijze/plannen/2026-12-13-aansluiting-van-een-koppeling.md) af (2026-12-13): de redacteur keurde goed dat de standaardvraag verplicht is met *weet ik niet*, en wie een signaal krijgt als een aanbieder een standaardversie laat vallen. Het type (norm, custom, unknown) wordt niet gemigreerd, want het is afgeleid: zonder standaardversie is een gemigreerd gebruik maatwerk.
+Laatste besluiten (2026-12-13): formeel aanbod (de aanbieder houdt de gegevens bij) is publiek, wat afnemers en derden registreren is kennis die afnemers delen, niet publiek, en een aanbieder ziet daarvan alleen wat over zijn eigen aanbod gaat; onvolledig aanbod dat een aanbieder via de API aanlevert, wordt pas gedeeld als het is aangevuld, gemigreerd aanbod blijft publiek ([Toegangsbeveiliging 79](specificaties/eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)). Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon; de relatie bepaalt waarvoor en voor wie (R19), en het formulier toont dat ("Publiek zichtbaar", "Gedeeld met andere gemeenten en samenwerkingen"). De termijn voor nieuwe API-standaarden (API 86) ligt bij de product owner.
 
 Werkwijze van de redacteur (2026-12-13): hij leest de pagina's niet zelf; leg de vragen per drie voor in de chat, zo dat ze zonder de pagina te beantwoorden zijn.
 
-Verwerkt (2026-12-13): Toegangsbeveiliging 79 zonder vraag; 81 laatste aanspreekpunt naar de product owner; Referentiearchitectuur 74: de API levert elke architectuurstatus, en concepten zonder status zijn een todo voor de beheerder van de GEMMA. API 104 (zonder sleutel akkoord; van personen levert de API wat het scherm toont) en 106 (onvolledig aanbod komt binnen en wordt pas gedeeld als het is aangevuld). Volgende: drie vragen in de chat (aanspreekpunt bij een applicatie, onvolledig gebruik delen, termijn in API 86).
+Archi-export: sinds de laatste export kwamen Buitengemeentelijke voorziening *realiseert* Standaard en Organisatie *heeft contactpersoon* (was *heeft aanspreekpunt*) erbij. Opnieuw exporteren als de redacteur Archi wil bijwerken; importeren is zijn stap.
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Leg de overige eisen uit blok 3 van het impactplan voor, per drie vragen in de chat die zonder de pagina te beantwoorden zijn. Controles: informatiemodel.py render --controleer, pytest, llmwiki lint, validate --schema page. Commit met prefix update:.
+Volgende stap: punt 1 van *Volgende klus*, de beoordeling van UX en Niet-functioneel, per drie vragen in de chat. Denkniveau middel (Opus 5.5 of Sonnet 5.5). Nieuwe Sessie: ja, de context van deze is vol.
+
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Leg de eisen van UX en Niet-functioneel voor ter beoordeling, per drie vragen in de chat die zonder de pagina te beantwoorden zijn; verwerk de antwoorden. Controles: informatiemodel.py render --controleer, pytest, llmwiki lint, validate --schema page. Commit met prefix update:.
