@@ -183,13 +183,13 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Soort organisatie | ja | keuze uit Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie | | *Leverancier:* Een bedrijf dat software of diensten levert. *Samenwerking:* Een samenwerkingsverband van gemeenten, bijvoorbeeld voor ICT of belastingen. *Community:* Een groep organisaties die samen software ontwikkelt of beheert. Een community hoeft geen rechtspersoon te zijn. *Koepelorganisatie:* Een organisatie die de belangen van gemeenten vertegenwoordigt, zoals VNG. |
 | Wat doet je organisatie in de catalogus? *(model: Deelname)* | nee | keuze uit Aanbieder, Afnemer (meer dan één) | Je kunt beide kiezen. | *Aanbieder:* Je organisatie biedt software of diensten aan. *Afnemer:* Je organisatie registreert welke software zij gebruikt. |
-| Organisatienaam | ja | tekst | | |
+| Organisatienaam | ja | tekst | De naam waaronder je organisatie bekendstaat. | |
 | Registratiestatus | ja | keuze uit Registratiestatus | | |
-| Contactgegevens: Website | ja | URL | | |
-| Contactgegevens: Algemeen e-mailadres | ja | e-mailadres | | |
-| Contactgegevens: Telefoonnummer | nee | telefoonnummer | | |
-| Korte beschrijving | nee | tekst | | |
-| Lange beschrijving | nee | tekst | | |
+| Contactgegevens: Website | ja | URL | Bijvoorbeeld www.voorbeeld.nl. | |
+| Contactgegevens: Algemeen e-mailadres | ja | e-mailadres | Een adres van de organisatie, niet van een persoon, bijvoorbeeld info@voorbeeld.nl. | |
+| Algemeen telefoonnummer *(model: Contactgegevens: Telefoonnummer)* | nee | telefoonnummer | | |
+| Korte beschrijving | nee | tekst | Beschrijf kort wat je organisatie doet; deze tekst verschijnt in zoekresultaten. | |
+| Lange beschrijving | nee | tekst | Geef meer informatie over je organisatie; deze tekst verschijnt op de organisatiepagina. | |
 | Logo | nee | document | | |
 | Heeft geregistreerd | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Heeft geregistreerd | nee | keuze uit Dienst (meer dan één) | | |

@@ -19,6 +19,8 @@ begrippen:
   attributen:
   - id: naam
     naam: Organisatienaam
+    ui:
+      toelichting: De naam waaronder je organisatie bekendstaat.
     definitie: Naam waaronder de organisatie herkenbaar is in de catalogus.
     type: tekst
     kardinaliteit: '1'
@@ -37,6 +39,8 @@ begrippen:
       ontbreekt: true
   - id: website
     naam: Website
+    ui:
+      toelichting: Bijvoorbeeld www.voorbeeld.nl.
     groep: Contactgegevens
     definitie: Website van de organisatie.
     type: URL
@@ -47,6 +51,8 @@ begrippen:
       ontbreekt: true
   - id: algemeen-e-mailadres
     naam: Algemeen e-mailadres
+    ui:
+      toelichting: Een adres van de organisatie, niet van een persoon, bijvoorbeeld info@voorbeeld.nl.
     groep: Contactgegevens
     definitie: Algemeen contactadres; vervangt de contactpersoon van de organisatie niet, en ook niet de contactpersoon van een softwareproduct, een dienst of een gebruik.
     type: e-mailadres
@@ -58,6 +64,8 @@ begrippen:
       ontbreekt: true
   - id: telefoonnummer
     naam: Telefoonnummer
+    ui:
+      label: Algemeen telefoonnummer
     groep: Contactgegevens
     definitie: Algemeen telefoonnummer.
     type: telefoonnummer
@@ -69,6 +77,8 @@ begrippen:
       ontbreekt: true
   - id: korte-beschrijving
     naam: Korte beschrijving
+    ui:
+      toelichting: Beschrijf kort wat je organisatie doet; deze tekst verschijnt in zoekresultaten.
     definitie: Beschrijving van de organisatie in een paar zinnen, voor overzichten en zoekresultaten.
     type: tekst
     kardinaliteit: 0..1
@@ -79,6 +89,8 @@ begrippen:
     vastlegging: 'Platte tekst van ten hoogste 300 tekens ([Organisatie 71](../eisen/organisatie.md#71-aanvullende-informatie-over-de-organisatie)).'
   - id: lange-beschrijving
     naam: Lange beschrijving
+    ui:
+      toelichting: Geef meer informatie over je organisatie; deze tekst verschijnt op de organisatiepagina.
     definitie: Uitgebreide beschrijving van de organisatie.
     type: tekst
     kardinaliteit: 0..1
