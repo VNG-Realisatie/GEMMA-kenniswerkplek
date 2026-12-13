@@ -429,6 +429,9 @@ begrippen:
       ontbreekt: true
 - id: registreert
   naam: Registreert
+  ui:
+    label: Gebruik
+    terug_label: Afnemer
   soort: relatie
   van: afnemer
   naar: gebruik

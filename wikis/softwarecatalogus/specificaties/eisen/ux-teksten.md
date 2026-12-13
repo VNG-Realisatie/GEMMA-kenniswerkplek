@@ -41,7 +41,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Intermediair voor *(model: Is intermediair van)* | nee | keuze uit Koppeling (meer dan één) | | |
 | Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
-| Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Aanbieder *(model: Is van)* | ja | keuze uit Aanbieder | | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
 
@@ -72,7 +72,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Datum einde ondersteuning *(model: Datum per aanbodstatus: Einde ondersteuning)* | nee | datum | Mag in de toekomst liggen. | |
 | Datum teruggetrokken *(model: Datum per aanbodstatus: Teruggetrokken)* | nee | datum | Mag in de toekomst liggen. | |
 | Versie van *(model: Is versie van)* | ja | keuze uit Applicatie of systeemsoftware | | |
-| Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | |
 
 ### Dienst
 
@@ -90,7 +90,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Gebruikt door diensten *(model: Wordt gebruikt door)* | nee | keuze uit Dienst (meer dan één) | | Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
 | Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
-| Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Aanbieder *(model: Is van)* | ja | keuze uit Aanbieder | | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
 
@@ -101,7 +101,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | Kies alle gebieden waar de dienst kan worden gehost. | |
 | Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. |
 | Software op deze dienst *(model: Is hosting voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
-| Is hosting voor | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik op deze dienst *(model: Is hosting voor)* | nee | keuze uit Gebruik (meer dan één) | | |
 
 ### Ondersteunde standaard *(model: Compliancy)*
 
@@ -124,7 +124,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Intermediair *(model: Loopt via)* | nee | keuze uit Applicatie of systeemsoftware | De software die gegevens tussen applicaties doorgeeft, zoals een servicebus; laat leeg als applicaties rechtstreeks koppelen. | |
 | Uitgewisselde gegevens *(model: Wisselt uit)* | nee | keuze uit Bedrijfsobject (meer dan één) | Kies welke bedrijfsobjecten de koppeling uitwisselt. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
-| Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Zekerheid van aanbieders *(model: Heeft zekerheid van)* | nee | keuze uit Aanbieder (meer dan één) | | |
 
 ### Aansluiting
@@ -144,34 +144,34 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Gebruiksstatus | ja | keuze uit Gebruiksstatus | | |
-| Datum gebruiksstatus | nee | datum | | |
-| Bevestigingsstatus | nee | keuze uit Bevestigingsstatus | | |
-| Protocol | nee | keuze uit Protocol (meer dan één) | | |
-| Maatwerk | nee | ja/nee | | |
-| Hostingoptie | nee | keuze uit Cloud dienstverleningsmodel | | |
-| BIV-classificatie: Beschikbaarheid | nee | keuze uit BIV-niveau | | |
-| BIV-classificatie: Integriteit | nee | keuze uit BIV-niveau | | |
-| BIV-classificatie: Vertrouwelijkheid | nee | keuze uit BIV-niveau | | |
-| IBP-risicoanalyse: Risico | nee | tekst (meer dan één) | | |
-| IBP-risicoanalyse: Maatregel | nee | tekst (meer dan één) | | |
-| Interne notitie | nee | tekst | | |
-| Eigen gebruik | nee | ja/nee | | |
-| Betreft | nee | keuze uit Applicatie of systeemsoftware | | |
-| Betreft | nee | keuze uit Dienst | | |
-| Betreft | nee | keuze uit Koppeling | | |
-| Implementeert | nee | keuze uit Standaardversie (meer dan één) | | |
-| Betreft versie | nee | keuze uit Softwareversie (meer dan één) | | |
-| Wordt gebruikt voor | nee | keuze uit GEMMA-concept (meer dan één) | | |
-| Is voor deelnemer | nee | keuze uit Gemeente (meer dan één) | | |
-| Draait op | nee | keuze uit Hostingdienst | | |
+| Status van het gebruik *(model: Gebruiksstatus)* | ja | keuze uit Gebruiksstatus | | Gepland: nog niet in gebruik. In productie: in gebruik. Uit te faseren: wordt afgebouwd. Uitgefaseerd: niet meer in gebruik. |
+| Datum waarop de status ingaat *(model: Datum gebruiksstatus)* | nee | datum | Mag in het verleden of in de toekomst liggen. | |
+| Bevestiging *(model: Bevestigingsstatus)* | nee | keuze uit Bevestigingsstatus | | Een aanbieder kan voorstellen dat je organisatie dit gebruik registreert. Het gebruik telt pas mee nadat je het hebt bevestigd. |
+| Protocol | nee | keuze uit Protocol (meer dan één) | Hoe de koppeling gegevens uitwisselt, bijvoorbeeld via een API. | |
+| Wisselt de koppeling ook gegevens uit die niet in een standaard zijn beschreven? *(model: Maatwerk)* | nee | ja/nee | | |
+| Hostingoptie | nee | keuze uit Cloud dienstverleningsmodel | Hoe je organisatie de software afneemt. | |
+| BIV-classificatie: Beschikbaarheid | nee | keuze uit BIV-niveau | | Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt. |
+| BIV-classificatie: Integriteit | nee | keuze uit BIV-niveau | | Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt. |
+| BIV-classificatie: Vertrouwelijkheid | nee | keuze uit BIV-niveau | | Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt. |
+| IBP-risicoanalyse: Risico | nee | tekst (meer dan één) | Beschrijf een risico voor informatiebeveiliging of privacy. | |
+| IBP-risicoanalyse: Maatregel | nee | tekst (meer dan één) | Beschrijf welke maatregel dit risico beperkt. | |
+| Interne notitie | nee | tekst | Een notitie voor je eigen organisatie. | |
+| Gebruikt de samenwerking dit zelf ook? *(model: Eigen gebruik)* | nee | ja/nee | | |
+| Applicatie of systeemsoftware *(model: Betreft)* | nee | keuze uit Applicatie of systeemsoftware | | |
+| Dienst *(model: Betreft)* | nee | keuze uit Dienst | | |
+| Koppeling *(model: Betreft)* | nee | keuze uit Koppeling | | |
+| Standaarden *(model: Implementeert)* | nee | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd. | |
+| Versies in gebruik *(model: Betreft versie)* | nee | keuze uit Softwareversie (meer dan één) | Kies de versies die je organisatie gebruikt. | |
+| Gebruikt voor *(model: Wordt gebruikt voor)* | nee | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. | Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
+| Voor gemeenten *(model: Is voor deelnemer)* | nee | keuze uit Gemeente (meer dan één) | Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert. | |
+| Hostingdienst *(model: Draait op)* | nee | keuze uit Hostingdienst | De hostingdienst waarop de software voor je organisatie draait. | |
 | Draait op: Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Draait op: Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
-| Is afgenomen voor | nee | keuze uit Gebruik (meer dan één) | | |
-| Heeft afgenomen dienst | nee | keuze uit Gebruik (meer dan één) | | |
+| Afgenomen voor *(model: Is afgenomen voor)* | nee | keuze uit Gebruik (meer dan één) | De applicatie of koppeling waarvoor je organisatie de dienst afneemt. | |
+| Afgenomen diensten *(model: Heeft afgenomen dienst)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
-| Is van | ja | keuze uit Afnemer | | |
+| Afnemer *(model: Is van)* | ja | keuze uit Afnemer | | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
 | Heeft overeenkomst | nee | keuze uit Overeenkomst (meer dan één) | | |
 
@@ -205,7 +205,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Gemeentecode (CBS) *(model: CBS-nummer)* | ja | tekst | Vier cijfers, bijvoorbeeld 0344 voor Utrecht. | |
-| Heeft gebruik via samenwerking | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik via samenwerking *(model: Heeft gebruik via samenwerking)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Samenwerkingen *(model: Is deelnemer van)* | nee | keuze uit Samenwerking (meer dan één) | | |
 | Communities *(model: Is lid van)* | nee | keuze uit Community (meer dan één) | | |
 
@@ -251,7 +251,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Registreert | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik *(model: Registreert)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Behoort tot | ja | keuze uit Sector | | |
 | Sluit | nee | keuze uit Overeenkomst (meer dan één) | | |
 
@@ -345,7 +345,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Applicatieservice | nee | keuze uit Applicatieservice (meer dan één) | | |
 | Bedrijfsfunctie | nee | keuze uit Bedrijfsfunctie (meer dan één) | | |
 | Doelgroep | nee | keuze uit Doelgroep (meer dan één) | | |
-| Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruik door afnemers *(model: Heeft gebruik)* | nee | keuze uit Gebruik (meer dan één) | | Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Is afkomstig uit | ja | keuze uit Referentiearchitectuur | | |
 | Is ingedeeld in | nee | keuze uit GEMMA-domein (meer dan één) | | |
 
@@ -396,7 +396,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Beheerstatus | ja | keuze uit Beheerstatus | | |
 | Heeft compliancy | nee | keuze uit Ondersteunde standaard (meer dan één) | | |
 | Ondersteund in aansluitingen *(model: Wordt ondersteund door)* | nee | keuze uit Aansluiting (meer dan één) | | |
-| Wordt geïmplementeerd door | nee | keuze uit Gebruik (meer dan één) | | |
+| Gebruikt in koppelingen *(model: Wordt geïmplementeerd door)* | nee | keuze uit Gebruik (meer dan één) | | |
 | Is versie van | ja | keuze uit Standaard | | |
 
 ### Buitengemeentelijke voorziening

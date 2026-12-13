@@ -12,6 +12,9 @@ begrippen:
   attributen:
   - id: gebruiksstatus
     naam: Gebruiksstatus
+    ui:
+      label: Status van het gebruik
+      uitleg: 'Gepland: nog niet in gebruik. In productie: in gebruik. Uit te faseren: wordt afgebouwd. Uitgefaseerd: niet meer in gebruik.'
     definitie: Status van het gebruik volgens de afnemer.
     type: waardenlijst
     waardenlijst: gebruiksstatus
@@ -21,6 +24,9 @@ begrippen:
       element: status
   - id: datum-gebruiksstatus
     naam: Datum gebruiksstatus
+    ui:
+      label: Datum waarop de status ingaat
+      toelichting: Mag in het verleden of in de toekomst liggen.
     definitie: Datum waarop de status inging of ingaat.
     type: datum
     kardinaliteit: 0..1
@@ -29,6 +35,9 @@ begrippen:
       element: datumInwerktreding
   - id: bevestigingsstatus
     naam: Bevestigingsstatus
+    ui:
+      label: Bevestiging
+      uitleg: Een aanbieder kan voorstellen dat je organisatie dit gebruik registreert. Het gebruik telt pas mee nadat je het hebt bevestigd.
     definitie: Of de afnemer een door een aanbieder voorgesteld gebruik heeft bevestigd; het telt pas mee na bevestiging.
     regel: Alleen bij een gebruik dat een aanbieder voorstelde.
     type: waardenlijst
@@ -39,6 +48,8 @@ begrippen:
       ontbreekt: true
   - id: protocol
     naam: Protocol
+    ui:
+      toelichting: Hoe de koppeling gegevens uitwisselt, bijvoorbeeld via een API.
     definitie: Protocol waarmee de afnemer de koppeling heeft gebouwd.
     regel: Alleen bij een gebruik van een koppeling (R18).
     type: waardenlijst
@@ -49,6 +60,8 @@ begrippen:
       ontbreekt: true
   - id: maatwerk
     naam: Maatwerk
+    ui:
+      label: Wisselt de koppeling ook gegevens uit die niet in een standaard zijn beschreven?
     definitie: Of de afnemer met de koppeling ook gegevens buiten een standaard uitwisselt, als enige vorm of als uitbreiding op een standaard.
     regel: Alleen bij een gebruik van een koppeling (R18); niet ingevuld is onbekend.
     type: ja/nee
@@ -58,6 +71,8 @@ begrippen:
       ontbreekt: true
   - id: hostingoptie
     naam: Hostingoptie
+    ui:
+      toelichting: Hoe je organisatie de software afneemt.
     definitie: Hoe de afnemer het softwareproduct afneemt.
     regel: Precies één bij een gebruik van een softwareproduct, uit de cloud dienstverleningsmodellen van dat softwareproduct; bij IaaS, PaaS of SaaS draait het gebruik op een hostingdienst (R13).
     type: waardenlijst
@@ -70,6 +85,8 @@ begrippen:
       ontbreekt: true
   - id: beschikbaarheid
     naam: Beschikbaarheid
+    ui:
+      uitleg: Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt.
     groep: BIV-classificatie
     definitie: 'Eigen classificatie van de beschikbaarheid door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
@@ -81,6 +98,8 @@ begrippen:
       element: beschikbaarheid
   - id: integriteit
     naam: Integriteit
+    ui:
+      uitleg: Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt.
     groep: BIV-classificatie
     definitie: 'Eigen classificatie van de integriteit door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
@@ -92,6 +111,8 @@ begrippen:
       element: integriteit
   - id: vertrouwelijkheid
     naam: Vertrouwelijkheid
+    ui:
+      uitleg: Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt.
     groep: BIV-classificatie
     definitie: 'Eigen classificatie van de vertrouwelijkheid door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
@@ -103,6 +124,8 @@ begrippen:
       element: vertrouwelijkheid
   - id: risico
     naam: Risico
+    ui:
+      toelichting: Beschrijf een risico voor informatiebeveiliging of privacy.
     groep: IBP-risicoanalyse
     definitie: Beschrijving van een IBP-risico.
     regel: 'Een gebruik heeft nul of meer risico''s, elk met een maatregel; wie ze ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
@@ -114,6 +137,8 @@ begrippen:
       element: risicobeschrijving
   - id: maatregel
     naam: Maatregel
+    ui:
+      toelichting: Beschrijf welke maatregel dit risico beperkt.
     groep: IBP-risicoanalyse
     definitie: Maatregel tegen het risico.
     regel: Hoort bij een risico.
@@ -125,6 +150,8 @@ begrippen:
       element: maatregelBeschrijving
   - id: interne-notitie
     naam: Interne notitie
+    ui:
+      toelichting: Een notitie voor je eigen organisatie.
     definitie: 'Vrije tekst bij het gebruik voor de eigen organisatie; wie haar ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
     type: tekst
     kardinaliteit: 0..1
@@ -134,6 +161,8 @@ begrippen:
       ontbreekt: true
   - id: eigen-gebruik
     naam: Eigen gebruik
+    ui:
+      label: Gebruikt de samenwerking dit zelf ook?
     definitie: Of de samenwerking die het gebruik voor haar deelnemers registreert, de applicatie, de dienst of de koppeling ook zelf gebruikt.
     regel: Precies één bij een gebruik dat *is voor deelnemer*.
     type: ja/nee
@@ -143,6 +172,9 @@ begrippen:
       ontbreekt: true
 - id: gebruik-betreft-software
   naam: Betreft
+  ui:
+    label: Applicatie of systeemsoftware
+    terug_label: Gebruik door afnemers
   soort: relatie
   van: gebruik
   naar: software
@@ -156,6 +188,9 @@ begrippen:
     element: Voorzieninggebruik heeft betrekking op Voorzieningversie
 - id: gebruik-betreft-dienst
   naam: Betreft
+  ui:
+    label: Dienst
+    terug_label: Gebruik door afnemers
   soort: relatie
   van: gebruik
   naar: dienst
@@ -169,6 +204,9 @@ begrippen:
     ontbreekt: true
 - id: gebruik-betreft-koppeling
   naam: Betreft
+  ui:
+    label: Koppeling
+    terug_label: Gebruik door afnemers
   soort: relatie
   van: gebruik
   naar: koppeling
@@ -182,6 +220,10 @@ begrippen:
     element: Voorzieninggebruik heeft betrekking op Voorzieningversie
 - id: gebruik-implementeert
   naam: Implementeert
+  ui:
+    label: Standaarden
+    terug_label: Gebruikt in koppelingen
+    toelichting: Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd.
   soort: relatie
   van: gebruik
   naar: standaardversie
@@ -195,6 +237,10 @@ begrippen:
     ontbreekt: true
 - id: betreft-versie
   naam: Betreft versie
+  ui:
+    label: Versies in gebruik
+    terug_label: Gebruik door afnemers
+    toelichting: Kies de versies die je organisatie gebruikt.
   soort: relatie
   van: gebruik
   naar: softwareversie
@@ -208,6 +254,11 @@ begrippen:
     afwijking: nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03)
 - id: is-voor
   naam: Wordt gebruikt voor
+  ui:
+    label: Gebruikt voor
+    terug_label: Gebruik door afnemers
+    toelichting: Kies waarvoor je organisatie de software gebruikt.
+    uitleg: Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware.
   soort: relatie
   van: gebruik
   naar: referentieconcept
@@ -225,6 +276,10 @@ begrippen:
     element: Referentieconcept beschrijft Voorzieninggebruik
 - id: is-voor-deelnemer
   naam: Is voor deelnemer
+  ui:
+    label: Voor gemeenten
+    terug_label: Gebruik via samenwerking
+    toelichting: Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert.
   soort: relatie
   van: gebruik
   naar: gemeente
@@ -239,6 +294,10 @@ begrippen:
     ontbreekt: true
 - id: gebruik-draait-op
   naam: Draait op
+  ui:
+    label: Hostingdienst
+    terug_label: Gebruik op deze dienst
+    toelichting: De hostingdienst waarop de software voor je organisatie draait.
   soort: relatie
   van: gebruik
   naar: hostingdienst
@@ -274,6 +333,10 @@ begrippen:
       ontbreekt: true
 - id: is-afgenomen-voor
   naam: Is afgenomen voor
+  ui:
+    label: Afgenomen voor
+    terug_label: Afgenomen diensten
+    toelichting: De applicatie of koppeling waarvoor je organisatie de dienst afneemt.
   soort: relatie
   van: gebruik
   naar: gebruik
