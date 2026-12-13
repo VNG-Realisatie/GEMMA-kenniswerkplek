@@ -218,9 +218,9 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Softwareproduct is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Softwareproduct omvat Softwareproduct | `Voorzieningversie omvat Voorzieningversie` |
 | Softwareproduct: Cloud dienstverleningsmodel | *ontbreekt in het GIV* |
-| Softwareproduct: Licentie: Naam | *ontbreekt in het GIV* |
-| Softwareproduct: Licentie: Verwijzing | *ontbreekt in het GIV* |
-| Softwareproduct: Licentie: Vorm | *ontbreekt in het GIV* |
+| Softwareproduct: Licentie: Licentienaam | *ontbreekt in het GIV* |
+| Softwareproduct: Licentie: Licentietekst | *ontbreekt in het GIV* |
+| Softwareproduct: Licentie: Licentievorm | *ontbreekt in het GIV* |
 | Softwareproduct: Logo | *ontbreekt in het GIV* |
 | Softwareproduct: Omschrijving | `objectomschrijving` |
 | Softwareproduct: Productnaam | `voorzieningnaam` |
@@ -228,8 +228,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Softwareproduct: URL productpagina | `externeURLProductpagina` |
 | Softwareversie | `Voorzieningversie` — *bewuste afwijking:* daar staat de voorzieningversie centraal en is een gebruik van precies één versie; hier staat het softwareproduct centraal, heeft een softwareproduct in het aanbod minstens één versie, en heeft een gebruik nul of meer versies (besluit van de redacteur, 2026-12-03) |
 | Softwareversie: Aanbodstatus | *ontbreekt in het GIV* |
+| Softwareversie: Datum per aanbodstatus: Beschikbaar | `productieDatum` |
 | Softwareversie: Datum per aanbodstatus: Einde ondersteuning | `einddatumOndersteuning` |
-| Softwareversie: Datum per aanbodstatus: In gebruik | `productieDatum` |
 | Softwareversie: Datum per aanbodstatus: In ontwikkeling | *ontbreekt in het GIV* |
 | Softwareversie: Datum per aanbodstatus: Teruggetrokken | *ontbreekt in het GIV* |
 | Softwareversie: Omschrijving | `versieomschrijving` — *bewuste afwijking:* samengevoegd met `releaseNotes` (besluit van de redacteur, 2026-12-03) |

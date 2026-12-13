@@ -94,7 +94,7 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 | `pakket_url_productpagina` | URL productpagina | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | *provides product* | Aanbieder (de supplier) *is eigenaar van* het Softwareproduct | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | (geen) | Applicatie (het soort softwareproduct) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| (geen) | Licentie: Vorm open source bij *open source* in de naam van leverancier, applicatie of versie, anders gesloten | besluit |
+| (geen) | Licentievorm open source bij *open source* in de naam van leverancier, applicatie of versie, anders gesloten | besluit |
 | `pakketversie_ondersteunde_technologieën` | Cloud dienstverleningsmodel, zie [Waarden: ondersteunde technologie](#waarden-ondersteunde-technologie) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | *covers reference component* (`referentiecomponent_id_leverancier`) | *is geschikt voor*: de referentiecomponenten van alle versies van de leverancier die niet teruggetrokken zijn | besluit |
 | product version | Softwareversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
@@ -103,7 +103,7 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 | `pakketversie_status` | Aanbodstatus, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `start_ontwikkeling` | Datum per aanbodstatus: In ontwikkeling | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
 | `start_test` | In ontwikkeling, als `start_ontwikkeling` leeg is | besluit (veld); [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) (voorrang van `start_ontwikkeling`) |
-| `start_distributie` | Datum per aanbodstatus: In gebruik | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
+| `start_distributie` | Datum per aanbodstatus: Beschikbaar | besluit, [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie) |
 | einde ondersteuning (datum) | Datum per aanbodstatus: Einde ondersteuning; de scripts halen haar niet op, de migratie wel; heeft de exportdatabase haar niet, dan staat dat in het migratieverslag | besluit |
 
 ### Waarden: status van een pakketversie
@@ -111,7 +111,7 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 | Huidig | Naar | Basis |
 |---|---|---|
 | In ontwikkeling | in ontwikkeling | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| In gebruik | in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| In gebruik | beschikbaar | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | Einde ondersteuning | einde ondersteuning | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | Teruggetrokken | teruggetrokken | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | leeg | geen waarde; *onvolledig* | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
@@ -135,7 +135,7 @@ Bron: software product en product version (applicaties van leveranciers) en exte
 | `pakket_versie` met online, n.v.t., actueel, geen, of met portaal, cloud, saas of web erin; `pakket_naam` met saas, cloud of portaal | Versienaam Cloud, als voorbewerking van het ontdubbelen | besluit |
 | lege versie | Versienaam onbekend | besluit |
 | (geen) | Registratiebeheerder derde, *is geregistreerd door* de gemeente of samenwerking | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
-| `gebruik_status` In productie, Uit te faseren | Aanbodstatus in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `gebruik_status` In productie, Uit te faseren | Aanbodstatus beschikbaar | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_status` Gepland, Uitgefaseerd, leeg | geen Aanbodstatus; *onvolledig* | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `referentiecomponenten_id` | *wordt gebruikt voor* van het gebruik en *is geschikt voor* van de applicatie | besluit |
 
