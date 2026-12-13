@@ -22,19 +22,19 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Soort software *(model: Soort softwareproduct)* | ja | keuze uit Applicatie, Systeemsoftware | | *Applicatie:* Software die gemeentelijke taken ondersteunt, zoals een zaaksysteem. *Systeemsoftware:* Software waarop andere software draait of waarlangs zij communiceert, zoals een database of servicebus. |
 | Productnaam | ja | tekst | De naam waaronder de software bekendstaat, zonder versienummer. | |
-| Omschrijving | ja | tekst | Beschrijf in een paar zinnen wat de software doet. | |
-| Productpagina *(model: URL productpagina)* | nee | URL | De webpagina waarop je de software beschrijft. | |
+| Omschrijving | ja | tekst | Beschrijf kort wat de software doet. | |
+| Productpagina *(model: URL productpagina)* | nee | URL | De pagina waarop je de software beschrijft. | |
 | Logo | nee | document | | |
 | Hostingopties *(model: Cloud dienstverleningsmodel)* | ja | keuze uit Cloud dienstverleningsmodel (meer dan één) | Kies alle manieren waarop je de software levert. | Op servers van de afnemer (on-premises) of in de cloud (IaaS, PaaS of SaaS). |
 | Licentie: Licentievorm | ja | keuze uit Licentievorm | | |
 | Licentie *(model: Licentie: Licentienaam)* | nee | keuze uit Licentie | Bijvoorbeeld MIT of GPL. | |
-| Link naar de licentietekst *(model: Licentie: Licentietekst)* | nee | URL | | |
+| Licentie: Licentietekst | nee | URL | | |
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Versies *(model: Heeft versie)* | ja | keuze uit Softwareversie (meer dan één) | | |
 | Onderdelen *(model: Omvat)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | Een suite bestaat uit meer applicaties of systeemsoftware. |
 | Onderdeel van *(model: Maakt deel uit van)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | Een suite bestaat uit meer applicaties of systeemsoftware. |
 | Diensten *(model: Heeft dienst)* | nee | keuze uit Dienst (meer dan één) | | |
-| Hostingdiensten *(model: Draait op)* | nee | keuze uit Hostingdienst (meer dan één) | De hostingdiensten waarop je de software in de cloud levert. | |
+| Hostingdiensten *(model: Draait op)* | nee | keuze uit Hostingdienst (meer dan één) | De hostingdiensten waarop de software draait. | |
 | Draait op: Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Draait op: Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | |
 | Ondersteunde standaarden *(model: Heeft)* | nee | keuze uit Ondersteunde standaard (meer dan één) | | |
@@ -49,7 +49,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Referentiecomponenten *(model: Is geschikt voor)* | nee | keuze uit Referentiecomponent (meer dan één) | Kies de referentiecomponenten waarvoor de applicatie geschikt is. | Een referentiecomponent beschrijft in de GEMMA een soort applicatie, zoals een zaaksysteem. |
+| Referentiecomponenten *(model: Is geschikt voor)* | nee | keuze uit Referentiecomponent (meer dan één) | Kies de referentiecomponenten waarvoor de applicatie geschikt is. | Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem. |
 | Bedrijfsobjecten *(model: Beheert of raadpleegt)* | nee | keuze uit Bedrijfsobject (meer dan één) | Kies de soorten gegevens die de applicatie beheert of raadpleegt. | Een bedrijfsobject is in de GEMMA een soort gegevens, zoals Zaak of Natuurlijk persoon. |
 | Koppelingen met applicaties *(model: Heeft interne koppeling met)* | nee | keuze uit Applicatie (meer dan één) | | |
 | Koppelingen met buitengemeentelijke voorzieningen *(model: Heeft externe koppeling met)* | nee | keuze uit Buitengemeentelijke voorziening (meer dan één) | | |
@@ -65,8 +65,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Versienaam | ja | tekst | Bijvoorbeeld 2024.1, of Cloud als er één doorlopende versie is. | |
-| Omschrijving | nee | tekst | Wat er in deze versie is veranderd. | |
-| Status van de versie *(model: Aanbodstatus)* | ja | keuze uit Aanbodstatus | | In ontwikkeling: nog niet te leveren. Beschikbaar: de aanbieder levert de versie. Einde ondersteuning: de aanbieder onderhoudt de versie niet meer. Teruggetrokken: de aanbieder levert de versie niet meer. |
+| Omschrijving | nee | tekst | Beschrijf wat er in deze versie is veranderd. | |
+| Status van de versie *(model: Aanbodstatus)* | ja | keuze uit Aanbodstatus | | In ontwikkeling: de aanbieder levert deze versie nog niet. Beschikbaar: de aanbieder levert deze versie. Einde ondersteuning: de aanbieder onderhoudt deze versie niet meer. Teruggetrokken: de aanbieder levert deze versie niet meer. |
 | Datum in ontwikkeling *(model: Datum per aanbodstatus: In ontwikkeling)* | nee | datum | Mag in de toekomst liggen. | |
 | Datum beschikbaar *(model: Datum per aanbodstatus: Beschikbaar)* | nee | datum | Mag in de toekomst liggen. | |
 | Datum einde ondersteuning *(model: Datum per aanbodstatus: Einde ondersteuning)* | nee | datum | Mag in de toekomst liggen. | |
@@ -81,13 +81,13 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Soort dienst | nee | keuze uit Hostingdienst, Adviesdienst | | *Hostingdienst:* Infrastructuur of platform waarop software draait, zoals Azure. *Adviesdienst:* Advies, bijvoorbeeld bij de keuze van software of een aanbesteding. |
 | Dienstnaam | ja | tekst | De naam waaronder je de dienst aanbiedt. | |
 | Diensttype | nee | keuze uit Diensttype | | |
-| Omschrijving | ja | tekst | Beschrijf in een paar zinnen wat de dienst inhoudt. | |
+| Omschrijving | ja | tekst | Beschrijf kort wat de dienst inhoudt. | |
 | Prijsmodel | ja | keuze uit Prijsmodel | | |
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Aangeboden voor *(model: Is aangeboden voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | De software of koppelingen waarvoor je de dienst levert. | |
 | Aangeboden voor *(model: Is aangeboden voor)* | nee | keuze uit Koppeling (meer dan één) | De software of koppelingen waarvoor je de dienst levert. | |
-| Onderliggende diensten *(model: Maakt gebruik van)* | nee | keuze uit Dienst (meer dan één) | | Een andere dienst die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
-| Gebruikt door diensten *(model: Wordt gebruikt door)* | nee | keuze uit Dienst (meer dan één) | | Een andere dienst die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
+| Onderliggende diensten *(model: Maakt gebruik van)* | nee | keuze uit Dienst (meer dan één) | | Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
+| Gebruikt door diensten *(model: Wordt gebruikt door)* | nee | keuze uit Dienst (meer dan één) | | Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
 | Contactpersonen *(model: Heeft contactpersoon)* | nee | keuze uit Gebruikersaccount (meer dan één) | Wie gebruikers met vragen kunnen benaderen. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
 | Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
@@ -98,7 +98,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
-| Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | Kies alle gebieden waar de dienst kan hosten. | |
+| Hostinglocatie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | Kies alle gebieden waar de dienst kan worden gehost. | |
 | Jurisdictie | ja | keuze uit Hostinglocatie, jurisdictie (meer dan één) | | Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. |
 | Software op deze dienst *(model: Is hosting voor)* | nee | keuze uit Applicatie of systeemsoftware (meer dan één) | | |
 | Is hosting voor | nee | keuze uit Gebruik (meer dan één) | | |
@@ -108,7 +108,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Verplicht | Soort invoer | Toelichting | Aanvullende uitleg |
 |---|---|---|---|---|
 | Software *(model: Is van)* | ja | keuze uit Applicatie of systeemsoftware | | |
-| Standaardversie *(model: Betreft)* | ja | keuze uit Standaardversie | Kies de standaard en de versie die de software ondersteunt. | |
+| Standaardversie *(model: Betreft)* | ja | keuze uit Standaardversie | Kies de standaard en versie die de software ondersteunt. | |
 | Heeft document | nee | keuze uit Document (meer dan één) | | |
 
 ### Koppeling
@@ -121,8 +121,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | ja | keuze uit Registratiebeheerder | | Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
 | Aansluitingen *(model: Heeft aansluiting)* | nee | keuze uit Aansluiting (meer dan één) | | Hoe elke kant gegevens uitwisselt: protocol, standaarden en maatwerk. |
 | Diensten *(model: Heeft dienst)* | nee | keuze uit Dienst (meer dan één) | | |
-| Intermediair *(model: Loopt via)* | nee | keuze uit Applicatie of systeemsoftware | De software waarlangs de koppeling loopt, zoals een servicebus; leeg als de applicaties rechtstreeks koppelen. | |
-| Uitgewisselde gegevens *(model: Wisselt uit)* | nee | keuze uit Bedrijfsobject (meer dan één) | Kies de bedrijfsobjecten die de koppeling uitwisselt. | |
+| Intermediair *(model: Loopt via)* | nee | keuze uit Applicatie of systeemsoftware | De software die gegevens tussen applicaties doorgeeft, zoals een servicebus; laat leeg als applicaties rechtstreeks koppelen. | |
+| Uitgewisselde gegevens *(model: Wisselt uit)* | nee | keuze uit Bedrijfsobject (meer dan één) | Kies welke bedrijfsobjecten de koppeling uitwisselt. | |
 | Geregistreerd door *(model: Is geregistreerd door)* | ja | keuze uit Organisatie | | |
 | Heeft gebruik | nee | keuze uit Gebruik (meer dan één) | | |
 | Zekerheid van aanbieders *(model: Heeft zekerheid van)* | nee | keuze uit Aanbieder (meer dan één) | | |
@@ -133,10 +133,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|---|---|
 | Kant | ja | keuze uit Kant | | |
 | Protocol | nee | keuze uit Protocol (meer dan één) | Bijvoorbeeld API of bestandsoverdracht. | |
-| Worden er ook gegevens buiten een standaard uitgewisseld? *(model: Maatwerk)* | ja | ja/nee | | |
+| Worden ook gegevens uitgewisseld die niet in een standaard zijn beschreven? *(model: Maatwerk)* | ja | ja/nee | | |
 | Beschrijving van het maatwerk *(model: Beschrijving maatwerk)* | nee | tekst | | |
 | Is aansluiting van | ja | keuze uit Koppeling | | Hoe elke kant gegevens uitwisselt: protocol, standaarden en maatwerk. |
-| Standaarden *(model: Ondersteunt)* | nee | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee deze kant gegevens uitwisselt. | |
+| Standaarden *(model: Ondersteunt)* | nee | keuze uit Standaardversie (meer dan één) | Kies de standaardversies die deze aansluiting ondersteunt. | |
 
 ## Gebruik
 
@@ -359,7 +359,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | BIV-referentie: Reden: Integriteit | nee | tekst | | |
 | BIV-referentie: Vertrouwelijkheid | nee | keuze uit BIV-niveau | | |
 | BIV-referentie: Reden: Vertrouwelijkheid | nee | tekst | | |
-| Geschikte applicaties *(model: Heeft geschikte applicatie)* | nee | keuze uit Applicatie (meer dan één) | | Een referentiecomponent beschrijft in de GEMMA een soort applicatie, zoals een zaaksysteem. |
+| Geschikte applicaties *(model: Heeft geschikte applicatie)* | nee | keuze uit Applicatie (meer dan één) | | Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem. |
 | Vraagt | nee | keuze uit Standaard (meer dan één) | | |
 | Vraagt: Verbindingsrol | ja | keuze uit Verbindingsrol | | |
 

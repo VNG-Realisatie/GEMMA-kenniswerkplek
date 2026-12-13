@@ -27,7 +27,7 @@ begrippen:
   - id: omschrijving
     naam: Omschrijving
     ui:
-      toelichting: Beschrijf in een paar zinnen wat de software doet.
+      toelichting: Beschrijf kort wat de software doet.
     definitie: Beschrijving in een aantal zinnen.
     type: tekst
     kardinaliteit: '1'
@@ -38,7 +38,7 @@ begrippen:
     naam: URL productpagina
     ui:
       label: Productpagina
-      toelichting: De webpagina waarop je de software beschrijft.
+      toelichting: De pagina waarop je de software beschrijft.
     definitie: Webpagina met de beschrijving van de applicatie.
     type: URL
     kardinaliteit: 0..1
@@ -93,8 +93,6 @@ begrippen:
       ontbreekt: true
   - id: licentieverwijzing
     naam: Licentietekst
-    ui:
-      label: Link naar de licentietekst
     groep: Licentie
     definitie: Link naar de tekst van de licentie.
     type: URL
@@ -176,7 +174,7 @@ begrippen:
   - id: omschrijving
     naam: Omschrijving
     ui:
-      toelichting: Wat er in deze versie is veranderd.
+      toelichting: Beschrijf wat er in deze versie is veranderd.
     definitie: Beschrijving van de versie, zoals wat erin is veranderd.
     type: tekst
     kardinaliteit: 0..1
@@ -189,7 +187,7 @@ begrippen:
     naam: Aanbodstatus
     ui:
       label: Status van de versie
-      uitleg: 'In ontwikkeling: nog niet te leveren. Beschikbaar: de aanbieder levert de versie. Einde ondersteuning: de aanbieder onderhoudt de versie niet meer. Teruggetrokken: de aanbieder levert de versie niet meer.'
+      uitleg: 'In ontwikkeling: de aanbieder levert deze versie nog niet. Beschikbaar: de aanbieder levert deze versie. Einde ondersteuning: de aanbieder onderhoudt deze versie niet meer. Teruggetrokken: de aanbieder levert deze versie niet meer.'
     definitie: Status volgens de aanbieder.
     type: waardenlijst
     waardenlijst: aanbodstatus
@@ -281,7 +279,7 @@ begrippen:
   - id: omschrijving
     naam: Omschrijving
     ui:
-      toelichting: Beschrijf in een paar zinnen wat de dienst inhoudt.
+      toelichting: Beschrijf kort wat de dienst inhoudt.
     definitie: Beschrijving van de dienst in een aantal zinnen.
     type: tekst
     kardinaliteit: '1'
@@ -328,7 +326,7 @@ begrippen:
   - id: hostinglocatie
     naam: Hostinglocatie
     ui:
-      toelichting: Kies alle gebieden waar de dienst kan hosten.
+      toelichting: Kies alle gebieden waar de dienst kan worden gehost.
     definitie: Waar de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
     type: waardenlijst
     waardenlijst: hostinglocatie-jurisdictie
@@ -462,7 +460,7 @@ begrippen:
   - id: maatwerk
     naam: Maatwerk
     ui:
-      label: Worden er ook gegevens buiten een standaard uitgewisseld?
+      label: Worden ook gegevens uitgewisseld die niet in een standaard zijn beschreven?
     definitie: Of deze kant ook gegevens buiten een standaard uitwisselt, als enige vorm of als uitbreiding op een standaard.
     type: ja/nee
     kardinaliteit: '1'
@@ -534,7 +532,7 @@ begrippen:
     label: Referentiecomponenten
     terug_label: Geschikte applicaties
     toelichting: Kies de referentiecomponenten waarvoor de applicatie geschikt is.
-    uitleg: Een referentiecomponent beschrijft in de GEMMA een soort applicatie, zoals een zaaksysteem.
+    uitleg: Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem.
   soort: relatie
   van: applicatie
   naar: referentiecomponent
@@ -623,7 +621,7 @@ begrippen:
   ui:
     label: Hostingdiensten
     terug_label: Software op deze dienst
-    toelichting: De hostingdiensten waarop je de software in de cloud levert.
+    toelichting: De hostingdiensten waarop de software draait.
   soort: relatie
   van: software
   naar: hostingdienst
@@ -666,7 +664,7 @@ begrippen:
   ui:
     label: Onderliggende diensten
     terug_label: Gebruikt door diensten
-    uitleg: Een andere dienst die je gebruikt om deze dienst te leveren, ook van een andere aanbieder.
+    uitleg: Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder.
   soort: relatie
   van: dienst
   naar: dienst
@@ -698,7 +696,7 @@ begrippen:
   naam: Betreft
   ui:
     label: Standaardversie
-    toelichting: Kies de standaard en de versie die de software ondersteunt.
+    toelichting: Kies de standaard en versie die de software ondersteunt.
   soort: relatie
   van: compliancy
   naar: standaardversie
@@ -760,7 +758,7 @@ begrippen:
   terugnaam: Is intermediair van
   ui:
     label: Intermediair
-    toelichting: De software waarlangs de koppeling loopt, zoals een servicebus; leeg als de applicaties rechtstreeks koppelen.
+    toelichting: De software die gegevens tussen applicaties doorgeeft, zoals een servicebus; laat leeg als applicaties rechtstreeks koppelen.
     terug_label: Intermediair voor
   archi: id-23f3445a519f48bd9315e59a5de36ada
   definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
@@ -773,7 +771,7 @@ begrippen:
   ui:
     label: Uitgewisselde gegevens
     terug_label: Uitgewisseld in koppelingen
-    toelichting: Kies de bedrijfsobjecten die de koppeling uitwisselt.
+    toelichting: Kies welke bedrijfsobjecten de koppeling uitwisselt.
   soort: relatie
   van: koppeling
   naar: bedrijfsobject
@@ -791,7 +789,7 @@ begrippen:
   ui:
     label: Standaarden
     terug_label: Ondersteund in aansluitingen
-    toelichting: Kies de standaardversies waarmee deze kant gegevens uitwisselt.
+    toelichting: Kies de standaardversies die deze aansluiting ondersteunt.
   soort: relatie
   van: aansluiting
   naar: standaardversie
