@@ -519,6 +519,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "63-A43": [
+      {
+        "result": "Niet van toepassing",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "",
+        "reason": "Is dubbel",
+        "decider": "PM"
+      }
     ]
   },
   "findings": [
