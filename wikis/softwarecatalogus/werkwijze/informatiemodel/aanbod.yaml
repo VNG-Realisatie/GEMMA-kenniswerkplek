@@ -1092,6 +1092,38 @@ begrippen:
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
+- id: hostinglocatie-nederland
+  naam: Nederland
+  ui:
+    uitleg: In een datacenter in Nederland.
+  soort: waarde
+  van: hostinglocaties
+  definitie: De software wordt in Nederland gehost.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+- id: hostinglocatie-overige-eu
+  naam: Overige EU
+  ui:
+    uitleg: In een datacenter in een ander land van de EU.
+  soort: waarde
+  van: hostinglocaties
+  definitie: De software wordt in een ander EU-land dan Nederland gehost.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+- id: hostinglocatie-vs
+  naam: VS
+  ui:
+    uitleg: In een datacenter in de Verenigde Staten.
+  soort: waarde
+  van: hostinglocaties
+  definitie: De software wordt in de Verenigde Staten gehost.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+- id: hostinglocatie-overig-buiten-eu
+  naam: Overig buiten EU
+  ui:
+    uitleg: In een datacenter buiten de EU, niet in de Verenigde Staten.
+  soort: waarde
+  van: hostinglocaties
+  definitie: De software wordt buiten de EU en de Verenigde Staten gehost.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
 - id: jurisdicties
   naam: Jurisdictie
   soort: waardenlijst
@@ -1101,6 +1133,38 @@ begrippen:
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
+- id: jurisdictie-nederland
+  naam: Nederland
+  ui:
+    uitleg: De gegevens vallen onder Nederlands recht.
+  soort: waarde
+  van: jurisdicties
+  definitie: De gegevens vallen onder Nederlands recht.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+- id: jurisdictie-overige-eu
+  naam: Overige EU
+  ui:
+    uitleg: De gegevens vallen onder het recht van een ander land van de EU.
+  soort: waarde
+  van: jurisdicties
+  definitie: De gegevens vallen onder het recht van een ander EU-land dan Nederland.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+- id: jurisdictie-vs
+  naam: VS
+  ui:
+    uitleg: De gegevens vallen onder Amerikaans recht, ook als ze in de EU worden gehost.
+  soort: waarde
+  van: jurisdicties
+  definitie: De gegevens vallen onder het recht van de Verenigde Staten, bijvoorbeeld omdat de hostingaanbieder Amerikaans is.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+- id: jurisdictie-overig-buiten-eu
+  naam: Overig buiten EU
+  ui:
+    uitleg: De gegevens vallen onder het recht van een land buiten de EU, niet de Verenigde Staten.
+  soort: waarde
+  van: jurisdicties
+  definitie: De gegevens vallen onder het recht van een land buiten de EU en de Verenigde Staten.
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
 - id: diensttype
   naam: Diensttype
   soort: waardenlijst

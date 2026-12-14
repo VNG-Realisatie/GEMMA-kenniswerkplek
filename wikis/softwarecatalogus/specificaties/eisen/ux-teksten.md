@@ -33,8 +33,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Onderdeel van (niet verplicht) *(model: Maakt deel uit van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* De suite waarvan deze software deel uitmaakt. |
 | Diensten (niet verplicht) *(model: Heeft dienst)* | keuze uit Dienst (meer dan één) | |
 | Hostingdiensten (niet verplicht) *(model: Draait op)* | keuze uit Hostingdienst (meer dan één) | De hostingdiensten waarop de software draait. |
-| Draait op: Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software op deze hostingdienst wordt gehost. |
-| Draait op: Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. |
+| Draait op: Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software op deze hostingdienst wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
+| Draait op: Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
 | Ondersteunde standaarden (niet verplicht) *(model: Heeft)* | keuze uit Ondersteunde standaard (meer dan één) | |
 | Intermediair voor (niet verplicht) *(model: Is intermediair van)* | keuze uit Koppeling (meer dan één) | *Uitleg:* De koppelingen waarvoor deze software gegevens tussen applicaties doorgeeft. |
 | Contactpersonen aanbieder (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen bij de aanbieder die vragen over deze software kunnen beantwoorden. |
@@ -96,8 +96,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies alle gebieden waar de dienst kan worden gehost. |
-| Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. |
+| Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies alle gebieden waar de dienst kan worden gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
+| Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
 | Software op deze dienst (niet verplicht) *(model: Is hosting voor)* | keuze uit Applicatie of systeemsoftware (meer dan één) | |
 | Gebruik op deze dienst (niet verplicht) *(model: Is hosting voor)* | keuze uit Gebruik (meer dan één) | |
 
@@ -163,8 +163,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Gebruikt voor (niet verplicht) *(model: Wordt gebruikt voor)* | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. *Uitleg:* Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Deelnemende gemeenten (niet verplicht) *(model: Is voor deelnemer)* | keuze uit Gemeente (meer dan één) | Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert. |
 | Hostingdienst (niet verplicht) *(model: Draait op)* | keuze uit Hostingdienst | De hostingdienst waarop de software voor je organisatie draait. |
-| Draait op: Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software voor je organisatie wordt gehost. |
-| Draait op: Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. |
+| Draait op: Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software voor je organisatie wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
+| Draait op: Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
 | Afgenomen voor (niet verplicht) *(model: Is afgenomen voor)* | keuze uit Gebruik (meer dan één) | De applicatie of koppeling waarvoor je organisatie de dienst afneemt. |
 | Afgenomen diensten (niet verplicht) *(model: Heeft afgenomen dienst)* | keuze uit Gebruik (meer dan één) | *Uitleg:* De diensten die je organisatie afneemt voor dit gebruik. |
 | Contactpersonen afnemer (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen bij de afnemer die vragen over dit gebruik kunnen beantwoorden. |
@@ -473,6 +473,24 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | In productie | In gebruik. |
 | Uit te faseren | Wordt afgebouwd. |
 | Uitgefaseerd | Niet meer in gebruik. |
+
+### Hostinglocatie
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Nederland | In een datacenter in Nederland. |
+| Overige EU | In een datacenter in een ander land van de EU. |
+| VS | In een datacenter in de Verenigde Staten. |
+| Overig buiten EU | In een datacenter buiten de EU, niet in de Verenigde Staten. |
+
+### Jurisdictie
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Nederland | De gegevens vallen onder Nederlands recht. |
+| Overige EU | De gegevens vallen onder het recht van een ander land van de EU. |
+| VS | De gegevens vallen onder Amerikaans recht, ook als ze in de EU worden gehost. |
+| Overig buiten EU | De gegevens vallen onder het recht van een land buiten de EU, niet de Verenigde Staten. |
 
 ### Koppelingstatus
 
