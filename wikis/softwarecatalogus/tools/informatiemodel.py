@@ -552,9 +552,18 @@ def invoer_tekst(model: Model, e: dict, kardinaliteit, doel: str | None = None) 
     return soort + (" (meer dan één)" if str(kardinaliteit).endswith("*") else "")
 
 
+def waardenverwijzing(model: Model, e: dict) -> str:
+    """Bij een keuze uit een waardenlijst met uitleg per waarde: een link naar die waarden in de sectie Waarden, waar elke waarde een eigen regel heeft."""
+    lijst = e.get("waardenlijst") if e.get("type") == "waardenlijst" else None
+    if not lijst or not any(w.get("van") == lijst and w.get("ui", {}).get("uitleg") for w in model.begrippen() if w["soort"] == "waarde"):
+        return ""
+    naam = model.per_id()[lijst]["naam"]
+    return f"*Uitleg per waarde:* [{naam}](#{naam.lower().replace(' ', '-')})"
+
+
 def uxrij(model: Model, e: dict, naam: str, label: str | None, kardinaliteit, doel: str | None = None) -> tuple[str, ...]:
     ui = e.get("ui", {})
-    return (veldnaam(label, naam, verplicht_tekst(kardinaliteit)), invoer_tekst(model, e, kardinaliteit, doel), uxtekst(ui.get("toelichting", ""), ui.get("uitleg", "")))
+    return (veldnaam(label, naam, verplicht_tekst(kardinaliteit)), invoer_tekst(model, e, kardinaliteit, doel), " ".join(t for t in (uxtekst(ui.get("toelichting", ""), ui.get("uitleg", "")), waardenverwijzing(model, e)) if t))
 
 
 def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
@@ -568,7 +577,7 @@ def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
     for keuze, soorten in specialisaties.items():
         teksten = b.get("ui", {}).get("keuzes", {}).get(keuze, {})
         meer = soorten[0].get("indeling") == "overlappend"
-        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:], "ja" if soorten[0].get("volledig") else "nee"), f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), uxtekst(teksten.get("toelichting", ""), " ".join([teksten.get("uitleg", "")] + [f"*{toonnaam(s)}:* {s['ui']['uitleg']}" for s in soorten if s.get("ui", {}).get("uitleg")]).strip())))
+        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:], "ja" if soorten[0].get("volledig") else "nee"), f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), uxtekst(teksten.get("toelichting", ""), "<br>".join([teksten.get("uitleg", "")] * bool(teksten.get("uitleg")) + [("<br>" if i == 0 and not teksten.get("uitleg") else "") + f"*{toonnaam(s)}:* {s['ui']['uitleg']}" for i, s in enumerate(x for x in soorten if x.get("ui", {}).get("uitleg"))]))))  # elke keuze op een eigen regel
     rijen += [uxrij(model, a, attribuutnaam(a), a.get("ui", {}).get("label"), a["kardinaliteit"]) for a in b.get("attributen", [])]
     for r in model.begrippen():
         if r["soort"] != "relatie" or "van" not in r:

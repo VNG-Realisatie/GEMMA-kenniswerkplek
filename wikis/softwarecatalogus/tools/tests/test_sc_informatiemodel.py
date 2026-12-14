@@ -360,7 +360,7 @@ def test_ux_teksten_tonen_per_object_de_velden_met_label_toelichting_en_uitleg(t
     uit = im.render_ux(model)
     assert "### Organisatie\n\n| Veld | Invoer | Tekst |\n|---|---|---|\n" in uit
     assert "| Naam van de organisatie *(model: Organisatienaam)* | tekst | Zoals de organisatie zich noemt. |\n" in uit
-    assert "| Soort (niet verplicht) | keuze uit Soort (meer dan één) | |\n" in uit
+    assert "| Soort (niet verplicht) | keuze uit Soort (meer dan één) | *Uitleg per waarde:* [Soort](#soort) |\n" in uit
     assert "| Sector *(model: Behoort tot)* | keuze uit Sector | Kies er één. *Uitleg:* De sector waarin de organisatie werkt. |\n" in uit
     assert "### Sector\n" in uit and "| Organisaties (niet verplicht) *(model: Omvat)* | keuze uit Organisatie (meer dan één) | *Uitleg:* De sector waarin de organisatie werkt. |\n" in uit
     assert "## Waarden\n\n### Soort\n\n| Waarde | Aanvullende uitleg |\n|---|---|\n| Gemeente | Een gemeente. |\n" in uit
@@ -394,7 +394,7 @@ def test_een_keuze_tussen_specialisaties_is_een_veld_met_eigen_teksten(tmp_path)
     model = im.laad(wiki(tmp_path, org))
     assert im.controleer_model(model) == []
     uit = im.render_ux(model)
-    assert "| Wat voor organisatie is het *(model: Soort organisatie)* | keuze uit Gemeente, Leverancier | Kies er één. *Uitleg:* *Leverancier:* Een bedrijf. |\n| Deelname (niet verplicht) | keuze uit Aanbieder (meer dan één) | |\n" in uit
+    assert "| Wat voor organisatie is het *(model: Soort organisatie)* | keuze uit Gemeente, Leverancier | Kies er één. *Uitleg:* <br>*Leverancier:* Een bedrijf. |\n| Deelname (niet verplicht) | keuze uit Aanbieder (meer dan één) | |\n" in uit
     assert "### Leverancier\n\nEen bedrijf.\n" not in uit  # een specialisatie zonder velden krijgt geen eigen blok
     org["begrippen"][0]["ui"] = {"keuzes": {"bestaat niet": {"label": "X"}, "deelname": {"terug_label": "Y"}}}
     fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", org))))

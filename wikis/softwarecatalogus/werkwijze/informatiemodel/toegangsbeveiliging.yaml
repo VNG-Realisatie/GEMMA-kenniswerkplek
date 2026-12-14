@@ -64,7 +64,6 @@ begrippen:
     naam: Accountstatus
     ui:
       label: Status van het account
-      uitleg: 'Uitgenodigd: het account is aangemaakt, maar nog niet geactiveerd. Actief: je kunt inloggen en de catalogus gebruiken. Geblokkeerd: VNG heeft het account geblokkeerd.'
     definitie: Status van het account.
     type: waardenlijst
     waardenlijst: accountstatus
@@ -190,3 +189,27 @@ begrippen:
   andere_termen: 'Archi-model: ontbreekt'
   giv:
     ontbreekt: true
+- id: uitgenodigd
+  naam: Uitgenodigd
+  ui:
+    uitleg: Het account is aangemaakt, maar nog niet geactiveerd.
+  soort: waarde
+  van: accountstatus
+  definitie: Het account is aangemaakt, de activatielink is nog niet gebruikt.
+  bron: '[Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven); besluit van de redacteur, 2026-12-03'
+- id: account-actief
+  naam: Actief
+  ui:
+    uitleg: Je kunt inloggen en de catalogus gebruiken.
+  soort: waarde
+  van: accountstatus
+  definitie: Het account is geactiveerd en niet geblokkeerd.
+  bron: '[Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven); besluit van de redacteur, 2026-12-03'
+- id: geblokkeerd
+  naam: Geblokkeerd
+  ui:
+    uitleg: VNG heeft het account geblokkeerd.
+  soort: waarde
+  van: accountstatus
+  definitie: De functioneel beheerder heeft het account geblokkeerd.
+  bron: '[Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven); besluit van de redacteur, 2026-12-03'

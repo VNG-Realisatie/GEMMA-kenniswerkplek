@@ -190,7 +190,6 @@ begrippen:
     naam: Aanbodstatus
     ui:
       label: Status van de versie
-      uitleg: 'In ontwikkeling: de aanbieder levert deze versie nog niet. Beschikbaar: de aanbieder levert deze versie. Einde ondersteuning: de aanbieder onderhoudt deze versie niet meer. Teruggetrokken: de aanbieder levert deze versie niet meer.'
     definitie: Status volgens de aanbieder.
     type: waardenlijst
     waardenlijst: aanbodstatus
@@ -334,7 +333,7 @@ begrippen:
       toelichting: Kies alle gebieden waar de dienst kan worden gehost.
     definitie: Waar de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
     type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
+    waardenlijst: hostinglocaties
     kardinaliteit: 1..*
     bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
     giv:
@@ -345,7 +344,7 @@ begrippen:
       uitleg: Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht.
     definitie: Onder welk recht de hostingdienst kan hosten; wie een softwareproduct of gebruik op de dienst laat *draaien*, kiest hieruit.
     type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
+    waardenlijst: jurisdicties
     kardinaliteit: 1..*
     bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
     giv:
@@ -410,7 +409,6 @@ begrippen:
     naam: Koppelingstatus
     ui:
       label: Status van de koppeling
-      uitleg: 'In gebruik: minstens één afnemer gebruikt de koppeling. Aangeboden: een aanbieder biedt de koppeling aan.'
     definitie: Of de koppeling in gebruik is, aangeboden wordt, of beide (R16); vervangt de aanbodstatus van een koppeling.
     afgeleid: uit de gebruiken die de koppeling betreffen en de ondersteuningsniveaus van de betrokken aanbieders.
     type: waardenlijst
@@ -649,7 +647,7 @@ begrippen:
     definitie: Waar het softwareproduct bij deze hostingdienst wordt gehost.
     regel: Uit de hostinglocaties van de hostingdienst.
     type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
+    waardenlijst: hostinglocaties
     kardinaliteit: 1..*
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit); besluit van de redacteur, 2026-12-12 (bij *draait op*, uit de hostingdienst)'
     archi: id-2c50cde9641a4f828b8d3769fbf86b1c
@@ -663,7 +661,7 @@ begrippen:
     definitie: Onder welk recht het softwareproduct bij deze hostingdienst wordt gehost.
     regel: Uit de jurisdicties van de hostingdienst.
     type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
+    waardenlijst: jurisdicties
     kardinaliteit: 1..*
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-03 (kardinaliteit); besluit van de redacteur, 2026-12-12 (bij *draait op*, uit de hostingdienst)'
     archi: id-99219d94c7cc4495aba58d85013173bc
@@ -818,9 +816,9 @@ begrippen:
 - id: software-heeft-contactpersoon
   naam: Heeft contactpersoon
   ui:
-    label: Contactpersonen
+    label: Contactpersonen aanbieder
     terug_label: Contactpersoon voor
-    toelichting: Wie gebruikers met vragen kunnen benaderen.
+    toelichting: Personen bij de aanbieder die vragen over deze software kunnen beantwoorden.
   soort: relatie
   van: software
   naar: account
@@ -835,9 +833,9 @@ begrippen:
 - id: dienst-heeft-contactpersoon
   naam: Heeft contactpersoon
   ui:
-    label: Contactpersonen
+    label: Contactpersonen aanbieder
     terug_label: Contactpersoon voor
-    toelichting: Wie gebruikers met vragen kunnen benaderen.
+    toelichting: Personen bij de aanbieder die vragen over deze dienst kunnen beantwoorden.
   soort: relatie
   van: dienst
   naar: account
@@ -957,6 +955,38 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: aanbod-in-ontwikkeling
+  naam: In ontwikkeling
+  ui:
+    uitleg: De aanbieder levert deze versie nog niet.
+  soort: waarde
+  van: aanbodstatus
+  definitie: De aanbieder ontwikkelt de versie en levert haar nog niet.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
+- id: beschikbaar
+  naam: Beschikbaar
+  ui:
+    uitleg: De aanbieder levert deze versie.
+  soort: waarde
+  van: aanbodstatus
+  definitie: De aanbieder levert de versie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
+- id: aanbod-einde-ondersteuning
+  naam: Einde ondersteuning
+  ui:
+    uitleg: De aanbieder onderhoudt deze versie niet meer.
+  soort: waarde
+  van: aanbodstatus
+  definitie: De aanbieder onderhoudt de versie niet meer.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
+- id: aanbod-teruggetrokken
+  naam: Teruggetrokken
+  ui:
+    uitleg: De aanbieder levert deze versie niet meer.
+  soort: waarde
+  van: aanbodstatus
+  definitie: De aanbieder levert de versie niet meer.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
 - id: registratiebeheerder
   naam: Registratiebeheerder
   soort: waardenlijst
@@ -974,6 +1004,22 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: koppeling-in-gebruik
+  naam: In gebruik
+  ui:
+    uitleg: Minstens één afnemer gebruikt de koppeling.
+  soort: waarde
+  van: koppelingstatus
+  definitie: Minstens één gebruik betreft de koppeling.
+  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
+- id: aangeboden
+  naam: Aangeboden
+  ui:
+    uitleg: Een aanbieder biedt de koppeling aan.
+  soort: waarde
+  van: koppelingstatus
+  definitie: Minstens één betrokken aanbieder geeft een ondersteuningsniveau anders dan Niet ondersteund.
+  bron: besluit van de redacteur, 2026-12-12 ([Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
 - id: ondersteuningsniveau
   naam: Ondersteuningsniveau
   soort: waardenlijst
@@ -1037,13 +1083,20 @@ begrippen:
   beheer: GEMMA
   giv:
     ontbreekt: true
-- id: hostinglocatie-jurisdictie
-  naam: Hostinglocatie, jurisdictie
+- id: hostinglocaties
+  naam: Hostinglocatie
   soort: waardenlijst
-  archi:
-  - id-2c50cde9641a4f828b8d3769fbf86b1c
-  - id-99219d94c7cc4495aba58d85013173bc
-  definitie: 'Waar een applicatie wordt gehost en onder welk recht; elk: Nederland, overige EU, VS, overig buiten EU.'
+  archi: id-2c50cde9641a4f828b8d3769fbf86b1c
+  definitie: 'Het gebied waar een applicatie wordt gehost: Nederland, overige EU, VS, overig buiten EU.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../../bronduidingen/issues/38.md) r11, [#54](../../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
+  beheer: functioneel beheerder
+  giv:
+    ontbreekt: true
+- id: jurisdicties
+  naam: Jurisdictie
+  soort: waardenlijst
+  archi: id-99219d94c7cc4495aba58d85013173bc
+  definitie: 'Het recht waaronder de gegevens van een gehoste applicatie vallen, naar land of gebied: Nederland, overige EU, VS, overig buiten EU. Staat los van de hostinglocatie: een Amerikaanse aanbieder kan in de EU hosten.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../../bronduidingen/issues/38.md) r11, [#54](../../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
   beheer: functioneel beheerder
   giv:

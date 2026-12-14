@@ -137,8 +137,9 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Hostingdienst | `Voorzieningaanbod` |
 | Hostingdienst: Hostinglocatie | *ontbreekt in het GIV* |
 | Hostingdienst: Jurisdictie | *ontbreekt in het GIV* |
-| Hostinglocatie, jurisdictie | *ontbreekt in het GIV* |
+| Hostinglocatie | *ontbreekt in het GIV* |
 | Is gekoppeld aan: Gebruikersrol | `roltype` |
+| Jurisdictie | *ontbreekt in het GIV* |
 | Kant | *ontbreekt in het GIV* |
 | Koepelorganisatie | `Organisatietype` |
 | Koppeling | `Koppeling` |

@@ -80,7 +80,6 @@ begrippen:
     naam: Architectuurstatus
     ui:
       label: Status in de GEMMA
-      uitleg: 'In ontwikkeling: nog geen vastgesteld onderdeel van de GEMMA. In gebruik: vastgesteld en actueel onderdeel van de GEMMA. Einde ondersteuning: wordt niet meer aanbevolen.'
     definitie: 'Status van het concept in de referentiearchitectuur, zoals de beheerder van de referentiearchitectuur haar vaststelt; niet de status van de release en niet de [beheerstatus](#standaardversie) van een standaardversie. Welke concepten de catalogus toont en wat te kiezen is, volgt uit de architectuurstatus: [Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten).'
     regel: Een standaardversie heeft geen architectuurstatus; de GEMMA geeft haar niet.
     type: waardenlijst
@@ -333,7 +332,6 @@ begrippen:
     naam: Beheerstatus
     ui:
       label: Status van de standaardversie
-      uitleg: 'In ontwikkeling: nog niet vastgesteld. In gebruik: geldende versie. Einde ondersteuning: de versie geldt nog, maar wordt niet meer onderhouden. Teruggetrokken: de versie geldt niet meer.'
     definitie: 'Status die de beheerder van de standaard aan de versie toekent; de GEMMA neemt haar over. Niet de [architectuurstatus](#referentieconcept) van de standaard in de referentiearchitectuur.'
     type: waardenlijst
     waardenlijst: status-standaardversie
@@ -541,6 +539,38 @@ begrippen:
   giv:
     element: Statuslijst
     afwijking: 'de statussen van de GEMMA in plaats van archief, geldend, in behandeling en in ontwikkeling (besluit van de redacteur, 2026-12-03)'
+- id: standaard-in-ontwikkeling
+  naam: In ontwikkeling
+  ui:
+    uitleg: Nog niet vastgesteld.
+  soort: waarde
+  van: status-standaardversie
+  definitie: De versie is nog niet vastgesteld.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (naam)'
+- id: standaard-in-gebruik
+  naam: In gebruik
+  ui:
+    uitleg: Geldende versie.
+  soort: waarde
+  van: status-standaardversie
+  definitie: Een geldende versie.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (naam)'
+- id: standaard-einde-ondersteuning
+  naam: Einde ondersteuning
+  ui:
+    uitleg: De versie geldt nog, maar wordt niet meer onderhouden.
+  soort: waarde
+  van: status-standaardversie
+  definitie: De versie geldt nog, maar wordt niet meer onderhouden.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (naam)'
+- id: standaard-teruggetrokken
+  naam: Teruggetrokken
+  ui:
+    uitleg: De versie geldt niet meer.
+  soort: waarde
+  van: status-standaardversie
+  definitie: De versie geldt niet meer.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03; besluit van de redacteur, 2026-12-12 (naam)'
 - id: architectuurstatus
   naam: Architectuurstatus
   soort: waardenlijst
@@ -550,3 +580,27 @@ begrippen:
   andere_termen: 'GEMMA: GEMMA status'
   giv:
     element: Statuslijst
+- id: architectuur-in-ontwikkeling
+  naam: In ontwikkeling
+  ui:
+    uitleg: Nog geen vastgesteld onderdeel van de GEMMA.
+  soort: waarde
+  van: architectuurstatus
+  definitie: Nog geen vastgesteld onderdeel van de referentiearchitectuur.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap GEMMA status; besluit van de redacteur, 2026-12-12'
+- id: architectuur-in-gebruik
+  naam: In gebruik
+  ui:
+    uitleg: Vastgesteld en actueel onderdeel van de GEMMA.
+  soort: waarde
+  van: architectuurstatus
+  definitie: Vastgesteld onderdeel van de referentiearchitectuur.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap GEMMA status; besluit van de redacteur, 2026-12-12'
+- id: architectuur-einde-ondersteuning
+  naam: Einde ondersteuning
+  ui:
+    uitleg: Wordt niet meer aanbevolen.
+  soort: waarde
+  van: architectuurstatus
+  definitie: Blijft beschreven, maar wordt niet meer aanbevolen.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), eigenschap GEMMA status; besluit van de redacteur, 2026-12-12'

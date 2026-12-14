@@ -506,9 +506,9 @@ begrippen:
 - id: organisatie-heeft-contactpersoon
   naam: Heeft contactpersoon
   ui:
-    label: Contactpersonen
+    label: Contactpersonen organisatie
     terug_label: Contactpersoon voor
-    toelichting: Wie gebruikers met vragen kunnen benaderen.
+    toelichting: Personen die vragen over je organisatie kunnen beantwoorden.
   soort: relatie
   van: organisatie
   naar: account

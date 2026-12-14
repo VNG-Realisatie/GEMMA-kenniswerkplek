@@ -14,7 +14,6 @@ begrippen:
     naam: Gebruiksstatus
     ui:
       label: Status van het gebruik
-      uitleg: 'Gepland: nog niet in gebruik. In productie: in gebruik. Uit te faseren: wordt afgebouwd. Uitgefaseerd: niet meer in gebruik.'
     definitie: Status van het gebruik volgens de afnemer.
     type: waardenlijst
     waardenlijst: gebruiksstatus
@@ -86,7 +85,7 @@ begrippen:
   - id: beschikbaarheid
     naam: Beschikbaarheid
     ui:
-      uitleg: Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt.
+      toelichting: Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt.
     groep: BIV-classificatie
     definitie: 'Eigen classificatie van de beschikbaarheid door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
@@ -99,7 +98,7 @@ begrippen:
   - id: integriteit
     naam: Integriteit
     ui:
-      uitleg: Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt.
+      toelichting: Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt.
     groep: BIV-classificatie
     definitie: 'Eigen classificatie van de integriteit door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
@@ -112,7 +111,7 @@ begrippen:
   - id: vertrouwelijkheid
     naam: Vertrouwelijkheid
     ui:
-      uitleg: Maak een eigen inschatting voor dit gebruik; gebruik de GEMMA-referentiewaarde als uitgangspunt.
+      toelichting: Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt.
     groep: BIV-classificatie
     definitie: 'Eigen classificatie van de vertrouwelijkheid door de afnemer, voor dit gebruik; startpunt is de [BIV-referentie](#referentiecomponent) van de referentiecomponenten waarvoor het gebruik wordt gebruikt.'
     type: waardenlijst
@@ -319,7 +318,7 @@ begrippen:
     definitie: Waar het softwareproduct voor de afnemer bij deze hostingdienst wordt gehost.
     regel: Uit die van de hostingdienst; bij hostingoptie SaaS uit die waarmee de aanbieder het softwareproduct op deze hostingdienst aanbiedt (R13).
     type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
+    waardenlijst: hostinglocaties
     kardinaliteit: 1..*
     bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait); besluit van de redacteur, 2026-12-12 (zoals bij het softwareproduct)'
     giv:
@@ -331,7 +330,7 @@ begrippen:
     definitie: Onder welk recht het softwareproduct voor de afnemer bij deze hostingdienst wordt gehost.
     regel: Uit die van de hostingdienst; bij hostingoptie SaaS uit die waarmee de aanbieder het softwareproduct op deze hostingdienst aanbiedt (R13).
     type: waardenlijst
-    waardenlijst: hostinglocatie-jurisdictie
+    waardenlijst: jurisdicties
     kardinaliteit: 1..*
     bron: '[PvE 15](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait); besluit van de redacteur, 2026-12-12 (zoals bij het softwareproduct)'
     giv:
@@ -356,9 +355,9 @@ begrippen:
 - id: gebruik-heeft-contactpersoon
   naam: Heeft contactpersoon
   ui:
-    label: Contactpersonen
+    label: Contactpersonen afnemer
     terug_label: Contactpersoon voor
-    toelichting: Wie gebruikers met vragen kunnen benaderen.
+    toelichting: Personen bij de afnemer die vragen over dit gebruik kunnen beantwoorden.
   soort: relatie
   van: gebruik
   naar: account
@@ -439,6 +438,38 @@ begrippen:
   giv:
     element: Gebruikstatuslijst
     afwijking: 'vier statussen in plaats van inGebruik en uitgefaseerd, zoals het Archi-model'
+- id: gepland
+  naam: Gepland
+  ui:
+    uitleg: Nog niet in gebruik.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer is van plan het te gaan gebruiken.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+- id: in-productie
+  naam: In productie
+  ui:
+    uitleg: In gebruik.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer gebruikt het.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+- id: uit-te-faseren
+  naam: Uit te faseren
+  ui:
+    uitleg: Wordt afgebouwd.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer gebruikt het nog, maar bouwt het af.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+- id: uitgefaseerd
+  naam: Uitgefaseerd
+  ui:
+    uitleg: Niet meer in gebruik.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer gebruikt het niet meer.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
 - id: biv-niveau
   naam: BIV-niveau
   soort: waardenlijst
