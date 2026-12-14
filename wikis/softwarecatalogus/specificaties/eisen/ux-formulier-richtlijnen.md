@@ -19,7 +19,7 @@ Bronnen: [NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md)
 
 - Eén kolom, in de leesbreedte ([Vormgeving en componenten](ux-vormgeving.md#breedtes-en-schermformaten)).
 - Het label staat boven het veld, links, buiten het veld; geen zwevende labels. Een placeholder is nooit het label en bevat geen toelichting ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), labels, placeholders).
-- Toelichting en foutmelding staan tussen label en veld, en zijn aan het veld gekoppeld ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), descriptions, foutmeldingen).
+- Toelichting en foutmelding staan tussen label en veld, en worden bij het veld voorgelezen ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), descriptions, foutmeldingen).
 - De breedte van een veld past bij de verwachte invoer, zoals een CBS-nummer smaller dan een naam ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), text input).
 - Samenhangende velden staan bij elkaar.
 - Een niet-verplicht veld heeft "(niet verplicht)" in het label; een verplicht veld heeft geen zichtbare markering, maar is wel als verplicht herkenbaar voor hulptechnologie; geen asterisk. Boven het formulier staat dat alle velden verplicht zijn, tenzij er "(niet verplicht)" staat ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), verplichte velden).
@@ -67,7 +67,7 @@ Het invoerveld volgt uit type en kardinaliteit in het informatiemodel. Een veld 
 | Bedrag | € voor het veld; komma en punt zijn beide decimaalteken. |
 | Ja/nee | Keuzerondjes *Ja* en *Nee* zonder voorkeuze als het gegeven verplicht is, anders één vinkje. |
 | Document | Een knop om een bestand te kiezen; de toelichting noemt toegestane bestandssoorten en maximale grootte. |
-| Datum | Eén datumveld met de datumkiezer van de browser ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), Date Input). |
+| Datum | Eén datumveld met een datumkiezer ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), Date Input). |
 | Waardenlijst | Alleen de waarden uit de waardenlijst, nooit vrije tekst ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B016); zie *Waardenlijsten*. |
 | Relatie met een object | Zoekbare keuzelijst op naam, met bij elke optie wat haar herkenbaar maakt en welke soort object het is. |
 
@@ -80,6 +80,18 @@ Het invoerveld volgt uit type en kardinaliteit in het informatiemodel. Een veld 
 | Meer dan 15 | Zoekbare keuzelijst | Zoekbare keuzelijst, met de gekozen waarden als labels |
 
 De zoekbare keuzelijst zoekt op elk woord; bij meer waarden toont zij de gekozen waarden als labels met elk een knop om ze weg te halen ([W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md), Combobox).
+
+*Notatie*
+
+Een gegeven staat overal in dezelfde notatie: in een ingevuld veld, op schermen en in exports. Een veld accepteert daarnaast gangbare andere notaties en zet ze om ([Hergebruik van gegevens](#hergebruik-van-gegevens)) (besluit van de redacteur, 2026-12-14).
+
+| Soort | Notatie |
+|---|---|
+| Datum | dag-maand-jaar, zoals 14-12-2026 |
+| Bedrag | € voor het bedrag, punt voor duizendtallen, komma als decimaalteken, zoals € 1.250,00 |
+| Getal | punt voor duizendtallen, komma als decimaalteken |
+| URL | de bewaarde URL, met `https://` |
+| Ja/nee | *Ja* of *Nee* |
 
 *Kardinaliteit*
 

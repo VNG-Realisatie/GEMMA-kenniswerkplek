@@ -17,14 +17,14 @@ Deze pagina beschrijft eerst wat gebruikers met de catalogus moeten kunnen berei
 |---|---|
 | Gebruikersvriendelijkheid (UX), deze pagina | Uitgangspunten, algemene richtlijnen en acceptatiecriteria |
 | [Formulieren en invoer](ux-formulier-richtlijnen.md) | Concrete afspraken over formulieren, invoervelden, validatie en teksten |
-| [Vormgeving en componenten](ux-vormgeving.md) | Huisstijl, weergave, breedtes, schermpatronen en componenten |
+| [Vormgeving en componenten](ux-vormgeving.md) | Huisstijl, weergave, breedtes, navigatie, schermpatronen, meldingen en componenten |
 | [UX-teksten](ux-teksten.md) | De labels, toelichtingen en aanvullende uitleg per gegeven, gegenereerd uit het informatiemodel |
 
 Hoe een afzonderlijk attribuut of een afzonderlijke relatie wordt ingevoerd, staat bij de functionele eis van dat formulier (Aanbod, Gebruik, Organisatie, Referentiearchitectuur). HTML-attributen en ARIA-implementaties kiest de leverancier; het resultaat ervan toetst [89](niet-functioneel.md#89-digitale-toegankelijkheid).
 
 ## Bronnen
 
-[ISO 9241-110 en 9241-210](../../bronduidingen/richtlijnen/iso-9241-2026-12-14.md) (ISO 9241), [VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md), [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) (NL DS), [GOV.UK Design System](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md), [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) en de [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) van Organisatie.
+[ISO 9241-110 en 9241-210](../../bronduidingen/richtlijnen/iso-9241-2026-12-14.md) (ISO 9241), [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) (NL DS) met [aanvulling](../../bronduidingen/richtlijnen/nl-design-system-2026-12-14.md), [GOV.UK Design System](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md) met [aanvulling](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-14.md), [VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md), [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md), [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) en de [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) van Organisatie.
 
 ## Gebruikersvriendelijk
 
@@ -56,13 +56,13 @@ De criteria zijn van twee soorten. Automatische tests controleren of concrete af
 - Gebruikers begrijpen de status, actualiteit en volledigheid van informatie.
 - Gebruikers begrijpen foutmeldingen en herstellen fouten zelfstandig.
 - Gebruikers vinden hun weg tussen gerelateerde informatie en onderdelen van de catalogus.
-- De te toetsen taken, gebruikersgroepen en beoordelingscriteria worden vooraf vastgelegd, zo mogelijk met meetbare normen voor taakvoltooiing, benodigde tijd, fouten en ervaren gebruiksgemak; bevindingen en verbeterpunten staan in het testrapport ([88h](#88h-onderzoek-en-toetsing)).
+- De toets is een gebruikerstest met minstens vijf gebruikers per groep (aanbieder, afnemer, bezoeker) op de acceptatieomgeving; elk voert zonder uitleg vooraf de taken uit die bij zijn rol horen (zoeken en vergelijken, een applicatie registreren, gebruik registreren, een collega toegang geven); de eis is gehaald als de meesten elke taak zelfstandig afronden ([#101](../../bronduidingen/issues/101.md) r3, een voorstel dat de redacteur overneemt, 2026-12-14). De taken en de drempel stelt VNG vooraf vast; bevindingen en verbeterpunten staan in het testrapport ([88h](#88h-onderzoek-en-toetsing)).
 
 *Automatisch toetsbaar*
 
 - De catalogus valideert de invoer van metadata en geeft bij fouten aanwijzingen hoe de fout hersteld kan worden ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)): elke invoer wordt bij het invoeren gecontroleerd tegen het informatiemodel (verplicht, formaat, waardenlijst, kardinaliteit), met de melding bij het veld ([102](niet-functioneel.md#102-informeren-bij-een-fout)).
 - Formulieren volgen [Formulieren en invoer](ux-formulier-richtlijnen.md), schermen volgen [Vormgeving en componenten](ux-vormgeving.md), en elk gegeven heeft de tekst uit [UX-teksten](ux-teksten.md) of de tekst die de functioneel beheerder ervoor in de plaats zette ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). Een andere oplossing mag alleen als een toets met gebruikers laat zien dat zij beter werkt.
-- Formuliervelden hebben een toegankelijk label, en hun toelichting en foutmelding zijn aan het veld gekoppeld.
+- Hulptechnologie leest bij elk formulierveld het label voor, en de toelichting en foutmelding bij dat veld.
 - Verplichte velden en invoerbeperkingen zijn ingesteld zoals het informatiemodel ze vraagt.
 - Na een validatiefout blijft alle invoer staan ([102](niet-functioneel.md#102-informeren-bij-een-fout)).
 - Interactieve componenten zijn volledig met het toetsenbord te bedienen en worden door hulptechnologie correct voorgelezen ([89](niet-functioneel.md#89-digitale-toegankelijkheid)).
@@ -156,4 +156,6 @@ Ontwerpbeslissingen volgen uit de behoeften van gebruikers en worden getoetst me
 
 **Open vragen**
 
+- **Taken en drempel van de gebruikerstest.** Welke taken per groep, en wanneer is "de meesten" gehaald (bijvoorbeeld vier van de vijf)? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Kleuren voor de donkere weergave.** Het [kleurenschema van VNG](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md) heeft geen kleuren voor een donkere achtergrond. Staan ze in de huisstijldocumenten van de leverancier, of stelt VNG ze vast? *Vraag aan VNG* ([todo](../../todo.md)).
 - **Wanneer een wizard?** NL DS vraagt eerst gebruikersonderzoek ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), meerdere stappen); kandidaten en criteria staan in [Formulieren en invoer](ux-formulier-richtlijnen.md#enkel-formulier-of-wizard). *Vraag aan de product owner* ([todo](../../todo.md)).
