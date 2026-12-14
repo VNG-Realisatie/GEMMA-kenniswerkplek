@@ -118,9 +118,33 @@
       "retests": [],
       "images": [],
       "source": "input/Organisatie_Test1_RequirementsXL.md:84"
+    },
+    {
+      "id": "ORG-B004",
+      "criteria": [
+        "63-A4"
+      ],
+      "title": "Label \"Uitgenodigd\" niet zichtbaar",
+      "kind": "Fout",
+      "impact": "",
+      "status": "Nieuw",
+      "steps": "Maak een nieuwe organisatie aan.\nWacht met bevestigen van het mail adres.\nZoek de organisatie op als FB en open de organisatie pagina.",
+      "expected": "Een organisatie die nog niet actief is, draagt haar status (Concept, Ter beoordeling of Afgewezen) zichtbaar op haar eigen pagina en in het overzicht van organisaties, zodat niemand haar voor een actieve organisatie aanziet.",
+      "actual": "Wanneer een leverancier haar mailadres nog moet bevestigen heeft de organisatie het label \"Uitgenodigd\".\nOp https://swc2.catalogusxl.nl/softwarecatalogus/organisaties/<leverancier>  ingelogd als FB is deze status niet te zien. ",
+      "reporter": "Makkmetp",
+      "at": "2026-12-14T10:17:17.078Z",
+      "version": "",
+      "role": "",
+      "evidence": "",
+      "github": "",
+      "recoveryVersion": "",
+      "comments": [],
+      "decisions": [],
+      "retests": [],
+      "images": []
     }
   ],
-  "nextFinding": 4,
+  "nextFinding": 5,
   "meta": {
     "id": "Organisatie::Testronde 1",
     "topic": "Organisatie",
