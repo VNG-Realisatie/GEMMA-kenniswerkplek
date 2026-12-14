@@ -371,7 +371,7 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 | Kenmerk | Waarde |
 |---|---|
 | PvE 102 | "Als gebruiker wil ik op een juiste manier geïnformeerd worden door het systeem wanneer er een fout optreedt en wat de oorzaak hier van is, zodat ik op basis van deze informatie de juiste actie kan inzetten." Rol en organisatie: geen. |
-| Omschrijving | Bij een fout ziet de gebruiker in het scherm wat er misging en wat hij kan doen (tekst: [UX 88b](ux.md#88b-teksten); plaats en werking: [UX 88d](ux.md#88d-formulieren)), bij het veld als de fout in een veld zit; zijn invoer blijft bewaard. Elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view. Duurt een handeling langer dan 1 seconde, zoals het opbouwen van een view, dan ziet hij dat het systeem bezig is, na 10 seconden ook de voortgang. De tekst van een foutmelding beheert de functioneel beheerder ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). |
+| Omschrijving | Bij een fout ziet de gebruiker in het scherm wat er misging en wat hij kan doen (tekst en plaats: [UX, Formulieren en invoer](ux-formulier-richtlijnen.md#validatie-en-foutmeldingen)), bij het veld als de fout in een veld zit; zijn invoer blijft bewaard. Elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view. Duurt een handeling langer dan 1 seconde, zoals het opbouwen van een view, dan ziet hij dat het systeem bezig is, na 10 seconden ook de voortgang. De tekst van een foutmelding beheert de functioneel beheerder ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). |
 | Informatiemodel | Geen objecten. |
 | Type | Niet-functioneel — bruikbaarheid (meldingen) |
 | Prioriteit | Eis |
@@ -386,7 +386,7 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 - Een handeling die lang duurt, laat zien dat het systeem bezig is: "een timer voor het opbouwen van een view als deze erg lang duurt of iets dat laat zien dat het systeem bezig is" ([#87](../../bronduidingen/issues/87.md) r3). Na 1 seconde ziet de gebruiker dat het systeem bezig is, na 10 seconden de voortgang of hoe lang het nog duurt (besluit van de redacteur, 2026-12-13).
 - Elke pagina en elke handeling is binnen 2 seconden klaar, gemeten op de productieomgeving; voor het plotten van een view geldt de norm van [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view) (besluit van de redacteur, 2026-12-13).
 - Een melding zegt in gewone taal wat er misging en wat de gebruiker kan doen; een technische foutcode is nooit de enige uitleg.
-- Een fout in een veld staat bij dat veld; de tekst, de plaats en de samenvatting boven het formulier staan in [UX 88b](ux.md#88b-teksten) en [88d](ux.md#88d-formulieren).
+- Een fout in een veld staat bij dat veld; de tekst, de plaats en de samenvatting boven het formulier staan in [UX, Formulieren en invoer](ux-formulier-richtlijnen.md#validatie-en-foutmeldingen).
 - Na een fout blijft de invoer van de gebruiker bewaard.
 
 ## Werkwijze

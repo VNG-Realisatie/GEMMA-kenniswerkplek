@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-13; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
+Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de vrijgegeven specificaties in de [release note](docs/release-note.md) en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08, met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`.
 
 ## Gedaan op `GIV-gemeenten`
 
@@ -43,13 +43,14 @@ Overdracht van 2026-12-13; wordt bij elke overdracht overschreven. Wat gedaan is
    - Blok 3 af (2026-12-13): Aanbod 1–5, 8 en 21, Gebruik 31, 32, 36, 38 en 40–45, Organisatie 65, 66, 68, 70 en 71, Toegangsbeveiliging 79 en 81, Referentiearchitectuur 72–74, API 86 en 104–107 beoordeeld en verwerkt, met het [plan aansluiting van een koppeling](werkwijze/plannen/2026-12-13-aansluiting-van-een-koppeling.md). Het plan is afgerond.
 1. Af (2026-12-13): de redacteur beoordeelde [UX](specificaties/eisen/ux.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md) (zie [logboek](werkwijze/logboek.md)).
    - [Plan UX-teksten uit het informatiemodel](werkwijze/plannen/2026-12-13-ux-teksten-uit-het-informatiemodel.md) af (2026-12-13): aanbodstatus *beschikbaar*, het blok `ui` in het model en de gegenereerde pagina [UX-teksten](specificaties/eisen/ux-teksten.md) met de teksten van alle domeinen, beoordeeld door de redacteur. Nieuwe vragen aan de product owner (levenscyclus van een softwareversie, logo, btw) en een verzoek aan de beheerder van de GEMMA (statuswaarden) staan in [todo](todo.md).
+   - Af (2026-12-14): [UX](specificaties/eisen/ux.md) opnieuw ingedeeld na een review: uitgangspunten 88a–88h (met [ISO 9241](bronduidingen/richtlijnen/iso-9241-2026-12-14.md) als nieuwe bron), criteria in twee groepen (toetsing met gebruikers, automatisch toetsbaar), en de bindende richtlijnen [Formulieren en invoer](specificaties/eisen/ux-formulier-richtlijnen.md) en [Vormgeving en componenten](specificaties/eisen/ux-vormgeving.md). De invoer van afzonderlijke attributen staat nu bij Aanbod 2, 4 en 16, Gebruik 37 en 41, Organisatie 63 en Referentiearchitectuur 75; de plaat als menu is een wens bij Referentiearchitectuur 77; HTML en ARIA zijn vervallen. Het voorstel staat ongecommit in `review/`.
 2. De vragen aan de product owner voorleggen, met de nieuwe over UX (wanneer een wizard, beginwaarden samenwerkingtype), en de antwoorden verwerken.
 3. Organisatie 63 bijstellen met de functionele testbevindingen ([todo](todo.md#testbevindingen-verwerken)).
 4. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
 ## Advies en startprompt
 
-Laatste besluiten (2026-12-13), bij UX en Niet-functioneel: het NL Design System is uitgangspunt en referentie, geen voorschrift; een gebruikerstest en een UX-deskundige horen niet in de specificatie; referentiecomponenten en bedrijfsfuncties kiezen begint met alleen een zoekbare keuzelijst; elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view (Niet-functioneel 102); ontwikkel- en testomgeving zijn van de opdrachtnemer; beschikbaarheid, back-up en herstel staan in de SLA.
+Laatste besluiten (2026-12-14), bij UX: toetsing met gebruikers hoort wel in de specificatie (UX 88h; vervangt het besluit van 2026-12-13); de richtlijnenpagina's zijn bindend via UX 88; HTML en ARIA kiest de leverancier. Eerder (2026-12-13), bij UX en Niet-functioneel: het NL Design System is uitgangspunt en referentie, geen voorschrift; een UX-deskundige hoort niet in de specificatie; referentiecomponenten en bedrijfsfuncties kiezen begint met alleen een zoekbare keuzelijst; elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view (Niet-functioneel 102); ontwikkel- en testomgeving zijn van de opdrachtnemer; beschikbaarheid, back-up en herstel staan in de SLA.
 
 Werkwijze van de redacteur (2026-12-13): hij leest de pagina's niet zelf; leg de vragen per drie voor in de chat, zo dat ze zonder de pagina te beantwoorden zijn.
 

@@ -8,7 +8,7 @@ bijgewerkt: 2026-12-13
 
 # UX-teksten
 
-De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88b](ux.md#88b-teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).
+De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88d](ux.md#88d-teksten-en-terminologie); vorm en plaats: [Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).
 
 Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. *Verplicht* en *soort invoer* volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).
 

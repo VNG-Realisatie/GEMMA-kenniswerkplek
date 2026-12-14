@@ -245,6 +245,7 @@ Geen.
 - De uitleg staat bij elk GEMMA-concept in filters, lijsten en op applicatiepagina's, niet alleen in de plaat *(afgeleid: PvE 75 "waar GEMMA-concepten worden getoond")*; in de plaat is het de tooltip van [77](#77-applicatieoverzichten-plotten-op-een-view).
 - De API is *linked data* doordat elk concept een stabiele URI heeft met zijn Object ID ([74](#74-gemma-concepten-ontsluiten)); een linked-data-formaat (JSON-LD, RDF) komt er alleen als een afnemer erom vraagt.
 - De definitie is de documentatie van het element in het ingelezen model, en verandert mee met een nieuwe release *(afgeleid: de catalogus heeft geen eigen lijst; [#106](../../bronduidingen/issues/106.md), Inzichten)*. Naast de definitie toont de uitleg de toelichting van het concept, als het model die heeft, en bij een standaard de beheerder en een link naar de standaard bij de beheerder ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept): Toelichting; [Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL).
+- In een formulier kiest de gebruiker een referentieconcept, zoals een referentiecomponent of een bedrijfsfunctie (*is geschikt voor*, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren); *wordt gebruikt voor*, [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), in een zoekbare keuzelijst op naam en definitie, met de definitie bij elke optie; kiezen op de plaat is een wens ([77](#77-applicatieoverzichten-plotten-op-een-view)).
 - De uitleg bij velden en knoppen van de catalogus zelf is iets anders: de toelichtende teksten van de functioneel beheerder (PvE 23, [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md)).
 
 **Conflicten**
@@ -295,8 +296,8 @@ Geen.
 | PvE 77 | "Als gebruiker wil ik de pakketoverzichten of portfolio's die ik mag inzien, kunnen plotten op een GEMMA-view waarop ik kan inzoomen en die ik kan downloaden als SVG, zodat ik een duidelijk overzicht heb en deze kan gebruiken ter ondersteuning van gesprekken." Rol: Alle; organisatie: Alle. |
 | Omschrijving | Een gebruiker kiest een applicatieoverzicht dat hij mag inzien, of het portfolio van een aanbieder, en een view uit de GEMMA, en ziet de applicaties in de referentiecomponenten waarvoor ze worden gebruikt (of waarvoor ze geschikt zijn). De view ziet eruit als op GEMMA Online, toont de definitie van een element als hij erover beweegt, is in te zoomen en te downloaden als SVG. |
 | Informatiemodel | Gebruik van een Softwareproduct, *wordt gebruikt voor* een Referentieconcept ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Applicatie *is geschikt voor* een Referentiecomponent ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)); de views van het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md). |
-| Type | Functioneel — raadplegen; niet-functioneel — weergave, toegankelijkheid, performance |
-| Prioriteit | Eis |
+| Type | Functioneel — raadplegen; niet-functioneel — weergave, toegankelijkheid, performance; plaat als menu: functioneel — navigatie |
+| Prioriteit | Eis; plaat als menu: Wens |
 | Herkomst | aanvullend |
 | Status | vastgesteld |
 | Bronnen | [Acceptatiecriteria referentiearchitectuur](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) rij 77; [#68](../../bronduidingen/issues/68.md) (goedgekeurd); [#122](../../bronduidingen/issues/122.md) (goedgekeurd); [#123](../../bronduidingen/issues/123.md) (goedgekeurd); [#72](../../bronduidingen/issues/72.md) (goedgekeurd, r21); [#160](../../bronduidingen/issues/160.md) (goedgekeurd, r7, r9, r11–r13); [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12 |
@@ -345,6 +346,11 @@ Geen.
 
 - De autorisatiematrix geeft bij "Plotten op views" "Ja" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de functioneel beheerder en de VNG-raadpleger ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
 - Ook een bezoeker, met of zonder account, plot: portfolio's, geen applicatieoverzichten, want die mag hij niet inzien ([Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik)). De autorisatiematrix, die de bezoeker bij "Plotten op views" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+
+*Plaat als menu (wens)*
+
+- Wens: de startpagina toont de GEMMA-applicatiearchitectuur met klikbare referentiecomponenten; een klik toont de geschikte applicaties. De weergave is die van deze eis; beginschermen per rol staan in [Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol).
+- Wens: in een formulier kiest de gebruiker referentiecomponenten ook door ze op die plaat aan te klikken, naast de keuzelijst van [75](#75-uitleg-bij-gemma-concepten).
 
 **Conflicten**
 

@@ -58,7 +58,7 @@ AANVULLINGKOLOMMEN = ("Element", "Aanvulling")
 WIJZIGINGKOLOMMEN = ("Datum", "Wijziging", "Reden")
 UX_KOLOMMEN = ("Veld", "Verplicht", "Soort invoer", "Toelichting", "Aanvullende uitleg")
 UX_WAARDEKOLOMMEN = ("Waarde", "Aanvullende uitleg")
-# Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX 88b); `terug_label` alleen bij een relatie met uiteinden.
+# Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX, Formulieren en invoer: Teksten); `terug_label` alleen bij een relatie met uiteinden.
 UI_SLEUTELS = {"label", "terug_label", "uitleg", "toelichting"}
 # `ui.keuzes` van een generalisatie: per naam van een keuze (soort organisatie) de teksten van het keuzeveld, zonder terug_label.
 UI_KEUZE_SLEUTELS = UI_SLEUTELS - {"terug_label"}
@@ -243,7 +243,7 @@ def controleer_ui(naam: str, e: dict) -> list[str]:
         fouten.append(f"{naam}: ui.terug_label is gelijk aan de terugnaam; laat het weg")
     fouten += [f"{naam}: ui.{s} eindigt op een dubbele punt" for s in ("label", "terug_label") if str(ui.get(s, "")).rstrip().endswith(":")]
     if "](" in str(ui.get("toelichting", "")) or "http" in str(ui.get("toelichting", "")):
-        fouten.append(f"{naam}: ui.toelichting bevat geen link (UX 88b)")
+        fouten.append(f"{naam}: ui.toelichting bevat geen link (UX, Formulieren en invoer: Teksten)")
     return fouten
 
 

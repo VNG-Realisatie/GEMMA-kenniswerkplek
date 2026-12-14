@@ -1,0 +1,21 @@
+{
+ "titel": "ISO 9241-110:2020 Interaction principles en ISO 9241-210:2019 Human-centred design for interactive systems",
+ "versie": "2026-12-14",
+ "status": "referentie",
+ "opstellers": "ISO/TC 159/SC 4",
+ "bron": [
+  "https://www.iso.org/standard/75258.html",
+  "https://www.iso.org/standard/77520.html",
+  "https://cdn.standards.iteh.ai/samples/75258/1d33833551994efeb4c4896a3c22bab4/ISO-9241-110-2020.pdf",
+  "https://www.sis.se/api/document/preview/80012780/"
+ ],
+ "opgehaald": "2026-12-14",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; uittreksel uit de openbare previews (PDF naar Markdown), alleen scope, principes en inhoudsopgave",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "103"
+ ],
+ "opmerking": "De normen zelf zijn betaald; de preview van 9241-110 is de FDIS-tekst, die van 9241-210 bevat alleen inleiding, scope en inhoudsopgave."
+}

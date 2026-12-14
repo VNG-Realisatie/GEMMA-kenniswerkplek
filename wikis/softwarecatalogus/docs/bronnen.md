@@ -25,6 +25,7 @@ Elke bron staat als momentopname in de wiki en heeft een bronduiding: wat de bro
 | [GOV.UK Design System](../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md) | 2026-12-10 | referentie | Toelichting, breedte van velden, foutmeldingen, knoppen, controlepagina | Niet-functioneel (UX) |
 | [W3C ARIA Authoring Practices Guide](../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md) | 2026-12-10 | referentie | Combobox, boom en uitklapbare inhoud: bediening met toetsenbord en schermlezer | Niet-functioneel (UX) |
 | [Microsoft, patroon lijst/details](../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) | 2026-12-10 | referentie | Het master-detailpatroon | Niet-functioneel (UX) |
+| [ISO 9241-110 en 9241-210](../bronduidingen/richtlijnen/iso-9241-2026-12-14.md) | 2026-12-14 | referentie | Interactieprincipes en mensgericht ontwerpen: de uitgangspunten en het toetsen met gebruikers | Niet-functioneel (UX) |
 
 Wat de statussen betekenen:
 

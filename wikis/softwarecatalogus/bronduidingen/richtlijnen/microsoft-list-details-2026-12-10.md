@@ -16,7 +16,7 @@ Bron: [momentopname](../../bronnen/richtlijnen/microsoft-list-details-2026-12-10
 
 ## Kern
 
-Het master-detailpatroon heeft geen beschrijving in NL DS of GOV.UK. De pagina van Microsoft beschrijft het als gangbaar patroon: een lijstvenster en een detailvenster; kies je een item in de lijst, dan toont het detailvenster dat item. Het is de referentie voor de uitvoering van master-detail in de catalogus ([UX 88e](../../specificaties/eisen/ux.md#88e-patronen)).
+Het master-detailpatroon heeft geen beschrijving in NL DS of GOV.UK. De pagina van Microsoft beschrijft het als gangbaar patroon: een lijstvenster en een detailvenster; kies je een item in de lijst, dan toont het detailvenster dat item. Het is de referentie voor de uitvoering van master-detail in de catalogus ([UX, Vormgeving en componenten](../../specificaties/eisen/ux-vormgeving.md#schermpatronen)).
 
 ## Inhoud
 
