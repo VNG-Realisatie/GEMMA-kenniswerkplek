@@ -78,6 +78,7 @@ begrippen:
     label: Organisaties
     terug_label: Gebruikers
     uitleg: De organisaties waarvoor deze gebruiker toegang heeft.
+    terug_uitleg: De gebruikers die toegang hebben tot deze organisatie in de catalogus.
   soort: relatie
   van: account
   naar: organisatie
@@ -139,7 +140,7 @@ begrippen:
 - id: aanbod-beheerder
   naam: Aanbod-beheerder
   ui:
-    uitleg: Beheert aanbod en organisatiegegevens.
+    uitleg: Beheert aanbod- en organisatiegegevens.
   soort: waarde
   van: gebruikersrol
   definitie: 'Rol van een gebruiker die het aanbod en de gegevens van een aanbieder beheert (afgeleid: PvE 63, 70 en 71 laten deze rol organisatiegegevens, contactpersonen en aanvullende informatie beheren). Organisatiegebonden.'

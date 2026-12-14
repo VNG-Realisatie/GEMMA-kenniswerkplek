@@ -395,7 +395,7 @@ begrippen:
   ui:
     label: Ondersteunde koppelingen
     terug_label: Ondersteuning door aanbieders
-    uitleg: 'Per aanbieder of en hoe die de koppeling ondersteunt: werkt zij nu, en blijft zij werken bij nieuwe releases van de eigen software, wijzigingen in de software aan de andere kant en nieuwe versies van een standaard.'
+    uitleg: 'Per aanbieder of en hoe die de koppeling ondersteunt: werkt zij nu, en blijft zij werken bij nieuwe releases van de software aan beide kanten en nieuwe versies van standaarden.'
   soort: relatie
   van: aanbieder
   naar: koppeling
@@ -461,6 +461,8 @@ begrippen:
     element: Gebruikersorganisatie registreert Voorzieninggebruik
 - id: behoort-tot
   naam: Behoort tot
+  ui:
+    toelichting: Kies de sector waartoe deze afnemer behoort.
   soort: relatie
   van: afnemer
   naar: sector

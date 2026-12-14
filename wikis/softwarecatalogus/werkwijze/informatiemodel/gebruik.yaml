@@ -72,7 +72,7 @@ begrippen:
   - id: hostingoptie
     naam: Hostingoptie
     ui:
-      toelichting: Hoe je organisatie de software afneemt.
+      toelichting: 'Kies hoe je organisatie de software afneemt: op eigen servers of in de cloud.'
     definitie: Hoe de afnemer het softwareproduct afneemt.
     regel: Precies één bij een gebruik van een softwareproduct, uit de cloud dienstverleningsmodellen van dat softwareproduct; bij IaaS, PaaS of SaaS draait het gebruik op een hostingdienst (R13).
     type: waardenlijst
@@ -125,7 +125,7 @@ begrippen:
   - id: risico
     naam: Risico
     ui:
-      toelichting: Beschrijf een risico voor informatiebeveiliging of privacy.
+      toelichting: Beschrijf een risico voor informatiebeveiliging of privacy bij dit gebruik.
     groep: IBP-risicoanalyse
     definitie: Beschrijving van een IBP-risico.
     regel: 'Een gebruik heeft nul of meer risico''s, elk met een maatregel; wie ze ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
@@ -259,6 +259,7 @@ begrippen:
     terug_label: Gebruik door afnemers
     toelichting: Kies waarvoor je organisatie de software gebruikt.
     uitleg: Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware.
+    terug_uitleg: Het gebruik door afnemers van software hiervoor, applicaties bij een referentiecomponent en systeemsoftware bij een technologiecomponent.
   soort: relatie
   van: gebruik
   naar: referentieconcept
@@ -277,7 +278,7 @@ begrippen:
 - id: is-voor-deelnemer
   naam: Is voor deelnemer
   ui:
-    label: Voor gemeenten
+    label: Deelnemende gemeenten
     terug_label: Gebruik via samenwerking
     toelichting: Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert.
   soort: relatie
@@ -313,6 +314,8 @@ begrippen:
   attributen:
   - id: hostinglocatie
     naam: Hostinglocatie
+    ui:
+      toelichting: Kies de gebieden waar de software voor je organisatie wordt gehost.
     definitie: Waar het softwareproduct voor de afnemer bij deze hostingdienst wordt gehost.
     regel: Uit die van de hostingdienst; bij hostingoptie SaaS uit die waarmee de aanbieder het softwareproduct op deze hostingdienst aanbiedt (R13).
     type: waardenlijst
@@ -323,6 +326,8 @@ begrippen:
       ontbreekt: true
   - id: jurisdictie
     naam: Jurisdictie
+    ui:
+      uitleg: Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht.
     definitie: Onder welk recht het softwareproduct voor de afnemer bij deze hostingdienst wordt gehost.
     regel: Uit die van de hostingdienst; bij hostingoptie SaaS uit die waarmee de aanbieder het softwareproduct op deze hostingdienst aanbiedt (R13).
     type: waardenlijst
@@ -337,6 +342,7 @@ begrippen:
     label: Afgenomen voor
     terug_label: Afgenomen diensten
     toelichting: De applicatie of koppeling waarvoor je organisatie de dienst afneemt.
+    terug_uitleg: De diensten die je organisatie afneemt voor dit gebruik.
   soort: relatie
   van: gebruik
   naar: gebruik

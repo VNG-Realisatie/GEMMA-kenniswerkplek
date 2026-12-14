@@ -58,10 +58,10 @@ AANVULLINGKOLOMMEN = ("Element", "Aanvulling")
 WIJZIGINGKOLOMMEN = ("Datum", "Wijziging", "Reden")
 UX_KOLOMMEN = ("Veld", "Invoer", "Tekst")
 UX_WAARDEKOLOMMEN = ("Waarde", "Aanvullende uitleg")
-# Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX, Formulieren en invoer: Teksten); `terug_label` alleen bij een relatie met uiteinden.
-UI_SLEUTELS = {"label", "terug_label", "uitleg", "toelichting"}
+# Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX, Formulieren en invoer: Teksten); `terug_label` en `terug_uitleg` alleen bij een relatie met uiteinden.
+UI_SLEUTELS = {"label", "terug_label", "uitleg", "terug_uitleg", "toelichting"}
 # `ui.keuzes` van een generalisatie: per naam van een keuze (soort organisatie) de teksten van het keuzeveld, zonder terug_label.
-UI_KEUZE_SLEUTELS = UI_SLEUTELS - {"terug_label"}
+UI_KEUZE_SLEUTELS = UI_SLEUTELS - {"terug_label", "terug_uitleg"}
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
 REGELNUMMER = re.compile(r"R[1-9][0-9]*")
@@ -232,8 +232,9 @@ def controleer_ui(naam: str, e: dict) -> list[str]:
         fouten.append(f"{naam}: een regel heeft geen ui")
     if e.get("soort") == "waarde" and "label" in ui:
         fouten.append(f"{naam}: een waarde heeft geen ui.label; een andere naam is een andere waarde in het model")
-    if "terug_label" in ui and not (e.get("soort") == "relatie" and "van" in e):
-        fouten.append(f"{naam}: ui.terug_label hoort bij een relatie met uiteinden")
+    for s in ("terug_label", "terug_uitleg"):
+        if s in ui and not (e.get("soort") == "relatie" and "van" in e):
+            fouten.append(f"{naam}: ui.{s} hoort bij een relatie met uiteinden")
     for sleutel, tekst in ui.items():
         if not (isinstance(tekst, str) and tekst.strip()) or "\n" in tekst.strip():
             fouten.append(f"{naam}: ui.{sleutel} is tekst op één regel")
@@ -579,7 +580,7 @@ def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
             rijen += [uxrij(model, a, f"{r['naam']}: {a['naam']}", f"{heen['label']}: {a['ui']['label']}" if heen.get("label") and a.get("ui", {}).get("label") else None, a["kardinaliteit"]) for a in r.get("attributen", [])]
         if r["naar"] == b["id"] and (r.get("terugnaam") or r["van"] != r["naar"]):
             terug = r.get("terugnaam") or r["naam"]
-            rijen.append((veldnaam(heen.get("terug_label"), terug, verplicht_tekst(r["kardinaliteit_van"])), f"keuze uit {toonnaam(namen[r['van']])}" + (" (meer dan één)" if str(r["kardinaliteit_van"]).endswith("*") else ""), uxtekst("", heen.get("uitleg", ""))))  # de toelichting is een invulinstructie: alleen in de richting van de relatie
+            rijen.append((veldnaam(heen.get("terug_label"), terug, verplicht_tekst(r["kardinaliteit_van"])), f"keuze uit {toonnaam(namen[r['van']])}" + (" (meer dan één)" if str(r["kardinaliteit_van"]).endswith("*") else ""), uxtekst("", heen.get("terug_uitleg", heen.get("uitleg", "")))))  # de toelichting is een invulinstructie: alleen in de richting van de relatie; zonder terug_uitleg geldt de uitleg in beide richtingen
     return rijen
 
 

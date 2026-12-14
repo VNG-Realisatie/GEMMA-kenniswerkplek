@@ -93,6 +93,9 @@ begrippen:
       ontbreekt: true
   - id: licentieverwijzing
     naam: Licentietekst
+    ui:
+      label: Licentievoorwaarden
+      toelichting: Link naar de tekst van de licentievoorwaarden.
     groep: Licentie
     definitie: Link naar de tekst van de licentie.
     type: URL
@@ -268,6 +271,8 @@ begrippen:
       element: naam
   - id: diensttype
     naam: Diensttype
+    ui:
+      toelichting: Kies het type dat het best beschrijft welke dienst je aanbiedt.
     definitie: Soort dienst.
     regel: Precies één bij een dienst die geen hostingdienst of adviesdienst is; die hebben er geen.
     type: waardenlijst
@@ -483,6 +488,7 @@ begrippen:
   ui:
     label: Aansluitingen
     uitleg: 'Hoe elke kant gegevens uitwisselt: protocol, standaarden en maatwerk.'
+    terug_uitleg: De koppeling waarvan deze aansluiting deel uitmaakt.
   soort: relatie
   van: koppeling
   naar: aansluiting
@@ -515,6 +521,7 @@ begrippen:
     label: Onderdelen
     terug_label: Onderdeel van
     uitleg: Een suite bestaat uit meer applicaties of systeemsoftware.
+    terug_uitleg: De suite waarvan deze software deel uitmaakt.
   soort: relatie
   van: software
   naar: software
@@ -637,6 +644,8 @@ begrippen:
   attributen:
   - id: hostinglocatie
     naam: Hostinglocatie
+    ui:
+      toelichting: Kies de gebieden waar de software op deze hostingdienst wordt gehost.
     definitie: Waar het softwareproduct bij deze hostingdienst wordt gehost.
     regel: Uit de hostinglocaties van de hostingdienst.
     type: waardenlijst
@@ -649,6 +658,8 @@ begrippen:
       ontbreekt: true
   - id: jurisdictie
     naam: Jurisdictie
+    ui:
+      uitleg: Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht.
     definitie: Onder welk recht het softwareproduct bij deze hostingdienst wordt gehost.
     regel: Uit de jurisdicties van de hostingdienst.
     type: waardenlijst
@@ -665,6 +676,7 @@ begrippen:
     label: Onderliggende diensten
     terug_label: Gebruikt door diensten
     uitleg: Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder.
+    terug_uitleg: Andere diensten die op deze dienst steunen, ook van een andere aanbieder.
   soort: relatie
   van: dienst
   naar: dienst
@@ -760,6 +772,7 @@ begrippen:
     label: Intermediair
     toelichting: De software die gegevens tussen applicaties doorgeeft, zoals een servicebus; laat leeg als applicaties rechtstreeks koppelen.
     terug_label: Intermediair voor
+    terug_uitleg: De koppelingen waarvoor deze software gegevens tussen applicaties doorgeeft.
   archi: id-23f3445a519f48bd9315e59a5de36ada
   definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*; besluit van de redacteur, 2026-12-12 (hoogstens één)'
