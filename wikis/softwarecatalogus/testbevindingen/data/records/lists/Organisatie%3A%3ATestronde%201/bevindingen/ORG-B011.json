@@ -1,0 +1,24 @@
+{
+  "id": "ORG-B011",
+  "criteria": [
+    "65-A12"
+  ],
+  "title": "Kan een beheerder er ook eerder in werken?",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Voeg als twee organisaties samen en geef daarbij een datum in de toekomst aan mee.\nLog in als één van de beheerders...\n",
+  "expected": "De functioneel beheerder bepaalt de ingangsdatum van een samenvoeging en kan haar vooraf vastleggen, zoals bij een aangekondigde herindeling; tot die datum blijven de organisaties ongewijzigd. Het signaal van een herindeling: zie 66.",
+  "actual": "Is het mogelijk om dan als beheerder alvast wijzigingen aan te brengen in het applicatie landschap?",
+  "reporter": "Makkmetp",
+  "at": "2026-12-14T15:21:39.862Z",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": []
+}
