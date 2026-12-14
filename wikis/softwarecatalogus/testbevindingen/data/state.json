@@ -477,6 +477,17 @@
         "reason": "Dubbele acceptatie criteria",
         "decider": "PM"
       }
+    ],
+    "63-A42": [
+      {
+        "result": "Akkoord",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
