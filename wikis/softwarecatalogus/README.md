@@ -4,6 +4,7 @@ Deze wiki werkt het programma van eisen (PvE, Bijlage 1.2 van de aanbesteding) v
 
 ## Begin hier
 
+- [Leeswijzer](specificaties/leeswijzer.md): hoe de specificaties zijn opgebouwd en hoe je een eis en haar bronnen leest.
 - [Procesoverzicht](specificaties/processen/procesoverzicht.md): alle processen van de catalogus in één plaat, met per functiegebied de swimlane en een korte toelichting.
 - [Bronnen](docs/bronnen.md): welke bronnen er zijn, hoe zwaar ze tellen en welke voorgaat.
 - [Begrippen](specificaties/informatiemodel%20en%20begrippen/begrippen.md): de termen die de specificaties gebruiken.
@@ -11,13 +12,13 @@ Deze wiki werkt het programma van eisen (PvE, Bijlage 1.2 van de aanbesteding) v
 
 ## Specificaties
 
-Per functiegebied staat er één pagina, ingedeeld zoals het PvE: [Aanbod](specificaties/eisen/aanbod.md), [Gebruik](specificaties/eisen/gebruik.md), [Organisatie](specificaties/eisen/organisatie.md), [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md), [Beheren content en configuratie](specificaties/eisen/beheren-content-en-configuratie.md), [Referentiearchitectuur](specificaties/eisen/referentiearchitectuur.md), [API](specificaties/eisen/api.md), [Data-migratie](specificaties/data-migratie/data-migratie.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md). Bovenaan staat een swimlane van het proces. Daarna volgt per PvE-eis de oorspronkelijke tekst, de uitwerking en de toetsbare acceptatiecriteria. Elk criterium verwijst naar zijn bron. Waar bronnen elkaar tegenspreken of iets nog niet beslist is, staat dat bij de eis onder *Conflicten* of *Open vragen*.
+Per functiegebied één pagina, ingedeeld zoals het PvE: [Aanbod](specificaties/eisen/aanbod.md), [Gebruik](specificaties/eisen/gebruik.md), [Organisatie](specificaties/eisen/organisatie.md), [Toegangsbeveiliging](specificaties/eisen/toegangsbeveiliging.md), [Beheren content en configuratie](specificaties/eisen/beheren-content-en-configuratie.md), [Referentiearchitectuur](specificaties/eisen/referentiearchitectuur.md), [API](specificaties/eisen/api.md), [Data-migratie](specificaties/data-migratie/data-migratie.md) en [Niet-functionele eisen](specificaties/eisen/niet-functioneel.md). De opbouw en de bronnen staan in de [Leeswijzer](specificaties/leeswijzer.md).
 
 ## Mappen
 
 | Map of bestand | Voor wie | Wat erin staat |
 |---|---|---|
-| `specificaties/` | lezers | Het resultaat: de eisen per functiegebied, het procesoverzicht, de begrippen en het informatiemodel. |
+| `specificaties/` | lezers | Het resultaat: de [leeswijzer](specificaties/leeswijzer.md), de eisen per functiegebied, het procesoverzicht, de begrippen en het informatiemodel. |
 | `docs/` | lezers | Achtergrond: [bronnen](docs/bronnen.md) en [issues als achtergrond](docs/issues.md) (GitHub-issues die geen specificatie bepalen, maar wel context geven), en de [release note](docs/release-note.md) met de wijzigingen in de specificaties. |
 | [todo.md](todo.md) | lezers | Vragen aan de product owner en wat in een bron moet worden aangepast. |
 | `bronduidingen/` | lezers | Wat elke bron betekent voor de eisen; de specificaties verwijzen hierheen. |

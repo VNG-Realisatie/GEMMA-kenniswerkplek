@@ -6,6 +6,7 @@ Per functiegebied één pagina, ingedeeld naar de functionaliteitgroepen van het
 
 ## Opbouw van een eis
 
+- De uitleg voor lezers staat in [Leeswijzer](../../specificaties/leeswijzer.md); wijzig die mee als de opbouw, de kenmerken of de verwijsregels veranderen.
 - ID en titel in de kop, een tabel met PvE-nummer en PvE-tekst, omschrijving, informatiemodel, type (functioneel of niet-functioneel, met subtype), prioriteit (Eis of Wens, uit het PvE), herkomst, status (zie Voorrang) en bronnen (links naar bronduidingen); daarna acceptatiecriteria, conflicten en open vragen.
 - Herkomst: *bestaand* (zoals in het PvE), *gewijzigd*, *aanvullend* of *vervallen*.
 - De eerste rij van de tabel is `PvE <nr>` met de PvE-tekst (baseline); een nieuwe eis krijgt een ID gemarkeerd als *nieuw*.
