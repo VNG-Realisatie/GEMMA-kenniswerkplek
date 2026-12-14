@@ -530,6 +530,17 @@
         "reason": "Is dubbel",
         "decider": "PM"
       }
+    ],
+    "63-A47": [
+      {
+        "result": "Te verduidelijken",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "Onduidelijk waar deze betrekking op heeft.",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
