@@ -9,19 +9,24 @@ bijgewerkt: 2026-12-12
 
 # Data-migratie
 
-Specificaties voor de functionaliteitgroep *Data-migratie* (eis 30) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eis en staat bij de eis; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). De migratie levert de gegevens waarmee de andere functiegebieden beginnen: organisaties ([Organisatie](../eisen/organisatie.md)), applicaties en versies ([Aanbod](../eisen/aanbod.md)), gebruik en koppelingen ([Gebruik](../eisen/gebruik.md)), relaties met de GEMMA ([Referentiearchitectuur](../eisen/referentiearchitectuur.md)) en accounts ([Toegangsbeveiliging](../eisen/toegangsbeveiliging.md)); wat daar geldt, geldt ook voor gemigreerde gegevens, tenzij deze pagina het anders zegt.
+Specificaties voor de functionaliteitgroep *Data-migratie* (eis 30) van het PvE. Uitleg: [Leeswijzer](../leeswijzer.md).
+
+De migratie levert de gegevens waarmee de andere functiegebieden beginnen: organisaties ([Organisatie](../eisen/organisatie.md)), applicaties en versies ([Aanbod](../eisen/aanbod.md)), gebruik en koppelingen ([Gebruik](../eisen/gebruik.md)), relaties met de GEMMA ([Referentiearchitectuur](../eisen/referentiearchitectuur.md)) en accounts ([Toegangsbeveiliging](../eisen/toegangsbeveiliging.md)). Wat daar geldt, geldt ook voor gemigreerde gegevens, tenzij deze pagina het anders zegt.
 
 ## Proces
 
-High-level swimlane (BPMN) van de migratie: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eis. Bron van de plaat: [data-migratie-proces.bpmn](../processen/data-migratie-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. *Softwarecatalogus* staat hier voor de migratie die de opdrachtnemer van de nieuwe catalogus uitvoert.
+Swimlane van de migratie, met per taak de PvE-eis. Bron van de plaat: [data-migratie-proces.bpmn](../processen/data-migratie-proces.bpmn). *Softwarecatalogus* staat hier voor de migratie die de opdrachtnemer van de nieuwe catalogus uitvoert.
 
 ![Swimlane: data-migratie](../processen/data-migratie-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-[Bijlage 1.1](../../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md) is het "Word-document Programma van Eisen Softwarecatalogus" waarnaar PvE 30 verwijst. Het eist een volledige, correcte en consistente migratie binnen 2 dagen en geeft een globale mapping van de huidige catalogus naar het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), die in de termen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md) wordt gelezen. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) beschrijft ook de ArchiMate-export van de huidige catalogus, en laat de applicatieservice *Data-migratie* de functies Aanbod, Gebruik, Organisatie en Toegangsbeveiliging *bedienen*. Het issue [#23](../../bronduidingen/issues/23.md) is goedgekeurd voor de regels die besluitnemers vastlegden; de dataset die zij voor de vorige realisatie maakten, telt alleen met haar invoerkant, de huidige waarden uit de catalogus (besluit van de redacteur). De omzetting per gegeven en per waarde staat in de [bijlage met omzettingstabellen](data-migratie-omzetting.md), op basis van de [SQL-scripts van de datamigratie](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md).
+- [Bijlage 1.1](../../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md): het "Word-document Programma van Eisen Softwarecatalogus" waarnaar PvE 30 verwijst. Het eist een volledige, correcte en consistente migratie binnen 2 dagen en geeft een globale mapping naar het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), die in de termen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md) wordt gelezen.
+- [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md): beschrijft ook de ArchiMate-export van de huidige catalogus; de applicatieservice *Data-migratie* *bedient* Aanbod, Gebruik, Organisatie en Toegangsbeveiliging.
+- Issue [#23](../../bronduidingen/issues/23.md): goedgekeurd voor de regels die besluitnemers vastlegden. De dataset die zij voor de vorige realisatie maakten, telt alleen met haar invoerkant, de huidige waarden uit de catalogus (besluit van de redacteur).
+- [SQL-scripts van de datamigratie](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md): de basis van de [omzettingstabellen](data-migratie-omzetting.md).
 
 ## Overzicht
 

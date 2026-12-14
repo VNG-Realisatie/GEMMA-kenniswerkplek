@@ -16,19 +16,24 @@ bijgewerkt: 2026-12-12
 
 # Toegangsbeveiliging
 
-Specificaties voor de functionaliteitgroepen *Toegangsbeveiliging* (eisen 78–84) en *Toegangsbeveiliging wensen* (85) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). Het registreren en activeren van een organisatie staat in [Organisatie 63–66](organisatie.md#63-zelf-een-organisatie-aanmelden), het aanwijzen van contactpersonen in [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie); de regels voor de inzage in het gebruik van anderen staan in [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik).
+Specificaties voor de functionaliteitgroepen *Toegangsbeveiliging* (eisen 78–84) en *Toegangsbeveiliging wensen* (85) van het PvE. Uitleg: [Leeswijzer](../leeswijzer.md). Het aanmelden en activeren van een organisatie staat in [Organisatie 63–66](organisatie.md#63-zelf-een-organisatie-aanmelden), het aanwijzen van contactpersonen in [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie), de regels voor inzage in het gebruik van anderen in [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik).
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond accounts en rechten: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [toegangsbeveiliging-proces.bpmn](../processen/toegangsbeveiliging-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De gebeurtenis *Organisatie actief* is het resultaat van [Organisatie 64 en 66](organisatie.md#64-aanmeldingen-beoordelen-en-activeren); de beheerder van de organisatie is een aanbod-beheerder of gebruik-beheerder, en ook een gebruiker.
+Swimlane van het proces rond accounts en rechten, met per taak de PvE-eis. Bron van de plaat: [toegangsbeveiliging-proces.bpmn](../processen/toegangsbeveiliging-proces.bpmn). De gebeurtenis *Organisatie actief* is het resultaat van [Organisatie 64 en 66](organisatie.md#64-aanmeldingen-beoordelen-en-activeren); de beheerder van de organisatie is een aanbod-beheerder of gebruik-beheerder, en ook een gebruiker.
 
 ![Swimlane: toegangsbeveiliging](../processen/toegangsbeveiliging-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) werkte eisen 78–84 uit; deze specificatie vervangt het (besluit van de redacteur, 2026-12-03), en waar het afwijkt, geldt deze pagina. Het document beschrijft één persoonlijk account met per organisatie een *accountkoppeling* (in het document: organisatiekoppeling) met eigen gebruikersrollen, één *actieve organisatie*, decentraal gebruikersbeheer met VNG als poortwachter voor het eerste beheeraccount, intrekken en logging; het scheidt bevestigde afspraken van voorstellen en open besluiten, en neemt de autorisatiematrix over als basis voor de rechten per rol (§12); de bijgewerkte matrix staat bij [79](#79-gebruikersrollen-en-rechten). Het was de basis van 78–84, die daarom de status *voorgesteld* hebben; een voorstel of open besluit van het document staat bij *Open vragen*. Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging) heeft: een Account dat *is gekoppeld aan* een of meer Organisaties (de accountkoppeling, met gebruikersrollen), en een Contactpersoon die *hoort bij* een Account; zo legt ook het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) de rol bij de koppeling tussen account en organisatie, zoals het document.
+- [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): werkte eisen 78–84 uit, die daarom de status *voorgesteld* hebben. Deze specificatie vervangt het (besluit van de redacteur, 2026-12-03); waar het afwijkt, geldt deze pagina, en een voorstel of open besluit van het document staat bij *Open vragen*. Het beschrijft:
+  - één persoonlijk account met per organisatie een *accountkoppeling* met eigen gebruikersrollen, en één *actieve organisatie*;
+  - decentraal gebruikersbeheer, met VNG als poortwachter voor het eerste beheeraccount;
+  - intrekken en logging;
+  - de autorisatiematrix (§12) als basis voor de rechten per rol; de bijgewerkte matrix staat bij [79](#79-gebruikersrollen-en-rechten).
+- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging): een Gebruikersaccount dat *is gekoppeld aan* een of meer organisaties (de accountkoppeling, met gebruikersrollen). Zo legt ook het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) de rol bij de koppeling tussen account en organisatie.
 
 ## Overzicht
 

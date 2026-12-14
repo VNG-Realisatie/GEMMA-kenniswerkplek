@@ -24,19 +24,23 @@ bijgewerkt: 2026-12-12
 
 # Gebruik
 
-Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); organisaties en hun deelname (aanbieder, afnemer) staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
+Specificaties voor de functionaliteitgroepen *Gebruik* (eisen 31–42) en *Gebruik wensen* (43–46) van het PvE. Uitleg: [Leeswijzer](../leeswijzer.md). Organisaties en hun deelname staan in [Organisatie](organisatie.md), het aanbod waaruit een afnemer kiest in [Aanbod](aanbod.md).
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond het gebruik: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [gebruik-proces.bpmn](../processen/gebruik-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taken *Gebruik voorstellen* en *Applicatie opvoeren namens de aanbieder* horen bij [Aanbod](aanbod.md) (8 en 10).
+Swimlane van het proces rond het gebruik, met per taak de PvE-eis. Bron van de plaat: [gebruik-proces.bpmn](../processen/gebruik-proces.bpmn). De taken *Gebruik voorstellen* en *Applicatie opvoeren namens de aanbieder* horen bij [Aanbod](aanbod.md) (8 en 10).
 
 ![Swimlane: gebruik](../processen/gebruik-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) heeft een gebruik dat een applicatie, dienst of koppeling *betreft*, met de versie als optie, een gebruiksstatus met datum, de referentieconcepten waarvoor het *wordt gebruikt*, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; en gebruik dat *is voor deelnemer* van een samenwerking. Dat gebruik en koppelingen over een applicatie gaan en niet over een versie, is een *bewuste afwijking van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)*, met PvE 40 als reden. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) levert de referentiecomponenten, standaarden en buitengemeentelijke voorzieningen. Geen uitwerkingsdocument gaat over het gebruik zelf; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wie het gebruik van anderen ziet (§6) en wie wat mag (autorisatiematrix, §12).
+- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik): een gebruik dat een applicatie, dienst of koppeling *betreft*, met de versie als optie, een gebruiksstatus met datum, de referentieconcepten waarvoor het *wordt gebruikt*, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; gebruik dat *is voor deelnemer* van een samenwerking.
+- [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): dat gebruik en koppelingen over een applicatie gaan en niet over een versie, is een *bewuste afwijking* met PvE 40 als reden.
+- [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md): de referentiecomponenten, standaarden en buitengemeentelijke voorzieningen.
+- [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): wie het gebruik van anderen ziet (§6) en wie wat mag (§12).
+- Geen uitwerkingsdocument gaat over het gebruik zelf.
 
 ## Overzicht
 

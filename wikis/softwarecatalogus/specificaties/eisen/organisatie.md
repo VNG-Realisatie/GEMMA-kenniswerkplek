@@ -17,19 +17,21 @@ bijgewerkt: 2026-12-12
 
 # Organisatie
 
-Specificaties voor functionaliteitgroep *Organisatie* van het PvE (eisen 63–71). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md).
+Specificaties voor functionaliteitgroep *Organisatie* van het PvE (eisen 63–71). Uitleg: [Leeswijzer](../leeswijzer.md).
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond een organisatie: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [organisatie-proces.bpmn](../processen/organisatie-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* (67) staat niet in het document maar is besloten door de redacteur; *Niet geactiveerd* is het afwijzen van een aanmelding (zie [64](#64-aanmeldingen-beoordelen-en-activeren)).
+Swimlane van het proces rond een organisatie, met per taak de PvE-eis. Bron van de plaat: [organisatie-proces.bpmn](../processen/organisatie-proces.bpmn). De taak *Ontbrekende aanbieder registreren* (67) staat niet in het document maar is besloten door de redacteur; *Niet geactiveerd* is het afwijzen van een aanmelding (zie [64](#64-aanmeldingen-beoordelen-en-activeren)).
 
 ![Swimlane: registratie van organisaties](../processen/organisatie-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Het [document Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) was de basis van het proces en de criteria; deze specificatie vervangt het (besluit van de redacteur, 2026-12-03). Het document wordt niet meer bijgewerkt: een criterium dat het citeert, houdt het als herkomst, en waar het afwijkt, geldt deze pagina, die het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie) volgt. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) kent alleen de actoren Aanbieder en Afnemer, zonder definitie, en bepaalt hier niets.
+- [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md): de basis van het proces en de criteria. Deze specificatie vervangt het document (besluit van de redacteur, 2026-12-03); een criterium dat het citeert, houdt het als herkomst, en waar het afwijkt, geldt deze pagina.
+- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie): het model dat deze pagina volgt.
+- [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md): kent alleen de actoren Aanbieder en Afnemer, zonder definitie, en bepaalt hier niets.
 
 ## Overzicht
 

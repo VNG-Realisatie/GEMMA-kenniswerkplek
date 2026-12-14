@@ -23,13 +23,21 @@ bijgewerkt: 2026-12-13
 
 # Niet-functionele eisen
 
-Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Drie ervan zijn elders uitgewerkt en staan hier alleen in het overzicht: *API* (86) en *Informatiemodel* (93), in [API](api.md), en *Gebruikersvriendelijk* (88), in [UX](ux.md). Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md). Deze eisen gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Er is geen swimlane: deze eisen beschrijven geen proces. Beschikbaarheid, back-up en herstel staan niet in deze specificatie maar in de SLA met de opdrachtnemer (besluit van de redacteur, 2026-12-13).
+Specificaties voor de niet-functionele eisen van het PvE (86–103), ingedeeld naar hun functionaliteitgroepen. Ze gelden voor de hele catalogus; de eisen per functiegebied verwijzen ernaar. Uitleg: [Leeswijzer](../leeswijzer.md).
+
+- *API* (86) en *Informatiemodel* (93) staan in [API](api.md), *Gebruikersvriendelijk* (88) in [UX](ux.md); hier staan ze alleen in het overzicht.
+- Beschikbaarheid, back-up en herstel staan in de SLA met de opdrachtnemer, niet in deze specificatie (besluit van de redacteur, 2026-12-13).
+- Er is geen swimlane: deze eisen beschrijven geen proces.
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Geen document werkt deze eisen uit; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) legt alleen de logging van rechten vast (§8), die deel is van de audit-logging ([90](#90-logging-van-activiteiten)). Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) heeft van de niet-functionele eisen alleen 86 en 93; 93 staat nu in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel). Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden) kent Digitoegankelijk met EN 301 549 (WCAG 2.1), DKIM, SPF, STARTTLS en DANE, en IPv6 en IPv4, niet DMARC. Vijf issues zijn goedgekeurd en vullen aan: [#87](../../bronduidingen/issues/87.md) (102), [#92](../../bronduidingen/issues/92.md) (97), [#97](../../bronduidingen/issues/97.md) (92), [#99](../../bronduidingen/issues/99.md) (90) en [#100](../../bronduidingen/issues/100.md) (89). Waar het PvE niet objectief toetsbaar is, besliste de redacteur per eis of er criteria bij komen (2026-12-03); de open source eis vervalt, omdat de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is (besluit van de redacteur, 2026-12-03).
+- [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): alleen de logging van rechten (§8), onderdeel van de audit-logging ([90](#90-logging-van-activiteiten)).
+- [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md): van de niet-functionele eisen alleen 86 en 93; 93 staat nu in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel).
+- [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (referentie voor standaarden): kent Digitoegankelijk met EN 301 549 (WCAG 2.1), DKIM, SPF, STARTTLS, DANE en IPv6 en IPv4, niet DMARC.
+- Vijf goedgekeurde issues vullen aan: [#87](../../bronduidingen/issues/87.md) (102), [#92](../../bronduidingen/issues/92.md) (97), [#97](../../bronduidingen/issues/97.md) (92), [#99](../../bronduidingen/issues/99.md) (90) en [#100](../../bronduidingen/issues/100.md) (89).
+- Geen document werkt deze eisen uit. Waar het PvE niet objectief toetsbaar is, besliste de redacteur per eis of er criteria bij komen; de open source eis vervalt, omdat de catalogus wordt gebouwd op een platform van de leverancier dat geen open source is (besluiten van de redacteur, 2026-12-03).
 
 ## Overzicht
 

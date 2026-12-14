@@ -14,19 +14,24 @@ bijgewerkt: 2026-12-10
 
 # Beheren content en configuratie
 
-Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). De werkvoorraden die op het dashboard komen, staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen); de rollen en de actieve organisatie in [Toegangsbeveiliging](toegangsbeveiliging.md).
+Specificaties voor de functionaliteitgroepen *Beheren content en configuratie* (eisen 22–24) en *Beheren content en configuratie wensen* (25–27) van het PvE. Uitleg: [Leeswijzer](../leeswijzer.md).
+
+De werkvoorraden op het dashboard staan bij de eisen die ze vullen: de signalen in [Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), de voorgestelde gebruiken in [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) en [Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen). De rollen en de actieve organisatie staan in [Toegangsbeveiliging](toegangsbeveiliging.md).
 
 ## Proces
 
-High-level swimlane (BPMN) van het inrichten en gebruiken van content en configuratie: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [beheren-content-en-configuratie-proces.bpmn](../processen/beheren-content-en-configuratie-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De blokken van het dashboard worden gevuld door de werkvoorraden van [Aanbod](aanbod.md) en [Gebruik](gebruik.md).
+Swimlane van het inrichten en gebruiken van content en configuratie, met per taak de PvE-eis. Bron van de plaat: [beheren-content-en-configuratie-proces.bpmn](../processen/beheren-content-en-configuratie-proces.bpmn). De blokken van het dashboard worden gevuld door de werkvoorraden van [Aanbod](aanbod.md) en [Gebruik](gebruik.md).
 
 ![Swimlane: beheren content en configuratie](../processen/beheren-content-en-configuratie-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Geen uitwerkingsdocument gaat over content en configuratie. De autorisatiematrix in het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (§12; voorlopig, [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) geeft *Beheren configuratie* en *Beheren content* alleen aan de functioneel beheerder. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) kent voor dit functiegebied geen objecten, alleen de applicatieservices *Beheren content*, *Beheren configuratie*, *Startpagina doelgroep* en *Zoeken configureren* en het dashboard van de gebruik-beheerder. Het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md) kent geen begrippen voor content of configuratie. De issues herhalen het PvE, geven voorbeelden of gaan over de realisatie van toen; geen ervan is goedgekeurd. Content en configuratie zijn geen onderdeel van het informatiemodel: de rij *Informatiemodel* van een eis noemt wat het Archi-model erover zegt (het GIV-Gemeenten laat dit functiegebied buiten het model).
+- [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): de autorisatiematrix (§12, voorlopig; [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) geeft *Beheren configuratie* en *Beheren content* alleen aan de functioneel beheerder.
+- [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md): alleen de applicatieservices *Beheren content*, *Beheren configuratie*, *Startpagina doelgroep* en *Zoeken configureren* en het dashboard van de gebruik-beheerder.
+- [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): kent geen begrippen voor content of configuratie. Dit functiegebied valt buiten het GIV-Gemeenten; de rij *Informatiemodel* van een eis noemt wat het Archi-model erover zegt.
+- Geen uitwerkingsdocument gaat over dit functiegebied. De issues herhalen het PvE, geven voorbeelden of gaan over de realisatie van toen; geen ervan is goedgekeurd.
 
 ## Overzicht
 

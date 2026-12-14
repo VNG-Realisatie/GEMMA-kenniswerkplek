@@ -14,19 +14,24 @@ bijgewerkt: 2026-12-12
 
 # Referentiearchitectuur
 
-Specificaties voor de functionaliteitgroep *Referentiearchitectuur* (eisen 72–77) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); het classificeren van applicaties aan referentieconcepten staat in [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren), het applicatieoverzicht dat wordt geplot en geëxporteerd in [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren).
+Specificaties voor de functionaliteitgroep *Referentiearchitectuur* (eisen 72–77) van het PvE. Uitleg: [Leeswijzer](../leeswijzer.md). Het classificeren van applicaties aan referentieconcepten staat in [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren), het applicatieoverzicht dat wordt geplot en geëxporteerd in [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren).
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond de referentiearchitectuur: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [referentiearchitectuur-proces.bpmn](../processen/referentiearchitectuur-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Applicatieoverzicht of portfolio kiezen en filteren* hoort bij [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren); de gebruik-raadpleger is ook een gebruiker.
+Swimlane van het proces rond de referentiearchitectuur, met per taak de PvE-eis. Bron van de plaat: [referentiearchitectuur-proces.bpmn](../processen/referentiearchitectuur-proces.bpmn). De taak *Applicatieoverzicht of portfolio kiezen en filteren* hoort bij [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren); de gebruik-raadpleger is ook een gebruiker.
 
 ![Swimlane: referentiearchitectuur](../processen/referentiearchitectuur-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Het [document Acceptatiecriteria referentiearchitectuur](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) (vastgesteld) legt per eis de acceptatiecriteria vast; het bepaalt de inhoud van alle zes eisen, die daarom de status *vastgesteld* hebben. Een criterium uit dit document noemt de rij van zijn tabel in plaats van een paragraaf. Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur) heeft een referentieconcept uit een referentiearchitectuur bij een sector, met als soorten referentiecomponent, technologiecomponent, bedrijfsobject, standaard, standaardversie en buitengemeentelijke voorziening, en het gebruik dat *wordt gebruikt voor* een referentieconcept; het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) beschrijft ook de AMEFF-export van de huidige catalogus. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) is het model dat wordt ingelezen, ontsloten en waarop wordt geplot. Het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) geeft in de autorisatiematrix (§12) per rol de rechten. De issues vullen aan waar het document zwijgt: welke views, hoe de API eruitziet, hoe de export is opgebouwd.
+- [Acceptatiecriteria referentiearchitectuur](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md) (vastgesteld): bepaalt de inhoud van alle zes eisen, die daarom de status *vastgesteld* hebben. Een criterium uit dit document noemt de rij van zijn tabel in plaats van een paragraaf.
+- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur): een referentieconcept uit een referentiearchitectuur bij een sector, met zes soorten, en het gebruik dat *wordt gebruikt voor* een referentieconcept.
+- [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md): beschrijft ook de AMEFF-export van de huidige catalogus.
+- [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md): het model dat wordt ingelezen, ontsloten en waarop wordt geplot.
+- [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): de rechten per rol (§12).
+- De issues vullen aan waar het document zwijgt: welke views, hoe de API eruitziet, hoe de export is opgebouwd.
 
 ## Overzicht
 

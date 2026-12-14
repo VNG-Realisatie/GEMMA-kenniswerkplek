@@ -30,19 +30,22 @@ bijgewerkt: 2026-12-12
 
 # Aanbod
 
-Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en gebruik wensen* (11–20, met 12a) en *Aanbod wensen* (21) van het PvE. Wat de bronnen toevoegen, is voortschrijdend inzicht op deze eisen en staat bij de eis die het uitwerkt; er zijn geen nieuwe eisen. De termen staan in [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); organisaties en hun deelname (aanbieder, afnemer) staan in [Organisatie](organisatie.md).
+Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en gebruik wensen* (11–20, met 12a) en *Aanbod wensen* (21) van het PvE. Uitleg: [Leeswijzer](../leeswijzer.md). Organisaties en hun deelname (aanbieder, afnemer) staan in [Organisatie](organisatie.md).
 
 ## Proces
 
-High-level swimlane (BPMN) van het proces rond het aanbod: wie welke stap uitvoert, en in welke volgorde, met de PvE-eis bij elke taak. De details staan bij de eisen. Bron van de plaat: [aanbod-proces.bpmn](../processen/aanbod-proces.bpmn) (BPMN 2.0, te openen in een BPMN-editor); de SVG wordt daaruit gemaakt met `tools/bpmn_svg.py`. De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een registratie in beheer te nemen, dan gaat die naar de functioneel beheerder ([6](#6-registraties-van-derden-in-beheer-nemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
+Swimlane van het proces rond het aanbod, met per taak de PvE-eis. Bron van de plaat: [aanbod-proces.bpmn](../processen/aanbod-proces.bpmn). De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een registratie in beheer te nemen, dan gaat die naar de functioneel beheerder ([6](#6-registraties-van-derden-in-beheer-nemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
 
 ![Swimlane: aanbod](../processen/aanbod-proces.svg)
 
 ## Bronnen
 
-Welke bronnen er zijn, welke status ze hebben, welke voorgaat en hoe een criterium naar een bron verwijst, staat in [Bronnen](../../docs/bronnen.md). Voor dit functiegebied:
+Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-Het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod) heeft softwareproducten (applicaties en systeemsoftware) en hun versies, licentie, cloud dienstverleningsmodel, de hostingdiensten waarop zij draaien met hostinglocatie en jurisdictie, diensten met een diensttype, compliancy met een standaardversie, en *is geregistreerd door* naast *is eigenaar van*. Het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) bepaalt welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard bij een referentiecomponent verplicht of aanbevolen is. Geen uitwerkingsdocument gaat over het aanbod zelf; het [document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) regelt wat aanbieders van hun afnemers zien (§6) en wie wat mag (autorisatiematrix, §12).
+- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod): softwareproducten (applicaties en systeemsoftware) met versies, licentie, cloud dienstverleningsmodel, hostingdiensten met hostinglocatie en jurisdictie, diensten, compliancy met een standaardversie, en *is geregistreerd door* naast *is eigenaar van*.
+- [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md): welke referentiecomponenten, standaarden en standaardversies er zijn, en of een standaard verplicht of aanbevolen is.
+- [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): wat aanbieders van hun afnemers zien (§6) en wie wat mag (§12).
+- Geen uitwerkingsdocument gaat over het aanbod zelf.
 
 ## Overzicht
 
