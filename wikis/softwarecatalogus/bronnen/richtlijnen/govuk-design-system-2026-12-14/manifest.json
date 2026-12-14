@@ -1,0 +1,23 @@
+{
+ "titel": "GOV.UK Design System — aanvulling: meldingen, bevestigen en navigatie",
+ "versie": "2026-12-14",
+ "vorige": "govuk-design-system-2026-12-10",
+ "status": "referentie",
+ "opstellers": "Government Digital Service (VK)",
+ "bron": [
+  "https://design-system.service.gov.uk/components/notification-banner/",
+  "https://design-system.service.gov.uk/components/warning-text/",
+  "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+  "https://design-system.service.gov.uk/components/breadcrumbs/",
+  "https://design-system.service.gov.uk/components/back-link/"
+ ],
+ "opgehaald": "2026-12-14",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; HTML omgezet naar Markdown met llmwiki.fetch (hoofdinhoud, zonder navigatie)",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "102"
+ ],
+ "opmerking": "Aanvulling: alleen de pagina's die nieuw zijn voor Vormgeving en componenten; de pagina's van 2026-12-10 gelden nog."
+}

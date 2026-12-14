@@ -1,0 +1,23 @@
+{
+ "titel": "NL Design System — aanvulling: Alert, Breadcrumb Navigation en succesmeldingen",
+ "versie": "2026-12-14",
+ "vorige": "nl-design-system-2026-12-10",
+ "status": "referentie",
+ "opstellers": "NL Design System (Logius, BZK)",
+ "bron": [
+  "https://nldesignsystem.nl/alert/",
+  "https://nldesignsystem.nl/breadcrumb-navigation/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/bevestigingspagina/succesmelding/",
+  "https://nldesignsystem.nl/richtlijnen/formulieren/bevestigingspagina/toegankelijke-succesmelding/"
+ ],
+ "opgehaald": "2026-12-14",
+ "aangeleverd_door": "opgehaald op verzoek van de redacteur; HTML omgezet naar Markdown met llmwiki.fetch (hoofdinhoud, zonder navigatie)",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "89",
+  "102"
+ ],
+ "opmerking": "Aanvulling: alleen de pagina's die nieuw zijn voor Vormgeving en componenten; de pagina's van 2026-12-10 gelden nog. Dialog is niet opgenomen: status Help Wanted."
+}
