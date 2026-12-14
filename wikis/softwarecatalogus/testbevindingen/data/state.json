@@ -41,6 +41,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "63-A4": [
+      {
+        "result": "Afwijking",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "Na bevestiging heeft de leverancier de status Actief.\nDe statussen die er nu zijn, zijn:\nTer beoordeling\nActief\nInactief\nAfgewezen\n",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
