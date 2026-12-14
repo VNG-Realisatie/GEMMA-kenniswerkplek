@@ -604,9 +604,33 @@
       "decisions": [],
       "retests": [],
       "images": []
+    },
+    {
+      "id": "ORG-B007",
+      "criteria": [
+        "63-A46"
+      ],
+      "title": "Helptekst van maken",
+      "kind": "Verbeterwens",
+      "impact": "",
+      "status": "Nieuw",
+      "steps": "Open het registratieformulier",
+      "expected": "Het zou mooi zijn als deze informatie achter een \"i\" of help-tekst optie komt. Nu neemt het teveel ruimte in beslag, terwijl het voor het merendeel geen toegevoegde waarde heeft.",
+      "actual": "\n\nDe toelichting bij de organisatietypen legt uit dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen organisatietype: een vereniging of stichting registreert zich als het type dat zij vertegenwoordigt, meestal community of samenwerking (Begrippen, Rechtsvorm). De rechtsvorm wordt niet geregistreerd.",
+      "reporter": "Makkmetp",
+      "at": "2026-12-14T12:32:14.172Z",
+      "version": "",
+      "role": "",
+      "evidence": "",
+      "github": "",
+      "recoveryVersion": "",
+      "comments": [],
+      "decisions": [],
+      "retests": [],
+      "images": []
     }
   ],
-  "nextFinding": 7,
+  "nextFinding": 8,
   "meta": {
     "id": "Organisatie::Testronde 1",
     "topic": "Organisatie",
