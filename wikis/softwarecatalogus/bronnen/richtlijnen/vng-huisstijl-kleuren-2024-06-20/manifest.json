@@ -1,0 +1,19 @@
+{
+ "titel": "VNG kleurenschema en kleurbibliotheken",
+ "versie": "2024-06-20",
+ "status": "referentie",
+ "opstellers": "VNG",
+ "bron": [
+  "Bijlage bij een e-mail van VNG (Re: VNG Agenda reservering): VNG kleurenschema.pdf en VNG_kleurbibliotheken.zip"
+ ],
+ "gemaakt": "2024-06-20",
+ "ontvangen": "2026-12-14",
+ "aangeleverd_door": "de redacteur; de PDF is omgezet naar Markdown (vng-kleurenschema.md), de kleurbibliotheken (Adobe Swatch Exchange, RGB en CMYK) zijn ongewijzigd, zonder de macOS-metadata",
+ "pve": [
+  "88"
+ ],
+ "raakt_ook": [
+  "89"
+ ],
+ "opmerking": "Referentie; de leverancier beschikt over de volledige huisstijldocumenten van VNG. Alleen de kleuren en de regels voor tekst op kleurvlakken; geen volledige huisstijlgids (logo, typografie, beeld). De kleurbibliotheken bevatten dezelfde waarden als de PDF (gecontroleerd 2026-12-14)."
+}

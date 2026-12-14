@@ -11,11 +11,11 @@ bijgewerkt: 2026-12-14
 
 Deze richtlijnen werken [UX 88g](ux.md#88g-vormgeving-en-componenten) uit: huisstijl, weergave, breedtes, schermpatronen en componenten. Ze zijn bindend via de acceptatiecriteria van [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken): een andere oplossing mag alleen als een toets met gebruikers laat zien dat zij beter werkt. Ze leggen vast wat de gebruiker ziet en kan, niet hoe de leverancier het bouwt; contrast en andere WCAG-eisen staan in [89 Digitale toegankelijkheid](niet-functioneel.md#89-digitale-toegankelijkheid). Formulieren staan in [Formulieren en invoer](ux-formulier-richtlijnen.md).
 
-Bronnen: [NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md) en [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md).
+Bronnen: [VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md), [NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), [GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md) en [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md).
 
 ## Huisstijl en weergave
 
-- Zakelijk: de huisstijl van VNG via de design tokens van NL DS; geen afbeelding of animatie zonder functie.
+- Zakelijk: de huisstijl van VNG via de design tokens van NL DS; geen afbeelding of animatie zonder functie. De leverancier beschikt over de huisstijldocumenten van VNG; het kleurenschema, met per kleur de tekst die erop leesbaar is, is de referentie in deze specificatie ([VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md)).
 - Een lichte en een donkere weergave, die de systeeminstelling volgen; beide voldoen aan het contrast van [89](niet-functioneel.md#89-digitale-toegankelijkheid).
 
 ## Breedtes en schermformaten

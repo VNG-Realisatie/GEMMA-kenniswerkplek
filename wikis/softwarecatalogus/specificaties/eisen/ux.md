@@ -24,7 +24,7 @@ Hoe een afzonderlijk attribuut of een afzonderlijke relatie wordt ingevoerd, sta
 
 ## Bronnen
 
-[ISO 9241-110 en 9241-210](../../bronduidingen/richtlijnen/iso-9241-2026-12-14.md) (ISO 9241), [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) (NL DS), [GOV.UK Design System](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md), [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) en de [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) van Organisatie.
+[ISO 9241-110 en 9241-210](../../bronduidingen/richtlijnen/iso-9241-2026-12-14.md) (ISO 9241), [VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md), [NL Design System](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md) (NL DS), [GOV.UK Design System](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md), [Microsoft](../../bronduidingen/richtlijnen/microsoft-list-details-2026-12-10.md) en de [testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) van Organisatie.
 
 ## Gebruikersvriendelijk
 
