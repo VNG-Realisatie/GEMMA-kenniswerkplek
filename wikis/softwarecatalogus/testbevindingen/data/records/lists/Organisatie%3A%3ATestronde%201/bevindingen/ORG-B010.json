@@ -1,0 +1,24 @@
+{
+  "id": "ORG-B010",
+  "criteria": [
+    "65-A3"
+  ],
+  "title": "Wachtwoord werkt niet meer na samenvoeging",
+  "kind": "Fout",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Log in als FB\nVoeg twee organisaties samen via Beheer > Organisaties\nLog uit. \nProbeer in te loggen met de gebruiker van de organisatie die opgegaan is in de andere organisatie.",
+  "expected": "Bij het samenvoegen gaan de koppelingen van accounts aan de opgegane organisatie, met hun rollen, mee naar de organisatie die overblijft.",
+  "actual": "Het wachtwoord wordt niet herkend. Ik gebruik bij alle aangemaakte accounts voor het testen hetzelfde wachtwoord.",
+  "reporter": "Makkmetp",
+  "at": "2026-12-14T15:03:35.240Z",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": []
+}
