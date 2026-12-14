@@ -640,6 +640,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "64-A10": [
+      {
+        "result": "Akkoord",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "De melding staat in het applicatielandschap",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
