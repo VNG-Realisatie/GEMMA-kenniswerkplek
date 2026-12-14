@@ -673,6 +673,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "64-A13": [
+      {
+        "result": "Akkoord",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
