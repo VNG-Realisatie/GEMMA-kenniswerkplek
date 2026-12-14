@@ -402,6 +402,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "63-A37": [
+      {
+        "result": "Niet getest",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "Welke beperking? ",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
