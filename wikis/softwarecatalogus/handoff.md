@@ -26,7 +26,7 @@ Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is
 - Platen: marge in elk vak en rond de plaat, kardinaliteiten buiten de vakken (`labeldistance`, `labelangle`).
 - Dienst *maakt gebruik van* Dienst, op het GIV afgebeeld als Voorzieningaanbod *omvat* Voorzieningaanbod; gekoppeld aan de Archi-relatie *maakt gebruikt van*.
 - De waardenlijsten van het GIV zijn voorbeelden; de afbeelding erop heeft wijzigingen van het GIV tot gevolg (inleiding van [Afbeelding op het GIV](specificaties/informatiemodel%20en%20begrippen/afbeelding-op-het-giv.md) en van het GIV-Gemeenten).
-- Punten 2 en 5 akkoord; de pagina's om te lezen staan in [todo](todo.md#te-lezen-door-de-redacteur).
+- Punten 2 en 5 akkoord.
 - De export bevat dezelfde objecten als de platen: entiteiten en specialisaties, geen waardenlijsten (besluit van de redacteur, 2026-12-12). Export tegen het Archi-model van 2026-12-03b in `wikis/softwarecatalogus/.work/archi-export/` (gitignored): 11 nieuwe en 24 gekoppelde elementen (waarvan 6 groupings nieuw), 65 nieuwe en 37 gekoppelde relaties; de DataObjects van de waardenlijsten in Archi blijven ongemoeid. De interne en externe koppeling worden nieuwe relaties: in Archi lopen ze tussen Software (en BGV → Software), in het GIV-Gemeenten vanaf Applicatie; de oude Archi-relaties blijven ongemoeid.
 
 ## Afgerond (2026-12-12)
@@ -34,7 +34,7 @@ Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is
 - R8 (voornaam en achternaam verplicht voor aanspreekpunt en contactpersoon) akkoord. Gebruik 36 en 40 krijgen geen Wijzigingen-rij: Gebruik is nog niet vrijgegeven.
 - Het delen van overeenkomsten en documenten ligt bij de product owner, met als suggestie een instelling per documenttype en overeenkomsttype door de functioneel beheerder ([todo](todo.md)); het model houdt tot dan *Gedeeld* bij beide.
 - De export is in Archi geïmporteerd en gesynchroniseerd; de views op de groupings maakt de redacteur in Archi.
-- Na akkoord van de redacteur is `GIV-gemeenten` in `development` gemergd. De leeslijst in [todo](todo.md#te-lezen-door-de-redacteur) staat nog open en hoort af te zijn vóór een vrijgave op `main`.
+- Na akkoord van de redacteur is `GIV-gemeenten` in `development` gemergd.
 
 ## Volgende klus op `development`
 
