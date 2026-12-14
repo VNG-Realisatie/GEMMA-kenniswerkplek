@@ -219,7 +219,7 @@ begrippen:
   giv:
     element: Leveranciersorganisatie
     afwijking: 'geen leveranciersrol (producent, leverancier, beheerder): de rol volgt uit *is eigenaar van* en uit het diensttype (besluit van de redacteur, 2026-12-03)'
-  vastlegging: Organisatierol aanbieder; een organisatie heeft een of twee organisatierollen, een koepelorganisatie ook geen.
+  vastlegging: Organisatierol aanbieder; een organisatie heeft een of twee organisatierollen (aanbieder, afnemer); een koepelorganisatie heeft er geen of alleen aanbieder.
   attributen:
   - id: registratiebeheerder
     naam: Registratiebeheerder

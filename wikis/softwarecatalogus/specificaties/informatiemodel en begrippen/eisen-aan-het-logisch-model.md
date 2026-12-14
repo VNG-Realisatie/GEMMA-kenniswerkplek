@@ -16,7 +16,7 @@ Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waar
 
 | Element | Aanvulling |
 |---|---|
-| Aanbieder | Organisatierol aanbieder; een organisatie heeft een of twee organisatierollen, een koepelorganisatie ook geen. |
+| Aanbieder | Organisatierol aanbieder; een organisatie heeft een of twee organisatierollen (aanbieder, afnemer); een koepelorganisatie heeft er geen of alleen aanbieder. |
 | Adviesdienst | Diensttype consultancy/advies. |
 | Afnemer | Organisatierol afnemer. |
 | Applicatie | Softwaretype Applicatie. |
