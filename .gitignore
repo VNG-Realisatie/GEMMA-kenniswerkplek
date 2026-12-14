@@ -25,3 +25,7 @@ __pycache__/
 
 # Vergrendelbestand van LibreOffice bij een geopend document
 .~lock.*#
+
+# Obsidian in een wiki
+wikis/*/.obsidian/
+wikis/*/review/
