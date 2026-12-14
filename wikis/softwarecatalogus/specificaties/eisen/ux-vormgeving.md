@@ -15,7 +15,7 @@ Bronnen: [VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2
 
 ## Huisstijl en weergave
 
-- Zakelijk: de huisstijl van VNG via de design tokens van NL DS; geen afbeelding of animatie zonder functie. De leverancier beschikt over de huisstijldocumenten van VNG; het kleurenschema, met per kleur de tekst die erop leesbaar is, is de referentie in deze specificatie ([VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md)).
+- Zakelijk: de huisstijl van VNG; geen afbeelding of animatie zonder functie. De leverancier beschikt over de huisstijldocumenten van VNG; het kleurenschema, met per kleur de tekst die erop leesbaar is, is de referentie in deze specificatie ([VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md)).
 - Een lichte en een donkere weergave, die de systeeminstelling volgen; beide voldoen aan het contrast van [89](niet-functioneel.md#89-digitale-toegankelijkheid).
 
 ## Breedtes en schermformaten
@@ -35,6 +35,6 @@ Bronnen: [VNG huisstijl](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2
 
 ## Componenten en bediening
 
-- De catalogus gebruikt de NL DS-componenten met status Candidate, Community of Hall of Fame, zoals Text Input, Select, Checkbox Group, Form Field Description, Form Field Error Message, Button, Data Summary en Table ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), componenten).
-- Ontbreekt zo'n component, dan volgt het het patroon van de [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md): nu de zoekbare keuzelijst (APG *Combobox*) en de aanvullende uitleg (APG *Disclosure*).
+- Een component ziet eruit en werkt zoals het NL DS-component met status Candidate, Community of Hall of Fame, zoals Text Input, Select, Checkbox Group, Form Field Description, Form Field Error Message, Button, Data Summary en Table ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), componenten). Het gaat om de UX en de vormgeving; of de leverancier de componenten van NL DS zelf gebruikt, kiest hij.
+- Heeft NL DS geen component, dan werkt het zoals het patroon van de [W3C APG](../../bronduidingen/richtlijnen/w3c-wai-apg-2026-12-10.md): nu de zoekbare keuzelijst (APG *Combobox*) en de aanvullende uitleg (APG *Disclosure*).
 - Elk component is volledig met het toetsenbord te bedienen en wordt voorgelezen zoals de APG beschrijft.
