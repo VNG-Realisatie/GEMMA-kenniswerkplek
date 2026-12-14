@@ -390,38 +390,54 @@ begrippen:
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *is eigenaar van*'
   giv:
     element: Leveranciersorganisatie heeft Voorzieningaanbod
-- id: geeft-zekerheid-over
-  naam: Geeft zekerheid over
+- id: geeft-ondersteuning-aan
+  naam: Geeft ondersteuning aan
   ui:
-    label: Zekerheid over koppelingen
-    terug_label: Zekerheid van aanbieders
+    label: Ondersteunde koppelingen
+    terug_label: Ondersteuning door aanbieders
+    uitleg: 'Per aanbieder of en hoe die de koppeling ondersteunt: werkt zij nu, en blijft zij werken bij nieuwe releases van de eigen software, wijzigingen in de software aan de andere kant en nieuwe versies van een standaard.'
   soort: relatie
   van: aanbieder
   naar: koppeling
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
-  terugnaam: Heeft zekerheid van
-  relatieklasse: Zekerheidsniveau
-  definitie: 'Hoeveel zekerheid een betrokken aanbieder biedt over een koppeling: hoogstens één zekerheidsniveau per aanbieder en koppeling, met een toelichting (R15). Geen relatie is geen uitspraak. Het zekerheidsniveau is aanbod, en staat los van een dienst voor de koppeling, die dienstverlening is (R4, R14). Wie het ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  terugnaam: Heeft ondersteuning van
+  relatieklasse: Ondersteuningsniveau
+  definitie: 'Hoe een betrokken aanbieder een koppeling ondersteunt: of hij bevestigt dat zij werkt, en of hij haar werkend houdt bij nieuwe releases van zijn software, bij wijzigingen in de software aan de andere kant en bij nieuwe versies van een standaard die zij ondersteunt. Hoogstens één ondersteuningsniveau per aanbieder en koppeling, met een toelichting (R15). Geen relatie is geen uitspraak. Het ondersteuningsniveau is aanbod, en staat los van een dienst voor de koppeling, die dienstverlening is (R4, R14). Wie het ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
   bron: besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
   andere_termen: 'Archi-model en eerder in de wiki: Aanbieder en Afnemer *is eigenaar van* Koppeling, en Afgewezen bij de koppeling; vervallen (besluit van de redacteur, 2026-12-12)'
   giv:
     ontbreekt: true
   attributen:
-  - id: zekerheidsniveau
-    naam: Zekerheidsniveau
-    definitie: Hoeveel zekerheid de aanbieder over de koppeling biedt.
+  - id: ondersteuningsniveau
+    naam: Ondersteuningsniveau
+    ui:
+      label: Niveau
+      toelichting: Kies hoe je de koppeling ondersteunt.
+    definitie: Hoe de aanbieder de koppeling ondersteunt.
     type: waardenlijst
-    waardenlijst: zekerheidsniveau
+    waardenlijst: ondersteuningsniveau
     kardinaliteit: '1'
     bron: besluit van de redacteur, 2026-12-12
+    giv:
+      ontbreekt: true
+  - id: datum-bevestiging
+    naam: Datum bevestiging
+    ui:
+      label: Bevestigd op
+      uitleg: Wanneer de aanbieder voor het laatst bevestigde dat de koppeling werkt.
+    definitie: 'Bij Werkt nu: wanneer de aanbieder voor het laatst bevestigde dat de koppeling werkt; bij een ander niveau leeg (R15).'
+    afgeleid: uit het geven of opnieuw bevestigen van Werkt nu.
+    type: datum
+    kardinaliteit: 0..1
+    bron: besluit van de redacteur, 2026-12-14
     giv:
       ontbreekt: true
   - id: toelichting
     naam: Toelichting
     ui:
-      label: Toelichting op de zekerheid
-    definitie: Uitleg van de aanbieder bij zijn zekerheidsniveau, zoals waarom hij de koppeling niet ondersteunt; de standaardversies waarvoor het geldt, staan in de aansluitingen.
+      label: Toelichting op de ondersteuning
+    definitie: Uitleg van de aanbieder bij zijn ondersteuningsniveau, zoals waarom hij de koppeling niet ondersteunt; de standaardversies waarvoor het geldt, staan in de aansluitingen.
     type: tekst
     kardinaliteit: 0..1
     bron: besluit van de redacteur, 2026-12-12

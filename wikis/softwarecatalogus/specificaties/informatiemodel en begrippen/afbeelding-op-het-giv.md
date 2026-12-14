@@ -16,7 +16,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 |---|---|
 | Aanbieder | `Leveranciersorganisatie` — *bewuste afwijking:* geen leveranciersrol (producent, leverancier, beheerder): de rol volgt uit *is eigenaar van* en uit het diensttype (besluit van de redacteur, 2026-12-03) |
 | Aanbieder biedt aan voor Sector | `Organisatie behoort tot Sector` |
-| Aanbieder geeft zekerheid over Koppeling | *ontbreekt in het GIV* |
+| Aanbieder geeft ondersteuning aan Koppeling | *ontbreekt in het GIV* |
 | Aanbieder is eigenaar van Dienst | `Leveranciersorganisatie heeft Voorzieningaanbod` |
 | Aanbieder is eigenaar van Softwareproduct | `Leveranciersorganisatie heeft Voorzieningaanbod` |
 | Aanbieder is geregistreerd door Organisatie | *ontbreekt in het GIV* |
@@ -124,8 +124,9 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruikersaccount: Telefoonnummer | *ontbreekt in het GIV* |
 | Gebruikersrol | `Roltypelijst` — *bewuste afwijking:* vijf gebruikersrollen in plaats van administrator, beheerder en raadpleger (besluiten van de redacteur, 2026-12-02) |
 | Gebruiksstatus | `Gebruikstatuslijst` — *bewuste afwijking:* vier statussen in plaats van inGebruik en uitgefaseerd, zoals het Archi-model |
-| Geeft zekerheid over: Toelichting | *ontbreekt in het GIV* |
-| Geeft zekerheid over: Zekerheidsniveau | *ontbreekt in het GIV* |
+| Geeft ondersteuning aan: Datum bevestiging | *ontbreekt in het GIV* |
+| Geeft ondersteuning aan: Ondersteuningsniveau | *ontbreekt in het GIV* |
+| Geeft ondersteuning aan: Toelichting | *ontbreekt in het GIV* |
 | Gemeente | `Organisatietype` |
 | Gemeente is deelnemer van Samenwerking | `is onderdeel van` |
 | Gemeente is lid van Community | `is onderdeel van` |
@@ -154,6 +155,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Leverancier is lid van Community | `is onderdeel van` |
 | Licentie | *ontbreekt in het GIV* |
 | Licentievorm | *ontbreekt in het GIV* |
+| Ondersteuningsniveau | *ontbreekt in het GIV* |
 | Organisatie | `Organisatie` — *bewuste afwijking:* geen `kvk-nummer` als unieke aanduiding: een community is geen rechtspersoon, en de keuze tussen holding en werkmaatschappij verdwijnt (besluit van de redacteur, 2026-12-01) |
 | Organisatie heeft contactpersoon Gebruikersaccount | `Gebruikersrol, isAanspreekpunt` |
 | Organisatie: Contactgegevens: Algemeen e-mailadres | *ontbreekt in het GIV* |
@@ -248,4 +250,3 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Technologiecomponent | *ontbreekt in het GIV* |
 | Verbindingsrol | `Grondslaglijst` — *bewuste afwijking:* zonder de waarde *geen* |
 | Vraagt: Verbindingsrol | `grondslag` — *bewuste afwijking:* bij de relatie met een referentiecomponent in plaats van bij de standaard: dezelfde standaard kan bij de ene verplicht en bij de andere aanbevolen zijn (besluit van de redacteur, 2026-12-03) |
-| Zekerheidsniveau | *ontbreekt in het GIV* |

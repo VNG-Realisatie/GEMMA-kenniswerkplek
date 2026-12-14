@@ -123,7 +123,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Uitgewisselde gegevens (niet verplicht) *(model: Wisselt uit)* | keuze uit Bedrijfsobject (meer dan één) | Kies welke bedrijfsobjecten de koppeling uitwisselt. |
 | Geregistreerd door *(model: Is geregistreerd door)* | keuze uit Organisatie | |
 | Gebruik door afnemers (niet verplicht) *(model: Heeft gebruik)* | keuze uit Gebruik (meer dan één) | |
-| Zekerheid van aanbieders (niet verplicht) *(model: Heeft zekerheid van)* | keuze uit Aanbieder (meer dan één) | |
+| Ondersteuning door aanbieders (niet verplicht) *(model: Heeft ondersteuning van)* | keuze uit Aanbieder (meer dan één) | *Uitleg:* Per aanbieder of en hoe die de koppeling ondersteunt: werkt zij nu, en blijft zij werken bij nieuwe releases van de eigen software, wijzigingen in de software aan de andere kant en nieuwe versies van een standaard. |
 
 ### Aansluiting
 
@@ -238,9 +238,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Adres van de pagina (niet verplicht) *(model: Ondersteunende pagina: Link-URL)* | URL (meer dan één) | |
 | Applicaties en systeemsoftware (niet verplicht) *(model: Is eigenaar van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | |
 | Diensten (niet verplicht) *(model: Is eigenaar van)* | keuze uit Dienst (meer dan één) | |
-| Zekerheid over koppelingen (niet verplicht) *(model: Geeft zekerheid over)* | keuze uit Koppeling (meer dan één) | |
-| Geeft zekerheid over: Zekerheidsniveau | keuze uit Zekerheidsniveau | |
-| Zekerheid over koppelingen: Toelichting op de zekerheid (niet verplicht) *(model: Geeft zekerheid over: Toelichting)* | tekst | |
+| Ondersteunde koppelingen (niet verplicht) *(model: Geeft ondersteuning aan)* | keuze uit Koppeling (meer dan één) | *Uitleg:* Per aanbieder of en hoe die de koppeling ondersteunt: werkt zij nu, en blijft zij werken bij nieuwe releases van de eigen software, wijzigingen in de software aan de andere kant en nieuwe versies van een standaard. |
+| Ondersteunde koppelingen: Niveau *(model: Geeft ondersteuning aan: Ondersteuningsniveau)* | keuze uit Ondersteuningsniveau | Kies hoe je de koppeling ondersteunt. |
+| Ondersteunde koppelingen: Bevestigd op (niet verplicht) *(model: Geeft ondersteuning aan: Datum bevestiging)* | datum | *Uitleg:* Wanneer de aanbieder voor het laatst bevestigde dat de koppeling werkt. |
+| Ondersteunde koppelingen: Toelichting op de ondersteuning (niet verplicht) *(model: Geeft ondersteuning aan: Toelichting)* | tekst | |
 | Biedt aan voor (verplicht nog niet beslist) | keuze uit Sector (meer dan één) | |
 | Geregistreerd door (niet verplicht) *(model: Is geregistreerd door)* | keuze uit Organisatie | |
 | Overeenkomsten (niet verplicht) *(model: Sluit)* | keuze uit Overeenkomst (meer dan één) | |
@@ -430,6 +431,14 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Functioneel beheerder | Beheert de catalogus namens VNG. |
 | VNG-raadpleger | Bekijkt organisatiegegevens namens VNG. |
 
+### Ondersteuningsniveau
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Niet ondersteund | De aanbieder kent de koppeling, maar werkt er niet aan mee. |
+| Werkt nu | De aanbieder bevestigde op de getoonde datum dat de koppeling werkt; over latere releases zegt hij niets. |
+| Onderdeel van het product | De aanbieder onderhoudt de koppeling als deel van zijn product. Hij test haar bij elke release, neemt meldingen erover aan en kondigt wijzigingen die haar raken vooraf aan. |
+
 ### Registratiestatus
 
 | Waarde | Aanvullende uitleg |
@@ -437,12 +446,3 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Ter beoordeling | Je aanmelding wacht op beoordeling door VNG. |
 | Actief | Je organisatie neemt deel aan de catalogus. |
 | Inactief | Je organisatie neemt niet meer deel; de gegevens blijven bewaard. |
-
-### Zekerheidsniveau
-
-| Waarde | Aanvullende uitleg |
-|---|---|
-| Niet ondersteund | De aanbieder kent de koppeling, maar werkt er niet aan mee. |
-| Bevestiging | De aanbieder bevestigt dat de koppeling nu werkt. |
-| Inspanningsverklaring | De aanbieder spant zich in om de koppeling werkend te houden. |
-| Toezegging | De aanbieder houdt de koppeling werkend bij nieuwe versies. |

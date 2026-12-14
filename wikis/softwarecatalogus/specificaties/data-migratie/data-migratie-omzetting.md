@@ -202,7 +202,7 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `connection_state` | Gebruiksstatus van het gebruik van de koppeling, zie [Waarden: gebruiksstatus](#waarden-gebruiksstatus) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `state_date` | Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; registraties met dezelfde kanten, richting en intermediair, ook met A en B omgewisseld en de richting omgekeerd, worden één Koppeling (R10), zonder zekerheidsniveaus, met als registrator VNG en Registratiebeheerder VNG (R3) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; registraties met dezelfde kanten, richting en intermediair, ook met A en B omgewisseld en de richting omgekeerd, worden één Koppeling (R10), zonder ondersteuningsniveaus, met als registrator VNG en Registratiebeheerder VNG (R3) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | type norm, custom, unknown | niet migreren: het is afgeleid uit `norm_version_id` (met standaardversie norm, zonder custom). Maatwerk van het gebruik volgt dezelfde regel: met standaardversie nee, zonder ja | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 
 ### Waarden: richting
