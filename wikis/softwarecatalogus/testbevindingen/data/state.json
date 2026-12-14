@@ -791,9 +791,33 @@
       "decisions": [],
       "retests": [],
       "images": []
+    },
+    {
+      "id": "ORG-B008",
+      "criteria": [
+        "64-A8"
+      ],
+      "title": "Bij het inactief zetten wordt geen reden gevraagd.",
+      "kind": "Fout",
+      "impact": "",
+      "status": "Nieuw",
+      "steps": "Op https://swc2.catalogusxl.nl/softwarecatalogus/beheer/fiattering?status=actief&q=\nSelecteer de optie Zet op inactief",
+      "expected": "De functioneel beheerder zet een registratie van Ter beoordeling naar Actief, en van Actief naar Inactief en terug; bij Inactief zetten vraagt de catalogus om bevestiging.",
+      "actual": "Er wordt geen reden gevraagd waarom deorganisatie op inactief is gezet.",
+      "reporter": "Makkmetp",
+      "at": "2026-12-14T13:27:33.548Z",
+      "version": "",
+      "role": "",
+      "evidence": "",
+      "github": "",
+      "recoveryVersion": "",
+      "comments": [],
+      "decisions": [],
+      "retests": [],
+      "images": []
     }
   ],
-  "nextFinding": 8,
+  "nextFinding": 9,
   "meta": {
     "id": "Organisatie::Testronde 1",
     "topic": "Organisatie",
