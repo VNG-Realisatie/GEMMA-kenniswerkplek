@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "settings": {
+    "tester": "",
+    "demoUrl": "",
+    "build": "",
+    "round": "Testronde 1",
+    "role": "",
+    "githubRepo": "VNG-Realisatie/GEMMA-kenniswerkplek",
+    "githubBranch": "development",
+    "githubPath": ""
+  },
+  "assessments": {
+    "63-A1": [
+      {
+        "result": "Afwijking",
+        "tester": "PM",
+        "at": "2026-12-09",
+        "version": "",
+        "note": "Het formulier is bereikbaar. Maar niet alle velden kloppen of zijn nodig. ORG-B001, ORG-B002,ORG-B003",
+        "source": "input/Organisatie_Test1_RequirementsXL.md:18"
+      }
+    ],
+    "63-A2": [
+      {
+        "result": "Akkoord",
+        "tester": "PM",
+        "at": "2026-12-09",
+        "version": "",
+        "note": "Na het opvoeren van een al geregistreerd mail adres volgt de melding \"- Dit e-mailadres is al bekend. Log in met je bestaande account; er wordt geen tweede account aangemaakt.\"",
+        "source": "input/Organisatie_Test1_RequirementsXL.md:19"
+      }
+    ],
+    "63-A3": [
+      {
+        "result": "Akkoord",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "De tekst daar nog aangepast te worden. Functioneel werkt het.",
+        "reason": "",
+        "decider": ""
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ORG-B001",
+      "criteria": [
+        "63-A1"
+      ],
+      "title": "Formulier velden voor het publiekelijk formulier selecteerbaar",
+      "kind": "Verbeterwens",
+      "impact": "",
+      "status": "Nieuw",
+      "steps": "Op het fomulier https://swc2.catalogusxl.nl/softwarecatalogus/registreer en geef aan dat je je als leverancier wilt registreren",
+      "expected": "Een formulier waar je je alleen als aanbieder kan aanmelden met de volgende verplichte velden: naam organisatie(verplicht), type organisatie (leverancier of community)(verplicht), URL van de website(verplicht), E-mail(verplicht), Telefoonnummer, Voornaam(verplicht), Achternaam(verplicht),E-mailadres(verplicht), Functie",
+      "actual": "Het is nu mogelijk om je soort deelname aan te geven. Afnemers zijn gemeenten en Samenwerkingen die alleen door de Functioneel beheer worden opgevoerd. Alles wat aangemaakt wordt via het publiekelijke formulier is \"Aanbieder\". Het is dus niet nodig om dit te tonen, maar wel als default mee te geven.",
+      "reporter": "",
+      "at": "",
+      "version": "",
+      "role": "",
+      "evidence": "",
+      "github": "",
+      "recoveryVersion": "",
+      "comments": [],
+      "decisions": [],
+      "retests": [],
+      "images": [],
+      "source": "input/Organisatie_Test1_RequirementsXL.md:68"
+    },
+    {
+      "id": "ORG-B002",
+      "criteria": [
+        "63-A1"
+      ],
+      "title": "Formulier veld telefoonnummer andere vormgeving",
+      "kind": "Verbeterwens",
+      "impact": "",
+      "status": "Nieuw",
+      "steps": "Op het fomulier https://swc2.catalogusxl.nl/softwarecatalogus/registreer en geef aan dat je je als leverancier wilt registreren",
+      "expected": "Dat de styling van alle velden gelijk is.",
+      "actual": "De styling van het veld telefoonnummer is anders.",
+      "reporter": "",
+      "at": "",
+      "version": "",
+      "role": "",
+      "evidence": "",
+      "github": "",
+      "recoveryVersion": "",
+      "comments": [],
+      "decisions": [],
+      "retests": [],
+      "images": [],
+      "source": "input/Organisatie_Test1_RequirementsXL.md:76"
+    },
+    {
+      "id": "ORG-B003",
+      "criteria": [
+        "63-A1"
+      ],
+      "title": "Formulier veld URL",
+      "kind": "Verbeterwens",
+      "impact": "",
+      "status": "Nieuw",
+      "steps": "Op het fomulier https://swc2.catalogusxl.nl/softwarecatalogus/registreer en geef aan dat je je als leverancier wilt registreren. Voer een URL op in het veld Website",
+      "expected": "Dat alle vormen van URL's (https://www.google.nl, www.google.nl, google.nl, en dergelijk) omgezet worden naar een geldige URL",
+      "actual": "Alleen URL's met https:// ervoor worden geaccepteerd.",
+      "reporter": "",
+      "at": "",
+      "version": "",
+      "role": "",
+      "evidence": "",
+      "github": "",
+      "recoveryVersion": "",
+      "comments": [],
+      "decisions": [],
+      "retests": [],
+      "images": [],
+      "source": "input/Organisatie_Test1_RequirementsXL.md:84"
+    }
+  ],
+  "nextFinding": 4,
+  "meta": {
+    "id": "Organisatie::Testronde 1",
+    "topic": "Organisatie",
+    "round": "Testronde 1",
+    "source": "input/Organisaite_Test1.md"
+  },
+  "archives": []
+}
