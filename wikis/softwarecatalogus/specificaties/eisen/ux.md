@@ -157,9 +157,3 @@ Ontwerpbeslissingen volgen uit de behoeften van gebruikers en worden getoetst me
 **Open vragen**
 
 - **Wanneer een wizard?** NL DS vraagt eerst gebruikersonderzoek ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), meerdere stappen); kandidaten en criteria staan in [Formulieren en invoer](ux-formulier-richtlijnen.md#enkel-formulier-of-wizard). *Vraag aan de product owner* ([todo](../../todo.md)).
-
-## Wijzigingen
-
-| Datum | Eis | Wijziging | Waarom |
-|---|---|---|---|
-| 2026-12-14 | 88 | Opnieuw ingedeeld: uitgangspunten, gebruikers, informatie en navigatie, teksten, formulieren, interactie, vormgeving en toetsing (88a–88h), met de criteria in twee groepen: toetsing met gebruikers en automatisch toetsbaar. De concrete afspraken staan in [Formulieren en invoer](ux-formulier-richtlijnen.md) en [Vormgeving en componenten](ux-vormgeving.md), die via een criterium bindend zijn; de invoer van afzonderlijke attributen en relaties staat bij Aanbod 2, 4 en 16, Gebruik 37 en 41, Organisatie 63 en Referentiearchitectuur 75; de plaat als menu is een wens bij Referentiearchitectuur 77. HTML-attributen en ARIA zijn vervallen. | Review van de UX-specificatie; de specificatie was vooral een formulier- en componentstandaard en beschrijft nu eerst wat gebruikers moeten kunnen bereiken; [ISO 9241](../../bronduidingen/richtlijnen/iso-9241-2026-12-14.md); besluiten van de redacteur, 2026-12-14, die het besluit van 2026-12-13 vervangen dat een gebruikerstest niet in de specificatie hoort |

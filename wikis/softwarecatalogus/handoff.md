@@ -50,7 +50,7 @@ Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is
 
 ## Advies en startprompt
 
-Laatste besluiten (2026-12-14), bij UX: toetsing met gebruikers hoort wel in de specificatie (UX 88h; vervangt het besluit van 2026-12-13); de richtlijnenpagina's zijn bindend via UX 88; HTML en ARIA kiest de leverancier. Eerder (2026-12-13), bij UX en Niet-functioneel: het NL Design System is uitgangspunt en referentie, geen voorschrift; een UX-deskundige hoort niet in de specificatie; referentiecomponenten en bedrijfsfuncties kiezen begint met alleen een zoekbare keuzelijst; elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view (Niet-functioneel 102); ontwikkel- en testomgeving zijn van de opdrachtnemer; beschikbaarheid, back-up en herstel staan in de SLA.
+Laatste besluiten (2026-12-14), bij UX: toetsing met gebruikers hoort in de specificatie (UX 88h); de richtlijnenpagina's zijn bindend via UX 88; HTML en ARIA kiest de leverancier. Eerder (2026-12-13), bij UX en Niet-functioneel: het NL Design System is uitgangspunt en referentie, geen voorschrift; een UX-deskundige hoort niet in de specificatie; referentiecomponenten en bedrijfsfuncties kiezen begint met alleen een zoekbare keuzelijst; elke pagina en handeling is binnen 2 seconden klaar, behalve het plotten van een view (Niet-functioneel 102); ontwikkel- en testomgeving zijn van de opdrachtnemer; beschikbaarheid, back-up en herstel staan in de SLA.
 
 Werkwijze van de redacteur (2026-12-13): hij leest de pagina's niet zelf; leg de vragen per drie voor in de chat, zo dat ze zonder de pagina te beantwoorden zijn.
 
