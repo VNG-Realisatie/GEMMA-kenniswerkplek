@@ -1128,43 +1128,43 @@ begrippen:
   naam: Jurisdictie
   soort: waardenlijst
   archi: id-99219d94c7cc4495aba58d85013173bc
-  definitie: 'Het recht waaronder de gegevens van een gehoste applicatie vallen, naar land of gebied: Nederland, overige EU, VS, overig buiten EU. Staat los van de hostinglocatie: een Amerikaanse aanbieder kan in de EU hosten.'
+  definitie: 'Het recht waaronder de gegevens van een gehoste applicatie vallen: Nederlands recht, recht van een ander EU-land, Amerikaans recht, ander recht buiten de EU. Staat los van de hostinglocatie: een Amerikaanse aanbieder kan in de EU hosten.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../../bronduidingen/issues/38.md) r11, [#54](../../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
-- id: jurisdictie-nederland
-  naam: Nederland
+- id: jurisdictie-nederlands-recht
+  naam: Nederlands recht
   ui:
-    uitleg: De gegevens vallen onder Nederlands recht.
+    uitleg: De gegevens vallen onder het recht van Nederland.
   soort: waarde
   van: jurisdicties
   definitie: De gegevens vallen onder Nederlands recht.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
-- id: jurisdictie-overige-eu
-  naam: Overige EU
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
+- id: jurisdictie-ander-eu-recht
+  naam: Recht van een ander EU-land
   ui:
     uitleg: De gegevens vallen onder het recht van een ander land van de EU.
   soort: waarde
   van: jurisdicties
   definitie: De gegevens vallen onder het recht van een ander EU-land dan Nederland.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
-- id: jurisdictie-vs
-  naam: VS
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
+- id: jurisdictie-amerikaans-recht
+  naam: Amerikaans recht
   ui:
-    uitleg: De gegevens vallen onder Amerikaans recht, ook als ze in de EU worden gehost.
+    uitleg: De gegevens vallen onder het recht van de Verenigde Staten, ook als ze in de EU worden gehost.
   soort: waarde
   van: jurisdicties
   definitie: De gegevens vallen onder het recht van de Verenigde Staten, bijvoorbeeld omdat de hostingaanbieder Amerikaans is.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
-- id: jurisdictie-overig-buiten-eu
-  naam: Overig buiten EU
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
+- id: jurisdictie-ander-recht-buiten-eu
+  naam: Ander recht buiten de EU
   ui:
     uitleg: De gegevens vallen onder het recht van een land buiten de EU, niet de Verenigde Staten.
   soort: waarde
   van: jurisdicties
   definitie: De gegevens vallen onder het recht van een land buiten de EU en de Verenigde Staten.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
 - id: diensttype
   naam: Diensttype
   soort: waardenlijst

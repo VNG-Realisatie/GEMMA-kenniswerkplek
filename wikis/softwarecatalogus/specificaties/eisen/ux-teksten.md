@@ -487,10 +487,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Waarde | Aanvullende uitleg |
 |---|---|
-| Nederland | De gegevens vallen onder Nederlands recht. |
-| Overige EU | De gegevens vallen onder het recht van een ander land van de EU. |
-| VS | De gegevens vallen onder Amerikaans recht, ook als ze in de EU worden gehost. |
-| Overig buiten EU | De gegevens vallen onder het recht van een land buiten de EU, niet de Verenigde Staten. |
+| Nederlands recht | De gegevens vallen onder het recht van Nederland. |
+| Recht van een ander EU-land | De gegevens vallen onder het recht van een ander land van de EU. |
+| Amerikaans recht | De gegevens vallen onder het recht van de Verenigde Staten, ook als ze in de EU worden gehost. |
+| Ander recht buiten de EU | De gegevens vallen onder het recht van een land buiten de EU, niet de Verenigde Staten. |
 
 ### Koppelingstatus
 
