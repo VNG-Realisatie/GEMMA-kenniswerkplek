@@ -629,6 +629,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "64-A9": [
+      {
+        "result": "Akkoord",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "Als met bezoekers, niet ingelogde gebruikers wordt bedoelt, dan klopt deze.",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
