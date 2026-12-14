@@ -1,0 +1,24 @@
+{
+  "id": "ORG-B005",
+  "criteria": [
+    "63-A43"
+  ],
+  "title": "Processtappen anders noemen boven registratie formulier",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Vul in en verstuur\nBevestig het e-mailadres\nWe beoordelen de aanvraag\nKrijg toegang na goedkeuring",
+  "expected": "Graag de stappen aanpassen naar:\n",
+  "actual": "Boven het formulier staan de stappen: invullen en insturen, het e-mailadres bevestigen, de beoordeling door de functioneel beheerder, en na goedkeuring toegang (afgeleid: aanvraagformulier van GEMMA Online, geraadpleegd 2026-12-08).",
+  "reporter": "Makkmetp",
+  "at": "2026-12-14T11:04:46.941Z",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": []
+}

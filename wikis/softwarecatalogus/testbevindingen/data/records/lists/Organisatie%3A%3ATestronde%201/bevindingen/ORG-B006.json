@@ -1,0 +1,24 @@
+{
+  "id": "ORG-B006",
+  "criteria": [
+    "63-A20"
+  ],
+  "title": "Teksten niet uit informatiemodel halen",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Open het registratieformulier",
+  "expected": "Voor de FB zijn de selecteerbare organisatietypen:\nLeverancier, community, gemeente, samenwerking, koepelorganisatie\n\nVoor het publieke formulier zijn de selecteerbare organisatietypen:\nLeverancier of community\n",
+  "actual": "De selecteerbare organisatietypen zijn Gemeente, Leverancier, Samenwerking, Community en Koepelorganisatie (besluit van de redacteur, 2026-12-02), met de omschrijvingen in Informatiemodel (Archi-model; document §2, zonder Vereniging of stichting).",
+  "reporter": "Makkmetp",
+  "at": "2026-12-14T12:03:44.277Z",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": []
+}

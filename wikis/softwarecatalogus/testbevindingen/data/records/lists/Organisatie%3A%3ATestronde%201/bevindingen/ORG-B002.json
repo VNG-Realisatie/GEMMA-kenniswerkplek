@@ -1,0 +1,25 @@
+{
+  "id": "ORG-B002",
+  "criteria": [
+    "63-A1"
+  ],
+  "title": "Formulier veld telefoonnummer andere vormgeving",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Op het fomulier https://swc2.catalogusxl.nl/softwarecatalogus/registreer en geef aan dat je je als leverancier wilt registreren",
+  "expected": "Dat de styling van alle velden gelijk is.",
+  "actual": "De styling van het veld telefoonnummer is anders.",
+  "reporter": "",
+  "at": "",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": [],
+  "source": "input/Organisatie_Test1_RequirementsXL.md:76"
+}

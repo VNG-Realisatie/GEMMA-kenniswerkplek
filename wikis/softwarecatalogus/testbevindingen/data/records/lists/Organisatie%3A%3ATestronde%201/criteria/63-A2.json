@@ -1,0 +1,10 @@
+[
+  {
+    "result": "Akkoord",
+    "tester": "PM",
+    "at": "2026-12-09",
+    "version": "",
+    "note": "Na het opvoeren van een al geregistreerd mail adres volgt de melding \"- Dit e-mailadres is al bekend. Log in met je bestaande account; er wordt geen tweede account aangemaakt.\"",
+    "source": "input/Organisatie_Test1_RequirementsXL.md:19"
+  }
+]

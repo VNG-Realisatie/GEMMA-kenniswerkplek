@@ -1,0 +1,25 @@
+{
+  "id": "ORG-B003",
+  "criteria": [
+    "63-A1"
+  ],
+  "title": "Formulier veld URL",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Op het fomulier https://swc2.catalogusxl.nl/softwarecatalogus/registreer en geef aan dat je je als leverancier wilt registreren. Voer een URL op in het veld Website",
+  "expected": "Dat alle vormen van URL's (https://www.google.nl, www.google.nl, google.nl, en dergelijk) omgezet worden naar een geldige URL",
+  "actual": "Alleen URL's met https:// ervoor worden geaccepteerd.",
+  "reporter": "",
+  "at": "",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": [],
+  "source": "input/Organisatie_Test1_RequirementsXL.md:84"
+}

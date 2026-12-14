@@ -1,0 +1,25 @@
+{
+  "id": "ORG-B001",
+  "criteria": [
+    "63-A1"
+  ],
+  "title": "Formulier velden voor het publiekelijk formulier selecteerbaar",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Op het fomulier https://swc2.catalogusxl.nl/softwarecatalogus/registreer en geef aan dat je je als leverancier wilt registreren",
+  "expected": "Een formulier waar je je alleen als aanbieder kan aanmelden met de volgende verplichte velden: naam organisatie(verplicht), type organisatie (leverancier of community)(verplicht), URL van de website(verplicht), E-mail(verplicht), Telefoonnummer, Voornaam(verplicht), Achternaam(verplicht),E-mailadres(verplicht), Functie",
+  "actual": "Het is nu mogelijk om je soort deelname aan te geven. Afnemers zijn gemeenten en Samenwerkingen die alleen door de Functioneel beheer worden opgevoerd. Alles wat aangemaakt wordt via het publiekelijke formulier is \"Aanbieder\". Het is dus niet nodig om dit te tonen, maar wel als default mee te geven.",
+  "reporter": "",
+  "at": "",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": [],
+  "source": "input/Organisatie_Test1_RequirementsXL.md:68"
+}

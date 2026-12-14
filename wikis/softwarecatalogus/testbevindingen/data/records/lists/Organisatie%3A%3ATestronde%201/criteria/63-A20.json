@@ -1,0 +1,11 @@
+[
+  {
+    "result": "Afwijking",
+    "tester": "Makkmetp",
+    "at": "2026-12-14",
+    "version": "",
+    "note": "Voor de FB zijn de selecteerbare organisatietypen:\nLeverancier, community, gemeente, samenwerking, koepelorganisatie\n\nVoor het publieke formulier zijn de selecteerbare organisatietypen:\nLeverancier of community\n\nDe omschrijving dienen aanpasbaar te blijven. Het informatiemodel is niet de plek om informatie op te halen.",
+    "reason": "",
+    "decider": ""
+  }
+]
