@@ -118,7 +118,7 @@ begrippen:
 - id: applicatie
   naam: Applicatie
   ui:
-    uitleg: Software die gemeentelijke taken ondersteunt, zoals een zaaksysteem.
+    uitleg: Software die functionaliteit biedt voor gebruikers of andere applicaties, bijvoorbeeld een zaaksysteem of belastingsysteem.
   soort: specialisatie
   van: software
   keuze: soort softwareproduct
@@ -127,7 +127,7 @@ begrippen:
   archi:
   - id-bd2eda99206b479d938a60a601a40e7e
   - id-b098f8079b0d4cbbafecbdcc63e2ddc1
-  definitie: Softwareproduct dat gemeentelijke functionaliteit levert; geschikt voor referentiecomponenten, en beheert of raadpleegt bedrijfsobjecten.
+  definitie: Softwareproduct dat functionaliteit biedt voor gebruikers of andere applicaties, bijvoorbeeld een zaaksysteem of belastingsysteem; geschikt voor referentiecomponenten, en beheert of raadpleegt bedrijfsobjecten.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Applicatie; [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren); besluiten van de redacteur, 2026-12-03 (specialisatie) en 2026-12-10 (geen waardenlijst Softwaretype)'
   andere_termen: '[#4](../../bronduidingen/issues/4.md) r10: applicatietype (overbodig genoemd)'
   giv:
@@ -136,7 +136,7 @@ begrippen:
 - id: systeemsoftware
   naam: Systeemsoftware
   ui:
-    uitleg: Software waarop andere software draait of waarlangs zij communiceert, zoals een database of servicebus.
+    uitleg: Software die een omgeving biedt waarin andere software kan draaien of gegevens kunnen worden opgeslagen, gebruikt en uitgewisseld, bijvoorbeeld een besturingssysteem, database, applicatieplatform of servicebus.
   soort: specialisatie
   van: software
   keuze: soort softwareproduct
@@ -145,7 +145,7 @@ begrippen:
   archi:
   - id-13f25d787d2b46118f702a72d127bcca
   - id-059ba2ff743d419fad1b5e7d730c57ba
-  definitie: Softwareproduct waarop andere software draait of waarlangs zij communiceert, zoals een database of een servicebus; geschikt voor technologiecomponenten.
+  definitie: Softwareproduct dat een omgeving biedt waarin andere software kan draaien of gegevens kunnen worden opgeslagen, gebruikt en uitgewisseld, bijvoorbeeld een besturingssysteem, database, applicatieplatform of servicebus; geschikt voor technologiecomponenten.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Systeemsoftware; [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren); besluiten van de redacteur, 2026-12-03 (specialisatie) en 2026-12-10 (geen waardenlijst Softwaretype)'
   giv:
     element: 'Voorzieningstypelijst: infrastructuur'

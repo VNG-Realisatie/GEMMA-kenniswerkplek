@@ -18,7 +18,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Soort software *(model: Soort softwareproduct)* | keuze uit Applicatie, Systeemsoftware | *Uitleg:* <br>*Applicatie:* Software die gemeentelijke taken ondersteunt, zoals een zaaksysteem.<br>*Systeemsoftware:* Software waarop andere software draait of waarlangs zij communiceert, zoals een database of servicebus. |
+| Soort software *(model: Soort softwareproduct)* | keuze uit Applicatie, Systeemsoftware | *Uitleg:* <br>*Applicatie:* Software die functionaliteit biedt voor gebruikers of andere applicaties, bijvoorbeeld een zaaksysteem of belastingsysteem.<br>*Systeemsoftware:* Software die een omgeving biedt waarin andere software kan draaien of gegevens kunnen worden opgeslagen, gebruikt en uitgewisseld, bijvoorbeeld een besturingssysteem, database, applicatieplatform of servicebus. |
 | Productnaam | tekst | De naam waaronder de software bekendstaat, zonder versienummer. |
 | Omschrijving | tekst | Beschrijf kort wat de software doet. |
 | Productpagina (niet verplicht) *(model: URL productpagina)* | URL | De pagina waarop je de software beschrijft. |

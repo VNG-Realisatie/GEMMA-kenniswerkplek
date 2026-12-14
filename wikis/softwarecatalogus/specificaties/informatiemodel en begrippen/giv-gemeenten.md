@@ -50,7 +50,7 @@ Andere termen: Archi-model: Software; tot 2026-12-03 Module, naast *Product (voo
 
 ### Applicatie
 
-*Specialisatie.* Softwareproduct dat gemeentelijke functionaliteit levert; geschikt voor referentiecomponenten, en beheert of raadpleegt bedrijfsobjecten.
+*Specialisatie.* Softwareproduct dat functionaliteit biedt voor gebruikers of andere applicaties, bijvoorbeeld een zaaksysteem of belastingsysteem; geschikt voor referentiecomponenten, en beheert of raadpleegt bedrijfsobjecten.
 
 Specialisatie van Softwareproduct in de keuze *soort softwareproduct* (disjunct en volledig).
 
@@ -60,7 +60,7 @@ Andere termen: [#4](../../bronduidingen/issues/4.md) r10: applicatietype (overbo
 
 ### Systeemsoftware
 
-*Specialisatie.* Softwareproduct waarop andere software draait of waarlangs zij communiceert, zoals een database of een servicebus; geschikt voor technologiecomponenten.
+*Specialisatie.* Softwareproduct dat een omgeving biedt waarin andere software kan draaien of gegevens kunnen worden opgeslagen, gebruikt en uitgewisseld, bijvoorbeeld een besturingssysteem, database, applicatieplatform of servicebus; geschikt voor technologiecomponenten.
 
 Specialisatie van Softwareproduct in de keuze *soort softwareproduct* (disjunct en volledig).
 
