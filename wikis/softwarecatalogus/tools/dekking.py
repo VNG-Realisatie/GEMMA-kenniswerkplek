@@ -39,8 +39,8 @@ OVERGESLAGEN_ISSUES = set(range(49, 63))
 # Pagina's zonder proces, dus zonder swimlane (besluit van de redacteur, 2026-12-03).
 ZONDER_SWIMLANE = {"niet-functioneel", "ux", "giv-gemeenten"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
-# Pagina's zonder eisen.
-GEEN_EISEN = {"begrippen", "afbeelding-op-het-giv", "eisen-aan-het-logisch-model", "data-migratie-omzetting", "procesoverzicht"}
+# Pagina's zonder eisen; de UX-richtlijnen en UX-teksten horen bij eis 88 op de pagina ux (besluit van de redacteur, 2026-12-14).
+GEEN_EISEN = {"begrippen", "afbeelding-op-het-giv", "eisen-aan-het-logisch-model", "data-migratie-omzetting", "procesoverzicht", "ux-formulier-richtlijnen", "ux-vormgeving", "ux-teksten"}
 # Gegenereerde pagina met een eis tussen andere koppen `###`: alleen een kop met een nummer is een eis.
 ALLEEN_GENUMMERDE_EISEN = {"giv-gemeenten"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
