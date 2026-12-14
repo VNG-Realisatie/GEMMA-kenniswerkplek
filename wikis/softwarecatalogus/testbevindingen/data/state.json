@@ -433,6 +433,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "63-A40": [
+      {
+        "result": "Te verduidelijken",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "Het zou fijn zijn als er niet een apart zoekvenster nodig is, om deze functionaliteit te hebben.\nKan er in het venster waar een organisatienaam wordt opgevoerd de controle op de naamgeving plaatsvinden?",
+        "reason": "",
+        "decider": ""
+      }
     ]
   },
   "findings": [
