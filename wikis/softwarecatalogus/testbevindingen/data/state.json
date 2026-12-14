@@ -149,6 +149,17 @@
         "reason": "",
         "decider": ""
       }
+    ],
+    "63-A11": [
+      {
+        "result": "Niet van toepassing",
+        "tester": "Makkmetp",
+        "at": "2026-12-14",
+        "version": "",
+        "note": "Deze komt te vervallen.",
+        "reason": "Overbodig. Het formulier wordt altijd afgerond.",
+        "decider": "PM"
+      }
     ]
   },
   "findings": [
