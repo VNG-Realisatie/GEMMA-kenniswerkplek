@@ -478,6 +478,30 @@ begrippen:
   bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03'
   giv:
     element: BIV-classificatiegegevens
+- id: biv-laag
+  naam: Laag
+  ui:
+    uitleg: Een verstoring of fout heeft beperkte gevolgen.
+  soort: waarde
+  van: biv-niveau
+  definitie: Het laagste niveau van beschikbaarheid, integriteit of vertrouwelijkheid.
+  bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03'
+- id: biv-midden
+  naam: Midden
+  ui:
+    uitleg: Een verstoring of fout heeft merkbare gevolgen.
+  soort: waarde
+  van: biv-niveau
+  definitie: Het middelste niveau.
+  bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03'
+- id: biv-hoog
+  naam: Hoog
+  ui:
+    uitleg: Een verstoring of fout heeft ernstige gevolgen.
+  soort: waarde
+  van: biv-niveau
+  definitie: Het hoogste niveau.
+  bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03'
 - id: bevestigingsstatus
   naam: Bevestigingsstatus
   soort: waardenlijst
@@ -487,3 +511,27 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: bevestiging-voorgesteld
+  naam: Voorgesteld
+  ui:
+    uitleg: Een aanbieder stelde dit gebruik voor; je organisatie heeft het nog niet bevestigd.
+  soort: waarde
+  van: bevestigingsstatus
+  definitie: Een aanbieder stelde het gebruik voor; het telt nog niet mee.
+  bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
+- id: bevestiging-bevestigd
+  naam: Bevestigd
+  ui:
+    uitleg: Je organisatie heeft het gebruik bevestigd; het telt mee.
+  soort: waarde
+  van: bevestigingsstatus
+  definitie: De afnemer bevestigde het gebruik.
+  bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
+- id: bevestiging-afgewezen
+  naam: Afgewezen
+  ui:
+    uitleg: Je organisatie heeft het voorgestelde gebruik afgewezen.
+  soort: waarde
+  van: bevestigingsstatus
+  definitie: De afnemer wees het voorgestelde gebruik af.
+  bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'

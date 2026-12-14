@@ -336,3 +336,35 @@ begrippen:
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
+- id: overeenkomsttype-gebruiksrecht
+  naam: Gebruiksrecht
+  ui:
+    uitleg: Het recht om de software te gebruiken, zoals een licentie.
+  soort: waarde
+  van: overeenkomsttype
+  definitie: Overeenkomst over het recht om software te gebruiken.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
+- id: overeenkomsttype-abonnement
+  naam: Abonnement
+  ui:
+    uitleg: Een doorlopende afname tegen een vast bedrag per periode.
+  soort: waarde
+  van: overeenkomsttype
+  definitie: Overeenkomst voor een doorlopende afname.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
+- id: overeenkomsttype-verwerkersovereenkomst
+  naam: Verwerkersovereenkomst
+  ui:
+    uitleg: Afspraken over de verwerking van persoonsgegevens door de aanbieder.
+  soort: waarde
+  van: overeenkomsttype
+  definitie: Verwerkersovereenkomst volgens de AVG.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
+- id: overeenkomsttype-dienstverleningsovereenkomst
+  naam: Dienstverleningsovereenkomst
+  ui:
+    uitleg: Afspraken over een dienst, zoals beheer of hosting.
+  soort: waarde
+  van: overeenkomsttype
+  definitie: Overeenkomst bij het gebruik van een dienst.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'

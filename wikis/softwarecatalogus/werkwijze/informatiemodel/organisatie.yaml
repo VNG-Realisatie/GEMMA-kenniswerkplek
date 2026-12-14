@@ -225,7 +225,7 @@ begrippen:
     naam: Registratiebeheerder
     ui:
       label: Gegevens bijgehouden door
-      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
+      uitleg: Wie deze gegevens bijhoudt.
     definitie: Wie de registratie van de aanbieder nu beheert.
     type: waardenlijst
     waardenlijst: registratiebeheerder
@@ -543,6 +543,30 @@ begrippen:
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
+- id: samenwerkingtype-belastingsamenwerking
+  naam: Belastingsamenwerking
+  ui:
+    uitleg: Gemeenten die samen belastingen heffen en innen.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Samenwerking voor gemeentelijke belastingen.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
+- id: samenwerkingtype-ict-samenwerking
+  naam: ICT-samenwerking
+  ui:
+    uitleg: Gemeenten die samen ICT inkopen of beheren, zoals Dimpact.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Samenwerking voor ICT.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
+- id: samenwerkingtype-omgevingsdienst
+  naam: Omgevingsdienst
+  ui:
+    uitleg: Een dienst die voor gemeenten vergunningen, toezicht en handhaving uitvoert.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Omgevingsdienst van gemeenten en provincie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
 - id: registratiestatus
   naam: Registratiestatus
   soort: waardenlijst

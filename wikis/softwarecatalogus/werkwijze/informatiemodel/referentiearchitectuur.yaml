@@ -529,6 +529,22 @@ begrippen:
   giv:
     element: Grondslaglijst
     afwijking: zonder de waarde *geen*
+- id: verbindingsrol-verplicht
+  naam: Verplicht
+  ui:
+    uitleg: De GEMMA verplicht deze standaard voor dit soort applicatie.
+  soort: waarde
+  van: verbindingsrol
+  definitie: De standaard is verplicht voor de referentiecomponent.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (`Verbindingsrol`)'
+- id: verbindingsrol-aanbevolen
+  naam: Aanbevolen
+  ui:
+    uitleg: De GEMMA raadt deze standaard aan voor dit soort applicatie.
+  soort: waarde
+  van: verbindingsrol
+  definitie: De standaard is aanbevolen voor de referentiecomponent.
+  bron: '[GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md) (`Verbindingsrol`)'
 - id: status-standaardversie
   naam: Beheerstatus
   soort: waardenlijst

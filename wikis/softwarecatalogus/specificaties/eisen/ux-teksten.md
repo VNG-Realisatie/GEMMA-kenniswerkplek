@@ -23,11 +23,11 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Omschrijving | tekst | Beschrijf kort wat de software doet. |
 | Productpagina (niet verplicht) *(model: URL productpagina)* | URL | De pagina waarop je de software beschrijft. |
 | Logo (niet verplicht) | document | |
-| Hostingopties *(model: Cloud dienstverleningsmodel)* | keuze uit Cloud dienstverleningsmodel (meer dan één) | Kies alle manieren waarop je de software levert. *Uitleg:* Op servers van de afnemer (on-premises) of in de cloud (IaaS, PaaS of SaaS). |
-| Licentie: Licentievorm | keuze uit Licentievorm | |
-| Licentie (niet verplicht) *(model: Licentie: Licentienaam)* | keuze uit Licentie | Bijvoorbeeld MIT of GPL. |
+| Hostingopties *(model: Cloud dienstverleningsmodel)* | keuze uit Cloud dienstverleningsmodel (meer dan één) | Kies alle manieren waarop je de software levert. *Uitleg:* Op servers van de afnemer (on-premises) of in de cloud (IaaS, PaaS of SaaS). *Uitleg per waarde:* [Cloud dienstverleningsmodel](#cloud-dienstverleningsmodel) |
+| Licentie: Licentievorm | keuze uit Licentievorm | *Uitleg per waarde:* [Licentievorm](#licentievorm) |
+| Licentie (niet verplicht) *(model: Licentie: Licentienaam)* | keuze uit Licentie | Bijvoorbeeld MIT of GPL. *Uitleg per waarde:* [Licentie](#licentie) |
 | Licentievoorwaarden (niet verplicht) *(model: Licentie: Licentietekst)* | URL | Link naar de tekst van de licentievoorwaarden. |
-| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Versies *(model: Heeft versie)* | keuze uit Softwareversie (meer dan één) | |
 | Onderdelen (niet verplicht) *(model: Omvat)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* Een suite bestaat uit meer applicaties of systeemsoftware. |
 | Onderdeel van (niet verplicht) *(model: Maakt deel uit van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* De suite waarvan deze software deel uitmaakt. |
@@ -78,10 +78,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|
 | Soort dienst (niet verplicht) | keuze uit Hostingdienst, Adviesdienst | *Uitleg:* <br>*Hostingdienst:* Infrastructuur of platform waarop software draait, zoals Azure.<br>*Adviesdienst:* Advies, bijvoorbeeld bij de keuze van software of een aanbesteding. |
 | Dienstnaam | tekst | De naam waaronder je de dienst aanbiedt. |
-| Diensttype (niet verplicht) | keuze uit Diensttype | Kies het type dat het best beschrijft welke dienst je aanbiedt. |
+| Diensttype (niet verplicht) | keuze uit Diensttype | Kies het type dat het best beschrijft welke dienst je aanbiedt. *Uitleg per waarde:* [Diensttype](#diensttype) |
 | Omschrijving | tekst | Beschrijf kort wat de dienst inhoudt. |
 | Prijsmodel | keuze uit Prijsmodel | |
-| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Aangeboden voor (niet verplicht) *(model: Is aangeboden voor)* | keuze uit Applicatie of systeemsoftware (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
 | Aangeboden voor (niet verplicht) *(model: Is aangeboden voor)* | keuze uit Koppeling (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
 | Onderliggende diensten (niet verplicht) *(model: Maakt gebruik van)* | keuze uit Dienst (meer dan één) | *Uitleg:* Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
@@ -113,10 +113,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Richting van de gegevens *(model: Richting)* | keuze uit Richting gegevensuitwisseling | |
+| Richting van de gegevens *(model: Richting)* | keuze uit Richting gegevensuitwisseling | *Uitleg per waarde:* [Richting gegevensuitwisseling](#richting-gegevensuitwisseling) |
 | Toelichting (niet verplicht) | tekst | |
 | Status van de koppeling *(model: Koppelingstatus)* | keuze uit Koppelingstatus (meer dan één) | *Uitleg per waarde:* [Koppelingstatus](#koppelingstatus) |
-| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Aansluitingen (niet verplicht) *(model: Heeft aansluiting)* | keuze uit Aansluiting (meer dan één) | *Uitleg:* Hoe elke kant gegevens uitwisselt: protocol, standaarden en maatwerk. |
 | Diensten (niet verplicht) *(model: Heeft dienst)* | keuze uit Dienst (meer dan één) | |
 | Intermediair (niet verplicht) *(model: Loopt via)* | keuze uit Applicatie of systeemsoftware | De software die gegevens tussen applicaties doorgeeft, zoals een servicebus; laat leeg als applicaties rechtstreeks koppelen. |
@@ -129,8 +129,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Kant | keuze uit Kant | |
-| Protocol (niet verplicht) | keuze uit Protocol (meer dan één) | Bijvoorbeeld API of bestandsoverdracht. |
+| Kant | keuze uit Kant | *Uitleg per waarde:* [Kant](#kant) |
+| Protocol (niet verplicht) | keuze uit Protocol (meer dan één) | Bijvoorbeeld API of bestandsoverdracht. *Uitleg per waarde:* [Protocol](#protocol) |
 | Worden ook gegevens uitgewisseld die niet in een standaard zijn beschreven? *(model: Maatwerk)* | ja/nee | |
 | Beschrijving van het maatwerk (niet verplicht) *(model: Beschrijving maatwerk)* | tekst | |
 | Is aansluiting van | keuze uit Koppeling | *Uitleg:* De koppeling waarvan deze aansluiting deel uitmaakt. |
@@ -144,13 +144,13 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|
 | Status van het gebruik *(model: Gebruiksstatus)* | keuze uit Gebruiksstatus | *Uitleg per waarde:* [Gebruiksstatus](#gebruiksstatus) |
 | Datum waarop de status ingaat (niet verplicht) *(model: Datum gebruiksstatus)* | datum | Mag in het verleden of in de toekomst liggen. |
-| Bevestiging (niet verplicht) *(model: Bevestigingsstatus)* | keuze uit Bevestigingsstatus | *Uitleg:* Een aanbieder kan voorstellen dat je organisatie dit gebruik registreert. Het gebruik telt pas mee nadat je het hebt bevestigd. |
-| Protocol (niet verplicht) | keuze uit Protocol (meer dan één) | Hoe de koppeling gegevens uitwisselt, bijvoorbeeld via een API. |
+| Bevestiging (niet verplicht) *(model: Bevestigingsstatus)* | keuze uit Bevestigingsstatus | *Uitleg:* Een aanbieder kan voorstellen dat je organisatie dit gebruik registreert. Het gebruik telt pas mee nadat je het hebt bevestigd. *Uitleg per waarde:* [Bevestigingsstatus](#bevestigingsstatus) |
+| Protocol (niet verplicht) | keuze uit Protocol (meer dan één) | Hoe de koppeling gegevens uitwisselt, bijvoorbeeld via een API. *Uitleg per waarde:* [Protocol](#protocol) |
 | Wisselt de koppeling ook gegevens uit die niet in een standaard zijn beschreven? (niet verplicht) *(model: Maatwerk)* | ja/nee | |
-| Hostingoptie (niet verplicht) | keuze uit Cloud dienstverleningsmodel | Kies hoe je organisatie de software afneemt: op eigen servers of in de cloud. |
-| BIV-classificatie: Beschikbaarheid (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. |
-| BIV-classificatie: Integriteit (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. |
-| BIV-classificatie: Vertrouwelijkheid (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. |
+| Hostingoptie (niet verplicht) | keuze uit Cloud dienstverleningsmodel | Kies hoe je organisatie de software afneemt: op eigen servers of in de cloud. *Uitleg per waarde:* [Cloud dienstverleningsmodel](#cloud-dienstverleningsmodel) |
+| BIV-classificatie: Beschikbaarheid (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
+| BIV-classificatie: Integriteit (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
+| BIV-classificatie: Vertrouwelijkheid (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
 | IBP-risicoanalyse: Risico (niet verplicht) | tekst (meer dan één) | Beschrijf een risico voor informatiebeveiliging of privacy bij dit gebruik. |
 | IBP-risicoanalyse: Maatregel (niet verplicht) | tekst (meer dan één) | Beschrijf welke maatregel dit risico beperkt. |
 | Interne notitie (niet verplicht) | tekst | Een notitie voor je eigen organisatie. |
@@ -217,7 +217,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Soort samenwerking *(model: Samenwerkingtype)* | keuze uit Samenwerkingtype | |
+| Soort samenwerking *(model: Samenwerkingtype)* | keuze uit Samenwerkingtype | *Uitleg per waarde:* [Samenwerkingtype](#samenwerkingtype) |
 | Deelnemende gemeenten (niet verplicht) *(model: Heeft deelnemer)* | keuze uit Gemeente (meer dan één) | |
 | Communities (niet verplicht) *(model: Is lid van)* | keuze uit Community (meer dan één) | |
 
@@ -233,7 +233,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer. |
+| Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Naam van de pagina (niet verplicht) *(model: Ondersteunende pagina: Linknaam)* | tekst (meer dan één) | Bijvoorbeeld Supportportaal of Handleiding. |
 | Adres van de pagina (niet verplicht) *(model: Ondersteunende pagina: Link-URL)* | URL (meer dan één) | |
 | Applicaties en systeemsoftware (niet verplicht) *(model: Is eigenaar van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | |
@@ -306,7 +306,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Soort overeenkomst *(model: Overeenkomsttype)* | keuze uit Overeenkomsttype | |
+| Soort overeenkomst *(model: Overeenkomsttype)* | keuze uit Overeenkomsttype | *Uitleg per waarde:* [Overeenkomsttype](#overeenkomsttype) |
 | Looptijd: Ingangsdatum | datum | |
 | Looptijd: Afloopdatum (niet verplicht) | datum | |
 | Prijs: Eenmalige kosten (niet verplicht) | bedrag | |
@@ -352,15 +352,15 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| BIV-referentie: Beschikbaarheid (niet verplicht) | keuze uit BIV-niveau | *Uitleg:* De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. |
+| BIV-referentie: Beschikbaarheid (niet verplicht) | keuze uit BIV-niveau | *Uitleg:* De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
 | BIV-referentie: Reden: Beschikbaarheid (niet verplicht) | tekst | |
-| BIV-referentie: Integriteit (niet verplicht) | keuze uit BIV-niveau | *Uitleg:* De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. |
+| BIV-referentie: Integriteit (niet verplicht) | keuze uit BIV-niveau | *Uitleg:* De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
 | BIV-referentie: Reden: Integriteit (niet verplicht) | tekst | |
-| BIV-referentie: Vertrouwelijkheid (niet verplicht) | keuze uit BIV-niveau | *Uitleg:* De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. |
+| BIV-referentie: Vertrouwelijkheid (niet verplicht) | keuze uit BIV-niveau | *Uitleg:* De referentiewaarde van de GEMMA: het startpunt voor de eigen inschatting van een afnemer. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
 | BIV-referentie: Reden: Vertrouwelijkheid (niet verplicht) | tekst | |
 | Geschikte applicaties (niet verplicht) *(model: Heeft geschikte applicatie)* | keuze uit Applicatie (meer dan één) | *Uitleg:* Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem. |
 | Gevraagde standaarden (niet verplicht) *(model: Vraagt)* | keuze uit Standaard (meer dan één) | |
-| Gevraagde standaarden: Verplicht of aanbevolen *(model: Vraagt: Verbindingsrol)* | keuze uit Verbindingsrol | |
+| Gevraagde standaarden: Verplicht of aanbevolen *(model: Vraagt: Verbindingsrol)* | keuze uit Verbindingsrol | *Uitleg per waarde:* [Verbindingsrol](#verbindingsrol) |
 
 ### Technologiecomponent
 
@@ -449,6 +449,44 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Einde ondersteuning | De versie geldt nog, maar wordt niet meer onderhouden. |
 | Teruggetrokken | De versie geldt niet meer. |
 
+### Bevestigingsstatus
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Voorgesteld | Een aanbieder stelde dit gebruik voor; je organisatie heeft het nog niet bevestigd. |
+| Bevestigd | Je organisatie heeft het gebruik bevestigd; het telt mee. |
+| Afgewezen | Je organisatie heeft het voorgestelde gebruik afgewezen. |
+
+### BIV-niveau
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Laag | Een verstoring of fout heeft beperkte gevolgen. |
+| Midden | Een verstoring of fout heeft merkbare gevolgen. |
+| Hoog | Een verstoring of fout heeft ernstige gevolgen. |
+
+### Cloud dienstverleningsmodel
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| On-premises (self managed) | De afnemer installeert en beheert de software op eigen servers. |
+| IaaS | De software draait op gehuurde servers in de cloud; de afnemer beheert de rest. |
+| PaaS | De software draait op een platform in de cloud, zoals een database- of applicatieplatform. |
+| SaaS | De aanbieder levert de software als dienst; de afnemer gebruikt haar via internet. |
+
+### Diensttype
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Functioneel beheer | Beheer van de inrichting en het gebruik van de software. |
+| Applicatiebeheer | Beheer van de software zelf: installatie, updates en configuratie. |
+| Technisch beheer | Beheer van de techniek waarop de software draait. |
+| Implementatieondersteuning | Hulp bij het invoeren van de software. |
+| Opleidingen | Trainingen voor gebruikers of beheerders. |
+| Licentiereseller | Verkoop van licenties van een andere aanbieder. |
+| Informatiebeveiliging | Diensten om de software en gegevens te beveiligen. |
+| Helpdesk en support | Hulp bij vragen en storingen. |
+
 ### Documenttype
 
 | Waarde | Aanvullende uitleg |
@@ -479,9 +517,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Waarde | Aanvullende uitleg |
 |---|---|
 | Nederland | In een datacenter in Nederland. |
-| Overige EU | In een datacenter in een ander land van de EU. |
-| VS | In een datacenter in de Verenigde Staten. |
-| Overig buiten EU | In een datacenter buiten de EU, niet in de Verenigde Staten. |
+| Ander EU-land | In een datacenter in een ander land van de EU. |
+| Verenigde Staten | In een datacenter in de Verenigde Staten. |
+| Ander land buiten de EU | In een datacenter buiten de EU, niet in de Verenigde Staten. |
 
 ### Jurisdictie
 
@@ -492,12 +530,37 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Amerikaans recht | De gegevens vallen onder het recht van de Verenigde Staten, ook als ze in de EU worden gehost. |
 | Ander recht buiten de EU | De gegevens vallen onder het recht van een land buiten de EU, niet de Verenigde Staten. |
 
+### Kant
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Links | De aansluiting geldt voor de linker kant van de koppeling. |
+| Rechts | De aansluiting geldt voor de rechter kant van de koppeling. |
+| Beide | De aansluiting geldt voor beide kanten, omdat er geen intermediair is. |
+
 ### Koppelingstatus
 
 | Waarde | Aanvullende uitleg |
 |---|---|
 | In gebruik | Minstens één afnemer gebruikt de koppeling. |
 | Aangeboden | Een aanbieder biedt de koppeling aan. |
+
+### Licentie
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| MIT | Een ruime open-sourcelicentie: hergebruik mag, ook in gesloten software. |
+| GPL | Een open-sourcelicentie waarbij afgeleide software ook onder de GPL valt. |
+| Apache | Een ruime open-sourcelicentie met afspraken over octrooien. |
+| BSD | Een ruime open-sourcelicentie: hergebruik mag, met naamsvermelding. |
+| EUPL | De open-sourcelicentie van de Europese Unie, geschikt voor overheden. |
+
+### Licentievorm
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Open source | De broncode is openbaar en mag onder de licentievoorwaarden worden hergebruikt. |
+| Gesloten | De broncode is niet openbaar; gebruik mag volgens de voorwaarden van de aanbieder. |
 
 ### Ondersteuningsniveau
 
@@ -507,6 +570,34 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Werkt nu | De aanbieder bevestigde op de getoonde datum dat de koppeling werkt; over latere releases zegt hij niets. |
 | Onderdeel van het product | De aanbieder onderhoudt de koppeling als deel van zijn product. Hij test haar bij elke release, neemt meldingen erover aan en kondigt wijzigingen die haar raken vooraf aan. |
 
+### Overeenkomsttype
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Gebruiksrecht | Het recht om de software te gebruiken, zoals een licentie. |
+| Abonnement | Een doorlopende afname tegen een vast bedrag per periode. |
+| Verwerkersovereenkomst | Afspraken over de verwerking van persoonsgegevens door de aanbieder. |
+| Dienstverleningsovereenkomst | Afspraken over een dienst, zoals beheer of hosting. |
+
+### Protocol
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| File-transfer | Gegevens gaan als bestand van de ene naar de andere kant. |
+| API | Gegevens gaan via een programmeerinterface, zoals een REST-API. |
+| Webservice | Gegevens gaan via berichten over het web, zoals SOAP of Digikoppeling. |
+| Message queue | Gegevens gaan als berichten via een wachtrij. |
+| Databasekoppeling | De ene kant leest of schrijft rechtstreeks in de database van de andere. |
+
+### Registratiebeheerder
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Aanbieder | De aanbieder houdt de gegevens zelf bij; bij een koppeling de aanbieders die haar ondersteunen. |
+| Derde | Een andere organisatie heeft de gegevens geregistreerd en houdt ze bij, tot de aanbieder ze overneemt. |
+| VNG | VNG houdt de gegevens bij, bijvoorbeeld omdat de aanbieder niet meer deelneemt. |
+| Afnemer | Een afnemer heeft de koppeling geregistreerd en houdt haar bij, zolang geen aanbieder haar ondersteunt. |
+
 ### Registratiestatus
 
 | Waarde | Aanvullende uitleg |
@@ -514,3 +605,26 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Ter beoordeling | Je aanmelding wacht op beoordeling door VNG. |
 | Actief | Je organisatie neemt deel aan de catalogus. |
 | Inactief | Je organisatie neemt niet meer deel; de gegevens blijven bewaard. |
+
+### Richting gegevensuitwisseling
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Rechts | Gegevens gaan van de linker naar de rechter kant. |
+| Links | Gegevens gaan van de rechter naar de linker kant. |
+| Links en rechts | Gegevens gaan in beide richtingen. |
+
+### Samenwerkingtype
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Belastingsamenwerking | Gemeenten die samen belastingen heffen en innen. |
+| ICT-samenwerking | Gemeenten die samen ICT inkopen of beheren, zoals Dimpact. |
+| Omgevingsdienst | Een dienst die voor gemeenten vergunningen, toezicht en handhaving uitvoert. |
+
+### Verbindingsrol
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Verplicht | De GEMMA verplicht deze standaard voor dit soort applicatie. |
+| Aanbevolen | De GEMMA raadt deze standaard aan voor dit soort applicatie. |

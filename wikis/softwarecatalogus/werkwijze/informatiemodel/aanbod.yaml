@@ -107,7 +107,7 @@ begrippen:
     naam: Registratiebeheerder
     ui:
       label: Gegevens bijgehouden door
-      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
+      uitleg: Wie deze gegevens bijhoudt.
     definitie: Wie de registratie van de applicatie nu beheert.
     type: waardenlijst
     waardenlijst: registratiebeheerder
@@ -303,7 +303,7 @@ begrippen:
     naam: Registratiebeheerder
     ui:
       label: Gegevens bijgehouden door
-      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
+      uitleg: Wie deze gegevens bijhoudt.
     definitie: Wie de registratie van de dienst nu beheert.
     type: waardenlijst
     waardenlijst: registratiebeheerder
@@ -422,7 +422,7 @@ begrippen:
     naam: Registratiebeheerder
     ui:
       label: Gegevens bijgehouden door
-      uitleg: 'Wie deze gegevens bijhoudt: de aanbieder zelf, een andere organisatie, VNG of een afnemer.'
+      uitleg: Wie deze gegevens bijhoudt.
     definitie: Wie de registratie van de koppeling nu beheert.
     regel: Aanbieder, afnemer of VNG, nooit derde (R3).
     type: waardenlijst
@@ -996,6 +996,38 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: registratiebeheerder-aanbieder
+  naam: Aanbieder
+  ui:
+    uitleg: De aanbieder houdt de gegevens zelf bij; bij een koppeling de aanbieders die haar ondersteunen.
+  soort: waarde
+  van: registratiebeheerder
+  definitie: De eigenaar van het aanbod beheert de registratie; bij een koppeling de betrokken aanbieders die haar ondersteunen (R3).
+  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer); besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar)
+- id: registratiebeheerder-derde
+  naam: Derde
+  ui:
+    uitleg: Een andere organisatie heeft de gegevens geregistreerd en houdt ze bij, tot de aanbieder ze overneemt.
+  soort: waarde
+  van: registratiebeheerder
+  definitie: Een andere organisatie dan de aanbieder en VNG, die de registratie maakte en beheert, namens de aanbieder; niet bij een koppeling (R3).
+  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer); besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar)
+- id: registratiebeheerder-vng
+  naam: VNG
+  ui:
+    uitleg: VNG houdt de gegevens bij, bijvoorbeeld omdat de aanbieder niet meer deelneemt.
+  soort: waarde
+  van: registratiebeheerder
+  definitie: De functioneel beheerder, als de aanbieder niet meer deelneemt of de registratie weigerde; bij een koppeling ook bij een conflict of na de migratie (R3).
+  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer); besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar)
+- id: registratiebeheerder-afnemer
+  naam: Afnemer
+  ui:
+    uitleg: Een afnemer heeft de koppeling geregistreerd en houdt haar bij, zolang geen aanbieder haar ondersteunt.
+  soort: waarde
+  van: registratiebeheerder
+  definitie: Alleen bij een koppeling die een afnemer registreerde en die geen aanbieder ondersteunt (R3).
+  bron: PvE 10 (geciteerd in [#12](../../bronduidingen/issues/12.md)); besluit van de product owner, 2026-12-08 ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)); besluit van de redacteur, 2026-12-12 (afnemer); besluit van de redacteur, 2026-12-12 (koppeling zonder eigenaar)
 - id: koppelingstatus
   naam: Koppelingstatus
   soort: waardenlijst
@@ -1063,6 +1095,46 @@ begrippen:
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
+- id: licentie-mit
+  naam: MIT
+  ui:
+    uitleg: 'Een ruime open-sourcelicentie: hergebruik mag, ook in gesloten software.'
+  soort: waarde
+  van: licentie
+  definitie: Licentiefamilie MIT.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../../bronduidingen/issues/7.md) r11'
+- id: licentie-gpl
+  naam: GPL
+  ui:
+    uitleg: Een open-sourcelicentie waarbij afgeleide software ook onder de GPL valt.
+  soort: waarde
+  van: licentie
+  definitie: Licentiefamilie GNU General Public License, zonder versie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../../bronduidingen/issues/7.md) r11'
+- id: licentie-apache
+  naam: Apache
+  ui:
+    uitleg: Een ruime open-sourcelicentie met afspraken over octrooien.
+  soort: waarde
+  van: licentie
+  definitie: Licentiefamilie Apache License, zonder versie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../../bronduidingen/issues/7.md) r11'
+- id: licentie-bsd
+  naam: BSD
+  ui:
+    uitleg: 'Een ruime open-sourcelicentie: hergebruik mag, met naamsvermelding.'
+  soort: waarde
+  van: licentie
+  definitie: Licentiefamilie BSD, zonder variant.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../../bronduidingen/issues/7.md) r11'
+- id: licentie-eupl
+  naam: EUPL
+  ui:
+    uitleg: De open-sourcelicentie van de Europese Unie, geschikt voor overheden.
+  soort: waarde
+  van: licentie
+  definitie: Licentiefamilie European Union Public Licence, zonder versie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Licentie; [#7](../../bronduidingen/issues/7.md) r11'
 - id: licentievorm
   naam: Licentievorm
   soort: waardenlijst
@@ -1071,6 +1143,22 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: licentievorm-open-source
+  naam: Open source
+  ui:
+    uitleg: De broncode is openbaar en mag onder de licentievoorwaarden worden hergebruikt.
+  soort: waarde
+  van: licentievorm
+  definitie: De broncode is openbaar onder een open-sourcelicentie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](../eisen/aanbod.md#5-licentievorm)'
+- id: licentievorm-gesloten
+  naam: Gesloten
+  ui:
+    uitleg: De broncode is niet openbaar; gebruik mag volgens de voorwaarden van de aanbieder.
+  soort: waarde
+  van: licentievorm
+  definitie: De broncode is niet openbaar.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](../eisen/aanbod.md#5-licentievorm)'
 - id: cloud-dienstverleningsmodel
   naam: Cloud dienstverleningsmodel
   soort: waardenlijst
@@ -1083,11 +1171,43 @@ begrippen:
   beheer: GEMMA
   giv:
     ontbreekt: true
+- id: cloud-on-premises
+  naam: On-premises (self managed)
+  ui:
+    uitleg: De afnemer installeert en beheert de software op eigen servers.
+  soort: waarde
+  van: cloud-dienstverleningsmodel
+  definitie: De software draait op servers van de afnemer, die haar zelf beheert.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../../bronduidingen/issues/9.md) r11 (meerdere)'
+- id: cloud-iaas
+  naam: IaaS
+  ui:
+    uitleg: De software draait op gehuurde servers in de cloud; de afnemer beheert de rest.
+  soort: waarde
+  van: cloud-dienstverleningsmodel
+  definitie: 'Infrastructure as a Service: de aanbieder van de cloud levert de infrastructuur.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../../bronduidingen/issues/9.md) r11 (meerdere)'
+- id: cloud-paas
+  naam: PaaS
+  ui:
+    uitleg: De software draait op een platform in de cloud, zoals een database- of applicatieplatform.
+  soort: waarde
+  van: cloud-dienstverleningsmodel
+  definitie: 'Platform as a Service: de aanbieder van de cloud levert ook het platform.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../../bronduidingen/issues/9.md) r11 (meerdere)'
+- id: cloud-saas
+  naam: SaaS
+  ui:
+    uitleg: De aanbieder levert de software als dienst; de afnemer gebruikt haar via internet.
+  soort: waarde
+  van: cloud-dienstverleningsmodel
+  definitie: 'Software as a Service: de aanbieder levert en beheert de software.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Cloud dienstverleningsmodel; [#9](../../bronduidingen/issues/9.md) r11 (meerdere)'
 - id: hostinglocaties
   naam: Hostinglocatie
   soort: waardenlijst
   archi: id-2c50cde9641a4f828b8d3769fbf86b1c
-  definitie: 'Het gebied waar een applicatie wordt gehost: Nederland, overige EU, VS, overig buiten EU.'
+  definitie: 'Het land of gebied waar een applicatie wordt gehost: Nederland, ander EU-land, Verenigde Staten, ander land buiten de EU.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik) (EU, US); [#38](../../bronduidingen/issues/38.md) r11, [#54](../../bronduidingen/issues/54.md) r6; besluit van de redacteur, 2026-12-02 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))'
   beheer: functioneel beheerder
   giv:
@@ -1099,31 +1219,31 @@ begrippen:
   soort: waarde
   van: hostinglocaties
   definitie: De software wordt in Nederland gehost.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
-- id: hostinglocatie-overige-eu
-  naam: Overige EU
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
+- id: hostinglocatie-ander-eu-land
+  naam: Ander EU-land
   ui:
     uitleg: In een datacenter in een ander land van de EU.
   soort: waarde
   van: hostinglocaties
   definitie: De software wordt in een ander EU-land dan Nederland gehost.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
-- id: hostinglocatie-vs
-  naam: VS
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
+- id: hostinglocatie-verenigde-staten
+  naam: Verenigde Staten
   ui:
     uitleg: In een datacenter in de Verenigde Staten.
   soort: waarde
   van: hostinglocaties
   definitie: De software wordt in de Verenigde Staten gehost.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
-- id: hostinglocatie-overig-buiten-eu
-  naam: Overig buiten EU
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
+- id: hostinglocatie-ander-land-buiten-eu
+  naam: Ander land buiten de EU
   ui:
     uitleg: In een datacenter buiten de EU, niet in de Verenigde Staten.
   soort: waarde
   van: hostinglocaties
   definitie: De software wordt buiten de EU en de Verenigde Staten gehost.
-  bron: besluit van de redacteur, 2026-12-02 (beginwaarden)
+  bron: besluit van de redacteur, 2026-12-02 (beginwaarden); besluit van de redacteur, 2026-12-14 (namen)
 - id: jurisdicties
   naam: Jurisdictie
   soort: waardenlijst
@@ -1176,6 +1296,70 @@ begrippen:
   giv:
     element: Leveranciersroltypelijst
     afwijking: 'soorten dienst in plaats van de rollen producent, leverancier en beheerder: de rol van de aanbieder volgt uit het diensttype (besluit van de redacteur, 2026-12-03)'
+- id: diensttype-functioneel-beheer
+  naam: Functioneel beheer
+  ui:
+    uitleg: Beheer van de inrichting en het gebruik van de software.
+  soort: waarde
+  van: diensttype
+  definitie: Functioneel beheer van software voor de afnemer.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-applicatiebeheer
+  naam: Applicatiebeheer
+  ui:
+    uitleg: 'Beheer van de software zelf: installatie, updates en configuratie.'
+  soort: waarde
+  van: diensttype
+  definitie: Applicatiebeheer van software voor de afnemer.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-technisch-beheer
+  naam: Technisch beheer
+  ui:
+    uitleg: Beheer van de techniek waarop de software draait.
+  soort: waarde
+  van: diensttype
+  definitie: Technisch beheer van de infrastructuur onder software.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-implementatieondersteuning
+  naam: Implementatieondersteuning
+  ui:
+    uitleg: Hulp bij het invoeren van de software.
+  soort: waarde
+  van: diensttype
+  definitie: Ondersteuning bij de implementatie van software.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-opleidingen
+  naam: Opleidingen
+  ui:
+    uitleg: Trainingen voor gebruikers of beheerders.
+  soort: waarde
+  van: diensttype
+  definitie: Opleidingen voor gebruikers of beheerders van software.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-licentiereseller
+  naam: Licentiereseller
+  ui:
+    uitleg: Verkoop van licenties van een andere aanbieder.
+  soort: waarde
+  van: diensttype
+  definitie: Wederverkoop van licenties.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-informatiebeveiliging
+  naam: Informatiebeveiliging
+  ui:
+    uitleg: Diensten om de software en gegevens te beveiligen.
+  soort: waarde
+  van: diensttype
+  definitie: Diensten op het gebied van informatiebeveiliging.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+- id: diensttype-helpdesk-en-support
+  naam: Helpdesk en support
+  ui:
+    uitleg: Hulp bij vragen en storingen.
+  soort: waarde
+  van: diensttype
+  definitie: Helpdesk en support voor gebruikers van software.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
 - id: prijsmodel
   naam: Prijsmodel
   soort: waardenlijst
@@ -1194,6 +1378,30 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: richting-rechts
+  naam: Rechts
+  ui:
+    uitleg: Gegevens gaan van de linker naar de rechter kant.
+  soort: waarde
+  van: richting-gegevensuitwisseling
+  definitie: 'Van links naar rechts: de kant links levert gegevens aan de kant rechts.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)'
+- id: richting-links
+  naam: Links
+  ui:
+    uitleg: Gegevens gaan van de rechter naar de linker kant.
+  soort: waarde
+  van: richting-gegevensuitwisseling
+  definitie: 'Van rechts naar links: de kant rechts levert gegevens aan de kant links.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)'
+- id: richting-links-en-rechts
+  naam: Links en rechts
+  ui:
+    uitleg: Gegevens gaan in beide richtingen.
+  soort: waarde
+  van: richting-gegevensuitwisseling
+  definitie: Beide kanten leveren gegevens aan elkaar.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen)'
 - id: kant
   naam: Kant
   soort: waardenlijst
@@ -1202,6 +1410,30 @@ begrippen:
   beheer: vast
   giv:
     ontbreekt: true
+- id: kant-links
+  naam: Links
+  ui:
+    uitleg: De aansluiting geldt voor de linker kant van de koppeling.
+  soort: waarde
+  van: kant
+  definitie: De aansluiting van de kant links, bij een koppeling met een intermediair (R17).
+  bron: besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
+- id: kant-rechts
+  naam: Rechts
+  ui:
+    uitleg: De aansluiting geldt voor de rechter kant van de koppeling.
+  soort: waarde
+  van: kant
+  definitie: De aansluiting van de kant rechts, bij een koppeling met een intermediair (R17).
+  bron: besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
+- id: kant-beide
+  naam: Beide
+  ui:
+    uitleg: De aansluiting geldt voor beide kanten, omdat er geen intermediair is.
+  soort: waarde
+  van: kant
+  definitie: De enige aansluiting van een koppeling zonder intermediair (R17).
+  bron: besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
 - id: protocol
   naam: Protocol
   soort: waardenlijst
@@ -1212,3 +1444,43 @@ begrippen:
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
+- id: protocol-file-transfer
+  naam: File-transfer
+  ui:
+    uitleg: Gegevens gaan als bestand van de ene naar de andere kant.
+  soort: waarde
+  van: protocol
+  definitie: Uitwisseling via bestanden.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
+- id: protocol-api
+  naam: API
+  ui:
+    uitleg: Gegevens gaan via een programmeerinterface, zoals een REST-API.
+  soort: waarde
+  van: protocol
+  definitie: Uitwisseling via een API.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
+- id: protocol-webservice
+  naam: Webservice
+  ui:
+    uitleg: Gegevens gaan via berichten over het web, zoals SOAP of Digikoppeling.
+  soort: waarde
+  van: protocol
+  definitie: Uitwisseling via webservices.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
+- id: protocol-message-queue
+  naam: Message queue
+  ui:
+    uitleg: Gegevens gaan als berichten via een wachtrij.
+  soort: waarde
+  van: protocol
+  definitie: Uitwisseling via een message queue.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
+- id: protocol-databasekoppeling
+  naam: Databasekoppeling
+  ui:
+    uitleg: De ene kant leest of schrijft rechtstreeks in de database van de andere.
+  soort: waarde
+  van: protocol
+  definitie: Uitwisseling rechtstreeks via een database.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen); besluit van de redacteur, 2026-12-03 (message queue, databasekoppeling)'
