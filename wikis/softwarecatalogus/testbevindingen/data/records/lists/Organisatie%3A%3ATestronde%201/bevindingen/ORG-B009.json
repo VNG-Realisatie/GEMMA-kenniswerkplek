@@ -1,0 +1,24 @@
+{
+  "id": "ORG-B009",
+  "criteria": [
+    "64-A23"
+  ],
+  "title": "Naam van organisatie bewaren",
+  "kind": "Verbeterwens",
+  "impact": "",
+  "status": "Nieuw",
+  "steps": "Op https://swc2.catalogusxl.nl/softwarecatalogus/beheer/fiattering?status=afgewezen&q=",
+  "expected": "Het afwijzen staat in de audit-logging (Niet-functioneel 90).",
+  "actual": "Als https://swc2.catalogusxl.nl/softwarecatalogus/beheer/fiattering?status=afgewezen&q= de audit logging is, dan staat daar de reden. Alleen zonder naam van de organisatie is niet te herleiden voor welke organisatie dit was.\n\nEr staat onder organisatie:\nProef Afwijzen 1796766565\n",
+  "reporter": "Makkmetp",
+  "at": "2026-12-14T14:18:26.352Z",
+  "version": "",
+  "role": "",
+  "evidence": "",
+  "github": "",
+  "recoveryVersion": "",
+  "comments": [],
+  "decisions": [],
+  "retests": [],
+  "images": []
+}
