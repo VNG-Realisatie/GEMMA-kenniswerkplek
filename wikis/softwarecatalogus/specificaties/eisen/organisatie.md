@@ -272,6 +272,7 @@ Geen.
 - Na die registratie kunnen de gebruik-beheerder en andere afnemers applicaties voor die aanbieder registreren ([PvE 67](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Een gebruik-beheerder kan een open source community als aanbieder registreren ([PvE 67](../../bronduidingen/documenten/pve-bijlage-1-2.md), voorbeeld).
 - Wie zo'n aanbieder en haar applicaties ziet: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+- Wie de aanbieder uitnodigt om zich aan te melden: zie [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder).
 - Meldt de aanbieder zich later zelf aan, dan neemt zij de registratie in beheer; die gaat ter beoordeling naar de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren)).
 
 **Conflicten**
@@ -424,6 +425,7 @@ Geen.
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-15 | [67](#67-een-ontbrekende-aanbieder-registreren) | Verwijzing naar wie een ontbrekende aanbieder uitnodigt: eerst de gemeente, na vier weken VNG. | Besluit van de product owner, 2026-12-15 ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). |
 | 2026-12-15 | [70](#70-contactpersonen-per-applicatie) | Ingelogde afnemers en VNG zien alle contactgegevens van contactpersonen; bezoekers en andere aanbieders zien alleen de voornaam en achternaam van wie publiek is (R19), en nemen contact op via een contactformulier. De functioneel beheerder ziet het aantal contactverzoeken en krijgt een melding bij een ongeldig e-mailadres. De open vraag vervalt. | Het e-mailadres is de gebruikersnaam; VNG krijgt zicht op contactverzoeken en verouderde adressen. Besluit van de product owner, 2026-12-15. |
 | 2026-12-14 | [63](#63-zelf-een-organisatie-aanmelden) | Niet de verplichte velden worden gemarkeerd maar de velden die niet verplicht zijn ("(niet verplicht)"); de beoordelaar heet *VNG*; het formulier vraagt geen apart contactpersoon: de aanmelder wordt bij het activeren het eerste beheeraccount en de eerste contactpersoon; de keuze van deelnemers en leden staat bij de eis, de rest verwijst naar [UX](ux.md). | [Testbevindingen Organisatie, testronde 1](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md); NL Design System; besluiten van de redacteur, 2026-12-10 en 2026-12-12. |
 | 2026-12-14 | 63–71 | Termen van het GIV-Gemeenten: soort organisatie en deelname, Gebruikersaccount, Document in het domein Documentatie; de rij *Informatiemodel* noemt de elementen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). Geen wijziging van de criteria. | Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-12. |

@@ -25,7 +25,7 @@ pve:
 - '19'
 - '20'
 - '21'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # Aanbod
@@ -34,7 +34,7 @@ Specificaties voor de functionaliteitgroepen *Aanbod* (eisen 1–10), *Aanbod en
 
 ## Proces
 
-Swimlane van het proces rond het aanbod, met per taak de PvE-eis. Bron van de plaat: [aanbod-proces.bpmn](../processen/aanbod-proces.bpmn). De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een registratie in beheer te nemen, dan gaat die naar de functioneel beheerder ([6](#6-registraties-van-derden-in-beheer-nemen)); wie een aanbieder benadert die niet in de catalogus staat, is een vraag aan de product owner ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
+Swimlane van het proces rond het aanbod, met per taak de PvE-eis. Bron van de plaat: [aanbod-proces.bpmn](../processen/aanbod-proces.bpmn). De taak *Ontbrekende aanbieder registreren* hoort bij [Organisatie](organisatie.md#67-een-ontbrekende-aanbieder-registreren) (67). Weigert een aanbieder een registratie in beheer te nemen, dan gaat die naar de functioneel beheerder ([6](#6-registraties-van-derden-in-beheer-nemen)); een aanbieder die niet in de catalogus staat, nodigt eerst de gemeente uit en daarna VNG ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Het bevestigen van een voorgesteld gebruik (8) is uitgewerkt bij PvE 38 (Gebruik).
 
 ![Swimlane: aanbod](../processen/aanbod-proces.svg)
 
@@ -130,8 +130,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 2 | "Als aanbod-beheerder wil ik mijn pakketten eenmalig registreren en classificeren op basis van de referentiearchitecturen van de voor mij relevante sector(en), opdat mijn pakket vindbaar is voor afnemers uit meerdere sectoren met hun eigen filteringangen" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder van een aanbieder, van elke soort organisatie, registreert software eenmalig, met de aanbieder als eigenaar, en classificeert haar door haar te koppelen aan referentieconcepten uit de referentiearchitectuur van een sector: een applicatie aan referentiecomponenten, systeemsoftware aan technologiecomponenten; voor gemeenten komen die uit de GEMMA. Een applicatie kan aan meerdere referentiecomponenten worden gekoppeld. De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste. Een applicatie heeft minimaal één versie; meerdere versies, elk met een status, heeft zij alleen als de afnemer haar zelf kan hosten. Levert de aanbieder een applicatie niet meer, dan trekt hij haar terug; verwijderen kan alleen als er geen gebruik, koppeling of dienst naar verwijst. De standaarden, de licentie, de hosting en de contactpersoon staan bij [3](#3-contactpersoon-per-applicatie), [4](#4-ondersteunde-standaarden-en-testrapporten), [5](#5-licentievorm), [7](#7-on-premise-of-cloud) en [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). |
-| Informatiemodel | Softwareproduct, in de soorten Applicatie en Systeemsoftware (*soort softwareproduct*), met Softwareversie; Aanbieder *is eigenaar van* Softwareproduct ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); Referentieconcept uit een referentiearchitectuur bij een Sector, met Referentiecomponent (Applicatie *is geschikt voor*) en Technologiecomponent (Systeemsoftware *is geschikt voor*) ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)). |
+| Omschrijving | Een aanbod-beheerder van een aanbieder, van elke soort organisatie, registreert software eenmalig, met de aanbieder als eigenaar, en classificeert haar door haar te koppelen aan referentieconcepten uit de referentiearchitectuur van een sector: een applicatie aan referentiecomponenten, systeemsoftware aan technologiecomponenten; voor gemeenten komen die uit de GEMMA. Een applicatie kan aan meerdere referentiecomponenten worden gekoppeld. De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste. Een applicatie heeft minimaal één versie; meerdere versies heeft zij alleen als de afnemer haar zelf kan hosten. De aanbieder houdt twee dingen bij: of de applicatie nog leverbaar is, en per versie of hij haar ondersteunt. Is een applicatie niet meer leverbaar, dan blijft zij in de catalogus en kunnen bestaande afnemers haar blijven gebruiken; verwijderen kan alleen als er geen gebruik, koppeling of dienst naar verwijst. De standaarden, de licentie, de hosting en de contactpersoon staan bij [3](#3-contactpersoon-per-applicatie), [4](#4-ondersteunde-standaarden-en-testrapporten), [5](#5-licentievorm), [7](#7-on-premise-of-cloud) en [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). |
+| Informatiemodel | Softwareproduct met Leverbaarheid, in de soorten Applicatie en Systeemsoftware (*soort softwareproduct*), met Softwareversie met Ondersteuningsstatus; Aanbieder *is eigenaar van* Softwareproduct ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); Referentieconcept uit een referentiearchitectuur bij een Sector, met Referentiecomponent (Applicatie *is geschikt voor*) en Technologiecomponent (Systeemsoftware *is geschikt voor*) ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -146,15 +146,21 @@ Geen.
 - Een applicatie wordt gekoppeld aan referentiecomponenten, systeemsoftware aan technologiecomponenten; elk referentieconcept komt uit een referentiearchitectuur bij een sector ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)).
 - De catalogus ondersteunt de referentiearchitecturen van meerdere sectoren; de GEMMA is de eerste.
 - Wat een softwareproduct is en heeft, staat in het GIV-Gemeenten: een applicatie of systeemsoftware, met de aanbieder als eigenaar, minstens één versie (standaard de actuele versie) en eventueel een logo ([Softwareproduct](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareproduct), [Softwareversie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#softwareversie)); de catalogus dwingt het af bij het registreren en wijzigen, en via de API ([API 106](api.md#106-aanbod-registreren-via-een-besloten-api)).
-- Kan de afnemer de applicatie zelf hosten, dan kan de aanbod-beheerder meerdere versies met elk een status opvoeren, eventueel naast de actuele versie; anders heeft de applicatie één versie, de actuele, met de aanbodstatus beschikbaar ([#4](../../bronduidingen/issues/4.md) r10).
+- Kan de afnemer de applicatie zelf hosten, dan kan de aanbod-beheerder meerdere versies met elk een ondersteuningsstatus opvoeren, eventueel naast de actuele versie; anders heeft de applicatie één versie, de actuele, met de ondersteuningsstatus ondersteund ([#4](../../bronduidingen/issues/4.md) r10).
 - De afnemer kan een applicatie zelf hosten als zij wordt geleverd als On-premises/self managed, IaaS of PaaS ([7](#7-on-premise-of-cloud)).
-- Een aanbod-beheerder trekt een applicatie van zijn organisatie terug door alle versies de aanbodstatus teruggetrokken te geven, met een datum die in de toekomst mag liggen; een applicatie is teruggetrokken als al haar versies dat zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod), Aanbodstatus).
-- Verwijst een gebruik, een koppeling of een dienst naar de applicatie, dan kan hij haar niet verwijderen, alleen terugtrekken. Argumenten: gebruik, koppelingen en diensten van anderen verwijzen naar de applicatie, niet naar een versie, en zijn gegevens van afnemers en andere aanbieders (gebruiksstatus, BIV-classificatie, risico's, overeenkomst), die een aanbieder niet wijzigt; het applicatieoverzicht van een afnemer moet blijven kloppen; en de catalogus bewaart de geschiedenis, zoals teruggetrokken versies en uitgefaseerd gebruik ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
-- Verwijst niets naar de applicatie, bijvoorbeeld omdat zij per vergissing is geregistreerd, dan kan hij haar verwijderen. Vóór het terugtrekken of verwijderen toont de catalogus welke gebruiken, koppelingen en diensten naar de applicatie verwijzen.
-- Koppelingen met de applicatie blijven staan: een koppeling heeft geen eigenaar en geen aanbodstatus ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Met de applicatie trekt de catalogus de ondersteuningsniveaus in die zijn organisatie over die koppelingen gaf, behalve Niet ondersteund, op de datum van de terugtrekking; hij ziet vooraf welke dat zijn (besluit van de redacteur, 2026-12-13). Ondersteuningsniveaus en diensten van anderen blijven staan, omdat een aanbieder geen gegevens van anderen wijzigt; hun aanbieder krijgt een signaal en beslist zelf.
-- Bij het terugtrekken krijgen, meteen en ook bij een datum in de toekomst, de gebruik-beheerders van de afnemers van de applicatie en van de koppelingen waarvan het ondersteuningsniveau is ingetrokken, één signaal in hun werkvoorraad: "Aanbieder X heeft applicatie Y teruggetrokken per [datum]: hij levert en ondersteunt haar niet meer. Uw gebruik blijft staan; pas zo nodig de gebruiksstatus aan." Het gebruik zelf verandert niet; de afnemer beslist over de gebruiksstatus.
-- In het portfolio van de aanbieder ([19](#19-beheren-in-een-tabel)) en bij het zoeken in het aanbod staat het filter standaard op *niet teruggetrokken*: een applicatie valt weg als al haar versies teruggetrokken zijn en de datum voorbij is. Het overzicht noemt hoeveel teruggetrokken applicaties niet zijn getoond, en toont ze met één handeling. Argument: aanbieders willen hun teruggetrokken applicaties meestal niet meer zien; een aparte status *verwijderd* zou voor de afnemers niets toevoegen aan *teruggetrokken*, en een applicatie die voor iedereen verdwijnt, laat hun gebruik verwijzen naar iets wat niemand ziet.
-- In het applicatieoverzicht van een afnemer blijft het gebruik van een teruggetrokken applicatie zichtbaar, met de status teruggetrokken. Gaat de applicatie op in een andere applicatie van de aanbieder: zie [9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders). Een nieuw gebruik of een nieuwe koppeling met een teruggetrokken applicatie: zie [Gebruik 35](gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht); een voorgesteld gebruik: zie [8](#8-afnemers-van-een-applicatie-registreren).
+- De aanbod-beheerder houdt twee statussen bij, die los van elkaar staan: bij de applicatie of zij *leverbaar* of *niet meer leverbaar* is, en bij elke versie of zij *ondersteund* is of *einde ondersteuning* heeft. Bij niet meer leverbaar en bij einde ondersteuning hoort een datum, die in de toekomst mag liggen ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod), Leverbaarheid en Ondersteuningsstatus; besluit van de product owner, 2026-12-15).
+- *Niet meer leverbaar* betekent dat de aanbieder de applicatie niet meer aan nieuwe afnemers levert. Voor een bestaande afnemer verandert er niets aan het gebruik: zij kan de applicatie blijven gebruiken volgens haar overeenkomst met de aanbieder, en haar gebruik, koppelingen, diensten en overeenkomsten blijven in de catalogus staan (besluit van de product owner, 2026-12-15).
+- *Niet meer leverbaar* betekent niet dat de ondersteuning stopt: een versie blijft ondersteund tot de aanbieder haar einde ondersteuning geeft. De catalogus toont bij een applicatie die niet meer leverbaar is, daarom altijd per versie de ondersteuningsstatus met de datum (besluit van de product owner, 2026-12-15).
+- Is de ondersteuning van alle versies geëindigd terwijl de applicatie nog leverbaar is, dan vraagt de catalogus de aanbod-beheerder bij het opslaan of zij niet meer leverbaar is *(afgeleid: de twee statussen staan los van elkaar, maar deze combinatie is meestal een vergissing)*.
+- Verwijst een gebruik, een koppeling of een dienst naar de applicatie, dan kan hij haar niet verwijderen, alleen niet meer leverbaar maken. Argumenten: gebruik, koppelingen en diensten van anderen verwijzen naar de applicatie, niet naar een versie, en zijn gegevens van afnemers en andere aanbieders (gebruiksstatus, BIV-classificatie, risico's, overeenkomst), die een aanbieder niet wijzigt; het applicatieoverzicht van een afnemer moet blijven kloppen; en de catalogus bewaart de geschiedenis, zoals versies met einde ondersteuning en uitgefaseerd gebruik ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+- Verwijst niets naar de applicatie, bijvoorbeeld omdat zij per vergissing is geregistreerd, dan kan hij haar verwijderen. Vóór het niet meer leverbaar maken of verwijderen toont de catalogus welke gebruiken, koppelingen en diensten naar de applicatie verwijzen.
+- Koppelingen met een applicatie die niet meer leverbaar is, blijven staan, met de ondersteuningsniveaus die de aanbieder erover gaf: hij ondersteunt haar nog ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Heeft de laatste versie einde ondersteuning, dan trekt de catalogus op die datum de ondersteuningsniveaus in die zijn organisatie over de koppelingen gaf, behalve Niet ondersteund; hij ziet vooraf welke dat zijn *(afgeleid: het besluit van de redacteur van 2026-12-13 gold voor een applicatie die niet meer geleverd én niet meer ondersteund werd)*. Ondersteuningsniveaus en diensten van anderen blijven staan, omdat een aanbieder geen gegevens van anderen wijzigt; hun aanbieder krijgt een signaal en beslist zelf.
+- Maakt de aanbieder een applicatie niet meer leverbaar, dan krijgen de gebruik-beheerders van alle afnemers van de applicatie meteen een signaal in hun werkvoorraad, ook bij een datum in de toekomst: "Aanbieder X levert applicatie Y vanaf [datum] niet meer aan nieuwe klanten. U kunt haar blijven gebruiken. De ondersteuning van uw versie: [ondersteund, of einde ondersteuning per datum]." (besluit van de product owner, 2026-12-15)
+- Geeft de aanbieder een versie einde ondersteuning, dan krijgen de gebruik-beheerders van de afnemers die deze versie bij hun gebruik vastlegden, meteen een signaal, ook bij een datum in de toekomst: "Aanbieder X ondersteunt versie Z van applicatie Y niet meer vanaf [datum]. Uw gebruik blijft staan; pas zo nodig de versie of de gebruiksstatus aan." (besluit van de product owner, 2026-12-15) Krijgt de laatste ondersteunde versie einde ondersteuning, dan gaat het signaal naar alle afnemers van de applicatie, en van de koppelingen waarvan het ondersteuningsniveau wordt ingetrokken *(afgeleid: dan raakt het elke afnemer, ook zonder versie)*.
+- Heeft een gebruik geen versie, dan toont de catalogus bij dat gebruik dat de afnemer geen signalen over de ondersteuning van haar versie krijgt (besluit van de product owner, 2026-12-15).
+- Het gebruik zelf verandert bij geen van beide statussen; de afnemer beslist over de gebruiksstatus.
+- Een gebruiker kan het aanbod filteren op leverbaarheid. In het portfolio van de aanbieder ([19](#19-beheren-in-een-tabel)) en bij het zoeken in het aanbod staat het filter standaard op *leverbaar*: een applicatie valt weg als zij niet meer leverbaar is en de datum voorbij is. Het overzicht noemt hoeveel applicaties daardoor niet zijn getoond, en toont ze met één handeling (besluit van de product owner, 2026-12-15).
+- In het applicatieoverzicht van een afnemer blijft het gebruik van een applicatie die niet meer leverbaar is zichtbaar, met die status en de ondersteuningsstatus van de gebruikte versie. Gaat de applicatie op in een andere applicatie van de aanbieder: zie [9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders). Een nieuw gebruik of een nieuwe koppeling met een applicatie die niet meer leverbaar is: zie [Gebruik 35](gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht); een voorgesteld gebruik: zie [8](#8-afnemers-van-een-applicatie-registreren).
 
 **Conflicten**
 
@@ -355,12 +361,13 @@ Geen.
 - Een voorgesteld gebruik verschijnt in een werkvoorraad van de gebruik-beheerder van de afnemer.
 - De organisatie bij wie het gebruik is voorgesteld, bevestigt of wijst af; een samenwerking kan dat ook doen voor haar deelnemers.
 - Na een afwijzing kan de aanbieder hetzelfde gebruik niet opnieuw voorstellen; de afnemer kan het later zelf registreren.
-- Voor een teruggetrokken applicatie ([2](#2-software-registreren-en-classificeren)) kan de aanbieder geen gebruik voorstellen: hij levert haar niet meer en heeft dus geen nieuwe afnemers te melden.
+- Voor een applicatie die niet meer leverbaar is ([2](#2-software-registreren-en-classificeren)), kan de aanbieder vanaf de datum geen gebruik voorstellen: hij heeft geen nieuwe afnemers te melden.
 - Alleen bevestigd gebruik telt mee als afnemer van de applicatie *(afgeleid: PvE 8 wil zichtbaar maken hoeveel gemeenten de applicatie "daadwerkelijk" gebruiken)*.
 - "Een aanbieder kan zien welke gemeenten en/of samenwerking zijn/haar applicaties heeft opgevoerd in haar applicatieoverzicht" ([document §6.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)).
 - "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
 - Dit geldt voor elke applicatie en elke dienst van de aanbieder; van het verdere landschap ziet de aanbieder niets. Een koppeling heeft geen eigenaar: een aanbieder ziet de koppelingen met zijn applicaties, met de ondersteuningsniveaus, maar niet welke afnemers ze gebruiken ([Gebruik 40](gebruik.md#40-koppelingen-registreren); besluit van de redacteur, 2026-12-12).
 - Een betrokken aanbieder van een koppeling (links, rechts of intermediair, R15) kan een afnemer het gebruik ervan voorstellen, zoals bij een applicatie; voor die afnemer ziet hij het voorgestelde gebruik en of het is bevestigd. Gebruikt de afnemer de koppeling al, of staat er al een voorstel voor haar open, ook van een andere betrokken aanbieder, dan kan hij het niet voorstellen: een afnemer heeft één gebruik per koppeling (besluit van de redacteur, 2026-12-12).
+- Bij een voorgesteld gebruik van een koppeling ziet de afnemer vóór het bevestigen een waarschuwing: de aanbieder ziet na de bevestiging dat zij ook de applicatie aan de andere kant, en de intermediair als die er is, gebruikt. Zij beslist dus zelf of de aanbieder dat te weten komt ([PvE 84](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de product owner, 2026-12-15).
 - Het overzicht van de voorgestelde gebruiken die openstaan of zijn geaccepteerd: zie [6](#6-registraties-van-derden-in-beheer-nemen).
 
 **Conflicten**
@@ -369,7 +376,7 @@ Geen.
 
 **Open vragen**
 
-- **Zichtbaarheid na een voorgesteld gebruik van een koppeling.** Bevestigt een afnemer het gebruik van een koppeling dat een aanbieder voorstelde, dan weet die aanbieder dat zij ook de applicatie aan de andere kant of de intermediair gebruikt (PvE 84). *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ### 9 Overzicht van door derden geregistreerde applicaties en aanbieders
 
@@ -426,7 +433,10 @@ Geen.
 - De gebruik-beheerder kiest de aanbieder door te typen en te kiezen uit de bestaande organisaties, of maakt een nieuwe aan; hij vult de naam en de versie van de applicatie in als vrije tekst, en kiest de referentiecomponenten en de gekoppelde standaarden ([#12](../../bronduidingen/issues/12.md) r8).
 - De gebruik-beheerder vult geen contactpersoon in; dat is aan de aanbieder ([#12](../../bronduidingen/issues/12.md) r8).
 - Bestaat de aanbieder, dan krijgt zij een signaal en kan zij de registratie direct in beheer nemen ([#12](../../bronduidingen/issues/12.md) r8; [6](#6-registraties-van-derden-in-beheer-nemen)).
-- Bestaat de aanbieder niet, dan komt de applicatie beschikbaar in een overzicht en is het aan gemeenten en/of VNG om de aanbieder te benaderen om toe te treden; ook als zij niet toetreedt, kunnen andere afnemers de applicatie gebruiken ([#12](../../bronduidingen/issues/12.md) r8).
+- Bestaat de aanbieder niet, dan komt de applicatie beschikbaar in een overzicht; ook als de aanbieder niet toetreedt, kunnen andere afnemers de applicatie gebruiken ([#12](../../bronduidingen/issues/12.md) r8).
+- De gemeente of samenwerking die een ontbrekende aanbieder registreert, legt het eerste contact: zij nodigt de aanbieder uit met een standaardformulier in de catalogus, dat een standaardtekst verstuurt met een link naar het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) (besluit van de product owner, 2026-12-15).
+- Heeft de aanbieder zich vier weken na de registratie nog niet aangemeld, ook als geen uitnodiging is verstuurd, dan krijgt de functioneel beheerder een signaal in zijn werkvoorraad en neemt VNG het contact over. De functioneel beheerder kan de termijn aanpassen (besluit van de product owner, 2026-12-15).
+- Reageert de aanbieder ook dan niet, dan blijft de registratie bruikbaar, met de vermelding *Gegevens bijgehouden door derde* (besluit van de product owner, 2026-12-15).
 - Wie zo'n applicatie ziet, en wie ziet welke organisatie de registrator is: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook als de aanbieder actief is.
 - Zolang de aanbieder de registratie niet in beheer heeft genomen, wijzigen alleen de registrator en de functioneel beheerder haar.
 
@@ -436,7 +446,7 @@ Geen.
 
 **Open vragen**
 
-- **Contact met de aanbieder.** Wie benadert een aanbieder die niet in de catalogus staat (r8: "gemeenten en/of VNG"), en wat gebeurt er als zij niet reageert? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ## Aanbod en gebruik wensen
 
@@ -628,8 +638,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 16 | "Als aanbod-beheerder wil ik voor een pakket, van mezelf of een andere aanbieder, kunnen vastleggen welke diensten ik bied voor dit pakket, zodat aan gebruikers per pakket een overzicht kan worden getoond van beschikbare diensten en dienstverleners" Rol: Aanbod-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder legt voor een applicatie of een koppeling, van zijn eigen organisatie of van een andere, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, een prijsmodel, contactpersonen en de diensten waarvan zij gebruikmaakt. Een hostingdienst legt hij vast bij [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). Bij elke applicatie en elke koppeling ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
-| Informatiemodel | Dienst met Diensttype, Omschrijving, Prijsmodel en Registratiebeheerder, *heeft contactpersoon* Gebruikersaccount, *is aangeboden voor* Softwareproduct of Koppeling, *maakt gebruik van* Dienst; Aanbieder *is eigenaar van* Dienst ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
+| Omschrijving | Een aanbod-beheerder legt voor een applicatie of een koppeling, van zijn eigen organisatie of van een andere, vast welke diensten hij ervoor biedt, met per dienst het diensttype, een omschrijving, contactpersonen en de diensten waarvan zij gebruikmaakt. Een hostingdienst legt hij vast bij [14](#14-cloudprovider-hostinglocatie-en-jurisdictie). Bij elke applicatie en elke koppeling ziet de gebruiker de beschikbare diensten en dienstverleners. De functioneel beheerder beheert de lijst van diensttypen. |
+| Informatiemodel | Dienst met Diensttype, Omschrijving en Registratiebeheerder, *heeft contactpersoon* Gebruikersaccount, *is aangeboden voor* Softwareproduct of Koppeling, *maakt gebruik van* Dienst; Aanbieder *is eigenaar van* Dienst ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
 | Type | Functioneel — registratie en raadplegen |
 | Prioriteit | Wens |
 | Herkomst | aanvullend |
@@ -641,14 +651,16 @@ Geen.
 - Een aanbod-beheerder kan voor een applicatie, van zijn eigen organisatie of van een andere aanbieder, vastleggen welke diensten hij ervoor biedt ([PvE 16](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - Zo legt hij ook diensten vast voor een koppeling, of zijn organisatie er betrokken aanbieder van is of niet. Een dienst voor een koppeling is dienstverlening en staat los van het ondersteuningsniveau ([Gebruik 40](gebruik.md#40-koppelingen-registreren)).
 - Bij een applicatie toont de catalogus een overzicht van de beschikbare diensten en dienstverleners ([PvE 16](../../bronduidingen/documenten/pve-bijlage-1-2.md)); bij een koppeling ook.
-- Wat een dienst is en heeft (aangeboden voor een applicatie of koppeling, de aanbieder als eigenaar, dienstnaam, omschrijving, prijsmodel): zie [Dienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#dienst) in het GIV-Gemeenten; de catalogus dwingt het af bij het registreren en wijzigen.
-- De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../../bronduidingen/issues/36.md) r3, r8); hosting is geen diensttype maar een hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)), en advies is een [adviesdienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#adviesdienst).
-- Soort dienst en diensttype zijn op het formulier één keuzelijst *Soort dienst*, met Hostingdienst, Adviesdienst en de diensttypen: twee vragen die voor een gebruiker gelijk zijn. Hostingdienst of Adviesdienst wordt de specialisatie, met geen diensttype; een diensttype wordt het diensttype van een dienst zonder specialisatie. De API geeft beide gegevens apart, zoals het model ze kent (besluit van de redacteur, 2026-12-13).
-- Een adviesdienst, zoals advies bij de keuze van software, kan de aanbod-beheerder vastleggen zonder haar voor een applicatie of koppeling aan te bieden; voor alle andere diensten moet hij er minstens één kiezen ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#adviesdienst), R4; besluit van de redacteur, 2026-12-12). Of adviesdiensten gewenst zijn, ligt bij de product owner ([todo](../../todo.md)).
+- Wat een dienst is en heeft (aangeboden voor een applicatie of koppeling, de aanbieder als eigenaar, dienstnaam, omschrijving): zie [Dienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#dienst) in het GIV-Gemeenten; de catalogus dwingt het af bij het registreren en wijzigen.
+- De catalogus legt geen prijs of prijsvorm van een dienst vast; die bespreken afnemer en aanbieder onderling (besluit van de product owner, 2026-12-15).
+- De aanbod-beheerder kiest het soort dienst uit een keuzelijst met de diensttypen uit het informatiemodel ([#36](../../bronduidingen/issues/36.md) r3, r8); hosting is geen diensttype maar een hostingdienst ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)).
+- Soort dienst en diensttype zijn op het formulier één keuzelijst *Soort dienst*, met Hostingdienst en de diensttypen: twee vragen die voor een gebruiker gelijk zijn. Hostingdienst wordt de specialisatie, met geen diensttype; een diensttype wordt het diensttype van een dienst zonder specialisatie. De API geeft beide gegevens apart, zoals het model ze kent (besluit van de redacteur, 2026-12-13).
+- Een dienst hoort altijd bij minstens één applicatie of koppeling, ook een dienst met het diensttype advies; een organisatie die alleen los advies geeft, zoals hulp bij de keuze van software, kan dat niet als dienst aanbieden ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod), R4; besluit van de product owner, 2026-12-15). Een hostingdienst hoort bij de software die erop draait ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)).
 - Een dienst kan contactpersonen hebben: accounts die aan de aanbieder van de dienst gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9); aanwijzen gaat zoals bij een applicatie ([3](#3-contactpersoon-per-applicatie)).
 - De aanbod-beheerder kan vastleggen van welke andere diensten de dienst gebruikmaakt, ook van een andere aanbieder (*maakt gebruik van*); de catalogus toont ze bij de dienst.
 - Een gebruik-beheerder, of een aanbod-beheerder van een andere aanbieder, kan een ontbrekende dienst als concept opvoeren namens de aanbieder die hij kiest, zoals een ontbrekende applicatie ([10](#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)): de dienst krijgt registratiebeheerder derde, de registrator wordt vastgelegd, en de aanbieder kan de registratie in beheer nemen ([6](#6-registraties-van-derden-in-beheer-nemen)). Registratiebeheerder van een dienst is dus de aanbieder, een derde, of VNG als de aanbieder niet meer deelneemt ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-12).
 - De functioneel beheerder beheert de lijst van diensttypen in de catalogus.
+- Een koppeling die alleen in gebruik is, ziet een aanbieder alleen als zij een applicatie van hem raakt ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Een afnemer die de koppeling gebruikt, kan een andere dienstverlener uitnodigen om er een dienst voor vast te leggen. De dienstverlener ziet dan die koppeling, met de applicaties aan beide kanten, en verder niets van het landschap van de afnemer; de afnemer ziet dat vóór het versturen van de uitnodiging ([PvE 84](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de product owner, 2026-12-15).
 
 **Conflicten**
 
@@ -656,7 +668,7 @@ Geen.
 
 **Open vragen**
 
-- **Diensten voor een koppeling die alleen in gebruik is.** Een aanbieder ziet een koppeling die niet aangeboden wordt, alleen als zij een applicatie van hem raakt ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Kan een andere dienstverlener voor zo'n koppeling een dienst vastleggen, en zo ja, hoe vindt hij haar? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ### 17 Afgenomen diensten registreren
 
@@ -677,7 +689,7 @@ Geen.
 - Andere afnemers zien welke diensten hij afneemt ([PvE 17](../../bronduidingen/documenten/pve-bijlage-1-2.md): "kennis over dienstverlening kan delen met andere afnemers").
 - Een afgenomen dienst is een eigen gebruik van die dienst, met een eigen gebruiksstatus en overeenkomst, dat *is afgenomen voor* het gebruik van een applicatie of koppeling van dezelfde afnemer ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
 - De gebruik-beheerder legt dat vast vanuit beide kanten: bij het gebruik van de dienst kiest hij de gebruiken van applicaties en koppelingen uit het eigen applicatieoverzicht waarvoor hij haar afneemt, en bij het gebruik van een applicatie of koppeling kiest hij de afgenomen diensten, of registreert hij een nieuw gebruik van een dienst; beide tonen de relatie (besluit van de redacteur, 2026-12-12).
-- *Is afgenomen voor* is optioneel bij een [adviesdienst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#adviesdienst): die kan een afnemer afnemen zonder applicatie, zoals advies bij de keuze van software (besluit van de redacteur, 2026-12-12). Bij een andere dienst kiest de gebruik-beheerder minstens één gebruik van een applicatie, systeemsoftware of koppeling waarvoor hij haar afneemt ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14).
+- De gebruik-beheerder kiest minstens één gebruik van een applicatie, systeemsoftware of koppeling waarvoor hij de dienst afneemt, ook bij advies ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R14; besluit van de product owner, 2026-12-15).
 - Een hostingdienst is geen afgenomen dienst: zie [15](#15-waar-een-gebruikte-applicatie-draait).
 
 **Conflicten**
@@ -708,7 +720,7 @@ Geen.
 
 **Conflicten**
 
-- **Beoordelingen in de catalogus of extern.** PvE 18 en 46 (Wens) vragen ratings en testimonials, en het GIV (baseline) heeft een Review; het GIV-Gemeenten niet, zoals het Archi-model, dat de aantekening heeft "Een review (of recensie) kan extern gemodelleerd worden, waarmee we aangeven dat dit geen functionaliteit is om zelf in te voozien" ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#conflicten), Conflicten 4). Gevolg: zonder besluit is niet te bouwen wat een beoordeling is. Zijn beoordelingen in scope, en zo ja, wat is een beoordeling? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Beoordelingen in de catalogus of extern.** PvE 18 en 46 (Wens) vragen ratings en testimonials, en het GIV (baseline) heeft een Review; het GIV-Gemeenten niet, zoals het Archi-model, dat de aantekening heeft "Een review (of recensie) kan extern gemodelleerd worden, waarmee we aangeven dat dit geen functionaliteit is om zelf in te voozien" ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#conflicten), Conflicten 4). Besluit: de wens blijft staan en wordt na de eerste oplevering uitgewerkt; tot dan wordt er niets voor gebouwd (besluit van de product owner, 2026-12-15; [todo](../../todo.md)).
 
 **Open vragen**
 
@@ -733,7 +745,7 @@ Geen.
 - Het portfolio is het aanbod van de aanbieder: de applicaties en diensten waarvan zij eigenaar is, en de koppelingen waarover zij een ondersteuningsniveau geeft *(afgeleid: naast "pakketoverzicht" en "koppelingen", het gebruik van een afnemer, is het portfolio de aanbodkant; [#33](../../bronduidingen/issues/33.md), Inzichten)*.
 - De tabel toont de belangrijkste gegevens per object; de gebruiker wijzigt een gegeven in de cel, en past dezelfde wijziging in één keer toe op meer regels.
 - In de tabel gelden dezelfde rechten en controles als in het formulier.
-- Teruggetrokken applicaties staan standaard niet in het portfolio: zie [2](#2-software-registreren-en-classificeren).
+- Applicaties die niet meer leverbaar zijn, staan standaard niet in het portfolio: zie [2](#2-software-registreren-en-classificeren).
 
 **Conflicten**
 
@@ -773,6 +785,10 @@ Geen.
 - Een aanbieder ziet verder: wie de afnemers van een applicatie of dienst zijn; welke van haar applicaties onlangs zijn bekeken; de datum van de laatste bewerking van een applicatie of dienst (de mutatiedatum); hoe volledig een applicatie is ingevuld, als percentage van de velden, met een balk; hoe vaak een applicatie in een vergelijking is geplaatst, en met welke; het aantal standaarden zonder compliancy-rapport; de laatste datum van inloggen van gebruikers; en hoeveel andere leveranciers een applicatie opvoerden in de laatste drie maanden of in een tijdlijn ([#32](../../bronduidingen/issues/32.md) r3, "Voor leveranciers").
 - Welke afnemers het eigen aanbod gebruiken: zie [8](#8-afnemers-van-een-applicatie-registreren); open en geaccepteerde signalen en suggesties: zie [6](#6-registraties-van-derden-in-beheer-nemen).
 
+*Activiteit*
+
+- Er zijn statistieken over hoe actief aanbieders en afnemers zijn, met de gegevens hierboven, zoals het aantal bewerkingen en de laatste datum van inloggen. Wie wat ziet, volgt de criteria hierboven. Sterren voor gemeenten (PvE 20, 42) komen er niet (besluit van de product owner, 2026-12-15).
+
 *Landelijk*
 
 - Marktverdeling: per referentiecomponent het aandeel van elke aanbieder in het aantal gebruiken, als aantal, zonder namen van afnemers.
@@ -784,7 +800,7 @@ Geen.
 
 **Open vragen**
 
-- **Sterren.** Wat is "voortgang gemeenten (sterren)", en hoe verdient een gemeente een ster? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ## Aanbod wensen
 
@@ -812,7 +828,7 @@ Geen.
 - Een bezoeker ziet het aantal afnemers, niet wie het zijn *(afgeleid: PvE 20, "aanbod-raadplegers niet" gemeente-specifiek; de inzage volgt de soort organisatie, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie))*.
 - De bezoeker kiest de applicaties vanuit de zoekresultaten ([1](#1-zoeken-en-filteren-op-standaarden)); een vergelijking heeft minstens twee en hoogstens vier applicaties.
 - Een bezoeker kan ook diensten met elkaar vergelijken, in een eigen vergelijking, los van de vergelijking van applicaties.
-- Diensten worden vergeleken op soort dienst (hostingdienst, adviesdienst of het diensttype), naam, omschrijving, aanbieder, de applicaties en koppelingen waarvoor de dienst is (bij een adviesdienst kunnen dat er nul zijn, R4), prijsmodel ([16](#16-diensten-bij-een-applicatie)), en op de statistieken aantal afnemers en aantal aanbieders: hoeveel aanbieders een dienst van dezelfde soort voor dezelfde applicaties of koppelingen aanbieden (besluit van de redacteur, 2026-12-13).
+- Diensten worden vergeleken op soort dienst (hostingdienst of het diensttype), naam, omschrijving, aanbieder, de applicaties en koppelingen waarvoor de dienst is ([16](#16-diensten-bij-een-applicatie)), en op de statistieken aantal afnemers en aantal aanbieders: hoeveel aanbieders een dienst van dezelfde soort voor dezelfde applicaties of koppelingen aanbieden (besluit van de redacteur, 2026-12-13).
 - Wie het aanbod raadpleegt: zie [1](#1-zoeken-en-filteren-op-standaarden).
 
 **Conflicten**

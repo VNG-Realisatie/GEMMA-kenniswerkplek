@@ -19,7 +19,7 @@ pve:
 - '44'
 - '45'
 - '46'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # Gebruik
@@ -240,7 +240,7 @@ Geen.
 - Een afgenomen dienst bij een applicatie of koppeling: zie [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren); een koppeling zelf: zie [40](#40-koppelingen-registreren).
 - Bij elke applicatie in een zoekresultaat, een overzicht of op de applicatiepagina kan een ingelogde gebruik-beheerder met één handeling een gebruik aanmaken, zoals een besluitnemer wenste: "een applicatie/dienst direct te kunnen toevoegen aan je applicatielandschap. Bij voorkeur via een herkenbaar icoon zoals een +-teken" ([#58](../../bronduidingen/issues/58.md) r3); applicatie en aanbieder zijn dan ingevuld, en de gebruik-beheerder vult de gebruiksinformatie aan.
 - Een afnemer heeft één gebruik per applicatie; staat de applicatie al in het applicatieoverzicht, dan waarschuwt de catalogus.
-- Een gebruik-beheerder kan een teruggetrokken applicatie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)) toevoegen, na een waarschuwing in beeld: "Aanbieder X heeft deze applicatie teruggetrokken per [datum]: hij levert en ondersteunt haar niet meer. U kunt het gebruik toch registreren, bijvoorbeeld omdat uw organisatie het nog gebruikt." Bij een import staat dezelfde melding in het importverslag. Het is een waarschuwing, geen signaal: hij registreert zelf, en de aanbieder ziet de afnemers van zijn aanbod al ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)). De catalogus legt geen gebruiksstatus op. Argumenten: een afnemer kan een teruggetrokken applicatie nog gebruiken, bijvoorbeeld on-premises of tot het einde van een contract; een gebruik beschrijft wat bij de afnemer draait, niet wat de aanbieder nog levert; en zonder dit gebruik is het applicatieoverzicht onvolledig, juist voor wat voor informatiebeveiliging en statistieken het meest telt.
+- Een gebruik-beheerder kan een applicatie die niet meer leverbaar is ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), toevoegen, na een waarschuwing in beeld: "Aanbieder X levert deze applicatie vanaf [datum] niet meer aan nieuwe klanten. U kunt het gebruik toch registreren, bijvoorbeeld omdat uw organisatie haar al gebruikt." Kiest hij een versie met einde ondersteuning, dan meldt de waarschuwing ook dat. Bij een import staat dezelfde melding in het importverslag. Het is een waarschuwing, geen signaal: hij registreert zelf, en de aanbieder ziet de afnemers van zijn aanbod al ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)). De catalogus legt geen gebruiksstatus op. Argumenten: een bestaande afnemer kan de applicatie blijven gebruiken; een gebruik beschrijft wat bij de afnemer draait, niet wat de aanbieder nog levert; en zonder dit gebruik is het applicatieoverzicht onvolledig, juist voor wat voor informatiebeveiliging en statistieken het meest telt.
 
 **Conflicten**
 
@@ -448,7 +448,8 @@ Geen.
 
 - Bij een conflict over de gegevens van een koppeling, tussen betrokken aanbieders of tussen een aanbieder en de afnemers die haar gebruiken, of als geen betrokken aanbieder met een niveau anders dan Niet ondersteund meer deelneemt, wordt VNG registratiebeheerder en handelt de functioneel beheerder de koppeling af ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders); R3).
 - Een koppeling bestaat zolang minstens één gebruik haar betreft of minstens één betrokken aanbieder een niveau anders dan Niet ondersteund geeft; haar koppelingstatus is *in gebruik*, *aangeboden* of beide (R16). Vervalt de laatste reden, dan verwijdert de catalogus de koppeling; een dienst die alleen voor haar werd aangeboden, heeft dan geen koppeling meer, en haar aanbod-beheerder krijgt een signaal *(afgeleid: een dienst is aangeboden voor minstens één softwareproduct of koppeling, R4)*.
-- Een koppeling met een teruggetrokken applicatie kan hij registreren na dezelfde waarschuwing als bij een gebruik ([35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht)). Trekt een aanbieder een applicatie terug, dan blijven de koppelingen ermee staan: zie [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren).
+- Een koppeling met een applicatie die niet meer leverbaar is, kan hij registreren na dezelfde waarschuwing als bij een gebruik ([35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht)). Bestaande koppelingen met zo'n applicatie blijven staan: zie [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren).
+- Een afnemer kan een dienstverlener uitnodigen om een dienst vast te leggen voor een koppeling die zij gebruikt: zie [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie).
 
 **Conflicten**
 
@@ -511,8 +512,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 42 | "Als gebruik-raadpleger wil ik statistieken kunnen zien over mijn pakketoverzicht en hoe dit zich verhoudt tot andere gemeenten, zodat ik mijn informatievoorziening kan verbeteren. Suggesties voor statistieken zijn: aantal pakketten met einde ondersteuning, pakketoverzichten die op het mijne lijken, voortgang van de cloudtransitie, aantal sterren, etc." Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruiker van een gemeente of samenwerking ziet statistieken over het applicatieoverzicht van zijn organisatie en hoe het zich verhoudt tot andere gemeenten: onder meer het aantal gebruikte versies met einde ondersteuning en met de status teruggetrokken, koppelingen met maatwerk tegenover standaarden, het aantal applicaties, diensten en koppelingen, en hosting in de VS tegenover Europa. Statistieken over de hele catalogus en voor aanbieders staan bij [Aanbod 20](aanbod.md#20-statistieken). |
-| Informatiemodel | Gebruik *betreft versie* Softwareversie, met haar Aanbodstatus; Gebruik (van een koppeling) *implementeert* Standaardversie, met Maatwerk; Gebruik met Hostingoptie, *draait op* Hostingdienst met Hostinglocatie (Hosting van gebruik) ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
+| Omschrijving | Een gebruiker van een gemeente of samenwerking ziet statistieken over het applicatieoverzicht van zijn organisatie en hoe het zich verhoudt tot andere gemeenten: onder meer het aantal gebruikte versies met einde ondersteuning, het aantal gebruikte applicaties dat niet meer leverbaar is, koppelingen met maatwerk tegenover standaarden, het aantal applicaties, diensten en koppelingen, en hosting in de VS tegenover Europa. Statistieken over de hele catalogus en voor aanbieders staan bij [Aanbod 20](aanbod.md#20-statistieken). |
+| Informatiemodel | Gebruik *betreft versie* Softwareversie, met haar Ondersteuningsstatus, en Softwareproduct, met zijn Leverbaarheid; Gebruik (van een koppeling) *implementeert* Standaardversie, met Maatwerk; Gebruik met Hostingoptie, *draait op* Hostingdienst met Hostinglocatie (Hosting van gebruik) ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -530,7 +531,7 @@ Geen.
 - Andere statistieken voor gemeenten en samenwerkingen, en die voor aanbieders: zie [Aanbod 20](aanbod.md#20-statistieken).
 - Per statistiek toont de catalogus de eigen waarde naast het landelijk gemiddelde en naast het gemiddelde van de vergelijkbare gemeenten ([33](#33-gluren-bij-de-buren)); de applicatieoverzichten die op het eigen lijken, zijn die van de vergelijkbare gemeenten.
 - Een gebruik zonder versie telt niet mee bij einde ondersteuning; de statistiek toont daarnaast het aantal gebruiken zonder versie.
-- Naast einde ondersteuning toont de statistiek apart het aantal gebruiken met een teruggetrokken versie, en van een teruggetrokken applicatie ook zonder versie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)). Argument: de aanbieder levert en ondersteunt die applicatie niet meer, en dat is voor een gemeente minstens zo'n groot risico als einde ondersteuning.
+- Naast einde ondersteuning toont de statistiek apart het aantal gebruiken van een applicatie die niet meer leverbaar is, ook zonder versie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)). Argument: de ondersteuning kan nog lopen, maar de gemeente moet op termijn een vervanger kiezen.
 
 **Conflicten**
 
@@ -538,7 +539,7 @@ Geen.
 
 **Open vragen**
 
-- **Sterren.** Wat is het "aantal sterren", en hoe verdient een gemeente een ster? *Vraag aan de product owner* ([todo](../../todo.md), Vragen aan de product owner).
+Geen.
 
 ## Gebruik wensen
 
@@ -645,7 +646,7 @@ Geen.
 
 **Conflicten**
 
-- **Beoordelingen in de catalogus of extern.** Zie [Aanbod 18](aanbod.md#18-dienstverleners-beoordelen): het GIV-Gemeenten kent geen beoordeling, en het Archi-model noemt haar iets om extern te organiseren, het GIV (baseline) heeft een Review. Of beoordelingen in scope zijn, en wat een beoordeling is, is een *vraag aan de product owner* ([todo](../../todo.md), Vragen aan de product owner).
+- **Beoordelingen in de catalogus of extern.** Zie [Aanbod 18](aanbod.md#18-dienstverleners-beoordelen): het GIV-Gemeenten kent geen beoordeling, en het Archi-model noemt haar iets om extern te organiseren, het GIV (baseline) heeft een Review. Besluit: de wens blijft staan en wordt na de eerste oplevering uitgewerkt (besluit van de product owner, 2026-12-15; [todo](../../todo.md)).
 
 **Open vragen**
 

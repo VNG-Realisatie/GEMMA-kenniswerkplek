@@ -1,7 +1,7 @@
 ---
 id: ux-teksten
 type: specificaties
-bijgewerkt: 2026-12-14
+bijgewerkt: 2026-12-15
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -27,6 +27,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Licentie: Licentievorm | keuze uit Licentievorm | *Uitleg per waarde:* [Licentievorm](#licentievorm) |
 | Licentie (niet verplicht) *(model: Licentie: Licentienaam)* | keuze uit Licentie | Bijvoorbeeld MIT of GPL. *Uitleg per waarde:* [Licentie](#licentie) |
 | Licentievoorwaarden (niet verplicht) *(model: Licentie: Licentietekst)* | URL | Link naar de tekst van de licentievoorwaarden. |
+| Leverbaarheid | keuze uit Leverbaarheid | Kun je deze software nog aan nieuwe klanten leveren? *Uitleg per waarde:* [Leverbaarheid](#leverbaarheid) |
+| Datum niet meer leverbaar (niet verplicht) | datum | Mag in de toekomst liggen. |
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Versies *(model: Heeft versie)* | keuze uit Softwareversie (meer dan één) | |
 | Onderdelen (niet verplicht) *(model: Omvat)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* Een suite bestaat uit meer applicaties of systeemsoftware. |
@@ -64,11 +66,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|
 | Versienaam | tekst | Bijvoorbeeld 2024.1, of Cloud als er één doorlopende versie is. |
 | Omschrijving (niet verplicht) | tekst | Beschrijf wat er in deze versie is veranderd. |
-| Status van de versie *(model: Aanbodstatus)* | keuze uit Aanbodstatus | *Uitleg per waarde:* [Aanbodstatus](#aanbodstatus) |
-| Datum in ontwikkeling (niet verplicht) *(model: Datum per aanbodstatus: In ontwikkeling)* | datum | Mag in de toekomst liggen. |
-| Datum beschikbaar (niet verplicht) *(model: Datum per aanbodstatus: Beschikbaar)* | datum | Mag in de toekomst liggen. |
-| Datum einde ondersteuning (niet verplicht) *(model: Datum per aanbodstatus: Einde ondersteuning)* | datum | Mag in de toekomst liggen. |
-| Datum teruggetrokken (niet verplicht) *(model: Datum per aanbodstatus: Teruggetrokken)* | datum | Mag in de toekomst liggen. |
+| Ondersteuning van de versie *(model: Ondersteuningsstatus)* | keuze uit Ondersteuningsstatus | *Uitleg per waarde:* [Ondersteuningsstatus](#ondersteuningsstatus) |
+| Datum ondersteund (niet verplicht) *(model: Datum per ondersteuningsstatus: Ondersteund)* | datum | Mag in de toekomst liggen. |
+| Datum einde ondersteuning (niet verplicht) *(model: Datum per ondersteuningsstatus: Einde ondersteuning)* | datum | Mag in de toekomst liggen. |
 | Versie van *(model: Is versie van)* | keuze uit Applicatie of systeemsoftware | |
 | Gebruik door afnemers (niet verplicht) *(model: Heeft gebruik)* | keuze uit Gebruik (meer dan één) | |
 
@@ -76,11 +76,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Soort dienst (niet verplicht) | keuze uit Hostingdienst, Adviesdienst | *Uitleg:* <br>*Hostingdienst:* Infrastructuur of platform waarop software draait, zoals Azure.<br>*Adviesdienst:* Advies, bijvoorbeeld bij de keuze van software of een aanbesteding. |
+| Soort dienst (niet verplicht) | keuze uit Hostingdienst | *Uitleg:* <br>*Hostingdienst:* Infrastructuur of platform waarop software draait, zoals Azure. |
 | Dienstnaam | tekst | De naam waaronder je de dienst aanbiedt. |
 | Diensttype (niet verplicht) | keuze uit Diensttype | Kies het type dat het best beschrijft welke dienst je aanbiedt. *Uitleg per waarde:* [Diensttype](#diensttype) |
 | Omschrijving | tekst | Beschrijf kort wat de dienst inhoudt. |
-| Prijsmodel | keuze uit Prijsmodel | |
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Aangeboden voor (niet verplicht) *(model: Is aangeboden voor)* | keuze uit Applicatie of systeemsoftware (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
 | Aangeboden voor (niet verplicht) *(model: Is aangeboden voor)* | keuze uit Koppeling (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
@@ -415,15 +414,6 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 ## Waarden
 
-### Aanbodstatus
-
-| Waarde | Aanvullende uitleg |
-|---|---|
-| In ontwikkeling | De aanbieder levert deze versie nog niet. |
-| Beschikbaar | De aanbieder levert deze versie. |
-| Einde ondersteuning | De aanbieder onderhoudt deze versie niet meer. |
-| Teruggetrokken | De aanbieder levert deze versie niet meer. |
-
 ### Accountstatus
 
 | Waarde | Aanvullende uitleg |
@@ -486,6 +476,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Licentiereseller | Verkoop van licenties van een andere aanbieder. |
 | Informatiebeveiliging | Diensten om de software en gegevens te beveiligen. |
 | Helpdesk en support | Hulp bij vragen en storingen. |
+| Advies | Advies over de software, bijvoorbeeld over de inrichting of een aanbesteding. |
 
 ### Documenttype
 
@@ -545,6 +536,13 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | In gebruik | Minstens één afnemer gebruikt de koppeling. |
 | Aangeboden | Een aanbieder biedt de koppeling aan. |
 
+### Leverbaarheid
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Leverbaar | Je kunt deze software nieuw afnemen. |
+| Niet meer leverbaar | Nieuwe klanten kunnen deze software niet meer afnemen. Gebruik je haar al, dan kun je haar blijven gebruiken; of je nog ondersteuning krijgt, zie je bij je versie. |
+
 ### Licentie
 
 | Waarde | Aanvullende uitleg |
@@ -569,6 +567,13 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Niet ondersteund | De aanbieder kent de koppeling, maar werkt er niet aan mee. |
 | Werkt nu | De aanbieder bevestigde op de getoonde datum dat de koppeling werkt; over latere releases zegt hij niets. |
 | Onderdeel van het product | De aanbieder onderhoudt de koppeling als deel van zijn product. Hij test haar bij elke release, neemt meldingen erover aan en kondigt wijzigingen die haar raken vooraf aan. |
+
+### Ondersteuningsstatus
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Ondersteund | De aanbieder onderhoudt deze versie. |
+| Einde ondersteuning | De aanbieder onderhoudt deze versie niet meer. |
 
 ### Overeenkomsttype
 

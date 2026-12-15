@@ -1,7 +1,7 @@
 ---
 id: afbeelding-op-het-giv
 type: specificaties
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -24,7 +24,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Aanbieder: Ondersteunende pagina: Link-URL | *ontbreekt in het GIV* |
 | Aanbieder: Ondersteunende pagina: Linknaam | *ontbreekt in het GIV* |
 | Aanbieder: Registratiebeheerder | *ontbreekt in het GIV* |
-| Aanbodstatus | *ontbreekt in het GIV* |
 | Aansluiting | *ontbreekt in het GIV* |
 | Aansluiting ondersteunt Standaardversie | *ontbreekt in het GIV* |
 | Aansluiting: Beschrijving maatwerk | *ontbreekt in het GIV* |
@@ -32,7 +31,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Aansluiting: Maatwerk | *ontbreekt in het GIV* |
 | Aansluiting: Protocol | `typeKoppeling` |
 | Accountstatus | *ontbreekt in het GIV* |
-| Adviesdienst | `Voorzieningaanbod` |
 | Afnemer | `Gebruikersorganisatie` |
 | Afnemer behoort tot Sector | `Organisatie behoort tot Sector` |
 | Afnemer registreert Gebruik | `Gebruikersorganisatie registreert Voorzieninggebruik` |
@@ -66,7 +64,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Dienst: Dienstnaam | `naam` |
 | Dienst: Diensttype | `leveranciersorganisatierol` |
 | Dienst: Omschrijving | `omschrijving` |
-| Dienst: Prijsmodel | *ontbreekt in het GIV* |
 | Dienst: Registratiebeheerder | *ontbreekt in het GIV* |
 | Diensttype | `Leveranciersroltypelijst` — *bewuste afwijking:* soorten dienst in plaats van de rollen producent, leverancier en beheerder: de rol van de aanbieder volgt uit het diensttype (besluit van de redacteur, 2026-12-03) |
 | Document | *ontbreekt in het GIV* |
@@ -154,9 +151,11 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Koppelingstatus | *ontbreekt in het GIV* |
 | Leverancier | `Organisatietype` |
 | Leverancier is lid van Community | `is onderdeel van` |
+| Leverbaarheid | *ontbreekt in het GIV* |
 | Licentie | *ontbreekt in het GIV* |
 | Licentievorm | *ontbreekt in het GIV* |
 | Ondersteuningsniveau | *ontbreekt in het GIV* |
+| Ondersteuningsstatus | *ontbreekt in het GIV* |
 | Organisatie | `Organisatie` — *bewuste afwijking:* geen `kvk-nummer` als unieke aanduiding: een community is geen rechtspersoon, en de keuze tussen holding en werkmaatschappij verdwijnt (besluit van de redacteur, 2026-12-01) |
 | Organisatie heeft contactpersoon Gebruikersaccount | `Gebruikersrol, isAanspreekpunt` |
 | Organisatie: Contactgegevens: Algemeen e-mailadres | *ontbreekt in het GIV* |
@@ -178,7 +177,6 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Overeenkomst: Prijs: Jaarlijkse kosten | *ontbreekt in het GIV* |
 | Overeenkomst: Verlengingsopties | *ontbreekt in het GIV* |
 | Overeenkomsttype | *ontbreekt in het GIV* |
-| Prijsmodel | *ontbreekt in het GIV* |
 | Protocol | *ontbreekt in het GIV* |
 | Referentiearchitectuur | `Referentiearchitectuur` |
 | Referentiearchitectuur behoort tot Sector | `Referentiearchitectuur behoort tot Sector` |
@@ -221,6 +219,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Softwareproduct is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Softwareproduct omvat Softwareproduct | `Voorzieningversie omvat Voorzieningversie` |
 | Softwareproduct: Cloud dienstverleningsmodel | *ontbreekt in het GIV* |
+| Softwareproduct: Datum niet meer leverbaar | *ontbreekt in het GIV* |
+| Softwareproduct: Leverbaarheid | *ontbreekt in het GIV* |
 | Softwareproduct: Licentie: Licentienaam | *ontbreekt in het GIV* |
 | Softwareproduct: Licentie: Licentietekst | *ontbreekt in het GIV* |
 | Softwareproduct: Licentie: Licentievorm | *ontbreekt in het GIV* |
@@ -230,12 +230,10 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Softwareproduct: Registratiebeheerder | *ontbreekt in het GIV* |
 | Softwareproduct: URL productpagina | `externeURLProductpagina` |
 | Softwareversie | `Voorzieningversie` — *bewuste afwijking:* daar staat de voorzieningversie centraal en is een gebruik van precies één versie; hier staat het softwareproduct centraal, heeft een softwareproduct in het aanbod minstens één versie, en heeft een gebruik nul of meer versies (besluit van de redacteur, 2026-12-03) |
-| Softwareversie: Aanbodstatus | *ontbreekt in het GIV* |
-| Softwareversie: Datum per aanbodstatus: Beschikbaar | `productieDatum` |
-| Softwareversie: Datum per aanbodstatus: Einde ondersteuning | `einddatumOndersteuning` |
-| Softwareversie: Datum per aanbodstatus: In ontwikkeling | *ontbreekt in het GIV* |
-| Softwareversie: Datum per aanbodstatus: Teruggetrokken | *ontbreekt in het GIV* |
+| Softwareversie: Datum per ondersteuningsstatus: Einde ondersteuning | `einddatumOndersteuning` |
+| Softwareversie: Datum per ondersteuningsstatus: Ondersteund | `productieDatum` |
 | Softwareversie: Omschrijving | `versieomschrijving` — *bewuste afwijking:* samengevoegd met `releaseNotes` (besluit van de redacteur, 2026-12-03) |
+| Softwareversie: Ondersteuningsstatus | *ontbreekt in het GIV* |
 | Softwareversie: Versienaam | `versienaam` — *bewuste afwijking:* `versienummer` niet overgenomen: één aanduiding per versie volstaat (besluit van de redacteur, 2026-12-03) |
 | Standaard | `Standaard` — *bewuste afwijking:* zonder standaardtype, grondslag, modelverwijzing en de statusgegevens van Forum Standaardisatie: geen eis gebruikt ze (besluit van de redacteur, 2026-12-03) |
 | Standaard heeft versie Standaardversie | `Standaard wordt uitgegeven als Standaardversie` |

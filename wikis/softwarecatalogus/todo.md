@@ -6,17 +6,6 @@ Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerk
 
 De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van Eisen. Een antwoord gaat in de specificatie.
 
-### Aanbod
-
-- [ ] **Contact met een ontbrekende aanbieder.** Wie benadert een aanbieder die niet in de catalogus staat (gemeenten, VNG of beide), en wat als zij niet reageert? PvE 10.
-- [ ] **Diensten bij een koppeling die alleen in gebruik is.** Kan een andere dienstverlener voor zo'n koppeling een dienst vastleggen, en hoe vindt hij haar? Een aanbieder ziet de koppeling alleen als zij een applicatie van hem raakt. PvE 16, 40, 84; [Aanbod 16](specificaties/eisen/aanbod.md#16-diensten-bij-een-applicatie).
-- [ ] **Voorstel van gebruik van een koppeling.** Een aanbieder kan een afnemer het gebruik van een koppeling voorstellen en ziet of zij bevestigt. Daarmee weet hij welke andere applicatie of intermediair de afnemer gebruikt, terwijl PvE 84 het applicatielandschap van een afnemer afschermt. Aanvaardbaar, bijvoorbeeld omdat de afnemer instemt met bevestigen, of mag een aanbieder dit niet voorstellen? PvE 8, 40, 84; [Aanbod 8](specificaties/eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren).
-- [ ] **Beoordelingen in scope?** PvE 18 en 46 (Wens) vragen ratings en testimonials. Zo ja: cijfer, sterren of tekst, wie ziet ze, mag de aanbieder reageren, anoniem, alleen door afnemers van de dienst?
-- [ ] **Sterren.** Wat is "voortgang gemeenten (sterren)" en hoe verdient een gemeente een ster? PvE 20, 42.
-- [ ] **Adviesdiensten gewenst?** Het GIV-Gemeenten heeft een [Adviesdienst](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#adviesdienst) die niet bij een applicatie of koppeling hoort, zodat ook adviesbureaus zonder software aanbieder zijn. Zo nee, dan is advies weer een diensttype. PvE 16, 17.
-- [ ] **Beginwaarden van de prijsvorm.** Geen bron noemt waarden. Voorstel: vaste prijs, per uur, abonnement, op aanvraag, kosteloos. PvE 16.
-- [ ] **Levenscyclus van een softwareversie.** De aanbodstatus is in ontwikkeling, beschikbaar, einde ondersteuning, teruggetrokken. Leveranciers kennen ook *End of Sale*: niet meer te koop, wel ondersteund. Voeg *niet meer leverbaar* toe vóór einde ondersteuning, en wat betekent *teruggetrokken* dan? Raakt Aanbod 2, filters, signalen en migratie. [Aanbodstatus](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod).
-
 ### Gebruik
 
 - [ ] **Overeenkomst: eis of later?** Een besluitnemer noemde contractinformatie *Buiten scope oplevering*; de leverancier stelde een wens voor. Blijft PvE 36 een eis, in de eerste oplevering? [Gebruik 36](specificaties/eisen/gebruik.md#36-contractinformatie).
@@ -33,6 +22,10 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 
 - [ ] **Andere referentiearchitecturen.** Welke volgen na de GEMMA, en hoe kiest een aanbieder zijn sectoren? PvE 2.
 - [ ] **Herkomst van de bedrijfsobjecten.** Komt de lijst (zoals Zaak, Natuurlijk persoon) met de GEMMA-release mee, of uit het GGM met eigen beheer? PvE 21, 40, 45, 73.
+
+### Data-migratie
+
+- [ ] **Impact van het vervallen van *in ontwikkeling*.** Besloten is dat gebruikte versies meegaan als ondersteund en ongebruikte niet meegaan. Uit te werken: hoeveel het er zijn, of een applicatie zonder overgebleven versies vervalt als er een koppeling naar verwijst, of gepland en uitgefaseerd gebruik meetelt, wat er met referentiecomponenten, standaarden en testrapporten gebeurt, en of de leverancier bericht krijgt. PvE 30; [Data-migratie 30](specificaties/data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 
 ### API
 
@@ -72,6 +65,7 @@ ArchiXL is opdrachtnemer voor GEMMA Online.
 
 Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worden daar opgepakt.
 
+- [ ] **Beoordelingen (wens).** Ratings en testimonials (PvE 18, 46) worden na de eerste oplevering uitgewerkt (besluit van de product owner, 2026-12-15): cijfer, sterren of tekst, wie ze ziet, of de aanbieder mag reageren, anoniem of niet, en of alleen afnemers ze geven. [Aanbod 18](specificaties/eisen/aanbod.md#18-dienstverleners-beoordelen).
 - [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#document) heeft daarvoor het Document met een Documenttype.
 - [ ] **IBD-wensen (overgeslagen): Rollen CISO en IBD-beheerder.** Het PvE noemt de CISO (PvE 50, 59, 92) en de IBD-beheerder (PvE 52, 56, 57, 60, 61), het Archi-model de CISO; besluit van de redacteur (2026-12-02): ze komen bij het uitwerken van de wensen. Dan vastleggen: hun rechten, of ze organisatiegebonden (CISO bij een afnemer) of voorzieningsbreed (IBD-beheerder) zijn, en wie ze toekent. Specificatie: 79.
 - [ ] **IBD-wensen (overgeslagen): Privacygevoelig, Bedrijfskritisch, BBN-score.** Het GIV kent ze bij het voorzieninggebruik, de huidige catalogus niet; besluit van de redacteur (2026-12-03): ze komen bij het uitwerken van PvE 50 (de CISO classificeert de applicaties in het eigen overzicht), en dan in het [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) als attributen van Gebruik.

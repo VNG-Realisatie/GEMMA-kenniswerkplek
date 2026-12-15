@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Gebruikersvriendelijkheid (UX)
 pve:
 - '88'
-bijgewerkt: 2026-12-14
+bijgewerkt: 2026-12-15
 ---
 
 # Gebruikersvriendelijkheid (UX)
@@ -132,7 +132,7 @@ De inrichting sluit aan bij de taken en verantwoordelijkheden van elke rol: info
 - De catalogus geeft tijdig feedback op handelingen en wijzigingen van status; duurt een handeling lang, dan ziet de gebruiker dat de catalogus bezig is ([102](niet-functioneel.md#102-informeren-bij-een-fout)).
 - Fouten, waarschuwingen en informatieve meldingen zijn van elkaar te onderscheiden. Bij een fout zegt de melding wat er gebeurde en wat de gebruiker kan doen ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - De gebruiker kan een handeling annuleren of herstellen waar dat zinvol is (*controllability*, interruption by the user).
-- Een ingrijpende of onomkeerbare handeling vraagt om bevestiging, met de gevolgen erbij, zoals bij het terugtrekken van een applicatie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
+- Een ingrijpende of onomkeerbare handeling vraagt om bevestiging, met de gevolgen erbij, zoals bij het niet meer leverbaar maken van een applicatie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
 - Ingevoerde of opgeslagen gegevens gaan niet onbedoeld verloren; de gebruiker ziet of gegevens nog niet zijn opgeslagen, worden verwerkt of zijn opgeslagen (*use error robustness*).
 
 #### 88g Vormgeving en componenten

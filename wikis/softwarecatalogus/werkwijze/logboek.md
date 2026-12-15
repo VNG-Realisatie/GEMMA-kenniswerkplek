@@ -6,6 +6,7 @@ Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../
 
 - Vragen over Organisatie beantwoord door de product owner: afnemers en VNG zien alle contactgegevens van contactpersonen, anderen alleen de naam met een contactformulier (Organisatie 70); het samenwerkingtype begint met zeven waarden, met een bijgewerkte omzetting.
 - Vraag over Toegangsbeveiliging 81 beantwoord door de product owner: de laatste contactpersoon kan zijn account verwijderen, met een melding aan de functioneel beheerder.
+- Vragen over Aanbod beantwoord door de product owner: een applicatie heeft een leverbaarheid en een versie een ondersteuningsstatus; *in ontwikkeling*, *teruggetrokken*, de prijsvorm en de sterren vervallen; advies hoort altijd bij een applicatie of koppeling; de gemeente nodigt een ontbrekende aanbieder uit en na vier weken VNG; een afnemer kan een dienstverlener bij een koppeling uitnodigen; beoordelingen komen later. De impact op de migratie is een open vraag bij Data-migratie 30.
 
 ## 2026-12-13
 

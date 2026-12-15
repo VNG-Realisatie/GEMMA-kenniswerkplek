@@ -1,7 +1,7 @@
 ---
 id: eisen-aan-het-logisch-model
 type: specificaties
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -17,7 +17,6 @@ Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waar
 | Element | Aanvulling |
 |---|---|
 | Aanbieder | Organisatierol aanbieder; een organisatie heeft een of twee organisatierollen (aanbieder, afnemer); een koepelorganisatie heeft er geen of alleen aanbieder. |
-| Adviesdienst | Diensttype consultancy/advies. |
 | Afnemer | Organisatierol afnemer. |
 | Applicatie | Softwaretype Applicatie. |
 | Applicatie heeft externe koppeling met Buitengemeentelijke voorziening | Koppelingtype Extern; volgt uit wat de koppeling verbindt. |

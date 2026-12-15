@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # Data-migratie
@@ -154,4 +154,9 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 
 **Open vragen**
 
-Geen.
+- **Versies in ontwikkeling.** De status in ontwikkeling bestaat niet meer. Besloten is: een versie in ontwikkeling die een gemeente of samenwerking gebruikt, gaat mee als ondersteund, en haar applicatie als leverbaar; een die niemand gebruikt, gaat niet mee (besluit van de product owner, 2026-12-15; [omzetting](data-migratie-omzetting.md#waarden-status-van-een-pakketversie)). Nog uit te werken is de impact ([todo](../../todo.md)):
+  - Om hoeveel versies en applicaties gaat het? De proefmigratie kan ze tellen.
+  - Vervalt een applicatie waarvan alle versies vervallen, ook als er een koppeling naar verwijst?
+  - Telt gepland of uitgefaseerd gebruik als gebruik?
+  - Vervallen ook de referentiecomponenten, standaarden en testrapporten die alleen bij een vervallen versie staan?
+  - Krijgt de leverancier bericht over wat niet meegaat, zodat hij het opnieuw kan registreren zodra het leverbaar is?

@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Gebruikersvriendelijkheid (UX)
 pve:
 - '88'
-bijgewerkt: 2026-12-14
+bijgewerkt: 2026-12-15
 ---
 
 # Vormgeving en componenten
@@ -67,8 +67,8 @@ Bronnen: [NL DS, aanvulling](../../bronduidingen/richtlijnen/nl-design-system-20
 
 *Ingrijpende handelingen*
 
-- Een handeling met ingrijpende gevolgen die de gebruiker niet zelf ongedaan maakt, zoals een applicatie terugtrekken of verwijderen, een organisatie samenvoegen of een rol intrekken, vraagt een extra stap: eerst ziet hij de gevolgen als waarschuwing, dan bevestigt hij met een waarschuwingsknop ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), warning buttons; [GOV.UK, aanvulling](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-14.md), warning text).
-- De knoppen zeggen wat er gebeurt, zoals "Applicatie terugtrekken" en "Annuleren", niet "Ja" en "Nee"; de waarschuwingsknop is niet alleen aan zijn kleur te herkennen ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), button).
+- Een handeling met ingrijpende gevolgen die de gebruiker niet zelf ongedaan maakt, zoals een applicatie niet meer leverbaar maken of verwijderen, een organisatie samenvoegen of een rol intrekken, vraagt een extra stap: eerst ziet hij de gevolgen als waarschuwing, dan bevestigt hij met een waarschuwingsknop ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), warning buttons; [GOV.UK, aanvulling](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-14.md), warning text).
+- De knoppen zeggen wat er gebeurt, zoals "Niet meer leverbaar maken" en "Annuleren", niet "Ja" en "Nee"; de waarschuwingsknop is niet alleen aan zijn kleur te herkennen ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), button).
 - Spaarzaam: een handeling die de gebruiker zelf terugdraait, krijgt geen bevestigingsvraag ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), warning buttons: "They only work if used very sparingly").
 
 ## Componenten en bediening

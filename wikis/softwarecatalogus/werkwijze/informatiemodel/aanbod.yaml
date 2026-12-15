@@ -103,6 +103,27 @@ begrippen:
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 5](../eisen/aanbod.md#5-licentievorm); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
     giv:
       ontbreekt: true
+  - id: leverbaarheid
+    naam: Leverbaarheid
+    ui:
+      toelichting: Kun je deze software nog aan nieuwe klanten leveren?
+    definitie: Of de aanbieder het softwareproduct nog aan nieuwe afnemers levert; zegt niets over de ondersteuning, die per versie geldt (Ondersteuningsstatus).
+    type: waardenlijst
+    waardenlijst: leverbaarheid
+    kardinaliteit: '1'
+    bron: 'besluit van de product owner, 2026-12-15 ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren))'
+    giv:
+      ontbreekt: true
+  - id: datum-niet-meer-leverbaar
+    naam: Datum niet meer leverbaar
+    ui:
+      toelichting: Mag in de toekomst liggen.
+    definitie: Datum vanaf wanneer het softwareproduct niet meer leverbaar is; mag in de toekomst liggen.
+    type: datum
+    kardinaliteit: 0..1
+    bron: 'besluit van de product owner, 2026-12-15 ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren))'
+    giv:
+      ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
     ui:
@@ -154,7 +175,7 @@ begrippen:
   naam: Softwareversie
   soort: entiteit
   archi: id-0ab3738b82734d5ab67d224344c60f43
-  definitie: 'Versie van een softwareproduct, met een aanbodstatus en een datum per aanbodstatus. "Software heeft minimaal één versie (default de ''actuele versie'')"; meer versies alleen als de afnemer de applicatie zelf kan hosten (afgeleid: [#4](../../bronduidingen/issues/4.md) r10). De omzetting van de huidige statussen staat bij de migratie.'
+  definitie: 'Versie van een softwareproduct, met een ondersteuningsstatus en een datum per ondersteuningsstatus; of het softwareproduct nog geleverd wordt, staat bij het softwareproduct (Leverbaarheid). "Software heeft minimaal één versie (default de ''actuele versie'')"; meer versies alleen als de afnemer de applicatie zelf kan hosten (afgeleid: [#4](../../bronduidingen/issues/4.md) r10). De omzetting van de huidige statussen staat bij de migratie.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Softwareversie, Conflicten 5; besluit van de redacteur, 2026-12-03 (naam)'
   andere_termen: 'Archi-model tot 2026-12-03: Moduleversie. PvE: versie'
   giv:
@@ -186,41 +207,28 @@ begrippen:
     giv:
       element: versieomschrijving
       afwijking: samengevoegd met `releaseNotes` (besluit van de redacteur, 2026-12-03)
-  - id: aanbodstatus
-    naam: Aanbodstatus
+  - id: ondersteuningsstatus
+    naam: Ondersteuningsstatus
     ui:
-      label: Status van de versie
-    definitie: Status volgens de aanbieder.
+      label: Ondersteuning van de versie
+    definitie: Of de aanbieder de versie ondersteunt.
     type: waardenlijst
-    waardenlijst: aanbodstatus
+    waardenlijst: ondersteuningsstatus
     kardinaliteit: '1'
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)'
     giv:
       ontbreekt: true
-  - id: datum-in-ontwikkeling
-    naam: In ontwikkeling
+  - id: datum-ondersteund
+    naam: Ondersteund
     ui:
-      label: Datum in ontwikkeling
+      label: Datum ondersteund
       toelichting: Mag in de toekomst liggen.
-    groep: Datum per aanbodstatus
-    definitie: Datum waarop de versie de aanbodstatus *in ontwikkeling* kreeg of krijgt; mag in de toekomst liggen.
+    groep: Datum per ondersteuningsstatus
+    definitie: Datum waarop de versie de ondersteuningsstatus *ondersteund* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
     kardinaliteit: 0..1
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
-    andere_termen: 'Huidige catalogus: `start_ontwikkeling`; `start_test` gaat naar in ontwikkeling'
-    giv:
-      ontbreekt: true
-  - id: datum-beschikbaar
-    naam: Beschikbaar
-    ui:
-      label: Datum beschikbaar
-      toelichting: Mag in de toekomst liggen.
-    groep: Datum per aanbodstatus
-    definitie: Datum waarop de versie de aanbodstatus *beschikbaar* kreeg of krijgt; mag in de toekomst liggen.
-    type: datum
-    kardinaliteit: 0..1
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
-    andere_termen: 'Huidige catalogus: `start_distributie`. Tot 2026-12-13: In gebruik'
+    andere_termen: 'Huidige catalogus: `start_distributie`. Archi-model: In gebruik'
     giv:
       element: productieDatum
   - id: datum-einde-ondersteuning
@@ -228,32 +236,20 @@ begrippen:
     ui:
       label: Datum einde ondersteuning
       toelichting: Mag in de toekomst liggen.
-    groep: Datum per aanbodstatus
-    definitie: Datum waarop de versie de aanbodstatus *einde ondersteuning* kreeg of krijgt; mag in de toekomst liggen.
+    groep: Datum per ondersteuningsstatus
+    definitie: Datum waarop de versie de ondersteuningsstatus *einde ondersteuning* kreeg of krijgt; mag in de toekomst liggen.
     type: datum
     kardinaliteit: 0..1
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
     andere_termen: 'Eerder in de wiki: Einddatum ondersteuning'
     giv:
       element: einddatumOndersteuning
-  - id: datum-teruggetrokken
-    naam: Teruggetrokken
-    ui:
-      label: Datum teruggetrokken
-      toelichting: Mag in de toekomst liggen.
-    groep: Datum per aanbodstatus
-    definitie: Datum waarop de versie de aanbodstatus *teruggetrokken* kreeg of krijgt; mag in de toekomst liggen.
-    type: datum
-    kardinaliteit: 0..1
-    bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
-    giv:
-      ontbreekt: true
 - id: dienst
   naam: Dienst
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
-  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien, of een [adviesdienst](#adviesdienst) die los van een softwareproduct kan staan (R4), met een omschrijving en een prijsmodel, en een diensttype als het geen hostingdienst of adviesdienst is.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, prijsmodel, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken))'
+  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien (R4), met een omschrijving, en een diensttype als het geen hostingdienst is.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de product owner, 2026-12-15 (geen prijsvorm)'
   andere_termen: '#144 r4: dienstverlener (geen soort organisatie). PvE 18: leverancier. PvE 12, 16 (geciteerd in [#14](../../bronduidingen/issues/14.md), [#36](../../bronduidingen/issues/36.md)): dienstverlener als aanbieder van een dienst'
   giv:
     element: Voorzieningaanbod
@@ -273,7 +269,7 @@ begrippen:
     ui:
       toelichting: Kies het type dat het best beschrijft welke dienst je aanbiedt.
     definitie: Soort dienst.
-    regel: Precies één bij een dienst die geen hostingdienst of adviesdienst is; die hebben er geen.
+    regel: Precies één bij een dienst die geen hostingdienst is; die heeft er geen.
     type: waardenlijst
     waardenlijst: diensttype
     kardinaliteit: 0..1
@@ -290,15 +286,6 @@ begrippen:
     bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
     giv:
       element: omschrijving
-  - id: prijsmodel
-    naam: Prijsmodel
-    definitie: Prijsvorm van de dienst.
-    type: waardenlijst
-    waardenlijst: prijsmodel
-    kardinaliteit: '1'
-    bron: '[Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
-    giv:
-      ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
     ui:
@@ -349,21 +336,6 @@ begrippen:
     bron: '[Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie); besluit van de redacteur, 2026-12-12'
     giv:
       ontbreekt: true
-- id: adviesdienst
-  naam: Adviesdienst
-  ui:
-    uitleg: Advies, bijvoorbeeld bij de keuze van software of een aanbesteding.
-  soort: specialisatie
-  van: dienst
-  keuze: soort dienst
-  indeling: disjunct
-  volledig: false
-  definitie: 'Dienst die advies of consultancy levert, zoals advies bij de keuze van software, een architectuur of een aanbesteding. Een adviesdienst kan voor softwareproducten of koppelingen worden aangeboden, maar hoeft dat niet: zij staat ook los in de catalogus, en een afnemer kan haar afnemen zonder dat haar gebruik *is afgenomen voor* een gebruik van een softwareproduct (R4, R14).'
-  bron: '[Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie), [17](../eisen/aanbod.md#17-afgenomen-diensten-registreren); besluit van de redacteur, 2026-12-12 (adviesdienst); of adviesdiensten gewenst zijn, ligt bij de product owner ([todo](../../todo.md))'
-  andere_termen: 'Tot 2026-12-12: Dienst met diensttype consultancy/advies'
-  giv:
-    element: Voorzieningaanbod
-  vastlegging: Diensttype consultancy/advies.
 - id: compliancy
   naam: Compliancy
   ui:
@@ -409,7 +381,7 @@ begrippen:
     naam: Koppelingstatus
     ui:
       label: Status van de koppeling
-    definitie: Of de koppeling in gebruik is, aangeboden wordt, of beide (R16); vervangt de aanbodstatus van een koppeling.
+    definitie: Of de koppeling in gebruik is, aangeboden wordt, of beide (R16).
     afgeleid: uit de gebruiken die de koppeling betreffen en de ondersteuningsniveaus van de betrokken aanbieders.
     type: waardenlijst
     waardenlijst: koppelingstatus
@@ -904,12 +876,12 @@ begrippen:
   definitie: 'Aanbieder: minstens één betrokken aanbieder geeft een ondersteuningsniveau anders dan Niet ondersteund (R15); die aanbieders houden de gegevens van de koppeling bij (aansluitingen, bedrijfsobjecten, toelichting), en een afnemer die haar registreerde, verliest het schrijfrecht, zoals bij het in beheer nemen van een registratie ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)). Afnemer: een afnemer registreerde de koppeling en geen betrokken aanbieder geeft zo''n ondersteuningsniveau; die afnemer houdt de bedrijfsobjecten en de toelichting bij. Aansluitingen legt alleen een betrokken aanbieder vast die zo''n ondersteuningsniveau geeft, ook als VNG registratiebeheerder is (R17); wat een afnemer zelf gebouwd heeft, houdt zij altijd bij in haar gebruik (R18). VNG: de functioneel beheerder, bij een conflict, als geen betrokken aanbieder met zo''n ondersteuningsniveau meer deelneemt, of bij een gemigreerde koppeling tot een betrokken aanbieder zo''n ondersteuningsniveau geeft ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)). Derde komt bij een koppeling niet voor. De kanten, de richting en de intermediair wijzigt niemand: zij bepalen welke koppeling het is (R10). Wie wat mag en wanneer: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
   bron: besluit van de redacteur, 2026-12-12 (geen eigenaar; registratiebeheerder afnemer, aanbieder of VNG; Niet ondersteund zonder werking, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
 - id: r4-dienst-aangeboden-voor
-  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik, een adviesdienst kan los staan
+  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik
   soort: regel
   nummer: R4
   bij: dienst
-  definitie: 'Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling. Een adviesdienst is de uitzondering: zij kan los staan.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  definitie: 'Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling. Dat geldt ook voor advies.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting); besluit van de product owner, 2026-12-15 (advies staat niet los)'
 - id: r10-een-koppeling-per-combinatie
   naam: Er is één koppeling per combinatie van kanten, richting en intermediair
   soort: regel
@@ -929,7 +901,7 @@ begrippen:
   soort: regel
   nummer: R16
   bij: koppeling
-  definitie: 'Een gebruik dat de koppeling *betreft*, bewijst dat zij bestaat en geïmplementeerd is; een betrokken aanbieder kan haar ook opvoeren voordat iemand haar gebruikt. Zij bestaat zolang minstens één gebruik haar betreft of minstens één betrokken aanbieder een ondersteuningsniveau anders dan Niet ondersteund geeft. Niet ondersteund blijft zichtbaar, maar houdt de koppeling niet in stand. De koppelingstatus volgt daaruit: *in gebruik*, *aangeboden*, of beide; een koppeling heeft geen eigen aanbodstatus. Wat er gebeurt als de laatste reden vervalt: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
+  definitie: 'Een gebruik dat de koppeling *betreft*, bewijst dat zij bestaat en geïmplementeerd is; een betrokken aanbieder kan haar ook opvoeren voordat iemand haar gebruikt. Zij bestaat zolang minstens één gebruik haar betreft of minstens één betrokken aanbieder een ondersteuningsniveau anders dan Niet ondersteund geeft. Niet ondersteund blijft zichtbaar, maar houdt de koppeling niet in stand. De koppelingstatus volgt daaruit: *in gebruik*, *aangeboden*, of beide; een koppeling heeft geen leverbaarheid of ondersteuningsstatus. Wat er gebeurt als de laatste reden vervalt: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
   bron: besluit van de redacteur, 2026-12-12 (bestaan en status, Niet ondersteund zonder werking, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))
 - id: r17-aansluitingen
   naam: Een koppeling heeft één aansluiting zonder intermediair en hoogstens één per kant met een intermediair
@@ -945,48 +917,57 @@ begrippen:
   bij: software
   definitie: 'Bij cloud dienstverleningsmodel SaaS levert de aanbieder de applicatie als dienst: het softwareproduct *draait op* minstens één hostingdienst, met de hostinglocaties en jurisdicties waarmee de aanbieder het aanbiedt. Bij IaaS, PaaS en On-premises (self managed) installeert de afnemer het softwareproduct zelf en beheert zij het deel boven de infrastructuur of het platform, of alles; dan legt het gebruik de hostingdienst vast, als die er is (R13). De catalogus dwingt de regel af en meldt een SaaS-softwareproduct zonder hostingdienst als onvolledig zodra de wens Aanbod 14 is opgeleverd; tot dan niet, ook niet na de migratie.'
   bron: besluit van de redacteur, 2026-12-12 ([Aanbod 14](../eisen/aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait))
-- id: aanbodstatus
-  naam: Aanbodstatus
+- id: leverbaarheid
+  naam: Leverbaarheid
   soort: waardenlijst
-  archi: id-cca3207b126640e38a8cb5ecd5f6aa4b
-  definitie: 'Status van een softwareversie volgens de aanbieder, met een datum per status: in ontwikkeling, beschikbaar (de aanbieder levert de versie), einde ondersteuning, teruggetrokken. Een applicatie is teruggetrokken als al haar versies teruggetrokken zijn ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
-  andere_termen: 'Archi-model tot 2026-12-03: Status en datum aanbod. Archi-model, huidige catalogus en tot 2026-12-13 in de wiki: *in gebruik* voor beschikbaar'
+  definitie: 'Of een softwareproduct nog aan nieuwe afnemers wordt geleverd: leverbaar of niet meer leverbaar. Staat los van de ondersteuning, die per versie geldt: een softwareproduct dat niet meer leverbaar is, kan nog ondersteunde versies hebben. Wat dat betekent voor bestaande afnemers: [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren).'
+  bron: 'besluit van de product owner, 2026-12-15'
+  andere_termen: 'Niet meer leverbaar, bij leveranciers: End of Sale. Archi-model en eerder in de wiki: aanbodstatus teruggetrokken, per versie'
   beheer: vast
   giv:
     ontbreekt: true
-- id: aanbod-in-ontwikkeling
-  naam: In ontwikkeling
+- id: leverbaar
+  naam: Leverbaar
   ui:
-    uitleg: De aanbieder levert deze versie nog niet.
+    uitleg: Je kunt deze software nieuw afnemen.
   soort: waarde
-  van: aanbodstatus
-  definitie: De aanbieder ontwikkelt de versie en levert haar nog niet.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
-- id: beschikbaar
-  naam: Beschikbaar
+  van: leverbaarheid
+  definitie: De aanbieder levert het softwareproduct aan nieuwe afnemers.
+  bron: 'besluit van de product owner, 2026-12-15'
+- id: niet-meer-leverbaar
+  naam: Niet meer leverbaar
   ui:
-    uitleg: De aanbieder levert deze versie.
+    uitleg: Nieuwe klanten kunnen deze software niet meer afnemen. Gebruik je haar al, dan kun je haar blijven gebruiken; of je nog ondersteuning krijgt, zie je bij je versie.
   soort: waarde
-  van: aanbodstatus
-  definitie: De aanbieder levert de versie.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
-- id: aanbod-einde-ondersteuning
+  van: leverbaarheid
+  definitie: De aanbieder levert het softwareproduct niet meer aan nieuwe afnemers; bestaande afnemers gebruiken het door, met ondersteuning volgens de ondersteuningsstatus van hun versie.
+  bron: 'besluit van de product owner, 2026-12-15'
+- id: ondersteuningsstatus
+  naam: Ondersteuningsstatus
+  soort: waardenlijst
+  archi: id-cca3207b126640e38a8cb5ecd5f6aa4b
+  definitie: 'Of de aanbieder een softwareversie ondersteunt, met een datum per status: ondersteund of einde ondersteuning. Staat los van de leverbaarheid van het softwareproduct ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren)).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de product owner, 2026-12-15 (alleen ondersteuning; in ontwikkeling en teruggetrokken vervallen)'
+  andere_termen: 'Archi-model en eerder in de wiki: Aanbodstatus, met in ontwikkeling, in gebruik (beschikbaar), einde ondersteuning en teruggetrokken'
+  beheer: vast
+  giv:
+    ontbreekt: true
+- id: ondersteund
+  naam: Ondersteund
+  ui:
+    uitleg: De aanbieder onderhoudt deze versie.
+  soort: waarde
+  van: ondersteuningsstatus
+  definitie: De aanbieder onderhoudt de versie.
+  bron: 'besluit van de product owner, 2026-12-15'
+- id: einde-ondersteuning
   naam: Einde ondersteuning
   ui:
     uitleg: De aanbieder onderhoudt deze versie niet meer.
   soort: waarde
-  van: aanbodstatus
+  van: ondersteuningsstatus
   definitie: De aanbieder onderhoudt de versie niet meer.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
-- id: aanbod-teruggetrokken
-  naam: Teruggetrokken
-  ui:
-    uitleg: De aanbieder levert deze versie niet meer.
-  soort: waarde
-  van: aanbodstatus
-  definitie: De aanbieder levert de versie niet meer.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de redacteur, 2026-12-02 (naam); besluit van de redacteur, 2026-12-03 (teruggetrokken applicatie); besluit van de redacteur, 2026-12-12 (niet meer bij een koppeling, die een koppelingstatus heeft); besluit van de redacteur, 2026-12-13 (beschikbaar, niet in gebruik)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Aanbodstatus; besluit van de product owner, 2026-12-15'
 - id: registratiebeheerder
   naam: Registratiebeheerder
   soort: waardenlijst
@@ -1289,8 +1270,8 @@ begrippen:
   naam: Diensttype
   soort: waardenlijst
   archi: id-921fa0969a124034811f3213216ac761
-  definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, informatiebeveiliging, en helpdesk en support; alle acht vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting en advies zijn geen diensttype maar specialisaties van Dienst, [Hostingdienst](#hostingdienst) en [Adviesdienst](#adviesdienst), want zij hebben eigen gegevens, relaties of regels. Een waardenlijst en geen specialisatie: de functioneel beheerder vult haar aan.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  definitie: 'Functioneel beheer, applicatiebeheer, technisch beheer, implementatieondersteuning, opleidingen, licentiereseller, informatiebeveiliging, helpdesk en support, en advies; alle negen vormen de beginlijst. Het diensttype bepaalt de rol van de aanbieder (zie Aanbieder). Hosting is geen diensttype maar een specialisatie van Dienst, [Hostingdienst](#hostingdienst), want zij heeft eigen gegevens, relaties en regels. Een waardenlijst en geen specialisatie: de functioneel beheerder vult haar aan.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
   andere_termen: '[#36](../../bronduidingen/issues/36.md) r8: type ondersteuning, ondersteunende diensten (voor het label in het formulier). [#36](../../bronduidingen/issues/36.md) r6: "de eerste zes" als beginlijst'
   beheer: functioneel beheerder
   giv:
@@ -1303,7 +1284,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Functioneel beheer van software voor de afnemer.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-applicatiebeheer
   naam: Applicatiebeheer
   ui:
@@ -1311,7 +1292,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Applicatiebeheer van software voor de afnemer.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-technisch-beheer
   naam: Technisch beheer
   ui:
@@ -1319,7 +1300,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Technisch beheer van de infrastructuur onder software.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-implementatieondersteuning
   naam: Implementatieondersteuning
   ui:
@@ -1327,7 +1308,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Ondersteuning bij de implementatie van software.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-opleidingen
   naam: Opleidingen
   ui:
@@ -1335,7 +1316,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Opleidingen voor gebruikers of beheerders van software.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-licentiereseller
   naam: Licentiereseller
   ui:
@@ -1343,7 +1324,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Wederverkoop van licenties.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-informatiebeveiliging
   naam: Informatiebeveiliging
   ui:
@@ -1351,7 +1332,7 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Diensten op het gebied van informatiebeveiliging.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
 - id: diensttype-helpdesk-en-support
   naam: Helpdesk en support
   ui:
@@ -1359,15 +1340,15 @@ begrippen:
   soort: waarde
   van: diensttype
   definitie: Helpdesk en support voor gebruikers van software.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie); besluit van de redacteur, 2026-12-12 (adviesdienst)'
-- id: prijsmodel
-  naam: Prijsmodel
-  soort: waardenlijst
-  definitie: De prijsvorm van een dienst; de beginwaarden zijn een vraag aan de product owner ([todo](../../todo.md)).
-  bron: besluit van de redacteur, 2026-12-02
-  beheer: functioneel beheerder
-  giv:
-    ontbreekt: true
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Diensttype (leveranciersorganisatierol); besluit van de redacteur, 2026-12-02; besluit van de redacteur, 2026-12-03 (beginlijst); besluit van de redacteur, 2026-12-12 (hosting een specialisatie)'
+- id: diensttype-advies
+  naam: Advies
+  ui:
+    uitleg: Advies over de software, bijvoorbeeld over de inrichting of een aanbesteding.
+  soort: waarde
+  van: diensttype
+  definitie: Advies over een softwareproduct of koppeling.
+  bron: 'besluit van de product owner, 2026-12-15 (advies hoort altijd bij een softwareproduct of koppeling)'
 - id: richting-gegevensuitwisseling
   naam: Richting gegevensuitwisseling
   soort: waardenlijst

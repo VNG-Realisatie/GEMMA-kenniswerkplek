@@ -425,8 +425,8 @@ begrippen:
   soort: regel
   nummer: R14
   bij: gebruik
-  definitie: 'Bij *is afgenomen voor* betreft het eerste gebruik een dienst en het tweede een softwareproduct of koppeling, en beide zijn van dezelfde afnemer. Een gebruik van een dienst die geen [adviesdienst](#adviesdienst) is, *is afgenomen voor* minstens één gebruik van een softwareproduct of koppeling; een gebruik van een adviesdienst hoeft dat niet.'
-  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren)); besluit van de redacteur, 2026-12-12 (minstens één, behalve bij een adviesdienst; ook voor een koppeling)
+  definitie: 'Bij *is afgenomen voor* betreft het eerste gebruik een dienst en het tweede een softwareproduct of koppeling, en beide zijn van dezelfde afnemer. Een gebruik van een dienst *is afgenomen voor* minstens één gebruik van een softwareproduct of koppeling.'
+  bron: besluit van de redacteur, 2026-12-12 ([Aanbod 17](../eisen/aanbod.md#17-afgenomen-diensten-registreren)); besluit van de redacteur, 2026-12-12 (minstens één; ook voor een koppeling); besluit van de product owner, 2026-12-15 (ook bij advies)
 - id: gebruiksstatus
   naam: Gebruiksstatus
   soort: waardenlijst
