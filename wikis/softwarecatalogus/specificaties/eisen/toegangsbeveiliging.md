@@ -11,7 +11,7 @@ pve:
 - '83'
 - '84'
 - '85'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # Toegangsbeveiliging
@@ -97,7 +97,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - Een beheerder wijst de contactpersonen van de eigen organisatie aan, een aanbod-beheerder of gebruik-beheerder de contactpersonen van haar applicaties, diensten of gebruiken, steeds uit de accounts die aan de eigen organisatie gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9).
 - Een account zonder voornaam en achternaam is niet te kiezen als contactpersoon, en wie die rol heeft, maakt zijn naam niet leeg ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R8). Een gemigreerde contactpersoon zonder naam is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
 - Een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R19): die van een aanbieder, en van een applicatie of dienst waarvan de aanbieder de gegevens bijhoudt, is publiek; die van een organisatie die alleen afnemer is, en van een gebruik, wordt gedeeld met andere gemeenten en samenwerkingen. Een account dat nergens contactpersoon voor is, ziet alleen de eigen organisatie (besluit van de redacteur, 2026-12-13).
-- Het formulier toont bij elke contactpersoon voor wie hij zichtbaar is: bij een aanbieder "Publiek zichtbaar", bij een afnemer "Gedeeld met andere gemeenten en samenwerkingen" (besluit van de redacteur, 2026-12-13).
+- Het formulier toont bij elke contactpersoon voor wie hij zichtbaar is: bij een aanbieder "Naam publiek zichtbaar, contactgegevens gedeeld met gemeenten, samenwerkingen en VNG" (wie welke gegevens ziet: [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)), bij een afnemer "Gedeeld met andere gemeenten en samenwerkingen" (besluit van de redacteur, 2026-12-13).
 - Elk account logt in met twee factoren, ook een raadpleger; welke factoren, staat in [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
 
 *Continuïteit en inactiviteit*
@@ -467,6 +467,7 @@ Geen.
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-15 | [78](#78-collegas-toegang-geven) | Het formulier zegt bij een contactpersoon van een aanbieder dat zijn naam publiek zichtbaar is en zijn contactgegevens gedeeld worden met gemeenten, samenwerkingen en VNG. | Besluit van de product owner, 2026-12-15 ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)). |
 | 2026-12-14 | 78–84 | Termen van het GIV-Gemeenten: soort organisatie en Gebruikersaccount; bij 78 vervalt de functie van een gebruiker. Geen wijziging van de inhoud. | Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-13. |
 | 2026-12-14 | [78](#78-collegas-toegang-geven), [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount), [81](#81-altijd-gekoppeld-aan-een-organisatie) | Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon: een account van de eigen organisatie, met een naam die niet leeg kan, zichtbaar zoals datgene waarvoor hij contactpersoon is (R8, R9, R19). Bij het intrekken van een accountkoppeling of het verwijderen van een account vervallen zijn rollen na een waarschuwing; de laatste contactpersoon gaat niet weg zonder opvolger (bij 81 een vraag aan de product owner). De aanmelder wordt bij het activeren ook de eerste contactpersoon. | Een contactpersoon is een rol van een gebruikersaccount namens een organisatie. Besluiten van de redacteur, 2026-12-12 en 2026-12-13 ([plan impact GIV-Gemeenten](../../werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)). |
 | 2026-12-14 | [79](#79-gebruikersrollen-en-rechten), [84](#84-afscherming-voor-aanbieders) | Een koppeling heeft geen eigenaar. De aanbod-beheerder geeft een ondersteuningsniveau over een koppeling met een eigen applicatie of intermediair en legt de aansluitingen vast; de gebruik-beheerder legt standaard, protocol en maatwerk vast bij het eigen gebruik en registreert geen concept namens een aanbieder. Een aanbieder ziet de koppelingen met zijn applicaties, maar niet welke afnemers ze gebruiken, behalve die aan wie hij het gebruik zelf voorstelde; aanbod dat een derde of VNG bijhoudt en koppelingen die een afnemer bijhoudt, ziet hij alleen als het over zijn eigen aanbod gaat, en onvolledig aanbod via de API pas na aanvullen. | Een koppeling is gedeelde kennis; onderscheid tussen formeel aanbod en kennis die afnemers delen, voor handmatig opvoeren, migratie en API's gelijk. Besluiten van de redacteur, 2026-12-12 en 2026-12-13 ([Gebruik 40](gebruik.md#40-koppelingen-registreren); [GIV-Gemeenten, Wijzigingen](../informatiemodel%20en%20begrippen/giv-gemeenten.md#wijzigingen)). |

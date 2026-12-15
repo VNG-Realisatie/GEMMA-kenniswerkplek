@@ -97,6 +97,9 @@ wijzigingen:
   tekst:
   - 'Wijzigingen ten opzichte van het informatiemodel van 2026-12-08 (vrijgave `softwarecatalogus-organisatie-en-toegangsbeveiliging`). Het model werd een zuiver conceptueel model, het GIV-Gemeenten: de termen van de gebruiker, met de vastlegging apart (besluiten van de redacteur, 2026-12-10).'
   rijen:
+  - datum: '2026-12-15'
+    wijziging: 'Samenwerkingtype heeft zeven beginwaarden: sociaal domein, archiefdienst, ambtelijke fusie en meerdere domeinen zijn toegevoegd.'
+    reden: 'De lijst noemt het werkgebied, niet de rechtsvorm; de functioneel beheerder beheert haar. Besluit van de product owner, 2026-12-15.'
   - datum: '2026-12-14'
     wijziging: 'Het model is zuiver conceptueel. Organisatietype en organisatierol zijn de specialisaties soort organisatie (Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie) en deelname (Aanbieder, Afnemer); Softwaretype is Applicatie en Systeemsoftware; Referentieconcept heeft zes soorten; Hostingdienst en Adviesdienst zijn specialisaties van Dienst; Document en Overeenkomst staan in het domein [Documentatie](#documentatie).'
     reden: 'De gebruiker zegt "een gemeente", "een aanbieder"; de soorten hebben eigen gegevens, relaties en regels. Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-12.'

@@ -25,11 +25,6 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 - [ ] **BIV-niveau.** Het model kent laag, midden en hoog; geen bron bevestigt dat. Klopt dat, of gebruiken gemeenten een andere indeling (BBN-niveaus van de BIO)? Is de GEMMA-schaal 1, 2, 3 gelijk aan laag, midden, hoog? PvE 37.
 - [ ] **Kosten van een overeenkomst: met of zonder btw.** Zijn Eenmalige en Jaarlijkse kosten inclusief of exclusief btw? [Gebruik 36](specificaties/eisen/gebruik.md#36-contractinformatie).
 
-### Organisatie
-
-- [ ] **Wat van een contactpersoon openbaar is.** Een contactpersoon is een gebruikersaccount en het e-mailadres is de inlognaam; de publieke API en het scherm maken hem openbaar. Voorstel: bezoekers zien de naam en de algemene contactgegevens van de aanbieder; e-mailadres en telefoonnummer alleen wie ingelogd is. Alternatieven: een contactformulier, of alles openbaar. PvE 70, 104; [Organisatie 70](specificaties/eisen/organisatie.md#70-contactpersonen-per-applicatie).
-- [ ] **Beginwaarden van het samenwerkingtype.** De [testbevinding ORG-B016](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) stelt twaalf waarden voor (onder andere omgevingsdienst, ambtelijke fusie, gemeenschappelijke regeling). Het model heeft belastingsamenwerking, ICT-samenwerking en omgevingsdienst. Overnemen?
-
 ### Toegangsbeveiliging
 
 - [ ] **De laatste contactpersoon verwijdert zijn account.** Nu kan dat alleen met een opvolger. Akkoord, of mag hij weg, waarna de functioneel beheerder een signaal krijgt? PvE 81; [Toegangsbeveiliging 81](specificaties/eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie).

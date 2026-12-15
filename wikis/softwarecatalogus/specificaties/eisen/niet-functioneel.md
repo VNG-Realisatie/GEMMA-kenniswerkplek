@@ -18,7 +18,7 @@ pve:
 - '101'
 - '102'
 - '103'
-bijgewerkt: 2026-12-13
+bijgewerkt: 2026-12-15
 ---
 
 # Niet-functionele eisen
@@ -208,7 +208,7 @@ Uitgewerkt in [UX 88](ux.md#88-intuïtief-en-eenvoudig-te-gebruiken), met de ond
 - De standaard is "Een username, password (iets weten)" met "Een (TOTP) token, gegenereerd met een app op eigen telefoon of laptop (iets hebben)" ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)). Een andere tweede factor, zoals een code per e-mail, is er als terugval, bijvoorbeeld als de gebruiker zijn app kwijt is.
 - Beheerders krijgen toegang tot de beheerschermen op basis van een rol én een organisatie ([PvE 92](../../bronduidingen/documenten/pve-bijlage-1-2.md)): de gebruikersrollen per accountkoppeling, de rechten en de actieve organisatie staan in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) en [83](toegangsbeveiliging.md#83-meerdere-organisaties-met-één-account); de rol CISO komt bij de IBD-wensen ([todo](../../todo.md)).
 - Een externe toepassing die de besloten API's gebruikt: zie [API 105](api.md#105-het-gebruik-lezen-via-een-besloten-api).
-- Elk publiek formulier, waarmee een bezoeker zonder in te loggen gegevens instuurt, is beschermd met een spamfilter, de bevestiging van het e-mailadres via een bevestigingsmail, en aanvullende controles. Pas na de bevestiging wordt wat is ingestuurd, in behandeling genomen. Nu zijn dat het aanmelden van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) en het vragen van toegang ([Toegangsbeveiliging 82](toegangsbeveiliging.md#82-toegang-vragen-bij-een-bestaande-organisatie)); de regel geldt ook voor elk publiek formulier dat erbij komt.
+- Elk publiek formulier, waarmee een bezoeker zonder in te loggen gegevens instuurt, is beschermd met een spamfilter, de bevestiging van het e-mailadres via een bevestigingsmail, en aanvullende controles. Pas na de bevestiging wordt wat is ingestuurd, in behandeling genomen. Nu zijn dat het aanmelden van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)), het vragen van toegang ([Toegangsbeveiliging 82](toegangsbeveiliging.md#82-toegang-vragen-bij-een-bestaande-organisatie)) en het contactformulier bij een contactpersoon ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)); de regel geldt ook voor elk publiek formulier dat erbij komt.
 
 **Open vragen**
 

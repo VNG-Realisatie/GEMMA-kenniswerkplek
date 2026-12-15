@@ -8,7 +8,7 @@ pve:
 - '105'
 - '106'
 - '107'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # API
@@ -104,7 +104,7 @@ Geen.
 - Iedereen gebruikt de API, ook zonder account: het aanbod dat een bezoeker ziet, is openbaar ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de API is publiek ([PvE 104](../../bronduidingen/documenten/pve-bijlage-1-2.md)). De autorisatiematrix van het document, die "Raadplegen aanbod API" alleen aan de functioneel beheerder gaf (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
 - De API levert wat een bezoeker in de catalogus ziet, niet meer: geen organisatie of aanbod dat nog niet is beoordeeld ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), geen onvolledig aanbod ([106](#106-aanbod-registreren-via-een-besloten-api)), geen aanbod waarvan een derde of VNG de gegevens bijhoudt ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) en geen gegevens van het gebruik; die horen bij de besloten API van [105](#105-het-gebruik-lezen-via-een-besloten-api) *(afgeleid: [#85](../../bronduidingen/issues/85.md), Inzichten)*.
 - Een toepassing gebruikt de API zonder aanmelding of sleutel. Er is een grens aan het aantal verzoeken per afzender, die de OpenAPI-beschrijving noemt; boven de grens geeft de API een duidelijke foutmelding (HTTP 429).
-- Van personen levert de API wat het scherm toont: de contactpersonen van een organisatie en van een applicatie of dienst, met dezelfde gegevens ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [70](organisatie.md#70-contactpersonen-per-applicatie); besluit van de redacteur, 2026-12-13).
+- Van personen levert de API wat het scherm toont: de contactpersonen van een organisatie en van een applicatie of dienst, alleen met voornaam en achternaam, zonder e-mailadres of telefoonnummer ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [70](organisatie.md#70-contactpersonen-per-applicatie); besluit van de redacteur, 2026-12-13).
 - De API leest alleen; registreren via een API is [106](#106-aanbod-registreren-via-een-besloten-api) *(afgeleid: [#85](../../bronduidingen/issues/85.md), Inzichten)*.
 - De GEMMA-concepten zelf komen uit de ArchiMate-API ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); de API van het aanbod verwijst ernaar *(afgeleid: het Archi-model kent een *Raadplegen aanbod API* naast de *ArchiMate API*, [#85](../../bronduidingen/issues/85.md), Inzichten)*.
 

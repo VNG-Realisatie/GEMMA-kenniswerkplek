@@ -621,6 +621,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Belastingsamenwerking | Gemeenten die samen belastingen heffen en innen. |
 | ICT-samenwerking | Gemeenten die samen ICT inkopen of beheren, zoals Dimpact. |
 | Omgevingsdienst | Een dienst die voor gemeenten vergunningen, toezicht en handhaving uitvoert. |
+| Sociaal domein | Gemeenten die samen taken in het sociaal domein uitvoeren, zoals jeugdzorg of werk en inkomen. |
+| Archiefdienst | Een regionale dienst die de archieven van gemeenten beheert. |
+| Ambtelijke fusie | Zelfstandige gemeenten met samen één ambtelijke organisatie. |
+| Meerdere domeinen | Gemeenten die op meer dan één gebied samenwerken. |
 
 ### Verbindingsrol
 

@@ -12,7 +12,7 @@ pve:
 - '69'
 - '70'
 - '71'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # Organisatie
@@ -305,7 +305,7 @@ Geen.
 - Gebruikers van een leverancier zien de contactgegevens van gemeenten niet ([#144](../../bronduidingen/issues/144.md) r4).
 - Gebruikers van een gemeente zien alle contactgegevens ([#144](../../bronduidingen/issues/144.md) r4).
 - De contactgegevens van een aanbieder zijn openbaar; die van een gemeente of samenwerking zien alleen ingelogde gebruikers van gemeenten en samenwerkingen. Dit geldt ook voor de detailpagina, de export en de API.
-- Van de personen van een organisatie delen de organisatiegegevens alleen haar contactpersonen, bij een aanbieder en bij een afnemer, met dezelfde zichtbaarheid als haar contactgegevens (R19). De contactpersonen van een softwareproduct, een dienst of een gebruik staan daar, niet bij de organisatie ([70](#70-contactpersonen-per-applicatie), [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)) (besluit van de redacteur, 2026-12-13).
+- Van de personen van een organisatie delen de organisatiegegevens alleen haar contactpersonen, bij een aanbieder en bij een afnemer, met dezelfde zichtbaarheid als haar contactgegevens (R19); wie van een contactpersoon meer ziet dan de naam: zie [70](#70-contactpersonen-per-applicatie). De contactpersonen van een softwareproduct, een dienst of een gebruik staan daar, niet bij de organisatie ([70](#70-contactpersonen-per-applicatie), [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)) (besluit van de redacteur, 2026-12-13).
 - Er is een filter op soort organisatie ([#144](../../bronduidingen/issues/144.md) r4), met als waarden de soorten organisatie van [63](#63-zelf-een-organisatie-aanmelden).
 - In plaats van een filter op gedeelde documenten, zoals certificaten en verwerkersovereenkomsten ([#144](../../bronduidingen/issues/144.md) r4), vindt een bezoeker de aanbieders met een document van een documenttype of een overeenkomst van een overeenkomsttype, zoals aanbieders met een DPIA ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). De vorm is nog te bepalen (zie Open vragen).
 - Op documenttype vindt hij de aanbieders met een document van dat type over de aanbieder, zoals een ISO-certificering *(afgeleid: alleen een document over de organisatie zegt iets over de aanbieder; een document over een gebruik hoort bij de afnemer, R5)*.
@@ -357,7 +357,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 70 | "Als aanbod-beheerder wil ik meerdere contactpersonen kunnen registreren en deze aan specifieke pakketten kunnen koppelen, zodat gebruikersvragen direct bij de juiste persoon terechtkomen en sneller afgehandeld kunnen worden." |
-| Omschrijving | Een aanbod-beheerder kan meer gebruikersaccounts van de aanbieder als contactpersoon aanwijzen, elk voor specifieke applicaties, zodat vragen van bezoekers bij de juiste persoon terechtkomen. Een contactpersoon is geen eigen gegeven, maar een account dat aan de aanbieder gekoppeld is. |
+| Omschrijving | Een aanbod-beheerder kan meer gebruikersaccounts van de aanbieder als contactpersoon aanwijzen, elk voor specifieke applicaties, zodat vragen van bezoekers bij de juiste persoon terechtkomen. Een bezoeker ziet de naam van de contactpersoon en bereikt hem met een contactformulier. Een contactpersoon is geen eigen gegeven, maar een account dat aan de aanbieder gekoppeld is. |
 | Informatiemodel | Softwareproduct *heeft contactpersoon* Gebruikersaccount, gekoppeld aan de Aanbieder (R9) ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); de contactpersoon van de organisatie van [63](#63-zelf-een-organisatie-aanmelden) is Organisatie *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
@@ -372,14 +372,19 @@ Geen.
 - Een account zonder voornaam en achternaam is niet aan te wijzen (R8): zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
 - Wordt de accountkoppeling van een contactpersoon ingetrokken, dan vervalt zijn rol na een waarschuwing die de applicaties noemt, en de applicatie heeft dan geen contactpersoon, zonder terugval; de waarschuwing is alleen voor de aanbieder zelf: zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
 - Bij een applicatie ziet elke bezoeker de contactpersoon die eraan is gekoppeld. Bij de organisatie staan alleen haar eigen contactpersonen, niet die van de applicaties ([68](#68-overzicht-van-aanbieders); besluit van de redacteur, 2026-12-13).
-- Het formulier van de applicatie zegt bij de contactpersoon dat hij publiek zichtbaar is ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven), R19; besluit van de redacteur, 2026-12-13).
+- Ingelogde gebruikers van afnemers (gemeenten en samenwerkingen) en VNG zien alle contactgegevens van de contactpersonen van een organisatie en van haar applicaties en diensten: naam, e-mailadres en telefoonnummer (besluit van de product owner, 2026-12-15).
+- Bezoekers en gebruikers van andere aanbieders zien alleen de contactpersonen die volgens R19 publiek zijn, en daarvan alleen de voornaam en achternaam, niet het e-mailadres (de gebruikersnaam) en het telefoonnummer; de contactpersonen van een organisatie die alleen afnemer is, en van een gebruik, zien zij niet. Dit geldt ook voor een export en de publieke API (besluit van de product owner, 2026-12-15; [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R19).
+- Wie alleen de naam ziet, neemt contact op met een contactformulier bij de contactpersoon; de catalogus stuurt het bericht naar diens e-mailadres zonder dat adres te tonen (besluit van de product owner, 2026-12-15). De bescherming tegen spam geldt zoals bij elk publiek formulier: zie [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
+- De functioneel beheerder ziet het aantal contactverzoeken (besluit van de product owner, 2026-12-15).
+- Kan een bericht niet worden bezorgd omdat het e-mailadres van de contactpersoon niet meer geldig is, dan krijgt de functioneel beheerder een melding, zodat hij actie kan ondernemen (besluit van de product owner, 2026-12-15).
+- Het formulier van de applicatie zegt bij de contactpersoon dat zijn naam publiek zichtbaar is en zijn contactgegevens gedeeld worden met gemeenten, samenwerkingen en VNG ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven), R19; besluit van de redacteur, 2026-12-13).
 
 **Conflicten**
 
 
 **Open vragen**
 
-- **Wat van een contactpersoon openbaar is.** Een contactpersoon is een gebruikersaccount, en het e-mailadres van een account is de gebruikersnaam. Welke gegevens ziet een bezoeker? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ### 71 Aanvullende informatie over de organisatie
 
@@ -419,6 +424,7 @@ Geen.
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-15 | [70](#70-contactpersonen-per-applicatie) | Ingelogde afnemers en VNG zien alle contactgegevens van contactpersonen; bezoekers en andere aanbieders zien alleen de voornaam en achternaam van wie publiek is (R19), en nemen contact op via een contactformulier. De functioneel beheerder ziet het aantal contactverzoeken en krijgt een melding bij een ongeldig e-mailadres. De open vraag vervalt. | Het e-mailadres is de gebruikersnaam; VNG krijgt zicht op contactverzoeken en verouderde adressen. Besluit van de product owner, 2026-12-15. |
 | 2026-12-14 | [63](#63-zelf-een-organisatie-aanmelden) | Niet de verplichte velden worden gemarkeerd maar de velden die niet verplicht zijn ("(niet verplicht)"); de beoordelaar heet *VNG*; het formulier vraagt geen apart contactpersoon: de aanmelder wordt bij het activeren het eerste beheeraccount en de eerste contactpersoon; de keuze van deelnemers en leden staat bij de eis, de rest verwijst naar [UX](ux.md). | [Testbevindingen Organisatie, testronde 1](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md); NL Design System; besluiten van de redacteur, 2026-12-10 en 2026-12-12. |
 | 2026-12-14 | 63–71 | Termen van het GIV-Gemeenten: soort organisatie en deelname, Gebruikersaccount, Document in het domein Documentatie; de rij *Informatiemodel* noemt de elementen van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). Geen wijziging van de criteria. | Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-12. |
 | 2026-12-14 | [66](#66-organisaties-opvoeren), [68](#68-overzicht-van-aanbieders), [70](#70-contactpersonen-per-applicatie), [71](#71-aanvullende-informatie-over-de-organisatie) | Aanspreekpunt en contactpersoon zijn één rol: een account van de organisatie met een naam (R8); het tabblad heet Contactpersonen en toont die van de organisatie, en het formulier zegt voor wie een contactpersoon zichtbaar is. De sector van een afnemer is impliciet per instantie. Het filter op gedeelde documenten wordt zoeken op documenttype en overeenkomsttype, in een vorm die nog te bepalen is; wat openbaar is, is een open vraag. | Aanspreekpunt en contactpersoon zijn rollen van een gebruikersaccount namens een organisatie; de relatie bepaalt waarvoor en voor wie. Besluiten van de redacteur, 2026-12-12 en 2026-12-13 ([plan impact GIV-Gemeenten](../../werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)). |

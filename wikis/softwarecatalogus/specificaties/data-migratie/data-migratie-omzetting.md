@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-12
+bijgewerkt: 2026-12-15
 ---
 
 # Data-migratie: omzettingstabellen
@@ -54,7 +54,14 @@ Een samenwerking zonder type gaat mee zonder Samenwerkingtype en is *onvolledig*
 
 | Huidig | Naar | Basis |
 |---|---|---|
-| ICT (bijvoorbeeld Shared Service Center); Shared Service Center; Belastingsamenwerking; Omgevingsdienst; Gemeenschappelijke Regeling; Gemeenschappelijke Regeling (samenwerking meerdere domeinen); Ambtelijke fusie; Sociaal Domein samenwerking; Uitvoeringsorganisatie; Bedrijfsvoeringsorganisatie; Archiefdienst (regionaal); Gemeentelijke herindeling (gepland); Centrumgemeenteregeling; DVO | een waarde met dezelfde naam, die de migratie aan de waardenlijst toevoegt | besluit |
+| ICT (bijvoorbeeld Shared Service Center); Shared Service Center | ICT-samenwerking | besluit van de product owner, 2026-12-15 |
+| Belastingsamenwerking | Belastingsamenwerking | besluit van de product owner, 2026-12-15 |
+| Omgevingsdienst | Omgevingsdienst | besluit van de product owner, 2026-12-15 |
+| Sociaal Domein samenwerking | Sociaal domein | besluit van de product owner, 2026-12-15 |
+| Archiefdienst (regionaal) | Archiefdienst | besluit van de product owner, 2026-12-15 |
+| Ambtelijke fusie | Ambtelijke fusie | besluit van de product owner, 2026-12-15 |
+| Gemeenschappelijke Regeling (samenwerking meerdere domeinen) | Meerdere domeinen | besluit van de product owner, 2026-12-15 |
+| Gemeenschappelijke Regeling; Uitvoeringsorganisatie; Bedrijfsvoeringsorganisatie; Centrumgemeenteregeling; DVO; Gemeentelijke herindeling (gepland) | geen waarde: de samenwerking gaat mee als *onvolledig* en kiest een type bij de eerstvolgende wijziging; het huidige type staat in het migratieverslag | besluit van de product owner, 2026-12-15; de waarde zegt niets over het werkgebied |
 
 ## Gebruikersaccount, accountkoppeling en contactpersoon
 

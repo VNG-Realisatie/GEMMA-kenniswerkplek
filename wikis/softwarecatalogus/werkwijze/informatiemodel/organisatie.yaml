@@ -538,8 +538,8 @@ begrippen:
   naam: Samenwerkingtype
   soort: waardenlijst
   archi: id-3636bf7f0d7548e39787e207017c104c
-  definitie: 'Belastingsamenwerking, ICT-samenwerking (zoals Dimpact), omgevingsdienst; een beginlijst, die de functioneel beheerder aanvult. De migratie voegt de huidige typen toe die er niet in staan ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [omzetting](../data-migratie/data-migratie-omzetting.md#waarden-samenwerkingstype)).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
+  definitie: 'Het werkgebied van een samenwerking, niet haar rechtsvorm: ICT-samenwerking (zoals Dimpact), belastingsamenwerking, omgevingsdienst, sociaal domein, archiefdienst, ambtelijke fusie, meerdere domeinen; een beginlijst, die de functioneel beheerder beheert. Hoe de huidige typen overgaan: [omzetting](../data-migratie/data-migratie-omzetting.md#waarden-samenwerkingstype).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype; besluit van de product owner, 2026-12-15 (beginlijst)'
   beheer: functioneel beheerder
   giv:
     ontbreekt: true
@@ -567,6 +567,38 @@ begrippen:
   van: samenwerkingtype
   definitie: Omgevingsdienst van gemeenten en provincie.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Samenwerkingtype'
+- id: samenwerkingtype-sociaal-domein
+  naam: Sociaal domein
+  ui:
+    uitleg: Gemeenten die samen taken in het sociaal domein uitvoeren, zoals jeugdzorg of werk en inkomen.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Samenwerking voor taken in het sociaal domein.
+  bron: '[testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B016; besluit van de product owner, 2026-12-15'
+- id: samenwerkingtype-archiefdienst
+  naam: Archiefdienst
+  ui:
+    uitleg: Een regionale dienst die de archieven van gemeenten beheert.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Regionale archiefdienst van gemeenten.
+  bron: '[testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B016; besluit van de product owner, 2026-12-15'
+- id: samenwerkingtype-ambtelijke-fusie
+  naam: Ambtelijke fusie
+  ui:
+    uitleg: Zelfstandige gemeenten met samen één ambtelijke organisatie.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Gemeenten die bestuurlijk zelfstandig zijn en één ambtelijke organisatie delen.
+  bron: '[testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B016; besluit van de product owner, 2026-12-15'
+- id: samenwerkingtype-meerdere-domeinen
+  naam: Meerdere domeinen
+  ui:
+    uitleg: Gemeenten die op meer dan één gebied samenwerken.
+  soort: waarde
+  van: samenwerkingtype
+  definitie: Samenwerking voor taken in meer dan één domein.
+  bron: '[testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B016; besluit van de product owner, 2026-12-15'
 - id: registratiestatus
   naam: Registratiestatus
   soort: waardenlijst

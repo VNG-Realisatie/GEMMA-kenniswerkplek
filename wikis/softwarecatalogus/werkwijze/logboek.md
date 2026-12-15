@@ -2,6 +2,10 @@
 
 Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
 
+## 2026-12-15
+
+- Vragen over Organisatie beantwoord door de product owner: afnemers en VNG zien alle contactgegevens van contactpersonen, anderen alleen de naam met een contactformulier (Organisatie 70); het samenwerkingtype begint met zeven waarden, met een bijgewerkte omzetting.
+
 ## 2026-12-13
 
 - UX en Niet-functioneel beoordeeld door de redacteur: NL DS is uitgangspunt, geen voorschrift; geen UX-deskundige in de specificatie; referentiecomponenten eerst alleen met een zoekbare keuzelijst; Axe en WAVE op elk soort scherm; ontwikkel en test zijn van de opdrachtnemer; elke pagina en handeling binnen 2 seconden, bezig-teken na 1 en voortgang na 10 seconden; documentatie bijgewerkt bij elke oplevering; beschikbaarheid, back-up en herstel in de SLA.
