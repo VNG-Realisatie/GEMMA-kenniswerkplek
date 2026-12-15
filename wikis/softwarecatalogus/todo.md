@@ -25,10 +25,6 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 - [ ] **BIV-niveau.** Het model kent laag, midden en hoog; geen bron bevestigt dat. Klopt dat, of gebruiken gemeenten een andere indeling (BBN-niveaus van de BIO)? Is de GEMMA-schaal 1, 2, 3 gelijk aan laag, midden, hoog? PvE 37.
 - [ ] **Kosten van een overeenkomst: met of zonder btw.** Zijn Eenmalige en Jaarlijkse kosten inclusief of exclusief btw? [Gebruik 36](specificaties/eisen/gebruik.md#36-contractinformatie).
 
-### Toegangsbeveiliging
-
-- [ ] **De laatste contactpersoon verwijdert zijn account.** Nu kan dat alleen met een opvolger. Akkoord, of mag hij weg, waarna de functioneel beheerder een signaal krijgt? PvE 81; [Toegangsbeveiliging 81](specificaties/eisen/toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie).
-
 ### Beheren content en configuratie
 
 - [ ] **Beginschermen per rol.** Er is één dashboard voor iedereen. Komen er beginschermen per rol? Voorstel: de functioneel beheerder stelt ze samen uit een tekst en vaste blokken (werkvoorraad, nieuwe applicaties, aflopende overeenkomsten, aanmeldingen). PvE 26 (Wens).

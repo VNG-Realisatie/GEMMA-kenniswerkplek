@@ -5,6 +5,7 @@ Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../
 ## 2026-12-15
 
 - Vragen over Organisatie beantwoord door de product owner: afnemers en VNG zien alle contactgegevens van contactpersonen, anderen alleen de naam met een contactformulier (Organisatie 70); het samenwerkingtype begint met zeven waarden, met een bijgewerkte omzetting.
+- Vraag over Toegangsbeveiliging 81 beantwoord door de product owner: de laatste contactpersoon kan zijn account verwijderen, met een melding aan de functioneel beheerder.
 
 ## 2026-12-13
 

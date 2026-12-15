@@ -305,7 +305,8 @@ Geen.
 - Een account is altijd aan minstens één organisatie gekoppeld, en kan aan meer organisaties gekoppeld zijn.
 - Verwijdert de functioneel beheerder een organisatie ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), of wordt VNG registratiebeheerder omdat haar aanbod nog wordt gebruikt, dan vervallen haar accountkoppelingen en worden de accounts verwijderd die daarna geen organisatie meer hebben. De catalogus toont hem vooraf welke accounts dat zijn en vraagt om bevestiging. Een account dat ook aan een andere organisatie is gekoppeld, blijft bestaan.
 - Trekt een beheerder de laatste accountkoppeling van een account in, dan vraagt de catalogus om bevestiging en wordt het account verwijderd *(afgeleid: een account heeft altijd een organisatie)*.
-- Wordt een account verwijderd, door de functioneel beheerder, door de gebruiker zelf of omdat het geen organisatie meer heeft, dan vervallen na een waarschuwing zijn rollen als contactpersoon, zoals bij het intrekken van een accountkoppeling ([78](#78-collegas-toegang-geven)). Is het de laatste contactpersoon van een organisatie die blijft, dan kan het pas weg als er een opvolger is.
+- Wordt een account verwijderd, door de functioneel beheerder, door de gebruiker zelf of omdat het geen organisatie meer heeft, dan vervallen na een waarschuwing zijn rollen als contactpersoon, zoals bij het intrekken van een accountkoppeling ([78](#78-collegas-toegang-geven)). Verwijdert de functioneel beheerder het account van de laatste contactpersoon van een organisatie die blijft, dan wijst hij eerst een opvolger aan.
+- Verwijdert de laatste contactpersoon van een organisatie zelf zijn account, dan vraagt de catalogus eerst om een opvolger. Is die er niet, dan wordt het account toch verwijderd en krijgt de functioneel beheerder een melding, zodat hij een nieuwe contactpersoon regelt; tot dan heeft de organisatie er geen (besluit van de product owner, 2026-12-15).
 - Ook een functioneel beheerder en een VNG-raadpleger zijn gekoppeld aan een organisatie: VNG, met soort organisatie Koepelorganisatie ([79](#79-gebruikersrollen-en-rechten)).
 - Bij samenvoegen ([Organisatie 65](organisatie.md#65-organisaties-samenvoegen)) gaan de accountkoppelingen, met hun gebruikersrollen, mee naar de organisatie die blijft.
 - Wordt een organisatie Inactief ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), dan geeft een accountkoppeling met haar geen rechten meer; de accountkoppeling blijft bewaard en geldt weer als de organisatie opnieuw Actief wordt.
@@ -316,7 +317,7 @@ Geen.
 
 **Open vragen**
 
-- **De laatste contactpersoon van een organisatie verwijdert zijn account.** Mag dat zonder opvolger, met een signaal aan de functioneel beheerder? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ### 82 Toegang vragen bij een bestaande organisatie
 
@@ -467,6 +468,7 @@ Geen.
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-15 | [81](#81-altijd-gekoppeld-aan-een-organisatie) | De laatste contactpersoon van een organisatie kan zijn eigen account verwijderen zonder opvolger; de functioneel beheerder krijgt dan een melding. De open vraag vervalt. | Wie vertrekt, moet zijn gegevens kunnen laten verwijderen. Besluit van de product owner, 2026-12-15. |
 | 2026-12-15 | [78](#78-collegas-toegang-geven) | Het formulier zegt bij een contactpersoon van een aanbieder dat zijn naam publiek zichtbaar is en zijn contactgegevens gedeeld worden met gemeenten, samenwerkingen en VNG. | Besluit van de product owner, 2026-12-15 ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)). |
 | 2026-12-14 | 78–84 | Termen van het GIV-Gemeenten: soort organisatie en Gebruikersaccount; bij 78 vervalt de functie van een gebruiker. Geen wijziging van de inhoud. | Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-13. |
 | 2026-12-14 | [78](#78-collegas-toegang-geven), [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount), [81](#81-altijd-gekoppeld-aan-een-organisatie) | Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon: een account van de eigen organisatie, met een naam die niet leeg kan, zichtbaar zoals datgene waarvoor hij contactpersoon is (R8, R9, R19). Bij het intrekken van een accountkoppeling of het verwijderen van een account vervallen zijn rollen na een waarschuwing; de laatste contactpersoon gaat niet weg zonder opvolger (bij 81 een vraag aan de product owner). De aanmelder wordt bij het activeren ook de eerste contactpersoon. | Een contactpersoon is een rol van een gebruikersaccount namens een organisatie. Besluiten van de redacteur, 2026-12-12 en 2026-12-13 ([plan impact GIV-Gemeenten](../../werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)). |
