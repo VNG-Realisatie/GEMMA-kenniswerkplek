@@ -48,6 +48,11 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 - [ ] **Kleuren voor de donkere weergave.** De VNG-huisstijl heeft ze niet. Staan ze in de huisstijldocumenten van de leverancier, of stelt VNG ze vast? [Vormgeving en componenten](specificaties/eisen/ux-vormgeving.md#huisstijl-en-weergave).
 - [ ] **Logo: bestandssoorten en grootte.** Welke bestandssoorten (PNG, JPG, ook SVG?) en welke maximale grootte? [Formulieren en invoer](specificaties/eisen/ux-formulier-richtlijnen.md#invoervelden).
 
+## Voor de tester
+
+- [ ] **Elke testronde in een eigen map.** Het testgereedschap zet een export los in `testbevindingen/`; dan geven de controles fouten. Zet de export ongewijzigd in `testbevindingen/<functiegebied>-testronde-<n>-<datum>/`, met een `manifest.json` ([Bronnen](docs/bronnen.md)).
+- [ ] **Afbeeldingen meeleveren.** De [exports van 2026-12-14](testbevindingen/organisatie-testronde-1-2026-12-14/manifest.json) noemen een map `images/` die niet in de repository staat. Lever die map alsnog aan, en bij een volgende ronde meteen mee.
+
 ## Voor de beheerder van de GEMMA
 
 - [ ] **Status voor alle concepten.** In de release van 2026-10-02 hebben alle 83 bedrijfsobjecten, 2 referentiecomponenten, 1 technologiecomponent en 1 buitengemeentelijke voorziening geen GEMMA status, en zijn alle technologiecomponenten *in ontwikkeling*. De catalogus toont alleen concepten *in gebruik* of *einde ondersteuning*; de GEMMA moet deze concepten een status geven, anders zijn het filter op bedrijfsobjecten en de classificatie van systeemsoftware leeg, en kan een afnemer geen gebruik van systeemsoftware registreren (R11) (besluit van de redacteur, 2026-12-13). [Referentiearchitectuur 74](specificaties/eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten).

@@ -159,7 +159,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Applicatie of systeemsoftware (niet verplicht) *(model: Betreft)* | keuze uit Applicatie of systeemsoftware | |
 | Dienst (niet verplicht) *(model: Betreft)* | keuze uit Dienst | |
 | Koppeling (niet verplicht) *(model: Betreft)* | keuze uit Koppeling | |
-| Standaarden (verplicht bij een koppeling zonder maatwerk) *(model: Implementeert)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd, of kies *weet ik niet*. |
+| Standaarden (verplicht bij een koppeling zonder maatwerk, tenzij je weet ik niet kiest) *(model: Implementeert)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd, of kies *weet ik niet*. |
 | Versies in gebruik (niet verplicht) *(model: Betreft versie)* | keuze uit Softwareversie (meer dan één) | Kies de versies die je organisatie gebruikt. |
 | Gebruikt voor (verplicht bij een applicatie of systeemsoftware) *(model: Wordt gebruikt voor)* | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. *Uitleg:* Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Deelnemende gemeenten (niet verplicht) *(model: Is voor deelnemer)* | keuze uit Gemeente (meer dan één) | Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert. |

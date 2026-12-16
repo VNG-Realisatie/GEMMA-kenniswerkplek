@@ -1,0 +1,15 @@
+{
+ "titel": "Softwarecatalogus — acceptatietest Organisatie · PvE-63 t/m 65",
+ "versie": "Testronde 1",
+ "status": "bevinding",
+ "opstellers": "testers van VNG (acceptatietest)",
+ "bron": "export uit de testregistratie, 2026-12-14",
+ "ontvangen": "2026-12-14",
+ "aangeleverd_door": "testgereedschap, als Markdown-export in deze repository",
+ "pve": [
+  "63",
+  "64",
+  "65"
+ ],
+ "opmerking": "Letterlijke export. De map images/ die de exports noemen, is niet meegeleverd. Zelfde rondenummer als de export van 2026-12-09, maar een andere momentopname; de nummers ORG-B betekenen in beide iets anders."
+}

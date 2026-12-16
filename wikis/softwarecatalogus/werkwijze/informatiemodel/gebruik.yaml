@@ -235,7 +235,7 @@ begrippen:
     label: Standaarden
     terug_label: Gebruikt in koppelingen
     toelichting: Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd, of kies *weet ik niet*.
-    verplicht: bij een koppeling zonder maatwerk
+    verplicht: bij een koppeling zonder maatwerk, tenzij je weet ik niet kiest
   soort: relatie
   van: gebruik
   naar: standaardversie

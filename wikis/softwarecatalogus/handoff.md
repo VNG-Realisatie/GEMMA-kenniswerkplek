@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de release note en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08 (tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`).
+Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de release note en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). Vrijgaven op `main`: 2026-12-08 (tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`) en 2026-12-16 (tag `softwarecatalogus-ingedikte-criteria`).
 
 ## Stand
 
@@ -10,13 +10,12 @@ Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is
 - De vorm (criteria in clusters onder de eisen, bronnen per cluster) is een aanname, tot de redacteur anders beslist.
 - [Eisen aan het logisch model](specificaties/informatiemodel%20en%20begrippen/eisen-aan-het-logisch-model.md) noemt de codes van het GIV (Softwaretype, Koppelingtype, Organisatierol); dat is bedoeld, de eisen gebruiken de termen van het GIV-Gemeenten.
 
-Bekende meldingen van de controles, buiten dit werk: `dekking.py` geeft vier fouten (`testbevindingen/data` zonder bronduiding, en drie over `specificaties/testdatabase/testdatabase.md`); `llmwiki lint` drie, over de testexports in `testbevindingen/`, waardoor ook `tests/test_lint.py` faalt. Al het andere is schoon.
+De controles (`dekking.py`, `llmwiki lint`, de tests) zijn schoon. Het testgereedschap bewaart zijn gegevens in `testbevindingen/data/`; een nieuwe export hoort in een map per testronde ([Bronnen](docs/bronnen.md)).
 
 ## Volgende stappen
 
 1. De vragen aan de product owner voorleggen ([todo](todo.md)) en de antwoorden verwerken.
-2. Vrijgeven: na akkoord van de redacteur `development` naar `main` mergen, met een tag.
-3. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
+2. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
 Archi-export: loopt achter op het GIV-Gemeenten. Sinds de laatste export kwamen erbij: Buitengemeentelijke voorziening *realiseert* Standaard, Organisatie *heeft contactpersoon* (was *heeft aanspreekpunt*), de Leverbaarheid van een dienst met haar datum, en de Toelichting van een gebruik. Opnieuw exporteren als de redacteur Archi wil bijwerken; importeren is zijn stap.
 

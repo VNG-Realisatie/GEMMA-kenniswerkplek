@@ -1,5 +1,16 @@
 # Release note specificaties
 
+## Vrijgave 2026-12-16
+
+Vrijgegeven met de tag `softwarecatalogus-ingedikte-criteria`, ten opzichte van de vrijgave van 2026-12-08:
+
+- het [GIV-Gemeenten](../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md) is het informatiemodel; de eisen, de data-migratie en de UX volgen het;
+- de acceptatiecriteria van zeven onderwerpen zijn [ingedikt](../werkwijze/indikken/notitie-ingedikte-criteria.md), met testregels en een [testdatabase](../specificaties/testdatabase/testdatabase.md).
+
+De wijzigingen per eis staan in de sectie *Wijzigingen* van elke pagina.
+
+## Vrijgave 2026-12-08
+
 De besluiten van 2026-12-08 die de specificaties wijzigen, met hun belangrijkste gevolgen, ten opzichte van de stand van 2026-12-03. Vrijgegeven met de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`. De details staan bij de PvE-eisen.
 
 ## Aanbod

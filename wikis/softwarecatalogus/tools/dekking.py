@@ -41,7 +41,7 @@ OVERGESLAGEN_ISSUES = set(range(49, 63))
 ZONDER_SWIMLANE = {"niet-functioneel", "ux", "giv-gemeenten"}
 OVERGESLAGEN_SPEC = OVERGESLAGEN_ISSUES | {28, 29, 47, 48}
 # Pagina's zonder eisen; de UX-richtlijnen en UX-teksten horen bij eis 88 op de pagina ux (besluit van de redacteur, 2026-12-14).
-GEEN_EISEN = {"begrippen", "afbeelding-op-het-giv", "eisen-aan-het-logisch-model", "data-migratie-omzetting", "procesoverzicht", "ux-formulier-richtlijnen", "ux-vormgeving", "ux-teksten", "leeswijzer"}
+GEEN_EISEN = {"begrippen", "afbeelding-op-het-giv", "eisen-aan-het-logisch-model", "data-migratie-omzetting", "procesoverzicht", "ux-formulier-richtlijnen", "ux-vormgeving", "ux-teksten", "leeswijzer", "testdatabase"}
 # Gegenereerde pagina met een eis tussen andere koppen `###`: alleen een kop met een nummer is een eis.
 ALLEEN_GENUMMERDE_EISEN = {"giv-gemeenten"}
 LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -192,7 +192,7 @@ def controleer_bronnen(wiki: Path, res: Resultaat) -> None:
                         ("bronnen/richtlijnen", "richtlijnen"), ("testbevindingen", "testbevindingen")):
         if not (wiki / plek).is_dir():
             continue
-        mappen = [m for m in sorted((wiki / plek).iterdir()) if m.is_dir()]
+        mappen = [m for m in sorted((wiki / plek).iterdir()) if m.is_dir() and m != wiki / "testbevindingen/data"]  # data/: opslag van het testgereedschap, geen testronde
         opgevolgd = {json.loads((m / "manifest.json").read_text(encoding="utf-8")).get("vorige")
                      for m in mappen if (m / "manifest.json").is_file()}
         for map_ in mappen:
