@@ -63,11 +63,11 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder kan de menustructuur aanpassen, zodat hij haar kan inrichten naar de behoeften van de bezoekers van de catalogus ([PvE 22](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De autorisatiematrix geeft bij "Beheren configuratie" "Ja (alles)" aan de functioneel beheerder, en "Nee" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de VNG-raadpleger en de bezoeker ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)). Dit geldt voor 22, 23, 25, 26 en 27.
-- De functioneel beheerder voegt menu-items toe, wijzigt, verwijdert en ordent ze, ook in een tweede niveau, zonder tussenkomst van een ontwikkelaar.
-- Een menu-item verwijst naar een contentpagina ([24](#24-content-publiceren)), naar een functie van de catalogus (zoals een overzicht) of naar een externe site (zoals GEMMA Online).
-- Het menu toont alleen de items voor functies die de gebruiker met zijn rol en actieve organisatie mag gebruiken; een bezoeker zonder account ziet bijvoorbeeld geen item om gebruik te registreren. Er is geen instelling per rol.
+- **O1** De functioneel beheerder kan de menustructuur aanpassen, zodat hij haar kan inrichten naar de behoeften van de bezoekers van de catalogus ([PvE 22](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O2** De autorisatiematrix geeft bij "Beheren configuratie" "Ja (alles)" aan de functioneel beheerder, en "Nee" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de VNG-raadpleger en de bezoeker ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)). Dit geldt voor 22, 23, 25, 26 en 27.
+- **O3** De functioneel beheerder voegt menu-items toe, wijzigt, verwijdert en ordent ze, ook in een tweede niveau, zonder tussenkomst van een ontwikkelaar.
+- **O4** Een menu-item verwijst naar een contentpagina ([24](#24-content-publiceren)), naar een functie van de catalogus (zoals een overzicht) of naar een externe site (zoals GEMMA Online).
+- **O5** Het menu toont alleen de items voor functies die de gebruiker met zijn rol en actieve organisatie mag gebruiken; een bezoeker zonder account ziet bijvoorbeeld geen item om gebruik te registreren. Er is geen instelling per rol.
 
 **Conflicten**
 
@@ -92,16 +92,16 @@ Geen.
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder kan toelichtende teksten en foutmeldingen maken en wijzigen, zodat formulieren en andere functies zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden ([PvE 23](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- De formulieren zijn in elk geval die voor het registreren van applicaties, koppelingen en diensten, het aanmeldformulier van organisaties en het gebruikersbeheer *(afgeleid: PvE 2, 17 en 40 vragen registreren van aanbod en gebruik; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden) en [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven) hebben eigen formulieren)*. De toelichting per soort organisatie in het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) is zo'n tekst.
-- Een foutmelding informeert de gebruiker op een juiste manier dat er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
-- De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
-- Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
-- De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
-- Label, toelichting en aanvullende uitleg horen bij een attribuut of relatie uit het informatiemodel en zijn op elk formulier gelijk; de beginstand staat in [UX-teksten](ux-teksten.md), en de functioneel beheerder kan elk label vervangen ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten); besluit van de redacteur, 2026-12-10).
-- De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
+- **O1** De functioneel beheerder kan toelichtende teksten en foutmeldingen maken en wijzigen, zodat formulieren en andere functies zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden ([PvE 23](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O2** Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
+- **O3** De formulieren zijn in elk geval die voor het registreren van applicaties, koppelingen en diensten, het aanmeldformulier van organisaties en het gebruikersbeheer *(afgeleid: PvE 2, 17 en 40 vragen registreren van aanbod en gebruik; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden) en [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven) hebben eigen formulieren)*. De toelichting per soort organisatie in het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) is zo'n tekst.
+- **O4** Een foutmelding informeert de gebruiker op een juiste manier dat er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O5** Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
+- **O6** De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
+- **O7** Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
+- **O8** De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
+- **O9** Label, toelichting en aanvullende uitleg horen bij een attribuut of relatie uit het informatiemodel en zijn op elk formulier gelijk; de beginstand staat in [UX-teksten](ux-teksten.md), en de functioneel beheerder kan elk label vervangen ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten); besluit van de redacteur, 2026-12-10).
+- **O10** De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
 
 **Conflicten**
 
@@ -126,13 +126,13 @@ Geen.
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder kan verschillende soorten content publiceren, in elk geval tekst, video, nieuwsberichten en documenten, om gebruikers te informeren over de catalogus en uit te leggen hoe zij die gebruiken ([PvE 24](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De autorisatiematrix geeft bij "Beheren content" "Ja (alles)" aan de functioneel beheerder, en "Nee" aan alle andere rollen ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- Gepubliceerde content voldoet aan de eisen van digitale toegankelijkheid: "De softwarecatalogus voldoet aan de eisen van digitoegankelijk" ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De functioneel beheerder maakt, wijzigt en verwijdert zonder ontwikkelaar pagina's met opgemaakte tekst, afbeeldingen, ingesloten video en documenten om te downloaden, en nieuwsberichten met een publicatiedatum.
-- Content is pas zichtbaar na publiceren en kan weer worden teruggetrokken.
-- Content is openbaar, tenzij de functioneel beheerder een pagina of bericht beperkt tot ingelogde gebruikers of tot bepaalde gebruikersrollen, bijvoorbeeld uitleg voor gebruik-beheerders.
-- Video wordt getoond zonder dat een bezoeker cookies van derden krijgt of wordt gevolgd voordat hij daarmee instemt; welk platform de video levert, is een keuze voor de bouw.
+- **O1** De functioneel beheerder kan verschillende soorten content publiceren, in elk geval tekst, video, nieuwsberichten en documenten, om gebruikers te informeren over de catalogus en uit te leggen hoe zij die gebruiken ([PvE 24](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O2** De autorisatiematrix geeft bij "Beheren content" "Ja (alles)" aan de functioneel beheerder, en "Nee" aan alle andere rollen ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
+- **O3** Gepubliceerde content voldoet aan de eisen van digitale toegankelijkheid: "De softwarecatalogus voldoet aan de eisen van digitoegankelijk" ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O4** De functioneel beheerder maakt, wijzigt en verwijdert zonder ontwikkelaar pagina's met opgemaakte tekst, afbeeldingen, ingesloten video en documenten om te downloaden, en nieuwsberichten met een publicatiedatum.
+- **O5** Content is pas zichtbaar na publiceren en kan weer worden teruggetrokken.
+- **O6** Content is openbaar, tenzij de functioneel beheerder een pagina of bericht beperkt tot ingelogde gebruikers of tot bepaalde gebruikersrollen, bijvoorbeeld uitleg voor gebruik-beheerders.
+- **O7** Video wordt getoond zonder dat een bezoeker cookies van derden krijgt of wordt gevolgd voordat hij daarmee instemt; welk platform de video levert, is een keuze voor de bouw.
 
 **Conflicten**
 
@@ -159,14 +159,14 @@ Geen.
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder kan filteropties in overzichten toevoegen, aanpassen en verwijderen, en hun volgorde bepalen ([PvE 25](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); [#27](../../bronduidingen/issues/27.md), Inzichten)*.
-- De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../../bronduidingen/issues/27.md), Inzichten)*.
-- Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *is geregistreerd door* alleen voor gebruikers van afnemers en van VNG ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
+- **O1** De functioneel beheerder kan filteropties in overzichten toevoegen, aanpassen en verwijderen, en hun volgorde bepalen ([PvE 25](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O2** Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
+- **O3** Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); [#27](../../bronduidingen/issues/27.md), Inzichten)*.
+- **O4** De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../../bronduidingen/issues/27.md), Inzichten)*.
+- **O5** Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *is geregistreerd door* alleen voor gebruikers van afnemers en van VNG ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
 
-- De functioneel beheerder stelt per overzicht (aanbod, applicatieoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters zichtbaar zijn, in welke volgorde, en met welk label en welke toelichting ([23](#23-toelichtende-teksten-en-foutmeldingen)).
-- Een filter dat een eis voorschrijft, kan de functioneel beheerder verplaatsen en een ander label geven, maar niet verwijderen.
+- **O6** De functioneel beheerder stelt per overzicht (aanbod, applicatieoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters zichtbaar zijn, in welke volgorde, en met welk label en welke toelichting ([23](#23-toelichtende-teksten-en-foutmeldingen)).
+- **O7** Een filter dat een eis voorschrijft, kan de functioneel beheerder verplaatsen en een ander label geven, maar niet verwijderen.
 
 **Conflicten**
 
@@ -193,19 +193,19 @@ Geen.
 
 *Eén dashboard*
 
-- Voorlopig is er één dashboard voor iedereen; elke gebruiker begint daarop. Beginschermen per rol, zoals PvE 26 vraagt, zijn een vraag aan de product owner ([todo](../../todo.md)).
-- Het dashboard heeft één tekst voor iedereen, die de functioneel beheerder als content beheert ([24](#24-content-publiceren)); alleen hij wijzigt het dashboard: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- Een bezoeker zonder account ziet het dashboard zonder blokken *(afgeleid: één dashboard voor iedereen; blokken horen bij de rollen van een account)*.
+- **O1** Voorlopig is er één dashboard voor iedereen; elke gebruiker begint daarop. Beginschermen per rol, zoals PvE 26 vraagt, zijn een vraag aan de product owner ([todo](../../todo.md)).
+- **O2** Het dashboard heeft één tekst voor iedereen, die de functioneel beheerder als content beheert ([24](#24-content-publiceren)); alleen hij wijzigt het dashboard: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
+- **O3** Een bezoeker zonder account ziet het dashboard zonder blokken *(afgeleid: één dashboard voor iedereen; blokken horen bij de rollen van een account)*.
 
 *Blokken*
 
-- Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie; heeft het account daar meer rollen, dan de blokken van al die rollen, zonder dubbele blokken.
-- Een blok toont alleen wat de gebruikersrol en de soort organisatie van de actieve organisatie toestaan *(afgeleid: inzage en rechten volgen de actieve organisatie, [Toegangsbeveiliging 83 en 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
-- De werkvoorraad van de gebruik-beheerder met de voorgestelde gebruiken ([Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen)) is een blok op het dashboard; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit.
-- De werkvoorraad van de functioneel beheerder met de aanmeldingen die op beoordeling wachten ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) en de signalen uit het register ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is een blok op het dashboard.
-- Na de migratie toont het blok *Aan te vullen* de beheerder de gemigreerde objecten van zijn organisatie waaraan een verplicht gegeven ontbreekt: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
-- De aanbod-beheerder krijgt het signaal van een applicatie die een derde onder zijn organisatie registreerde "op dashboard of iets dergelijks" ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), [#8](../../bronduidingen/issues/8.md) r14).
-- De rollen zijn de vijf gebruikersrollen van [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); CISO en inkoper zijn geen rol *(afgeleid: besluit van de redacteur bij Toegangsbeveiliging 79)*.
+- **O4** Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie; heeft het account daar meer rollen, dan de blokken van al die rollen, zonder dubbele blokken.
+- **O5** Een blok toont alleen wat de gebruikersrol en de soort organisatie van de actieve organisatie toestaan *(afgeleid: inzage en rechten volgen de actieve organisatie, [Toegangsbeveiliging 83 en 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
+- **O6** De werkvoorraad van de gebruik-beheerder met de voorgestelde gebruiken ([Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen)) is een blok op het dashboard; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit.
+- **O7** De werkvoorraad van de functioneel beheerder met de aanmeldingen die op beoordeling wachten ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) en de signalen uit het register ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is een blok op het dashboard.
+- **O8** Na de migratie toont het blok *Aan te vullen* de beheerder de gemigreerde objecten van zijn organisatie waaraan een verplicht gegeven ontbreekt: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
+- **O9** De aanbod-beheerder krijgt het signaal van een applicatie die een derde onder zijn organisatie registreerde "op dashboard of iets dergelijks" ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), [#8](../../bronduidingen/issues/8.md) r14).
+- **O10** De rollen zijn de vijf gebruikersrollen van [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); CISO en inkoper zijn geen rol *(afgeleid: besluit van de redacteur bij Toegangsbeveiliging 79)*.
 
 **Conflicten**
 
@@ -230,13 +230,13 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 
 **Acceptatiecriteria**
 
-- De functioneel beheerder kan aangeven over welke velden de zoekmachine zoekt ([PvE 27](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- De functioneel beheerder kan invloed uitoefenen op de zoekresultaten door ze te waarderen ([PvE 27](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- De zoekmachine vindt en toont geen gegevens die de zoekende gebruiker niet mag inzien *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
+- **O1** De functioneel beheerder kan aangeven over welke velden de zoekmachine zoekt ([PvE 27](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O2** De functioneel beheerder kan invloed uitoefenen op de zoekresultaten door ze te waarderen ([PvE 27](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- **O3** Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
+- **O4** De zoekmachine vindt en toont geen gegevens die de zoekende gebruiker niet mag inzien *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
 
-- Waarderen is een gewicht per doorzocht veld, zodat bijvoorbeeld een treffer in de naam boven een treffer in de beschrijving komt; een gewijzigd gewicht verandert zonder ontwikkelaar de volgorde van de resultaten.
-- De functioneel beheerder kan geen object, zoals een applicatie of een aanbieder, bovenaan de zoekresultaten zetten; zo blijft de catalogus neutraal tegenover aanbieders.
+- **O5** Waarderen is een gewicht per doorzocht veld, zodat bijvoorbeeld een treffer in de naam boven een treffer in de beschrijving komt; een gewijzigd gewicht verandert zonder ontwikkelaar de volgorde van de resultaten.
+- **O6** De functioneel beheerder kan geen object, zoals een applicatie of een aanbieder, bovenaan de zoekresultaten zetten; zo blijft de catalogus neutraal tegenover aanbieders.
 
 **Conflicten**
 

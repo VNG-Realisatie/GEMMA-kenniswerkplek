@@ -395,7 +395,6 @@ Uitgewerkt in [GIV-Gemeenten 93](../informatiemodel%20en%20begrippen/giv-gemeent
 - Elke pagina en elke handeling is binnen 2 seconden klaar, gemeten op de productieomgeving; voor het plotten van een view geldt de norm van [Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view) (besluit van de redacteur, 2026-12-13).
 - Een melding zegt in gewone taal wat er misging en wat de gebruiker kan doen; een technische foutcode is nooit de enige uitleg.
 - Een fout in een veld staat bij dat veld; de tekst, de plaats en de samenvatting boven het formulier staan in [UX, Formulieren en invoer](ux-formulier-richtlijnen.md#validatie-en-foutmeldingen).
-- Na een fout blijft de invoer van de gebruiker bewaard.
 
 ## Werkwijze
 

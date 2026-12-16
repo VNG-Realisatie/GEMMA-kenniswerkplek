@@ -8,6 +8,8 @@ bijgewerkt: 2026-12-14
 
 De specificaties werken het programma van eisen (PvE) uit tot toetsbare eisen. Het PvE blijft de baseline: wat het zegt, blijft zichtbaar; de specificatie voegt acceptatiecriteria toe. Product owner: lees *Pagina's* en *Een eis lezen*. Bouwer: lees alles.
 
+Voor elk scherm en elke handeling gelden, naast de eis zelf: [UX 88](eisen/ux.md#88-intuïtief-en-eenvoudig-te-gebruiken) met zijn richtlijnen, [toegankelijkheid (89)](eisen/niet-functioneel.md#89-digitale-toegankelijkheid), [logging (90)](eisen/niet-functioneel.md#90-logging-van-activiteiten), [publieke formulieren (92)](eisen/niet-functioneel.md#92-inloggen-met-twee-factoren), [fouten en wachten (102)](eisen/niet-functioneel.md#102-informeren-bij-een-fout) en de [rechten (79)](eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+
 ## Pagina's
 
 | Pagina's | Wat |
@@ -38,7 +40,7 @@ Een eis heeft een kenmerkentabel, acceptatiecriteria, conflicten en open vragen.
 - **Prioriteit** is *Eis* of *Wens*, zoals in het PvE.
 - **Herkomst** is *bestaand* (zoals in het PvE), *gewijzigd*, *aanvullend* (niet in het PvE) of *vervallen*.
 - **Status** is *baseline* (alleen het PvE), *voorgesteld* (een concept-document of issue) of *vastgesteld* (een vastgesteld document).
-- **Acceptatiecriteria** zijn toetsbaar; de bouwer bouwt ernaar. **Conflicten** zijn bronnen die elkaar tegenspreken; **open vragen** zijn nog niet beslist en leveren nog geen criterium.
+- **Acceptatiecriteria** zijn toetsbaar; de bouwer bouwt ernaar. **Conflicten** zijn bronnen die elkaar tegenspreken; **open vragen** zijn nog niet beslist en leveren nog geen criterium. Het nummer voor een criterium (**O1**, **O2**) telt per eis en blijft bij dat criterium horen: *63-O1* is het eerste criterium van eis 63.
 
 ## Bronnen
 

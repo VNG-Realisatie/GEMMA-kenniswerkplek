@@ -64,7 +64,6 @@ De criteria zijn van twee soorten. Automatische tests controleren of concrete af
 - Formulieren volgen [Formulieren en invoer](ux-formulier-richtlijnen.md), schermen volgen [Vormgeving en componenten](ux-vormgeving.md), en elk gegeven heeft de tekst uit [UX-teksten](ux-teksten.md) of de tekst die de functioneel beheerder ervoor in de plaats zette ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). Een andere oplossing mag alleen als een toets met gebruikers laat zien dat zij beter werkt.
 - Hulptechnologie leest bij elk formulierveld het label voor, en de toelichting en foutmelding bij dat veld.
 - Verplichte velden en invoerbeperkingen zijn ingesteld zoals het informatiemodel ze vraagt.
-- Na een validatiefout blijft alle invoer staan ([102](niet-functioneel.md#102-informeren-bij-een-fout)).
 - Interactieve componenten zijn volledig met het toetsenbord te bedienen en worden door hulptechnologie correct voorgelezen ([89](niet-functioneel.md#89-digitale-toegankelijkheid)).
 - De interface voldoet aan de automatisch toetsbare WCAG-criteria ([89](niet-functioneel.md#89-digitale-toegankelijkheid)) en blijft bruikbaar bij de schermbreedtes en vergrotingen van [Vormgeving en componenten](ux-vormgeving.md#breedtes-en-schermformaten).
 - Knoppen, links en andere interactieve elementen voeren de beschreven handeling uit.
@@ -111,28 +110,25 @@ De inrichting sluit aan bij de taken en verantwoordelijkheden van elke rol: info
 
 - Teksten zijn begrijpelijk, beknopt, taakgericht en consistent: gewone taal, actief, neutraal. De gebruiker heet *je* ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), schrijfwijzer).
 - Geen jargon, onverklaarde afkortingen of interne termen, zoals rolnamen: voor de functioneel beheerder staat *VNG* ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B019). Termen komen uit [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md) en het GIV-Gemeenten, tenzij een begrijpelijker label nodig is: begrijpelijkheid gaat voor letterlijke overname uit het informatiemodel ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B011, B013).
-- Een gegeven heeft overal dezelfde teksten. Een **label** noemt de gevraagde informatie; een **toelichting** helpt het gegeven goed in te vullen of te begrijpen; **aanvullende uitleg** geeft achtergrond die niet nodig is om de taak uit te voeren.
+- Een **label** noemt de gevraagde informatie; een **toelichting** helpt het gegeven goed in te vullen of te begrijpen; **aanvullende uitleg** geeft achtergrond die niet nodig is om de taak uit te voeren.
 - Een **foutmelding** zegt wat het probleem is en, waar het kan, hoe de gebruiker het herstelt ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md)); een **knop** zegt met een concreet werkwoord wat de handeling oplevert.
 - Hoe elke soort tekst eruitziet en waar zij staat: [Formulieren en invoer](ux-formulier-richtlijnen.md#teksten); de teksten zelf: [UX-teksten](ux-teksten.md).
 
 #### 88e Formulieren en invoer
 
 - Een formulier is logisch gegroepeerd en vraagt alleen wat nodig is voor de taak, op het moment dat het ertoe doet.
-- Wat al bekend is of eerder is ingevoerd, wordt niet opnieuw gevraagd ([GOV.UK](../../bronduidingen/richtlijnen/govuk-design-system-2026-12-10.md), question pages; WCAG 2.2 3.3.7).
 - Een invoerveld past bij de soort informatie en de verwachte invoer, en volgt uit type en kardinaliteit in het informatiemodel; verplichte en niet-verplichte invoer zijn duidelijk.
 - Bij relaties en waardenlijsten zijn er passende keuzemogelijkheden en zoeken.
-- Invoer wordt tijdig gecontroleerd, met begrijpelijke aanwijzingen bij een fout; na een fout blijft de invoer staan ([PvE 88](../../bronduidingen/documenten/pve-bijlage-1-2.md); [102](niet-functioneel.md#102-informeren-bij-een-fout)).
 - Bij complexe invoer is er passende ondersteuning, zoals stappen en een overzicht vóór het versturen.
-- Na een handeling bevestigt de catalogus wat is opgeslagen of verstuurd, en wat er nog moet gebeuren.
 - De concrete afspraken: [Formulieren en invoer](ux-formulier-richtlijnen.md).
 
 #### 88f Interactie en feedback
 
 - Interactieve elementen hebben een herkenbare functie en voorspelbaar gedrag (ISO 9241-110, *conformity with user expectations*).
-- De catalogus geeft tijdig feedback op handelingen en wijzigingen van status; duurt een handeling lang, dan ziet de gebruiker dat de catalogus bezig is ([102](niet-functioneel.md#102-informeren-bij-een-fout)).
-- Fouten, waarschuwingen en informatieve meldingen zijn van elkaar te onderscheiden. Bij een fout zegt de melding wat er gebeurde en wat de gebruiker kan doen ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
+- De catalogus geeft tijdig feedback op handelingen en wijzigingen van status.
+- Fouten, waarschuwingen en informatieve meldingen zijn van elkaar te onderscheiden.
 - De gebruiker kan een handeling annuleren of herstellen waar dat zinvol is (*controllability*, interruption by the user).
-- Een ingrijpende of onomkeerbare handeling vraagt om bevestiging, met de gevolgen erbij, zoals bij het niet meer leverbaar maken van een applicatie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
+- De concrete afspraken: [Vormgeving en componenten](ux-vormgeving.md#meldingen-en-bevestigen).
 - Ingevoerde of opgeslagen gegevens gaan niet onbedoeld verloren; de gebruiker ziet of gegevens nog niet zijn opgeslagen, worden verwerkt of zijn opgeslagen (*use error robustness*).
 
 #### 88g Vormgeving en componenten
