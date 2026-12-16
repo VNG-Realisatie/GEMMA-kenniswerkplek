@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de release note en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08 (tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`).
+Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de release note en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). De eerste vrijgave op `main` is die van 2026-12-08 (tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`).
 
 ## Stand
 
@@ -11,22 +11,23 @@ Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is
 ## Volgende stappen
 
 1. De vragen aan de product owner voorleggen ([todo](todo.md)) en de antwoorden verwerken.
-2. De besluiten over de testbevindingen van Organisatie verwerken (zie hieronder).
+2. Pakket 1 (organisatie) indikken (zie hieronder).
 3. Vrijgeven: na akkoord van de redacteur `development` naar `main` mergen, met een tag.
 4. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
 ## Acceptatiecriteria indikken (2026-12-16)
 
-Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md). Stap 1 van pakket 1 (organisatie) is klaar, stap 2 op één vraag na; de specificatie is nog niet gewijzigd.
+Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md). Stap 1 tot en met 3 van pakket 1 (organisatie) zijn klaar, behalve wat op de product owner wacht.
 
-- Per bevinding het criterium: [organisatie-testbevindingen.md](werkwijze/indikken/organisatie-testbevindingen.md). De besluiten, voor de product owner: [feedback](testbevindingen/organisatie-testronde-1-feedback.md).
-- Bij de product owner: de werkwijze bij een herindeling (A of B, zelfde feedback), een aanmelding samenvoegen met een bestaande organisatie ([todo](todo.md)) en de vragen bij [pve-65.md](werkwijze/indikken/pve-65.md). Dat bestand dateert van vóór het besluit over wat overal geldt, en het testgeval Herindeling moet beginnen met een vooraf opgevoerde gemeente.
-- Het GIV-Gemeenten wijzigt: een contactpersoon heeft per organisatie een functie (niet verplicht; zichtbaar voor wie ook het e-mailadres ziet), en een organisatie krijgt een ingangsdatum. De ingangsdatum wacht op de keuze bij de herindeling.
-- Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), `tests/test_modellen.py` heeft één falende test, `informatiemodel.py render --controleer` meldt drie platen, en `test_sc_dekking.py` heeft op Windows `-X utf8` nodig. De exports van 2026-12-14 hebben nog geen map met manifest en bronduiding ([Bronnen](docs/bronnen.md)).
+- Verwerkt: Organisatie 63, 64, 65, 67 en 70, Toegangsbeveiliging 78, 79 en 80, Aanbod 10, en in het GIV-Gemeenten Functie bij de accountkoppeling, Reden van Inactief bij de organisatie en geen contactpersoon bij registratiebeheerder Derde. Per bevinding: [feedback](testbevindingen/organisatie-testronde-1-feedback.md) en [organisatie-testbevindingen.md](werkwijze/indikken/organisatie-testbevindingen.md).
+- Aangehouden door de redacteur (2026-12-16): alle vragen over samenvoegen (PvE 65), ook de herindeling; hij denkt na over een simpelere oplossing. Leg ze nog niet voor aan de product owner.
+- Voor de product owner: de werkwijze bij een herindeling (A of B, zelfde feedback), met de ingangsdatum van een organisatie en de tellingen; een aanmelding samenvoegen met een bestaande organisatie ([todo](todo.md)); de vragen bij [pve-65.md](werkwijze/indikken/pve-65.md). Dat voorstel is op 2026-12-16 opnieuw gemaakt, met de besluiten van die dag; C3 en het testgeval Herindeling wijzigen nog na de keuze over samenvoegen.
+- Vorm (akkoord van de redacteur, 2026-12-16): testregels per criterium op één [testdatabase](werkwijze/indikken/testdatabase.md) voor alle pakketten, die de testset vervangt; vastgelegd in de skill, controle met `tools/testdatabase.py`. De skill heeft het sjabloon; [pve-65.md](werkwijze/indikken/pve-65.md) gaat bij stap 4 op in `organisatie.md`.
+- Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), en `tests/test_modellen.py` heeft één falende test. De exports van 2026-12-14 hebben nog geen map met manifest en bronduiding ([Bronnen](docs/bronnen.md)).
 
-Volgende stap: stap 3, de besluiten verwerken. Denkniveau middel (Opus 5.5). Nieuwe Sessie: ja.
+Volgende stap: stap 4 (indikken). Denkniveau hoog (Opus 5.5). Nieuwe Sessie voor stap 4: ja.
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md, handoff.md, testbevindingen/organisatie-testronde-1-feedback.md en werkwijze/indikken/organisatie-testbevindingen.md. Voer stap 3 van pakket 1 (organisatie) uit: verwerk elk punt met de status Besloten in de eisen die erbij staan (Organisatie 63–65 en 70, Toegangsbeveiliging 78–80, Aanbod 10) en de functie van een contactpersoon in het GIV-Gemeenten (bron: werkwijze/informatiemodel/*.yaml). Wat op de product owner wacht (herindeling, met de ingangsdatum), blijft staan. Zet bij elk gewijzigd criterium het besluit, nummer nieuwe criteria met nummeren.py, en werk de punten in todo.md onder Testbevindingen verwerken bij. Nog niet indikken. Commit niet; leg het resultaat eerst voor, met vragen één voor één, kort, met opties en advies.
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Voer stap 4 van pakket 1 (organisatie) uit met skill softwarecatalogus-criteria-indikken, met werkwijze/indikken/pve-65.md als basis. De herindeling wacht op de product owner: laat PvE 65-O10 en 66-O12 staan en noem de vraag. Commit niet; leg het voorstel eerst voor, met vragen één voor één, kort, met opties en advies.
 
 ## Advies en startprompt
 
