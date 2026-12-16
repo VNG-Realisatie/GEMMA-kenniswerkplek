@@ -26,9 +26,15 @@ Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md).
 - Stap 6 (overnemen in de specificatie) neemt ook Aanbod 6-O10 en drie herstelpunten in de UX-teksten mee (zie *Getoetst aan*).
 - Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), en `tests/test_modellen.py` heeft één falende test.
 
-Volgende stap: pakket 2 (toegangsbeveiliging), terwijl pakket 1 bij de product owner ligt. Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+Pakket 2 (toegangsbeveiliging): stap 4 is klaar.
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 2 (toegangsbeveiliging) met skill softwarecatalogus-criteria-indikken; pakket 1 ligt bij de product owner. Commit niet; leg vragen één voor één voor, kort, met opties en advies.
+- Voorstel: [toegangsbeveiliging.md](werkwijze/indikken/toegangsbeveiliging.md), 8 eisen, van 133 naar 26 criteria in 7 clusters. De autorisatiematrix en de tabel *Wie ziet welk aanbod* blijven in 79. De testdatabase is aangevuld (Tom Wit, invoer van de tests).
+- Geen open vragen: bij 8 punten is het advies verwerkt in de criteria, en de vragen zijn weggehaald (werkwijze van de redacteur, 2026-12-16: alleen vragen bij grote onzekerheid).
+- Bij het overnemen van pakket 1 mee te nemen: een reden voor het domein in de testregel van Aanmelding activeren (C11), de accountkoppelingen bij VNG als registratiebeheerder in Organisatie verwijderen (C28), en wie contactpersonen aanwijst één keer (zie *Getoetst aan* in het voorstel van pakket 2).
+
+Volgende stap: pakket 2 voorleggen aan de product owner zodra pakket 1 terug is; intussen pakket 3 (aanbod vastleggen). Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 3 (aanbod-vastleggen) met skill softwarecatalogus-criteria-indikken; pakket 1 ligt bij de product owner, pakket 2 wacht. Commit niet; vraag alleen bij grote onzekerheid, anders het advies verwerken.
 
 ## Advies en startprompt
 

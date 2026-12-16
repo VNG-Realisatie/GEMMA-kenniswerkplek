@@ -27,7 +27,7 @@ De website is `www.<naam>.example` en het algemene e-mailadres `info@<naam>.exam
 
 ## Gebruikersaccount en accountkoppeling
 
-Elk account is Actief en heeft een ingestelde tweede factor. Het e-mailadres is `<voornaam>@test.example`, in een mailbox die de tester kan openen. Een bezoeker is een venster zonder account.
+Elk account is Actief en heeft een ingestelde tweede factor, behalve Tom: die is Uitgenodigd, en zijn uitnodiging ging 8 dagen geleden uit en is verlopen. Het e-mailadres is `<voornaam>@test.example`, in een mailbox die de tester kan openen. Een bezoeker is een venster zonder account.
 
 | Account | Achternaam | Is gekoppeld aan | Gebruikersrol | Functie |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@ Elk account is Actief en heeft een ingestelde tweede factor. Het e-mailadres is 
 | Ria | Prins | Gemeente Oost | Gebruik-raadpleger | |
 | Wim | Maas | Gemeente West | Gebruik-beheerder | |
 | Wim | Maas | Samenwerking Ring | Gebruik-beheerder | |
+| Tom | Wit | Gemeente West | Gebruik-raadpleger | |
 | Daan | Visser | Gemeente Dal | Aanbod-beheerder, Gebruik-beheerder | |
 
 ## Softwareproduct en softwareversie
@@ -124,9 +125,13 @@ Niet in de beginstand: deze organisaties en personen voert een test in.
 | Community Bron | Community | Bram Kok, met het aanmeldformulier |
 | Gemeente Meer | Gemeente | Fatima, bij het opvoeren |
 | Leverancier Kust | Leverancier | Pieter, als ontbrekende aanbieder |
+| Community Haven | Community | Ria, met het aanmeldformulier |
 
 - Bram Kok (`bram@test.example`) meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account.
 - Mila Groen (`mila@test.example`) wordt contactpersoon van Gemeente Meer.
+- Lotte (`lotte@test.example`) voegt Pieter toe aan Gemeente Oost, zonder naam.
+- Eva Bos (`eva@test.example`) vraagt toegang bij Gemeente Oost.
+- Iris Mol (`iris@test.example`) voegt Fatima toe aan Gemeente Dal.
 
 ## Tests die overal gelden
 
