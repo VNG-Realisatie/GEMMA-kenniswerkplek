@@ -82,6 +82,7 @@ begrippen:
     ui:
       label: Licentie
       toelichting: Bijvoorbeeld MIT of GPL.
+      verplicht: bij open source
     groep: Licentie
     definitie: Naam van de licentie.
     type: waardenlijst
@@ -118,7 +119,9 @@ begrippen:
     naam: Datum niet meer leverbaar
     ui:
       toelichting: Mag in de toekomst liggen.
+      verplicht: bij niet meer leverbaar
     definitie: Datum vanaf wanneer het softwareproduct niet meer leverbaar is; mag in de toekomst liggen.
+    regel: Verplicht bij Niet meer leverbaar.
     type: datum
     kardinaliteit: 0..1
     bron: 'besluit van de product owner, 2026-12-15 ([Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren))'
@@ -236,8 +239,10 @@ begrippen:
     ui:
       label: Datum einde ondersteuning
       toelichting: Mag in de toekomst liggen.
+      verplicht: bij einde ondersteuning
     groep: Datum per ondersteuningsstatus
     definitie: Datum waarop de versie de ondersteuningsstatus *einde ondersteuning* kreeg of krijgt; mag in de toekomst liggen.
+    regel: Verplicht bij Einde ondersteuning.
     type: datum
     kardinaliteit: 0..1
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (datum per status, zoals de huidige catalogus en het GIV)'
@@ -246,9 +251,15 @@ begrippen:
       element: einddatumOndersteuning
 - id: dienst
   naam: Dienst
+  ui:
+    keuzes:
+      soort dienst:
+        samen_met: diensttype
+        verplicht: true
+        toelichting: Kies de soort die het best beschrijft welke dienst je aanbiedt.
   soort: entiteit
   archi: id-ea43938826e945baaaf519f76ee6ccf9
-  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien (R4), met een omschrijving, en een diensttype als het geen hostingdienst is.'
+  definitie: '"Een afgebakende prestatie van een persoon of organisatie (de dienstverlener), die voorziet in een behoefte van haar omgeving", aangeboden voor een of meer applicaties en koppelingen, of een [hostingdienst](#hostingdienst) waarop softwareproducten en gebruiken draaien (R4), met een omschrijving, een leverbaarheid, en een diensttype als het geen hostingdienst is.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst (voorzieningaanbod); besluit van de redacteur, 2026-12-02 (omschrijving, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)); besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de product owner, 2026-12-15 (geen prijsvorm)'
   andere_termen: '#144 r4: dienstverlener (geen soort organisatie). PvE 18: leverancier. PvE 12, 16 (geciteerd in [#14](../../bronduidingen/issues/14.md), [#36](../../bronduidingen/issues/36.md)): dienstverlener als aanbieder van een dienst'
   giv:
@@ -266,8 +277,6 @@ begrippen:
       element: naam
   - id: diensttype
     naam: Diensttype
-    ui:
-      toelichting: Kies het type dat het best beschrijft welke dienst je aanbiedt.
     definitie: Soort dienst.
     regel: Precies één bij een dienst die geen hostingdienst is; die heeft er geen.
     type: waardenlijst
@@ -286,6 +295,29 @@ begrippen:
     bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie)'
     giv:
       element: omschrijving
+  - id: leverbaarheid
+    naam: Leverbaarheid
+    ui:
+      toelichting: Kun je deze dienst nog aan nieuwe klanten leveren?
+    definitie: Of de aanbieder de dienst nog aan nieuwe afnemers levert.
+    type: waardenlijst
+    waardenlijst: leverbaarheid
+    kardinaliteit: '1'
+    bron: 'besluit van de redacteur, 2026-12-16 (zoals bij een softwareproduct, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie))'
+    giv:
+      ontbreekt: true
+  - id: datum-niet-meer-leverbaar
+    naam: Datum niet meer leverbaar
+    ui:
+      toelichting: Mag in de toekomst liggen.
+      verplicht: bij niet meer leverbaar
+    definitie: Datum vanaf wanneer de dienst niet meer leverbaar is; mag in de toekomst liggen.
+    regel: Verplicht bij Niet meer leverbaar.
+    type: datum
+    kardinaliteit: 0..1
+    bron: 'besluit van de redacteur, 2026-12-16 (zoals bij een softwareproduct, [Aanbod 16](../eisen/aanbod.md#16-diensten-bij-een-applicatie))'
+    giv:
+      ontbreekt: true
   - id: registratiebeheerder
     naam: Registratiebeheerder
     ui:
@@ -446,6 +478,7 @@ begrippen:
     naam: Beschrijving maatwerk
     ui:
       label: Beschrijving van het maatwerk
+      verplicht: bij maatwerk
     definitie: Welke gegevens of welke werking buiten een standaard vallen.
     regel: Verplicht bij Maatwerk ja.
     type: tekst
@@ -514,13 +547,13 @@ begrippen:
   van: applicatie
   naar: referentiecomponent
   kardinaliteit_van: 0..*
-  kardinaliteit_naar: 0..*
+  kardinaliteit_naar: 1..*
   terugnaam: Heeft geschikte applicatie
   archi:
   - id-53609824af5846bfa45fcd12616d64c2
   - id-27c9ef000c214b1880dc346ff1924e06
-  definitie: De opgave van de aanbieder, meer per applicatie; bij een applicatie met registratiebeheerder derde de opgave van die derde, tot de aanbieder de registratie in beheer neemt ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../../bronduidingen/issues/4.md) r5'
+  definitie: De opgave van de aanbieder, een of meer per applicatie, want een afnemer kiest eruit waarvoor zij de applicatie gebruikt ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties)); bij een applicatie met registratiebeheerder derde de opgave van die derde, tot de aanbieder de registratie in beheer neemt ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur); [#4](../../bronduidingen/issues/4.md) r5; uit het indikken van [Aanbod](../eisen/aanbod.md#acceptatiecriteria-aanbod-vastleggen), 2026-12-16 (minstens één)'
   andere_termen: 'PvE 2: classificeren. AMEFF-export: *is geschikt voor*'
   giv:
     element: Referentieconcept beschrijft Voorzieningversie
@@ -565,6 +598,7 @@ begrippen:
     label: Aangeboden voor
     terug_label: Diensten
     toelichting: De software of koppelingen waarvoor je de dienst levert.
+    verplicht: zonder koppeling, behalve bij een hostingdienst
   soort: relatie
   van: dienst
   naar: software
@@ -582,6 +616,7 @@ begrippen:
     label: Aangeboden voor
     terug_label: Diensten
     toelichting: De software of koppelingen waarvoor je de dienst levert.
+    verplicht: zonder software, behalve bij een hostingdienst
   soort: relatie
   van: dienst
   naar: koppeling
@@ -599,6 +634,7 @@ begrippen:
     label: Hostingdiensten
     terug_label: Software op deze dienst
     toelichting: De hostingdiensten waarop de software draait.
+    verplicht: bij SaaS
   soort: relatie
   van: software
   naar: hostingdienst
@@ -744,8 +780,8 @@ begrippen:
     terug_label: Intermediair voor
     terug_uitleg: De koppelingen waarvoor deze software gegevens tussen applicaties doorgeeft.
   archi: id-23f3445a519f48bd9315e59a5de36ada
-  definitie: 'De intermediair van de koppeling: een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*; besluit van de redacteur, 2026-12-12 (hoogstens één)'
+  definitie: 'De intermediair van de koppeling: een softwareproduct dat geschikt is voor een referentiecomponent of technologiecomponent die de GEMMA als intermediair aanwijst, op de view *Definitie intermediaircomponenten*, zoals de Gemeentelijke servicebuscomponent, de Gegevensdistributiecomponent of een API-gateway. Hoogstens één: een keten via twee intermediairs is twee koppelingen. De intermediair hoort bij de identiteit van de koppeling (R10), en zijn aanbieder is een betrokken aanbieder (R15).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *gerealiseerd met intermediair*; view *Definitie intermediaircomponenten*; besluit van de redacteur, 2026-12-12 (hoogstens één); besluit van de redacteur, 2026-12-16 (de view wijst de intermediairs aan, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren))'
   andere_termen: 'Archi-model: *gerealiseerd met intermediair*; eerder in de wiki: Intermediair'
   giv:
     ontbreekt: true
@@ -773,6 +809,7 @@ begrippen:
     label: Standaarden
     terug_label: Ondersteund in aansluitingen
     toelichting: Kies de standaardversies die deze aansluiting ondersteunt.
+    verplicht: zonder maatwerk
   soort: relatie
   van: aansluiting
   naar: standaardversie
@@ -876,12 +913,12 @@ begrippen:
   definitie: 'Aanbieder: minstens één betrokken aanbieder geeft een ondersteuningsniveau anders dan Niet ondersteund (R15); die aanbieders houden de gegevens van de koppeling bij (aansluitingen, bedrijfsobjecten, toelichting), en een afnemer die haar registreerde, verliest het schrijfrecht, zoals bij het in beheer nemen van een registratie ([Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen)). Afnemer: een afnemer registreerde de koppeling en geen betrokken aanbieder geeft zo''n ondersteuningsniveau; die afnemer houdt de bedrijfsobjecten en de toelichting bij. Aansluitingen legt alleen een betrokken aanbieder vast die zo''n ondersteuningsniveau geeft, ook als VNG registratiebeheerder is (R17); wat een afnemer zelf gebouwd heeft, houdt zij altijd bij in haar gebruik (R18). VNG: de functioneel beheerder, bij een conflict, als geen betrokken aanbieder met zo''n ondersteuningsniveau meer deelneemt, of bij een gemigreerde koppeling tot een betrokken aanbieder zo''n ondersteuningsniveau geeft ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)). Derde komt bij een koppeling niet voor. De kanten, de richting en de intermediair wijzigt niemand: zij bepalen welke koppeling het is (R10). Wie wat mag en wanneer: [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren).'
   bron: besluit van de redacteur, 2026-12-12 (geen eigenaar; registratiebeheerder afnemer, aanbieder of VNG; Niet ondersteund zonder werking, [Gebruik 40](../eisen/gebruik.md#40-koppelingen-registreren)); besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
 - id: r4-dienst-aangeboden-voor
-  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, een hostingdienst is hosting voor minstens één softwareproduct of gebruik
+  naam: Een dienst is aangeboden voor minstens één softwareproduct of koppeling, behalve een hostingdienst
   soort: regel
   nummer: R4
   bij: dienst
-  definitie: 'Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Een hostingdienst hoort bij de softwareproducten en gebruiken die op haar *draaien*; zij *is* niet *aangeboden voor* een softwareproduct of koppeling. Dat geldt ook voor advies.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting); besluit van de product owner, 2026-12-15 (advies staat niet los)'
+  definitie: 'Een dienst staat niet los in de catalogus; zij hoort bij de softwareproducten of koppelingen waarvoor zij wordt aangeboden. Dat geldt ook voor advies. Een hostingdienst *is* niet *aangeboden voor* een softwareproduct of koppeling: softwareproducten en gebruiken *draaien* op haar. Zij kan er zijn voordat er iets op haar draait, want haar aanbieder registreert haar, en wie er software op laat draaien, kiest haar daarna (R12, R13).'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Dienst; besluit van de redacteur, 2026-12-03 (een of meer, [Aanbod 21](../eisen/aanbod.md#21-applicaties-vergelijken)); besluit van de redacteur, 2026-12-12 (hosting); besluit van de product owner, 2026-12-15 (advies staat niet los); uit het indikken van [Aanbod](../eisen/aanbod.md#acceptatiecriteria-aanbod-vastleggen), 2026-12-16 (een hostingdienst zonder software)'
 - id: r10-een-koppeling-per-combinatie
   naam: Er is één koppeling per combinatie van kanten, richting en intermediair
   soort: regel
@@ -920,8 +957,8 @@ begrippen:
 - id: leverbaarheid
   naam: Leverbaarheid
   soort: waardenlijst
-  definitie: 'Of een softwareproduct nog aan nieuwe afnemers wordt geleverd: leverbaar of niet meer leverbaar. Staat los van de ondersteuning, die per versie geldt: een softwareproduct dat niet meer leverbaar is, kan nog ondersteunde versies hebben. Wat dat betekent voor bestaande afnemers: [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren).'
-  bron: 'besluit van de product owner, 2026-12-15'
+  definitie: 'Of een softwareproduct of dienst nog aan nieuwe afnemers wordt geleverd: leverbaar of niet meer leverbaar. Staat bij een softwareproduct los van de ondersteuning, die per versie geldt: een softwareproduct dat niet meer leverbaar is, kan nog ondersteunde versies hebben. Wat dat betekent voor bestaande afnemers: [Aanbod 2](../eisen/aanbod.md#2-software-registreren-en-classificeren) en [16](../eisen/aanbod.md#16-diensten-bij-een-applicatie).'
+  bron: 'besluit van de product owner, 2026-12-15; besluit van de redacteur, 2026-12-16 (ook een dienst)'
   andere_termen: 'Niet meer leverbaar, bij leveranciers: End of Sale. Archi-model en eerder in de wiki: aanbodstatus teruggetrokken, per versie'
   beheer: vast
   giv:
@@ -929,18 +966,18 @@ begrippen:
 - id: leverbaar
   naam: Leverbaar
   ui:
-    uitleg: Je kunt deze software nieuw afnemen.
+    uitleg: Je kunt deze software of dienst nieuw afnemen.
   soort: waarde
   van: leverbaarheid
-  definitie: De aanbieder levert het softwareproduct aan nieuwe afnemers.
+  definitie: De aanbieder levert het softwareproduct of de dienst aan nieuwe afnemers.
   bron: 'besluit van de product owner, 2026-12-15'
 - id: niet-meer-leverbaar
   naam: Niet meer leverbaar
   ui:
-    uitleg: Nieuwe klanten kunnen deze software niet meer afnemen. Gebruik je haar al, dan kun je haar blijven gebruiken; of je nog ondersteuning krijgt, zie je bij je versie.
+    uitleg: Nieuwe klanten kunnen deze software of dienst niet meer afnemen. Neem je haar al af, dan kan je gebruik doorgaan. Of je voor software nog ondersteuning krijgt, zie je bij je versie.
   soort: waarde
   van: leverbaarheid
-  definitie: De aanbieder levert het softwareproduct niet meer aan nieuwe afnemers; bestaande afnemers gebruiken het door, met ondersteuning volgens de ondersteuningsstatus van hun versie.
+  definitie: De aanbieder levert het softwareproduct of de dienst niet meer aan nieuwe afnemers; het gebruik van bestaande afnemers gaat door, bij een softwareproduct met ondersteuning volgens de ondersteuningsstatus van hun versie.
   bron: 'besluit van de product owner, 2026-12-15'
 - id: ondersteuningsstatus
   naam: Ondersteuningsstatus
@@ -1171,7 +1208,7 @@ begrippen:
 - id: cloud-paas
   naam: PaaS
   ui:
-    uitleg: De software draait op een platform in de cloud, zoals een database- of applicatieplatform.
+    uitleg: De aanbieder van de cloud beheert de servers en het platform, zoals een database; de afnemer beheert de software die erop draait.
   soort: waarde
   van: cloud-dienstverleningsmodel
   definitie: 'Platform as a Service: de aanbieder van de cloud levert ook het platform.'

@@ -1,6 +1,6 @@
 # Plan: acceptatiecriteria indikken
 
-Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorbereiding is uitgevoerd: [nummeren.py](../../tools/nummeren.py), [dossier.py](../../tools/dossier.py), de [testdatabase](../../specificaties/testdatabase/testdatabase.md), met de tests die overal gelden, en de skill. De pakketindeling staat in [pakketten.py](../../tools/pakketten.py).
+Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorbereiding is uitgevoerd: [nummeren.py](../../tools/nummeren.py), [dossier.py](../../tools/dossier.py), de [testdatabase](../../specificaties/testdatabase/testdatabase.md), met de tests die overal gelden, en de skill. De pakketindeling staat in [pakketten.py](../../tools/pakketten.py). Alle zeven pakketten zijn ingedikt en overgenomen in de specificatie (2026-12-16); er resten alleen vragen aan de product owner ([todo](../../todo.md)).
 
 ## Doel
 

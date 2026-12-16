@@ -19,7 +19,7 @@ pve:
 - '44'
 - '45'
 - '46'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-16
 ---
 
 # Gebruik
@@ -59,7 +59,7 @@ Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 | [41](#41-standaard-en-toelichting-bij-een-koppeling) | Standaard en toelichting bij een koppeling | Registreren koppelingen | Eis | aanvullend | voorgesteld |
 | [42](#42-statistieken-over-het-eigen-applicatieoverzicht) | Statistieken over het eigen applicatieoverzicht | Tonen statistieken gebruik | Eis | aanvullend | voorgesteld |
 | [43](#43-advies-met-ai-over-het-eigen-landschap) | Advies met AI over het eigen landschap | AI advisering | Wens | bestaand | baseline |
-| [44](#44-gegevens-uitwisselen-met-externe-bronnen) | Gegevens uitwisselen met externe bronnen | Exporteren en importeren externe bronnen (CMDB) | Wens | bestaand | baseline |
+| [44](#44-gegevens-uitwisselen-met-externe-bronnen) | Gegevens uitwisselen met externe bronnen | Exporteren en importeren externe bronnen (CMDB) | Wens | aanvullend | voorgesteld |
 | [45](#45-koppelingendiagram) | Koppelingendiagram | Tonen koppelingendiagram | Wens | aanvullend | voorgesteld |
 | [46](#46-applicaties-beoordelen) | Applicaties beoordelen | Review-score pakketten | Wens | bestaand | baseline |
 
@@ -82,13 +82,8 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger kan zijn applicatieoverzicht filteren op meerdere eigenschappen ([PvE 31](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Het gefilterde overzicht is een overzichtelijke lijst die hij kan plotten op architectuurplaten of kan exporteren ([PvE 31](../../bronduidingen/documenten/pve-bijlage-1-2.md)). Exporteren naar een spreadsheet: zie [Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet) (de export bevat wat op dat moment is gefilterd); plotten op een view en de AMEFF-export horen bij Referentiearchitectuur (PvE 72, 77).
-- **O3** Hij kan producten filteren die tot een samenwerkingsverband behoren ([PvE 31](../../bronduidingen/documenten/pve-bijlage-1-2.md)): het gebruik dat een samenwerking voor de gemeente registreerde ([39](#39-een-samenwerking-registreert-voor-haar-gemeenten)), per samenwerking.
-- **O4** Er zijn filters op referentiecomponent (waarvoor de applicatie wordt gebruikt), aanbieder, status van het gebruik, hostingoptie en hostinglocatie (*draait op*, [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait)), status van de softwareversie (einde ondersteuning), soort gebruik (applicatie, dienst, koppeling) en afgenomen diensten (*is afgenomen voor*, [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren): de applicaties waarvoor een dienst wordt afgenomen, of de diensten bij een applicatie; besluit van de redacteur, 2026-12-13). Het filter op samenwerking: zie hierboven.
-- **O5** Het applicatieoverzicht bevat het gebruik van één gemeente of samenwerking; het gebruik van alle afnemers is [32](#32-zoeken-en-filteren-in-al-het-gebruik) *(afgeleid: PvE 31 spreekt van "mijn pakketoverzicht", PvE 32 van "alle gebruikte pakketten")*.
-- **O6** Het applicatieoverzicht van een gemeente bevat ook het gebruik dat een samenwerking voor haar registreerde ([39](#39-een-samenwerking-registreert-voor-haar-gemeenten)) *(afgeleid: PvE 39 laat een samenwerking applicaties opvoeren "zodat deze gemeenten een volledig applicatieportfolio hebben")*.
-- **O7** De gebruik-beheerder, de gebruik-raadpleger en de functioneel beheerder filteren het applicatieoverzicht van hun organisatie; de autorisatiematrix van het [document](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) (§12) is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+- [C10 Gebruik van een samenwerking bekijken](#c10-gebruik-van-een-samenwerking-bekijken)
+- [C24 Applicatieoverzicht filteren](#c24-applicatieoverzicht-filteren)
 
 **Conflicten**
 
@@ -113,24 +108,11 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger kan zoeken en filteren in alle gebruikte applicaties, zodat hij inzicht krijgt in wat andere gemeenten gebruiken en referenties kan vinden voor het stellen van vragen ([PvE 32](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Bij een gevonden applicatie ziet hij welke afnemers haar gebruiken, met hun contactpersoon ([34](#34-afnemers-en-vergelijkbare-applicaties-bij-een-applicatie)) *(afgeleid: "referenties ... voor het stellen van vragen" zijn afnemers die hij kan benaderen)*.
-- **O3** Er zijn dezelfde filters als bij het eigen applicatieoverzicht ([31](#31-het-eigen-applicatieoverzicht-filteren)), en daarnaast op de afnemer, haar soort organisatie en de samenwerkingen waarvan zij deelnemer is.
-- **O4** Er zijn twee ingangen op dezelfde gegevens: deze eis zoekt in al het gebruik, met de applicaties als resultaat en de afnemer als filter; het overzicht van afnemers ([Organisatie 69](organisatie.md#69-overzicht-van-afnemers)) leidt naar het applicatieoverzicht van één afnemer ([33](#33-gluren-bij-de-buren)).
-
-*Wie het gebruik van anderen ziet*
-
-- **O5** "Gebruikers met de juiste gebruiksrechten kunnen het applicatielandschap van de eigen organisatie en dat van andere gemeenten en samenwerkingen raadplegen." ([document §6.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
-- **O6** "Samenwerkingen en gemeenten mogen alles van elkaar zien." ([#105](../../bronduidingen/issues/105.md) r5)
-- **O7** Uitzonderingen op "alles" (de interne notitie, de IBP-risicoanalyse, interne documenten): zie [37](#37-alle-informatie-over-de-eigen-applicaties); contractinformatie: zie [36](#36-contractinformatie).
-- **O8** De soort organisatie bepaalt de inzage: een gebruiker ziet het gebruik van andere afnemers alleen via een accountkoppeling met een gemeente, samenwerking of koepelorganisatie (besluit van de redacteur, 2026-12-02); een koppeling met een leverancier of community geeft die inzage niet, ook niet als de organisatie aanbieder is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), besluit van de redacteur 2026-12-01). Het document spreekt hier van een *leveranciersrol* (§6.1, §6.2); deze specificatie volgt de soort organisatie. Het telt voor de actieve organisatie: zie [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
-- **O9** Binnen zo'n organisatie bepaalt de gebruikersrol of hij het gebruik raadpleegt: in §6.2 "Raadplegen met bevoegde gebruiksrol", in de autorisatiematrix bij "Raadplegen gebruik" "Ja" voor de gebruik-beheerder en de gebruik-raadpleger ([document §6.2, §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O10** De functioneel beheerder raadpleegt al het gebruik: "Raadplegen gebruik" "Ja" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O11** Ook de VNG-raadpleger raadpleegt al het gebruik, met de gedeelde overeenkomsten ([PvE 32](../../bronduidingen/documenten/pve-bijlage-1-2.md): organisatie "VNGR"; [PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)); de autorisatiematrix, die hem bij "Raadplegen gebruik" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
-- **O12** Een aanbieder ziet per eigen applicatie en dienst welke afnemers die gebruiken, en verder niets van hun gebruik: zie [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren); van een koppeling ziet hij niet wie haar gebruikt ([40](#40-koppelingen-registreren)).
-- **O13** Een bezoeker ziet het gebruik niet; bij een applicatie ziet hij het aantal afnemers ([Aanbod 21](aanbod.md#21-applicaties-vergelijken)). De autorisatiematrix geeft de bezoeker bij "Raadplegen gebruik" "Nee" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O14** Andere overheden dan gemeenten en samenwerkingen hebben geen eigen inzage: "Overige overheden kunnen via de beheerders van afnemers de gewenste informatie opvragen." ([#20](../../bronduidingen/issues/20.md) r3)
-- **O15** De inzage geldt ook voor exports en API's: "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
+- [C4 Interne gegevens en documenten vastleggen](#c4-interne-gegevens-en-documenten-vastleggen)
+- [C6 Contractinformatie bekijken](#c6-contractinformatie-bekijken)
+- [C25 Zoeken in al het gebruik](#c25-zoeken-in-al-het-gebruik)
+- [C26 Applicatieoverzicht van een andere organisatie bekijken](#c26-applicatieoverzicht-van-een-andere-organisatie-bekijken)
+- [C28 Afnemers van een applicatie bekijken](#c28-afnemers-van-een-applicatie-bekijken)
 
 **Conflicten**
 
@@ -138,7 +120,7 @@ Geen.
 
 **Open vragen**
 
-- **Afnemers uit andere sectoren.** Meerdere sectoren zijn in scope (besluit van de redacteur, 2026-12-02, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), maar alleen Gemeente en Samenwerking kunnen afnemer zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Kunnen organisaties uit andere sectoren afnemer zijn, en zien zij elkaars gebruik of dat van gemeenten? *Vraag aan de product owner* ([todo](../../todo.md)).
+Geen.
 
 ### 33 Gluren bij de buren
 
@@ -155,19 +137,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger kan bekijken welke applicaties bij een andere gemeente in gebruik zijn, zodat hij contact kan opnemen om kennis te delen ([PvE 33](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Gemeenten en samenwerkingen mogen bij elkaar kijken." ([#20](../../bronduidingen/issues/20.md) r3); de regels voor de inzage staan bij [32](#32-zoeken-en-filteren-in-al-het-gebruik).
-- **O3** Hij kiest de gemeente of samenwerking in het overzicht van afnemers ([Organisatie 69](organisatie.md#69-overzicht-van-afnemers)), of bij een applicatie in de lijst van afnemers ([34](#34-afnemers-en-vergelijkbare-applicaties-bij-een-applicatie)), en ziet dan haar applicatieoverzicht *(afgeleid: PvE 69 laat een afnemer selecteren "opdat ik ... het gebruik kan bekijken")*.
-- **O4** Het applicatieoverzicht van een andere afnemer heeft dezelfde filters als het eigen applicatieoverzicht ([31](#31-het-eigen-applicatieoverzicht-filteren)) *(afgeleid: het is hetzelfde overzicht van een andere organisatie)*.
-- **O5** Voorgestelde UX-uitwerking: "Toon bij het raadplegen van een andere gemeente duidelijk van welke organisatie de gegevens zijn en dat deze niet namens die gemeente worden bewerkt." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md))
-- **O6** Om contact op te nemen ziet hij bij een gebruik de contactpersoon ([37](#37-alle-informatie-over-de-eigen-applicaties)), en bij de organisatie haar contactgegevens ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders)) *(afgeleid: een gebruik heeft in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) een contactpersoon)*.
-- **O7** Heeft een gebruik geen contactpersoon, dan toont de catalogus de contactpersonen van de organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)).
-
-*Vergelijkbare gemeenten*
-
-- **O8** Om applicaties te vinden die goed samenwerken met de eigen applicaties, kan een gebruiker vergelijkbare gemeenten vinden en daar ervaringen opvragen ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)).
-- **O9** Een gemeente of samenwerking is vergelijkbaar als haar applicatieoverzicht veel dezelfde applicaties heeft als het eigen, gemeten als overlap. De catalogus toont de meest vergelijkbare gemeenten met het percentage, met een filter op samenwerking.
-- **O10** Deze maat geldt ook voor de "pakketoverzichten die op het mijne lijken" ([42](#42-statistieken-over-het-eigen-applicatieoverzicht)) en voor "welke gemeente lijkt op mijn gemeente" ([43](#43-advies-met-ai-over-het-eigen-landschap)).
+- [C26 Applicatieoverzicht van een andere organisatie bekijken](#c26-applicatieoverzicht-van-een-andere-organisatie-bekijken)
+- [C27 Vergelijkbare gemeenten vinden](#c27-vergelijkbare-gemeenten-vinden)
+- [C30 Statistieken over het eigen applicatieoverzicht bekijken](#c30-statistieken-over-het-eigen-applicatieoverzicht-bekijken)
+- [C31 Advies over het eigen applicatielandschap vragen (wens)](#c31-advies-over-het-eigen-applicatielandschap-vragen-wens)
 
 **Conflicten**
 
@@ -192,20 +165,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger ziet bij het bekijken van een applicatie welke gemeenten haar gebruiken en welke andere applicaties vergelijkbaar zijn ([PvE 34](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Het doel: "zodat ik als gemeente contact kan zoeken met andere afnemers en ervaringen kan opvragen" ([#19](../../bronduidingen/issues/19.md) r3).
-- **O3** Wie als gemeente een applicatie opent, ziet "het aantal gemeentelijke afnemers ... en welke dit zijn", zodat hij "snel gluren bij de buren en contact opnemen" kan ([#19](../../bronduidingen/issues/19.md) r6).
-- **O4** Een klik op het aantal opent de lijst van afnemers met hun namen en de contactpersoon van hun gebruik ([#19](../../bronduidingen/issues/19.md) r6: "contactgegevens" ([33](#33-gluren-bij-de-buren)).
-- **O5** Alleen bevestigd gebruik telt mee als afnemer: zie [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren).
-- **O6** Het aantal afnemers telt gebruik met status in productie of uit te faseren; de lijst toont gebruik met status gepland of uitgefaseerd apart.
-- **O7** Bij gebruik dat een samenwerking voor haar deelnemers registreerde ([39](#39-een-samenwerking-registreert-voor-haar-gemeenten)), telt elke deelnemende gemeente als afnemer en staat zij in de lijst, met de vermelding van de samenwerking; de samenwerking zelf alleen als zij aangeeft de applicatie ook zelf te gebruiken ([#105](../../bronduidingen/issues/105.md) r5).
-- **O8** Bij een applicatie ziet hij ook "de suggesties vanuit leveranciers" ([#19](../../bronduidingen/issues/19.md) r3): de gebruiken die een aanbieder voorstelde ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)), apart getoond en niet meegeteld zolang de afnemer ze niet bevestigde.
-- **O9** Wie de afnemers ziet: een gebruiker van een gemeente of samenwerking ([32](#32-zoeken-en-filteren-in-al-het-gebruik)); een aanbieder bij zijn eigen applicaties ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)); een bezoeker alleen het aantal ([Aanbod 21](aanbod.md#21-applicaties-vergelijken)).
-
-*Vergelijkbare applicaties*
-
-- **O10** Vergelijkbare applicaties zijn applicaties voor dezelfde referentiecomponenten, gesorteerd op de mate van overlap. De catalogus gebruikt de referentiecomponenten waarvoor afnemers de applicatie gebruiken (*wordt gebruikt voor*, [37](#37-alle-informatie-over-de-eigen-applicaties)); heeft geen afnemer die opgegeven, dan die waarvoor de aanbieder de applicatie geschikt opgaf (*is geschikt voor*, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
-- **O11** Vanuit de lijst kan de gebruiker applicaties naast elkaar zetten ([Aanbod 21](aanbod.md#21-applicaties-vergelijken)).
+- [C28 Afnemers van een applicatie bekijken](#c28-afnemers-van-een-applicatie-bekijken)
+- [C29 Vergelijkbare applicaties bekijken](#c29-vergelijkbare-applicaties-bekijken)
 
 **Conflicten**
 
@@ -230,17 +191,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan geregistreerde applicaties selecteren en toevoegen aan zijn applicatieoverzicht ([PvE 35](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Andere afnemers zien het applicatieoverzicht volgens de regels van [32](#32-zoeken-en-filteren-in-al-het-gebruik) ([PvE 35](../../bronduidingen/documenten/pve-bijlage-1-2.md): "dit kan delen met andere afnemers").
-- **O3** Toevoegen is een gebruik registreren: een afnemer registreert een gebruik van een applicatie, een dienst of een koppeling, en kan er een of meer softwareversies bij opgeven ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
-- **O4** Een gebruik gaat over de applicatie; de versie is optioneel, zodat een afnemer bij een upgrade niets hoeft te wijzigen *(afgeleid: PvE 40 "registreren op versies geeft veel beheer en weinig extra inzicht"; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#inzichten))*.
-- **O5** Alleen een gemeente of samenwerking registreert gebruik: alleen zij kunnen afnemer zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), R1).
-- **O6** De autorisatiematrix geeft bij "Registreren gebruikte pakketten" de gebruik-beheerder en de functioneel beheerder "Ja", en de aanbod-beheerder en de gebruik-raadpleger "Nee" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O7** Vindt hij de applicatie niet, dan voert hij haar op namens de aanbieder: zie [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder).
-- **O8** Een afgenomen dienst bij een applicatie of koppeling: zie [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren); een koppeling zelf: zie [40](#40-koppelingen-registreren).
-- **O9** Bij elke applicatie in een zoekresultaat, een overzicht of op de applicatiepagina kan een ingelogde gebruik-beheerder met één handeling een gebruik aanmaken, zoals een besluitnemer wenste: "een applicatie/dienst direct te kunnen toevoegen aan je applicatielandschap. Bij voorkeur via een herkenbaar icoon zoals een +-teken" ([#58](../../bronduidingen/issues/58.md) r3); applicatie en aanbieder zijn dan ingevuld, en de gebruik-beheerder vult de gebruiksinformatie aan.
-- **O10** Een afnemer heeft één gebruik per applicatie; staat de applicatie al in het applicatieoverzicht, dan waarschuwt de catalogus.
-- **O11** Een gebruik-beheerder kan een applicatie die niet meer leverbaar is ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), toevoegen, na een waarschuwing in beeld: "Aanbieder X levert deze applicatie vanaf [datum] niet meer aan nieuwe klanten. U kunt het gebruik toch registreren, bijvoorbeeld omdat uw organisatie haar al gebruikt." Kiest hij een versie met einde ondersteuning, dan meldt de waarschuwing ook dat. Bij een import staat dezelfde melding in het importverslag. Het is een waarschuwing, geen signaal: hij registreert zelf, en de aanbieder ziet de afnemers van zijn aanbod al ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)). De catalogus legt geen gebruiksstatus op. Argumenten: een bestaande afnemer kan de applicatie blijven gebruiken; een gebruik beschrijft wat bij de afnemer draait, niet wat de aanbieder nog levert; en zonder dit gebruik is het applicatieoverzicht onvolledig, juist voor wat voor informatiebeveiliging en statistieken het meest telt.
+- [C1 Applicatie toevoegen](#c1-applicatie-toevoegen)
+- [C2 Gebruik beschrijven](#c2-gebruik-beschrijven)
+- [C4 Interne gegevens en documenten vastleggen](#c4-interne-gegevens-en-documenten-vastleggen)
+- [C7 Gebruik verwijderen](#c7-gebruik-verwijderen)
 
 **Conflicten**
 
@@ -265,12 +219,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan contractinformatie toevoegen, zoals looptijd, prijs en verlengingsopties ([PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Een overeenkomst is optioneel: de afnemer kiest of zij bij een gebruik een overeenkomst vastlegt, en of zij die deelt met andere afnemers; een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf (besluit van de redacteur, 2026-12-12).
-- **O3** Een gedeelde overeenkomst is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG ([PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O4** Een aanbieder ziet de contractinformatie niet, ook niet van een overeenkomst waarbij hij partij is *(afgeleid: PvE 36 "alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG")*.
-- **O5** Contractinformatie is een overeenkomst die een of meer gebruiken van de afnemer betreft; haar gegevens (looptijd, prijs, verlengingsopties, overeenkomsttype) en relaties staan bij [Overeenkomst](../informatiemodel%20en%20begrippen/giv-gemeenten.md#overeenkomst) in het GIV-Gemeenten.
-- **O6** De VNG-raadpleger ziet gedeelde overeenkomsten ([32](#32-zoeken-en-filteren-in-al-het-gebruik)); of VNG ook niet gedeelde ziet, hangt af van het antwoord van de product owner over delen (besluit van de redacteur, 2026-12-13).
+- [C5 Overeenkomst vastleggen](#c5-overeenkomst-vastleggen)
+- [C6 Contractinformatie bekijken](#c6-contractinformatie-bekijken)
 
 **Conflicten**
 
@@ -280,14 +230,15 @@ Geen.
 
 - **Eis of wens.** Een besluitnemer gaf [#17](../../bronduidingen/issues/17.md) het label `Buiten scope oplevering`, en de opdrachtnemer stelde voor er een wens van te maken. Blijft PvE 36 een eis, en komt de overeenkomst al in de eerste oplevering of later? *Vraag aan de product owner* ([todo](../../todo.md)).
 - **Delen van overeenkomsten en documenten.** Wie bepaalt of een overeenkomst of document gedeeld wordt ([37](#37-alle-informatie-over-de-eigen-applicaties))? Suggestie: de functioneel beheerder stelt per documenttype en overeenkomsttype in of het standaard gedeeld wordt, of dat de gebruik-beheerder het kiest. *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Kosten met of zonder btw.** Zijn de eenmalige en jaarlijkse kosten inclusief of exclusief btw ([C5](#c5-overeenkomst-vastleggen))? *Vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 37 Alle informatie over de eigen applicaties
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 37 | "Als gebruik-beheerder wil ik alle informatie over mijn applicaties in de softwarecatalogus kunnen invoeren, zodat ik een volledig overzicht heb van mijn applicatielandschap, dat ik kan gebruiken voor marktoriëntatie, architectuur, inkoop en leveranciersvraagstukken." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder legt bij elk gebruik de gegevens van het informatiemodel vast: gebruiksstatus met datum, versie, de referentiecomponenten waarvoor zijn organisatie de applicatie gebruikt, BIV-classificatie, risico's en maatregelen, contactpersoon, overeenkomsten en documenten. Wat daarin niet past, schrijft hij in een interne notitie. Andere gemeenten en samenwerkingen zien alles, behalve de notitie, de risico's en maatregelen en de documenten die hij intern houdt. |
-| Informatiemodel | Gebruik met Gebruiksstatus, *betreft versie* Softwareversie, *wordt gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse en *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Overeenkomst en Document bij een Gebruik ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
+| Omschrijving | Een gebruik-beheerder legt bij elk gebruik de gegevens van het informatiemodel vast: gebruiksstatus met datum, versie, de referentiecomponenten waarvoor zijn organisatie de applicatie gebruikt, BIV-classificatie, risico's en maatregelen, contactpersoon, overeenkomsten en documenten. Kennis die hij met andere gemeenten en samenwerkingen deelt, schrijft hij in een toelichting; wat intern blijft, in een interne notitie. Andere gemeenten en samenwerkingen zien alles, behalve de interne notitie, de risico's en maatregelen en de documenten die hij intern houdt. |
+| Informatiemodel | Gebruik met Gebruiksstatus, *betreft versie* Softwareversie, *wordt gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse, Toelichting, Interne notitie en *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Overeenkomst en Document bij een Gebruik ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -296,30 +247,12 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan alle informatie over zijn applicaties invoeren, zodat hij een volledig overzicht heeft van zijn applicatielandschap voor marktoriëntatie, architectuur, inkoop en leveranciersvraagstukken ([PvE 37](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Bij een gebruik legt hij de gegevens van [Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) in het GIV-Gemeenten vast, met de statuswaarden daar.
-- **O3** Hij geeft aan voor welke referentiecomponenten zijn organisatie de applicatie gebruikt, of voor welke technologiecomponenten de systeemsoftware, gekozen uit die waarvoor de aanbieder het softwareproduct geschikt opgaf (*is geschikt voor*, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-gebruik): *wordt gebruikt voor*; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): "bij het gebruik geeft een organisatie aan welke daarvan zij werkelijk gebruikt"). Hij kiest ze zoals [Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten) beschrijft.
-- **O4** In menu's en overzichten met alle soorten heet een gebruik *Gebruik*; de titel van een formulier of detailpagina volgt wat het gebruik betreft: *Applicatie in gebruik*, *Afgenomen dienst* of *Koppeling in gebruik* (besluit van de redacteur, 2026-12-13).
-- **O5** Een gebruik van een applicatie *wordt gebruikt voor* minstens één referentiecomponent, een gebruik van systeemsoftware voor minstens één technologiecomponent ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R11); zonder kan het niet worden opgeslagen, ook niet via de API ([API 107](api.md#107-gebruik-registreren-via-een-besloten-api)). Bij een gebruik van een dienst of een koppeling kiest hij geen referentieconcept. Zo heeft elke applicatie uit het applicatieoverzicht een plek op een view ([Referentiearchitectuur 77](referentiearchitectuur.md#77-applicatieoverzichten-plotten-op-een-view)) en in de export ([Referentiearchitectuur 72](referentiearchitectuur.md#72-applicatieoverzicht-exporteren-als-ameff-bestand)).
-- **O6** Een gemigreerd gebruik zonder referentieconcept (*wordt gebruikt voor*) gaat mee als onvolledig en krijgt het bij de eerstvolgende wijziging: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
-- **O7** Hij kan bij een gebruik een overeenkomst ([36](#36-contractinformatie)) en documenten vastleggen ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#document): een document kan over een gebruik gaan, R5).
-- **O8** De contactpersoon van een gebruik is een account dat aan de afnemer gekoppeld is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9); aanwijzen gaat zoals bij een applicatie ([Aanbod 3](aanbod.md#3-contactpersoon-per-applicatie)), met de regel voor de naam (R8) in [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
-- **O9** Waar het gebruik draait: zie [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait); welke diensten de afnemer ervoor afneemt: zie [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren).
-
-*Interne notitie*
-
-- **O10** Bij een gebruik kan de gebruik-beheerder een notitie vastleggen voor wat niet in de gegevens past: "een veld waarin gemeenten notities kwijt kunnen, welke niet voor anderen zichtbaar zijn" ([#59](../../bronduidingen/issues/59.md) r3).
-- **O11** De notitie is alleen zichtbaar voor de eigen organisatie ([#59](../../bronduidingen/issues/59.md) r3).
-- **O12** Bij een gebruik dat een samenwerking voor haar deelnemers registreerde ([39](#39-een-samenwerking-registreert-voor-haar-gemeenten)), zien de samenwerking en de deelnemende gemeenten van dat gebruik de notitie.
-
-*Documenten*
-
-- **O13** Bij een gebruik kan de gebruik-beheerder documenten toevoegen; per document geeft hij aan of die wordt gedeeld met andere afnemers of intern is. Een intern document is zichtbaar zoals de notitie.
-
-*Wat andere organisaties zien*
-
-- **O14** Andere gemeenten en samenwerkingen zien alle gegevens van een gebruik ([#105](../../bronduidingen/issues/105.md) r5: "Samenwerkingen en gemeenten mogen alles van elkaar zien"), behalve de interne notitie, de IBP-risicoanalyse en de interne documenten; contractinformatie volgt [36](#36-contractinformatie). De BIV-classificatie zien zij wel. Het document laat de afscherming van "detailgegevens, zoals interne notities" open (§6.2).
-- **O15** "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
+- [C2 Gebruik beschrijven](#c2-gebruik-beschrijven)
+- [C3 BIV-classificatie vastleggen](#c3-biv-classificatie-vastleggen)
+- [C4 Interne gegevens en documenten vastleggen](#c4-interne-gegevens-en-documenten-vastleggen)
+- [C5 Overeenkomst vastleggen](#c5-overeenkomst-vastleggen)
+- [C10 Gebruik van een samenwerking bekijken](#c10-gebruik-van-een-samenwerking-bekijken)
+- [C32 Toelichting bij het gebruik geven](#c32-toelichting-bij-het-gebruik-geven)
 
 **Conflicten**
 
@@ -327,6 +260,7 @@ Geen.
 
 **Open vragen**
 
+- **BIV-niveau.** Het model kent laag, midden en hoog; geen bron bevestigt die indeling ([C3](#c3-biv-classificatie-vastleggen)). *Vraag aan de product owner* ([todo](../../todo.md)).
 - **Delen van documenten.** Wie bepaalt of een document gedeeld wordt: zie [36](#36-contractinformatie). *Vraag aan de product owner* ([todo](../../todo.md)).
 - **BIV-referentie als startpunt.** Een referentiecomponent heeft een BIV-referentie uit de GEMMA, het startpunt voor de eigen BIV-classificatie ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiecomponent)); hoe de gebruik-beheerder haar ziet en gebruikt, zegt geen eis. *Vraag aan de product owner* ([todo](../../todo.md)).
 
@@ -345,14 +279,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan applicaties die aanbod-beheerders invoerden, eenvoudig koppelen aan zijn applicatielandschap, zodat hij niet veel tijd kwijt is aan registratie ([PvE 38](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Het bevestigen of afwijzen van een gebruik dat een aanbieder voorstelde (PvE 8), is hier uitgewerkt ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
-- **O3** Een voorgesteld gebruik staat met bevestigingsstatus Voorgesteld in het applicatieoverzicht van de afnemer, en in een werkvoorraad van haar gebruik-beheerder ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren); [PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O4** De werkvoorraad is een blok op het dashboard van de gebruik-beheerder; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit ([Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol)).
-- **O5** De organisatie bij wie het gebruik is voorgesteld, bevestigt of wijst af; een samenwerking kan dat ook voor haar deelnemers ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
-- **O6** Na bevestigen is het een gewoon gebruik van de afnemer en telt het mee als afnemer van de applicatie; na afwijzen kan de aanbieder het niet opnieuw voorstellen, en kan de afnemer het later zelf registreren ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
-- **O7** Bij bevestigen zijn applicatie en aanbieder, of de koppeling, al ingevuld; de gebruik-beheerder vult alleen de gebruiksinformatie aan ([37](#37-alle-informatie-over-de-eigen-applicaties)) *(afgeleid: PvE 38 "zodat ik niet veel tijd kwijt ben aan registratie")*.
-- **O8** Een applicatie direct vanuit de zoekresultaten toevoegen: zie [35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht).
+- [C1 Applicatie toevoegen](#c1-applicatie-toevoegen)
+- [Aanbod C24 Gebruik voorstellen](aanbod.md#c24-gebruik-voorstellen)
+- [Aanbod C25 Voorgesteld gebruik bevestigen of afwijzen](aanbod.md#c25-voorgesteld-gebruik-bevestigen-of-afwijzen)
 
 **Conflicten**
 
@@ -377,18 +306,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder van een samenwerking kan applicaties opvoeren voor de gemeenten waarvoor de samenwerking werkt, zodat deze gemeenten een volledig applicatieportfolio hebben, inclusief de uitbestede diensten ([PvE 39](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Pakketten die samenwerkingen registreren worden getoond in het pakketoverzicht van de samenwerking. De samenwerking kan aangeven of en zo ja welke deelnemende gemeenten een pakket gebruiken [...]. De samenwerking kan ook aangeven het pakket zelf te gebruiken" ([#105](../../bronduidingen/issues/105.md) r5).
-- **O3** "Gemeenten kunnen deelnemer zijn van meerdere samenwerkingsverbanden." ([#105](../../bronduidingen/issues/105.md) r3)
-- **O4** De samenwerking kiest de deelnemers uit de organisaties die deelnemer van haar zijn (Gebruik *is voor deelnemer* Gemeente en Gemeente *is deelnemer van* Samenwerking, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-gebruik)).
-- **O5** De gebruik-beheerder van een samenwerking beheert welke gemeenten deelnemer van haar zijn; een vastgelegde deelname geldt direct, zonder bevestiging.
-- **O6** De gebruik-beheerder van de gemeente krijgt een signaal in zijn werkvoorraad als een samenwerking haar als deelnemer vastlegt, en kan de deelname beëindigen.
-- **O7** De functioneel beheerder kan de deelnemers van elke samenwerking beheren: op verzoek, of als een samenwerking het niet goed doet.
-- **O8** De samenwerking registreert één gebruik en geeft aan welke deelnemers het gebruiken: alle deelnemers, of per deelnemer aangevinkt; en of zij het zelf gebruikt (*eigen gebruik*, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)).
-- **O9** Het gebruik verschijnt in het applicatieoverzicht van elke gekozen gemeente, met de vermelding van de samenwerking die het registreerde *(afgeleid: PvE 39 "zodat deze gemeenten een volledig applicatieportfolio hebben"; het filter van [31](#31-het-eigen-applicatieoverzicht-filteren))*.
-- **O10** De samenwerking beheert het gebruik; een deelnemende gemeente kan het niet wijzigen of verwijderen, maar kan haar deelname eraan beëindigen, en de samenwerking ziet dat.
-- **O11** Een uitbestede dienst, zoals applicatiebeheer door de samenwerking, registreert zij als een gebruik van die dienst *(afgeleid: in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) kan een gebruik van een dienst zijn; [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
-- **O12** Een samenwerking kan een voorgesteld gebruik voor haar deelnemers bevestigen of afwijzen ([38](#38-voorgestelde-gebruiken-bevestigen)).
+- [C8 Deelnemers van een samenwerking beheren](#c8-deelnemers-van-een-samenwerking-beheren)
+- [C9 Gebruik voor deelnemers registreren](#c9-gebruik-voor-deelnemers-registreren)
+- [C10 Gebruik van een samenwerking bekijken](#c10-gebruik-van-een-samenwerking-bekijken)
+- [C11 Deelname aan een samenwerking beëindigen](#c11-deelname-aan-een-samenwerking-beëindigen)
 
 **Conflicten**
 
@@ -413,43 +334,15 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan koppelingen registreren tussen applicaties en/of buitengemeentelijke voorzieningen, zodat hij kan zien over welke koppelingen data wordt gedeeld en de kennis over bestaande koppelingen kan worden gedeeld ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Een koppeling verbindt applicaties, niet versies: "registreren op versies geeft veel beheer en weinig extra inzicht" ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md); [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling)).
-- **O3** Wat een interne en een externe koppeling is: zie [Koppeling](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling) in het GIV-Gemeenten.
-- **O4** De buitengemeentelijke voorzieningen "komen uit de GEMMA" ([#56](../../bronduidingen/issues/56.md) r4).
-- **O5** Bij een koppeling legt hij de richting van de gegevensuitwisseling vast, een eventuele intermediair en de bedrijfsobjecten die worden uitgewisseld ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling)); standaard, protocol en maatwerk legt hij vast bij zijn gebruik ([41](#41-standaard-en-toelichting-bij-een-koppeling)).
-- **O6** Een intermediair (*loopt via*) is een softwareproduct met een applicatie die geschikt is voor een intermediaire referentiecomponent, zoals een gemeentelijke servicebus of een gegevensdistributiecomponent; een koppeling heeft er hoogstens één ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)).
-- **O7** Een koppeling is een eigen object; een afnemer registreert haar gebruik ervan, en een andere afnemer kan dezelfde koppeling gebruiken *(afgeleid: in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik) kan een gebruik van een koppeling zijn; PvE 40 "de kennis over bestaande koppelingen kan worden gedeeld")*.
-- **O8** De autorisatiematrix geeft bij "Registreren koppelingen" de gebruik-beheerder en de functioneel beheerder "Ja" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)); de aanbod-beheerder geeft ondersteuningsniveaus ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)).
-
-*Registreren*
-
-- **O9** Een koppeling heeft geen eigenaar: zij is gedeelde kennis, een gebruik bewijst dat zij bestaat en geïmplementeerd is, en elke betrokken aanbieder geeft aan hoe hij haar ondersteunt (besluit van de redacteur, 2026-12-12; [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling)).
-- **O10** De gebruik-beheerder kiest eerst de applicatie links, daarna wat zij ermee koppelt. Links blijft de eerst gekozen applicatie, ook op het scherm (R10).
-- **O11** Vóór het opslaan toont de catalogus de koppelingen die er al zijn tussen dezelfde twee kanten, met hun richting, intermediair en ondersteuningsniveaus. Er is één koppeling per combinatie van kanten, richting en intermediair, zonder uitzondering; links en rechts omwisselen en de richting omkeren geeft dezelfde koppeling (R10). Bestaat de combinatie al, dan registreert hij zijn gebruik van de bestaande koppeling; een tweede registreert niemand.
-- **O12** Een afnemer registreert zo eenvoudig mogelijk: verplicht zijn de kanten, de richting, haar standaard (of *weet ik niet*, [41](#41-standaard-en-toelichting-bij-een-koppeling)) en de gebruiksstatus; intermediair, bedrijfsobjecten, protocol en toelichting zijn optioneel. Hoe de koppeling aan elke kant werkt, vult een aanbieder aan als hij de koppeling ondersteunt (besluit van de redacteur, 2026-12-13).
-- **O13** Met een nieuwe koppeling registreert hij zijn gebruik ervan. Zijn organisatie is registrator, en registratiebeheerder tot een betrokken aanbieder er een ondersteuningsniveau anders dan Niet ondersteund over geeft (R3).
-- **O14** Kanten, richting en intermediair bepalen welke koppeling het is en wijzigt niemand. Klopt er een niet, dan registreert de afnemer haar gebruik van de juiste koppeling en verwijdert zij het gebruik van de verkeerde.
-
-*Ondersteuningsniveau*
-
-- **O15** Betrokken is de aanbieder van de applicatie links, van de applicatie rechts of van de intermediair (R15). Zijn aanbod-beheerder ziet de koppelingen met de applicaties van zijn organisatie, zodat hij een ondersteuningsniveau kan geven, maar niet welke afnemers ze gebruiken; hij kan een afnemer het gebruik van zo'n koppeling voorstellen ([PvE 40](../../bronduidingen/documenten/pve-bijlage-1-2.md), [84](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)).
-- **O16** Registreert een afnemer een nieuwe koppeling, dan krijgen de aanbod-beheerders van de betrokken aanbieders een signaal in hun werkvoorraad, zonder de naam van de afnemer *(afgeleid: zonder signaal weet een aanbieder niet dat er een koppeling is om een ondersteuningsniveau voor te geven; bij de migratie besloot de redacteur zo'n signaal)*.
-- **O17** Hij geeft per koppeling hoogstens één ondersteuningsniveau, met een optionele toelichting, en kan het wijzigen of intrekken (R15). Geen ondersteuningsniveau is geen uitspraak. Een andere aanbieder, zoals een dienstverlener voor de koppeling, geeft geen ondersteuningsniveau.
-- **O18** De waarden zijn vast: Niet ondersteund, Werkt nu en Onderdeel van het product (besluit van de redacteur, 2026-12-14). De catalogus toont bij elke waarde haar betekenis ([Ondersteuningsniveau](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten-in-aanbod)) als aanvullende uitleg ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)).
-- **O19** Bij Werkt nu legt de catalogus de datum van bevestiging vast en toont hij haar bij het niveau. De aanbieder kan Werkt nu opnieuw bevestigen; dan wordt de datum bijgewerkt (R15; besluit van de redacteur, 2026-12-14).
-- **O20** Een aanbieder kan een koppeling opvoeren die nog niemand gebruikt, met een ondersteuningsniveau anders dan Niet ondersteund en de aansluitingen ([41](#41-standaard-en-toelichting-bij-een-koppeling)); zijn organisatie is dan registrator.
-- **O21** Ondersteuningsniveaus zijn aanbod: iedereen die de koppeling ziet, ziet per betrokken aanbieder het niveau met de toelichting, ook Niet ondersteund; bij een betrokken aanbieder zonder niveau staat *geen uitspraak*.
-- **O22** Geeft minstens één betrokken aanbieder Werkt nu of Onderdeel van het product, dan is de koppeling aangeboden en zijn die aanbieders registratiebeheerder: zij houden de aansluitingen ([41](#41-standaard-en-toelichting-bij-een-koppeling)), de bedrijfsobjecten en de toelichting bij, en de afnemer die haar registreerde, wijzigt die niet meer, zoals na het in beheer nemen van een registratie ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen); R3). Trekken zij hun niveau in of wordt het Niet ondersteund, dan volgt de registratiebeheerder weer uit R3.
-- **O23** Niet ondersteund betekent dat de aanbieder de koppeling kent, maar er niet aan meewerkt en geen uitspraak doet over de werking. Het blijft zichtbaar, maar houdt de koppeling niet in stand en maakt de aanbieder geen registratiebeheerder; de aanbieders van beide kanten kunnen het elk geven (R3, R16).
-- **O24** Elk niveau zegt wat de aanbieder doet, niet wat hij belooft: een afnemer ontleent er geen rechten aan. Er is geen niveau Garantie of Toezegging: de verantwoordelijkheid voor nakoming hoort in de overeenkomst tussen afnemer en aanbieder, niet in een openbaar register; daarin kan de afnemer het niveau vastleggen (besluit van de redacteur, 2026-12-14). Een dienst voor een koppeling is dienstverlening en staat los van het ondersteuningsniveau ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)).
-
-*Conflict en einde*
-
-- **O25** Bij een conflict over de gegevens van een koppeling, tussen betrokken aanbieders of tussen een aanbieder en de afnemers die haar gebruiken, of als geen betrokken aanbieder met een niveau anders dan Niet ondersteund meer deelneemt, wordt VNG registratiebeheerder en handelt de functioneel beheerder de koppeling af ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders); R3).
-- **O26** Een koppeling bestaat zolang minstens één gebruik haar betreft of minstens één betrokken aanbieder een niveau anders dan Niet ondersteund geeft; haar koppelingstatus is *in gebruik*, *aangeboden* of beide (R16). Vervalt de laatste reden, dan verwijdert de catalogus de koppeling; een dienst die alleen voor haar werd aangeboden, heeft dan geen koppeling meer, en haar aanbod-beheerder krijgt een signaal *(afgeleid: een dienst is aangeboden voor minstens één softwareproduct of koppeling, R4)*.
-- **O27** Een koppeling met een applicatie die niet meer leverbaar is, kan hij registreren na dezelfde waarschuwing als bij een gebruik ([35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht)). Bestaande koppelingen met zo'n applicatie blijven staan: zie [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren).
-- **O28** Een afnemer kan een dienstverlener uitnodigen om een dienst vast te leggen voor een koppeling die zij gebruikt: zie [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie).
+- [C12 Koppeling kiezen](#c12-koppeling-kiezen)
+- [C14 Nieuwe koppeling beschrijven](#c14-nieuwe-koppeling-beschrijven)
+- [C15 Verkeerde koppeling vervangen](#c15-verkeerde-koppeling-vervangen)
+- [C16 Signaal over een nieuwe koppeling bekijken](#c16-signaal-over-een-nieuwe-koppeling-bekijken)
+- [C17 Ondersteuningsniveau geven](#c17-ondersteuningsniveau-geven)
+- [C19 Koppeling opvoeren als aanbieder](#c19-koppeling-opvoeren-als-aanbieder)
+- [C20 Ondersteuning intrekken](#c20-ondersteuning-intrekken)
+- [C21 Conflict over een koppeling afhandelen](#c21-conflict-over-een-koppeling-afhandelen)
+- [C22 Koppeling bekijken](#c22-koppeling-bekijken)
 
 **Conflicten**
 
@@ -464,8 +357,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 41 | "Als gebruik-beheerder wil ik bij een koppeling kunnen aangeven of er gebruik wordt gemaakt van een standaard en een toelichting kunnen toevoegen, zodat ik kennis over de koppeling kan delen met collega's en andere gemeenten." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder geeft bij zijn gebruik van een koppeling aan of hij een standaard gebruikt, en welke standaardversies, met welk protocol en of hij ook gegevens buiten een standaard uitwisselt (maatwerk); hij kan een toelichting toevoegen. Een aanbieder die een koppeling ondersteunt, legt per kant de aansluiting vast: protocol, ondersteunde standaardversies en maatwerk met een beschrijving. Collega's en andere gemeenten zien die kennis, met wat alleen in gebruik is naast wat aanbieders ondersteunen. |
-| Informatiemodel | Aansluiting met Kant, Protocol, Maatwerk en Beschrijving maatwerk, *ondersteunt* Standaardversie, regel R17; Koppeling met Toelichting; Compliancy van een Softwareproduct met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Gebruik *implementeert* Standaardversie, met Protocol en Maatwerk, regel R18 ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Buitengemeentelijke voorziening *realiseert* Standaard ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)). |
+| Omschrijving | Een gebruik-beheerder geeft bij zijn gebruik van een koppeling aan of hij een standaard gebruikt, en welke standaardversies, met welk protocol en of hij ook gegevens buiten een standaard uitwisselt (maatwerk). Hij kan een toelichting bij zijn gebruik geven, ook als een aanbieder of VNG de toelichting van de koppeling zelf bijhoudt. Een aanbieder die een koppeling ondersteunt, legt per kant de aansluiting vast: protocol, ondersteunde standaardversies en maatwerk met een beschrijving. Collega's en andere gemeenten zien die kennis, met wat alleen in gebruik is naast wat aanbieders ondersteunen. |
+| Informatiemodel | Aansluiting met Kant, Protocol, Maatwerk en Beschrijving maatwerk, *ondersteunt* Standaardversie, regel R17; Koppeling met Toelichting; Compliancy van een Softwareproduct met een Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Gebruik met Toelichting, dat Standaardversie *implementeert*, met Protocol en Maatwerk, regel R18 ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Buitengemeentelijke voorziening *realiseert* Standaard ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)). |
 | Type | Functioneel — registratie |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -474,30 +367,12 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan bij een koppeling aangeven of er gebruik wordt gemaakt van een standaard, en een toelichting toevoegen ([PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Collega's en andere gemeenten zien deze kennis over de koppeling ([PvE 41](../../bronduidingen/documenten/pve-bijlage-1-2.md)); wie wat ziet: [32](#32-zoeken-en-filteren-in-al-het-gebruik).
-
-*Het gebruik van de afnemer*
-
-- **O3** Bij zijn gebruik van een koppeling kiest de gebruik-beheerder de standaardversies die hij gebruikt, of *weet ik niet*; hij kan aangeven dat hij ook gegevens buiten een standaard uitwisselt (maatwerk), en welk protocol hij gebruikt ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R18; besluit van de redacteur, 2026-12-13).
-- **O4** Hij kiest uit "de standaarden (o.a. StUF of API) gekoppeld ... aan de applicaties waar tussen de koppeling gemaakt wordt" ([#55](../../bronduidingen/issues/55.md) r3): eerst de standaardversies die de aansluitingen van de koppeling ondersteunen; heeft de koppeling geen aansluiting, de standaardversies die beide kanten ondersteunen (bij een applicatie haar compliancy, [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten); bij een buitengemeentelijke voorziening de versies van de standaarden die zij *realiseert*), en met een intermediair die van elke kant. Is die lijst leeg, dan meldt de catalogus dat. Hij kan ook een andere standaardversie uit de GEMMA kiezen, ook als een kant haar niet als ondersteund opgaf, zoals bij een applicatie die een afnemer registreerde en die nog onvolledig is *(afgeleid: de afnemer kiest vrij, R18; besluit van de redacteur, 2026-12-13)*.
-- **O5** Hij kiest een standaardversie; de standaard volgt uit de versie. De keuzelijst is die van [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten): standaarden op naam, met per standaard de versies.
-- **O6** Een gebruik met een standaardversie gebruikt een standaard; een gebruik zonder standaardversie en met maatwerk is maatwerk; met beide een uitbreiding op de standaard; zonder beide is onbekend hoe de afnemer de koppeling gebruikt (R18).
-- **O7** De afnemer houdt dit zelf bij, ook als een aanbieder of VNG registratiebeheerder van de koppeling is (R18, R3).
-
-*De aansluiting van de aanbieder*
-
-- **O8** Alleen een betrokken aanbieder die Werkt nu of Onderdeel van het product geeft, legt de aansluitingen vast: zonder intermediair één voor beide kanten, met een intermediair één per kant, ook voor de kant van een buitengemeentelijke voorziening, die geen aanbieder in de catalogus heeft ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aansluiting), R17, R3).
-- **O9** Wie een koppeling opvoert of haar ondersteunt, legt per kant minstens één standaardversie of maatwerk vast: de aanbieder legt uit hoe de koppeling werkt. Bij maatwerk beschrijft hij wat buiten de standaard valt (besluit van de redacteur, 2026-12-13).
-- **O10** Per kant kiest hij uit de standaardversies van die kant: bij een applicatie haar compliancy ([Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten)), bij een buitengemeentelijke voorziening de versies van de standaarden die zij *realiseert* ([Referentiearchitectuur 73](referentiearchitectuur.md#73-een-nieuwe-gemma-release-importeren)); hij kan ook een andere standaardversie uit de GEMMA kiezen, ook als de applicatie aan die kant haar niet als ondersteund opgaf. De standaardversies en protocollen die afnemers bij hun gebruik opgaven, staan klaar om over te nemen (besluit van de redacteur, 2026-12-13).
-- **O11** Elke aanbieder die de koppeling ondersteunt, kan een standaardversie toevoegen of verwijderen, zonder akkoord van de andere: een versie werkt alleen als alle kanten haar ondersteunen (R17). Verwijdert hij er een, dan krijgen de afnemers die haar implementeren en de andere betrokken aanbieders een signaal in hun werkvoorraad; het gebruik blijft staan (besluit van de redacteur, 2026-12-13).
-- **O12** Een standaardversie bij een koppeling die de applicatie niet als ondersteund heeft, geeft haar aanbod-beheerder een signaal: zie [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten).
-- **O13** Het ondersteuningsniveau geldt voor de koppeling met haar aansluitingen, niet per standaardversie ([Gebruik 40](#40-koppelingen-registreren); besluit van de redacteur, 2026-12-13).
-
-*Tonen*
-
-- **O14** Bij een koppeling toont de catalogus per kant de aansluiting: protocol, ondersteunde standaardversies en maatwerk met de beschrijving. Een kant zonder aansluiting heeft *niets bekend*.
-- **O15** Daarnaast toont hij de standaardversies, protocollen en het maatwerk die alleen in gebruik zijn, niet in een aansluiting, met het aantal afnemers; de namen volgen de inzage van [32](#32-zoeken-en-filteren-in-al-het-gebruik) (besluit van de redacteur, 2026-12-13).
+- [C13 Standaard bij het gebruik kiezen](#c13-standaard-bij-het-gebruik-kiezen)
+- [C14 Nieuwe koppeling beschrijven](#c14-nieuwe-koppeling-beschrijven)
+- [C17 Ondersteuningsniveau geven](#c17-ondersteuningsniveau-geven)
+- [C18 Aansluiting vastleggen](#c18-aansluiting-vastleggen)
+- [C22 Koppeling bekijken](#c22-koppeling-bekijken)
+- [C32 Toelichting bij het gebruik geven](#c32-toelichting-bij-het-gebruik-geven)
 
 **Conflicten**
 
@@ -522,16 +397,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger ziet statistieken over zijn applicatieoverzicht en hoe dit zich verhoudt tot andere gemeenten ([PvE 42](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Een gebruiker van een gemeente of samenwerking ziet minstens: "Het aantal opgevoerde applicatie versies waarvoor een leverancier heeft aangegeven, dat deze de status "Einde ondersteuning" hebben"; "Het aantal koppelingen met Maatwerk versus het aantal koppelingen met standaarden"; "Het aantal applicaties, diensten en koppelingen welke opgevoerd zijn in mijn softwarecatalogus"; "Het aantal applicaties waarvan de hosting in USA is versus in Europa" ([#54](../../bronduidingen/issues/54.md) r6).
-- **O3** Einde ondersteuning is de status van de softwareversie die de aanbieder opgaf, bij een gebruik met die versie; standaard of maatwerk volgt uit het gebruik van de koppeling: een gebruik met een standaardversie telt bij de standaarden, een gebruik met maatwerk bij het maatwerk, een gebruik met beide bij beide, en een onbekend gebruik niet ([41](#41-standaard-en-toelichting-bij-een-koppeling)) *(afgeleid: dat zijn de plekken van deze gegevens in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik), R18)*.
-- **O4** De statistiek over hosting telt wat de afnemer afneemt: elk gebruik met een hostingoptie, dus ook On-premises: bij IaaS, PaaS en SaaS met de hostinglocatie bij *draait op* van het gebruik ([Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait)), een gebruik met meer dan één hostinglocatie telt als *meerdere*; On-premises heeft geen hostinglocatie en telt als aparte categorie *on-premises* (besluit van de redacteur, 2026-12-12).
-- **O5** De voortgang van de cloudtransitie volgt uit de hostingoptie die de afnemer bij haar gebruik koos ([Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait)) *(afgeleid: PvE 15 registreert dat "opdat er inzicht is in de cloud-transitie")*.
-- **O6** De autorisatiematrix geeft bij "Tonen statistieken gebruik" de gebruik-beheerder en de gebruik-raadpleger "Ja", en de functioneel beheerder "Ja (alles)" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)); de VNG-raadpleger ziet statistieken ([Aanbod 20](aanbod.md#20-statistieken)).
-- **O7** Andere statistieken voor gemeenten en samenwerkingen, en die voor aanbieders: zie [Aanbod 20](aanbod.md#20-statistieken).
-- **O8** Per statistiek toont de catalogus de eigen waarde naast het landelijk gemiddelde en naast het gemiddelde van de vergelijkbare gemeenten ([33](#33-gluren-bij-de-buren)); de applicatieoverzichten die op het eigen lijken, zijn die van de vergelijkbare gemeenten.
-- **O9** Een gebruik zonder versie telt niet mee bij einde ondersteuning; de statistiek toont daarnaast het aantal gebruiken zonder versie.
-- **O10** Naast einde ondersteuning toont de statistiek apart het aantal gebruiken van een applicatie die niet meer leverbaar is, ook zonder versie ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)). Argument: de ondersteuning kan nog lopen, maar de gemeente moet op termijn een vervanger kiezen.
+- [C30 Statistieken over het eigen applicatieoverzicht bekijken](#c30-statistieken-over-het-eigen-applicatieoverzicht-bekijken)
 
 **Conflicten**
 
@@ -558,9 +424,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger krijgt met AI advies over zijn applicatielandschap en de vervolgacties die hij kan ondernemen, zoals een gezamenlijke inkoopactie, welke gemeente op de zijne lijkt, passende applicaties voor zijn organisatie en voor welke referentiecomponenten of functionaliteit hij nog geen applicaties heeft ([PvE 43](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Het advies toont nooit meer dan de vrager in de catalogus mag zien: zie [Aanbod 11](aanbod.md#11-advies-met-ai) en [32](#32-zoeken-en-filteren-in-al-het-gebruik).
-- **O3** De referentiecomponenten zonder applicaties zijn die waarvoor de organisatie geen gebruik heeft dat voor die referentiecomponent *wordt gebruikt voor*; welke gemeente op de zijne lijkt, volgt [33](#33-gluren-bij-de-buren) *(afgeleid: [#53](../../bronduidingen/issues/53.md), Inzichten)*.
+- [C31 Advies over het eigen applicatielandschap vragen (wens)](#c31-advies-over-het-eigen-applicatielandschap-vragen-wens)
 
 **Conflicten**
 
@@ -575,19 +439,17 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 44 | "Als gebruik-beheerder wil ik data over en weer kunnen bijwerken tussen de Softwarecatalogus en externe bronnen, zodat ik deze gegevens efficiënt kan beheren (bijvoorbeeld vanuit een CMDB)" Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder werkt de gegevens van het gebruik van zijn organisatie over en weer bij tussen de catalogus en een bronsysteem, zoals een CMDB. |
+| Omschrijving | Een gebruik-beheerder werkt de gegevens van het gebruik van zijn organisatie over en weer bij tussen de catalogus en een bronsysteem, zoals een CMDB: op het scherm met een bestand, of met een toepassing via de API's ([API 105](api.md#105-het-gebruik-lezen-via-een-besloten-api), [107](api.md#107-gebruik-registreren-via-een-besloten-api)). |
 | Informatiemodel | Gebruik van een Afnemer, ook van een Koppeling ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — integratie |
 | Prioriteit | Wens |
-| Herkomst | bestaand |
-| Status | baseline |
+| Herkomst | aanvullend |
+| Status | voorgesteld |
 | Bronnen | [#52](../../bronduidingen/issues/52.md) (niet-goedgekeurd) |
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan gegevens over en weer bijwerken tussen de catalogus en externe bronnen, zoals een CMDB ([PvE 44](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De uitwisseling loopt via de besloten API's voor het raadplegen (PvE 105) en registreren (PvE 107) van gebruiksinformatie, met de rechten van de gebruik-beheerder; een spreadsheet heen en terug is [Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet) en [13](aanbod.md#13-importeren-uit-een-spreadsheet) *(afgeleid: [#52](../../bronduidingen/issues/52.md), Inzichten)*.
-- **O3** Welke kant leidt: het bronsysteem voor de gegevens die het levert, de catalogus voor de rest; het bronsysteem haalt wijzigingen op met de mutatiedatum, en een gebruik zonder verplicht gegeven komt binnen als onvolledig ([API 107](api.md#107-gebruik-registreren-via-een-besloten-api)).
+- [C33 Gegevens uitwisselen via een bestand (wens)](#c33-gegevens-uitwisselen-via-een-bestand-wens)
 
 **Conflicten**
 
@@ -612,11 +474,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-raadpleger kan een diagram zien van informatiestromen tussen applicaties, inclusief gegevenskenmerken ([PvE 45](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Een gegevensuitwisseling is een koppeling ([40](#40-koppelingen-registreren)) met haar richting; de gegevenskenmerken zijn de uitgewisselde bedrijfsobjecten en de protocollen van de aansluitingen, of anders van de gebruiken *(afgeleid: [#51](../../bronduidingen/issues/51.md), Inzichten)*.
-- **O3** Het diagram is er voor het eigen applicatieoverzicht, en voor dat van een andere gemeente of samenwerking als de gebruiker dat mag zien ([33](#33-gluren-bij-de-buren)) *(afgeleid: het diagram toont gegevens die hij daar al ziet)*.
-
-- **O4** Een koppeling via een intermediair, zoals een servicebus, tekent het diagram als één stroom tussen de twee applicaties, met de intermediair als label.
+- [C23 Koppelingendiagram bekijken (wens)](#c23-koppelingendiagram-bekijken-wens)
 
 **Conflicten**
 
@@ -651,3 +509,688 @@ Geen.
 **Open vragen**
 
 Geen.
+
+## Acceptatiecriteria
+
+De eisen hierboven noemen elk hun criteria; hoe je een criterium leest, staat in de [Leeswijzer](../leeswijzer.md#criteria-in-clusters). De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+Het *applicatieoverzicht* is al het gebruik van één gemeente of samenwerking, ook wat een samenwerking voor een gemeente registreerde. Alleen een gemeente of samenwerking heeft gebruik. Wat een gebruik-beheerder voor de eigen organisatie doet, kan een functioneel beheerder voor elke gemeente en samenwerking, behalve bij interne gegevens: die ziet hij niet.
+
+### 1. Het applicatieoverzicht bijhouden (gebruik-beheerder; PvE 35, 36, 37, 41)
+
+Dekt: [Applicaties toevoegen aan het applicatieoverzicht (35)](#35-applicaties-toevoegen-aan-het-applicatieoverzicht), [Contractinformatie (36)](#36-contractinformatie), [Alle informatie over de eigen applicaties (37)](#37-alle-informatie-over-de-eigen-applicaties), [Standaard en toelichting bij een koppeling (41)](#41-standaard-en-toelichting-bij-een-koppeling).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.2, §6.3; [#58](../../bronduidingen/issues/58.md) r3; [#59](../../bronduidingen/issues/59.md) r3; [#105](../../bronduidingen/issues/105.md) r5; [Gemeenschappelijk Informatiemodel voor Voorzieningen (CIM SWC 0.99)](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Archi-model Softwarecatalogus, werkbestand 2026-12-03 (tweede stand)](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md).
+
+#### C1 Applicatie toevoegen
+
+De gebruik-beheerder voegt een applicatie toe aan het applicatieoverzicht van de eigen organisatie:
+
+- dat begint met één handeling, bij elke applicatie in een zoekresultaat, in een overzicht en op haar eigen pagina; systeemsoftware en een dienst *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))* voegt hij net zo toe;
+- de applicatie en de aanbieder zijn dan ingevuld;
+- heeft zijn organisatie al een gebruik van de applicatie, dan meldt de catalogus dat, en opent hij dat gebruik; een tweede is er niet;
+- registreerde een samenwerking het gebruik voor zijn gemeente, dan waarschuwt de catalogus, en kan hij doorgaan;
+- is de applicatie niet meer leverbaar, dan waarschuwt de catalogus, met de aanbieder, de datum en dat hij het gebruik toch kan registreren.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: zoek Servicebus en zoek een manier om haar toe te voegen → Die is er niet.
+- Pieter: voeg vanuit de zoekresultaten Zaaksysteem toe → Een melding dat Gemeente Oost het al gebruikt; je kunt dat gebruik openen.
+- Wim: kies Gemeente West en voeg Belastingsysteem toe → Een waarschuwing dat Samenwerking Ring het al voor West registreerde; annuleer.
+- Pieter: zoek Archiefpakket, toon ook wat niet meer leverbaar is, en voeg het toe → Archiefpakket en Leverancier Noord zijn ingevuld, met een waarschuwing dat Leverancier Noord het sinds 1 jaar niet meer levert en dat je het toch kunt registreren.
+
+</small>
+</dd></dl>
+
+#### C2 Gebruik beschrijven
+
+De gebruik-beheerder legt vast hoe zijn organisatie de software gebruikt:
+
+- verplicht zijn de gebruiksstatus en waarvoor zij de software gebruikt: minstens één referentiecomponent bij een applicatie, minstens één technologiecomponent bij systeemsoftware, uit die waarvoor de aanbieder haar geschikt opgaf;
+- als hij wil, kiest hij de versies, de datum waarop de status inging of ingaat, en contactpersonen;
+- kiest hij een versie met einde ondersteuning, dan waarschuwt de catalogus; de gebruiksstatus bepaalt hij altijd zelf;
+- zonder versie hoeft hij bij een upgrade niets te wijzigen.
+
+De titel van het formulier en van de pagina zegt wat het gebruik betreft: een applicatie, een koppeling of een dienst *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open bij Archiefpakket de keuzelijst van *Gebruikt voor* → Alleen Archiefbeheercomponent.
+- Pieter: kies *Status van het gebruik* In productie en sla op zonder *Gebruikt voor* → Een foutmelding: kies er minstens één.
+- Pieter: kies Archiefbeheercomponent, en bij *Versies in gebruik* 1.0 → Een waarschuwing dat versie 1.0 niet meer wordt ondersteund.
+- Pieter: sla op → Archiefpakket staat in het applicatieoverzicht van Gemeente Oost, met In productie.
+- Pieter: wijzig bij Belastingsysteem *Status van het gebruik* in In productie, met bij *Datum waarop de status ingaat* vandaag → Opgeslagen.
+- Systeemsoftware is nog niet te testen: in de GEMMA-release van 2026-10-02 zijn de technologiecomponenten in ontwikkeling, en zulke concepten toont de catalogus niet.
+
+</small>
+</dd></dl>
+
+#### C3 BIV-classificatie vastleggen
+
+De gebruik-beheerder schat bij een gebruik de beschikbaarheid, de integriteit en de vertrouwelijkheid in, elk als laag, midden of hoog. Andere gemeenten en samenwerkingen en VNG zien de classificatie.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: kies bij het gebruik van Zaaksysteem bij *BIV-classificatie: Beschikbaarheid* Hoog en sla op → Opgeslagen; de andere twee mogen leeg blijven.
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Zaaksysteem → *BIV-classificatie: Beschikbaarheid* Hoog.
+
+</small>
+</dd></dl>
+
+#### C4 Interne gegevens en documenten vastleggen
+
+De gebruik-beheerder legt bij een gebruik vast wat niet in de andere gegevens past:
+
+- een interne notitie;
+- risico's voor informatiebeveiliging en privacy, en maatregelen;
+- documenten, als link of als bestand; per document kiest hij of het gedeeld wordt met andere gemeenten en samenwerkingen of intern is, en zonder keuze is het intern.
+
+De notitie, de risico's, de maatregelen en de interne documenten ziet alleen de eigen organisatie. Al het andere van een gebruik zien ook andere gemeenten en samenwerkingen en VNG; voor een overeenkomst geldt Contractinformatie bekijken ([C6](#c6-contractinformatie-bekijken)). Dat geldt ook voor exports en API's.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: voeg bij het gebruik van Zaaksysteem een document toe, met *Documentnaam* Beheerplan Oost, *Soort document* Overig, een *Link* en *Delen met andere afnemers?* Ja → Het staat bij *Documenten*, naast DPIA Oost.
+- Ria: open het gebruik van Zaaksysteem → Beide documenten, de *Interne notitie* en het risico.
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Zaaksysteem → Beheerplan Oost; geen DPIA Oost, *Interne notitie*, risico of maatregel.
+- Fatima: open hetzelfde gebruik → Hetzelfde als Wim.
+
+</small>
+</dd></dl>
+
+#### C32 Toelichting bij het gebruik geven
+
+De gebruik-beheerder geeft bij een gebruik van de eigen organisatie, als hij wil, een toelichting om kennis te delen met andere gemeenten en samenwerkingen, zoals een ervaring of een tip:
+
+- dat kan bij software, bij een koppeling en bij een dienst *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*;
+- bij een koppeling kan het altijd, ook als een aanbieder of VNG de toelichting van de koppeling zelf bijhoudt;
+- aanbieders en bezoekers zien haar niet.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: vul bij het gebruik van Zaaksysteem bij *Toelichting op het gebruik* Overstap duurde drie maanden in en sla op → Opgeslagen.
+- Vera: open in het applicatieoverzicht van Gemeente Oost het gebruik van Zaaksysteem → De *Toelichting op het gebruik* Overstap duurde drie maanden; geen *Interne notitie*.
+- Pieter: vul bij je gebruik van koppeling 1 bij *Toelichting op het gebruik* Eerst getest met tien aanslagen in en sla op → Opgeslagen; de *Toelichting* van koppeling 1 zelf kun je niet wijzigen.
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van koppeling 1 → De *Toelichting op het gebruik* Eerst getest met tien aanslagen.
+- Joost: open koppeling 1 → Die toelichting staat er niet.
+
+</small>
+</dd></dl>
+
+#### C5 Overeenkomst vastleggen
+
+De gebruik-beheerder legt, als hij wil, een overeenkomst vast voor een of meer gebruiken van de eigen organisatie:
+
+- verplicht zijn de overeenkomstnaam, de soort overeenkomst, de ingangsdatum, de aanbieder en of hij haar deelt met andere gemeenten en samenwerkingen;
+- als hij wil, vult hij de afloopdatum, de eenmalige en jaarlijkse kosten en de verlengingsopties in;
+- bij een raamovereenkomst voor meer gemeenten legt elke gemeente haar eigen overeenkomst vast.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: registreer bij het gebruik van Archiefpakket een overeenkomst, met *Overeenkomstnaam* Licentie Archief, *Soort overeenkomst* Gebruiksrecht, *Looptijd: Ingangsdatum* vandaag, *Prijs: Jaarlijkse kosten* 12000 en *Aanbieder* Leverancier Noord, en sla op → Een foutmelding bij *Delen met andere afnemers?*.
+- Pieter: kies Ja en sla op → Licentie Archief staat bij *Overeenkomsten*, met € 12.000,00 per jaar.
+
+</small>
+</dd></dl>
+
+#### C6 Contractinformatie bekijken
+
+Wie een overeenkomst ziet, hangt af van of zij gedeeld is:
+
+- een gedeelde overeenkomst zien gemeenten, samenwerkingen en VNG;
+- een overeenkomst die niet gedeeld is, ziet alleen de organisatie die haar vastlegde;
+- een leverancier of community ziet geen enkele overeenkomst, ook niet een waarbij zij zelf partij is.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Archiefpakket → Licentie Archief, met looptijd en prijs.
+- Wim: open daar het gebruik van Zaaksysteem → Geen overeenkomst.
+- Vera: open in het applicatieoverzicht van Gemeente Oost beide gebruiken → Alleen Licentie Archief.
+- Sanne: open Archiefpakket en klik op het aantal afnemers → Gemeente Oost, zonder overeenkomst.
+
+</small>
+</dd></dl>
+
+#### C7 Gebruik verwijderen
+
+De gebruik-beheerder verwijdert een gebruik van de eigen organisatie, bijvoorbeeld omdat het per vergissing is geregistreerd; gebruikt zijn organisatie de software niet meer, dan kiest hij de gebruiksstatus Uitgefaseerd:
+
+- vooraf noemt een waarschuwing wat mee vervalt: de documenten bij het gebruik, en de overeenkomsten en afgenomen diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))* die alleen bij dit gebruik horen;
+- een gebruik dat een samenwerking registreerde, verwijdert alleen de samenwerking.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: verwijder het gebruik van Archiefpakket → Een waarschuwing dat Licentie Archief vervalt; annuleer.
+- Wim: kies Gemeente West en verwijder in het applicatieoverzicht Belastingsysteem → Dat kan niet: Samenwerking Ring registreerde dit gebruik.
+
+</small>
+</dd></dl>
+
+### 2. Registreren voor deelnemende gemeenten (gebruik-beheerder; PvE 39)
+
+Dekt: [Een samenwerking registreert voor haar gemeenten (39)](#39-een-samenwerking-registreert-voor-haar-gemeenten).
+
+Bronnen: [#105](../../bronduidingen/issues/105.md) r3, r5.
+
+#### C8 Deelnemers van een samenwerking beheren
+
+De gebruik-beheerder van een samenwerking kiest welke gemeenten deelnemer zijn:
+
+- de deelname geldt direct, zonder bevestiging door de gemeente;
+- de gebruik-beheerders van de gemeente krijgen een signaal in hun werkvoorraad als de samenwerking haar toevoegt of weghaalt;
+- een gemeente kan deelnemer zijn van meer samenwerkingen;
+- de functioneel beheerder kan de deelnemers van elke samenwerking wijzigen.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: kies Samenwerking Ring en voeg bij *Deelnemende gemeenten* Gemeente Dal toe → Gemeente Oost, Gemeente West en Gemeente Dal.
+- Daan: open de werkvoorraad → Een signaal dat Samenwerking Ring Gemeente Dal als deelnemer toevoegde.
+- Fatima: open Samenwerking Ring → Je kunt *Deelnemende gemeenten* wijzigen.
+
+</small>
+</dd></dl>
+
+#### C9 Gebruik voor deelnemers registreren
+
+De gebruik-beheerder van een samenwerking registreert één gebruik, en kiest voor wie het geldt:
+
+- alle deelnemers tegelijk, of elke deelnemer apart; andere gemeenten kan hij niet kiezen;
+- of de samenwerking het zelf ook gebruikt;
+- het gebruik staat in het applicatieoverzicht van de samenwerking, en in dat van elke gekozen gemeente;
+- dat geldt ook voor een koppeling, en voor een uitbestede dienst, zoals applicatiebeheer door de samenwerking *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*;
+- wordt een gemeente later deelnemer, dan voegt hij haar zelf toe aan het gebruik.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: voeg voor Samenwerking Ring Servicebus toe, met *Status van het gebruik* In productie, bij *Gebruikt voor* Gemeentelijke servicebuscomponent en *Interne notitie* Beheer door Ring → Bij *Deelnemende gemeenten* zijn alleen Oost, West en Dal te kiezen.
+- Wim: kies alle deelnemers en haal Gemeente West weer weg → Oost en Dal zijn gekozen.
+- Wim: kies bij *Gebruikt de samenwerking dit zelf ook?* Ja en sla op → Servicebus staat in het applicatieoverzicht van Samenwerking Ring.
+- Wim: wissel naar Gemeente West en open het applicatieoverzicht → Servicebus staat er niet in.
+- Testrapport: een uitbestede dienst van de samenwerking staat in het applicatieoverzicht van de gekozen gemeente.
+
+</small>
+</dd></dl>
+
+#### C10 Gebruik van een samenwerking bekijken
+
+Een gemeente ziet in haar applicatieoverzicht wat een samenwerking voor haar registreerde, met de naam van de samenwerking:
+
+- zij ziet ook de interne gegevens van dat gebruik; andere organisaties dan de samenwerking en de gekozen gemeenten zien die niet;
+- zij kan het niet wijzigen of verwijderen;
+- haar gebruik-beheerder kan de deelname aan dit ene gebruik beëindigen; het verdwijnt dan uit haar applicatieoverzicht, en de samenwerking krijgt een signaal in haar werkvoorraad.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het applicatieoverzicht van Gemeente Oost → Servicebus, met bij *Geregistreerd door* Samenwerking Ring.
+- Pieter: open het gebruik van Servicebus → De *Interne notitie* Beheer door Ring; je kunt niets wijzigen.
+- Wim: kies Gemeente West en open in het applicatieoverzicht van Samenwerking Ring het gebruik van Servicebus → Geen *Interne notitie*.
+- Pieter: beëindig de deelname van Gemeente Oost aan dit gebruik → Servicebus staat niet meer in het applicatieoverzicht van Oost.
+- Wim: kies Samenwerking Ring en open de werkvoorraad → Een signaal over Gemeente Oost en Servicebus; bij het gebruik staat Oost niet meer bij *Deelnemende gemeenten*.
+
+</small>
+</dd></dl>
+
+#### C11 Deelname aan een samenwerking beëindigen
+
+De gebruik-beheerder van een gemeente beëindigt haar deelname aan een samenwerking:
+
+- dat geldt direct, en de samenwerking krijgt een signaal in haar werkvoorraad;
+- wat de samenwerking voor de gemeente registreerde, verdwijnt uit het applicatieoverzicht van de gemeente, ook als de samenwerking of de functioneel beheerder de gemeente als deelnemer weghaalt; het gebruik van de samenwerking zelf blijft.
+
+<dl><dd><small><em>Test</em>
+
+- Daan: open het applicatieoverzicht van Gemeente Dal → Servicebus.
+- Daan: beëindig de deelname aan Samenwerking Ring → Servicebus staat niet meer in het applicatieoverzicht van Dal.
+- Wim: kies Samenwerking Ring en open de werkvoorraad → Een signaal dat Gemeente Dal geen deelnemer meer is.
+- Wim: open het applicatieoverzicht van Samenwerking Ring → Servicebus staat er nog.
+
+</small>
+</dd></dl>
+
+### 3. Een koppeling registreren (gebruik-beheerder; PvE 40, 41)
+
+Dekt: [Koppelingen registreren (40)](#40-koppelingen-registreren), [Standaard en toelichting bij een koppeling (41)](#41-standaard-en-toelichting-bij-een-koppeling).
+
+Bronnen: [#55](../../bronduidingen/issues/55.md) r3; [#56](../../bronduidingen/issues/56.md) r4.
+
+Een koppeling verbindt applicaties, geen versies, en heeft geen eigenaar: zij is gedeelde kennis. Een gebruik-beheerder registreert dat zijn organisatie haar gebruikt; *betrokken* zijn de aanbieders van de applicatie links, de applicatie rechts en de intermediair.
+
+#### C12 Koppeling kiezen
+
+De gebruik-beheerder kiest welke koppeling zijn organisatie gebruikt:
+
+- eerst de applicatie links, daarna rechts een andere applicatie of een buitengemeentelijke voorziening uit de GEMMA; links blijft op elk scherm links;
+- dan de richting van de gegevens, en als die er is één intermediair: software die geschikt is voor een referentiecomponent of technologiecomponent die de GEMMA als intermediair aanwijst, zoals de Gemeentelijke servicebuscomponent;
+- vóór het opslaan ziet hij de koppelingen die er al zijn tussen deze twee kanten, met richting, intermediair en ondersteuningsniveaus;
+- er is één koppeling per combinatie van kanten, richting en intermediair, ook als links en rechts zijn omgewisseld; bestaat zij al, dan registreert hij zijn gebruik van die koppeling;
+- is een applicatie niet meer leverbaar, dan krijgt hij dezelfde waarschuwing als bij Applicatie toevoegen ([C1](#c1-applicatie-toevoegen)).
+
+<dl><dd><small><em>Test</em>
+
+- Wim: registreer voor Gemeente West een koppeling, met links Belastingsysteem en rechts Zaaksysteem → Koppelingen 1 en 2, bij 2 met *Intermediair* Servicebus, en bij beide de ondersteuningsniveaus van Leverancier Noord en Leverancier Zuid.
+- Wim: kies bij *Richting van de gegevens* Links, zonder *Intermediair* → Dit is koppeling 1; je kunt alleen je gebruik ervan registreren.
+- Wim: kies koppeling 1 → Het formulier voor je gebruik van koppeling 1.
+
+</small>
+</dd></dl>
+
+#### C13 Standaard bij het gebruik kiezen
+
+De gebruik-beheerder legt vast hoe zijn organisatie de koppeling bouwde:
+
+- hij kiest een of meer standaardversies, geeft aan dat er ook gegevens buiten een standaard worden uitgewisseld (maatwerk), of kiest *weet ik niet*; minstens één van deze is verplicht;
+- als hij wil, kiest hij de protocollen;
+- de keuzelijst toont per standaard haar versies, en eerst de standaardversies die de aansluitingen van de koppeling ondersteunen;
+- heeft de koppeling geen aansluiting, dan toont zij de standaardversies die beide kanten ondersteunen, en met een intermediair die van elke kant; bij een buitengemeentelijke voorziening zijn dat de versies van de standaarden die zij volgens de GEMMA gebruikt;
+- zijn die er niet, dan meldt de catalogus dat;
+- elke andere standaardversie uit de GEMMA kan hij ook kiezen.
+
+Hij houdt dit altijd zelf bij, ook als een aanbieder of VNG de gegevens van de koppeling bijhoudt.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: kies bij koppeling 1 *Status van het gebruik* In productie en sla op → Een foutmelding: kies een standaard, maatwerk of weet ik niet.
+- Wim: open *Standaarden* → Bovenaan StUF ZKN 3.10.
+- Wim: kies StUF ZKN 3.10 en StUF BG 3.10, bij *Wisselt de koppeling ook gegevens uit die niet in een standaard zijn beschreven?* Ja en bij *Protocol* Webservice, en sla op → Koppeling 1 staat in het applicatieoverzicht van Gemeente West, met deze gegevens.
+- Pieter: open bij je gebruik van koppeling 3 *Standaarden* → Een melding dat er geen standaardversie is die beide kanten ondersteunen.
+- Pieter: zoek en kies BAG Extract 2.1, kies bij *Protocol* File-transfer en sla op → Opgeslagen.
+
+</small>
+</dd></dl>
+
+#### C14 Nieuwe koppeling beschrijven
+
+Bestaat de koppeling nog niet, dan registreert de gebruik-beheerder haar samen met zijn gebruik:
+
+- verplicht zijn de kanten, de richting, de standaard zoals bij Standaard bij het gebruik kiezen ([C13](#c13-standaard-bij-het-gebruik-kiezen)) en de gebruiksstatus;
+- als hij wil, kiest hij de bedrijfsobjecten die worden uitgewisseld, en schrijft hij een toelichting bij de koppeling;
+- zijn organisatie houdt de bedrijfsobjecten en de toelichting bij, tot een betrokken aanbieder de koppeling ondersteunt;
+- andere gemeenten en samenwerkingen zien de koppeling met haar toelichting, en kunnen haar ook gebruiken;
+- welke organisatie haar registreerde, blijft vastgelegd *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: registreer voor Gemeente West een koppeling, met links Burgerloket en rechts Zaaksysteem → Geen bestaande koppelingen.
+- Wim: kies *Richting van de gegevens* Links en rechts, en open *Intermediair* → Alleen Servicebus.
+- Wim: kies Servicebus, weet ik niet en *Status van het gebruik* In productie, vul bij de *Toelichting* van de koppeling Statusberichten in, en sla op → De koppeling staat in het applicatieoverzicht van West, met *Gegevens bijgehouden door* Afnemer.
+- Pieter: open de koppeling Burgerloket–Zaaksysteem → De *Toelichting* Statusberichten; je kunt haar niet wijzigen.
+- Bedrijfsobjecten zijn nog niet te testen: ze hebben in de GEMMA-release van 2026-10-02 geen status, en zulke concepten toont de catalogus niet.
+
+</small>
+</dd></dl>
+
+#### C15 Verkeerde koppeling vervangen
+
+Kanten, richting en intermediair wijzigt niemand, want zij bepalen welke koppeling het is. Klopt er een niet, dan registreert de gebruik-beheerder het gebruik van de juiste koppeling, en verwijdert hij dat van de verkeerde:
+
+- gebruikt niemand een koppeling meer en ondersteunt geen aanbieder haar, dan verwijdert de catalogus haar, na een waarschuwing; het ondersteuningsniveau Niet ondersteund houdt haar niet in stand;
+- wordt een dienst alleen voor die koppeling aangeboden, dan krijgt de aanbod-beheerder van de dienst een signaal in zijn werkvoorraad *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: registreer een koppeling met links Zaaksysteem, rechts LV-BAG en *Richting van de gegevens* Rechts, met weet ik niet en *Status van het gebruik* Gepland → Eerst zie je koppeling 3; na het opslaan staan beide in het applicatieoverzicht van Gemeente Oost.
+- Pieter: wijzig bij de nieuwe koppeling de richting → Dat kan niet.
+- Pieter: verwijder je gebruik van de nieuwe koppeling → Een waarschuwing dat de koppeling ook verdwijnt.
+- Pieter: bevestig → Bij Zaaksysteem staat met LV-BAG alleen nog koppeling 3.
+- Testrapport: het signaal over een dienst zonder koppeling.
+
+</small>
+</dd></dl>
+
+### 4. Een koppeling ondersteunen (aanbod-beheerder en functioneel beheerder; PvE 40, 41)
+
+Dekt: [Koppelingen registreren (40)](#40-koppelingen-registreren), [Standaard en toelichting bij een koppeling (41)](#41-standaard-en-toelichting-bij-een-koppeling).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12.
+
+Een *ondersteuningsniveau* zegt wat een aanbieder voor de koppeling doet. Het is geen garantie: afspraken over nakoming horen in de overeenkomst tussen afnemer en aanbieder.
+
+#### C16 Signaal over een nieuwe koppeling bekijken
+
+Registreert een afnemer een nieuwe koppeling, dan krijgen de aanbod-beheerders van elke betrokken aanbieder een signaal in hun werkvoorraad, zonder de naam van de afnemer.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: open de werkvoorraad → Een signaal over de koppeling Burgerloket–Zaaksysteem; Gemeente West staat er niet bij.
+- Daan: open de werkvoorraad → Hetzelfde signaal: Servicebus is de intermediair.
+
+</small>
+</dd></dl>
+
+#### C17 Ondersteuningsniveau geven
+
+De aanbod-beheerder van een betrokken aanbieder geeft aan hoe zijn organisatie de koppeling ondersteunt:
+
+- één niveau per koppeling, met als hij wil een toelichting: Niet ondersteund, Werkt nu of Onderdeel van het product; bij elke waarde staat wat zij betekent;
+- bij Werkt nu legt de catalogus de datum van bevestiging vast; bevestigt hij het later opnieuw, dan wordt het die datum;
+- met Werkt nu of Onderdeel van het product is de koppeling aangeboden en publiek; de aanbieders die zo'n niveau geven, houden dan samen de aansluitingen, de bedrijfsobjecten en de toelichting van de koppeling bij, en de afnemer die haar registreerde niet meer;
+- Niet ondersteund blijft zichtbaar, en verandert niet wie de gegevens bijhoudt.
+
+Een aanbieder die niet betrokken is, ook een dienstverlener voor de koppeling, geeft geen ondersteuningsniveau.
+
+<dl><dd><small><em>Test</em>
+
+- Daan: geef bij koppeling 1 een ondersteuningsniveau → Dat kan niet: Gemeente Dal is niet betrokken.
+- Daan: kies bij koppeling 2 *Ondersteuningsniveau* Niet ondersteund → Opgeslagen; *Gegevens bijgehouden door* is nog Aanbieder.
+- Joost: bevestig Werkt nu bij koppeling 2 opnieuw → De datum van bevestiging is vandaag.
+- Sanne: open bij de koppeling Burgerloket–Zaaksysteem *Ondersteuningsniveau* → Drie waarden, elk met uitleg.
+- Sanne: kies Werkt nu en sla op → Een foutmelding: leg voor elke kant de aansluiting vast.
+
+</small>
+</dd></dl>
+
+#### C18 Aansluiting vastleggen
+
+Wie een koppeling ondersteunt met Werkt nu of Onderdeel van het product, legt vast hoe zij aansluit:
+
+- zonder intermediair één aansluiting voor beide kanten samen, met een intermediair één per kant, ook voor de kant van een buitengemeentelijke voorziening;
+- per aansluiting minstens één standaardversie of maatwerk, en bij maatwerk een beschrijving; als hij wil ook de protocollen;
+- de keuzelijst toont eerst de standaardversies die de software aan die kant ondersteunt, of bij een buitengemeentelijke voorziening die van haar standaarden; elke andere standaardversie uit de GEMMA kan ook;
+- de standaardversies en protocollen die afnemers bij hun gebruik opgaven, kan hij overnemen;
+- elke aanbieder die de koppeling ondersteunt, voegt een standaardversie toe of haalt haar weg, zonder akkoord van de andere;
+- haalt hij er een weg, dan krijgen de afnemers die haar gebruiken en de andere betrokken aanbieders een signaal in hun werkvoorraad; het gebruik verandert niet.
+
+Een andere aanbieder, en ook een afnemer of VNG, legt geen aansluiting vast.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: kies bij Burgerloket–Zaaksysteem voor de kant Links maatwerk, zonder beschrijving, en voor de kant Rechts StUF ZKN 3.10 → Een foutmelding bij *Beschrijving van het maatwerk*.
+- Sanne: vul Statusberichten in eigen formaat in en sla op → *Status van de koppeling* ook Aangeboden, en *Gegevens bijgehouden door* Aanbieder.
+- Wim: wijzig de *Toelichting* van Burgerloket–Zaaksysteem → Dat kan niet meer.
+- Joost: open de aansluiting van koppeling 1 → StUF BG 3.10 en Webservice staan klaar om over te nemen, zonder de naam van een afnemer.
+- Joost: voeg StUF BG 3.10 toe, haal StUF ZKN 3.10 weg en sla op → Opgeslagen.
+- Wim: kies Gemeente West en open de werkvoorraad → Een signaal dat koppeling 1 StUF ZKN 3.10 niet meer ondersteunt; bij je gebruik staat zij nog.
+- Sanne: open de werkvoorraad → Hetzelfde signaal, zonder de naam van een afnemer.
+
+</small>
+</dd></dl>
+
+#### C19 Koppeling opvoeren als aanbieder
+
+De aanbod-beheerder voert een koppeling op die nog niemand gebruikt:
+
+- zijn organisatie is betrokken: zij is aanbieder van de applicatie links, de applicatie rechts of de intermediair;
+- hij kiest haar zoals in Koppeling kiezen ([C12](#c12-koppeling-kiezen)); bestaat zij al, dan geeft hij daar zijn ondersteuningsniveau;
+- hij geeft meteen Werkt nu of Onderdeel van het product, met de aansluitingen.
+
+<dl><dd><small><em>Test</em>
+
+- Joost: voer een koppeling op met links Zaaksysteem en rechts LV-BAG → Dat kan niet: geen van beide is van Leverancier Zuid.
+- Joost: voer een koppeling op met links Belastingsysteem, rechts LV-BAG en *Richting van de gegevens* Links, en open *Ondersteuningsniveau* → Alleen Werkt nu en Onderdeel van het product.
+- Joost: kies Onderdeel van het product en BAG Extract 2.1 en sla op → Opgeslagen.
+- Bezoeker: open Belastingsysteem → Ook de koppeling met LV-BAG, met *Status van de koppeling* Aangeboden.
+
+</small>
+</dd></dl>
+
+#### C20 Ondersteuning intrekken
+
+De aanbod-beheerder trekt het ondersteuningsniveau van zijn organisatie in, of wijzigt het in Niet ondersteund. Ondersteunt daarna geen enkele aanbieder de koppeling nog:
+
+- dan is zij niet meer aangeboden en niet meer publiek;
+- registreerde een afnemer haar, dan houdt die afnemer de bedrijfsobjecten en de toelichting weer bij; anders VNG;
+- de aansluitingen blijven te zien; niemand wijzigt ze, tot een aanbieder de koppeling weer ondersteunt;
+- gebruikt ook niemand haar, dan verdwijnt zij, zoals bij Verkeerde koppeling vervangen ([C15](#c15-verkeerde-koppeling-vervangen)).
+
+<dl><dd><small><em>Test</em>
+
+- Joost: trek het ondersteuningsniveau bij Belastingsysteem–LV-BAG in → Een waarschuwing dat de koppeling verdwijnt.
+- Joost: bevestig → Bij Belastingsysteem staat geen koppeling met LV-BAG meer.
+- Sanne: kies bij Burgerloket–Zaaksysteem Niet ondersteund → *Gegevens bijgehouden door* Afnemer.
+- Wim: kies Gemeente West en wijzig de *Toelichting* van Burgerloket–Zaaksysteem → Opgeslagen; de aansluitingen staan er nog.
+- Bezoeker: open Zaaksysteem → Burgerloket–Zaaksysteem staat er niet bij.
+- Testrapport: ondersteunt geen aanbieder meer een koppeling die een aanbieder opvoerde en een afnemer gebruikt, dan houdt VNG haar bij.
+
+</small>
+</dd></dl>
+
+#### C21 Conflict over een koppeling afhandelen
+
+Zijn betrokken aanbieders het oneens over de gegevens van een koppeling, of een aanbieder en de afnemers die haar gebruiken, dan neemt de functioneel beheerder haar over:
+
+- VNG houdt dan de bedrijfsobjecten en de toelichting bij; de aansluitingen blijven bij de aanbieders die haar ondersteunen;
+- na het afhandelen geeft hij de koppeling terug.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: kies bij koppeling 1 *Gegevens bijgehouden door* VNG, en wijzig de *Toelichting* → Opgeslagen.
+- Sanne: open koppeling 1 → De *Toelichting* is niet te wijzigen, de aansluiting wel.
+- Fatima: geef koppeling 1 terug → *Gegevens bijgehouden door* Aanbieder.
+
+</small>
+</dd></dl>
+
+### 5. Koppelingen bekijken (iedereen; PvE 40, 41, 45 (wens))
+
+Dekt: [Koppelingen registreren (40)](#40-koppelingen-registreren), [Standaard en toelichting bij een koppeling (41)](#41-standaard-en-toelichting-bij-een-koppeling), [Koppelingendiagram (45, wens)](#45-koppelingendiagram).
+
+Bronnen: [#51](../../bronduidingen/issues/51.md).
+
+#### C22 Koppeling bekijken
+
+Iedereen die een koppeling mag zien, ziet hoe zij werkt en wie haar ondersteunt:
+
+- per betrokken aanbieder het ondersteuningsniveau met de toelichting, en bij Werkt nu de datum; ook Niet ondersteund; zonder niveau staat er *geen uitspraak*;
+- per kant de aansluiting: protocollen, standaardversies, en maatwerk met de beschrijving; zonder aansluiting staat er *niets bekend*;
+- apart daarvan de standaardversies, de protocollen en het maatwerk die alleen in gebruik zijn, elk met het aantal afnemers; hun namen ziet alleen wie het gebruik van anderen mag zien.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open koppeling 2 → Leverancier Noord Onderdeel van het product, Leverancier Zuid Werkt nu met de datum van vandaag, Gemeente Dal Niet ondersteund.
+- Bezoeker: bekijk daar de aansluitingen → Links StUF ZKN 3.10, rechts Betalen en invorderen services 1.0, beide met Webservice.
+- Bezoeker: open koppeling 1 → De aansluiting heeft API en StUF BG 3.10; alleen in gebruik zijn StUF ZKN 3.10, Webservice en maatwerk, elk met 1 afnemer, zonder naam.
+- Ria: open koppeling 1 → Bij wat alleen in gebruik is, staat Gemeente West.
+- Wim: open koppeling 3 → Leverancier Noord geen uitspraak, de aansluiting niets bekend, en alleen in gebruik BAG Extract 2.1 en File-transfer, door Gemeente Oost.
+
+</small>
+</dd></dl>
+
+#### C23 Koppelingendiagram bekijken (wens)
+
+Een gebruiker van een gemeente of samenwerking ziet de koppelingen van een applicatieoverzicht als diagram, van de eigen organisatie en van een andere:
+
+- de applicaties en buitengemeentelijke voorzieningen, met een pijl in de richting van de gegevens;
+- bij elke pijl de bedrijfsobjecten en de protocollen van de aansluitingen; is er geen aansluiting, dan de protocollen van het gebruik;
+- een koppeling met een intermediair is één stroom tussen de twee kanten, met de intermediair als label.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: open het koppelingendiagram van Gemeente Oost → Een pijl van Zaaksysteem naar Belastingsysteem met API, en een van LV-BAG naar Zaaksysteem met File-transfer.
+- Ria: open het koppelingendiagram van Gemeente West → Onder meer één stroom in twee richtingen tussen Burgerloket en Zaaksysteem, met het label Servicebus.
+
+</small>
+</dd></dl>
+
+### 6. Gebruik vinden en vergelijken (gebruikers van gemeenten, samenwerkingen en VNG; PvE 31, 32, 33, 34)
+
+Dekt: [Het eigen applicatieoverzicht filteren (31)](#31-het-eigen-applicatieoverzicht-filteren), [Zoeken en filteren in al het gebruik (32)](#32-zoeken-en-filteren-in-al-het-gebruik), [Gluren bij de buren (33)](#33-gluren-bij-de-buren), [Afnemers en vergelijkbare applicaties bij een applicatie (34)](#34-afnemers-en-vergelijkbare-applicaties-bij-een-applicatie).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12; [#19](../../bronduidingen/issues/19.md) r3, r6; [#20](../../bronduidingen/issues/20.md) r3; [#105](../../bronduidingen/issues/105.md) r5.
+
+Een *afnemer* telt overal hetzelfde: zij heeft een bevestigd gebruik dat In productie of Uit te faseren is, of een samenwerking registreerde dat voor haar. De samenwerking telt zelf alleen mee als zij het ook zelf gebruikt, en een gemeente telt één keer.
+
+#### C24 Applicatieoverzicht filteren
+
+Wie een applicatieoverzicht ziet, filtert het tot de lijst die hij nodig heeft, ook om te plotten of te exporteren. Er zijn filters op:
+
+- referentiecomponent waarvoor de software wordt gebruikt, en aanbieder;
+- gebruiksstatus, en ondersteuningsstatus van de gebruikte versie;
+- soort gebruik: applicatie, koppeling of dienst *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*;
+- samenwerking die het gebruik registreerde;
+- hostingoptie en hostinglocatie *(wens: [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait))*;
+- afgenomen dienst: de applicaties waarvoor zij wordt afgenomen, en omgekeerd *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: open het applicatieoverzicht van Gemeente Oost → Zaaksysteem, Belastingsysteem, Archiefpakket, en koppelingen 1 en 3.
+- Ria: filter bij de ondersteuning van de versie op Einde ondersteuning → Archiefpakket.
+- Ria: haal dat filter weg en filter bij *Hostinglocatie* op Nederland → Zaaksysteem.
+- Wim: open het applicatieoverzicht van Gemeente West en filter op Samenwerking Ring → Belastingsysteem.
+
+</small>
+</dd></dl>
+
+#### C25 Zoeken in al het gebruik
+
+Een gebruiker van een gemeente, samenwerking of VNG zoekt in het gebruik van alle gemeenten en samenwerkingen:
+
+- het resultaat is de gebruikte software, met per applicatie de afnemers en hun contactpersoon;
+- er zijn dezelfde filters als in het applicatieoverzicht, en ook op afnemer, op haar soort organisatie en op de samenwerking waarvan zij deelnemer is.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: zoek in al het gebruik op Zaaksysteem → Gemeente Oost met Pieter Bakker, en Gemeente West met Wim Maas.
+- Ria: haal de zoekterm weg en filter bij *Soort organisatie* op Samenwerking → Belastingsysteem en Servicebus, van Samenwerking Ring.
+- Vera: zoek in al het gebruik op Burgerloket → Gemeente West.
+
+</small>
+</dd></dl>
+
+#### C26 Applicatieoverzicht van een andere organisatie bekijken
+
+Een gebruiker van een gemeente, samenwerking of VNG opent het applicatieoverzicht van een andere gemeente of samenwerking, vanuit het overzicht van afnemers of vanuit de afnemers van een applicatie:
+
+- het heeft dezelfde filters als het eigen applicatieoverzicht;
+- bij elk gebruik staat de contactpersoon, met zijn contactgegevens, om kennis te delen;
+- heeft een gebruik geen contactpersoon, dan staan er de contactpersonen van de organisatie.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: open het applicatieoverzicht van Gemeente West → Zaaksysteem, Burgerloket, Belastingsysteem, koppeling 1 en Burgerloket–Zaaksysteem.
+- Ria: filter het op Mijngemeentecomponent → Burgerloket.
+- Ria: open het gebruik van Burgerloket → Wim Maas, met `wim@test.example`.
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van koppeling 3 → Pieter Bakker, als contactpersoon van Gemeente Oost.
+
+</small>
+</dd></dl>
+
+#### C27 Vergelijkbare gemeenten vinden
+
+De gebruiker ziet welke gemeenten en samenwerkingen het meest op de eigen organisatie lijken:
+
+- hij kiest waarop hij vergelijkt: al het gebruik, of alleen software, koppelingen of diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*; zonder keuze is het al het gebruik;
+- per organisatie staan er een percentage en de aantallen: wat in beide applicatieoverzichten staat, gedeeld door wat in minstens één van beide staat; alleen bevestigd gebruik dat In productie of Uit te faseren is, telt mee;
+- de meest vergelijkbare staat bovenaan, en wie niets deelt, staat er niet bij;
+- hij filtert op samenwerking, en opent vanuit de lijst een applicatieoverzicht.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: open de vergelijkbare gemeenten van Gemeente Oost → Gemeente West met 29% (2 van 7) en Samenwerking Ring met 20% (1 van 5).
+- Ria: vergelijk alleen op software → Gemeente West met 50% (2 van 4) en Samenwerking Ring met 25% (1 van 4).
+- Ria: vergelijk alleen op koppelingen → Niemand: Gemeente Oost deelt geen koppeling die in productie is.
+- Ria: vergelijk weer op al het gebruik en filter op deelnemers van Samenwerking Ring → Alleen Gemeente West.
+
+</small>
+</dd></dl>
+
+#### C28 Afnemers van een applicatie bekijken
+
+Bij een applicatie staat hoeveel afnemers zij heeft. Een gebruiker van een gemeente, samenwerking of VNG klikt door:
+
+- hij ziet de namen van de afnemers, met de contactpersoon van hun gebruik;
+- gebruikt een gemeente haar via een samenwerking, dan staat de naam van de samenwerking erbij;
+- apart daarvan ziet hij, zonder dat zij meetellen: wie haar gepland of uitgefaseerd heeft, en de gebruiken die een aanbieder voorstelde en die nog niet zijn bevestigd.
+
+Een bezoeker ziet alleen het aantal.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Belastingsysteem → 2 afnemers, zonder namen.
+- Ria: klik bij Belastingsysteem op het aantal → Gemeente Oost met Pieter Bakker, en Gemeente West via Samenwerking Ring; Samenwerking Ring telt zelf niet mee.
+- Daan: stel het gebruik van Servicebus voor aan Gemeente Oost, en voeg Zaaksysteem toe aan het applicatieoverzicht van Gemeente Dal, met Generiek zaakafhandelcomponent en *Status van het gebruik* Gepland → Beide zijn opgeslagen.
+- Ria: klik bij Servicebus op het aantal → 1 afnemer, Samenwerking Ring; apart het voorstel aan Gemeente Oost.
+- Ria: klik bij Zaaksysteem op het aantal → 2 afnemers, Gemeente Oost en Gemeente West; apart Gemeente Dal, met Gepland.
+- Testrapport: een gemeente met een eigen gebruik en een gebruik via een samenwerking telt één keer.
+
+</small>
+</dd></dl>
+
+#### C29 Vergelijkbare applicaties bekijken
+
+Een gebruiker van een gemeente, samenwerking of VNG ziet bij een applicatie welke andere voor dezelfde referentiecomponenten zijn:
+
+- de applicatie met de meeste dezelfde referentiecomponenten staat bovenaan;
+- het gaat om de referentiecomponenten waarvoor afnemers een applicatie gebruiken; heeft zij geen afnemer, dan om die waarvoor de aanbieder haar geschikt opgaf;
+- hij kiest vanuit de lijst applicaties om naast elkaar te zetten *(wens: [Aanbod 21](aanbod.md#21-applicaties-vergelijken))*.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: open Burgerloket → Bij de vergelijkbare applicaties Afsprakenmodule.
+- Ria: kies Burgerloket en Afsprakenmodule om te vergelijken → Ze staan naast elkaar.
+- Testrapport: de volgorde bij applicaties met een verschillend aantal gedeelde referentiecomponenten.
+
+</small>
+</dd></dl>
+
+### 7. Inzicht in het eigen applicatieoverzicht (gebruikers van gemeenten en samenwerkingen; PvE 42, 43 (wens))
+
+Dekt: [Statistieken over het eigen applicatieoverzicht (42)](#42-statistieken-over-het-eigen-applicatieoverzicht), [Advies met AI over het eigen landschap (43, wens)](#43-advies-met-ai-over-het-eigen-landschap).
+
+Bronnen: [#53](../../bronduidingen/issues/53.md); [#54](../../bronduidingen/issues/54.md) r6.
+
+#### C30 Statistieken over het eigen applicatieoverzicht bekijken
+
+De gebruiker ziet cijfers over het applicatieoverzicht van de eigen organisatie, elk naast het landelijke gemiddelde en het gemiddelde van de vergelijkbare gemeenten:
+
+- het aantal applicaties, koppelingen en diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*;
+- hoe vaak een gebruikte versie einde ondersteuning heeft, met daarnaast het aantal gebruiken zonder versie;
+- hoeveel gebruikte applicaties niet meer leverbaar zijn, ook zonder versie;
+- het aantal koppelingen met een standaard en het aantal met maatwerk; een koppeling met beide telt bij beide, en een koppeling met *weet ik niet* bij geen van beide;
+- de overgang naar de cloud: het aantal applicaties per hostingoptie, en per hostinglocatie in de Verenigde Staten, in de EU en in een ander land buiten de EU; een hostinglocatie die de functioneel beheerder toevoegt, telt apart; met meer dan één hostinglocatie telt zij als *meerdere*, en on-premises telt apart *(wens: [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait))*.
+
+Een gebruik telt mee als het bevestigd is en In productie of Uit te faseren. Het landelijke gemiddelde is dat van alle gemeenten en samenwerkingen met minstens één zo'n gebruik, het andere dat van de tien meest vergelijkbare, gemeten over al het gebruik *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: bekijk de aantallen van Gemeente Oost → 3 applicaties en 1 koppeling: koppeling 1 is gepland, en Servicebus is alleen voorgesteld.
+- Ria: bekijk het aantal applicaties naast dat van anderen → Landelijk gemiddeld 2,7 en bij vergelijkbare gemeenten 2,5.
+- Ria: bekijk de ondersteuning en de leverbaarheid → 1 keer einde ondersteuning en 1 applicatie die niet meer leverbaar is, beide Archiefpakket.
+- Ria: bekijk de hosting → 1 applicatie met SaaS, in de EU.
+- Wim: kies Gemeente West en bekijk de koppelingen → 1 met een standaard en 1 met maatwerk, beide koppeling 1; Burgerloket–Zaaksysteem telt bij geen van beide.
+
+</small>
+</dd></dl>
+
+#### C31 Advies over het eigen applicatielandschap vragen (wens)
+
+De gebruiker vraagt AI om advies over het applicatielandschap van de eigen organisatie en de stappen die hij kan zetten, zoals:
+
+- een gezamenlijke inkoop, met wie en waarvoor;
+- welke gemeente op de zijne lijkt, volgens Vergelijkbare gemeenten vinden ([C27](#c27-vergelijkbare-gemeenten-vinden));
+- applicaties die bij zijn organisatie passen;
+- de referentiecomponenten waarvoor zijn organisatie nog geen applicatie gebruikt.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: vraag welke gemeente het meest op Gemeente Oost lijkt → Gemeente West.
+- Ria: vraag voor welke referentiecomponenten Gemeente Oost nog geen applicatie heeft → Onder meer Mijngemeentecomponent, niet Archiefbeheercomponent.
+
+</small>
+</dd></dl>
+
+### 8. Uitwisselen met een bronsysteem (gebruik-beheerder; PvE 44 (wens))
+
+Dekt: [Gegevens uitwisselen met externe bronnen (44, wens)](#44-gegevens-uitwisselen-met-externe-bronnen).
+
+Bronnen: [#52](../../bronduidingen/issues/52.md).
+
+#### C33 Gegevens uitwisselen via een bestand (wens)
+
+De gebruik-beheerder wisselt het applicatieoverzicht van de eigen organisatie uit met een bronsysteem, zoals een CMDB, door op het scherm een bestand te downloaden en te uploaden, zonder API:
+
+- hij downloadt het applicatieoverzicht, en uploadt een bestand uit het bronsysteem met dezelfde kolomnamen, beide in Excel of CSV;
+- het bestand hoeft niet alle kolommen en regels te hebben: wat er niet in staat, blijft in de catalogus zoals het was;
+- een regel zonder Object ID herkent de catalogus aan de naam van de software en de aanbieder, of bij een koppeling aan de kanten, de richting en de intermediair; heeft zijn organisatie er nog geen gebruik van, dan wordt het een nieuw gebruik;
+- kent de catalogus de software of koppeling niet, dan is dat een fout;
+- een gebruik waarvan een verplicht gegeven ontbreekt, wordt opgeslagen als onvolledig, en vooraf ziet hij wat er ontbreekt.
+
+Voor de rest gaat het uploaden zoals Spreadsheet importeren ([Aanbod vinden C13](aanbod.md#c13-spreadsheet-importeren-wens)): vooraf zien wat er verandert, en bij een fout wordt niets verwerkt.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: download het applicatieoverzicht van Gemeente Oost als CSV → Een bestand met onder meer Zaaksysteem, Belastingsysteem en koppeling 3.
+- Pieter: maak een CSV-bestand met alleen de kolommen voor de software, de aanbieder en *Status van het gebruik*, met Belastingsysteem van Leverancier Zuid, Uit te faseren, en Applicatie Onbekend van Leverancier Zuid, In productie; upload het → Een foutmelding bij Applicatie Onbekend; er is niets verwerkt.
+- Pieter: vervang in het bestand Applicatie Onbekend door Burgerloket van Leverancier Ver en upload het → Vooraf zie je 1 wijziging, bij Belastingsysteem, en 1 nieuw gebruik, waarbij *Gebruikt voor* ontbreekt.
+- Pieter: bevestig → Belastingsysteem is Uit te faseren, met nog dezelfde versie; Burgerloket staat in het applicatieoverzicht, met de markering onvolledig; Zaaksysteem is niet gewijzigd.
+
+</small>
+</dd></dl>

@@ -125,7 +125,7 @@ Geen.
 | Registreren gebruikte pakketten | [Gebruik](gebruik.md) 35–39, 15, 17, 44; [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren) | Ja (een gebruik voorstellen aan een afnemer van het eigen aanbod, of van een koppeling met een eigen applicatie of intermediair) | Ja (eigen organisatie; een samenwerking ook voor haar deelnemers) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Registreren koppelingen | [Gebruik](gebruik.md) 40, 41 | Ja (een ondersteuningsniveau geven over een koppeling met een eigen applicatie of intermediair, met de aansluitingen, en zo'n koppeling opvoeren; de gegevens bijhouden waar zijn organisatie registratiebeheerder is) | Ja (eigen organisatie: koppelingen die zij gebruikt, met standaard, protocol en maatwerk van het eigen gebruik; de gegevens bijhouden waar zij registratiebeheerder is) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Tonen statistieken gebruik | [Aanbod 20](aanbod.md#20-statistieken); [Gebruik](gebruik.md) 42 | Ja (eigen aanbod, met de afnemers) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (alles) | Ja (landelijke aantallen, zonder gemeente-specifieke informatie) |
-| Filteren pakketoverzicht | [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) | Nee | Ja (eigen applicatieoverzicht) | Ja (eigen applicatieoverzicht) | Ja (alles, zonder interne gegevens) | Nee | Nee |
+| Filteren pakketoverzicht | [Gebruik](gebruik.md) 31, 33 | Nee | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens) | Ja (alles, met de contractinformatie, zonder interne gegevens) | Nee |
 | Raadplegen gebruik | [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), 33, 34, 37, 45 | Nee (wel welke afnemers het eigen aanbod gebruiken) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens van andere organisaties) | Ja (alles, zonder interne gegevens) | Ja (alles, met de contractinformatie, zonder interne gegevens) | Nee (wel het aantal afnemers van een applicatie) |
 | Gebruik exporteren | [Aanbod](aanbod.md) 12a; [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) | Nee | Ja (eigen organisatie) | Ja (eigen applicatieoverzicht) | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Registreren aangeboden pakketten | [Aanbod](aanbod.md) 2–7, 9, 10, 14, 16, 19 | Ja (eigen aanbod, ook niet meer leverbaar maken, en verwijderen als niets ernaar verwijst; diensten ook voor applicaties en koppelingen van anderen; een ontbrekende applicatie namens een andere aanbieder) | Ja (een ontbrekende applicatie namens een aanbieder) | Nee | Ja (alles) | Nee | Nee |
@@ -675,16 +675,16 @@ Wat een gebruiker van het gebruik van andere organisaties ziet, volgt de soort v
 
 Een aanbieder ziet bij zijn eigen applicaties en diensten wie ze gebruikt, en niet meer:
 
-- per applicatie en dienst het aantal afnemers, en na een klik hun namen;
+- per applicatie en dienst het aantal afnemers, en na een klik hun namen; apart, en niet meegeteld, wie haar gepland of uitgefaseerd heeft;
 - verder niets van hun applicatielandschap;
 - bij een koppeling met zijn applicatie het aantal afnemers, niet hun namen, behalve van de afnemers aan wie hij het gebruik zelf voorstelde;
 - niet welke organisatie zijn aanbod registreerde, ook niet nadat hij het in beheer nam.
 
 <dl><dd><small><em>Test</em>
 
-- Joost: kies Leverancier Zuid en open Belastingsysteem → 2 afnemers.
-- Joost: klik op het aantal → Gemeente Oost en Samenwerking Ring, zonder hun andere applicaties.
-- Joost: open koppeling 1 → 1 afnemer, zonder naam.
+- Joost: kies Leverancier Zuid en open Belastingsysteem → 1 afnemer.
+- Joost: klik op het aantal → Gemeente West, via Samenwerking Ring; apart Gemeente Oost, met Gepland; van geen van beide hun andere applicaties.
+- Sanne: open koppeling 3 → 1 afnemer, zonder naam.
 
 </small>
 </dd></dl>
@@ -888,6 +888,7 @@ De functioneel beheerder doet zich voor als een ander account, om een organisati
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
 | 2026-12-16 | 78–85 | De 133 acceptatiecriteria zijn ingedikt tot 26, geordend naar wat een gebruiker doet, met testregels. De autorisatiematrix en de tabel *Wie ziet welk aanbod* blijven bij 79. | De criteria moeten kort en zonder de bronnen te toetsen zijn ([plan](../../werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md)). |
+| 2026-12-16 | [79](#79-gebruikersrollen-en-rechten), [84](#84-afscherming-voor-aanbieders) | Wie het gebruik van een organisatie mag zien, filtert ook haar applicatieoverzicht, ook de VNG-raadpleger. Een aanbieder ziet apart, en niet meegeteld, wie zijn applicatie gepland of uitgefaseerd heeft. | Zoals in [Gebruik 33 en 34](gebruik.md#33-gluren-bij-de-buren), bij het overnemen van de ingedikte criteria. |
 | 2026-12-16 | [78](#78-collegas-toegang-geven) | De functie hoort niet meer bij een gebruiker, maar bij een contactpersoon, per organisatie en niet verplicht (O18 is vervallen); de gebruiker zelf en de beheerder van de organisatie wijzigen haar. De functioneel beheerder ziet de verstuurde uitnodigingen. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount) | Een VNG-raadpleger ziet geen organisatie Ter beoordeling. Met een bestaand account kan iemand nog een organisatie aanmelden, en het formulier zegt niet dat het adres bekend is. De link naar een aanmelding werkt voor wie haar heeft, tot VNG beslist. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-15 | [81](#81-altijd-gekoppeld-aan-een-organisatie) | De laatste contactpersoon van een organisatie kan zijn eigen account verwijderen zonder opvolger; de functioneel beheerder krijgt dan een melding. De open vraag vervalt. | Wie vertrekt, moet zijn gegevens kunnen laten verwijderen. Besluit van de product owner, 2026-12-15. |

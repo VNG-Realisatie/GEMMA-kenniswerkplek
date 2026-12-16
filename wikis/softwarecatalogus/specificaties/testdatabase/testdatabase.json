@@ -474,6 +474,7 @@
       "gegevens": {
         "Dienstnaam": "Hosting Noord",
         "Omschrijving": "Verzonnen dienst voor de tests",
+        "Leverbaarheid": "Leverbaar",
         "Registratiebeheerder": "Aanbieder",
         "Hostinglocatie": [
           "Nederland"
@@ -490,6 +491,7 @@
         "Dienstnaam": "Implementatie Zuid",
         "Diensttype": "Implementatieondersteuning",
         "Omschrijving": "Verzonnen dienst voor de tests",
+        "Leverbaarheid": "Leverbaar",
         "Registratiebeheerder": "Aanbieder"
       }
     },
@@ -500,6 +502,7 @@
         "Dienstnaam": "Koppelbeheer Dal",
         "Diensttype": "Technisch beheer",
         "Omschrijving": "Verzonnen dienst voor de tests",
+        "Leverbaarheid": "Leverbaar",
         "Registratiebeheerder": "Aanbieder"
       }
     },

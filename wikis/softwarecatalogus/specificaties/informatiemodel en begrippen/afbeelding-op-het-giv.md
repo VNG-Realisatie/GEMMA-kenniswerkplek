@@ -61,8 +61,10 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Dienst is aangeboden voor Softwareproduct | `Voorzieningaanbod heeft betrekking op Voorzieningversie` |
 | Dienst is geregistreerd door Organisatie | *ontbreekt in het GIV* |
 | Dienst maakt gebruik van Dienst | `Voorzieningaanbod omvat Voorzieningaanbod` |
+| Dienst: Datum niet meer leverbaar | *ontbreekt in het GIV* |
 | Dienst: Dienstnaam | `naam` |
 | Dienst: Diensttype | `leveranciersorganisatierol` |
+| Dienst: Leverbaarheid | *ontbreekt in het GIV* |
 | Dienst: Omschrijving | `omschrijving` |
 | Dienst: Registratiebeheerder | *ontbreekt in het GIV* |
 | Diensttype | `Leveranciersroltypelijst` — *bewuste afwijking:* soorten dienst in plaats van de rollen producent, leverancier en beheerder: de rol van de aanbieder volgt uit het diensttype (besluit van de redacteur, 2026-12-03) |
@@ -111,6 +113,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik: Interne notitie | *ontbreekt in het GIV* |
 | Gebruik: Maatwerk | *ontbreekt in het GIV* |
 | Gebruik: Protocol | *ontbreekt in het GIV* |
+| Gebruik: Toelichting | *ontbreekt in het GIV* |
 | Gebruikersaccount | `Gebruikersaccount` — *bewuste afwijking:* zonder `wachtwoord`: authenticatie valt buiten het model |
 | Gebruikersaccount is gekoppeld aan Organisatie | `Gebruikersrol` |
 | Gebruikersaccount: Accountstatus | *ontbreekt in het GIV* |

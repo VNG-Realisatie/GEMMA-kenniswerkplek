@@ -109,7 +109,7 @@
 <path fill="none" stroke="black" d="M1148.39,-337.58C1114.31,-330.82 1067.7,-321.3 1026.87,-312 992.49,-304.17 954.64,-294.82 922.4,-286.64"/>
 <polygon fill="black" stroke="black" points="912.87,-284.22 923.68,-282.33 916.54,-285.15 922.57,-286.69 922.57,-286.69 922.57,-286.69 916.54,-285.15 921.46,-291.05 912.87,-284.22"/>
 <text xml:space="preserve" text-anchor="middle" x="1058.37" y="-303.45" font-family="Helvetica,sans-Serif" font-size="9.00">Is geschikt voor</text>
-<text xml:space="preserve" text-anchor="middle" x="927.44" y="-295.98" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
+<text xml:space="preserve" text-anchor="middle" x="927.44" y="-295.98" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
 <text xml:space="preserve" text-anchor="middle" x="1131.85" y="-319.77" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="node27" class="node">

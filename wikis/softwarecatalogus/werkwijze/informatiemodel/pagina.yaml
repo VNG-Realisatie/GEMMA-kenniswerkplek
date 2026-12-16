@@ -50,7 +50,7 @@ ux_pagina:
   bijgewerkt: '2026-12-16'
   inleiding:
   - 'De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88d](ux.md#88d-teksten-en-terminologie); vorm en plaats: [Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).'
-  - 'Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. Een veld is verplicht, tenzij er *(niet verplicht)* achter staat, zoals op het formulier; verplicht en invoer volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. In de kolom *Tekst* staat de toelichting, en na *Uitleg:* de aanvullende uitleg. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).'
+  - 'Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. Een veld is verplicht, tenzij er *(niet verplicht)* achter staat, zoals op het formulier. Staat er *(verplicht bij …)*, dan is het in dat geval verplicht en anders niet; het formulier toont *(niet verplicht)* alleen zolang dat klopt. Verplicht en invoer volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. In de kolom *Tekst* staat de toelichting, en na *Uitleg:* de aanvullende uitleg. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).'
 aanvullingen_pagina:
   titel: Eisen aan het logisch model
   bijgewerkt: '2026-12-16'
@@ -97,6 +97,12 @@ wijzigingen:
   tekst:
   - 'Wijzigingen ten opzichte van het informatiemodel van 2026-12-08 (vrijgave `softwarecatalogus-organisatie-en-toegangsbeveiliging`). Het model werd een zuiver conceptueel model, het GIV-Gemeenten: de termen van de gebruiker, met de vastlegging apart (besluiten van de redacteur, 2026-12-10).'
   rijen:
+  - datum: '2026-12-16'
+    wijziging: 'Een applicatie is geschikt voor minstens één referentiecomponent. Een dienst heeft een Leverbaarheid, met een datum als zij niet meer leverbaar is. Een hostingdienst mag er zijn zonder dat er software op draait (R4).'
+    reden: 'Zonder referentiecomponent kan geen gemeente haar gebruik van de applicatie registreren, en een aanbieder kan een hostingdienst pas kiezen als zij er is. Uit het indikken van [Aanbod](../eisen/aanbod.md#acceptatiecriteria-aanbod-vastleggen); over de leverbaarheid een besluit van de redacteur, 2026-12-16.'
+  - datum: '2026-12-16'
+    wijziging: 'Gebruik heeft een Toelichting om te delen, naast de interne notitie. Welke software intermediair van een koppeling kan zijn, volgt uit de GEMMA-view *Definitie intermediaircomponenten*, ook voor technologiecomponenten.'
+    reden: 'Gemeenten delen zo hun ervaring met een applicatie, dienst of koppeling, en de keuzelijst voor de intermediair komt uit de GEMMA. Besluiten van de redacteur, 2026-12-16.'
   - datum: '2026-12-16'
     wijziging: 'De registrator verandert als zijn organisatie bij het samenvoegen opgaat in een andere: dan is de resulterende organisatie de registrator.'
     reden: 'De oude organisatie bestaat na het samenvoegen niet meer. Uit het indikken van [Organisatie](../eisen/organisatie.md#8-organisaties-samenvoegen-functioneel-beheerder-pve-65), 2026-12-16.'

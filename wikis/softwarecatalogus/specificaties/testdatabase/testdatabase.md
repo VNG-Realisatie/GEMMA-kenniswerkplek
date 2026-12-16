@@ -114,7 +114,7 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen product voor de tests
 | Implementatie Zuid | | Implementatieondersteuning | | | Zaaksysteem | | Leverancier Zuid | Leverancier Zuid |
 | Koppelbeheer Dal | | Technisch beheer | | | | Koppeling 2 | Gemeente Dal | Gemeente Dal |
 
-Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests; Registratiebeheerder: Aanbieder.
+Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests; Leverbaarheid: Leverbaar; Registratiebeheerder: Aanbieder.
 
 ## Koppeling en ondersteuningsniveau
 

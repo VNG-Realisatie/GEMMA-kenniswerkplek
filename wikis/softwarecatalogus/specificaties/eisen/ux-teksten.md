@@ -10,7 +10,7 @@ bijgewerkt: 2026-12-16
 
 De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88d](ux.md#88d-teksten-en-terminologie); vorm en plaats: [Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).
 
-Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. Een veld is verplicht, tenzij er *(niet verplicht)* achter staat, zoals op het formulier; verplicht en invoer volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. In de kolom *Tekst* staat de toelichting, en na *Uitleg:* de aanvullende uitleg. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).
+Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. Een veld is verplicht, tenzij er *(niet verplicht)* achter staat, zoals op het formulier. Staat er *(verplicht bij …)*, dan is het in dat geval verplicht en anders niet; het formulier toont *(niet verplicht)* alleen zolang dat klopt. Verplicht en invoer volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. In de kolom *Tekst* staat de toelichting, en na *Uitleg:* de aanvullende uitleg. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).
 
 ## Aanbod
 
@@ -25,16 +25,16 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Logo (niet verplicht) | document | |
 | Hostingopties *(model: Cloud dienstverleningsmodel)* | keuze uit Cloud dienstverleningsmodel (meer dan één) | Kies alle manieren waarop je de software levert. *Uitleg:* Op servers van de afnemer (on-premises) of in de cloud (IaaS, PaaS of SaaS). *Uitleg per waarde:* [Cloud dienstverleningsmodel](#cloud-dienstverleningsmodel) |
 | Licentie: Licentievorm | keuze uit Licentievorm | *Uitleg per waarde:* [Licentievorm](#licentievorm) |
-| Licentie (niet verplicht) *(model: Licentie: Licentienaam)* | keuze uit Licentie | Bijvoorbeeld MIT of GPL. *Uitleg per waarde:* [Licentie](#licentie) |
+| Licentie (verplicht bij open source) *(model: Licentie: Licentienaam)* | keuze uit Licentie | Bijvoorbeeld MIT of GPL. *Uitleg per waarde:* [Licentie](#licentie) |
 | Licentievoorwaarden (niet verplicht) *(model: Licentie: Licentietekst)* | URL | Link naar de tekst van de licentievoorwaarden. |
 | Leverbaarheid | keuze uit Leverbaarheid | Kun je deze software nog aan nieuwe klanten leveren? *Uitleg per waarde:* [Leverbaarheid](#leverbaarheid) |
-| Datum niet meer leverbaar (niet verplicht) | datum | Mag in de toekomst liggen. |
+| Datum niet meer leverbaar (verplicht bij niet meer leverbaar) | datum | Mag in de toekomst liggen. |
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
 | Versies *(model: Heeft versie)* | keuze uit Softwareversie (meer dan één) | |
 | Onderdelen (niet verplicht) *(model: Omvat)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* Een suite bestaat uit meer applicaties of systeemsoftware. |
 | Onderdeel van (niet verplicht) *(model: Maakt deel uit van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* De suite waarvan deze software deel uitmaakt. |
 | Diensten (niet verplicht) *(model: Heeft dienst)* | keuze uit Dienst (meer dan één) | |
-| Hostingdiensten (niet verplicht) *(model: Draait op)* | keuze uit Hostingdienst (meer dan één) | De hostingdiensten waarop de software draait. |
+| Hostingdiensten (verplicht bij SaaS) *(model: Draait op)* | keuze uit Hostingdienst (meer dan één) | De hostingdiensten waarop de software draait. |
 | Hostingdiensten: Hostinglocatie *(model: Draait op: Hostinglocatie)* | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software op deze hostingdienst wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
 | Hostingdiensten: Jurisdictie *(model: Draait op: Jurisdictie)* | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
 | Ondersteunde standaarden (niet verplicht) *(model: Heeft)* | keuze uit Ondersteunde standaard (meer dan één) | |
@@ -49,7 +49,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Referentiecomponenten (niet verplicht) *(model: Is geschikt voor)* | keuze uit Referentiecomponent (meer dan één) | Kies de referentiecomponenten waarvoor de applicatie geschikt is. *Uitleg:* Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem. |
+| Referentiecomponenten *(model: Is geschikt voor)* | keuze uit Referentiecomponent (meer dan één) | Kies de referentiecomponenten waarvoor de applicatie geschikt is. *Uitleg:* Een referentiecomponent beschrijft een soort applicatie in de GEMMA, zoals een zaaksysteem. |
 | Bedrijfsobjecten (niet verplicht) *(model: Beheert of raadpleegt)* | keuze uit Bedrijfsobject (meer dan één) | Kies de soorten gegevens die de applicatie beheert of raadpleegt. *Uitleg:* Een bedrijfsobject is in de GEMMA een soort gegevens, zoals Zaak of Natuurlijk persoon. |
 | Koppelingen met applicaties (niet verplicht) *(model: Heeft interne koppeling met)* | keuze uit Applicatie (meer dan één) | |
 | Koppelingen met buitengemeentelijke voorzieningen (niet verplicht) *(model: Heeft externe koppeling met)* | keuze uit Buitengemeentelijke voorziening (meer dan één) | |
@@ -68,7 +68,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Omschrijving (niet verplicht) | tekst | Beschrijf wat er in deze versie is veranderd. |
 | Ondersteuning van de versie *(model: Ondersteuningsstatus)* | keuze uit Ondersteuningsstatus | *Uitleg per waarde:* [Ondersteuningsstatus](#ondersteuningsstatus) |
 | Datum ondersteund (niet verplicht) *(model: Datum per ondersteuningsstatus: Ondersteund)* | datum | Mag in de toekomst liggen. |
-| Datum einde ondersteuning (niet verplicht) *(model: Datum per ondersteuningsstatus: Einde ondersteuning)* | datum | Mag in de toekomst liggen. |
+| Datum einde ondersteuning (verplicht bij einde ondersteuning) *(model: Datum per ondersteuningsstatus: Einde ondersteuning)* | datum | Mag in de toekomst liggen. |
 | Versie van *(model: Is versie van)* | keuze uit Applicatie of systeemsoftware | |
 | Gebruik door afnemers (niet verplicht) *(model: Heeft gebruik)* | keuze uit Gebruik (meer dan één) | |
 
@@ -76,13 +76,14 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Soort dienst (niet verplicht) | keuze uit Hostingdienst | *Uitleg:* <br>*Hostingdienst:* Infrastructuur of platform waarop software draait, zoals Azure. |
+| Soort dienst *(model: Soort dienst en Diensttype)* | keuze uit Diensttype, Hostingdienst | Kies de soort die het best beschrijft welke dienst je aanbiedt. *Uitleg:* <br>*Hostingdienst:* Infrastructuur of platform waarop software draait, zoals Azure. *Uitleg per waarde:* [Diensttype](#diensttype) |
 | Dienstnaam | tekst | De naam waaronder je de dienst aanbiedt. |
-| Diensttype (niet verplicht) | keuze uit Diensttype | Kies het type dat het best beschrijft welke dienst je aanbiedt. *Uitleg per waarde:* [Diensttype](#diensttype) |
 | Omschrijving | tekst | Beschrijf kort wat de dienst inhoudt. |
+| Leverbaarheid | keuze uit Leverbaarheid | Kun je deze dienst nog aan nieuwe klanten leveren? *Uitleg per waarde:* [Leverbaarheid](#leverbaarheid) |
+| Datum niet meer leverbaar (verplicht bij niet meer leverbaar) | datum | Mag in de toekomst liggen. |
 | Gegevens bijgehouden door *(model: Registratiebeheerder)* | keuze uit Registratiebeheerder | *Uitleg:* Wie deze gegevens bijhoudt. *Uitleg per waarde:* [Registratiebeheerder](#registratiebeheerder) |
-| Aangeboden voor (niet verplicht) *(model: Is aangeboden voor)* | keuze uit Applicatie of systeemsoftware (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
-| Aangeboden voor (niet verplicht) *(model: Is aangeboden voor)* | keuze uit Koppeling (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
+| Aangeboden voor (verplicht zonder koppeling, behalve bij een hostingdienst) *(model: Is aangeboden voor)* | keuze uit Applicatie of systeemsoftware (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
+| Aangeboden voor (verplicht zonder software, behalve bij een hostingdienst) *(model: Is aangeboden voor)* | keuze uit Koppeling (meer dan één) | De software of koppelingen waarvoor je de dienst levert. |
 | Onderliggende diensten (niet verplicht) *(model: Maakt gebruik van)* | keuze uit Dienst (meer dan één) | *Uitleg:* Andere diensten die je gebruikt om deze dienst te leveren, ook van een andere aanbieder. |
 | Gebruikt door diensten (niet verplicht) *(model: Wordt gebruikt door)* | keuze uit Dienst (meer dan één) | *Uitleg:* Andere diensten die op deze dienst steunen, ook van een andere aanbieder. |
 | Contactpersonen aanbieder (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen bij de aanbieder die vragen over deze dienst kunnen beantwoorden. |
@@ -131,9 +132,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Kant | keuze uit Kant | *Uitleg per waarde:* [Kant](#kant) |
 | Protocol (niet verplicht) | keuze uit Protocol (meer dan één) | Bijvoorbeeld API of bestandsoverdracht. *Uitleg per waarde:* [Protocol](#protocol) |
 | Worden ook gegevens uitgewisseld die niet in een standaard zijn beschreven? *(model: Maatwerk)* | ja/nee | |
-| Beschrijving van het maatwerk (niet verplicht) *(model: Beschrijving maatwerk)* | tekst | |
+| Beschrijving van het maatwerk (verplicht bij maatwerk) *(model: Beschrijving maatwerk)* | tekst | |
 | Is aansluiting van | keuze uit Koppeling | *Uitleg:* De koppeling waarvan deze aansluiting deel uitmaakt. |
-| Standaarden (niet verplicht) *(model: Ondersteunt)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies die deze aansluiting ondersteunt. |
+| Standaarden (verplicht zonder maatwerk) *(model: Ondersteunt)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies die deze aansluiting ondersteunt. |
 
 ## Gebruik
 
@@ -152,19 +153,20 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | BIV-classificatie: Vertrouwelijkheid (niet verplicht) | keuze uit BIV-niveau | Maak een eigen inschatting van dit gebruik. Gebruik de GEMMA-referentiewaarde als uitgangspunt. *Uitleg per waarde:* [BIV-niveau](#biv-niveau) |
 | IBP-risicoanalyse: Risico (niet verplicht) | tekst (meer dan één) | Beschrijf een risico voor informatiebeveiliging of privacy bij dit gebruik. |
 | IBP-risicoanalyse: Maatregel (niet verplicht) | tekst (meer dan één) | Beschrijf welke maatregel dit risico beperkt. |
-| Interne notitie (niet verplicht) | tekst | Een notitie voor je eigen organisatie. |
-| Gebruikt de samenwerking dit zelf ook? (niet verplicht) *(model: Eigen gebruik)* | ja/nee | |
+| Toelichting op het gebruik (niet verplicht) *(model: Toelichting)* | tekst | Deel een ervaring of tip met andere gemeenten en samenwerkingen. |
+| Interne notitie (niet verplicht) | tekst | Alleen te zien voor je eigen organisatie, en bij een samenwerking ook voor de gemeenten voor wie dit gebruik geldt. |
+| Gebruikt de samenwerking dit zelf ook? (verplicht bij deelnemende gemeenten) *(model: Eigen gebruik)* | ja/nee | |
 | Applicatie of systeemsoftware (niet verplicht) *(model: Betreft)* | keuze uit Applicatie of systeemsoftware | |
 | Dienst (niet verplicht) *(model: Betreft)* | keuze uit Dienst | |
 | Koppeling (niet verplicht) *(model: Betreft)* | keuze uit Koppeling | |
-| Standaarden (niet verplicht) *(model: Implementeert)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd. |
+| Standaarden (verplicht bij een koppeling zonder maatwerk) *(model: Implementeert)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd, of kies *weet ik niet*. |
 | Versies in gebruik (niet verplicht) *(model: Betreft versie)* | keuze uit Softwareversie (meer dan één) | Kies de versies die je organisatie gebruikt. |
-| Gebruikt voor (niet verplicht) *(model: Wordt gebruikt voor)* | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. *Uitleg:* Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
+| Gebruikt voor (verplicht bij een applicatie of systeemsoftware) *(model: Wordt gebruikt voor)* | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. *Uitleg:* Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Deelnemende gemeenten (niet verplicht) *(model: Is voor deelnemer)* | keuze uit Gemeente (meer dan één) | Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert. |
-| Hostingdienst (niet verplicht) *(model: Draait op)* | keuze uit Hostingdienst | De hostingdienst waarop de software voor je organisatie draait. |
+| Hostingdienst (verplicht bij IaaS, PaaS en SaaS) *(model: Draait op)* | keuze uit Hostingdienst | De hostingdienst waarop de software voor je organisatie draait. |
 | Hostingdienst: Hostinglocatie *(model: Draait op: Hostinglocatie)* | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software voor je organisatie wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
 | Hostingdienst: Jurisdictie *(model: Draait op: Jurisdictie)* | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
-| Afgenomen voor (niet verplicht) *(model: Is afgenomen voor)* | keuze uit Gebruik (meer dan één) | De applicatie of koppeling waarvoor je organisatie de dienst afneemt. |
+| Afgenomen voor (verplicht bij een dienst) *(model: Is afgenomen voor)* | keuze uit Gebruik (meer dan één) | De applicatie of koppeling waarvoor je organisatie de dienst afneemt. |
 | Afgenomen diensten (niet verplicht) *(model: Heeft afgenomen dienst)* | keuze uit Gebruik (meer dan één) | *Uitleg:* De diensten die je organisatie afneemt voor dit gebruik. |
 | Contactpersonen afnemer (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen bij de afnemer die vragen over dit gebruik kunnen beantwoorden. |
 | Geregistreerd door *(model: Is geregistreerd door)* | keuze uit Organisatie | |
@@ -461,7 +463,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|
 | On-premises (self managed) | De afnemer installeert en beheert de software op eigen servers. |
 | IaaS | De software draait op gehuurde servers in de cloud; de afnemer beheert de rest. |
-| PaaS | De software draait op een platform in de cloud, zoals een database- of applicatieplatform. |
+| PaaS | De aanbieder van de cloud beheert de servers en het platform, zoals een database; de afnemer beheert de software die erop draait. |
 | SaaS | De aanbieder levert de software als dienst; de afnemer gebruikt haar via internet. |
 
 ### Diensttype
@@ -540,8 +542,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Waarde | Aanvullende uitleg |
 |---|---|
-| Leverbaar | Je kunt deze software nieuw afnemen. |
-| Niet meer leverbaar | Nieuwe klanten kunnen deze software niet meer afnemen. Gebruik je haar al, dan kun je haar blijven gebruiken; of je nog ondersteuning krijgt, zie je bij je versie. |
+| Leverbaar | Je kunt deze software of dienst nieuw afnemen. |
+| Niet meer leverbaar | Nieuwe klanten kunnen deze software of dienst niet meer afnemen. Neem je haar al af, dan kan je gebruik doorgaan. Of je voor software nog ondersteuning krijgt, zie je bij je versie. |
 
 ### Licentie
 

@@ -16,7 +16,7 @@ attributen:
   bron: '[#146](../../bronduidingen/issues/146.md) r3; [#148](../../bronduidingen/issues/148.md) ([Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); besluit van de redacteur, 2026-12-03 (alle elementen en relaties uit de GEMMA)'
 - id: onvolledig
   naam: Onvolledig
-  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object, of aanbod of gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API 107](../eisen/api.md#107-gebruik-registreren-via-een-besloten-api).'
+  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object, aanbod of gebruik dat via de API binnenkwam, een applicatie die een derde registreerde, of gebruik uit een geüpload bestand. Wanneer de beheerder het moet aanvullen: [Aanbod 6](../eisen/aanbod.md#6-registraties-van-derden-in-beheer-nemen), [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API 107](../eisen/api.md#107-gebruik-registreren-via-een-besloten-api).'
   afgeleid: uit de ontbrekende verplichte gegevens.
   type: ja/nee
   kardinaliteit: '1'

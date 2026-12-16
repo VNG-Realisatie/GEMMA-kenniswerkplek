@@ -228,6 +228,7 @@ secties:
     standaard:
       gegevens:
         omschrijving: Verzonnen dienst voor de tests
+        leverbaarheid: Leverbaar
         registratiebeheerder: Aanbieder
     objecten:
     - id: Hosting Noord

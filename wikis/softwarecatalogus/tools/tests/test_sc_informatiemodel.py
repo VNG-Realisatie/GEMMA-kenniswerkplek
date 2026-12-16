@@ -414,3 +414,38 @@ def test_een_keuze_tussen_specialisaties_is_een_veld_met_eigen_teksten(tmp_path)
     org["begrippen"][0]["ui"] = {"keuzes": {"bestaat niet": {"label": "X"}, "deelname": {"terug_label": "Y"}}}
     fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", org))))
     assert "noemt 'bestaat niet'" in fouten and "ui.keuzes.deelname is een tabel met" in fouten
+
+
+def test_een_veld_dat_alleen_in_een_geval_verplicht_is_noemt_de_voorwaarde(tmp_path):
+    def met(kardinaliteit, naar):
+        return {"begrippen": [
+            {"id": "o", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "attributen": [
+                {"id": "l", "naam": "Licentie", "definitie": "d", "type": "tekst", "kardinaliteit": kardinaliteit, "bron": "b", "ui": {"verplicht": "bij open source"}}]},
+            {"id": "s", "naam": "Sector", "soort": "entiteit", "definitie": "d", "bron": "b"},
+            {"id": "r", "naam": "Behoort tot", "soort": "relatie", "van": "o", "naar": "s", "kardinaliteit_van": "0..*", "kardinaliteit_naar": naar, "terugnaam": "Omvat", "definitie": "d", "bron": "b", "ui": {"label": "Sector", "verplicht": "bij een gemeente"}},
+        ]}
+    model = im.laad(wiki(tmp_path, met("0..1", "0..1")))
+    assert im.controleer_model(model) == []
+    uit = im.render_ux(model)
+    assert "| Licentie (verplicht bij open source) | tekst | |\n" in uit
+    assert "| Sector (verplicht bij een gemeente) *(model: Behoort tot)* |" in uit
+    assert "| Omvat (niet verplicht) |" in uit  # de voorwaarde geldt niet voor de terugrichting
+    fouten = im.controleer_model(im.laad(wiki(tmp_path / "x", met("1", "1..*"))))
+    assert len([f for f in fouten if "ui.verplicht hoort bij" in f]) == 2
+
+
+def test_een_keuze_samen_met_een_waardenlijst_is_een_veld(tmp_path):
+    def met(samen_met):
+        return {"begrippen": [
+            {"id": "d", "naam": "Dienst", "soort": "entiteit", "definitie": "d", "bron": "b", "ui": {"keuzes": {"soort dienst": {"samen_met": samen_met, "verplicht": True}}}, "attributen": [
+                {"id": "dt", "naam": "Diensttype", "definitie": "d", "type": "waardenlijst", "waardenlijst": "w", "kardinaliteit": "0..1", "bron": "b"}]},
+            {"id": "h", "naam": "Hostingdienst", "soort": "specialisatie", "van": "d", "keuze": "soort dienst", "indeling": "disjunct", "definitie": "d", "bron": "b"},
+            {"id": "w", "naam": "Diensttype", "soort": "waardenlijst", "beheer": "vast", "definitie": "d", "bron": "b"},
+            {"id": "a", "naam": "Advies", "soort": "waarde", "van": "w", "definitie": "d", "bron": "b", "ui": {"uitleg": "Raad."}},
+        ]}
+    model = im.laad(wiki(tmp_path, met("dt")))
+    assert im.controleer_model(model) == []
+    uit = im.render_ux(model)
+    assert "| Soort dienst *(model: Soort dienst en Diensttype)* | keuze uit Diensttype, Hostingdienst | *Uitleg per waarde:* [Diensttype](#diensttype) |\n" in uit
+    assert "\n| Diensttype" not in uit  # geen eigen veld meer
+    assert "samen_met noemt 'x'" in "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", met("x")))))

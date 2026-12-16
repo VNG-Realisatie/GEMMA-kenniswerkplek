@@ -147,11 +147,22 @@ begrippen:
     archi: id-4fd556f4242c4c74b7c5cf659ba392a7
     giv:
       element: maatregelBeschrijving
+  - id: toelichting
+    naam: Toelichting
+    ui:
+      label: Toelichting op het gebruik
+      toelichting: Deel een ervaring of tip met andere gemeenten en samenwerkingen.
+    definitie: 'Vrije tekst waarmee de afnemer kennis over haar gebruik deelt, los van de interne notitie, en bij een koppeling los van de toelichting van de koppeling zelf; wie haar ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
+    type: tekst
+    kardinaliteit: 0..1
+    bron: 'besluit van de redacteur, 2026-12-16 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties), [41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))'
+    giv:
+      ontbreekt: true
   - id: interne-notitie
     naam: Interne notitie
     ui:
-      toelichting: Een notitie voor je eigen organisatie.
-    definitie: 'Vrije tekst bij het gebruik voor de eigen organisatie; wie haar ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
+      toelichting: Alleen te zien voor je eigen organisatie, en bij een samenwerking ook voor de gemeenten voor wie dit gebruik geldt.
+    definitie: 'Vrije tekst bij het gebruik voor de eigen organisatie, en bij een gebruik van een samenwerking ook voor de gemeenten voor wie het is; wie haar ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
     type: tekst
     kardinaliteit: 0..1
     bron: '[#59](../../bronduidingen/issues/59.md) r3; besluit van de redacteur, 2026-12-02 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
@@ -162,6 +173,7 @@ begrippen:
     naam: Eigen gebruik
     ui:
       label: Gebruikt de samenwerking dit zelf ook?
+      verplicht: bij deelnemende gemeenten
     definitie: Of de samenwerking die het gebruik voor haar deelnemers registreert, de applicatie, de dienst of de koppeling ook zelf gebruikt.
     regel: Precies één bij een gebruik dat *is voor deelnemer*.
     type: ja/nee
@@ -222,7 +234,8 @@ begrippen:
   ui:
     label: Standaarden
     terug_label: Gebruikt in koppelingen
-    toelichting: Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd.
+    toelichting: Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd, of kies *weet ik niet*.
+    verplicht: bij een koppeling zonder maatwerk
   soort: relatie
   van: gebruik
   naar: standaardversie
@@ -257,6 +270,7 @@ begrippen:
     label: Gebruikt voor
     terug_label: Gebruik door afnemers
     toelichting: Kies waarvoor je organisatie de software gebruikt.
+    verplicht: bij een applicatie of systeemsoftware
     uitleg: Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware.
     terug_uitleg: Het gebruik door afnemers van software hiervoor, applicaties bij een referentiecomponent en systeemsoftware bij een technologiecomponent.
   soort: relatie
@@ -298,6 +312,7 @@ begrippen:
     label: Hostingdienst
     terug_label: Gebruik op deze dienst
     toelichting: De hostingdienst waarop de software voor je organisatie draait.
+    verplicht: bij IaaS, PaaS en SaaS
   soort: relatie
   van: gebruik
   naar: hostingdienst
@@ -341,6 +356,7 @@ begrippen:
     label: Afgenomen voor
     terug_label: Afgenomen diensten
     toelichting: De applicatie of koppeling waarvoor je organisatie de dienst afneemt.
+    verplicht: bij een dienst
     terug_uitleg: De diensten die je organisatie afneemt voor dit gebruik.
   soort: relatie
   van: gebruik
@@ -390,7 +406,7 @@ begrippen:
   soort: regel
   nummer: R18
   bij: gebruik
-  definitie: 'Alleen een gebruik van een koppeling *implementeert* standaardversies en heeft Protocol en Maatwerk, zonder kant: de kant volgt uit de aansluitingen van de koppeling (R17). De afnemer houdt ze zelf bij, ook als een aanbieder of VNG registratiebeheerder van de koppeling is (R3), en kiest vrij, ook een standaardversie of protocol dat geen aansluiting van de koppeling ondersteunt. Niets ingevuld is onbekend. Hoe de catalogus wat alleen in gebruik is bij de koppeling toont: [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling).'
+  definitie: 'Alleen een gebruik van een koppeling *implementeert* standaardversies en heeft Protocol en Maatwerk, zonder kant: de kant volgt uit de aansluitingen van de koppeling (R17). De afnemer houdt ze zelf bij, ook als een aanbieder of VNG registratiebeheerder van de koppeling is (R3), en kiest vrij, ook een standaardversie of protocol dat geen aansluiting van de koppeling ondersteunt. Niets ingevuld is onbekend; op het scherm kiest zij dan *weet ik niet*. Hoe de catalogus wat alleen in gebruik is bij de koppeling toont: [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling).'
   bron: besluit van de redacteur, 2026-12-13 (aansluiting, [Gebruik 41](../eisen/gebruik.md#41-standaard-en-toelichting-bij-een-koppeling))
 - id: r6-gebruik-betreft
   naam: Een gebruik betreft precies één softwareproduct, dienst of koppeling
