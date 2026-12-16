@@ -145,7 +145,7 @@ secties:
     objecten:
     - id: Zaaksysteem
       soort: [applicatie]
-      gegevens: {cloud-dienstverleningsmodel: [SaaS]}
+      gegevens: {cloud-dienstverleningsmodel: [On-premises (self managed), SaaS]}
       relaties:
         aanbieder-is-eigenaar-van-software: [Leverancier Noord]
         software-is-geregistreerd-door: [Leverancier Noord]
@@ -154,7 +154,7 @@ secties:
         software-draait-op: [{met: Hosting Noord, hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}]
     - id: Archiefpakket
       soort: [applicatie]
-      gegevens: {leverbaarheid: Niet meer leverbaar}
+      gegevens: {leverbaarheid: Niet meer leverbaar, datum-niet-meer-leverbaar: -P1Y}
       relaties:
         aanbieder-is-eigenaar-van-software: [Leverancier Noord]
         software-is-geregistreerd-door: [Leverancier Noord]
@@ -169,6 +169,7 @@ secties:
         software-heeft-contactpersoon: [Joost]
     - id: Servicebus
       soort: [applicatie]
+      gegevens: {licentievorm: Open source, licentienaam: EUPL}
       relaties:
         aanbieder-is-eigenaar-van-software: [Gemeente Dal]
         software-is-geregistreerd-door: [Gemeente Dal]
@@ -191,13 +192,13 @@ secties:
   - type: softwareversie
     objecten:
     - id: Zaaksysteem 1.0
-      gegevens: {versienaam: '1.0', ondersteuningsstatus: Einde ondersteuning}
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Einde ondersteuning, datum-einde-ondersteuning: -P1Y}
       relaties: {software-heeft-versie: [Zaaksysteem]}
     - id: Zaaksysteem 2.0
       gegevens: {versienaam: '2.0', ondersteuningsstatus: Ondersteund}
       relaties: {software-heeft-versie: [Zaaksysteem]}
     - id: Archiefpakket 1.0
-      gegevens: {versienaam: '1.0', ondersteuningsstatus: Einde ondersteuning}
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Einde ondersteuning, datum-einde-ondersteuning: -P1Y}
       relaties: {software-heeft-versie: [Archiefpakket]}
     - id: Belastingsysteem 1.0
       gegevens: {versienaam: '1.0', ondersteuningsstatus: Ondersteund}
@@ -265,7 +266,7 @@ secties:
   - type: gebruik
     objecten:
     - id: Gebruik Oost Zaaksysteem
-      gegevens: {gebruiksstatus: In productie, interne-notitie: Contract loopt tot eind volgend jaar., risico: [Uitval van de koppeling met het belastingsysteem.], maatregel: [Dagelijkse controle op de berichtenwachtrij.]}
+      gegevens: {gebruiksstatus: In productie, hostingoptie: SaaS, interne-notitie: Contract loopt tot eind volgend jaar., risico: [Uitval van de koppeling met het belastingsysteem.], maatregel: [Dagelijkse controle op de berichtenwachtrij.]}
       relaties:
         registreert: [Gemeente Oost]
         gebruik-is-geregistreerd-door: [Gemeente Oost]
@@ -290,7 +291,7 @@ secties:
       gegevens: {gebruiksstatus: In productie}
       relaties: {registreert: [Gemeente Oost], gebruik-is-geregistreerd-door: [Gemeente Oost], gebruik-betreft-koppeling: [Koppeling 3]}
     - id: Gebruik West Zaaksysteem
-      gegevens: {gebruiksstatus: Uit te faseren}
+      gegevens: {gebruiksstatus: Uit te faseren, hostingoptie: SaaS}
       relaties:
         registreert: [Gemeente West]
         gebruik-is-geregistreerd-door: [Gemeente West]
@@ -328,7 +329,7 @@ secties:
       gegevens: {documenttype: ISO-certificering}
       relaties: {document-gaat-over-organisatie: [Leverancier Zuid]}
     - id: Testrapport Zaaksysteem
-      gegevens: {documenttype: Testrapport}
+      gegevens: {documenttype: Testrapport, datum: -P2M, link: www.noord.example/testrapport}
       relaties: {document-gaat-over-compliancy: [Compliancy van Zaaksysteem met StUF ZKN 3.10]}
     - id: DPIA Oost
       gegevens: {documenttype: DPIA, gedeeld: false}
@@ -365,15 +366,25 @@ secties:
       soort: [referentiecomponent]
     - id: Mijngemeentecomponent
       soort: [referentiecomponent]
+    - id: Subsidiecomponent
+      soort: [referentiecomponent]
+    - id: Baliecomponent
+      soort: [referentiecomponent]
     - id: LV-BAG - Basisregistratie Adressen en Gebouwen
       soort: [buitengemeentelijke-voorziening]
     - id: StUF ZKN 3.10
+      soort: [standaardversie]
+    - id: StUF ZKN 2.01
+      soort: [standaardversie]
+    - id: StUF BG 3.10
+      soort: [standaardversie]
+    - id: RGBZ 1.0
       soort: [standaardversie]
 
 - kop: Invoer van de tests
   invoer: true
   tekst:
-  - 'Niet in de beginstand: deze organisaties en personen voert een test in.'
+  - 'Niet in de beginstand: deze organisaties, software, diensten en personen voert een test in.'
   tabellen:
   - type: organisatie
     naam: naam
@@ -391,6 +402,27 @@ secties:
     - id: Community Haven
       soort: [community]
       noot: Ria, met het aanmeldformulier
+  - type: software
+    naam: naam
+    noot: Ingevoerd door
+    objecten:
+    - id: Subsidiesysteem
+      soort: [applicatie]
+      noot: Sanne, voor Leverancier Noord
+    - id: Baliesysteem
+      soort: [applicatie]
+      noot: Pieter, als ontbrekende applicatie van Leverancier Zuid
+    - id: Zaaksysteem Online
+      soort: [applicatie]
+      noot: Wim, als ontbrekende applicatie van Leverancier Noord
+  - type: dienst
+    naam: naam
+    noot: Ingevoerd door
+    objecten:
+    - id: Zaakadvies Dal
+      noot: Daan, voor Gemeente Dal
+    - id: Beheer Noord
+      noot: Pieter, als ontbrekende dienst van Leverancier Noord
   personen:
   - voornaam: Bram
     achternaam: Kok

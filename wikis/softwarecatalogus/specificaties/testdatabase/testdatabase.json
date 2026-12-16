@@ -297,6 +297,7 @@
         "Productnaam": "Zaaksysteem",
         "Omschrijving": "Verzonnen product voor de tests",
         "Cloud dienstverleningsmodel": [
+          "On-premises (self managed)",
           "SaaS"
         ],
         "Licentievorm": "Gesloten",
@@ -318,6 +319,7 @@
         ],
         "Licentievorm": "Gesloten",
         "Leverbaarheid": "Niet meer leverbaar",
+        "Datum niet meer leverbaar": "-P1Y",
         "Registratiebeheerder": "Aanbieder"
       }
     },
@@ -350,7 +352,8 @@
         "Cloud dienstverleningsmodel": [
           "On-premises (self managed)"
         ],
-        "Licentievorm": "Gesloten",
+        "Licentievorm": "Open source",
+        "Licentienaam": "EUPL",
         "Leverbaarheid": "Leverbaar",
         "Registratiebeheerder": "Aanbieder"
       }
@@ -394,7 +397,8 @@
       "type": "Softwareversie",
       "gegevens": {
         "Versienaam": "1.0",
-        "Ondersteuningsstatus": "Einde ondersteuning"
+        "Ondersteuningsstatus": "Einde ondersteuning",
+        "Einde ondersteuning": "-P1Y"
       }
     },
     {
@@ -410,7 +414,8 @@
       "type": "Softwareversie",
       "gegevens": {
         "Versienaam": "1.0",
-        "Ondersteuningsstatus": "Einde ondersteuning"
+        "Ondersteuningsstatus": "Einde ondersteuning",
+        "Einde ondersteuning": "-P1Y"
       }
     },
     {
@@ -543,6 +548,7 @@
       "type": "Gebruik",
       "gegevens": {
         "Gebruiksstatus": "In productie",
+        "Hostingoptie": "SaaS",
         "Risico": [
           "Uitval van de koppeling met het belastingsysteem."
         ],
@@ -577,7 +583,8 @@
       "id": "Gebruik West Zaaksysteem",
       "type": "Gebruik",
       "gegevens": {
-        "Gebruiksstatus": "Uit te faseren"
+        "Gebruiksstatus": "Uit te faseren",
+        "Hostingoptie": "SaaS"
       }
     },
     {
@@ -607,7 +614,9 @@
       "type": "Document",
       "gegevens": {
         "Documenttype": "Testrapport",
-        "Documentnaam": "Testrapport Zaaksysteem"
+        "Documentnaam": "Testrapport Zaaksysteem",
+        "Documentdatum": "-P2M",
+        "Link": "www.noord.example/testrapport"
       }
     },
     {
@@ -690,6 +699,26 @@
       }
     },
     {
+      "id": "Subsidiecomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Subsidiecomponent"
+      }
+    },
+    {
+      "id": "Baliecomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Baliecomponent"
+      }
+    },
+    {
       "id": "LV-BAG - Basisregistratie Adressen en Gebouwen",
       "type": "Referentieconcept",
       "soorten": [
@@ -707,6 +736,36 @@
       ],
       "gegevens": {
         "Conceptnaam": "StUF ZKN 3.10"
+      }
+    },
+    {
+      "id": "StUF ZKN 2.01",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "StUF ZKN 2.01"
+      }
+    },
+    {
+      "id": "StUF BG 3.10",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "StUF BG 3.10"
+      }
+    },
+    {
+      "id": "RGBZ 1.0",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "RGBZ 1.0"
       }
     }
   ],
@@ -1490,6 +1549,55 @@
           "Organisatienaam": "Community Haven"
         },
         "noot": "Ria, met het aanmeldformulier"
+      },
+      {
+        "id": "Subsidiesysteem",
+        "type": "Softwareproduct",
+        "soorten": [
+          "Applicatie"
+        ],
+        "gegevens": {
+          "Productnaam": "Subsidiesysteem"
+        },
+        "noot": "Sanne, voor Leverancier Noord"
+      },
+      {
+        "id": "Baliesysteem",
+        "type": "Softwareproduct",
+        "soorten": [
+          "Applicatie"
+        ],
+        "gegevens": {
+          "Productnaam": "Baliesysteem"
+        },
+        "noot": "Pieter, als ontbrekende applicatie van Leverancier Zuid"
+      },
+      {
+        "id": "Zaaksysteem Online",
+        "type": "Softwareproduct",
+        "soorten": [
+          "Applicatie"
+        ],
+        "gegevens": {
+          "Productnaam": "Zaaksysteem Online"
+        },
+        "noot": "Wim, als ontbrekende applicatie van Leverancier Noord"
+      },
+      {
+        "id": "Zaakadvies Dal",
+        "type": "Dienst",
+        "gegevens": {
+          "Dienstnaam": "Zaakadvies Dal"
+        },
+        "noot": "Daan, voor Gemeente Dal"
+      },
+      {
+        "id": "Beheer Noord",
+        "type": "Dienst",
+        "gegevens": {
+          "Dienstnaam": "Beheer Noord"
+        },
+        "noot": "Pieter, als ontbrekende dienst van Leverancier Noord"
       }
     ],
     "personen": [

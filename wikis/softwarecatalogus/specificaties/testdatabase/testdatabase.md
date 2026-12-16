@@ -75,14 +75,14 @@ Tenzij de tabel iets anders noemt: E-mailadres: `<kort>@test.example`; Accountst
 
 ## Softwareproduct en softwareversie
 
-| Productnaam | Soort softwareproduct | Cloud dienstverleningsmodel | Leverbaarheid | Registratiebeheerder | Is geschikt voor | Heeft contactpersoon | Is geregistreerd door | Is van |
-|---|---|---|---|---|---|---|---|---|
-| Zaaksysteem | Applicatie | SaaS | Leverbaar | Aanbieder | Generiek zaakafhandelcomponent | Sanne | Leverancier Noord | Leverancier Noord |
-| Archiefpakket | Applicatie | On-premises (self managed) | Niet meer leverbaar | Aanbieder | Archiefbeheercomponent | Sanne | Leverancier Noord | Leverancier Noord |
-| Belastingsysteem | Applicatie | On-premises (self managed) | Leverbaar | Aanbieder | Belastingencomponent | Joost | Leverancier Zuid | Leverancier Zuid |
-| Servicebus | Applicatie | On-premises (self managed) | Leverbaar | Aanbieder | Gemeentelijke servicebuscomponent | Daan | Gemeente Dal | Gemeente Dal |
-| Burgerloket | Applicatie | On-premises (self managed) | Leverbaar | Derde | Mijngemeentecomponent | | Gemeente Oost | Leverancier Ver |
-| Afsprakenmodule | Applicatie | On-premises (self managed) | Leverbaar | Derde | Mijngemeentecomponent | | Gemeente Oost | Leverancier Ver |
+| Productnaam | Soort softwareproduct | Cloud dienstverleningsmodel | Licentievorm | Licentienaam | Leverbaarheid | Datum niet meer leverbaar | Registratiebeheerder | Is geschikt voor | Heeft contactpersoon | Is geregistreerd door | Is van |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Zaaksysteem | Applicatie | On-premises (self managed), SaaS | Gesloten | | Leverbaar | | Aanbieder | Generiek zaakafhandelcomponent | Sanne | Leverancier Noord | Leverancier Noord |
+| Archiefpakket | Applicatie | On-premises (self managed) | Gesloten | | Niet meer leverbaar | 1 jaar geleden | Aanbieder | Archiefbeheercomponent | Sanne | Leverancier Noord | Leverancier Noord |
+| Belastingsysteem | Applicatie | On-premises (self managed) | Gesloten | | Leverbaar | | Aanbieder | Belastingencomponent | Joost | Leverancier Zuid | Leverancier Zuid |
+| Servicebus | Applicatie | On-premises (self managed) | Open source | EUPL | Leverbaar | | Aanbieder | Gemeentelijke servicebuscomponent | Daan | Gemeente Dal | Gemeente Dal |
+| Burgerloket | Applicatie | On-premises (self managed) | Gesloten | | Leverbaar | | Derde | Mijngemeentecomponent | | Gemeente Oost | Leverancier Ver |
+| Afsprakenmodule | Applicatie | On-premises (self managed) | Gesloten | | Leverbaar | | Derde | Mijngemeentecomponent | | Gemeente Oost | Leverancier Ver |
 
 | Softwareproduct | Draait op | Hostinglocatie | Jurisdictie |
 |---|---|---|---|
@@ -90,15 +90,15 @@ Tenzij de tabel iets anders noemt: E-mailadres: `<kort>@test.example`; Accountst
 
 Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen product voor de tests; Licentievorm: Gesloten; Cloud dienstverleningsmodel: On-premises (self managed); Leverbaarheid: Leverbaar; Registratiebeheerder: Aanbieder.
 
-| Softwareversie | Versienaam | Ondersteuningsstatus | Is versie van |
-|---|---|---|---|
-| Zaaksysteem 1.0 | 1.0 | Einde ondersteuning | Zaaksysteem |
-| Zaaksysteem 2.0 | 2.0 | Ondersteund | Zaaksysteem |
-| Archiefpakket 1.0 | 1.0 | Einde ondersteuning | Archiefpakket |
-| Belastingsysteem 1.0 | 1.0 | Ondersteund | Belastingsysteem |
-| Servicebus 1.0 | 1.0 | Ondersteund | Servicebus |
-| Burgerloket 1.0 | 1.0 | Ondersteund | Burgerloket |
-| Afsprakenmodule 1.0 | 1.0 | Ondersteund | Afsprakenmodule |
+| Softwareversie | Versienaam | Ondersteuningsstatus | Einde ondersteuning | Is versie van |
+|---|---|---|---|---|
+| Zaaksysteem 1.0 | 1.0 | Einde ondersteuning | 1 jaar geleden | Zaaksysteem |
+| Zaaksysteem 2.0 | 2.0 | Ondersteund | | Zaaksysteem |
+| Archiefpakket 1.0 | 1.0 | Einde ondersteuning | 1 jaar geleden | Archiefpakket |
+| Belastingsysteem 1.0 | 1.0 | Ondersteund | | Belastingsysteem |
+| Servicebus 1.0 | 1.0 | Ondersteund | | Servicebus |
+| Burgerloket 1.0 | 1.0 | Ondersteund | | Burgerloket |
+| Afsprakenmodule 1.0 | 1.0 | Ondersteund | | Afsprakenmodule |
 
 | Compliancy | Is van | Betreft |
 |---|---|---|
@@ -134,15 +134,15 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests;
 
 ## Gebruik
 
-| Gebruik | Gebruiksstatus | Risico | Maatregel | Interne notitie | Betreft (Softwareproduct) | Betreft (Koppeling) | Betreft versie | Wordt gebruikt voor | Is voor deelnemer | Heeft contactpersoon | Is geregistreerd door | Is van |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Gebruik Oost Zaaksysteem | In productie | Uitval van de koppeling met het belastingsysteem. | Dagelijkse controle op de berichtenwachtrij. | Contract loopt tot eind volgend jaar. | Zaaksysteem | | Zaaksysteem 2.0 | Generiek zaakafhandelcomponent | | Pieter | Gemeente Oost | Gemeente Oost |
-| Gebruik Oost Belastingsysteem | Gepland | | | | Belastingsysteem | | Belastingsysteem 1.0 | Belastingencomponent | | Pieter | Gemeente Oost | Gemeente Oost |
-| Gebruik Oost Koppeling 1 | Gepland | | | | | Koppeling 1 | | | | | Gemeente Oost | Gemeente Oost |
-| Gebruik Oost Koppeling 3 | In productie | | | | | Koppeling 3 | | | | | Gemeente Oost | Gemeente Oost |
-| Gebruik West Zaaksysteem | Uit te faseren | | | | Zaaksysteem | | Zaaksysteem 1.0 | Generiek zaakafhandelcomponent | | Wim | Gemeente West | Gemeente West |
-| Gebruik West Burgerloket | In productie | | | | Burgerloket | | Burgerloket 1.0 | Mijngemeentecomponent | | Wim | Gemeente West | Gemeente West |
-| Gebruik Ring Belastingsysteem | In productie | | | | Belastingsysteem | | Belastingsysteem 1.0 | Belastingencomponent | Gemeente West | Wim | Samenwerking Ring | Samenwerking Ring |
+| Gebruik | Gebruiksstatus | Hostingoptie | Risico | Maatregel | Interne notitie | Betreft (Softwareproduct) | Betreft (Koppeling) | Betreft versie | Wordt gebruikt voor | Is voor deelnemer | Heeft contactpersoon | Is geregistreerd door | Is van |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gebruik Oost Zaaksysteem | In productie | SaaS | Uitval van de koppeling met het belastingsysteem. | Dagelijkse controle op de berichtenwachtrij. | Contract loopt tot eind volgend jaar. | Zaaksysteem | | Zaaksysteem 2.0 | Generiek zaakafhandelcomponent | | Pieter | Gemeente Oost | Gemeente Oost |
+| Gebruik Oost Belastingsysteem | Gepland | | | | | Belastingsysteem | | Belastingsysteem 1.0 | Belastingencomponent | | Pieter | Gemeente Oost | Gemeente Oost |
+| Gebruik Oost Koppeling 1 | Gepland | | | | | | Koppeling 1 | | | | | Gemeente Oost | Gemeente Oost |
+| Gebruik Oost Koppeling 3 | In productie | | | | | | Koppeling 3 | | | | | Gemeente Oost | Gemeente Oost |
+| Gebruik West Zaaksysteem | Uit te faseren | SaaS | | | | Zaaksysteem | | Zaaksysteem 1.0 | Generiek zaakafhandelcomponent | | Wim | Gemeente West | Gemeente West |
+| Gebruik West Burgerloket | In productie | | | | | Burgerloket | | Burgerloket 1.0 | Mijngemeentecomponent | | Wim | Gemeente West | Gemeente West |
+| Gebruik Ring Belastingsysteem | In productie | | | | | Belastingsysteem | | Belastingsysteem 1.0 | Belastingencomponent | Gemeente West | Wim | Samenwerking Ring | Samenwerking Ring |
 
 | Gebruik | Draait op | Hostinglocatie | Jurisdictie |
 |---|---|---|---|
@@ -151,11 +151,11 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests;
 
 ## Document en overeenkomst
 
-| Documentnaam | Documenttype | Gedeeld | Gaat over (Compliancy) | Gaat over (Gebruik) | Gaat over (Organisatie) |
-|---|---|---|---|---|---|
-| Certificaat Zuid | ISO-certificering | | | | Leverancier Zuid |
-| Testrapport Zaaksysteem | Testrapport | | Compliancy van Zaaksysteem met StUF ZKN 3.10 | | |
-| DPIA Oost | DPIA | Nee | | Gebruik Oost Zaaksysteem | |
+| Documentnaam | Documenttype | Documentdatum | Link | Gedeeld | Gaat over (Compliancy) | Gaat over (Gebruik) | Gaat over (Organisatie) |
+|---|---|---|---|---|---|---|---|
+| Certificaat Zuid | ISO-certificering | | | | | | Leverancier Zuid |
+| Testrapport Zaaksysteem | Testrapport | 2 maanden geleden | `www.noord.example/testrapport` | | Compliancy van Zaaksysteem met StUF ZKN 3.10 | | |
+| DPIA Oost | DPIA | | | Nee | | Gebruik Oost Zaaksysteem | |
 
 | Overeenkomstnaam | Overeenkomsttype | Ingangsdatum | Gedeeld | Betreft | Is gesloten door (Aanbieder) | Is gesloten door (Afnemer) |
 |---|---|---|---|---|---|---|
@@ -176,12 +176,17 @@ De GEMMA-release van 2026-10-02 is ingelezen. De testdatabase noemt alleen de co
 | Belastingencomponent | Referentiecomponent |
 | Gemeentelijke servicebuscomponent | Referentiecomponent |
 | Mijngemeentecomponent | Referentiecomponent |
+| Subsidiecomponent | Referentiecomponent |
+| Baliecomponent | Referentiecomponent |
 | LV-BAG - Basisregistratie Adressen en Gebouwen | Buitengemeentelijke voorziening |
 | StUF ZKN 3.10 | Standaardversie |
+| StUF ZKN 2.01 | Standaardversie |
+| StUF BG 3.10 | Standaardversie |
+| RGBZ 1.0 | Standaardversie |
 
 ## Invoer van de tests
 
-Niet in de beginstand: deze organisaties en personen voert een test in.
+Niet in de beginstand: deze organisaties, software, diensten en personen voert een test in.
 
 | Organisatienaam | Soort organisatie | Ingevoerd door |
 |---|---|---|
@@ -189,6 +194,17 @@ Niet in de beginstand: deze organisaties en personen voert een test in.
 | Gemeente Meer | Gemeente | Fatima, bij het opvoeren |
 | Leverancier Kust | Leverancier | Pieter, als ontbrekende aanbieder |
 | Community Haven | Community | Ria, met het aanmeldformulier |
+
+| Productnaam | Soort softwareproduct | Ingevoerd door |
+|---|---|---|
+| Subsidiesysteem | Applicatie | Sanne, voor Leverancier Noord |
+| Baliesysteem | Applicatie | Pieter, als ontbrekende applicatie van Leverancier Zuid |
+| Zaaksysteem Online | Applicatie | Wim, als ontbrekende applicatie van Leverancier Noord |
+
+| Dienstnaam | Ingevoerd door |
+|---|---|
+| Zaakadvies Dal | Daan, voor Gemeente Dal |
+| Beheer Noord | Pieter, als ontbrekende dienst van Leverancier Noord |
 
 - Bram Kok (`bram@test.example`) meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account.
 - Mila Groen (`mila@test.example`) wordt contactpersoon van Gemeente Meer.

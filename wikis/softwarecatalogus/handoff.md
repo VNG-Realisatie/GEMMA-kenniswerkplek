@@ -36,9 +36,17 @@ Testdatabase (2026-12-16): de bron is [testdatabase.yaml](werkwijze/testdatabase
 
 Pakket 1 en 2 gaan niet apart langs de product owner: hij leest alleen de vragen in [todo](todo.md) (werkwijze van de redacteur, 2026-12-16). Open punten uit een pakket horen dus als vraag in de todo.
 
-Volgende stap: pakket 3 (aanbod vastleggen). Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+Pakket 3 (aanbod vastleggen): stap 4 is klaar.
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 3 (aanbod-vastleggen) met skill softwarecatalogus-criteria-indikken; pakket 1 en 2 gaan niet apart langs de product owner; zijn vragen staan in todo.md. Commit niet; vragen volgens AGENTS.md, Vragen.
+- Voorstel: [aanbod-vastleggen.md](werkwijze/indikken/aanbod-vastleggen.md), 14 eisen, van 138 naar 33 criteria in 10 clusters, 138 testregels. Aanbod 18 staat onder *Nog niet ingedikt*. De testdatabase is aangevuld.
+- Geen open vragen bij het voorstel; aannames staan als *aanname* onder *Aangevuld*. Besloten door de redacteur (2026-12-16): een dienst kan niet meer leverbaar worden, zoals software (C33).
+- Bij het overnemen te wijzigen in het GIV-Gemeenten: een applicatie heeft minstens één referentiecomponent, R4 geldt niet bij het registreren van een hostingdienst, en Dienst krijgt een Leverbaarheid met een datum. Ook de UX-teksten, en de testregels van Toegangsbeveiliging C17 (aantal afnemers van Belastingsysteem); zie *Getoetst aan* in het voorstel.
+- Voor pakket 5 (gebruik): 38-O2, O3, O5, O6 en O7, 40-O28 en 41-O12 zijn dubbel met dit voorstel.
+- Niet schoon, buiten dit werk: `dekking.py` meldt ook drie fouten over `specificaties/testdatabase/testdatabase.md` (geen bronlink, swimlane of eisen), sinds de pagina in `specificaties/` staat.
+
+Volgende stap: pakket 4 (aanbod vinden en in bulk bijwerken, PvE 1, 11–13, 19–21). Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 4 (aanbod-vinden) met skill softwarecatalogus-criteria-indikken; de testdatabase en het voorstel van pakket 3 (aanbod-vastleggen) zijn de basis. Pakketten gaan niet apart langs de product owner; zijn vragen staan in todo.md. Commit niet; vragen volgens AGENTS.md, Vragen.
 
 ## Advies en startprompt
 
