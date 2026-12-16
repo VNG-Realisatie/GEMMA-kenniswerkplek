@@ -38,6 +38,16 @@ Bij tegenstrijdigheid: repository-veiligheidsregels > wiki-Rules > Skill-instruc
 - Gaat de Vraag over een wiki: lees eerst `wikis/<key>/AGENTS.md`. Dat wordt niet vanzelf ingeladen; in Claude Code maakt het lezen ook de skills van die wiki beschikbaar.
 - Workflows zijn Skills (`.agents/skills/`), geen losse instructies in het gesprek.
 
+### Vragen
+
+Geldt voor alle wikis (besluit van de redacteur, 2026-12-16). De akkoorden uit Veiligheid vallen hier niet onder: die blijven nodig.
+
+- Stel alleen vragen wanneer essentiële inhoudelijke informatie ontbreekt, niet betrouwbaar kan worden afgeleid of bronnen elkaar materieel tegenspreken.
+- Maak zelfstandig redactionele, structurele en technische keuzes op basis van beschikbare informatie, conventies en best practices. Vraag niet om bevestiging van advies of voorkeuren.
+- Onderzoek eerst bestaande wiki-inhoud en beschikbare bronnen voordat je vragen stelt.
+- Is een keuze niet kritisch? Maak een beredeneerde aanname en benoem deze expliciet.
+- Bundel noodzakelijke vragen en beperk ze tot wat nodig is om inhoudelijk correct verder te werken.
+
 ### Tussenresultaten en pagina's
 
 - Tussenresultaten staan nooit alleen in het gesprek:

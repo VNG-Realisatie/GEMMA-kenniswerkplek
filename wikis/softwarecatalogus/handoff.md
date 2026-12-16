@@ -19,9 +19,9 @@ Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is
 
 Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md). Pakket 1 (organisatie): stap 1 tot en met 4 zijn klaar.
 
-- Voorstel: [organisatie.md](werkwijze/indikken/organisatie.md), 9 eisen, van 130 naar 37 criteria in 9 clusters, 124 testregels, met de tabel *PvE-eisen en wensen*. 65-O10 en 66-O12 staan onder *Nog niet ingedikt*. De [testdatabase](werkwijze/indikken/testdatabase.md) is aangevuld, met Nederlandse namen.
+- Voorstel: [organisatie.md](werkwijze/indikken/organisatie.md), 9 eisen, van 130 naar 37 criteria in 9 clusters, 124 testregels, met de tabel *PvE-eisen en wensen*. 65-O10 en 66-O12 staan onder *Nog niet ingedikt*. De testdatabase is aangevuld, met Nederlandse namen.
 - Besloten door de redacteur (2026-12-16): de vragen bij dit voorstel, verwerkt in de criteria; door met hele onderwerpen (plan, Beslismoment). De skill markeert wensen en geeft per wens advies.
-- Voor de product owner: de herindeling (werkwijze A of B), een aanmelding samenvoegen, en de wensen die als eis behandeld moeten worden ([todo](todo.md)).
+- Als vraag in [todo](todo.md) voor de product owner (niet het voorstel): de herindeling (werkwijze A of B), een aanmelding samenvoegen, en de wensen die als eis behandeld moeten worden ([todo](todo.md)).
 - De 8 vragen over samenvoegen zijn beantwoord door de redacteur (2026-12-16) en verwerkt; de vastgelegde samenvoeging wacht op de keuze over de herindeling.
 - Stap 6 (overnemen in de specificatie) neemt ook Aanbod 6-O10 en drie herstelpunten in de UX-teksten mee (zie *Getoetst aan*).
 - Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), en `tests/test_modellen.py` heeft één falende test.
@@ -29,12 +29,16 @@ Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md).
 Pakket 2 (toegangsbeveiliging): stap 4 is klaar.
 
 - Voorstel: [toegangsbeveiliging.md](werkwijze/indikken/toegangsbeveiliging.md), 8 eisen, van 133 naar 26 criteria in 7 clusters. De autorisatiematrix en de tabel *Wie ziet welk aanbod* blijven in 79. De testdatabase is aangevuld (Tom Wit, invoer van de tests).
-- Geen open vragen: bij 8 punten is het advies verwerkt in de criteria, en de vragen zijn weggehaald (werkwijze van de redacteur, 2026-12-16: alleen vragen bij grote onzekerheid).
+- Geen open vragen: bij 8 punten is het advies verwerkt in de criteria, en de vragen zijn weggehaald (zie [AGENTS.md](../../AGENTS.md#vragen), Vragen).
 - Bij het overnemen van pakket 1 mee te nemen: een reden voor het domein in de testregel van Aanmelding activeren (C11), de accountkoppelingen bij VNG als registratiebeheerder in Organisatie verwijderen (C28), en wie contactpersonen aanwijst één keer (zie *Getoetst aan* in het voorstel van pakket 2).
 
-Volgende stap: pakket 2 voorleggen aan de product owner zodra pakket 1 terug is; intussen pakket 3 (aanbod vastleggen). Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+Testdatabase (2026-12-16): de bron is [testdatabase.yaml](werkwijze/testdatabase/testdatabase.yaml), in de ids van het GIV-Gemeenten; `tools/testdatabase.py render` maakt de [pagina](specificaties/testdatabase/testdatabase.md) en [testdatabase.json](specificaties/testdatabase/testdatabase.json) voor de bouwer, en `informatiemodel.py render` draait de controle mee. Aangevuld met wat het model verplicht stelt (verzonnen CBS-nummers 9901–9903, omschrijvingen, softwareversies, sector Gemeenten).
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 3 (aanbod-vastleggen) met skill softwarecatalogus-criteria-indikken; pakket 1 ligt bij de product owner, pakket 2 wacht. Commit niet; vraag alleen bij grote onzekerheid, anders het advies verwerken.
+Pakket 1 en 2 gaan niet apart langs de product owner: hij leest alleen de vragen in [todo](todo.md) (werkwijze van de redacteur, 2026-12-16). Open punten uit een pakket horen dus als vraag in de todo.
+
+Volgende stap: pakket 3 (aanbod vastleggen). Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 3 (aanbod-vastleggen) met skill softwarecatalogus-criteria-indikken; pakket 1 en 2 gaan niet apart langs de product owner; zijn vragen staan in todo.md. Commit niet; vragen volgens AGENTS.md, Vragen.
 
 ## Advies en startprompt
 
