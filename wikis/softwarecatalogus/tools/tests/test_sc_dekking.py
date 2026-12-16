@@ -179,6 +179,19 @@ def test_slug_en_dubbele_koppen():
     assert dekking.ankers("# A\n## A\n```\n# C\n```\n") == {"a", "a-1"}
 
 
+def test_criteria_in_clusters_horen_bij_een_eis(tmp_path):
+    w = _wiki(tmp_path)
+    lijst = SPEC[SPEC.index("- Een criterium"):SPEC.index("**Conflicten**")]
+    clusters = "\n## Acceptatiecriteria\n\n### 1. Onderwerp (rol; PvE 1)\n\n#### C1 Iets doen\n\nEis.\n\n- punt;\n\n#### C2 Iets anders\n\nEis.\n"
+    spec = SPEC.replace(lijst, "- [C1 Iets doen](#c1-iets-doen)\n- [C2 Iets anders](#c2-iets-anders)\n\n") + clusters + "\nBronnen: [doc](../bronduidingen/documenten/doc-1.md).\n"
+    (w / "specificaties/x.md").write_text(spec)
+    res = _run(w)
+    assert res.fouten == [] and res.cijfers["acceptatiecriteria"] == 2 and res.cijfers["eisen in specificaties"] == 1
+    (w / "specificaties/x.md").write_text(spec.replace("- [C2 Iets anders](#c2-iets-anders)\n", "") + "\n#### C1 Dubbel\n")
+    fouten = "\n".join(_run(w).fouten)
+    assert "criterium C2 Iets anders staat bij geen enkele eis" in fouten and "criterium C1 komt meer dan eens voor" in fouten
+
+
 def test_geen_swimlane_of_bronlink(tmp_path):
     w = _wiki(tmp_path)
     (w / "specificaties/x.md").write_text(SPEC.replace("![Swimlane](platen/x-proces.svg)", ""))

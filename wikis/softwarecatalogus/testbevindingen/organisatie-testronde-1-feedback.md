@@ -9,7 +9,7 @@ Voor de product owner. Stand van 2026-12-16. Per bevinding van de testers: welke
 | Bouwfout | De eis klopt, de catalogus nog niet. Na herstel opnieuw testen |
 | Afgerond | Er is niets meer nodig |
 
-Een code zoals *63-O21* is criterium O21 van PvE 63 in [Organisatie](../specificaties/eisen/organisatie.md). De criteria 63-O12, O23, O24 en O38 en 78-O18 bestaan niet meer: zij zijn samengevoegd of vervallen. De bevindingen van 9 en 14 december gebruiken dezelfde nummers voor verschillende punten; daarom staat de datum erbij.
+Een code zoals *63-O21* is criterium O21 van PvE 63 in Organisatie, zoals het was vóór het indikken van 2026-12-16; welk criterium het nu is, staat in [Van oud naar nieuw](../werkwijze/indikken/organisatie.md#van-oud-naar-nieuw). De criteria 63-O12, O23, O24 en O38 en 78-O18 bestaan niet meer: zij zijn samengevoegd of vervallen. De bevindingen van 9 en 14 december gebruiken dezelfde nummers voor verschillende punten; daarom staat de datum erbij.
 
 ## Aanmelden van een organisatie (PvE 63)
 

@@ -16,14 +16,14 @@ attributen:
   bron: '[#146](../../bronduidingen/issues/146.md) r3; [#148](../../bronduidingen/issues/148.md) ([Referentiearchitectuur 74](../eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); besluit van de redacteur, 2026-12-03 (alle elementen en relaties uit de GEMMA)'
 - id: onvolledig
   naam: Onvolledig
-  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object of een gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API 107](../eisen/api.md#107-gebruik-registreren-via-een-besloten-api).'
+  definitie: 'Markering van een object waaraan een gegeven ontbreekt dat de catalogus verplicht maakt, zoals een gemigreerd object, of aanbod of gebruik dat via de API binnenkwam. Wanneer de beheerder het moet aanvullen: [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en [API 107](../eisen/api.md#107-gebruik-registreren-via-een-besloten-api).'
   afgeleid: uit de ontbrekende verplichte gegevens.
   type: ja/nee
   kardinaliteit: '1'
   bron: besluit van de redacteur, 2026-12-02 ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren), [API 107](../eisen/api.md#107-gebruik-registreren-via-een-besloten-api)); besluit van de redacteur, 2026-12-03 (gegeven)
 - id: mutatiedatum
   naam: Mutatiedatum
-  definitie: Datum van de laatste wijziging van het object in de catalogus; met haar haalt een bronsysteem de wijzigingen op ([API 105](../eisen/api.md#105-het-gebruik-lezen-via-een-besloten-api)).
+  definitie: Datum en tijdstip van de laatste wijziging van het object in de catalogus; met haar haalt een bronsysteem de wijzigingen op ([API 105](../eisen/api.md#105-het-gebruik-lezen-via-een-besloten-api)).
   afgeleid: uit de laatste wijziging.
   type: datum
   kardinaliteit: '1'
@@ -56,8 +56,8 @@ attributen:
   bron: '[document Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.5; besluit van de redacteur, 2026-12-02 ([Toegangsbeveiliging 78](../eisen/toegangsbeveiliging.md#78-collegas-toegang-geven)); besluiten van de redacteur, 2026-12-03 (gegeven) en 2026-12-10 (vastlegging)'
 - id: bronsysteem
   naam: Bronsysteem
-  definitie: 'Van een gebruik: naam van de externe toepassing die het gebruik via de API bijhoudt; zij leidt voor de gegevens die zij levert.'
-  afgeleid: uit de toepassing die het gebruik via de API levert; wordt een relatie als een toepassing een eigen object wordt ([todo](../../todo.md), *Autorisatie van een toepassing*).
+  definitie: 'Van een gebruik of van aanbod: naam van de externe toepassing die het via de API bijhoudt; zij leidt voor de gegevens die zij levert.'
+  afgeleid: uit de toepassing die het object via de API levert; wordt een relatie als een toepassing een eigen object wordt ([todo](../../todo.md), *Autorisatie van een toepassing*).
   type: tekst
   kardinaliteit: 0..1
   bron: besluiten van de redacteur, 2026-12-02 ([API 107](../eisen/api.md#107-gebruik-registreren-via-een-besloten-api); naam); besluiten van de redacteur, 2026-12-03 (gegeven) en 2026-12-10 (vastlegging)

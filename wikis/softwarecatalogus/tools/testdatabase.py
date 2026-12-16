@@ -1,6 +1,6 @@
 """Testdatabase van de wiki softwarecatalogus: `werkwijze/testdatabase/testdatabase.yaml` is de bron; de pagina `specificaties/testdatabase/testdatabase.md` en de beginstand voor de bouwer `specificaties/testdatabase/testdatabase.json` worden eruit gegenereerd.
 
-De YAML gebruikt de ids van het GIV-Gemeenten (`werkwijze/informatiemodel/*.yaml`). De controle meldt een soort, gegeven of relatie die het model niet kent, een waarde buiten de waardenlijst, een relatie tussen soorten die zij niet verbindt, te veel waarden of relaties, en in de beginstand een verplicht gegeven of verplichte relatie die ontbreekt. Ook de testregels in de voorstellen (`werkwijze/indikken/`) worden gecontroleerd: elk criterium (`#### C1 Naam`) heeft een testblok, elk account, adres en e-mailadres staat in de testdatabase, en elk schuingedrukt schermlabel staat op UX-teksten.
+De YAML gebruikt de ids van het GIV-Gemeenten (`werkwijze/informatiemodel/*.yaml`). De controle meldt een soort, gegeven of relatie die het model niet kent, een waarde buiten de waardenlijst, een relatie tussen soorten die zij niet verbindt, te veel waarden of relaties, en in de beginstand een verplicht gegeven of verplichte relatie die ontbreekt. Ook de testregels in de voorstellen (`werkwijze/indikken/`) en in de eisen (`specificaties/eisen/`) worden gecontroleerd: elk criterium (`#### C1 Naam`) heeft een testblok, elk account, adres en e-mailadres staat in de testdatabase, en elk schuingedrukt schermlabel staat op UX-teksten.
 
 Opdrachten:
   controleer  (standaard) alles controleren, ook of pagina en JSON nog bij de YAML en het model horen; exitcode 1 bij een fout
@@ -29,7 +29,7 @@ WIKI_ROOT = informatiemodel.WIKI_ROOT
 YAML_PAD = "werkwijze/testdatabase/testdatabase.yaml"
 PAGINA = "specificaties/testdatabase/testdatabase.md"
 JSON_PAD = "specificaties/testdatabase/testdatabase.json"
-VOORSTELLEN = "werkwijze/indikken"
+TESTREGELS = ("werkwijze/indikken", "specificaties/eisen")
 MARKERING = "<!-- Gegenereerd uit werkwijze/testdatabase/testdatabase.yaml met tools/testdatabase.py render; niet met de hand bewerken. -->"
 # Accounts in een testregel die geen account in de testdatabase zijn: een venster zonder account, en een testrapport van de bouwer.
 VASTE_TESTERS = {"Bezoeker", "Testrapport"}
@@ -547,7 +547,7 @@ def uitvoer(model: informatiemodel.Model, root: Path = WIKI_ROOT) -> tuple[dict[
     return {PAGINA: render(idx, db), JSON_PAD: als_json(idx, db)}, controleer_voorstellen(db, root)
 
 
-# Testregels in de voorstellen
+# Testregels in de voorstellen en de eisen
 
 
 def controleer_voorstel(naam: str, tekst: str, accounts: set[str], domeinen: set[str], adressen: set[str], ux: str) -> list[str]:
@@ -576,10 +576,10 @@ def controleer_voorstellen(db: Testdatabase, root: Path = WIKI_ROOT) -> list[str
     adressen = {o.id.lower() for o in db.objecten.values() if o.typen[0] == "account"} | {p["voornaam"].lower() for p in db.personen()}
     ux = (root / informatiemodel.UX_TEKSTEN).read_text(encoding="utf-8")
     fouten = []
-    for p in sorted((root / VOORSTELLEN).glob("*.md")):
+    for p in (p for map_ in TESTREGELS for p in sorted((root / map_).glob("*.md"))):
         tekst = p.read_text(encoding="utf-8")
         if KOP_RE.search(tekst):
-            fouten += controleer_voorstel(p.name, tekst, accounts, domeinen, adressen, ux)
+            fouten += controleer_voorstel(str(p.relative_to(root)), tekst, accounts, domeinen, adressen, ux)
     return fouten
 
 

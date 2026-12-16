@@ -195,7 +195,7 @@ De GEMMA-release van 2026-10-02 is ingelezen. De testdatabase noemt alleen de co
 
 ## Invoer van de tests
 
-Niet in de beginstand: deze organisaties, software, diensten en personen voert een test in.
+Niet in de beginstand: deze organisaties, software, diensten, toepassingen en personen voert een test in.
 
 | Organisatienaam | Soort organisatie | Ingevoerd door |
 |---|---|---|
@@ -216,6 +216,9 @@ Niet in de beginstand: deze organisaties, software, diensten en personen voert e
 | Beheer Noord | Pieter, als ontbrekende dienst van Leverancier Noord |
 | Implementatie Noord | Sanne, met een import, voor Leverancier Noord |
 
+- Pieter geeft de toepassing CMDB Oost toegang tot de besloten API's, namens Gemeente Oost.
+- Wim geeft de toepassing CMDB West toegang, namens Gemeente West.
+- Sanne geeft de toepassing Productcatalogus Noord toegang, namens Leverancier Noord.
 - Bram Kok (`bram@test.example`) meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account.
 - Mila Groen (`mila@test.example`) wordt contactpersoon van Gemeente Meer.
 - Lotte (`lotte@test.example`) voegt Pieter toe aan Gemeente Oost, zonder naam.
@@ -254,7 +257,6 @@ Eén keer testen, niet per pakket. Wat de catalogus moet doen, staat bij de eis.
 | Verstuur een formulier met een leeg verplicht veld en een ongeldig e-mailadres | [Validatie en foutmeldingen](../eisen/ux-formulier-richtlijnen.md#validatie-en-foutmeldingen) |
 | Vul een website in als `vng.nl`, en kies een applicatie door een deel van de naam te typen | [Invoervelden](../eisen/ux-formulier-richtlijnen.md#invoervelden) |
 | Doorloop een formulier van meer stappen, ga terug en weer vooruit | [Hergebruik van gegevens](../eisen/ux-formulier-richtlijnen.md#hergebruik-van-gegevens) |
-| Vervang één tekst bij een veld en bekijk haar op twee schermen | [Teksten](../eisen/ux-formulier-richtlijnen.md#teksten) |
 | Zoek op een naam die niet bestaat | [Schermpatronen](../eisen/ux-vormgeving.md#schermpatronen) |
 | Verstuur een publiek formulier en bevestig via de e-mail | [Niet-functioneel 92](../eisen/niet-functioneel.md#92-inloggen-met-twee-factoren) |
 | Open als gebruik-raadpleger een applicatie van de eigen organisatie | [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) |

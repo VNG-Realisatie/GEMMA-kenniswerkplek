@@ -178,8 +178,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 
 | Veld | Invoer | Tekst |
 |---|---|---|
-| Soort organisatie | keuze uit Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie | *Uitleg:* <br>*Leverancier:* Een bedrijf dat software of diensten levert.<br>*Samenwerking:* Een samenwerkingsverband van gemeenten, bijvoorbeeld voor ICT of belastingen.<br>*Community:* Een groep organisaties die samen software ontwikkelt of beheert. Een community hoeft geen rechtspersoon te zijn.<br>*Koepelorganisatie:* Een organisatie die de belangen van gemeenten vertegenwoordigt, zoals VNG. |
-| Wat doet je organisatie in de catalogus? (niet verplicht) *(model: Deelname)* | keuze uit Aanbieder, Afnemer (meer dan één) | Je kunt beide kiezen. *Uitleg:* <br>*Aanbieder:* Je organisatie biedt software of diensten aan.<br>*Afnemer:* Je organisatie registreert welke software zij gebruikt. |
+| Soort organisatie | keuze uit Gemeente, Leverancier, Samenwerking, Community, Koepelorganisatie | *Uitleg:* Vereniging, stichting en gemeenschappelijke regeling zijn rechtsvormen, geen soort organisatie. Kies wat je organisatie vertegenwoordigt, meestal een community of samenwerking.<br>*Gemeente:* Een Nederlandse gemeente.<br>*Leverancier:* Een bedrijf dat software of diensten levert.<br>*Samenwerking:* Een samenwerkingsverband van gemeenten, bijvoorbeeld voor ICT of belastingen.<br>*Community:* Een groep organisaties die samen software ontwikkelt of beheert. Een community hoeft geen rechtspersoon te zijn.<br>*Koepelorganisatie:* Een organisatie die de belangen van gemeenten vertegenwoordigt, zoals VNG. |
+| Wat doet je organisatie in de catalogus? *(model: Deelname)* | keuze uit Aanbieder, Afnemer (meer dan één) | Je kunt beide kiezen. *Uitleg:* Bij een koepelorganisatie mag je dit leeg laten.<br>*Aanbieder:* Je organisatie biedt software of diensten aan.<br>*Afnemer:* Je organisatie registreert welke software zij gebruikt. |
 | Organisatienaam | tekst | De naam waaronder je organisatie bekendstaat. |
 | Registratiestatus | keuze uit Registratiestatus | *Uitleg per waarde:* [Registratiestatus](#registratiestatus) |
 | Reden van Inactief (niet verplicht) | tekst | Waarom deze organisatie niet meer deelneemt. Alleen VNG ziet dit. *Uitleg:* Verplicht bij Inactief; bij een andere registratiestatus is het veld er niet. |
@@ -251,7 +251,6 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Invoer | Tekst |
 |---|---|---|
 | Gebruik (niet verplicht) *(model: Registreert)* | keuze uit Gebruik (meer dan één) | |
-| Behoort tot | keuze uit Sector | Kies de sector waartoe deze afnemer behoort. |
 | Overeenkomsten (niet verplicht) *(model: Sluit)* | keuze uit Overeenkomst (meer dan één) | |
 
 ### Sector
@@ -259,7 +258,6 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Invoer | Tekst |
 |---|---|---|
 | Sectornaam | tekst | |
-| Omvat (niet verplicht) | keuze uit Afnemer (meer dan één) | |
 | Heeft aanbieder (niet verplicht) | keuze uit Aanbieder (meer dan één) | |
 | Heeft referentiearchitectuur (niet verplicht) | keuze uit Referentiearchitectuur (meer dan één) | |
 

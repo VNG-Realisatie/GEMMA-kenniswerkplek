@@ -6,9 +6,13 @@ begrippen:
   soort: entiteit
   ui:
     keuzes:
+      soort organisatie:
+        uitleg: 'Vereniging, stichting en gemeenschappelijke regeling zijn rechtsvormen, geen soort organisatie. Kies wat je organisatie vertegenwoordigt, meestal een community of samenwerking.'
       deelname:
         label: Wat doet je organisatie in de catalogus?
         toelichting: Je kunt beide kiezen.
+        uitleg: Bij een koepelorganisatie mag je dit leeg laten.
+        verplicht: true
   archi: id-c45378e3b8014377a90da8344f7d6fca
   definitie: '"Rechtspersoon die diensten of applicaties aanbiedt of gebruikt. Uitzondering is de community, dit hoeft geen rechtspersoon". Is van precies één soort, en aanbieder, afnemer of beide (R2).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; [document Registratie van organisaties](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4'
@@ -121,6 +125,8 @@ begrippen:
 - id: gemeente
   naam: Gemeente
   soort: specialisatie
+  ui:
+    uitleg: Een Nederlandse gemeente.
   van: organisatie
   keuze: soort organisatie
   indeling: disjunct
@@ -473,7 +479,7 @@ begrippen:
 - id: behoort-tot
   naam: Behoort tot
   ui:
-    toelichting: Kies de sector waartoe deze afnemer behoort.
+    verborgen: true
   soort: relatie
   van: afnemer
   naar: sector
@@ -510,7 +516,7 @@ begrippen:
   kardinaliteit_naar: 0..1
   terugnaam: Heeft geregistreerd
   archi: id-51e25219fd3d45d3ae8ce1ff695f5510
-  definitie: De organisatie die een ontbrekende aanbieder registreerde, alleen als een derde dat deed; verandert nooit, ook niet als de aanbieder de registratie later in beheer neemt.
+  definitie: De organisatie die een ontbrekende aanbieder registreerde, alleen als een derde dat deed; verandert niet als de aanbieder de registratie later in beheer neemt, alleen als de organisatie die registreerde, bij het samenvoegen opgaat in een andere ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen)).
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), Organisatie; besluit van de redacteur, 2026-12-01 ([Organisatie 67](../eisen/organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   giv:
     ontbreekt: true

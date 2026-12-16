@@ -6,7 +6,8 @@ Controles (fout = exitcode 1):
   2. Elk document en elk model in `bronnen/` heeft een bronduiding.
   3. Elke specificatie heeft per eis een status; elke eis van het PvE staat in een specificatie of is overgeslagen.
   4. Elk goedgekeurd issue (en elk vervallen issue) staat in een specificatie, of in `docs/issues.md`.
-  5. Elke specificatie heeft een bronlink; elke eis heeft acceptatiecriteria.
+  5. Elke specificatie heeft een bronlink; elke eis heeft acceptatiecriteria. Staan de criteria in clusters (`## Acceptatiecriteria`, `#### C1 Naam`),
+     dan noemt elke eis haar criteria met een link, en hoort elk criterium bij minstens één eis.
   6. Alle relatieve links (en ankers) in de wiki wijzen naar iets dat bestaat.
 
 Meldingen (geen fout): criteria zonder verwijzing (een besluit van de redacteur, AGENTS.md, Specificaties) en criteria
@@ -47,6 +48,9 @@ LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 KOP_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 EIS_KOP_RE = re.compile(r"^###\s+(\S+)\s+(.+?)\s*$")
 RIJ_RE = re.compile(r"^\|\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$")
+# Een criterium in een cluster, en de link ernaar in de lijst van een eis.
+CLUSTER_KOP_RE = re.compile(r"^#### (C\d+ .+?)\s*$")
+CLUSTER_LINK_RE = re.compile(r"^\[[^\]]*\bC\d+ [^\]]+\]\(([^)#]*)#(c\d+-[^)]*)\)$")
 ISSUE_LINK_RE = re.compile(r"bronduidingen/issues/(\d+)\.md")
 
 
@@ -202,10 +206,12 @@ def controleer_bronnen(wiki: Path, res: Resultaat) -> None:
 def secties(tekst: str) -> list[tuple[str, str, list[str]]]:
     """(ID, titel, regels) per eis (kop `### <id> <titel>`) van een specificatiepagina."""
     uit: list[tuple[str, str, list[str]]] = []
+    clusters = False
     for regel in zonder_codeblokken(tekst).splitlines():
         if regel.startswith("## "):
             uit.append(("", "", []))  # sluit de vorige eis af; deze groepskop is geen eis
-        m = EIS_KOP_RE.match(regel)
+            clusters = regel.startswith("## Acceptatiecriteria")  # de koppen `###` hieronder zijn clusters, geen eisen
+        m = None if clusters else EIS_KOP_RE.match(regel)
         if m:
             uit.append((m.group(1), m.group(2), []))
         elif uit:
@@ -238,10 +244,33 @@ def criteria(regels: list[str]) -> list[str]:
     return uit
 
 
+def controleer_clusters(paginas: dict[Path, tuple[str, list[tuple[str, str, list[str]]]]], wiki: Path, res: Resultaat) -> int:
+    """Controle 5 voor criteria in clusters: elke code één keer per sectie, en elk criterium bij minstens één eis, ook van een andere pagina. Geeft het aantal criteria."""
+    genoemd = {((pad.parent / unquote(m.group(1))).resolve() if m.group(1) else pad.resolve(), m.group(2))
+               for pad, (_, eisen) in paginas.items() for _, _, regels in eisen for c in criteria(regels) if (m := CLUSTER_LINK_RE.match(c))}
+    aantal = 0
+    for pad, (tekst, _) in paginas.items():
+        rel, gezien = pad.relative_to(wiki), set()
+        for regel in zonder_codeblokken(tekst).splitlines():
+            if regel.startswith("## "):
+                gezien = set()
+            if not (m := CLUSTER_KOP_RE.match(regel)):
+                continue
+            aantal += 1
+            code = m.group(1).split()[0]
+            if code in gezien:
+                res.fout(f"{rel}: criterium {code} komt meer dan eens voor")
+            gezien.add(code)
+            if (pad.resolve(), slug(m.group(1))) not in genoemd:
+                res.fout(f"{rel}: criterium {m.group(1)} staat bij geen enkele eis")
+    return aantal
+
+
 def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat) -> tuple[dict[str, set[int]], set[str]]:
     """Controles 3, 4 en 5. Geeft per specificatiepagina de issues terug die zij noemt (in links), en de eis-ID's."""
     genoemd: dict[str, set[int]] = {}
     in_spec: set[str] = set()
+    paginas: dict[Path, tuple[str, list[tuple[str, str, list[str]]]]] = {}
     n_eisen = n_criteria = zonder_verwijzing = afgeleid = 0
     statussen: dict[str, int] = {}
     for pad in sorted((wiki / "specificaties").rglob("*.md")):
@@ -260,6 +289,7 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
             eisen = [e for e in eisen if e[0][:1].isdigit()]
         if not eisen:
             res.fout(f"{rel}: geen eisen (koppen `### <id> <titel>`)")
+        paginas[pad] = (tekst, eisen)
         for id_, titel, regels in eisen:
             if not kenmerken(regels) and any(r.startswith("Uitgewerkt in ") for r in regels):
                 continue  # verwijzing naar de eis op een andere pagina
@@ -281,6 +311,8 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
             if not lijst:
                 res.fout(f"{waar}: geen acceptatiecriteria")
             for c in lijst:
+                if CLUSTER_LINK_RE.match(c):
+                    continue  # geteld bij zijn cluster, met de bronnen daar
                 n_criteria += 1
                 heeft_link = "bronduidingen/" in c
                 heeft_afgeleid = "afgeleid" in c.lower()
@@ -297,6 +329,7 @@ def controleer_specificaties(wiki: Path, koppen: dict[int, dict], res: Resultaat
             ontbreekt = {str(p) for p in kop["pve"]} - {s[0] for s in eisen}
             if ontbreekt:
                 res.fout(f"{rel}: frontmatter noemt PvE {sorted(ontbreekt)} zonder eis op de pagina")
+    n_criteria += controleer_clusters(paginas, wiki, res)
     res.cijfers["eisen in specificaties"] = n_eisen
     for status in sorted(statussen):
         res.cijfers[f"  status {status}"] = statussen[status]

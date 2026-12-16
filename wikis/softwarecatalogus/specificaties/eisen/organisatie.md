@@ -29,7 +29,7 @@ Swimlane van het proces rond een organisatie, met per taak de PvE-eis. Bron van 
 
 Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-- [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md): de basis van het proces en de criteria. Deze specificatie vervangt het document (besluit van de redacteur, 2026-12-03); een criterium dat het citeert, houdt het als herkomst, en waar het afwijkt, geldt deze pagina.
+- [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md): de basis van het proces en de criteria. Deze specificatie vervangt het document (besluit van de redacteur, 2026-12-03); een cluster van criteria noemt het als bron, en waar het afwijkt, geldt deze pagina.
 - [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie): het model dat deze pagina volgt.
 - [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md): kent alleen de actoren Aanbieder en Afnemer, zonder definitie, en bepaalt hier niets.
 
@@ -64,52 +64,19 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 | Status | voorgesteld |
 | Bronnen | [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §1–§6, §9; [#139](../../bronduidingen/issues/139.md); [#66](../../bronduidingen/issues/66.md); [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) |
 
-
 **Acceptatiecriteria**
 
-*Soort organisatie en deelname*
-
-- **O1** "Er is één formulier voor het registreren van alle organisatietypen." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- **O2** "Bij registratie wordt één organisatietype geselecteerd." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- **O3** Op het publieke formulier kiest de aanmelder uit Leverancier en Community; de functioneel beheerder kiest bij het opvoeren ([66](#66-organisaties-opvoeren)) uit alle vijf soorten: Gemeente, Leverancier, Samenwerking, Community en Koepelorganisatie (besluit van de redacteur, 2026-12-16).
-- **O4** Bij elke soort die op het formulier te kiezen is, staat een korte uitleg; uitleg over een soort die niet te kiezen is, staat er niet (besluit van de redacteur, 2026-12-16). De toets ([document §2](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend)): wat vertegenwoordigt de registratie? Een groep rond softwareontwikkeling en -beheer is een community; een gezamenlijke gemeentelijke uitvoerings- of bedrijfsvoeringsorganisatie is een samenwerking.
-- **O5** "Een community die uitsluitend uit gemeenten bestaat, kan als community worden geregistreerd." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- **O6** "Deelname als aanbieder en afnemer wordt afzonderlijk van het organisatietype vastgelegd." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- **O7** "Een gemeente of samenwerking kan tegelijkertijd aanbieder en afnemer zijn." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- **O8** "Programma en project zijn geen selecteerbare organisatietypen." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-- **O9** "Open source is geen selecteerbaar organisatietype." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatietype-en-deelname-aanvullend))
-
-*Organisatiegegevens en identiteit*
-
-- **O10** De registratie legt de gegevens van een Organisatie uit het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie) vast. Verplicht zijn naam, soort organisatie, website, algemeen e-mailadres, een contactpersoon met naam en e-mailadres, en de deelname: of de organisatie aanbieder is, afnemer, of beide. Bij een koepelorganisatie is de deelname niet verplicht ([document §4, §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend); besluit van de redacteur, 2026-12-16). Wat verder verplicht is, volgt de kardinaliteiten in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); het telefoonnummer is optioneel.
-- **O11** Een gemigreerde organisatie zonder een verplicht gegeven gaat mee als onvolledig en vult het aan bij de eerstvolgende wijziging; bij een gemeente gaat het CBS-nummer mee: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
-- **O13** "Iedere organisatie krijgt automatisch een intern, uniek ID." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend)) De bouwer toont dit aan met een testrapport (besluit van de redacteur, 2026-12-16).
-- **O14** "Er wordt geen KvK-nummer of ander extern registratienummer gevraagd." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
-- **O15** "Organisatiegegevens worden afzonderlijk vastgelegd van persoonsgegevens." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend)) De bouwer toont dit aan met een testrapport (besluit van de redacteur, 2026-12-16).
-- **O16** "De registratie ondersteunt dat later meerdere gebruikers aan dezelfde organisatie worden verbonden." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
-- **O17** "Een wijziging van aanspreekpunt vereist geen nieuwe organisatieregistratie." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
-- **O18** "Het formulier ondersteunt aanvullende vragen per organisatietype." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#organisatiegegevens-aanvullend))
-- **O19** De aanvullende vragen zijn: bij een gemeente het CBS-nummer (verplicht), bij een samenwerking het samenwerkingtype (verplicht, gekozen uit een keuzelijst; besluit van de product owner, 2026-12-15) en de deelnemende gemeenten, en bij een community de leden (optioneel); bij een leverancier en een koepelorganisatie zijn er geen. Deelnemers en leden kiest de invuller uit de organisaties in de catalogus (*is deelnemer van*, *is lid van*, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). De invuller kiest ze in een zoekbare keuzelijst van organisaties, met de soort bij elke optie: bij deelnemers van een samenwerking alleen gemeenten, bij leden van een community gemeenten, leveranciers en samenwerkingen in één lijst, waaruit hij er meer kiest ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B008).
-
-*Aanmelden*
-
-- **O20** Een aanmelder kan een organisatie zelf aanmelden als Leverancier of Community ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd), zonder vereniging/stichting volgens het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie)).
-- **O21** Wie zich met het publieke formulier aanmeldt, is aanbieder ([document §5](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)); het formulier vraagt de deelname niet (besluit van de redacteur, 2026-12-16).
-- **O22** Alleen de functioneel beheerder voert gemeenten en samenwerkingen op, ook als zij aanbieder zijn. De catalogus controleert dat in het formulier en bij het verwerken van de registratie ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd); besluit van de redacteur, 2026-12-16).
-- **O25** Het formulier weigert een aanmelding alleen als de naam die is van een actieve organisatie die haar gegevens zelf bijhoudt; het verwijst de aanmelder dan naar de contactpersoon van die organisatie of de functioneel beheerder ([document §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)). In elk ander geval gaat de aanmelding door, ook als een derde of VNG de gegevens van de organisatie bijhoudt, en ziet de functioneel beheerder bij de beoordeling een mogelijke dubbele registratie ([64](#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-16).
-- **O26** De aanmelder zoekt vóór het invullen op naam en website van de organisatie; het veld voor de naam is ook het zoekveld en toont tijdens het typen organisaties met een gelijkende naam of website; er is geen apart zoekveld ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B018; [UX, Formulieren en invoer](ux-formulier-richtlijnen.md#hergebruik-van-gegevens)).
-- **O27** Een registratie wordt pas bewaard als de aanmelder haar instuurt; een registratie die niet is ingestuurd, wordt niet bewaard.
-- **O28** Met de link die hij per e-mail krijgt, ziet de aanmelder zijn aanmelding in een beknopt overzicht per onderdeel (organisatie, contactpersoon, toelichting), met de status en zonder uitlegteksten; wijzigen kan hij haar niet. Wie de link heeft, ziet de aanmelding. De link vervalt zodra VNG beslist (besluit van de redacteur, 2026-12-16).
-- **O29** Na het insturen bevestigt de aanmelder zijn e-mailadres via een bevestigingsmail; pas daarna gaat de aanmelding naar de functioneel beheerder. De bescherming tegen spam geldt zoals bij elk publiek formulier: zie [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
-- **O39** Een aanmelding waarvan het e-mailadres na 7 dagen niet is bevestigd, wordt verwijderd. Tot de bevestiging ziet de functioneel beheerder haar alleen in het overzicht van verstuurde uitnodigingen ([64](#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-16).
-- **O30** Boven het formulier staan de stappen *Vul in en verstuur*, *Bevestig het e-mailadres*, *We beoordelen de aanvraag* en *Krijg toegang na goedkeuring* (besluit van de redacteur, 2026-12-16); de functioneel beheerder kan deze tekst aanpassen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).
-- **O31** De velden die niet verplicht zijn, hebben "(niet verplicht)" in het label ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#formulieropbouw)), en de aanmelder kan een toelichting meegeven, niet verplicht, die de functioneel beheerder bij de beoordeling ziet *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
-- **O32** Een ingediende aanmelding krijgt na de bevestiging van het e-mailadres de status Ter beoordeling ([document §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#aanmelden-door-een-aanbieder-pve-63-gewijzigd)).
-- **O33** De intro van het publieke formulier zegt in één zin dat gemeenten en samenwerkingen niet via dit formulier worden aangemeld maar door VNG worden opgevoerd, met het contactadres ([#139](../../bronduidingen/issues/139.md) r11, ingekort; besluit van de redacteur, 2026-12-16). Waar toelichtingen staan en hoe lang ze zijn: [UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten).
-- **O34** Aanvullende uitleg achter een knop bij het veld voor de soort organisatie zegt dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn, geen soort organisatie: een vereniging of stichting registreert zich als de soort organisatie die zij vertegenwoordigt, meestal community of samenwerking ([Begrippen](../informatiemodel%20en%20begrippen/begrippen.md), Rechtsvorm). De uitleg opent ook met klikken, toetsenbord en aanraken ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)) (besluit van de redacteur, 2026-12-16). De rechtsvorm wordt niet geregistreerd.
-- **O35** Na indienen ziet de aanmelder dat de aanmelding is ontvangen en na bevestiging van zijn e-mailadres door een beheerder wordt beoordeeld; na goedkeuring volgt een e-mail met inloggegevens en instructies ([#139](../../bronduidingen/issues/139.md) r11).
-- **O36** Een samenwerking die niet in de catalogus staat, kan zich niet via het formulier aanmelden; de zin in de intro verwijst haar naar de functioneel beheerder (besluit van de redacteur, 2026-12-16).
-- **O37** De aanmelder is de contactpersoon van de organisatie: het formulier vraagt zijn voornaam, achternaam en e-mailadres, en zijn functie bij de organisatie (niet verplicht; besluit van de redacteur, 2026-12-16), en geen aparte contactpersoon. Bij het activeren ([64](#64-aanmeldingen-beoordelen-en-activeren)) wordt zijn account het eerste beheeraccount en de eerste contactpersoon van de organisatie ([Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount)); een andere contactpersoon wijst de beheerder daarna aan ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)).
+- [C1 Aanmeldformulier openen](#c1-aanmeldformulier-openen)
+- [C2 Organisatie zoeken](#c2-organisatie-zoeken)
+- [C3 Soort organisatie kiezen](#c3-soort-organisatie-kiezen)
+- [C4 Organisatiegegevens invullen](#c4-organisatiegegevens-invullen)
+- [C5 Aanmelding insturen](#c5-aanmelding-insturen)
+- [C6 Aanmelding bekijken](#c6-aanmelding-bekijken)
+- [C9 Verstuurde uitnodigingen bekijken](#c9-verstuurde-uitnodigingen-bekijken)
+- [C11 Aanmelding activeren](#c11-aanmelding-activeren)
+- [C14 Organisatie opvoeren](#c14-organisatie-opvoeren)
+- [C15 Deelname wijzigen](#c15-deelname-wijzigen)
+- [C16 Organisatiegegevens wijzigen](#c16-organisatiegegevens-wijzigen)
 
 **Conflicten**
 
@@ -133,47 +100,18 @@ Geen.
 | Status | voorgesteld |
 | Bronnen | [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §6, §8, §9; [#139](../../bronduidingen/issues/139.md); [#447](../../bronduidingen/issues/447.md); [#140](../../bronduidingen/issues/140.md) |
 
-
 **Acceptatiecriteria**
 
-*Statussen*
-
-- **O1** Een organisatieregistratie heeft één van de statussen Ter beoordeling, Actief en Inactief, met de betekenis uit het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie).
-- **O2** "Een organisatie kan alleen ter beoordeling worden ingediend wanneer de verplichte gegevens, waaronder het aanspreekpunt, zijn ingevuld." ([document §8](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
-- **O3** Insturen en het e-mailadres bevestigen maken een registratie Ter beoordeling.
-- **O4** De functioneel beheerder zet een registratie van Ter beoordeling naar Actief, en van Actief naar Inactief en terug. Bij Inactief zetten vraagt de catalogus om bevestiging en om een reden; de reden is verplicht, staat bij de organisatie zolang zij Inactief is, en alleen VNG ziet haar (besluit van de redacteur, 2026-12-16).
-
-*Beoordelen*
-
-- **O5** De functioneel beheerder heeft één overzicht van alle organisaties, dat hij kan filteren op status, sorteren en doorzoeken (besluit van de redacteur, 2026-12-16). Hij kan een aanmelding daar accepteren ([#139](../../bronduidingen/issues/139.md) r5: "Via tables wordt een overzicht gemaakt om de concepten te vinden. Daar kan de concept omgezet worden naar geaccepteerd.").
-- **O6** Een nieuwe aanmelding verschijnt uiterlijk dezelfde dag in de werkvoorraad van de functioneel beheerder, met een link naar de aanmelding; zolang er aanmeldingen op beoordeling wachten, ziet hij in de catalogus een markering (zoals een vlaggetje).
-- **O7** De functioneel beheerder ontvangt wekelijks een e-mail met een overzicht van de aanmeldingen die op beoordeling wachten; er gaat geen e-mail per aanmelding uit. De bouwer toont met een testrapport aan dat zij elke week gaat; de tester beoordeelt één voorbeeldmail op inhoud (besluit van de redacteur, 2026-12-16).
-- **O8** Het overzicht opent met de registraties met status Ter beoordeling (besluit van de redacteur, 2026-12-16) *(afgeleid: 'concept' in PvE 64 en in #139 r5 is een ingediende aanmelding die op fiattering wacht; het document noemt die status Ter beoordeling en gebruikt Concept voor een nog niet ingediende registratie, §8)*.
-- **O9** "Functioneel beheer controleert vóór activering de gegevens, het organisatietype en mogelijke dubbele registraties." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
-- **O10** Bij de beoordeling toont de catalogus de functioneel beheerder mogelijke dubbele registraties: organisaties met dezelfde naam of website, ook als een derde of VNG hun gegevens bijhoudt (besluit van de redacteur, 2026-12-16).
-- **O11** "Aanmeldingen van aanbieders worden door functioneel beheer beoordeeld." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd))
-- **O12** Bij goedkeuring wordt de organisatie geactiveerd: de status wordt Actief ([document §6, §8](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#beoordelen-en-activeren-pve-64-gewijzigd)). De aanmelder wordt dan het eerste beheeraccount en de eerste contactpersoon van de organisatie ([63](#63-zelf-een-organisatie-aanmelden); [Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount)).
-- **O13** De functioneel beheerder kan een aanmelding wijzigen, en samenvoegen met een bestaande organisatie ([PvE 64](../../bronduidingen/documenten/pve-bijlage-1-2.md)); samenvoegen werkt zoals in [65](#65-organisaties-samenvoegen).
-- **O14** De functioneel beheerder kan een aanmelding afwijzen, met een verplichte toelichting. De aanmelder krijgt die toelichting per e-mail, en de aanmelding met de persoonsgegevens wordt verwijderd; er is geen status Afgewezen en geen lijst van afgewezen aanmeldingen (besluit van de redacteur, 2026-12-16). De aanmelder kan zich opnieuw aanmelden.
-- **O15** De audit-logging ([Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten)) bewaart van een afwijzing twee jaar de naam van de organisatie, de reden, en wie wanneer afwees. De bouwer toont dit aan met een testrapport (besluit van de redacteur, 2026-12-16).
-
-*Verstuurde uitnodigingen*
-
-- **O24** De functioneel beheerder ziet in één overzicht de verstuurde uitnodigingen, met de datum van versturen en of er is gereageerd: aanmelders die hun e-mailadres nog niet bevestigden ([63](#63-zelf-een-organisatie-aanmelden)), nieuwe gebruikers ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)) en ontbrekende aanbieders ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)) (besluit van de redacteur, 2026-12-16).
-
-*Verwijderen*
-
-- **O16** De functioneel beheerder kan een organisatie verwijderen die geen rol meer heeft in de catalogus. Wat er met de accounts gebeurt: zie [Toegangsbeveiliging 81](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie).
-- **O17** Wordt aanbod van de organisatie nog gebruikt, dan wordt zij niet verwijderd: VNG wordt registratiebeheerder van de organisatie en haar aanbod, en de functioneel beheerder houdt de gegevens bij. Aanbod wordt gebruikt als een gebruik, koppeling of dienst van een andere organisatie ernaar verwijst *(afgeleid: de regel voor het verwijderen van een applicatie, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren))*.
-- **O18** Het aanbod dat niet wordt gebruikt, kan de functioneel beheerder dan verwijderen.
-- **O19** De organisatie en het overgebleven aanbod krijgen de vermelding *Gegevens bijgehouden door VNG* en zijn niet meer publiek: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
-
-*Zichtbaarheid*
-
-- **O20** Een via het aanmeldformulier aangemelde aanbieder is pas zichtbaar en vindbaar voor bezoekers, ingelogd en uitgelogd, nadat VNG de aanmelding heeft beoordeeld ([#447](../../bronduidingen/issues/447.md)).
-- **O21** Een organisatie met status Ter beoordeling zien alleen de functioneel beheerder en wie de link naar de aanmelding heeft ([63](#63-zelf-een-organisatie-aanmelden)), een VNG-raadpleger niet (besluit van de redacteur, 2026-12-16). Voor ieder ander verschijnt zij niet in overzichten, zoekresultaten, detailpagina's, exports of de API *(afgeleid: volgens §8 is zij dan niet beoordeeld; #447 eist dat zij dan niet zichtbaar of vindbaar is, en de reden, geen content publiceren via het formulier, geldt voor elk kanaal)*.
-- **O22** Een organisatie met status Inactief zien alleen VNG (functioneel beheerder en VNG-raadpleger), en de gemeenten en samenwerkingen die haar aanbod gebruiken (besluit van de redacteur, 2026-12-16). Voor ieder ander staat zij niet in overzichten en zoekresultaten. Haar aanbod en gebruik blijven bewaard.
-- **O23** Een gemeente of samenwerking die aanbod van een inactieve aanbieder gebruikt, ziet in haar eigen landschap dat de aanbieder inactief is (besluit van de redacteur, 2026-12-16).
+- [C5 Aanmelding insturen](#c5-aanmelding-insturen)
+- [C7 Organisaties overzien](#c7-organisaties-overzien)
+- [C8 Werkvoorraad met aanmeldingen bekijken](#c8-werkvoorraad-met-aanmeldingen-bekijken)
+- [C9 Verstuurde uitnodigingen bekijken](#c9-verstuurde-uitnodigingen-bekijken)
+- [C10 Aanmelding beoordelen](#c10-aanmelding-beoordelen)
+- [C11 Aanmelding activeren](#c11-aanmelding-activeren)
+- [C12 Aanmelding samenvoegen met een bestaande organisatie](#c12-aanmelding-samenvoegen-met-een-bestaande-organisatie)
+- [C13 Aanmelding afwijzen](#c13-aanmelding-afwijzen)
+- [C27 Organisatie Inactief zetten](#c27-organisatie-inactief-zetten)
+- [C28 Organisatie verwijderen](#c28-organisatie-verwijderen)
 
 **Conflicten**
 
@@ -181,7 +119,7 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Een aanmelding samenvoegen met een organisatie die al accounts heeft.** Krijgt de aanmelder toegang tot die organisatie, en met welke rol? *Vraag aan de product owner* ([todo](../../todo.md#organisatie)); raakt [C12](#c12-aanmelding-samenvoegen-met-een-bestaande-organisatie). Voor een organisatie die een derde registreerde, is het besloten.
 
 ### 65 Organisaties samenvoegen
 
@@ -198,17 +136,17 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan een organisatie samenvoegen met een bestaande organisatie ([PvE 65](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De functioneel beheerder kan organisaties samenvoegen tot een nieuwe organisatie ([PvE 65](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** Na samenvoegen horen het aanbod en het gebruik van de samengevoegde organisaties bij de resulterende organisatie, zonder dat ze opnieuw worden ingevoerd ([PvE 65](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O4** Gaven twee samengevoegde aanbieders elk een ondersteuningsniveau over dezelfde koppeling, dan bepaalt de resulterende aanbieder welk niveau blijft, niet de functioneel beheerder: een aanbieder geeft er hoogstens één ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling), R15), en het niveau is zijn uitspraak (besluit van de redacteur, 2026-12-12). Waren de twee niveaus gelijk, dan blijft dat niveau en is geen keuze nodig. Anders krijgt zijn aanbod-beheerder een signaal in de werkvoorraad; tot hij kiest, blijft het laagste van de twee niveaus staan *(afgeleid: geen aanbieder belooft meer dan hij zelf gaf)*.
-- **O5** De accountkoppelingen gaan, met hun gebruikersrollen, mee: zie [Toegangsbeveiliging 81](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie). Een gebruiker blijft inloggen met hetzelfde e-mailadres, hetzelfde wachtwoord en dezelfde tweede factor (besluit van de redacteur, 2026-12-16).
-- **O6** Ook alle andere relaties gaan over naar de resulterende organisatie: koppelingen, diensten, contactpersonen, deelname aan samenwerkingen en lidmaatschap van communities. Bij een herindeling gaan ook de overeenkomsten, documenten en notities bij een gebruik over naar het gebruik van de nieuwe gemeente (besluit van de redacteur, 2026-12-16).
-- **O7** De functioneel beheerder kiest welke organisatiegegevens blijven.
-- **O8** Gebruiken de samengevoegde organisaties dezelfde applicatie, dan wordt dat één gebruik; de functioneel beheerder kiest de blijvende gegevens.
-- **O9** De oude organisatie verdwijnt uit de catalogus; haar link en organisatie-ID verwijzen naar de resulterende organisatie. Zij wordt niet Inactief.
+- [C14 Organisatie opvoeren](#c14-organisatie-opvoeren)
+- [C29 Organisaties kiezen](#c29-organisaties-kiezen)
+- [C30 Gegevens kiezen](#c30-gegevens-kiezen)
+- [C31 Samenvoegen bevestigen](#c31-samenvoegen-bevestigen)
+- [C32 Resulterende organisatie bekijken](#c32-resulterende-organisatie-bekijken)
+- [C33 Oude organisatie opzoeken](#c33-oude-organisatie-opzoeken)
+- [C34 Inloggen](#c34-inloggen)
+- [C35 Ondersteuning van een koppeling bekijken](#c35-ondersteuning-van-een-koppeling-bekijken)
+- [C36 Ondersteuningsniveau van een koppeling kiezen](#c36-ondersteuningsniveau-van-een-koppeling-kiezen)
+- [C37 Interne gegevens van een gebruik bekijken](#c37-interne-gegevens-van-een-gebruik-bekijken)
 - **O10** De functioneel beheerder bepaalt de ingangsdatum van een samenvoeging en kan haar vooraf vastleggen, zoals bij een aangekondigde herindeling; tot die datum blijven de organisaties ongewijzigd. Het signaal van een herindeling: zie [66](#66-organisaties-opvoeren).
-- **O11** Vóór het samenvoegen toont de catalogus een waarschuwing met het aantal applicaties, gebruiken, accounts en koppelingen dat meegaat (besluit van de redacteur, 2026-12-16).
 
 **Conflicten**
 
@@ -216,7 +154,8 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Herindeling: vooraf overnemen of samenvoegen.** Nemen de oude gemeenten hun gebruik vooraf over naar de nieuwe gemeente, of voegt de catalogus op de ingangsdatum samen? *Vraag aan de product owner* ([todo](../../todo.md#organisatie); [uitwerking](../../testbevindingen/organisatie-testronde-1-feedback.md#hoe-gaat-het-gebruik-bij-een-herindeling-over-naar-de-nieuwe-gemeente)). Tot de keuze blijven O10 hier en O12 bij [66](#66-organisaties-opvoeren) staan zoals zij zijn, en hebben [C30](#c30-gegevens-kiezen) en [C37](#c37-interne-gegevens-van-een-gebruik-bekijken) nog geen testregels voor een herindeling.
+- **Een vastgelegde samenvoeging (O10).** Kan de functioneel beheerder haar tot de ingangsdatum wijzigen of annuleren, gaat zij vanzelf in, en wat blijft er bij dubbel gebruik dat intussen ontstaat? Volgt na de keuze over de herindeling (besluit van de redacteur, 2026-12-16). Advies: ja, vanzelf; bij nieuw dubbel gebruik blijven de laatst gewijzigde gegevens.
 
 ### 66 Organisaties opvoeren
 
@@ -233,17 +172,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan in het registratieformulier alle soorten organisatie selecteren, inclusief Gemeente en Samenwerking ([document §5](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd)).
-- **O2** Bij een gemeente of samenwerking legt de functioneel beheerder vast of zij als afnemer, aanbieder of beide deelneemt ([document §5, §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd)).
-- **O3** De functioneel beheerder controleert eerst of de organisatie al bestaat, vult de organisatiegegevens, de contactpersoon van de organisatie en eventuele aanvullende gegevens in, controleert de registratie en activeert de organisatie ([document §6](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd)).
-- **O4** De contactpersoon van de organisatie is een gebruikersaccount: de functioneel beheerder kiest een bestaand account of maakt er een aan, met voornaam, achternaam en e-mailadres (R8), en dat account wordt het eerste beheeraccount ([Toegangsbeveiliging 80](toegangsbeveiliging.md#80-het-eerste-beheeraccount)).
-- **O5** De sector van een afnemer is impliciet: deze catalogus is de instantie voor de sector gemeenten, en een afnemer behoort tot die sector zonder dat iemand het kiest (Afnemer *behoort tot* Sector, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). Een andere sector krijgt een eigen instantie, met haar eigen sector. Een gebruik-beheerder krijgt nooit met een sector te maken; een aanbod-beheerder kan zijn aanbod koppelen aan de referentiearchitecturen van meer sectoren ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)), wat latent blijft zolang alleen de sector gemeenten wordt ondersteund (besluit van de redacteur, 2026-12-13).
-- **O6** "Een bestaande gemeente of samenwerking kan ook aanbieder worden zonder nieuwe organisatieregistratie." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd))
-- **O7** "Het toevoegen van deelname als aanbieder verandert het organisatietype en organisatie-ID niet." ([document §9](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md#opvoeren-door-functioneel-beheer-pve-66-gewijzigd))
-- **O8** De functioneel beheerder kan bij een opgevoerde organisatie de bijbehorende accounts aanmaken ([PvE 66](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O9** De functioneel beheerder voert gemeenten en samenwerkingen met de hand op en wijzigt ze met de hand; de catalogus neemt niets automatisch over uit een register.
-- **O10** De catalogus vergelijkt de gemeenten met een openbaar overheidsregister (zoals CBS, organisaties.overheid.nl of TOOI). Een verschil, ook een aangekondigde herindeling, geeft een signaal in de werkvoorraad van de functioneel beheerder.
-- **O11** Bij samenwerkingen is er alleen een signaal als een samenwerking die in de catalogus staat, in het register wijzigt; een samenwerking die in de catalogus ontbreekt, geeft geen signaal.
+- [C14 Organisatie opvoeren](#c14-organisatie-opvoeren)
+- [C15 Deelname wijzigen](#c15-deelname-wijzigen)
+- [C17 Signaal uit het register bekijken](#c17-signaal-uit-het-register-bekijken)
 - **O12** De functioneel beheerder bepaalt de ingangsdatum van een wijziging en kan haar vooraf vastleggen.
 
 **Conflicten**
@@ -252,7 +183,7 @@ Geen.
 
 **Open vragen**
 
-Geen.
+- **Ingangsdatum van een wijziging (O12).** Wacht op de keuze over de herindeling: zie [65](#65-organisaties-samenvoegen).
 
 ### 67 Een ontbrekende aanbieder registreren
 
@@ -269,17 +200,12 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een gebruik-beheerder kan een aanbieder registreren die nog niet in de catalogus bestaat ([PvE 67](../../bronduidingen/documenten/pve-bijlage-1-2.md)); een aanbod-beheerder kan dat ook, voor een applicatie waarmee hij een koppeling registreert ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)).
-- **O2** Zo'n aanbieder krijgt registratiebeheerder derde en daarmee de vermelding *Gegevens bijgehouden door derde*; de registrator wordt vastgelegd.
-- **O3** Na die registratie kunnen de gebruik-beheerder en andere afnemers applicaties voor die aanbieder registreren ([PvE 67](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O4** Een gebruik-beheerder kan een open source community als aanbieder registreren ([PvE 67](../../bronduidingen/documenten/pve-bijlage-1-2.md), voorbeeld).
-- **O5** Wie zo'n aanbieder en haar applicaties ziet: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
-- **O6** Wie de aanbieder uitnodigt om zich aan te melden: zie [Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder).
-- **O7** Meldt de aanbieder zich later zelf aan, dan neemt zij de registratie in beheer; die gaat ter beoordeling naar de functioneel beheerder ([64](#64-aanmeldingen-beoordelen-en-activeren)).
-- **O8** Een aanbieder die een derde registreerde, heeft geen contactpersoon, en het formulier vraagt er geen. Neemt zij de registratie in beheer, dan wordt de aanmelder haar eerste contactpersoon ([64](#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-16).
+- [C12 Aanmelding samenvoegen met een bestaande organisatie](#c12-aanmelding-samenvoegen-met-een-bestaande-organisatie)
+- [C18 Ontbrekende aanbieder registreren](#c18-ontbrekende-aanbieder-registreren)
 
 **Conflicten**
 
+Geen.
 
 **Open vragen**
 
@@ -302,19 +228,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Er is een overzicht van alle organisaties die applicaties of diensten aanbieden, met zoek- en filteropties, beschikbaar voor elke bezoeker ([PvE 68](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Vanuit het overzicht selecteert de bezoeker een aanbieder en bekijkt haar aanbod ([PvE 68](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** Het overzicht toont per aanbieder de naam, het logo, de soort organisatie en het aantal applicaties en diensten.
-- **O4** Het overzicht toont de aanbieders, ongeacht hun soort organisatie *(afgeleid: het document definieert deelname als aanbieder als "De organisatie biedt softwareproducten of diensten aan", §3, precies de groep van PvE 68; het type zegt dat niet)*.
-- **O5** Gebruikers van een leverancier zien de contactgegevens van gemeenten niet ([#144](../../bronduidingen/issues/144.md) r4).
-- **O6** Gebruikers van een gemeente zien alle contactgegevens ([#144](../../bronduidingen/issues/144.md) r4).
-- **O7** De contactgegevens van een aanbieder zijn openbaar; die van een gemeente of samenwerking zien alleen ingelogde gebruikers van gemeenten en samenwerkingen. Dit geldt ook voor de detailpagina, de export en de API.
-- **O8** Van de personen van een organisatie delen de organisatiegegevens alleen haar contactpersonen, bij een aanbieder en bij een afnemer, met dezelfde zichtbaarheid als haar contactgegevens (R19); wie van een contactpersoon meer ziet dan de naam: zie [70](#70-contactpersonen-per-applicatie). De contactpersonen van een softwareproduct, een dienst of een gebruik staan daar, niet bij de organisatie ([70](#70-contactpersonen-per-applicatie), [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)) (besluit van de redacteur, 2026-12-13).
-- **O9** Er is een filter op soort organisatie ([#144](../../bronduidingen/issues/144.md) r4), met als waarden de soorten organisatie van [63](#63-zelf-een-organisatie-aanmelden).
-- **O10** In plaats van een filter op gedeelde documenten, zoals certificaten en verwerkersovereenkomsten ([#144](../../bronduidingen/issues/144.md) r4), vindt een bezoeker de aanbieders met een document van een documenttype of een overeenkomst van een overeenkomsttype, zoals aanbieders met een DPIA ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). De vorm is nog te bepalen (zie Open vragen).
-- **O11** Op documenttype vindt hij de aanbieders met een document van dat type over de aanbieder, zoals een ISO-certificering *(afgeleid: alleen een document over de organisatie zegt iets over de aanbieder; een document over een gebruik hoort bij de afnemer, R5)*.
-- **O12** Op overeenkomsttype vindt hij de aanbieders die een gedeelde overeenkomst van dat type sloten, zoals een verwerkersovereenkomst; dat telt alleen gedeelde overeenkomsten en is er alleen voor wie ze mag zien ([Gebruik 36](gebruik.md#36-contractinformatie)).
-- **O13** Welke organisaties zichtbaar zijn: zie [64](#64-aanmeldingen-beoordelen-en-activeren), en voor aanbieders waarvan een derde of VNG de gegevens bijhoudt de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+- [C19 Aanbieders zoeken](#c19-aanbieders-zoeken)
+- [C21 Contactgegevens bekijken](#c21-contactgegevens-bekijken)
+- [C26 Organisatiepagina bekijken](#c26-organisatiepagina-bekijken)
 
 **Conflicten**
 
@@ -322,7 +238,7 @@ Geen.
 
 **Open vragen**
 
-- **Vorm van zoeken op documenttype en overeenkomsttype.** Twee mogelijkheden, nog te bepalen (redacteur, 2026-12-12): een overzicht van alle objecttypen, waarin de bezoeker eerst filtert op organisaties en dan op documenttype; of eerst filteren op documenttype, waarna hij de aanbieders én de applicaties met zo'n document ziet. Dat raakt ook het zoeken in het aanbod ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de [UX](ux.md).
+- **Vorm van zoeken op documenttype en overeenkomsttype.** Het overzicht van aanbieders heeft er filters op ([C19](#c19-aanbieders-zoeken)). Of er een bredere vorm bij komt, is nog te bepalen (redacteur, 2026-12-12): een overzicht van alle objecttypen, waarin de bezoeker eerst filtert op organisaties en dan op documenttype; of eerst filteren op documenttype, waarna hij de aanbieders én de applicaties met zo'n document ziet. Dat raakt ook het zoeken in het aanbod ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de [UX](ux.md).
 
 ### 69 Overzicht van afnemers
 
@@ -339,12 +255,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Er is een overzicht van alle organisaties die applicaties of diensten gebruiken, met zoek- en filteropties ([PvE 69](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Vanuit het overzicht selecteert de gebruik-raadpleger een afnemer en bekijkt haar gebruik ([PvE 69](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** Het overzicht is beschikbaar voor de rol gebruik-raadpleger van gemeenten en samenwerkingsverbanden ([PvE 69](../../bronduidingen/documenten/pve-bijlage-1-2.md), rol en organisatie).
-- **O4** Het overzicht toont de afnemers *(afgeleid: het document definieert deelname als afnemer als "De organisatie registreert softwaregebruik", §3, precies de groep van PvE 69)*.
-- **O5** Er zijn filters op soort organisatie, referentiecomponent, applicatie, aanbieder en standaard.
-- **O6** Welke organisaties zichtbaar zijn: zie [64](#64-aanmeldingen-beoordelen-en-activeren).
+- [C20 Afnemers zoeken](#c20-afnemers-zoeken)
 
 **Conflicten**
 
@@ -371,20 +282,14 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een aanbod-beheerder kan meerdere contactpersonen voor de aanbieder registreren ([PvE 70](../../bronduidingen/documenten/pve-bijlage-1-2.md)): hij wijst accounts die aan de aanbieder gekoppeld zijn, aan als contactpersoon ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9).
-- **O2** Een aanbod-beheerder kan een contactpersoon aan één of meer specifieke applicaties van de aanbieder koppelen ([PvE 70](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** Een account zonder voornaam en achternaam is niet aan te wijzen (R8): zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
-- **O4** Wordt de accountkoppeling van een contactpersoon ingetrokken, dan vervalt zijn rol na een waarschuwing die de applicaties noemt, en de applicatie heeft dan geen contactpersoon, zonder terugval; de waarschuwing is alleen voor de aanbieder zelf: zie [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven).
-- **O5** Bij een applicatie ziet elke bezoeker de contactpersoon die eraan is gekoppeld. Bij de organisatie staan alleen haar eigen contactpersonen, niet die van de applicaties ([68](#68-overzicht-van-aanbieders); besluit van de redacteur, 2026-12-13).
-- **O6** Ingelogde gebruikers van afnemers (gemeenten en samenwerkingen) en VNG zien alle contactgegevens van de contactpersonen van een organisatie en van haar applicaties en diensten: naam, e-mailadres en telefoonnummer (besluit van de product owner, 2026-12-15), en de functie bij de organisatie als die is ingevuld (besluit van de redacteur, 2026-12-16).
-- **O7** Bezoekers en gebruikers van andere aanbieders zien alleen de contactpersonen die volgens R19 publiek zijn, en daarvan alleen de voornaam en achternaam, niet het e-mailadres (de gebruikersnaam), het telefoonnummer en de functie; de contactpersonen van een organisatie die alleen afnemer is, en van een gebruik, zien zij niet. Dit geldt ook voor een export en de publieke API (besluit van de product owner, 2026-12-15; [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R19).
-- **O8** Wie alleen de naam ziet, neemt contact op met een contactformulier bij de contactpersoon; de catalogus stuurt het bericht naar diens e-mailadres zonder dat adres te tonen (besluit van de product owner, 2026-12-15). De bescherming tegen spam geldt zoals bij elk publiek formulier: zie [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
-- **O9** De functioneel beheerder ziet het aantal contactverzoeken (besluit van de product owner, 2026-12-15).
-- **O10** Kan een bericht niet worden bezorgd omdat het e-mailadres van de contactpersoon niet meer geldig is, dan krijgt de functioneel beheerder een melding, zodat hij actie kan ondernemen (besluit van de product owner, 2026-12-15).
-- **O11** Het formulier van de applicatie zegt bij de contactpersoon dat zijn naam publiek zichtbaar is en zijn contactgegevens gedeeld worden met gemeenten, samenwerkingen en VNG ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven), R19; besluit van de redacteur, 2026-12-13).
+- [C21 Contactgegevens bekijken](#c21-contactgegevens-bekijken)
+- [C22 Contactformulier versturen](#c22-contactformulier-versturen)
+- [C23 Contactverzoeken volgen](#c23-contactverzoeken-volgen)
+- [C24 Contactpersonen aanwijzen](#c24-contactpersonen-aanwijzen)
 
 **Conflicten**
 
+Geen.
 
 **Open vragen**
 
@@ -405,16 +310,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een organisatie heeft een korte en een lange beschrijving; in de lange beschrijving kan de aanbod-beheerder opmaak in Markdown gebruiken ([#66](../../bronduidingen/issues/66.md) r8, r18).
-- **O2** De lange beschrijving mag koppen, vet, cursief, lijsten en links bevatten.
-- **O3** De korte beschrijving is platte tekst van ten hoogste 300 tekens en staat in overzichten en zoekresultaten.
-- **O4** De organisatiepagina toont in tabbladen de applicaties, contactpersonen, diensten en koppelingen van de organisatie ([#66](../../bronduidingen/issues/66.md) r18); het tabblad Contactpersonen toont de contactpersonen van de organisatie, niet die van haar applicaties en diensten (besluit van de redacteur, 2026-12-13).
-- **O5** Een koppeling heeft geen eigenaar: het tabblad Koppelingen toont de koppelingen waarover de aanbieder Werkt nu of Onderdeel van het product geeft, met dat niveau ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Koppelingen met Niet ondersteund staan er niet; alleen de aanbod-beheerder van de aanbieder ziet ze daar, zodat hij het niveau later kan wijzigen (besluit van de redacteur, 2026-12-13).
-- **O6** De contactpersonen van een applicatie of dienst staan niet op de organisatiepagina, maar bij die applicatie of dienst ([68](#68-overzicht-van-aanbieders), [70](#70-contactpersonen-per-applicatie); besluit van de redacteur, 2026-12-13).
-- **O7** De organisatiepagina toont de samenwerkingen en communities waarvan de organisatie deelnemer is.
-- **O8** Een aanbod-beheerder kan links naar ondersteunende pagina's van de aanbieder delen, zoals het support-portaal en handleidingen ([PvE 71](../../bronduidingen/documenten/pve-bijlage-1-2.md)), als een lijst van links met elk een naam en een URL, getoond op de organisatiepagina.
-- **O9** De aanvullende informatie en de organisatiepagina gelden voor elke aanbieder, van elke soort organisatie.
-- **O10** Geen KvK-nummer: zie [63](#63-zelf-een-organisatie-aanmelden), criteria *Organisatiegegevens en identiteit*.
+- [C21 Contactgegevens bekijken](#c21-contactgegevens-bekijken)
+- [C25 Organisatie beschrijven](#c25-organisatie-beschrijven)
+- [C26 Organisatiepagina bekijken](#c26-organisatiepagina-bekijken)
 
 **Conflicten**
 
@@ -424,11 +322,760 @@ Geen.
 
 Geen.
 
+## Acceptatiecriteria
+
+De eisen hierboven noemen elk hun criteria. Een criterium is de eis, voor bouwer en product owner; *(automatisch)* is niet op een scherm te zien en toont de bouwer aan met een testrapport, *(wens: …)* vervalt als die wens niet wordt gebouwd. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+### 1. Een organisatie aanmelden (aanmelder; PvE 63, 80)
+
+Dekt: [Zelf een organisatie aanmelden (63)](#63-zelf-een-organisatie-aanmelden), [Het eerste beheeraccount (80)](toegangsbeveiliging.md#80-het-eerste-beheeraccount).
+
+Bronnen: [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §2, §4, §5, §6, §9; [#139](../../bronduidingen/issues/139.md) r11; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md); [Testbevindingen Organisatie, testronde 1](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B008, ORG-B018.
+
+#### C1 Aanmeldformulier openen
+
+Een bezoeker opent het publieke aanmeldformulier:
+
+- boven het formulier staan vier stappen; de beginstand is *Vul in en verstuur*, *Bevestig het e-mailadres*, *We beoordelen de aanvraag* en *Krijg toegang na goedkeuring*;
+- de intro zegt in één zin dat VNG gemeenten en samenwerkingen opvoert, met het contactadres van VNG.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open het aanmeldformulier → Boven het formulier de vier stappen, in de intro de zin over gemeenten en samenwerkingen met een contactadres.
+
+</small>
+</dd></dl>
+
+#### C2 Organisatie zoeken
+
+De aanmelder typt de naam van de organisatie in het veld voor de organisatienaam:
+
+- tijdens het typen toont het veld de organisaties met een gelijkende naam of website die een bezoeker mag zien;
+- er is geen apart zoekveld;
+- is de naam die van een organisatie die Actief is en haar gegevens zelf bijhoudt, dan kan hij niet insturen en verwijst de catalogus hem naar de contactpersoon van die organisatie of naar de functioneel beheerder;
+- bij elke andere naam kan hij verder, ook als een derde of VNG de gegevens van die organisatie bijhoudt.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: typ Noor → Leverancier Noord verschijnt onder het veld.
+- Bezoeker: vul Leverancier Noord in en verstuur → Je kunt niet insturen; je ziet Sanne Berg en VNG als contact.
+- Bezoeker: typ Ver → Leverancier Ver verschijnt niet.
+- Bezoeker: vul Leverancier Ver in → Je kunt verder.
+
+</small>
+</dd></dl>
+
+#### C3 Soort organisatie kiezen
+
+De aanmelder kiest één soort organisatie:
+
+- te kiezen zijn alleen Leverancier en Community, elk met een korte aanvullende uitleg;
+- de aanvullende uitleg bij het veld zegt dat vereniging, stichting en gemeenschappelijke regeling rechtsvormen zijn en geen soort organisatie; de rechtsvorm wordt niet vastgelegd;
+- het formulier vraagt de deelname niet: wie zich aanmeldt, is aanbieder;
+- een gemeente of samenwerking weigert de catalogus, ook als zij buiten het formulier om binnenkomt *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open *Soort organisatie* → Alleen Leverancier en Community, elk met uitleg.
+- Bezoeker: open de aanvullende uitleg bij het veld → De uitleg over rechtsvormen.
+- Bezoeker: bekijk het formulier → Er is geen veld *Wat doet je organisatie in de catalogus?*.
+- Testrapport: een aanmelding van een gemeente of samenwerking die buiten het formulier om binnenkomt, wordt geweigerd.
+
+</small>
+</dd></dl>
+
+#### C4 Organisatiegegevens invullen
+
+Wie een organisatie registreert, met het aanmeldformulier of als functioneel beheerder, vult in:
+
+- de organisatienaam, de website en het algemene e-mailadres, en als hij wil een telefoonnummer;
+- bij een gemeente het CBS-nummer;
+- bij een samenwerking de soort samenwerking, en als hij wil de deelnemende gemeenten;
+- bij een community, als hij wil, de leden: gemeenten, leveranciers en samenwerkingen, ook alleen gemeenten;
+- bij een aanmelding de aanmelder zelf als contactpersoon, met voornaam, achternaam en e-mailadres, en als hij wil zijn functie;
+- bij een aanmelding, als hij wil, een toelichting voor VNG.
+
+Verder:
+
+- deelnemers en leden kiest hij in een zoekbare keuzelijst van organisaties in de catalogus, met de soort bij elke optie;
+- er is geen veld voor een KvK-nummer of een ander extern nummer;
+- de organisatie krijgt een uniek organisatie-ID *(automatisch)*;
+- haar gegevens staan los van die van personen *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: kies Community → Het veld *Leden* verschijnt.
+- Bezoeker: typ Oost bij *Leden* → Gemeente Oost, met de soort Gemeente.
+- Bezoeker: kies Gemeente Oost en Gemeente West als leden → Beide staan bij *Leden*.
+- Bezoeker: bekijk de velden voor de contactpersoon → Voornaam, achternaam, e-mailadres en *Functie* (niet verplicht); nergens een KvK-nummer.
+- Bezoeker: vul in: Community Bron, `www.bron.example`, `info@bron.example`, Bram Kok, `bram@test.example` en een toelichting → Alles is ingevuld.
+- Testrapport: het organisatie-ID, en organisatiegegevens apart van persoonsgegevens.
+
+</small>
+</dd></dl>
+
+#### C5 Aanmelding insturen
+
+De aanmelder stuurt de aanmelding in:
+
+- pas dan bewaart de catalogus haar;
+- hij ziet dat zij is ontvangen, dat VNG haar beoordeelt na de bevestiging van zijn e-mailadres, en dat na goedkeuring een e-mail met inloggegevens volgt;
+- hij krijgt een bevestigingsmail;
+- bevestigt hij, dan krijgt de aanmelding de registratiestatus Ter beoordeling en gaat zij naar de functioneel beheerder;
+- bevestigt hij niet binnen 7 dagen, dan verwijdert de catalogus haar *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: vul een aanmelding in en sluit het venster zonder insturen → Fatima vindt haar nergens.
+- Bezoeker: stuur de aanmelding van Community Bron in → Je ziet dat zij is ontvangen en wat er nu gebeurt.
+- Bezoeker: bevestig het e-mailadres met de mail in de mailbox van Bram → Je ziet dat VNG de aanmelding beoordeelt.
+- Bezoeker: stuur nog een aanmelding in en bevestig niet → Bij de volgende testronde vindt Fatima haar nergens.
+
+</small>
+</dd></dl>
+
+#### C6 Aanmelding bekijken
+
+De aanmelder krijgt per e-mail een link naar zijn aanmelding:
+
+- de link toont een beknopt overzicht per onderdeel (organisatie, contactpersoon, toelichting), met de registratiestatus en zonder uitlegteksten;
+- wijzigen kan hij de aanmelding niet;
+- iedereen die de link heeft, ziet de aanmelding;
+- de link vervalt zodra VNG beslist.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open de link uit de e-mail → Een beknopt overzicht met *Registratiestatus* Ter beoordeling, zonder knop om te wijzigen.
+- Bezoeker: open dezelfde link in een ander venster → Hetzelfde overzicht.
+
+</small>
+</dd></dl>
+
+### 2. Aanmeldingen beoordelen (functioneel beheerder; PvE 63, 64, 67, 80)
+
+Dekt: [Aanmeldingen beoordelen en activeren (64)](#64-aanmeldingen-beoordelen-en-activeren), [Zelf een organisatie aanmelden (63)](#63-zelf-een-organisatie-aanmelden), [Een ontbrekende aanbieder registreren (67)](#67-een-ontbrekende-aanbieder-registreren), [Het eerste beheeraccount (80)](toegangsbeveiliging.md#80-het-eerste-beheeraccount).
+
+Bronnen: [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §6, §8, §9; [#139](../../bronduidingen/issues/139.md) r5, r11; [#447](../../bronduidingen/issues/447.md).
+
+#### C7 Organisaties overzien
+
+De functioneel beheerder heeft één overzicht van alle organisaties:
+
+- het opent met de organisaties die Ter beoordeling zijn;
+- hij kan filteren op registratiestatus, sorteren en zoeken;
+- hij kan een aanmelding er meteen activeren.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open het overzicht van organisaties → Bovenaan Leverancier Nieuw en Community Bron, met *Registratiestatus* Ter beoordeling.
+- Fatima: filter op Inactief → Alleen Leverancier Oud.
+- Fatima: zoek op Zuid → Leverancier Zuid.
+
+</small>
+</dd></dl>
+
+#### C8 Werkvoorraad met aanmeldingen bekijken
+
+De functioneel beheerder volgt de nieuwe aanmeldingen:
+
+- een nieuwe aanmelding staat uiterlijk dezelfde dag in zijn werkvoorraad, met een link ernaar;
+- zolang er aanmeldingen wachten, toont de catalogus hem een markering;
+- eens per week krijgt hij een e-mail met de aanmeldingen die wachten *(automatisch)*;
+- per aanmelding krijgt hij geen e-mail.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open de werkvoorraad → Community Bron, met een link naar de aanmelding.
+- Fatima: bekijk de navigatie → Een markering voor de wachtende aanmeldingen.
+- Fatima: open de voorbeeldmail die de bouwer klaarzette → Leverancier Nieuw en Community Bron.
+- Testrapport: elke week één e-mail, en geen e-mail per aanmelding.
+
+</small>
+</dd></dl>
+
+#### C9 Verstuurde uitnodigingen bekijken
+
+De functioneel beheerder ziet in één overzicht de verstuurde uitnodigingen, met de datum van versturen en of er is gereageerd:
+
+- van aanmelders die hun e-mailadres nog niet bevestigden; zo'n aanmelding ziet hij alleen hier;
+- van nieuwe gebruikers ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven));
+- van ontbrekende aanbieders ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)).
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open de verstuurde uitnodigingen nadat Community Bron is ingestuurd, vóór de bevestiging → Community Bron, met de datum van vandaag, zonder reactie.
+- Fatima: open op dat moment het overzicht van organisaties → Community Bron staat er niet in.
+
+</small>
+</dd></dl>
+
+#### C10 Aanmelding beoordelen
+
+De functioneel beheerder beoordeelt een aanmelding:
+
+- de catalogus toont hem de mogelijke dubbele registraties: organisaties met dezelfde naam of website, ook als een derde of VNG hun gegevens bijhoudt;
+- hij kan de aanmelding wijzigen.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open de aanmelding van Community Bron → De toelichting van Bram, en geen mogelijke dubbele registraties.
+
+</small>
+</dd></dl>
+
+#### C11 Aanmelding activeren
+
+De functioneel beheerder activeert een aanmelding:
+
+- de registratiestatus wordt Actief;
+- het account van de aanmelder wordt het eerste beheeraccount en de eerste contactpersoon;
+- de aanmelder krijgt een e-mail met inloggegevens en instructies;
+- de link naar de aanmelding vervalt;
+- de organisatie is vanaf nu zichtbaar en vindbaar; tot dan zien alleen de functioneel beheerder en wie de link heeft haar, en vindt ieder ander, ook de VNG-raadpleger, haar niet in overzichten, zoekresultaten, detailpagina's, exports of de API.
+
+<dl><dd><small><em>Test</em>
+
+- Vera: zoek Community Bron → Niet gevonden.
+- Fatima: activeer Community Bron, met een reden voor het afwijkende e-maildomein → *Registratiestatus* Actief.
+- Bezoeker: open de mailbox van Bram → Een e-mail met inloggegevens en instructies.
+- Bezoeker: open de link naar de aanmelding → Zij is niet meer te openen.
+- Bezoeker: zoek Community Bron in het overzicht van aanbieders → Gevonden.
+
+</small>
+</dd></dl>
+
+#### C12 Aanmelding samenvoegen met een bestaande organisatie
+
+Is de organisatie van een aanmelding al geregistreerd, dan voegt de functioneel beheerder de aanmelding samen met die organisatie, zoals bij Organisaties kiezen ([C29](#c29-organisaties-kiezen)) tot en met Samenvoegen bevestigen ([C31](#c31-samenvoegen-bevestigen)). Registreerde een derde die organisatie, dan:
+
+- neemt zij daarmee haar registratie in beheer: de registratiebeheerder wordt Aanbieder;
+- wordt de aanmelder haar eerste beheeraccount en eerste contactpersoon.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: meld Leverancier Ver aan als Bram Kok, met `www.ver.example`, en bevestig → De aanmelding is Ter beoordeling.
+- Fatima: open de aanmelding → Mogelijke dubbele registratie: Leverancier Ver, *Gegevens bijgehouden door* Derde.
+- Fatima: voeg de aanmelding samen met Leverancier Ver, met een reden voor het afwijkende e-maildomein → Bij Ver staat *Gegevens bijgehouden door* Aanbieder, met Bram Kok bij *Contactpersonen organisatie*.
+- Bezoeker: zoek Leverancier Ver → Gevonden.
+
+</small>
+</dd></dl>
+
+#### C13 Aanmelding afwijzen
+
+De functioneel beheerder wijst een aanmelding af:
+
+- met een toelichting, die verplicht is;
+- de aanmelder krijgt de toelichting per e-mail, en kan zich opnieuw aanmelden;
+- de catalogus verwijdert de aanmelding met de persoonsgegevens; er is geen status Afgewezen en geen lijst van afgewezen aanmeldingen;
+- de audit-logging bewaart twee jaar de naam van de organisatie, de toelichting en wie wanneer afwees *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: wijs Leverancier Nieuw af met een toelichting → Nieuw staat niet meer in het overzicht van organisaties, met geen enkel filter.
+- Bezoeker: open de mailbox van Nora Post → Een e-mail met de toelichting.
+- Testrapport: de logging van de afwijzing, twee jaar bewaard.
+
+</small>
+</dd></dl>
+
+### 3. Organisaties opvoeren en bijhouden (functioneel beheerder; PvE 63, 66, 79)
+
+Dekt: [Organisaties opvoeren (66)](#66-organisaties-opvoeren), [Zelf een organisatie aanmelden (63)](#63-zelf-een-organisatie-aanmelden), [Gebruikersrollen en rechten (79)](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+
+Bronnen: [Registratie van organisaties 0.1](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4, §5, §6, §9; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md).
+
+#### C14 Organisatie opvoeren
+
+De functioneel beheerder registreert een organisatie met het formulier van Organisatiegegevens invullen ([C4](#c4-organisatiegegevens-invullen)):
+
+- hij kiest uit alle vijf soorten organisatie: Gemeente, Leverancier, Samenwerking, Community en Koepelorganisatie;
+- hij kiest de deelname: aanbieder, afnemer of beide; afnemer kan alleen een gemeente of samenwerking zijn, en bij een koepelorganisatie mag de deelname leeg blijven;
+- als contactpersoon kiest hij een bestaand account, of maakt hij er een aan met voornaam, achternaam en e-mailadres; dat account wordt het eerste beheeraccount;
+- een sector kiest hij niet: een afnemer behoort tot de sector Gemeenten;
+- na het opslaan is de organisatie Actief;
+- daarna kan hij er meer accounts bij aanmaken.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: kies bij *Soort organisatie* Gemeente → Het veld *Gemeentecode (CBS)* verschijnt.
+- Fatima: kies Samenwerking → De velden *Soort samenwerking* en *Deelnemende gemeenten*, met alleen gemeenten in de keuzelijst.
+- Fatima: kies Leverancier → Afnemer is niet te kiezen.
+- Fatima: voer Gemeente Meer op, met CBS-nummer 1999, deelname Afnemer en een nieuw account Mila Groen (`mila@test.example`) als contactpersoon, met een reden voor het afwijkende e-maildomein → Gemeente Meer is Actief; er was geen veld voor de sector.
+- Bezoeker: open de mailbox van Mila → Een uitnodiging.
+
+</small>
+</dd></dl>
+
+#### C15 Deelname wijzigen
+
+De functioneel beheerder wijzigt de deelname van een organisatie, zoals een gemeente of samenwerking die ook aanbieder wordt:
+
+- de soort organisatie en het organisatie-ID blijven *(ID: automatisch)*; er komt geen nieuwe registratie;
+- de deelname Afnemer haalt hij alleen weg als de organisatie geen gebruik meer heeft;
+- de deelname Aanbieder haalt hij alleen weg als zij geen aanbod meer heeft.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: geef Samenwerking Ring ook de deelname Aanbieder → Ring staat in het overzicht van aanbieders, met de soort Samenwerking.
+- Testrapport: het organisatie-ID van Ring is niet veranderd.
+- Fatima: haal bij Samenwerking Ring de deelname Afnemer weg → Dat kan niet: Ring heeft gebruik.
+
+</small>
+</dd></dl>
+
+#### C16 Organisatiegegevens wijzigen
+
+Wie de organisatiegegevens wijzigt:
+
+- de beheerder van een organisatie die van de eigen organisatie;
+- de functioneel beheerder die van elke organisatie;
+- de soort organisatie, de deelname en de registratiestatus alleen de functioneel beheerder.
+
+Een gemigreerde organisatie die onvolledig is, wordt pas opgeslagen als het ontbrekende gegeven is ingevuld.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: wijzig het *Algemeen telefoonnummer* van Leverancier Noord → Het nieuwe nummer staat bij Noord.
+- Sanne: open *Soort organisatie* van Leverancier Noord → Je kunt het niet wijzigen.
+- Testrapport: een onvolledige gemigreerde organisatie wordt pas opgeslagen als het ontbrekende gegeven is ingevuld.
+
+</small>
+</dd></dl>
+
+#### C17 Signaal uit het register bekijken
+
+De catalogus vergelijkt de gemeenten met een openbaar overheidsregister, zoals CBS, organisaties.overheid.nl of TOOI *(automatisch)*:
+
+- een verschil, ook een aangekondigde herindeling, geeft de functioneel beheerder een signaal in zijn werkvoorraad;
+- een samenwerking geeft alleen een signaal als zij in de catalogus staat en in het register wijzigt;
+- de catalogus neemt niets over: de functioneel beheerder wijzigt de organisatie met de hand.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open de werkvoorraad nadat de bouwer voor Gemeente West een verschil met het register klaarzette → Een signaal voor West; West zelf is niet gewijzigd.
+- Testrapport: een samenwerking die in de catalogus ontbreekt, geeft geen signaal.
+
+</small>
+</dd></dl>
+
+### 4. Een ontbrekende aanbieder registreren (gebruik-beheerder; PvE 67)
+
+Dekt: [Een ontbrekende aanbieder registreren (67)](#67-een-ontbrekende-aanbieder-registreren).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C18 Ontbrekende aanbieder registreren
+
+Een gebruik-beheerder registreert een aanbieder die niet in de catalogus staat:
+
+- hij kan ook een open source community registreren;
+- hij kiest Leverancier of Community, en vult de organisatiegegevens in; het formulier vraagt geen contactpersoon;
+- de aanbieder krijgt *Gegevens bijgehouden door derde*;
+- de catalogus legt vast welke organisatie haar registreerde *(automatisch)*;
+- een aanbod-beheerder kan dat ook, maar alleen voor een applicatie waarmee hij een koppeling registreert ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)), en voor een ontbrekende dienst *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: registreer de ontbrekende aanbieder Leverancier Kust en open *Soort organisatie* → Alleen Leverancier en Community; geen veld voor een contactpersoon.
+- Pieter: sla Leverancier Kust op, met `www.kust.example` en `info@kust.example` → *Gegevens bijgehouden door* Derde.
+- Bezoeker: zoek Leverancier Kust → Niet gevonden.
+
+</small>
+</dd></dl>
+
+### 5. Organisaties vinden en contact opnemen (iedereen; PvE 68, 69, 70, 71)
+
+Dekt: [Overzicht van aanbieders (68)](#68-overzicht-van-aanbieders), [Overzicht van afnemers (69)](#69-overzicht-van-afnemers), [Contactpersonen per applicatie (70)](#70-contactpersonen-per-applicatie), [Aanvullende informatie over de organisatie (71)](#71-aanvullende-informatie-over-de-organisatie).
+
+Bronnen: [#144](../../bronduidingen/issues/144.md) r4.
+
+#### C19 Aanbieders zoeken
+
+Iedereen, ook een bezoeker, heeft een overzicht van de aanbieders, van elke soort organisatie, met:
+
+- per aanbieder de naam, het logo, de soort organisatie en het aantal applicaties;
+- per aanbieder het aantal diensten *(wens: [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- zoeken;
+- een filter op soort organisatie;
+- een filter op het documenttype van een document over de aanbieder, zoals een ISO-certificering;
+- een filter op het overeenkomsttype van een gedeelde overeenkomst die de aanbieder sloot, zoals een verwerkersovereenkomst, alleen voor wie gedeelde overeenkomsten mag zien;
+- een link naar de organisatiepagina van elke aanbieder.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open het overzicht van aanbieders → Onder meer Leverancier Noord met 2 applicaties en 1 dienst, Gemeente Dal en Community Plein; Leverancier Oud niet.
+- Bezoeker: filter op de soort Gemeente → Alleen Gemeente Dal.
+- Bezoeker: zoek de aanbieders met een ISO-certificering → Leverancier Zuid.
+- Bezoeker: kies Leverancier Noord → De organisatiepagina van Noord.
+
+</small>
+</dd></dl>
+
+#### C20 Afnemers zoeken
+
+Een gebruik-raadpleger heeft een overzicht van de afnemers, met:
+
+- per afnemer de naam, de soort organisatie en het aantal applicaties in gebruik;
+- zoeken;
+- filters op soort organisatie, referentiecomponent, applicatie, aanbieder en standaard;
+- een link naar het applicatieoverzicht van elke afnemer.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: open het overzicht van afnemers → Onder meer Gemeente Oost, Gemeente West, Gemeente Dal en Samenwerking Ring; bij Gemeente West 3 applicaties.
+- Ria: filter op de applicatie Belastingsysteem → Gemeente Oost, Samenwerking Ring en Gemeente West, die haar via Ring gebruikt.
+- Ria: kies Gemeente West → Het applicatieoverzicht van West, met Zaaksysteem, Burgerloket en Belastingsysteem.
+- Sanne: zoek het overzicht van afnemers → Het is er niet.
+
+</small>
+</dd></dl>
+
+#### C21 Contactgegevens bekijken
+
+Bij een organisatie, applicatie of dienst toont de catalogus de contactgegevens en de contactpersonen:
+
+- de website, het algemene e-mailadres en het telefoonnummer van een aanbieder ziet iedereen, ook als zij een gemeente of samenwerking is; die van een organisatie die alleen afnemer is, alleen ingelogde gebruikers van gemeenten, samenwerkingen en VNG;
+- bij een organisatie staan alleen haar eigen contactpersonen, bij een applicatie de contactpersonen daarvan;
+- bij een dienst staan de contactpersonen van die dienst *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- ingelogde gebruikers van gemeenten, samenwerkingen en VNG zien van een contactpersoon de naam, het e-mailadres, het telefoonnummer en de functie;
+- ieder ander ziet alleen de voornaam en achternaam van de contactpersonen van een aanbieder en van haar applicaties en diensten; de contactpersonen van een organisatie die alleen afnemer is, en van een gebruik, ziet hij niet.
+
+Dat geldt ook voor exports en de API.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Leverancier Noord → *Website*, *Algemeen e-mailadres* en Sanne Berg, zonder haar e-mailadres.
+- Pieter: open Leverancier Zuid → Joost Dijk, met `joost@test.example` en Productmanager.
+- Joost: open Gemeente Oost → Geen website, e-mailadres of contactpersoon.
+- Bezoeker: open Gemeente Dal → *Website*, *Algemeen e-mailadres* en Daan Visser, zonder zijn e-mailadres.
+- Vera: open Gemeente West → *Website*, *Algemeen e-mailadres* en Wim Maas met zijn e-mailadres.
+
+</small>
+</dd></dl>
+
+#### C22 Contactformulier versturen
+
+Wie van een contactpersoon alleen de naam ziet, stuurt hem een bericht met het contactformulier bij die contactpersoon:
+
+- de catalogus stuurt het bericht naar het e-mailadres van de contactpersoon;
+- de afzender ziet dat e-mailadres niet.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: stuur Sanne Berg een bericht met het contactformulier bij Zaaksysteem → Haar e-mailadres is nergens te zien; het bericht staat in haar mailbox.
+
+</small>
+</dd></dl>
+
+#### C23 Contactverzoeken volgen
+
+De functioneel beheerder volgt de contactverzoeken:
+
+- hij ziet het aantal contactverzoeken;
+- kan een bericht niet worden bezorgd omdat het e-mailadres van de contactpersoon niet meer geldig is, dan krijgt hij een melding.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: bekijk het aantal contactverzoeken → Eén meer dan vóór Contactformulier versturen (C22).
+- Testrapport: een bericht dat niet kan worden bezorgd, geeft de functioneel beheerder een melding.
+
+</small>
+</dd></dl>
+
+### 6. De eigen organisatie presenteren (aanbod-beheerder; PvE 68, 70, 71)
+
+Dekt: [Contactpersonen per applicatie (70)](#70-contactpersonen-per-applicatie), [Aanvullende informatie over de organisatie (71)](#71-aanvullende-informatie-over-de-organisatie), [Overzicht van aanbieders (68)](#68-overzicht-van-aanbieders).
+
+Bronnen: [#144](../../bronduidingen/issues/144.md) r4; [#66](../../bronduidingen/issues/66.md) r8, r18.
+
+#### C24 Contactpersonen aanwijzen
+
+De aanbod-beheerder wijst accounts van de eigen organisatie aan als contactpersoon; wie te kiezen is, staat bij [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven):
+
+- van de organisatie;
+- van een of meer van haar applicaties;
+- van een of meer van haar diensten *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*.
+
+Een organisatie, applicatie of dienst kan meer contactpersonen hebben.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: wijs Bas Kramer aan als contactpersoon van Leverancier Noord, Archiefpakket en Hosting Noord → Bas staat bij *Contactpersonen organisatie* van Noord, en bij Archiefpakket en Hosting Noord, naast Sanne.
+- Sanne: zoek Pieter Bakker als contactpersoon → Hij is niet te kiezen.
+
+</small>
+</dd></dl>
+
+#### C25 Organisatie beschrijven
+
+De aanbod-beheerder legt bij de eigen organisatie vast, van elke soort organisatie:
+
+- een korte beschrijving, platte tekst van ten hoogste 300 tekens, die in overzichten en zoekresultaten staat;
+- een lange beschrijving met opmaak in Markdown: koppen, vet, cursief, lijsten en links;
+- ondersteunende pagina's, zoals een support-portaal of handleiding, elk met een naam en een adres.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: vul bij Leverancier Noord een *Korte beschrijving* van 301 tekens in → Een foutmelding met het maximum.
+- Sanne: vul een *Lange beschrijving* met een kop, een lijst en een link in → De organisatiepagina toont ze opgemaakt.
+- Sanne: voeg de pagina Supportportaal toe met het adres `www.noord.example/support` → De link staat op de organisatiepagina.
+- Bezoeker: zoek Noord → Het zoekresultaat toont de korte beschrijving.
+- Daan: vul een *Korte beschrijving* in bij Gemeente Dal → Zij wordt opgeslagen.
+
+</small>
+</dd></dl>
+
+#### C26 Organisatiepagina bekijken
+
+De organisatiepagina van een aanbieder toont:
+
+- in tabbladen haar applicaties, contactpersonen en koppelingen;
+- een tabblad met haar diensten *(wens: [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- in het tabblad met koppelingen alleen de koppelingen waarvoor zij Werkt nu of Onderdeel van het product geeft, met dat ondersteuningsniveau; een koppeling met Niet ondersteund ziet daar alleen haar eigen aanbod-beheerder;
+- de samenwerkingen en communities waarvan zij deelnemer of lid is;
+- haar ondersteunende pagina's, als links.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Leverancier Zuid → *Applicaties en systeemsoftware*: Belastingsysteem; *Diensten*: Implementatie Zuid; *Contactpersonen organisatie*: Joost Dijk; *Communities*: Community Plein.
+- Bezoeker: open het tabblad *Ondersteunde koppelingen* van Zuid → Koppeling 1 met Onderdeel van het product, koppeling 2 met Werkt nu.
+- Daan: geef koppeling 2 het *Ondersteuningsniveau* Niet ondersteund en open Gemeente Dal → Koppeling 2 staat er, met Niet ondersteund.
+- Bezoeker: open Gemeente Dal → Koppeling 2 staat er niet.
+
+</small>
+</dd></dl>
+
+### 7. Deelname beëindigen (functioneel beheerder; PvE 64)
+
+Dekt: [Aanmeldingen beoordelen en activeren (64)](#64-aanmeldingen-beoordelen-en-activeren).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C27 Organisatie Inactief zetten
+
+De functioneel beheerder zet een organisatie die Actief is op Inactief, en terug:
+
+- bij Inactief zetten bevestigt hij, en geeft hij een reden, die verplicht is;
+- zolang zij Inactief is, staat de reden bij haar, en alleen VNG ziet die;
+- zolang zij Inactief is, zien alleen VNG en de gemeenten en samenwerkingen die haar aanbod gebruiken, haar; voor ieder ander staat zij niet in overzichten en zoekresultaten;
+- haar aanbod en gebruik blijven bewaard;
+- een gemeente of samenwerking die haar aanbod gebruikt, ziet in haar applicatieoverzicht dat de aanbieder inactief is.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: zet Leverancier Zuid op Inactief → Een waarschuwing, met een verplicht veld *Reden van Inactief*.
+- Fatima: vul als reden Overgenomen in en bevestig → Zuid is Inactief, met de reden.
+- Bezoeker: zoek Leverancier Zuid → Niet gevonden.
+- Pieter: open het applicatieoverzicht van Gemeente Oost → Belastingsysteem, met de vermelding dat de aanbieder inactief is.
+- Pieter: open Leverancier Zuid → Geen *Reden van Inactief*.
+- Vera: open Leverancier Zuid → *Reden van Inactief*: Overgenomen.
+- Fatima: zet Leverancier Zuid weer op Actief → De reden is weg.
+- Bezoeker: zoek Leverancier Zuid → Gevonden.
+
+</small>
+</dd></dl>
+
+#### C28 Organisatie verwijderen
+
+De functioneel beheerder verwijdert een organisatie:
+
+- vooraf ziet hij welke accounts worden verwijderd, omdat zij daarna geen organisatie meer hebben ([Toegangsbeveiliging 81](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie));
+- wordt aanbod van haar nog gebruikt, doordat een gebruik of koppeling van een andere organisatie ernaar verwijst, dan blijft zij bestaan: VNG wordt registratiebeheerder van haar en van haar aanbod, met de vermelding *Gegevens bijgehouden door VNG*, zij zijn niet meer publiek, en haar accountkoppelingen vervallen;
+- ook een dienst van een andere organisatie die naar haar aanbod verwijst, telt als gebruik *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- aanbod van haar dat niet wordt gebruikt, kan hij dan verwijderen.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: verwijder Leverancier Oud → Een waarschuwing dat het account van Otto Blom wordt verwijderd.
+- Fatima: bevestig → Leverancier Oud is weg, ook met het filter Inactief.
+- Fatima: verwijder Leverancier Ver → Ver blijft, met *Gegevens bijgehouden door* VNG, net als Burgerloket.
+- Fatima: bekijk *Gebruikers* van Leverancier Ver → Bram Kok staat er niet meer.
+- Bezoeker: zoek Leverancier Ver → Niet gevonden.
+- Fatima: verwijder Afsprakenmodule → Zij is weg.
+
+</small>
+</dd></dl>
+
+### 8. Organisaties samenvoegen (functioneel beheerder; PvE 65)
+
+Dekt: [Organisaties samenvoegen (65)](#65-organisaties-samenvoegen).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+Na een overname van een leverancier of een gemeentelijke herindeling voegt de functioneel beheerder organisaties samen, zodat niemand aanbod en gebruik opnieuw hoeft in te voeren. De *oude organisatie* gaat op in de *resulterende organisatie*. Het geval Herindeling, met de ingangsdatum, wacht op de product owner (zie de open vragen bij [65](#65-organisaties-samenvoegen)).
+
+#### C29 Organisaties kiezen
+
+De functioneel beheerder kiest:
+
+- een of meer oude organisaties;
+- de resulterende organisatie: een bestaande organisatie van dezelfde soort, die Actief is.
+
+Een nieuwe resulterende organisatie voert hij eerst op met Organisatie opvoeren ([C14](#c14-organisatie-opvoeren)).
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: open Leverancier Noord → Je kunt niet samenvoegen.
+- Fatima: start een samenvoeging en kies Leverancier Zuid als oude organisatie → Zuid is gekozen.
+- Fatima: bekijk waarin Zuid kan opgaan → Alleen leveranciers die Actief zijn; Gemeente Oost staat er niet bij.
+- Fatima: kies Leverancier Noord → Noord is gekozen.
+
+</small>
+</dd></dl>
+
+#### C30 Gegevens kiezen
+
+De functioneel beheerder kiest welke gegevens blijven:
+
+- per organisatiegegeven;
+- per applicatie of koppeling die meer dan een van de organisaties gebruikt: de gegevens van het gebruik;
+- per dienst die meer dan een van de organisaties afneemt: de gegevens van het gebruik *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: bekijk de gegevens waaruit je kiest → *Website* en *Algemeen e-mailadres* staan er van Noord en van Zuid.
+- Fatima: kies de *Website* van Zuid → `www.zuid.example` is gekozen.
+- Fatima: kies het *Algemeen e-mailadres* van Noord → `info@noord.example` is gekozen.
+- Dubbel gebruik volgt met het geval Herindeling (wacht op de product owner).
+
+</small>
+</dd></dl>
+
+#### C31 Samenvoegen bevestigen
+
+De functioneel beheerder bevestigt het samenvoegen:
+
+- eerst ziet hij een waarschuwing met het aantal applicaties, accounts en koppelingen dat meegaat;
+- de waarschuwing noemt apart het eigen gebruik en het gebruik van het aanbod door afnemers;
+- pas als hij bevestigt, voegt de catalogus samen.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: ga naar de waarschuwing → Er gaan 1 applicatie, 1 gebruiker en 2 koppelingen mee; geen eigen gebruik, en 2 gebruiken van Belastingsysteem door afnemers.
+- Fatima: annuleer en zoek Leverancier Zuid → Zuid bestaat nog.
+- Fatima: doorloop Organisaties kiezen (C29) en Gegevens kiezen (C30) opnieuw en bevestig → Je ziet dat Zuid is samengevoegd met Noord.
+
+</small>
+</dd></dl>
+
+#### C32 Resulterende organisatie bekijken
+
+Na het samenvoegen heeft de resulterende organisatie:
+
+- de gekozen gegevens, en de deelname als aanbieder en afnemer van alle samengevoegde organisaties;
+- het aanbod: software en de ondersteuning van koppelingen;
+- de diensten die zij aanboden *(wens: [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie), [16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- het gebruik, met elke applicatie en koppeling één keer;
+- het gebruik van diensten, met elke dienst één keer *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*;
+- de samenwerkingen, communities, documenten en overeenkomsten, ook de documenten en overeenkomsten van elk gebruik dat dubbel was;
+- de registraties van de oude organisatie: zij is de organisatie die ze registreerde *(automatisch)*;
+- alle andere relaties: geen enkele verwijst nog naar de oude organisatie *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open Leverancier Noord → *Website* is `www.zuid.example`, *Algemeen e-mailadres* is `info@noord.example`.
+- Fatima: bekijk *Applicaties en systeemsoftware* → Zaaksysteem, Archiefpakket en Belastingsysteem.
+- Fatima: bekijk *Diensten* → Hosting Noord en Implementatie Zuid.
+- Fatima: bekijk *Ondersteunde koppelingen* → Koppelingen 1 en 2, elk één keer.
+- Fatima: bekijk *Communities* en *Documenten* → Community Plein en Certificaat Zuid.
+- Pieter: open Belastingsysteem → *Geregistreerd door* Leverancier Noord.
+
+</small>
+</dd></dl>
+
+#### C33 Oude organisatie opzoeken
+
+Na het samenvoegen:
+
+- is de oude organisatie verdwenen uit de catalogus, en is zij niet Inactief;
+- opent haar link de resulterende organisatie;
+- verwijst haar organisatie-ID naar de resulterende organisatie *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: zoek Leverancier Zuid → Zij is er niet, ook niet met *Registratiestatus* Inactief.
+- Fatima: open de link naar Leverancier Zuid die je vóór Samenvoegen bevestigen (C31) bewaarde → Leverancier Noord opent.
+
+</small>
+</dd></dl>
+
+### 9. Verder werken na het samenvoegen (gebruikers van de oude organisatie; PvE 65, 81)
+
+Dekt: [Organisaties samenvoegen (65)](#65-organisaties-samenvoegen), [Altijd gekoppeld aan een organisatie (81)](toegangsbeveiliging.md#81-altijd-gekoppeld-aan-een-organisatie).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C34 Inloggen
+
+Een gebruiker van de oude organisatie werkt verder:
+
+- hij logt in met hetzelfde e-mailadres, hetzelfde wachtwoord en dezelfde tweede factor;
+- zijn account hoort bij de resulterende organisatie, met dezelfde gebruikersrollen;
+- waarvoor hij contactpersoon was, is hij dat nog;
+- de eerste keer dat hij inlogt, ziet hij een melding dat zijn account nu bij de resulterende organisatie hoort; er gaat geen e-mail uit;
+- had hij bij de samengevoegde organisaties een andere functie, dan blijft die bij de resulterende organisatie;
+- hoorde zijn account al bij meer van de samengevoegde organisaties, dan ziet hij de resulterende organisatie één keer, met al zijn gebruikersrollen.
+
+<dl><dd><small><em>Test</em>
+
+- Joost: log in zoals vóór het samenvoegen → Een melding dat je account nu bij Leverancier Noord hoort.
+- Joost: log daarna opnieuw in → Geen melding meer.
+- Joost: bekijk *Organisaties* en *Rollen* → Alleen Leverancier Noord, met de rol Aanbod-beheerder.
+- Joost: bekijk *Contactpersoon voor* → Leverancier Noord en Belastingsysteem.
+- Testrapport: een gebruiker die bij beide organisaties hoorde, ziet Noord één keer, met al zijn rollen en de functie die hij bij Noord had.
+
+</small>
+</dd></dl>
+
+#### C35 Ondersteuning van een koppeling bekijken
+
+Gaven de samengevoegde aanbieders elk een ondersteuningsniveau voor dezelfde koppeling, dan toont de koppeling er één:
+
+- waren de niveaus gelijk, dan blijft dat niveau, zonder keuze, met de meest recente datum van bevestiging en de toelichting die daarbij hoort;
+- waren zij verschillend, dan geldt voorlopig het laagste en krijgt de aanbod-beheerder een signaal in zijn werkvoorraad.
+
+<dl><dd><small><em>Test</em>
+
+- Joost: open koppeling 1 → Onder *Ondersteuning door aanbieders* heeft Leverancier Noord het *Ondersteuningsniveau* Onderdeel van het product.
+- Joost: open koppeling 2 → Daar heeft Leverancier Noord het *Ondersteuningsniveau* Werkt nu.
+- Joost: open je werkvoorraad → Er is een signaal voor koppeling 2, niet voor koppeling 1.
+- Testrapport: bij een gelijk niveau met verschillende datums van bevestiging blijft de meest recente datum, met haar toelichting.
+
+</small>
+</dd></dl>
+
+#### C36 Ondersteuningsniveau van een koppeling kiezen
+
+Waren de ondersteuningsniveaus van de samengevoegde aanbieders verschillend:
+
+- de aanbod-beheerder van de resulterende organisatie kiest welk niveau blijft;
+- de functioneel beheerder kan dat niet.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open koppeling 2 → Je kunt het *Ondersteuningsniveau* van Leverancier Noord niet kiezen.
+- Joost: kies bij koppeling 2 het *Ondersteuningsniveau* Onderdeel van het product → De koppeling toont dat ondersteuningsniveau.
+- Joost: open je werkvoorraad → Het signaal is weg.
+
+</small>
+</dd></dl>
+
+#### C37 Interne gegevens van een gebruik bekijken
+
+De gebruik-beheerder van de resulterende organisatie ziet bij een gebruik de interne gegevens van de oude organisaties:
+
+- de interne documenten, de risico's en de maatregelen van alle samengevoegde gebruiken;
+- was het gebruik dubbel, dan staan de interne notities onder elkaar, met tussen twee notities een regel die zegt van welke oude organisatie de volgende komt.
+
+<dl><dd><small><em>Test:</em> volgt met het geval Herindeling (wacht op de product owner).</small></dd></dl>
+
 ## Wijzigingen
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
-| 2026-12-16 | [63](#63-zelf-een-organisatie-aanmelden) | Het publieke formulier laat alleen Leverancier en Community kiezen en vraagt de deelname niet. Kortere teksten, nieuwe teksten voor de stappen, en de uitleg over rechtsvormen achter een knop. Een aanmelding wordt alleen geweigerd bij de naam van een actieve organisatie die haar gegevens zelf bijhoudt. Wie de link heeft, ziet de aanmelding, tot VNG beslist; zonder bevestiging vervalt zij na 7 dagen. De functie van de aanmelder is een veld dat niet verplicht is. O12, O23 en O24 zijn opgegaan in O10 en O22; O38 is vervallen. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
+| 2026-12-16 | 63–71 | De 130 acceptatiecriteria zijn ingedikt tot 37, geordend naar wat een gebruiker doet, met testregels; twee criteria over de ingangsdatum (65-O10, 66-O12) wachten op de product owner. Aangevuld: de deelname haalt de functioneel beheerder alleen weg als er geen gebruik of aanbod meer is; bij het samenvoegen gaan ook het dubbele gebruik van een dienst of koppeling, de documenten en de registraties mee; bij een dienst staan contactpersonen; de organisatiepagina toont ook de communities; en houdt VNG een verwijderde organisatie bij, dan vervallen haar accountkoppelingen. | Korter, zonder dubbelingen en te testen. Waar elk oud criterium bleef: [verantwoording](../../werkwijze/indikken/organisatie.md#van-oud-naar-nieuw). Besluiten van de redacteur, 2026-12-16. |
+| 2026-12-16 | [63](#63-zelf-een-organisatie-aanmelden) | Het publieke formulier laat alleen Leverancier en Community kiezen en vraagt de deelname niet. Kortere teksten, nieuwe teksten voor de stappen, en de uitleg over rechtsvormen achter een knop. Een aanmelding wordt alleen geweigerd bij de naam van een actieve organisatie die haar gegevens zelf bijhoudt. Wie de link heeft, ziet de aanmelding, tot VNG beslist; zonder bevestiging vervalt zij na 7 dagen. De functie van de aanmelder is een veld dat niet verplicht is. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [64](#64-aanmeldingen-beoordelen-en-activeren) | Eén overzicht van alle organisaties, met filter op status, sorteren en zoeken, en een overzicht van verstuurde uitnodigingen. Een reden is verplicht bij Inactief en staat bij de organisatie. De logging bewaart van een afwijzing de naam, de reden en wie wanneer afwees. Vastgelegd is wie een organisatie ziet die Ter beoordeling of Inactief is. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [65](#65-organisaties-samenvoegen), [70](#70-contactpersonen-per-applicatie) | Bij 65 noemt een waarschuwing vooraf wat meegaat, blijven gebruikers op dezelfde manier inloggen, en gaan bij een herindeling overeenkomsten, documenten en notities over. Bij 70 ziet wie het e-mailadres van een contactpersoon ziet, ook zijn functie. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [67](#67-een-ontbrekende-aanbieder-registreren) | Een aanbieder die een derde registreerde, heeft geen contactpersoon. | Zij heeft nog geen accounts. Besluit van de redacteur, 2026-12-16. |

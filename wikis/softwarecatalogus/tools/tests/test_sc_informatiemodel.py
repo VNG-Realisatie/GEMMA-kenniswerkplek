@@ -369,6 +369,16 @@ def test_ux_teksten_tonen_per_object_de_velden_met_label_toelichting_en_uitleg(t
     assert "Zoals de organisatie zich noemt." not in im.render(model)
 
 
+def test_een_verborgen_relatie_is_geen_veld(tmp_path):
+    org = {"begrippen": [dict(b, ui={"verborgen": True}) if b["id"] == "behoort" else b for b in UI_ORGANISATIE["begrippen"]]}
+    model = im.laad(wiki(tmp_path, org))
+    assert im.controleer_model(model) == []
+    uit = im.render_ux(model)
+    assert "Behoort tot" not in uit and "Omvat" not in uit
+    org["begrippen"] = [dict(b, ui={"verborgen": True, "label": "X"}) if b["id"] == "behoort" else b for b in org["begrippen"]]
+    assert "ui.verborgen is true, zonder andere teksten" in "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", org))))
+
+
 def test_ui_fouten(tmp_path):
     slecht = {"begrippen": [
         {"id": "o", "naam": "Organisatie", "soort": "entiteit", "definitie": "d", "bron": "b", "ui": {"label": "Organisatie", "kleur": "rood"}, "attributen": [
@@ -398,6 +408,9 @@ def test_een_keuze_tussen_specialisaties_is_een_veld_met_eigen_teksten(tmp_path)
     uit = im.render_ux(model)
     assert "| Wat voor organisatie is het *(model: Soort organisatie)* | keuze uit Gemeente, Leverancier | Kies er één. *Uitleg:* <br>*Leverancier:* Een bedrijf. |\n| Deelname (niet verplicht) | keuze uit Aanbieder (meer dan één) | |\n" in uit
     assert "### Leverancier\n\nEen bedrijf.\n" not in uit  # een specialisatie zonder velden krijgt geen eigen blok
+    org["begrippen"][0]["ui"] = {"keuzes": {"deelname": {"uitleg": "Mag leeg.", "verplicht": True}}}
+    model = im.laad(wiki(tmp_path / "v", org))
+    assert im.controleer_model(model) == [] and "| Deelname | keuze uit Aanbieder (meer dan één) | *Uitleg:* Mag leeg. |" in im.render_ux(model)
     org["begrippen"][0]["ui"] = {"keuzes": {"bestaat niet": {"label": "X"}, "deelname": {"terug_label": "Y"}}}
     fouten = "\n".join(im.controleer_model(im.laad(wiki(tmp_path / "x", org))))
     assert "noemt 'bestaat niet'" in fouten and "ui.keuzes.deelname is een tabel met" in fouten

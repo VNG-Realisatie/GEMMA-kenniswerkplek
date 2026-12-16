@@ -1,7 +1,7 @@
 ---
 id: leeswijzer
 type: specificaties
-bijgewerkt: 2026-12-14
+bijgewerkt: 2026-12-16
 ---
 
 # Leeswijzer
@@ -32,6 +32,7 @@ Een pagina per functiegebied heeft vaste onderdelen:
 - **Bronnen**: wat elke bron voor dit functiegebied levert.
 - **Overzicht**: alle eisen van de pagina in één tabel.
 - **De eisen**, gegroepeerd zoals het PvE.
+- **Acceptatiecriteria**, als de pagina ze in clusters heeft (nu alleen [Organisatie](eisen/organisatie.md#acceptatiecriteria)): zie *Criteria in clusters*.
 - **Wijzigingen**: wat er veranderde ten opzichte van de vrijgave van 2026-12-08 (de tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`), zonder tussenstappen. De besluiten van die vrijgave staan in de [release note](../docs/release-note.md).
 
 ## Een eis lezen
@@ -43,6 +44,14 @@ Een eis heeft een kenmerkentabel, acceptatiecriteria, conflicten en open vragen.
 - **Status** is *baseline* (alleen het PvE), *voorgesteld* (een concept-document of issue) of *vastgesteld* (een vastgesteld document).
 - **Acceptatiecriteria** zijn toetsbaar; de bouwer bouwt ernaar. **Conflicten** zijn bronnen die elkaar tegenspreken; **open vragen** zijn nog niet beslist en leveren nog geen criterium. Het nummer voor een criterium (**O1**, **O2**) telt per eis en blijft bij dat criterium horen: *63-O1* is het eerste criterium van eis 63.
 
+### Criteria in clusters
+
+Op een ingedikte pagina staan de criteria niet bij de eis, maar eronder, in de volgorde waarin een gebruiker werkt. Elke eis noemt haar criteria met een link, en een cluster noemt de eisen die het dekt en zijn bronnen.
+
+- Een criterium heeft een code binnen zijn onderwerp: *Organisatie C29* is criterium C29 van Organisatie. Een code verandert niet.
+- *(automatisch)* is niet op een scherm te zien; de bouwer toont het aan met een testrapport. *(wens: …)* vervalt als die wens niet wordt gebouwd.
+- De kleine, ingesprongen tekst is voor de tester: wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](testdatabase/testdatabase.md). Een testregel voegt geen eis toe.
+
 ## Bronnen
 
-Een criterium eindigt met een link naar de bronduiding: wat een bron betekent voor de eis, met een link naar de bron zelf. Een letterlijk citaat staat tussen aanhalingstekens, *(PvE nr)* verwijst naar het PvE, *(afgeleid: …)* geeft de redenering en zonder verwijzing is het een besluit van de redacteur. Welke bron voorgaat, staat in [Bronnen](../docs/bronnen.md).
+Een criterium eindigt met een link naar de bronduiding: wat een bron betekent voor de eis, met een link naar de bron zelf. Een letterlijk citaat staat tussen aanhalingstekens, *(PvE nr)* verwijst naar het PvE, *(afgeleid: …)* geeft de redenering en zonder verwijzing is het een besluit van de redacteur. Bij criteria in clusters staan de bronnen per cluster. Welke bron voorgaat, staat in [Bronnen](../docs/bronnen.md).

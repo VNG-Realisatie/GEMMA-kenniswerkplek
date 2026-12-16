@@ -63,11 +63,8 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan de menustructuur aanpassen, zodat hij haar kan inrichten naar de behoeften van de bezoekers van de catalogus ([PvE 22](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De autorisatiematrix geeft bij "Beheren configuratie" "Ja (alles)" aan de functioneel beheerder, en "Nee" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de VNG-raadpleger en de bezoeker ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)). Dit geldt voor 22, 23, 25, 26 en 27.
-- **O3** De functioneel beheerder voegt menu-items toe, wijzigt, verwijdert en ordent ze, ook in een tweede niveau, zonder tussenkomst van een ontwikkelaar.
-- **O4** Een menu-item verwijst naar een contentpagina ([24](#24-content-publiceren)), naar een functie van de catalogus (zoals een overzicht) of naar een externe site (zoals GEMMA Online).
-- **O5** Het menu toont alleen de items voor functies die de gebruiker met zijn rol en actieve organisatie mag gebruiken; een bezoeker zonder account ziet bijvoorbeeld geen item om gebruik te registreren. Er is geen instelling per rol.
+- [C6 Menu inrichten](#c6-menu-inrichten)
+- [C7 Menu gebruiken](#c7-menu-gebruiken)
 
 **Conflicten**
 
@@ -92,16 +89,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan toelichtende teksten en foutmeldingen maken en wijzigen, zodat formulieren en andere functies zonder tussenkomst van een ontwikkelaar verduidelijkt of verbeterd kunnen worden ([PvE 23](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- **O3** De formulieren zijn in elk geval die voor het registreren van applicaties, koppelingen en diensten, het aanmeldformulier van organisaties en het gebruikersbeheer *(afgeleid: PvE 2, 17 en 40 vragen registreren van aanbod en gebruik; [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden) en [Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven) hebben eigen formulieren)*. De toelichting per soort organisatie in het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) is zo'n tekst.
-- **O4** Een foutmelding informeert de gebruiker op een juiste manier dat er een fout optreedt en wat de oorzaak is, zodat hij de juiste actie kan inzetten ([PvE 102](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O5** Alle meldingen van de catalogus zijn in het systeem beschikbaar voor de functioneel beheerder, en hij kan elke melding wijzigen.
-- **O6** De meldingen zijn onderling consistent: dezelfde soort fout krijgt dezelfde formulering, waar die ook optreedt.
-- **O7** Welke controles er zijn (verplichtheid, formaat, waardenlijsten), volgt het informatiemodel; de functioneel beheerder bepaalt de tekst van een melding, niet de controle.
-- **O8** De functioneel beheerder beheert in de catalogus elke waardenlijst met beheer *functioneel beheerder*, zoals de diensttypen ([Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie)), uitgaande van de beginwaarden in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#waardenlijsten). Een waardenlijst met beheer *vast*, zoals de gebruiksstatus, wijzigt alleen met een nieuwe stand van het model; een waardenlijst met beheer *GEMMA*, zoals het cloud dienstverleningsmodel, volgt de GEMMA.
-- **O9** Label, toelichting en aanvullende uitleg horen bij een attribuut of relatie uit het informatiemodel en zijn op elk formulier gelijk; de beginstand staat in [UX-teksten](ux-teksten.md), en de functioneel beheerder kan elk label vervangen ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten); besluit van de redacteur, 2026-12-10).
-- **O10** De uitleg bij een referentiecomponent of standaard is geen toelichtende tekst van de catalogus: zij komt uit de GEMMA en verandert mee met een nieuwe release ([Referentiearchitectuur 75](referentiearchitectuur.md#75-uitleg-bij-gemma-concepten)).
+- [C8 Tekst wijzigen](#c8-tekst-wijzigen)
+- [C9 Foutmelding wijzigen](#c9-foutmelding-wijzigen)
+- [C10 Waardenlijst beheren](#c10-waardenlijst-beheren)
 
 **Conflicten**
 
@@ -126,13 +116,11 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan verschillende soorten content publiceren, in elk geval tekst, video, nieuwsberichten en documenten, om gebruikers te informeren over de catalogus en uit te leggen hoe zij die gebruiken ([PvE 24](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De autorisatiematrix geeft bij "Beheren content" "Ja (alles)" aan de functioneel beheerder, en "Nee" aan alle andere rollen ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O3** Gepubliceerde content voldoet aan de eisen van digitale toegankelijkheid: "De softwarecatalogus voldoet aan de eisen van digitoegankelijk" ([PvE 89](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O4** De functioneel beheerder maakt, wijzigt en verwijdert zonder ontwikkelaar pagina's met opgemaakte tekst, afbeeldingen, ingesloten video en documenten om te downloaden, en nieuwsberichten met een publicatiedatum.
-- **O5** Content is pas zichtbaar na publiceren en kan weer worden teruggetrokken.
-- **O6** Content is openbaar, tenzij de functioneel beheerder een pagina of bericht beperkt tot ingelogde gebruikers of tot bepaalde gebruikersrollen, bijvoorbeeld uitleg voor gebruik-beheerders.
-- **O7** Video wordt getoond zonder dat een bezoeker cookies van derden krijgt of wordt gevolgd voordat hij daarmee instemt; welk platform de video levert, is een keuze voor de bouw.
+- [C1 Pagina maken](#c1-pagina-maken)
+- [C2 Nieuwsbericht maken](#c2-nieuwsbericht-maken)
+- [C3 Content publiceren en intrekken](#c3-content-publiceren-en-intrekken)
+- [C4 Content beperken](#c4-content-beperken)
+- [C5 Video bekijken](#c5-video-bekijken)
 
 **Conflicten**
 
@@ -159,14 +147,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan filteropties in overzichten toevoegen, aanpassen en verwijderen, en hun volgorde bepalen ([PvE 25](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- **O3** Een filteroptie filtert op een eigenschap of relatie van een object in het informatiemodel, met de waarden uit de waardenlijst van het model; een filteroptie toevoegen is een bestaande eigenschap als filter tonen, een nieuwe eigenschap hoort bij het model *(afgeleid: de attributen en waardenlijsten staan in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md); [#27](../../bronduidingen/issues/27.md), Inzichten)*.
-- **O4** De filters die een eis voorschrijft, zijn er minstens: [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden) en [12](aanbod.md#12-zoeken-en-filteren-op-diensten), [Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren) en [32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [69](organisatie.md#69-overzicht-van-afnemers), [Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten) *(afgeleid: PvE 25 gaat over het beheer van filters, niet over welke filters er minstens zijn; [#27](../../bronduidingen/issues/27.md), Inzichten)*.
-- **O5** Een filter toont geen gegevens die de gebruiker niet mag inzien; zo is het filter *is geregistreerd door* alleen voor gebruikers van afnemers en van VNG ([Aanbod 9](aanbod.md#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)) *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
-
-- **O6** De functioneel beheerder stelt per overzicht (aanbod, applicatieoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters zichtbaar zijn, in welke volgorde, en met welk label en welke toelichting ([23](#23-toelichtende-teksten-en-foutmeldingen)).
-- **O7** Een filter dat een eis voorschrijft, kan de functioneel beheerder verplaatsen en een ander label geven, maar niet verwijderen.
+- [C11 Filters van een overzicht instellen (wens)](#c11-filters-van-een-overzicht-instellen-wens)
 
 **Conflicten**
 
@@ -191,21 +172,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-*Eén dashboard*
-
-- **O1** Voorlopig is er één dashboard voor iedereen; elke gebruiker begint daarop. Beginschermen per rol, zoals PvE 26 vraagt, zijn een vraag aan de product owner ([todo](../../todo.md)).
-- **O2** Het dashboard heeft één tekst voor iedereen, die de functioneel beheerder als content beheert ([24](#24-content-publiceren)); alleen hij wijzigt het dashboard: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- **O3** Een bezoeker zonder account ziet het dashboard zonder blokken *(afgeleid: één dashboard voor iedereen; blokken horen bij de rollen van een account)*.
-
-*Blokken*
-
-- **O4** Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie; heeft het account daar meer rollen, dan de blokken van al die rollen, zonder dubbele blokken.
-- **O5** Een blok toont alleen wat de gebruikersrol en de soort organisatie van de actieve organisatie toestaan *(afgeleid: inzage en rechten volgen de actieve organisatie, [Toegangsbeveiliging 83 en 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
-- **O6** De werkvoorraad van de gebruik-beheerder met de voorgestelde gebruiken ([Gebruik 38](gebruik.md#38-voorgestelde-gebruiken-bevestigen)) is een blok op het dashboard; bij een nieuw voorgesteld gebruik gaat er geen e-mail uit.
-- **O7** De werkvoorraad van de functioneel beheerder met de aanmeldingen die op beoordeling wachten ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) en de signalen uit het register ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is een blok op het dashboard.
-- **O8** Na de migratie toont het blok *Aan te vullen* de beheerder de gemigreerde objecten van zijn organisatie waaraan een verplicht gegeven ontbreekt: zie [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
-- **O9** De aanbod-beheerder krijgt het signaal van een applicatie die een derde onder zijn organisatie registreerde "op dashboard of iets dergelijks" ([Aanbod 6](aanbod.md#6-registraties-van-derden-in-beheer-nemen), [#8](../../bronduidingen/issues/8.md) r14).
-- **O10** De rollen zijn de vijf gebruikersrollen van [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); CISO en inkoper zijn geen rol *(afgeleid: besluit van de redacteur bij Toegangsbeveiliging 79)*.
+- [C13 Dashboard openen (wens)](#c13-dashboard-openen-wens)
+- [C24 Onvolledige gegevens aanvullen](api.md#c24-onvolledige-gegevens-aanvullen)
 
 **Conflicten**
 
@@ -230,13 +198,7 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan aangeven over welke velden de zoekmachine zoekt ([PvE 27](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De functioneel beheerder kan invloed uitoefenen op de zoekresultaten door ze te waarderen ([PvE 27](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** Alleen de functioneel beheerder doet dit: zie de autorisatiematrix bij [22](#22-de-menustructuur-aanpassen).
-- **O4** De zoekmachine vindt en toont geen gegevens die de zoekende gebruiker niet mag inzien *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders))*.
-
-- **O5** Waarderen is een gewicht per doorzocht veld, zodat bijvoorbeeld een treffer in de naam boven een treffer in de beschrijving komt; een gewijzigd gewicht verandert zonder ontwikkelaar de volgorde van de resultaten.
-- **O6** De functioneel beheerder kan geen object, zoals een applicatie of een aanbieder, bovenaan de zoekresultaten zetten; zo blijft de catalogus neutraal tegenover aanbieders.
+- [C12 Zoeken instellen (wens)](#c12-zoeken-instellen-wens)
 
 **Conflicten**
 
@@ -245,3 +207,278 @@ Geen.
 **Open vragen**
 
 Geen.
+
+## Acceptatiecriteria
+
+De eisen hierboven noemen elk hun criteria; hoe je een criterium leest, staat in de [Leeswijzer](../leeswijzer.md#criteria-in-clusters). De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+Wat in cluster 1, 2 en 3 staat, doet alleen een functioneel beheerder, zonder ontwikkelaar en zonder nieuwe oplevering. *Content* is een pagina of nieuwsbericht van VNG. Een *toepassing* is een systeem buiten de catalogus dat een API gebruikt, zoals een CMDB of de productcatalogus van een aanbieder; een *levering* is wat zij via een API registreert. Een testregel met een API voert de tester uit met een API-programma, volgens de beschrijving van de API.
+
+### 1. Content en menu (functioneel beheerder en iedereen; PvE 22, 24)
+
+Dekt: [Content publiceren (24)](#24-content-publiceren), [De menustructuur aanpassen (22)](#22-de-menustructuur-aanpassen).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C1 Pagina maken
+
+De functioneel beheerder maakt en wijzigt een pagina om gebruikers over de catalogus te informeren en uit te leggen hoe zij haar gebruiken:
+
+- met opgemaakte tekst, afbeeldingen, ingesloten video en documenten om te downloaden;
+- bij een afbeelding vult hij een tekstalternatief in, of kiest hij dat zij alleen versiering is;
+- wat de catalogus van de pagina maakt, voldoet aan de eisen van Digitoegankelijk *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: maak de pagina Uitleg voor gemeenten, met een kop, een lijst, een document om te downloaden en een afbeelding zonder tekstalternatief, en sla op → Een foutmelding bij de afbeelding.
+- Fatima: vul het tekstalternatief in en sla op → De pagina is opgeslagen, nog niet gepubliceerd.
+- Pieter: zoek een manier om een pagina te maken → Die is er niet.
+- Testrapport: een gepubliceerde pagina met elke soort content in de toegankelijkheidscheckers.
+
+</small>
+</dd></dl>
+
+#### C2 Nieuwsbericht maken
+
+De functioneel beheerder maakt een nieuwsbericht zoals een pagina, met een publicatiedatum:
+
+- ligt die datum in de toekomst, dan is het bericht vanaf die dag te zien;
+- de nieuwsberichten staan samen in één overzicht, met het nieuwste bovenaan.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: maak het nieuwsbericht Nieuwe uitleg, met morgen als publicatiedatum, en publiceer het → Je ziet dat het vanaf morgen te zien is.
+- Bezoeker: open het overzicht van nieuwsberichten → Nieuwe uitleg staat er niet.
+- Fatima: wijzig de publicatiedatum in vandaag en publiceer → Opgeslagen.
+- Bezoeker: open het overzicht opnieuw → Nieuwe uitleg staat bovenaan.
+
+</small>
+</dd></dl>
+
+#### C3 Content publiceren en intrekken
+
+De functioneel beheerder bepaalt wanneer content te zien is:
+
+- pas na het publiceren ziet een ander haar;
+- wijzigt hij gepubliceerde content, dan zien anderen de wijziging ook pas na het publiceren;
+- hij trekt haar weer in, of verwijdert haar.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open het adres van Uitleg voor gemeenten → De pagina is niet te vinden.
+- Fatima: publiceer Uitleg voor gemeenten → Gepubliceerd.
+- Bezoeker: open het adres opnieuw → De pagina, met de lijst, de afbeelding en het document.
+- Fatima: wijzig de kop en sla op zonder te publiceren → Opgeslagen.
+- Bezoeker: ververs de pagina → De oude kop.
+- Fatima: trek Nieuwe uitleg in → Ingetrokken.
+- Bezoeker: open het overzicht van nieuwsberichten → Nieuwe uitleg staat er niet meer.
+
+</small>
+</dd></dl>
+
+#### C4 Content beperken
+
+Content is openbaar, tenzij de functioneel beheerder haar beperkt tot ingelogde gebruikers of tot een of meer gebruikersrollen, bijvoorbeeld uitleg voor gebruik-beheerders. Een ander vindt haar dan nergens, en opent ook de documenten en afbeeldingen erop niet via hun adres.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: beperk Uitleg voor gemeenten tot de rol Gebruik-beheerder en publiceer → Gepubliceerd.
+- Pieter: open de pagina en kopieer het adres van het document → Je ziet de pagina met de nieuwe kop.
+- Ria: open het adres van de pagina → Zij is niet te openen.
+- Bezoeker: open het adres van het document → Het is niet te openen.
+
+</small>
+</dd></dl>
+
+#### C5 Video bekijken
+
+Een gebruiker bekijkt een video in de catalogus. Zolang hij niet instemt, plaatst geen andere partij cookies en volgt geen andere partij hem; de rest van de pagina ziet hij ook zonder in te stemmen.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: voeg aan Nieuwe uitleg een video toe en publiceer het bericht → Gepubliceerd.
+- Bezoeker: open het bericht in een nieuw venster, zonder ergens mee in te stemmen, en bekijk de cookies in je browser → Geen cookies van een andere site; de tekst is te lezen.
+- Testrapport: zonder instemming gaat er geen verzoek naar een partij die de bezoeker volgt.
+
+</small>
+</dd></dl>
+
+#### C6 Menu inrichten
+
+De functioneel beheerder richt het menu in naar de behoeften van de bezoekers:
+
+- hij voegt menu-items toe, wijzigt, verwijdert en ordent ze, in hoogstens twee niveaus;
+- een menu-item verwijst naar een pagina, een functie van de catalogus, zoals een overzicht, of een externe site;
+- verwijdert hij een menu-item met items eronder, dan zegt een waarschuwing dat die mee verdwijnen; waar een item naar verwijst, blijft bestaan.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: voeg het menu-item GEMMA Online toe, met `https://www.gemmaonline.nl`, en daaronder Uitleg, met de pagina Uitleg voor gemeenten → Beide staan in het menu, Uitleg op het tweede niveau.
+- Fatima: voeg onder Uitleg nog een item toe → Dat kan niet.
+- Fatima: voeg het menu-item Applicatie toevoegen toe, met de functie om een applicatie aan het applicatieoverzicht toe te voegen, en zet het vooraan → Het staat vooraan.
+- Fatima: verwijder GEMMA Online → Een waarschuwing dat Uitleg ook verdwijnt; annuleer.
+- Vera: zoek een manier om het menu te wijzigen → Die is er niet.
+
+</small>
+</dd></dl>
+
+#### C7 Menu gebruiken
+
+Een gebruiker ziet in het menu alleen wat hij met zijn rollen bij de actieve organisatie mag gebruiken, en een bezoeker alleen wat openbaar is:
+
+- dat volgt vanzelf uit de rechten; de functioneel beheerder stelt het niet per rol in;
+- een menu-item naar een pagina die niet gepubliceerd is of die hij niet mag zien, staat er ook niet.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het menu → Applicatie toevoegen, en onder GEMMA Online Uitleg.
+- Ria: open het menu → GEMMA Online, zonder Uitleg; geen Applicatie toevoegen.
+- Bezoeker: open het menu → Hetzelfde als Ria.
+- Fatima: trek Uitleg voor gemeenten in → Ingetrokken.
+- Pieter: open het menu → Uitleg staat er niet meer.
+
+</small>
+</dd></dl>
+
+### 2. Teksten en waardenlijsten (functioneel beheerder; PvE 23)
+
+Dekt: [Toelichtende teksten en foutmeldingen (23)](#23-toelichtende-teksten-en-foutmeldingen).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C8 Tekst wijzigen
+
+De functioneel beheerder maakt en wijzigt de teksten die formulieren en andere functies verduidelijken:
+
+- bij elk gegeven het label, de toelichting en de aanvullende uitleg; die gelden overal waar het gegeven staat, op elk formulier en elke pagina;
+- de tekst boven een formulier, zoals de stappen bij het aanmelden van een organisatie, en de toelichting per soort organisatie daar;
+- de tekst van een filter en van een knop;
+- waar nog geen toelichting staat, voegt hij er een toe.
+
+De catalogus begint met de teksten uit [UX-teksten](ux-teksten.md).
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: wijzig het label *Productnaam* in Naam van de software, en vul er een andere toelichting bij in → Opgeslagen.
+- Sanne: open Zaaksysteem om te wijzigen → Naam van de software, met de nieuwe toelichting.
+- Pieter: open het formulier om een ontbrekende applicatie te registreren → Hetzelfde label en dezelfde toelichting.
+- Fatima: zet de oude teksten terug, en wijzig de stappen boven het aanmeldformulier → Opgeslagen.
+- Bezoeker: open het aanmeldformulier → De nieuwe stappen.
+
+</small>
+</dd></dl>
+
+#### C9 Foutmelding wijzigen
+
+De functioneel beheerder vindt alle meldingen van de catalogus bij elkaar, en wijzigt elke tekst:
+
+- dezelfde soort fout heeft één tekst, waarin de catalogus de naam van het veld invult; een wijziging geldt overal waar die fout optreedt;
+- welke controles er zijn, volgt uit het GIV-Gemeenten; die wijzigt hij niet.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: zoek de melding bij een leeg verplicht tekstveld en wijzig haar → Opgeslagen; de naam van het veld wordt in de tekst ingevuld.
+- Sanne: maak bij Zaaksysteem *Omschrijving* leeg en sla op → De nieuwe melding, met Omschrijving erin.
+- Joost: maak bij Implementatie Zuid *Dienstnaam* leeg en sla op → Dezelfde melding, met Dienstnaam erin.
+- Fatima: zoek een manier om *Omschrijving* niet verplicht te maken → Die is er niet.
+
+</small>
+</dd></dl>
+
+#### C10 Waardenlijst beheren
+
+De functioneel beheerder beheert de waardenlijsten die het GIV-Gemeenten aan hem geeft, zoals de diensttypen en de documenttypen, uitgaande van de beginwaarden daar:
+
+- hij voegt een waarde toe met haar uitleg, en wijzigt haar naam of uitleg, ook als zij al gekozen is; de wijziging geldt dan ook waar zij gekozen is;
+- hij verwijdert alleen een waarde die nergens gekozen is;
+- de waarde Testrapport verwijdert hij niet;
+- een vaste waardenlijst, zoals de gebruiksstatus, en een waardenlijst uit de GEMMA, zoals de hostingopties, wijzigt hij niet.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: voeg bij de documenttypen Exitplan toe, met een uitleg → Opgeslagen.
+- Wim: kies Gemeente West en voeg bij het gebruik van Burgerloket een document toe, met *Soort document* Exitplan → Opgeslagen.
+- Fatima: verwijder Exitplan → Dat kan niet: het is gekozen.
+- Fatima: wijzig de naam Exitplan in Exitstrategie → Opgeslagen.
+- Wim: open het gebruik van Burgerloket → Het document heeft nu Exitstrategie.
+- Fatima: verwijder Testrapport, en wijzig de waarden van *Status van het gebruik* → Beide kunnen niet.
+
+</small>
+</dd></dl>
+
+### 3. Filters en zoeken instellen (functioneel beheerder; PvE 25 (wens), 27 (wens))
+
+Dekt: [Filteropties in overzichten beheren (25, wens)](#25-filteropties-in-overzichten-beheren), [Zoeken instellen (27, wens)](#27-zoeken-instellen).
+
+Bronnen: [#27](../../bronduidingen/issues/27.md).
+
+#### C11 Filters van een overzicht instellen (wens)
+
+De functioneel beheerder stelt per overzicht (aanbod, applicatieoverzicht en gebruik, organisaties, GEMMA-concepten) in welke filters er staan, in welke volgorde, en met welk label en welke toelichting:
+
+- een filter gaat over een gegeven of relatie uit het GIV-Gemeenten, met de waarden daarvan; een nieuw gegeven maakt hij niet;
+- een filter dat een eis voorschrijft, verplaatst hij en geeft hij een ander label, maar verwijdert hij niet;
+- een gebruiker die een gegeven niet mag zien, heeft het filter daarop ook niet, en een filter toont geen waarden die hij niet mag zien.
+
+Voorgeschreven zijn de filters in Aanbod vinden (C1 tot en met C5), Aanbod vastleggen (C14), Gebruik (C24, C25), Organisatie (C19, C20) en Referentiearchitectuur (C1).
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: voeg aan het overzicht van software een filter toe op de ondersteuning van de versies, en zet het bovenaan → Opgeslagen.
+- Bezoeker: kies in dat filter Einde ondersteuning → Zaaksysteem, dat versie 1.0 heeft; niet Belastingsysteem.
+- Fatima: verwijder het filter op standaarden → Dat kan niet; een ander label geven kan wel.
+- Bezoeker: zoek in het overzicht van software een filter op *Geregistreerd door* → Dat is er niet.
+- Ria: open hetzelfde overzicht → Het filter op *Geregistreerd door* is er.
+- Fatima: verwijder het filter op de ondersteuning van de versies → Het is weg.
+
+</small>
+</dd></dl>
+
+#### C12 Zoeken instellen (wens)
+
+De functioneel beheerder bepaalt hoe de catalogus zoekt:
+
+- over welke velden, behalve dat de naam, de aanbieder, de soort dienst en de concepten uit de GEMMA altijd meedoen;
+- met welk gewicht per veld, zodat bijvoorbeeld een treffer in de naam boven een treffer in de omschrijving komt;
+- niet welk object bovenaan staat: de catalogus is neutraal tegenover aanbieders.
+
+Een wijziging geldt direct.
+
+<dl><dd><small><em>Test</em>
+
+- Joost: wijzig de *Omschrijving* van Belastingsysteem in Wisselt gegevens uit met Zaaksysteem → Opgeslagen.
+- Fatima: geef de productnaam een hoger gewicht dan de omschrijving → Opgeslagen.
+- Bezoeker: zoek Zaaksysteem → Zaaksysteem boven Belastingsysteem.
+- Fatima: geef de omschrijving een hoger gewicht dan de productnaam → Opgeslagen.
+- Bezoeker: zoek Zaaksysteem → Belastingsysteem boven Zaaksysteem.
+- Fatima: haal de omschrijving weg uit de velden, en probeer dat ook met de productnaam → De omschrijving is weg; de productnaam blijft.
+- Bezoeker: zoek Zaaksysteem → Zaaksysteem, niet Belastingsysteem.
+- Fatima: zoek een manier om Zaaksysteem altijd bovenaan te zetten → Die is er niet.
+
+</small>
+</dd></dl>
+
+### 4. Het dashboard (iedereen; PvE 26 (wens))
+
+Dekt: [Beginschermen per rol (26, wens)](#26-beginschermen-per-rol).
+
+Bronnen: [#8](../../bronduidingen/issues/8.md) r14.
+
+#### C13 Dashboard openen (wens)
+
+Iedereen begint op het dashboard, de startpagina van de catalogus:
+
+- het heeft één tekst voor iedereen, die de functioneel beheerder beheert zoals een pagina;
+- een beheerder ziet er ook blokken: zijn werkvoorraad, en bij een aanbod-beheerder of gebruik-beheerder wat er aan te vullen is;
+- de blokken horen bij al zijn rollen bij de actieve organisatie, elk blok één keer, en tonen alleen wat hij daar mag zien;
+- een raadpleger en een bezoeker zien geen blokken.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: wijzig de tekst van het dashboard en publiceer → Gepubliceerd; op je dashboard staat in de werkvoorraad de aanmelding van Leverancier Nieuw.
+- Bezoeker: open de startpagina → De nieuwe tekst, zonder blokken.
+- Ria: log in → Dezelfde tekst, zonder blokken.
+- Daan: log in → Dezelfde tekst, en één werkvoorraad, ook al ben je Aanbod-beheerder en Gebruik-beheerder.
+
+</small>
+</dd></dl>

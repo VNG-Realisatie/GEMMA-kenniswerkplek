@@ -53,7 +53,7 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 72 | "Als gebruik-raadpleger wil ik mijn gebruiksdata (pakketoverzicht en koppelingen gelinkt aan de referentiearchitectuur) als AMEFF-bestand exporteren, opdat ik deze kan inlezen in een architectuurtool en kan gebruiken voor mijn gemeentelijke architectuur. Op GEMMA online wordt in een ArchiMate view weergegeven wat nu de relaties zijn tussen de pakketten en het GEMMA model. Zie hiervoor de pagina https://www.gemmaonline.nl/wiki/Softwarecatalogus_AMEFF_export" Rol: Gebruik-raadpleger; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruiker van een gemeente of samenwerking exporteert het applicatieoverzicht van zijn organisatie, met de koppelingen, als AMEFF-bestand of als Archi-model: het GEMMA-model van de release in de catalogus, met de applicaties en koppelingen ingevoegd in eigen mappen en geplot op de Softwarecatalogus-views. De export bevat wat op dat moment in het applicatieoverzicht is gefilterd; Archi leest haar zonder fouten in, en een architect kan er zijn eigen model telkens mee bijwerken. De export gaat over het GEMMA-model, de gemeentelijke referentiearchitectuur; het Archi-model Softwarecatalogus specificeert de catalogus en is voor de export niet leidend. Deze export is niet de export naar een spreadsheet ([Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet)). |
+| Omschrijving | Een gebruiker exporteert een applicatieoverzicht dat hij mag inzien, of een aanbieder het portfolio van zijn organisatie, met de koppelingen, als AMEFF-bestand of als Archi-model: het GEMMA-model van de release in de catalogus, met de applicaties en koppelingen ingevoegd in eigen mappen en geplot op de Softwarecatalogus-views. De export bevat wat op dat moment in het applicatieoverzicht is gefilterd; Archi leest haar zonder fouten in, en een architect kan er zijn eigen model telkens mee bijwerken. De export gaat over het GEMMA-model, de gemeentelijke referentiearchitectuur; het Archi-model Softwarecatalogus specificeert de catalogus en is voor de export niet leidend. Deze export is niet de export naar een spreadsheet ([Aanbod 12a](aanbod.md#12a-exporteren-naar-een-spreadsheet)). |
 | Informatiemodel | Gebruik van een Softwareproduct door een Afnemer, *wordt gebruikt voor* een Referentieconcept ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)); Koppeling ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Referentieconcept, Standaardversie en Buitengemeentelijke voorziening ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur)); Afnemer *behoort tot* Sector ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — export |
 | Prioriteit | Eis |
@@ -63,38 +63,11 @@ Hoe de issues van deze functionaliteitgroep zijn gebruikt, en welke voorstellen 
 
 **Acceptatiecriteria**
 
-*Exporteren*
-
-- **O1** Een gebruik-raadpleger kan zijn gebruiksdata, het applicatieoverzicht en de koppelingen gelinkt aan de referentiearchitectuur, als AMEFF-bestand exporteren, om het in te lezen in een architectuurtool en te gebruiken voor de architectuur van zijn organisatie ([PvE 72](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Gebruiker kunnen hun pakketoverzicht en koppelingen exporteren als een AMEFF-bestand via een duidelijke call-to-action." ([document, rij 72](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-72-exporteren-archimate-aanvullend))
-- **O3** "De exportfunctionaliteit kan worden aangeroepen met als parameter een lijst van in te voegen pakketten en koppelingen" ([document, rij 72](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-72-exporteren-archimate-aanvullend)).
-- **O4** De lijst is het applicatieoverzicht zoals de gebruiker het op dat moment heeft gefilterd ([Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren)): "Uit een pakket overzicht maak je een export. Die export bevat dan de op dat moment gefilterde pakketten en koppelingen." ([#114](../../bronduidingen/issues/114.md) r6). Zonder filter is het het hele applicatieoverzicht.
-- **O5** Een gebruiker exporteert alleen het applicatieoverzicht van zijn eigen organisatie; een aanbod-beheerder het portfolio van zijn eigen organisatie, met *is geschikt voor* in plaats van *wordt gebruikt voor*.
-- **O6** De knop voor de export staat bij het applicatieoverzicht, naast de andere exports; zo is "duidelijke call-to-action" getoetst.
-- **O7** De autorisatiematrix geeft bij "Exporteren ArchiMate" "Ja" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de functioneel beheerder en de VNG-raadpleger, en "Nee" aan de bezoeker ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O8** "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); wat intern is, staat bij [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties).
-
-*Inhoud van het bestand*
-
-- **O9** "Het exportbestand bevat de elementen en relaties zoals beschreven op de pagina Softwarecatalogus_AMEFF_export." ([document, rij 72](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-72-exporteren-archimate-aanvullend)); die pagina beschrijft de export van de huidige catalogus. Voor de nieuwe catalogus gelden de criteria hieronder; de views in de map *AMEFF export* van het Archi-model zijn niet leidend: het Archi-model specificeert de catalogus, niet de gemeentelijke referentiearchitectuur die gemeenten exporteren.
-- **O10** De export voor een organisatie bevat alleen de referentiearchitectuur van de sector waartoe zij behoort (Afnemer *behoort tot* Sector, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-organisatie)).
-- **O11** Het bestand is het GEMMA-model van de release in de catalogus, met de applicaties en koppelingen erin gevoegd *(afgeleid: [#72](../../bronduidingen/issues/72.md) voegt elementen en relaties in mappen van het model in en plot ze op de views ervan, en het document eist dat Archi "de toegevoegde views met geplotte pakketten" toont)*.
-- **O12** Elke applicatie is een applicatie-element "met properties uit AMEFF export voorbeeld (waaronder een door de SWC gegenereerd uniek Object ID)", in de map "Applications > Applicaties (Softwarecatalogus)" ([#72](../../bronduidingen/issues/72.md), beschrijving, r25).
-- **O13** Per referentiecomponent waarvoor de applicatie wordt gebruikt, is er een specialisatierelatie met een eigen uniek Object ID, in de map "Relations > Relaties (Softwarecatalogus)" ([#72](../../bronduidingen/issues/72.md), beschrijving, r25); de relatie heet *wordt gebruikt voor*, de opgave van de afnemer ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#ameff-export-van-de-huidige-catalogus-pve-72); [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties): *gebruikt voor*).
-- **O14** De export bevat ook de koppelingen van het applicatieoverzicht *(afgeleid: PvE 72 noemt "pakketoverzicht en koppelingen"; fase 1 van [#72](../../bronduidingen/issues/72.md) leverde alleen applicaties, als stap in de oplevering van toen)*, als flow-relatie tussen twee applicaties (interne koppeling) of met een buitengemeentelijke voorziening (externe koppeling), met de intermediair en de standaardversies die de afnemer bij haar gebruik opgaf (*implementeert*, [Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling)), zoals de relaties met intermediair en standaard in de export van de huidige catalogus ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#ameff-export-van-de-huidige-catalogus-pve-72)). Alle koppelingen met een gebruik van de afnemer gaan mee, wie hun registratie ook beheert: ze staan in haar applicatieoverzicht, dus ook in de export (besluit van de redacteur, 2026-12-12; [Gebruik 40](gebruik.md#40-koppelingen-registreren)).
-- **O15** De applicaties worden geplot "in alle occurences van de referentiecomponent op alle Softwarecatalogus views", met de nodes kleiner naarmate er meer applicaties in één referentiecomponent staan ([#72](../../bronduidingen/issues/72.md), beschrijving, r21); zo plot ook de plaat ([77](#77-applicatieoverzichten-plotten-op-een-view)).
-- **O16** Het exportbestand bevat "gemeentespecifieke views met daarop geplot de pakketten van de gemeente", en "gemeentespecifieke elementen, relaties en views zijn in apart folders geplaatst" ([#72](../../bronduidingen/issues/72.md), Acceptatiecriteria): kopieën van de Softwarecatalogus-views in de map *Views (Softwarecatalogus)*, met als naam de korte titel (`Titel view SWC`) en de naam van de organisatie ([#72](../../bronduidingen/issues/72.md), fase 2).
-- **O17** "Alle vanuit de SWC ingevoegde objecten hebben een property `Bron=Softwarecatalogus`", ook de relaties ([#72](../../bronduidingen/issues/72.md) r34).
-- **O18** Het model heet naar de organisatie die exporteert, zonder de soort organisatie ervoor (ook een samenwerking exporteert).
-- **O19** Eigenschappen worden op naam herkend, niet op hun technische sleutel: zie [73](#73-een-nieuwe-gemma-release-importeren).
-- **O20** "Het exportbestand bevat metadata zoals datum en GEMMA-versie" ([document, rij 72](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-72-exporteren-archimate-aanvullend)).
-- **O21** De bestandsnaam bevat de exportdatum en de naam van de organisatie, "bijvoorbeeld `01-05-2025_Softwarecatalogus_AMEFF_export_Zeist.xml`" ([#72](../../bronduidingen/issues/72.md), beschrijving).
-- **O22** "De architectuurtool Archi importeert het AMEFF-exportbestand zonder foutmeldingen en toont de toegevoegde views met geplotte pakketten correct." ([document, rij 72](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-72-exporteren-archimate-aanvullend))
-
-*Roundtrippen met Archi*
-
-- **O23** De export is er ook in het eigen opslagformaat van Archi (`.archimate`), naast AMEFF.
-- **O24** Een architect kan zijn eigen architectuurmodel telkens opnieuw bijwerken met een nieuwe export uit de catalogus (roundtrippen): een ingevoegd object houdt bij een volgende export hetzelfde Object ID, en is herkenbaar aan `Bron=Softwarecatalogus`, zodat het wordt bijgewerkt en niet verdubbeld.
+- [C10 Geplotte software bekijken](#c10-geplotte-software-bekijken)
+- [C16 Overzicht exporteren](#c16-overzicht-exporteren)
+- [C17 Export openen in Archi](#c17-export-openen-in-archi)
+- [C18 Geëxporteerde software, koppelingen en views bekijken](#c18-geëxporteerde-software-koppelingen-en-views-bekijken)
+- [C19 Eigen architectuurmodel bijwerken](#c19-eigen-architectuurmodel-bijwerken)
 
 **Conflicten**
 
@@ -119,41 +92,13 @@ Geen.
 
 **Acceptatiecriteria**
 
-*Importeren*
-
-- **O1** Een functioneel beheerder kan een nieuwe release van het GEMMA ArchiMate-model gebruiksvriendelijk inlezen; de relaties die al zijn gemaakt tussen applicaties en de GEMMA blijven bestaan, zodat gemeenten overal dezelfde GEMMA-versie zien ([PvE 73](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "De functioneel beheerder kan met behulp van documentatie zelfstandig een nieuwe versie van het GEMMA AMEFF-bestand importeren" ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend)).
-- **O3** Hij selecteert zelf het bestand om te importeren, en alleen geldige AMEFF-bestanden kunnen worden geïmporteerd ([#71](../../bronduidingen/issues/71.md) r7).
-- **O4** Naast AMEFF leest de import ook het eigen opslagformaat van Archi (`.archimate`), zoals de export het levert ([72](#72-applicatieoverzicht-exporteren-als-ameff-bestand), roundtrippen).
-- **O5** Geldig is: valide tegen het XML-schema van het ArchiMate Exchange Format (bij AMEFF). Een element zonder Object ID en een dubbele korte titel van een view ([#122](../../bronduidingen/issues/122.md) r14) meldt de import als waarschuwing.
-- **O6** Gebruiksvriendelijk is getoetst met een gebruikerstest: de functioneel beheerder importeert een release met alleen de documentatie.
-- **O7** De autorisatiematrix geeft "Importeren ArchiMate" alleen aan de functioneel beheerder ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O8** "Het importeren van het GEMMA AMEFF-bestand duurt niet langer dan 2 minuten (grootte nu 14MB)" ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend)); de norm groeit mee met het bestand: 2 minuten per 14 MB.
-- **O9** Eigenschappen worden op naam herkend (`Object ID`, `GEMMA type`, `Publiceren`, `Titel view SWC`), niet op de `propertyDefinition identifier`, want die "is de technische sleutel en is dynamisch" ([#72](../../bronduidingen/issues/72.md) r27); dat geldt ook voor de export ([72](#72-applicatieoverzicht-exporteren-als-ameff-bestand)).
-
-*Resultaat en fouten*
-
-- **O10** Na een import toont de catalogus het resultaat: wat er is gebeurd ([#71](../../bronduidingen/issues/71.md) r7), met per soort (views, elementen, relaties) het aantal toegevoegd, gewijzigd en verwijderd ([#71](../../bronduidingen/issues/71.md) r13).
-- **O11** "Bij fouten krijgt de functioneel een duidelijke foutmelding, inclusief aanwijzingen wat gecorrigeerd moet worden." ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend)); een foutmelding is duidelijk als zij het element of de regel noemt en zegt wat er mis is.
-- **O12** "Bij een mislukte import wordt automatisch teruggeschakeld naar de vorige GEMMA-versie zonder gegevensverlies." ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend))
-- **O13** "De GEMMA versie van een succesvol ingelezen AMEFF-bestand is zichtbaar" ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend)); de versie is de eigenschap *Release* van het model ([#148](../../bronduidingen/issues/148.md): "om versie te tonen").
-- **O14** Er is per referentiearchitectuur één actuele referentiearchitectuurrelease in de catalogus; zoeken, filteren, uitleg, links, plaat en export gebruiken haar *(afgeleid: PvE 73 "opdat gemeenten overal dezelfde GEMMA versie zien")*.
-
-*Wijzigingen en relaties*
-
-- **O15** "Alle elementen, relaties en views uit het GEMMA AMEFF-bestand worden bijgewerkt, dus ook verwijderingen" ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend)).
-- **O16** "De bestaande relaties tussen pakketten, koppelingen en de GEMMA blijven behouden." ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend))
-- **O17** "Uitzondering is het verwijderen van relaties tussen pakketten, koppelingen en de GEMMA-architectuur. Deze zijn altijd te herstellen door dezelfde referentiecomponent (met hetzelfde Object ID) opnieuw aan te bieden." ([document, rij 73](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-73-importeren-archimate-aanvullend))
-- **O18** De catalogus legt de relatie van een applicatie, gebruik of koppeling met een referentieconcept, standaard of standaardversie vast op het Object ID, niet op het ArchiMate-ID van het bestand ([#148](../../bronduidingen/issues/148.md): het Object ID is stabiel, "onder controle van VNGR"; het ArchiMate-ID genereert Archi).
-- **O19** Verdwijnt een referentieconcept uit de GEMMA, dan wordt de relatie ermee niet verwijderd maar niet meer getoond in zoeken, filteren, plaat en export; komt het concept met hetzelfde Object ID terug, dan is de relatie er weer *(afgeleid: het document laat de import alles bijwerken, behalve het verwijderen van deze relaties, die "altijd te herstellen" zijn)*.
-- **O20** De import leidt uit de route buitengemeentelijke voorziening *realiseert* applicatieservice *realiseert* standaard de relatie Buitengemeentelijke voorziening *realiseert* Standaard af; een koppeling verwijst niet naar een applicatieservice, die de catalogus alleen als filter gebruikt ([74](#74-gemma-concepten-ontsluiten)). Daaruit komt de keuzelijst voor de aansluiting aan de kant van een voorziening ([Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud); besluit van de redacteur, 2026-12-13).
-- **O21** Een element met hetzelfde Object ID en andere eigenschappen is een wijziging, geen nieuw element; de relaties met applicaties volgen *(afgeleid: [#71](../../bronduidingen/issues/71.md), Inzichten)*.
-- **O22** Het resultaat van de import noemt de applicaties en gebruiken waarvan een relatie met een referentieconcept, standaard of standaardversie niet meer wordt getoond. De catalogus stuurt aanbieders en afnemers daarover geen signaal; de functioneel beheerder benadert zo nodig zelf de beheerders.
-- **O23** Een standaardversie die in de nieuwe release de status Einde ondersteuning of Teruggetrokken krijgt, blijft bij de applicaties die haar ondersteunen, met die status: zie [Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden).
-
-*Meerdere modellen*
-
-- **O24** De import leest een model in met een eigen model-ID, zodat een tweede referentiearchitectuur of een tweede model de GEMMA niet overschrijft *(afgeleid: de catalogus ondersteunt de referentiearchitecturen van meerdere sectoren, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren); [#148](../../bronduidingen/issues/148.md) vraagt een `model-id` "geschikt voor opvragen meerdere ArchiMate-modellen")*.
+- [C20 Release importeren](#c20-release-importeren)
+- [C21 Resultaat van de import bekijken](#c21-resultaat-van-de-import-bekijken)
+- [C22 Mislukte import herstellen](#c22-mislukte-import-herstellen)
+- [C23 Gewijzigd concept bekijken](#c23-gewijzigd-concept-bekijken)
+- [C24 Verdwenen concept bekijken](#c24-verdwenen-concept-bekijken)
+- [C25 Tweede model inlezen](#c25-tweede-model-inlezen)
+- [C26 Standaarden van een voorziening afleiden](#c26-standaarden-van-een-voorziening-afleiden)
 
 **Conflicten**
 
@@ -178,48 +123,15 @@ Geen.
 
 **Acceptatiecriteria**
 
-*Voor de hele functionaliteitgroep*
-
-- **O1** "Voor de acceptatiecriteria geldt dat de oplossing voorbereid moet zijn op meerdere invullingen van Referentieconcept, met als startpunt de referentiecomponent." ([document, inleiding van de tabel](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#alle-eisen-voorbereid-op-meerdere-referentieconcepten-aanvullend)); dat geldt voor 72–77.
-- **O2** Een referentieconcept komt uit een referentiearchitectuur bij een sector; de soorten zijn referentiecomponent, technologiecomponent, bedrijfsobject, standaard, standaardversie en buitengemeentelijke voorziening ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept)). Een nieuwe soort vraagt geen nieuwe functionaliteit *(afgeleid: import, filters, plaat en export werken op referentieconcepten; een filter is een selectie op ArchiMate-type en `GEMMA type`, [#146](../../bronduidingen/issues/146.md), Inzichten)*.
-
-*Beschikbaar voor classificeren, zoeken en filteren*
-
-- **O3** Een gebruiker beschikt over de GEMMA-architectuurconcepten (referentiecomponenten, standaarden, applicatieservices en andere), voor het meta-dateren, zoeken en filteren van applicaties en diensten ([PvE 74](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O4** Meta-dateren is het classificeren van een applicatie bij het registreren: zie [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren) *(afgeleid: [#70](../../bronduidingen/issues/70.md), Ontbrekend)*.
-- **O5** "Gebruikers kunnen zoeken en filteren op basis van GEMMA-architectuur, zoals referentiecomponenten, standaarden, applicatieservices en/of domeinen." ([document, rij 74](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-74-ontsluiten-architectuurconcepten-aanvullend))
-- **O6** De filters, en hoe hun concepten in het model te herkennen zijn: referentiecomponenten (`application-component`, `GEMMA type=Referentiecomponent`), standaarden (`Constraint`, `GEMMA type=Standaard`), doelgroepen (`BusinessRole`, `GEMMA subtype=Doelgroep`), applicatieservices (`ApplicationService`, alleen de bovenste in de hiërarchie, met de doelgroepen als wortel) GEMMA-domeinen (`Grouping`, `GEMMA subtype=Domein`) en bedrijfsfuncties (`BusinessFunction`, de hiërarchie tot en met `GEMMA type=Bedrijfsfunctie`, met de GEMMA-domeinen als wortel) ([#146](../../bronduidingen/issues/146.md) r3).
-- **O7** Technologiecomponenten (`GEMMA type=Technologiecomponent`) zijn een eigen filter, voor systeemsoftware, zoals referentiecomponenten voor applicaties ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)).
-- **O8** Het GEMMA-domein is een eigen filter en de top van de hiërarchie van bedrijfsfuncties ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gemma-domein)).
-- **O9** Vrij zoeken vindt applicaties ook op de naam van een referentiecomponent of standaard waaraan ze gekoppeld zijn.
-- **O10** De hiërarchieën volgen de relaties in de view *Softwarecatalogus afgeleide relaties* ([#146](../../bronduidingen/issues/146.md) r3).
-- **O11** Zolang de GEMMA `GEMMA subtype` gebruikt (in de release van 2026-10-02 voor Doelgroep en Domein), herkent de catalogus doelgroepen daaraan; daarna aan `GEMMA type` ([#146](../../bronduidingen/issues/146.md) r4: "We gaan GEMMA subtype specifiek voor de nieuwe SWC al uitfaseren"; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md)).
-- **O12** Filteren op een applicatieservice, doelgroep of bedrijfsfunctie toont de applicaties die gekoppeld zijn aan een referentiecomponent die daarbij hoort *(afgeleid: een applicatie is gekoppeld aan referentiecomponenten, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren); de andere concepten hangen daar in de GEMMA aan, [#146](../../bronduidingen/issues/146.md), Inzichten)*.
-
-*Architectuurstatus*
-
-- **O13** De catalogus toont in filters, zoeken en keuzelijsten alleen concepten met de [architectuurstatus](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept) *in gebruik* of *einde ondersteuning*; een concept *in ontwikkeling* ziet een gebruiker niet.
-- **O14** Een concept met de architectuurstatus *einde ondersteuning* blijft getoond waar het eerder is gekozen (een classificatie, een gebruik, een compliancy), maar is niet meer te kiezen voor een nieuwe toekenning.
-- **O15** Krijgt een gekozen concept in een nieuwe release de architectuurstatus *einde ondersteuning*, dan blijft de toekenning staan *(afgeleid: het vorige criterium; zo ook de beheerstatus van een standaardversie, [Aanbod 4](aanbod.md#4-ondersteunde-standaarden-en-testrapporten))*.
-- **O16** De functioneel beheerder ziet in de beheerschermen de concepten met elke architectuurstatus.
-
-*API*
-
-- **O17** "De GEMMA-architectuur is opvraagbaar met een API" en "De API is testbaar" ([document, rij 74](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-74-ontsluiten-architectuurconcepten-aanvullend)).
-- **O18** De API levert de concepten met elke architectuurstatus, met de status erbij; wie de API gebruikt, filtert zelf. Zo blijft de API gelijk aan het ingelezen model, en verwijst geen relatie naar een concept dat ontbreekt (besluit van de redacteur, 2026-12-13).
-- **O19** De API leest alleen: "update is geen eis, update van gehele model via de import" ([#70](../../bronduidingen/issues/70.md) r14).
-- **O20** De API is openbaar: iedereen leest de modellen, ook zonder account.
-- **O21** Testbaar betekent gedocumenteerd: "De AMEFF API kan ik niet testen zolang deze niet gedocumenteerd is." ([#70](../../bronduidingen/issues/70.md) r18); de documentatie legt elke operatie, elke queryparameter en de betekenis van elk ID uit, ook hoe je filtert op een eigenschap ([#70](../../bronduidingen/issues/70.md) r14; [#148](../../bronduidingen/issues/148.md)).
-- **O22** De API is "geschikt voor opvragen meerdere ArchiMate-modellen": `/models` levert de lijst van modellen, en elke vraag noemt het model met zijn `model-id`, niet met zijn naam, want "namen veranderen" ([#148](../../bronduidingen/issues/148.md)).
-- **O23** Het model-object levert de eigenschappen *Release*, *Object ID*, *Publiceren* en *Type model*, niet het hele model ([#148](../../bronduidingen/issues/148.md)).
-- **O24** Het Object ID is te gebruiken als queryparameter en als deel van een stabiele URI; de API werkt ook voor een model zonder Object ID ([#148](../../bronduidingen/issues/148.md)).
-- **O25** Elementen en relaties hebben hun ArchiMate-type; relaties zijn te filteren op type, elementen op de eigenschappen van de filters hierboven ([#148](../../bronduidingen/issues/148.md); [#146](../../bronduidingen/issues/146.md) r3).
-- **O26** Eigenschappen staan overal met hun naam; lege eigenschappen worden weggelaten ([#148](../../bronduidingen/issues/148.md)).
-- **O27** Views: "Zonder id een lijst van view-id's ophalen, met id de viewdefinitie ophalen" ([#148](../../bronduidingen/issues/148.md)).
-
-*Wie*
-
-- **O28** Iedereen, ook zonder account, raadpleegt de GEMMA-concepten: filters, zoeken, uitleg ([75](#75-uitleg-bij-gemma-concepten)), links ([76](#76-doorverwijzen-naar-gemma-online)) en de API ([PvE 74](../../bronduidingen/documenten/pve-bijlage-1-2.md): rol en organisatie "Alle"). De autorisatiematrix, die "Ontsluiten architectuur concepten" alleen aan de functioneel beheerder geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
+- [C1 Filteren op concepten](#c1-filteren-op-concepten)
+- [C2 Zoeken op een concept](#c2-zoeken-op-een-concept)
+- [C5 Concept kiezen in een formulier](#c5-concept-kiezen-in-een-formulier)
+- [C6 Alle concepten bekijken](#c6-alle-concepten-bekijken)
+- [C9 Applicatieoverzicht of portfolio plotten](#c9-applicatieoverzicht-of-portfolio-plotten)
+- [C23 Gewijzigd concept bekijken](#c23-gewijzigd-concept-bekijken)
+- [C25 Tweede model inlezen](#c25-tweede-model-inlezen)
+- [C27 Concepten en views opvragen](#c27-concepten-en-views-opvragen)
+- [C28 API uitproberen](#c28-api-uitproberen)
 
 **Conflicten**
 
@@ -227,7 +139,8 @@ Geen.
 
 **Open vragen**
 
-- **Concepten zonder of met een voorlopige status.** In de release van 2026-10-02 hebben alle bedrijfsobjecten en enkele andere concepten geen GEMMA status, en zijn alle technologiecomponenten *in ontwikkeling*; met het eerste criterium van *Architectuurstatus* toont de catalogus ze niet. De GEMMA moet ze een status geven ([todo](../../todo.md), voor de beheerder van de GEMMA; besluit van de redacteur, 2026-12-13).
+- **Concepten zonder of met een voorlopige status.** In de release van 2026-10-02 hebben alle bedrijfsobjecten en enkele andere concepten geen GEMMA status, en zijn alle technologiecomponenten *in ontwikkeling*; volgens [C1 Filteren op concepten](#c1-filteren-op-concepten) toont de catalogus ze niet. De GEMMA moet ze een status geven ([todo](../../todo.md), voor de beheerder van de GEMMA; besluit van de redacteur, 2026-12-13).
+- **Andere referentiearchitecturen.** Welke volgen na de GEMMA ([C25](#c25-tweede-model-inlezen))? *Vraag aan de product owner* ([todo](../../todo.md#referentiearchitectuur)).
 
 ### 75 Uitleg bij GEMMA-concepten
 
@@ -244,14 +157,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Waar GEMMA-concepten worden getoond, worden ze uitgelegd, zodat de gebruiker in één keer ziet wat ze inhouden ([PvE 75](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Onderdelen van de GEMMA-architectuur en de definitie zijn met een (linked data) API opvraagbaar." ([document, rij 75](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-75-uitleg-bij-gemma-concepten-glossary-aanvullend)); de API is die van [74](#74-gemma-concepten-ontsluiten), ook in de views ([#106](../../bronduidingen/issues/106.md)).
-- **O3** "Definities worden weergegeven via een interactieve optie binnen de softwarecatalogus" ([document, rij 75](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-75-uitleg-bij-gemma-concepten-glossary-aanvullend)).
-- **O4** De uitleg staat bij elk GEMMA-concept in filters, lijsten en op applicatiepagina's, niet alleen in de plaat *(afgeleid: PvE 75 "waar GEMMA-concepten worden getoond")*; in de plaat is het de tooltip van [77](#77-applicatieoverzichten-plotten-op-een-view).
-- **O5** De API is *linked data* doordat elk concept een stabiele URI heeft met zijn Object ID ([74](#74-gemma-concepten-ontsluiten)); een linked-data-formaat (JSON-LD, RDF) komt er alleen als een afnemer erom vraagt.
-- **O6** De definitie is de documentatie van het element in het ingelezen model, en verandert mee met een nieuwe release *(afgeleid: de catalogus heeft geen eigen lijst; [#106](../../bronduidingen/issues/106.md), Inzichten)*. Naast de definitie toont de uitleg de toelichting van het concept, als het model die heeft, en bij een standaard de beheerder en een link naar de standaard bij de beheerder ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentieconcept): Toelichting; [Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL).
-- **O7** In een formulier kiest de gebruiker een referentieconcept, zoals een referentiecomponent of een bedrijfsfunctie (*is geschikt voor*, [Aanbod 2](aanbod.md#2-software-registreren-en-classificeren); *wordt gebruikt voor*, [Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), in een zoekbare keuzelijst op naam en definitie, met de definitie bij elke optie; kiezen op de plaat is een wens ([77](#77-applicatieoverzichten-plotten-op-een-view)).
-- **O8** De uitleg bij velden en knoppen van de catalogus zelf is iets anders: de toelichtende teksten van de functioneel beheerder (PvE 23, [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md)).
+- [C3 Uitleg bij een concept bekijken](#c3-uitleg-bij-een-concept-bekijken)
+- [C5 Concept kiezen in een formulier](#c5-concept-kiezen-in-een-formulier)
+- [C13 Element op de view bekijken](#c13-element-op-de-view-bekijken)
+- [C27 Concepten en views opvragen](#c27-concepten-en-views-opvragen)
 
 **Conflicten**
 
@@ -276,15 +185,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Vanuit de GEMMA-architectuurconcepten (referentiecomponenten, standaarden en andere) wordt de gebruiker doorverwezen naar GEMMA Online, voor de detailinformatie over de architectuur ([PvE 76](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "De basis-URL naar GEMMA online is door functioneel beheerder te definiëren." ([document, rij 76](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-76-doorverwijzen-naar-gemma-online-aanvullend))
-- **O3** "De acceptatieomgeving en de productieomgeving hebben ieder een eigen basis-URL die respectievelijk naar de staging- en productieomgeving van GEMMA online verwijst" ([document, rij 76](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-76-doorverwijzen-naar-gemma-online-aanvullend)).
-- **O4** De basis-URL staat in de configuratie, niet bij de import: "deze URL wijzigt zeer zelden, niet bij iedere import" ([#71](../../bronduidingen/issues/71.md) r13).
-- **O5** "Elk element uit de GEMMA-architectuur bevat een link naar de relevante detailpagina op GEMMA online. Wanneer men op de link klikt opent in een nieuw tabblad de gekoppelde detailpagina." ([document, rij 76](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-76-doorverwijzen-naar-gemma-online-aanvullend))
-- **O6** De link is de basis-URL met het pad `/wiki/GEMMA/id-{Object ID}`, "Waarbij je het Object ID vervangt met de waarde van de property Object ID" ([#69](../../bronduidingen/issues/69.md) r8), niet met het ArchiMate-ID ([#122](../../bronduidingen/issues/122.md) r14).
-- **O7** Links staan onder meer bij de standaarden van een applicatie en bij de elementen in views ([#69](../../bronduidingen/issues/69.md) r5), en bij elk ander GEMMA-concept dat de catalogus toont, in lijsten en filters *(afgeleid: het document zegt "Elk element uit de GEMMA-architectuur")*.
-- **O8** De doorverwijzing geldt voor de GEMMA, de referentiearchitectuur van de sector gemeenten: een element uit het GEMMA-model zonder Object ID krijgt geen link en geen icoon. Hoe andere sectoren naar hun referentiearchitectuur verwijzen, kiezen zij zelf; dat valt buiten de scope van deze eis.
-- **O9** In een view is niet het hele element aanklikbaar, maar een icoon achter de naam ([#69](../../bronduidingen/issues/69.md) r5): "hooveren boven icoon toont een 'klik'-vingertje, hooveren boven een element toont een 'sleep'-handje" ([#69](../../bronduidingen/issues/69.md) r12).
+- [C4 Doorklikken naar GEMMA Online](#c4-doorklikken-naar-gemma-online)
+- [C7 Basis-URL instellen](#c7-basis-url-instellen)
+- [C13 Element op de view bekijken](#c13-element-op-de-view-bekijken)
 
 **Conflicten**
 
@@ -309,53 +212,17 @@ Geen.
 
 **Acceptatiecriteria**
 
-*Wat wordt geplot*
-
-- **O1** Een gebruiker kan de applicatieoverzichten of portfolio's die hij mag inzien, plotten op een GEMMA-view waarop hij kan inzoomen en die hij kan downloaden als SVG ([PvE 77](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Gebruikers kunnen de pakketoverzichten of portfolio's die zij mogen inzien, visualiseren op een GEMMA-view." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
-- **O3** Welke applicatieoverzichten een gebruiker mag inzien, staat bij [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik); hij plot een applicatieoverzicht zoals hij het heeft gefilterd ([Gebruik 31](gebruik.md#31-het-eigen-applicatieoverzicht-filteren): "een overzichtelijk lijst die ik kan plotten op architectuurplaten") *(afgeleid: PvE 77 "die ik mag inzien")*.
-- **O4** Een portfolio is het aanbod van een aanbieder ([Begrippen](../informatiemodel%20en%20begrippen/begrippen.md)); iedereen raadpleegt het aanbod ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)), dus iedereen kan een portfolio plotten *(afgeleid)*.
-- **O5** "De GEMMA-view toont de relaties tussen pakketten en referentiecomponenten. De oplossing is voorbereid op het tonen van de relaties met andere referentieconcepten zoals applicatieservices of diensten." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
-- **O6** Een applicatie uit een applicatieoverzicht staat in de nodes van de referentiecomponenten waarvoor het gebruik *wordt gebruikt voor* ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)); een applicatie uit een portfolio in die waarvoor de applicatie *is geschikt voor* ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)) *(afgeleid: de opgave van de afnemer en die van de aanbieder, zoals in de huidige export, [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#ameff-export-van-de-huidige-catalogus-pve-72))*. Elk gebruik *wordt gebruikt voor* minstens één referentieconcept ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), dus elke applicatie uit een applicatieoverzicht heeft een plek op de view.
-- **O7** De applicaties worden geplot in de nodes van de referentiecomponenten, in alle voorkomens op de view, met kleinere nodes naarmate er meer applicaties zijn ([#72](../../bronduidingen/issues/72.md) r21); zo plot ook de export ([72](#72-applicatieoverzicht-exporteren-als-ameff-bestand)).
-- **O8** Ook bij veel applicaties in één referentiecomponent zijn de namen van de applicaties leesbaar ([#72](../../bronduidingen/issues/72.md) r21: kleinere nodes zijn "lelijk bij meer dan 2 applicaties"). Hoe, ontwerpt de leverancier; suggesties zijn een layout-algoritme (zoals tiling) dat de nodes van referentiecomponenten groter maakt, en boven een aantal applicaties (bijvoorbeeld 6) het aantal in de node, met de namen in de tooltip.
-
-*Welke views*
-
-- **O9** "Gebruikers selecteren eerst de GEMMA-view waarop ze het pakketoverzicht geplot willen hebben." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
-- **O10** De keuze bestaat minimaal uit de Softwarecatalogus-views: de views met `Publiceren=Softwarecatalogus en GEMMA Online en redactie`, met referentiecomponenten die groot genoeg zijn om in te plotten. "Het goed weergeven van deze views is minimale eis. Wel moet het mogelijk zijn om ook andere views in de Softwarecatalogus te gebruiken." ([#68](../../bronduidingen/issues/68.md) r4)
-- **O11** Een view toont als titel de korte titel uit `Titel view SWC` als die er is, anders de naam, en daaronder de toelichting (*documentation*) ([#122](../../bronduidingen/issues/122.md) r8; [#68](../../bronduidingen/issues/68.md) r4). Een dubbele korte titel is een fout in de GEMMA, die de GEMMA herstelt ([#122](../../bronduidingen/issues/122.md) r14).
-- **O12** Ook een view uit een ander ingelezen model is te gebruiken; de API vraagt dan views en elementen op uit dat model ([#68](../../bronduidingen/issues/68.md) r10).
-
-*Weergave*
-
-- **O13** "De GEMMA-views maken gebruik van de ArchiMate-symbolen, zoals beschreven op DisplayArchiMateGlossary" ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend)).
-- **O14** "De SVG moet consistent zijn met de visuele stijl en structuur van GEMMA Online." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
-- **O15** Consistent betekent onder meer: elementen en relaties in "`Segoe UI 9 regular`" ([#68](../../bronduidingen/issues/68.md) r16), en een note (legenda) "default links uitlijnen en geen tooltip tonen" ([#68](../../bronduidingen/issues/68.md) r23). De toets is een set testviews met nesting, relaties met bendpoints en labels, kruisende relaties, groupings als achtergrond, elementen uit de motivatielaag en notes met een legenda ([#68](../../bronduidingen/issues/68.md) r4, r10), vergeleken met dezelfde views op GEMMA Online *(afgeleid: [#68](../../bronduidingen/issues/68.md), Inzichten)*.
-- **O16** De weergave werkt in de actuele versies van Edge, Chrome en Firefox, de browsers die bezoekers het meest gebruiken ([#68](../../bronduidingen/issues/68.md) r19; [#160](../../bronduidingen/issues/160.md) r7). Dit geldt voor de hele interface: zie [UX, Vormgeving en componenten](ux-vormgeving.md#breedtes-en-schermformaten).
-- **O17** Een view met het grootste applicatieoverzicht in de catalogus is binnen 3 seconden na de opdracht tot plotten zichtbaar en bedienbaar: de applicaties staan op de view, en tooltips, zoomen en de links werken. Een besluitnemer vond 30 seconden "te lang" en noemde 3 seconden "heel mooi" ([#68](../../bronduidingen/issues/68.md) r11); een grote view kon zichtbaar zijn en pas 20 seconden later bedienbaar ([#160](../../bronduidingen/issues/160.md) r12).
-- **O18** De toets van de laadtijd plot het applicatieoverzicht met de meeste applicaties op de view met de meeste nodes, beide in de catalogus op het moment van de toets (begin 2026: de view *Poster basisbeveiligingsniveau van referentiecomponenten* in het GEMMA-model, map *Views › 6. Thema-architecturen › Privacy en informatiebeveiliging › Informatiebeveiliging* (id-50685fee30484963a4050ea10e6d5e25), 388 nodes, [#160](../../bronduidingen/issues/160.md) r13). De norm geldt in elk van de actuele versies van Edge, Chrome en Firefox, zonder extensies, op een laptop met een Intel Core i5 of gelijkwaardig, 16 GB werkgeheugen en een SSD ([#160](../../bronduidingen/issues/160.md) r9).
-- **O19** De poster in 3 seconden is de grens: een view met niet meer nodes dan die poster is zichtbaar en bedienbaar binnen de norm; een view met meer nodes is een grote view, en tijdens het laden ziet de gebruiker dat het even kan duren (besluit van de redacteur, 2026-12-03; [#160](../../bronduidingen/issues/160.md) r11, r12).
-- **O20** "De SVG bevat de definities van de getoonde elementen en toont deze als over een element wordt gehovered." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend)); dat is de uitleg van [75](#75-uitleg-bij-gemma-concepten). Elk element in de view linkt via een icoon naar GEMMA Online ([76](#76-doorverwijzen-naar-gemma-online)).
-
-*Inzoomen en downloaden*
-
-- **O21** "Gebruikers kunnen inzoomen op specifieke delen." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend))
-- **O22** Zoomen is soepel, met verschuiven, een knop om terug te gaan naar de beginstand, ondersteuning van touchscreens en een scherpe weergave bij elke zoom ([#123](../../bronduidingen/issues/123.md), beschrijving); zoomen met het muiswiel en slepen, met knoppen voor plus, min en reset ([#123](../../bronduidingen/issues/123.md) r11, r12).
-- **O23** Bij de plaat staat een korte uitleg over zoomen en navigeren ([#123](../../bronduidingen/issues/123.md) r11: "In het definitieve ontwerp zal er nog een uitleg nodig zijn").
-- **O24** Zoomen, verschuiven, reset en de links in de view zijn ook met het toetsenbord te bedienen *(afgeleid: "De softwarecatalogus voldoet aan de eisen van digitoegankelijk", PvE 89, wettelijke eis; WCAG eist dat alle functionaliteit met het toetsenbord bedienbaar is)*.
-- **O25** Een knop opent de view op volledige schermgrootte.
-- **O26** "De GEMMA-view kan worden gedownload als SVG-bestand." en "De gedownloade SVG bevat duidelijke en correcte informatie." ([document, rij 77](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md#pve-77-plotten-op-views-aanvullend)); duidelijk en correct, en consistent met GEMMA Online, is getoetst met de vergelijking van de testviews hierboven.
-
-*Wie*
-
-- **O27** De autorisatiematrix geeft bij "Plotten op views" "Ja" aan de aanbod-beheerder, de gebruik-beheerder, de gebruik-raadpleger, de functioneel beheerder en de VNG-raadpleger ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O28** Ook een bezoeker, met of zonder account, plot: portfolio's, geen applicatieoverzichten, want die mag hij niet inzien ([Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik)). De autorisatiematrix, die de bezoeker bij "Plotten op views" "Nee" geeft (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
-
-*Plaat als menu (wens)*
-
-- **O29** Wens: de startpagina toont de GEMMA-applicatiearchitectuur met klikbare referentiecomponenten; een klik toont de geschikte applicaties. De weergave is die van deze eis; beginschermen per rol staan in [Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol).
-- **O30** Wens: in een formulier kiest de gebruiker referentiecomponenten ook door ze op die plaat aan te klikken, naast de keuzelijst van [75](#75-uitleg-bij-gemma-concepten).
+- [C8 View kiezen](#c8-view-kiezen)
+- [C9 Applicatieoverzicht of portfolio plotten](#c9-applicatieoverzicht-of-portfolio-plotten)
+- [C10 Geplotte software bekijken](#c10-geplotte-software-bekijken)
+- [C11 View weergeven zoals op GEMMA Online](#c11-view-weergeven-zoals-op-gemma-online)
+- [C12 Zoomen en verschuiven](#c12-zoomen-en-verschuiven)
+- [C13 Element op de view bekijken](#c13-element-op-de-view-bekijken)
+- [C14 Grote view openen](#c14-grote-view-openen)
+- [C15 View downloaden](#c15-view-downloaden)
+- [C25 Tweede model inlezen](#c25-tweede-model-inlezen)
+- [C29 Applicaties vinden op de plaat (wens)](#c29-applicaties-vinden-op-de-plaat-wens)
+- [C30 Referentiecomponent kiezen op de plaat (wens)](#c30-referentiecomponent-kiezen-op-de-plaat-wens)
 
 **Conflicten**
 
@@ -364,3 +231,563 @@ Geen.
 **Open vragen**
 
 Geen.
+
+## Acceptatiecriteria
+
+De eisen hierboven noemen elk hun criteria; hoe je een criterium leest, staat in de [Leeswijzer](../leeswijzer.md#criteria-in-clusters). De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+Een *concept* is een onderdeel van de GEMMA, zoals een referentiecomponent, standaard of bedrijfsfunctie. Een *view* is een architectuurplaat uit de GEMMA. *Software* is een applicatie of systeemsoftware. De testbestanden staan in de [testdatabase](../testdatabase/testdatabase.md#testbestanden).
+
+### 1. Concepten vinden en begrijpen (iedereen; PvE 74, 75, 76)
+
+Dekt: [GEMMA-concepten ontsluiten (74)](#74-gemma-concepten-ontsluiten), [Uitleg bij GEMMA-concepten (75)](#75-uitleg-bij-gemma-concepten), [Doorverwijzen naar GEMMA Online (76)](#76-doorverwijzen-naar-gemma-online).
+
+Bronnen: [Acceptatiecriteria SWC component referentiearchitectuur (2024-12-17)](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); [#69](../../bronduidingen/issues/69.md) r5, r8; [#106](../../bronduidingen/issues/106.md); [#122](../../bronduidingen/issues/122.md) r14; [#146](../../bronduidingen/issues/146.md) r3, r4; [GEMMA-architectuurmodel, release 2026-10-02](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+
+#### C1 Filteren op concepten
+
+Iedereen, ook zonder account, filtert het aanbod op concepten uit de GEMMA:
+
+- referentiecomponenten, technologiecomponenten en standaarden;
+- applicatieservices, alleen de bovenste van hun hiërarchie, per doelgroep;
+- bedrijfsfuncties, als hiërarchie onder de GEMMA-domeinen, tot en met de elementen met `GEMMA type=Bedrijfsfunctie`;
+- doelgroepen en GEMMA-domeinen, elk ook als eigen filter.
+
+Het resultaat is de software die geschikt is voor een component die bij de keuze hoort:
+
+- bij een applicatieservice: de componenten die haar, of een service eronder, realiseren *(automatisch)*;
+- bij een bedrijfsfunctie: de componenten met een applicatieservice die haar, of een functie eronder, ondersteunt *(automatisch)*;
+- bij een doelgroep of domein: de componenten met een applicatieservice uit een groep van die doelgroep of dat domein, en bij een domein ook die van zijn bedrijfsfuncties *(automatisch)*.
+
+Filters, zoekresultaten en keuzelijsten tonen alleen concepten met de architectuurstatus In gebruik of Einde ondersteuning:
+
+- een concept In ontwikkeling of zonder status is er niet te zien;
+- voor een standaardversie telt de architectuurstatus van haar standaard; haar eigen beheerstatus staat erbij;
+- voor applicatieservices, bedrijfsfuncties, doelgroepen en domeinen geldt dit niet: die staan er altijd.
+
+De catalogus herkent een concept aan zijn ArchiMate-type en GEMMA type ([Eisen aan het logisch model](../informatiemodel%20en%20begrippen/eisen-aan-het-logisch-model.md)) *(automatisch)*. Een applicatieservice is een `ApplicationService` en een bedrijfsfunctie een `BusinessFunction`. Een doelgroep is een `BusinessRole` met `GEMMA subtype=Doelgroep` en een domein een `Grouping` met `GEMMA subtype=Domein`; zodra de GEMMA het subtype niet meer gebruikt, geldt daar het GEMMA type.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: filter op de applicatieservice Beheren van zaken → Zaaksysteem.
+- Bezoeker: filter op de bedrijfsfunctie Waardering en heffing → Belastingsysteem.
+- Bezoeker: filter bij *GEMMA-domeinen* op Publieksdiensten → Belastingsysteem, niet Zaaksysteem.
+- Pieter: filter bij *Doelgroep* op Inwoners en ondernemers → Servicebus, Burgerloket en Afsprakenmodule, niet Zaaksysteem.
+- Bezoeker: zoek in het filter op referentiecomponenten Notificatierouteringcomponent → Niet gevonden: zij is in ontwikkeling.
+
+</small>
+</dd></dl>
+
+#### C2 Zoeken op een concept
+
+Wie vrij zoekt op de naam van een referentiecomponent, technologiecomponent of standaard, vindt ook de software die eraan gekoppeld is.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: zoek Belastingencomponent → Onder meer Belastingsysteem.
+- Bezoeker: zoek StUF ZKN → Onder meer Zaaksysteem.
+
+</small>
+</dd></dl>
+
+#### C3 Uitleg bij een concept bekijken
+
+Iedereen opent de uitleg bij een concept, overal waar de catalogus het toont: in filters, lijsten, keuzelijsten en bij software.
+
+- de uitleg is de definitie en, als de GEMMA die heeft, de toelichting;
+- bij een standaard staan ook de beheerder en een link naar de standaard;
+- de teksten komen uit de ingelezen release en veranderen mee met een nieuwe *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Zaaksysteem en daar de uitleg bij Generiek zaakafhandelcomponent → *Definitie*: Component voor het afhandelen van zaken van alle typen. Ook een *Toelichting*.
+- Bezoeker: open in het filter de uitleg bij Baliecomponent → Alleen een *Definitie*.
+
+</small>
+</dd></dl>
+
+#### C4 Doorklikken naar GEMMA Online
+
+Bij elk concept staat een link naar zijn pagina op GEMMA Online:
+
+- de pagina opent in een nieuw tabblad;
+- het adres is de basis-URL met `/wiki/GEMMA/id-` en het Object ID van het concept, niet zijn ArchiMate-ID;
+- een concept zonder Object ID heeft geen link en geen icoon.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: klik bij Zaaksysteem op de link van Generiek zaakafhandelcomponent → Een nieuw tabblad, met een adres dat eindigt op `/wiki/GEMMA/id-f2dfbd0b-9d36-405c-bdbe-827f3296de29`.
+- Bezoeker: klik bij Zaaksysteem op de link van StUF ZKN 3.10 → Haar pagina op GEMMA Online.
+
+</small>
+</dd></dl>
+
+#### C5 Concept kiezen in een formulier
+
+De gebruiker kiest een concept in een keuzelijst, bijvoorbeeld een referentiecomponent bij een applicatie of een gebruik:
+
+- hij zoekt op naam en definitie;
+- bij elke optie staat de definitie;
+- een concept met de architectuurstatus Einde ondersteuning is niet meer te kiezen, maar blijft staan waar het al gekozen was;
+- een concept zonder Object ID is niet te kiezen: de catalogus legt elke keuze vast op het Object ID.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: open bij Zaaksysteem de keuzelijst van *Referentiecomponenten* en typ balie → Onder meer Baliecomponent, met haar definitie.
+- Sanne: typ subsidieaanvragen → Subsidiecomponent, gevonden op haar definitie.
+- Sanne: open bij Archiefpakket de keuzelijst van *Ondersteunde standaarden* en typ TMLO → Niet te kiezen: TMLO heeft Einde ondersteuning. Annuleer.
+
+</small>
+</dd></dl>
+
+### 2. Concepten en links beheren (functioneel beheerder; PvE 74, 76)
+
+Dekt: [GEMMA-concepten ontsluiten (74)](#74-gemma-concepten-ontsluiten), [Doorverwijzen naar GEMMA Online (76)](#76-doorverwijzen-naar-gemma-online).
+
+Bronnen: [Acceptatiecriteria SWC component referentiearchitectuur (2024-12-17)](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); [#71](../../bronduidingen/issues/71.md) r13.
+
+#### C6 Alle concepten bekijken
+
+De functioneel beheerder bekijkt in de beheerschermen alle concepten van de release:
+
+- met elke architectuurstatus, ook In ontwikkeling en zonder status;
+- hij kan ze niet wijzigen: dat gaat met een nieuwe release.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: zoek in de beheerschermen Notificatierouteringcomponent → Gevonden, met *Status in de GEMMA* In ontwikkeling.
+- Fatima: wijzig haar *Definitie* → Dat kan niet.
+
+</small>
+</dd></dl>
+
+#### C7 Basis-URL instellen
+
+De functioneel beheerder stelt de basis-URL van GEMMA Online in:
+
+- in de configuratie, los van het importeren van een release;
+- de acceptatieomgeving en de productieomgeving hebben elk een eigen basis-URL, naar de testversie en de productieversie van GEMMA Online.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: noteer de basis-URL en wijzig haar in `https://gemma.example` → Opgeslagen.
+- Bezoeker: klik bij Zaaksysteem op de link van Generiek zaakafhandelcomponent → Een adres dat begint met `https://gemma.example/wiki/GEMMA/id-`.
+- Fatima: zet de oude basis-URL terug → Opgeslagen.
+
+</small>
+</dd></dl>
+
+### 3. Plotten op een view (iedereen; PvE 75, 76, 77)
+
+Dekt: [Uitleg bij GEMMA-concepten (75)](#75-uitleg-bij-gemma-concepten), [Doorverwijzen naar GEMMA Online (76)](#76-doorverwijzen-naar-gemma-online), [Applicatieoverzichten plotten op een view (77)](#77-applicatieoverzichten-plotten-op-een-view).
+
+Bronnen: [Acceptatiecriteria SWC component referentiearchitectuur (2024-12-17)](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12; [#68](../../bronduidingen/issues/68.md) r4, r10, r11, r16, r23; [#69](../../bronduidingen/issues/69.md) r5, r12; [#72](../../bronduidingen/issues/72.md) r21; [#106](../../bronduidingen/issues/106.md); [#122](../../bronduidingen/issues/122.md) r8, r14; [#123](../../bronduidingen/issues/123.md) r11, r12; [#146](../../bronduidingen/issues/146.md); [#160](../../bronduidingen/issues/160.md) r9, r11, r12, r13; [Archi-model Softwarecatalogus, werkbestand 2026-12-03 (tweede stand)](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md).
+
+#### C8 View kiezen
+
+De gebruiker kiest eerst de view waarop hij wil plotten:
+
+- minstens uit alle Softwarecatalogus-views: de views met `Publiceren=Softwarecatalogus en GEMMA Online en redactie`, die altijd goed worden weergegeven;
+- andere views van de GEMMA kan hij ook gebruiken;
+- elke view heeft als titel haar korte titel (`Titel view SWC`), of haar naam als zij die niet heeft, met daaronder haar toelichting.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: kies in het applicatieoverzicht van Gemeente Oost voor plotten → Een keuze uit views, met onder meer Applicatieservices publieksdiensten, Bedrijfsfuncties bestuur en Referentiecomponentenlandschap.
+- Pieter: kies Applicatieservices publieksdiensten → De view, met die titel en een toelichting die begint met Overzicht van referentiecomponenten.
+
+</small>
+</dd></dl>
+
+#### C9 Applicatieoverzicht of portfolio plotten
+
+De gebruiker plot software op de gekozen view:
+
+- iedereen plot het portfolio van een aanbieder, met de software die hij mag zien;
+- gebruikers van gemeenten, samenwerkingen en VNG plotten ook de applicatieoverzichten die zij mogen inzien;
+- de view toont wat in het overzicht op dat moment is gefilterd;
+- software uit een applicatieoverzicht staat bij de referentiecomponenten en technologiecomponenten waarvoor de afnemer haar gebruikt, software uit een portfolio bij die waarvoor zij geschikt is;
+- een voorgesteld gebruik staat er pas op als de afnemer het heeft bevestigd;
+- later zijn ook andere soorten concepten te plotten, zoals applicatieservices, zonder nieuwe functionaliteit *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: bekijk de geplotte view → Zaaksysteem in Generiek zaakafhandelcomponent, en Belastingsysteem in Belastingencomponent.
+- Pieter: filter het applicatieoverzicht op *Status van het gebruik* In productie en plot het op dezelfde view → Alleen Zaaksysteem.
+- Ria: plot het applicatieoverzicht van Gemeente West op dezelfde view → Zaaksysteem, Burgerloket in Mijngemeentecomponent, en Belastingsysteem, dat Samenwerking Ring voor West registreerde.
+- Bezoeker: plot het portfolio van Leverancier Zuid op dezelfde view → Belastingsysteem in Belastingencomponent.
+- Bezoeker: zoek een manier om een applicatieoverzicht te plotten → Die is er niet.
+
+</small>
+</dd></dl>
+
+#### C10 Geplotte software bekijken
+
+De gebruiker ziet op de view waar zijn software staat:
+
+- in elk voorkomen van het concept op de view;
+- de namen zijn leesbaar, ook bij veel applicaties in één referentiecomponent; hoe, ontwerpt de bouwer, bijvoorbeeld met grotere nodes, of boven een aantal applicaties het aantal in de node en de namen in de tooltip;
+- bij de view staat welke software er niet op staat, omdat haar concept niet op deze view voorkomt of niet bekend is.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: plot het hele applicatieoverzicht van Gemeente Oost op Applicatieservices publieksdiensten → Belastingsysteem staat er drie keer, steeds in Belastingencomponent.
+- Pieter: plot het op Bedrijfsfuncties bestuur → Een view zonder applicaties, met de melding dat Zaaksysteem en Belastingsysteem er niet op staan.
+- Testrapport: tien applicaties in één referentiecomponent, waarvan alle namen te lezen zijn.
+
+</small>
+</dd></dl>
+
+#### C11 View weergeven zoals op GEMMA Online
+
+De gebruiker ziet dezelfde plaat als op GEMMA Online, met zijn software erin:
+
+- met de ArchiMate-symbolen, de stijl en de structuur van GEMMA Online, en dezelfde elementen, ook die in ontwikkeling zijn;
+- tekst van elementen en relaties in Segoe UI 9 regular;
+- een note, zoals een legenda, is links uitgelijnd en heeft geen tooltip.
+
+De toets is een set testviews met nesting, relaties met knikpunten en labels, kruisende relaties, een grouping als achtergrond, elementen uit de motivatielaag en een legenda.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Applicatieservices publieksdiensten in de catalogus en op GEMMA Online → Dezelfde elementen, symbolen, kleuren en indeling.
+- Testrapport: de testviews naast dezelfde views op GEMMA Online.
+
+</small>
+</dd></dl>
+
+#### C12 Zoomen en verschuiven
+
+De gebruiker zoomt in op een deel van de view en verschuift haar:
+
+- met het muiswiel en slepen, met knoppen voor plus, min en de beginstand, en met een touchscreen;
+- zoomen, verschuiven, de beginstand en de links gaan ook met het toetsenbord;
+- de weergave is scherp bij elke zoom;
+- een knop opent de view op het volledige scherm;
+- bij de view staat een korte uitleg over zoomen en navigeren.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: zoom met het muiswiel ver in op Belastingencomponent en versleep de view → Zij beweegt soepel mee en de tekst blijft scherp.
+- Pieter: kies de knop voor de beginstand → De hele view, zoals bij het openen.
+- Pieter: zoom, verschuif en open een link met alleen het toetsenbord → Alles werkt.
+- Pieter: open de view op het volledige scherm → Zij vult het scherm.
+- Testrapport: zoomen en verschuiven op een touchscreen.
+
+</small>
+</dd></dl>
+
+#### C13 Element op de view bekijken
+
+De gebruiker bekijkt een element van de GEMMA op de view:
+
+- wie het element aanwijst, ziet de uitleg van Uitleg bij een concept bekijken ([C3](#c3-uitleg-bij-een-concept-bekijken));
+- achter de naam staat een icoon dat doorklikt naar GEMMA Online (C4); alleen het icoon is aanklikbaar, de rest van het element niet;
+- boven het icoon is de muisaanwijzer een klikvinger, boven het element een sleephand.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: wijs Belastingencomponent aan → Een sleephand, en de tekst Component voor het heffen van gemeentelijke belastingen, leges en retributies.
+- Pieter: wijs het icoon aan en klik erop → Een klikvinger; daarna opent de pagina van Belastingencomponent op GEMMA Online in een nieuw tabblad.
+
+</small>
+</dd></dl>
+
+#### C14 Grote view openen
+
+De gebruiker hoeft niet lang op een view te wachten:
+
+- een view met hoogstens 388 nodes is binnen 3 seconden na de opdracht zichtbaar en bedienbaar: de software staat erop, en tooltips, zoomen en links werken;
+- bij een grotere view ziet hij tijdens het laden dat het even kan duren.
+
+De norm geldt in de actuele versies van Edge, Chrome en Firefox, zonder extensies, op een laptop met een Intel Core i5 of gelijkwaardig, 16 GB werkgeheugen en een SSD. De toets plot het applicatieoverzicht met de meeste applicaties in de catalogus op de view Poster basisbeveiligingsniveau van referentiecomponenten (388 nodes in de release van 2026-10-02).
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: plot het applicatieoverzicht op Poster betrouwbaarheidscriteria van referentiecomponenten (568 nodes) → Eerst de melding dat het even kan duren, daarna de view met Zaaksysteem en Belastingsysteem.
+- Testrapport: de laadtijd in de drie browsers, volgens de toets hierboven.
+
+</small>
+</dd></dl>
+
+#### C15 View downloaden
+
+De gebruiker downloadt de view als SVG-bestand, met de geplotte software, de tooltips en de links erin.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: plot het applicatieoverzicht op Applicatieservices publieksdiensten, download de view en open het bestand in de browser → Dezelfde plaat, met Zaaksysteem en Belastingsysteem.
+- Pieter: wijs in het bestand Belastingencomponent aan → De definitie.
+
+</small>
+</dd></dl>
+
+### 4. Exporteren naar een architectuurtool (PvE 72)
+
+Dekt: [Applicatieoverzicht exporteren als AMEFF-bestand (72)](#72-applicatieoverzicht-exporteren-als-ameff-bestand).
+
+Bronnen: [Acceptatiecriteria SWC component referentiearchitectuur (2024-12-17)](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.3, §12; [#72](../../bronduidingen/issues/72.md) r34; [#114](../../bronduidingen/issues/114.md) r6; [Archi-model Softwarecatalogus, werkbestand 2026-12-03 (tweede stand)](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md).
+
+#### C16 Overzicht exporteren
+
+De gebruiker exporteert een overzicht als architectuurmodel, met een knop bij het overzicht, naast de andere exports:
+
+- een gebruik-beheerder, gebruik-raadpleger en VNG-raadpleger: elk applicatieoverzicht dat zij mogen inzien; een aanbod-beheerder: het portfolio van de eigen organisatie; een functioneel beheerder: beide, van elke organisatie; een bezoeker: niets;
+- hij kiest AMEFF of het eigen formaat van Archi (`.archimate`);
+- de export bevat de software en koppelingen die op dat moment zijn gefilterd; software die alleen als kant of intermediair bij zo'n koppeling hoort, gaat mee zonder relatie met een concept;
+- een voorgesteld gebruik gaat pas mee als de afnemer het heeft bevestigd;
+- interne gegevens van een gebruik gaan nooit mee;
+- de bestandsnaam bevat de datum en de naam van de organisatie zonder haar soort, zoals `01-05-2025_Softwarecatalogus_AMEFF_export_Zeist.xml`.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: exporteer het applicatieoverzicht van Gemeente Oost, zonder filter, als AMEFF → Een bestand met de datum van vandaag, dat eindigt op `_Softwarecatalogus_AMEFF_export_Oost.xml`.
+- Pieter: exporteer het ook als `.archimate` → Een tweede bestand.
+- Ria: exporteer het applicatieoverzicht van Gemeente West → Een bestand dat eindigt op `_West.xml`.
+- Sanne: exporteer het portfolio van Leverancier Noord → Een bestand dat eindigt op `_Noord.xml`.
+- Sanne: open het portfolio van Leverancier Zuid en zoek de export → Die is er niet.
+- Bezoeker: open het portfolio van Leverancier Noord en zoek de export → Die is er niet.
+
+</small>
+</dd></dl>
+
+#### C17 Export openen in Archi
+
+De gebruiker opent het bestand in de architectuurtool Archi, zonder foutmelding:
+
+- het model is de referentiearchitectuur van de sector van de organisatie, in de release van de catalogus, met de software en koppelingen erin; voor een gemeente de GEMMA;
+- het model heet naar de organisatie, zonder haar soort, en heeft als eigenschappen de exportdatum en de GEMMA-release;
+- alles wat de catalogus toevoegt, ook een relatie of view, heeft de eigenschap `Bron=Softwarecatalogus` en een eigen Object ID, en staat in een eigen map: *Applicaties (Softwarecatalogus)*, *Relaties (Softwarecatalogus)* of *Views (Softwarecatalogus)*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het AMEFF-bestand van Oost in Archi → Geen foutmelding; het model heet Oost, met de datum van vandaag en release 2026-10-02.
+- Pieter: open de map Applicaties (Softwarecatalogus) → Zaaksysteem en Belastingsysteem, elk met `Bron=Softwarecatalogus` en een Object ID.
+- Pieter: zoek in het model de interne notitie Contract loopt tot eind volgend jaar → Niet gevonden.
+- Pieter: open het `.archimate`-bestand in Archi → Hetzelfde model.
+
+</small>
+</dd></dl>
+
+#### C18 Geëxporteerde software, koppelingen en views bekijken
+
+De gebruiker vindt in het model terug wat de catalogus toont:
+
+- elk softwareproduct is een element met zijn omschrijving, aanbieder en leverbaarheid, en bij een applicatieoverzicht de gebruiksstatus en de gebruikte versies;
+- per concept heeft het een specialisatierelatie: *wordt gebruikt voor* bij een applicatieoverzicht, *is geschikt voor* bij een portfolio;
+- elke koppeling is een flow-relatie in de richting van de gegevens, tussen twee applicaties of met een buitengemeentelijke voorziening, en bij twee richtingen twee flow-relaties; met relaties naar de intermediair en naar de standaardversies die de afnemer bij haar gebruik opgaf;
+- bij een applicatieoverzicht gaat elke koppeling mee waarvan de afnemer een gebruik heeft, wie haar gegevens ook bijhoudt; bij een portfolio de aangeboden koppelingen van de eigen organisatie, met de standaardversies van hun aansluitingen;
+- van elke Softwarecatalogus-view is er een kopie met de software erop, geplot zoals in de catalogus, met als naam de korte titel en de naam van de organisatie.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: bekijk in Archi de relaties van Zaaksysteem in het model Oost → *Wordt gebruikt voor* naar Generiek zaakafhandelcomponent, een flow-relatie naar Belastingsysteem en een van LV-BAG naar Zaaksysteem.
+- Pieter: bekijk de eigenschappen van Belastingsysteem → Leverancier Zuid, Gepland en versie 1.0.
+- Pieter: open de view Applicatieservices publieksdiensten Oost → Zaaksysteem en Belastingsysteem op dezelfde plek als in de catalogus.
+- Sanne: open de export van Noord in Archi en bekijk de relaties van Zaaksysteem → *Is geschikt voor* naar Generiek zaakafhandelcomponent, en koppeling 2 met Servicebus als intermediair.
+
+</small>
+</dd></dl>
+
+#### C19 Eigen architectuurmodel bijwerken
+
+Een architect werkt zijn eigen model telkens bij met een nieuwe export: elk object dat de catalogus toevoegt, houdt bij elke export hetzelfde Object ID en ArchiMate-ID, zodat Archi het bijwerkt en niet verdubbelt.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: wijzig bij het gebruik van Belastingsysteem *Status van het gebruik* in In productie en exporteer opnieuw als `.archimate` → Een nieuw bestand.
+- Pieter: importeer dat bestand in Archi in het model van de vorige export → Belastingsysteem staat er één keer in, met In productie.
+
+</small>
+</dd></dl>
+
+### 5. Nieuwe release inlezen (functioneel beheerder; PvE 73, 74, 77)
+
+Dekt: [Een nieuwe GEMMA-release importeren (73)](#73-een-nieuwe-gemma-release-importeren), [GEMMA-concepten ontsluiten (74)](#74-gemma-concepten-ontsluiten), [Applicatieoverzichten plotten op een view (77)](#77-applicatieoverzichten-plotten-op-een-view).
+
+Bronnen: [Acceptatiecriteria SWC component referentiearchitectuur (2024-12-17)](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12; [#68](../../bronduidingen/issues/68.md) r10; [#71](../../bronduidingen/issues/71.md) r7, r13; [#72](../../bronduidingen/issues/72.md) r27; [#122](../../bronduidingen/issues/122.md) r14; [#146](../../bronduidingen/issues/146.md); [#148](../../bronduidingen/issues/148.md); [GEMMA-architectuurmodel, release 2026-10-02](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+
+#### C20 Release importeren
+
+De functioneel beheerder importeert zelf een nieuwe release van de GEMMA, met alleen de documentatie:
+
+- hij kiest een bestand in AMEFF of het formaat van Archi (`.archimate`);
+- de import werkt alle elementen, relaties en views bij, en verwijdert wat er niet meer in staat;
+- de import duurt hoogstens 2 minuten per 14 MB;
+- daarna gebruikt de hele catalogus deze ene release, en iedereen ziet de versie en de datum.
+
+Alleen de functioneel beheerder kan importeren. Of het zonder hulp lukt, blijkt uit een gebruikerstest.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: importeer de Testrelease, met alleen de documentatie → Binnen 2 minuten klaar, met een overzicht van het resultaat.
+- Bezoeker: bekijk welke release de catalogus gebruikt → *Release: Versie* Testrelease.
+- Pieter: zoek een manier om een release te importeren → Die is er niet.
+- Testrapport: de gebruikerstest, waarin een functioneel beheerder zonder hulp een release importeert.
+
+</small>
+</dd></dl>
+
+#### C21 Resultaat van de import bekijken
+
+De functioneel beheerder ziet na de import:
+
+- hoeveel views, elementen en relaties zijn toegevoegd, gewijzigd en verwijderd;
+- waarschuwingen, zoals een element zonder Object ID en een korte titel die twee views hebben;
+- welke software, gebruiken en koppelingen een relatie hebben met een concept dat niet meer in de release staat.
+
+De catalogus stuurt aanbieders en afnemers daarover geen signaal; de functioneel beheerder benadert hen zo nodig zelf.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: bekijk het resultaat → Elementen: 1 toegevoegd, 2 gewijzigd, 1 verwijderd. Relaties: 32 verwijderd. Views: 34 gewijzigd.
+- Fatima: bekijk de waarschuwingen → Testcomponent heeft geen Object ID, en twee views heten Bedrijfsfuncties bestuur.
+- Fatima: bekijk welke relaties niet meer worden getoond → Mijngemeentecomponent bij Burgerloket en Afsprakenmodule, en bij het gebruik van Burgerloket door Gemeente West.
+- Wim: open de werkvoorraad → Geen signaal over Mijngemeentecomponent.
+
+</small>
+</dd></dl>
+
+#### C22 Mislukte import herstellen
+
+De functioneel beheerder krijgt bij een ongeldig bestand of een mislukte import een foutmelding:
+
+- zij noemt het element of de regel, wat er mis is en wat hij moet corrigeren;
+- een AMEFF-bestand is geldig als het voldoet aan het XML-schema van het ArchiMate Exchange Format;
+- de catalogus houdt of herstelt vanzelf de vorige release, zonder verlies van gegevens.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: importeer het Ongeldige bestand → Een foutmelding die Baliecomponent noemt, en zegt dat het type niet bestaat.
+- Bezoeker: bekijk welke release de catalogus gebruikt → Nog steeds Testrelease.
+- Testrapport: een import die halverwege stopt, laat de vorige release en alle relaties staan.
+
+</small>
+</dd></dl>
+
+#### C23 Gewijzigd concept bekijken
+
+Wijzigt een concept in een nieuwe release, dan houdt het zijn relaties met software, gebruiken en koppelingen:
+
+- het Object ID bepaalt of het hetzelfde concept is, niet de naam of het ArchiMate-ID *(automatisch)*;
+- krijgt het de architectuurstatus Einde ondersteuning, dan blijft het staan waar het gekozen was, en is het niet meer nieuw te kiezen;
+- eigenschappen herkent de catalogus aan hun naam, niet aan hun technische sleutel *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Belastingsysteem → Bij *Referentiecomponenten* staat Component gemeentelijke belastingen, de nieuwe naam van Belastingencomponent.
+- Sanne: open Archiefpakket → Archiefbeheercomponent staat er nog, met *Status in de GEMMA* Einde ondersteuning.
+- Sanne: open bij Zaaksysteem de keuzelijst van *Referentiecomponenten* en typ archiefbeheer → Archiefbeheercomponent is niet te kiezen.
+- Sanne: typ Testcomponent → Niet te kiezen: zij heeft geen Object ID. Annuleer.
+- Bezoeker: zoek in het filter op referentiecomponenten Testcomponent → Gevonden, zonder icoon naar GEMMA Online.
+
+</small>
+</dd></dl>
+
+#### C24 Verdwenen concept bekijken
+
+Staat een concept niet meer in de nieuwe release, dan toont de catalogus het nergens meer, ook niet bij software, op een view en in een export:
+
+- de software, het gebruik en de koppeling blijven bestaan en zijn te wijzigen, ook zonder ander concept;
+- de catalogus bewaart de relatie *(automatisch)*;
+- komt het concept met hetzelfde Object ID terug in een latere release, dan is de relatie er weer.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: open het gebruik van Burgerloket door Gemeente West → Het gebruik staat er nog; bij *Gebruikt voor* staat niets.
+- Wim: plot het applicatieoverzicht van Gemeente West op Applicatieservices publieksdiensten → Burgerloket staat er niet op, en de melding noemt het.
+- Fatima: importeer de Release 2026-10-02, als `.archimate` → Geïmporteerd; *Release: Versie* is weer 2026-10-02.
+- Wim: open het gebruik van Burgerloket → Bij *Gebruikt voor* weer Mijngemeentecomponent.
+
+</small>
+</dd></dl>
+
+#### C25 Tweede model inlezen
+
+De functioneel beheerder leest naast de GEMMA een ander model in, bijvoorbeeld de referentiearchitectuur van een andere sector:
+
+- elk model heeft een eigen model-ID, en overschrijft een ander model niet;
+- van elke referentiearchitectuur is er één actuele release;
+- de views van elk model zijn te gebruiken om op te plotten;
+- een nieuwe soort concept vraagt geen nieuwe functionaliteit *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Testrapport: een tweede model naast de GEMMA, met een view waarop is geplot; de concepten, views en relaties van de GEMMA zijn niet veranderd.
+
+</small>
+</dd></dl>
+
+#### C26 Standaarden van een voorziening afleiden
+
+De import bepaalt welke standaarden bij een buitengemeentelijke voorziening horen, uit de applicatieservices die zij in de GEMMA realiseert *(automatisch)*. Wie bij een koppeling de standaard aan de kant van de voorziening kiest, krijgt die standaarden.
+
+<dl><dd><small><em>Test:</em> bij het registreren van een koppeling ([Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling)).</small></dd></dl>
+
+### 6. GEMMA-API (iedereen; PvE 74, 75)
+
+Dekt: [GEMMA-concepten ontsluiten (74)](#74-gemma-concepten-ontsluiten), [Uitleg bij GEMMA-concepten (75)](#75-uitleg-bij-gemma-concepten).
+
+Bronnen: [Acceptatiecriteria SWC component referentiearchitectuur (2024-12-17)](../../bronduidingen/documenten/acceptatiecriteria-referentiearchitectuur-2024-12-17.md); [#70](../../bronduidingen/issues/70.md) r14, r18; [#106](../../bronduidingen/issues/106.md); [#146](../../bronduidingen/issues/146.md) r3; [#148](../../bronduidingen/issues/148.md).
+
+#### C27 Concepten en views opvragen
+
+Iedereen, ook zonder account, leest de ingelezen modellen via een API, die niets kan wijzigen:
+
+- `/models` geeft de lijst van modellen, elk met zijn release, Object ID, `Publiceren` en `Type model`, zonder de inhoud; elke andere vraag noemt het `model-id`, niet de naam;
+- een element en een relatie hebben hun ArchiMate-type en hun eigenschappen, met de naam van de eigenschap; lege eigenschappen ontbreken;
+- elementen zijn te filteren op ArchiMate-type en eigenschap, relaties op type;
+- zonder ID geeft de API een lijst van views, met een ID de definitie van die view;
+- elk concept heeft een vaste URI met zijn Object ID, dat ook als zoekparameter werkt; in een model zonder Object ID's werkt het ArchiMate-ID;
+- de API geeft alle concepten, met hun definitie en architectuurstatus, ook die in ontwikkeling zijn; wie haar gebruikt, filtert zelf.
+
+Een formaat voor linked data, zoals JSON-LD, komt er pas als een afnemer erom vraagt.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: vraag `/models` op → De GEMMA, met release 2026-10-02.
+- Bezoeker: vraag in de GEMMA het element met Object ID `f2dfbd0b-9d36-405c-bdbe-827f3296de29` op → Generiek zaakafhandelcomponent, met haar definitie en de status In gebruik.
+- Bezoeker: vraag de elementen op met `GEMMA type` Referentiecomponent → Ook Notificatierouteringcomponent, met In ontwikkeling.
+- Testrapport: een wijziging via de API wordt geweigerd; een model zonder Object ID's; filteren van relaties op type; een view met haar definitie.
+
+</small>
+</dd></dl>
+
+#### C28 API uitproberen
+
+Een ontwikkelaar probeert de API uit met alleen haar documentatie. Die legt elke operatie, elke parameter en elk ID uit, en hoe je op een eigenschap filtert.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: volg de documentatie om alle standaarden op te vragen → Een lijst met onder meer RGBZ en StUF ZKN.
+
+</small>
+</dd></dl>
+
+### 7. Plaat als menu (iedereen; PvE 77 (wens))
+
+Dekt: [Applicatieoverzichten plotten op een view (77)](#77-applicatieoverzichten-plotten-op-een-view), onderdeel plaat als menu (wens).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C29 Applicaties vinden op de plaat (wens)
+
+De startpagina toont de applicatiearchitectuur van de GEMMA, weergegeven zoals bij plotten. Wie op een referentiecomponent klikt, ziet de applicaties die ervoor geschikt zijn.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: klik op de startpagina op Belastingencomponent → Belastingsysteem.
+
+</small>
+</dd></dl>
+
+#### C30 Referentiecomponent kiezen op de plaat (wens)
+
+Wie in een formulier referentiecomponenten kiest, kan ze ook op die plaat aanklikken, naast Concept kiezen in een formulier ([C5](#c5-concept-kiezen-in-een-formulier)).
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: kies bij Zaaksysteem *Referentiecomponenten*, open de plaat en klik op Baliecomponent → Zij staat bij *Referentiecomponenten*. Annuleer.
+
+</small>
+</dd></dl>

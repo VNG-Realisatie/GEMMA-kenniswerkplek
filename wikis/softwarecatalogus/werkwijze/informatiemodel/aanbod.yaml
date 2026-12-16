@@ -831,7 +831,7 @@ begrippen:
   kardinaliteit_naar: '1'
   terugnaam: Heeft geregistreerd
   archi: id-c3450ed5db2b4714bb684946f7305f42
-  definitie: 'De organisatie die het softwareproduct registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is. Wie de registrator ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
+  definitie: 'De organisatie die het softwareproduct registreerde (de registrator); verandert alleen als die organisatie bij het samenvoegen opgaat in een andere ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen)), en staat los van wie er eigenaar van is. Wie de registrator ziet: [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*'
   andere_termen: '#143: plaatsvervangend registreren'
   giv:
@@ -848,7 +848,7 @@ begrippen:
   kardinaliteit_naar: '1'
   terugnaam: Heeft geregistreerd
   archi: id-6767c090a8fa49589d791a9aeed62bae
-  definitie: De organisatie die de dienst registreerde (de registrator); verandert nooit en staat los van wie er eigenaar van is.
+  definitie: De organisatie die de dienst registreerde (de registrator); verandert alleen als die organisatie bij het samenvoegen opgaat in een andere ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen)), en staat los van wie er eigenaar van is.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), *geregistreerd door*'
   giv:
     ontbreekt: true
@@ -864,7 +864,7 @@ begrippen:
   kardinaliteit_naar: '1'
   terugnaam: Heeft geregistreerd
   archi: id-031d3b0d2cea4159b45735acdca7079f
-  definitie: De organisatie die de koppeling registreerde (de registrator), een afnemer, een aanbieder of, bij een gemigreerde koppeling, VNG; verandert nooit. Of zij de registratie ook beheert, zegt R3.
+  definitie: De organisatie die de koppeling registreerde (de registrator), een afnemer, een aanbieder of, bij een gemigreerde koppeling, VNG; verandert alleen als die organisatie bij het samenvoegen opgaat in een andere ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen)). Of zij de registratie ook beheert, zegt R3.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), *geregistreerd door*'
   giv:
     ontbreekt: true

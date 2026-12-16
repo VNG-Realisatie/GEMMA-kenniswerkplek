@@ -61,6 +61,12 @@ def test_dubbel_nummer_en_regeleinden_blijven():
     assert "\r\n" in tekst and "\n\n" not in tekst
 
 
+def test_een_link_naar_een_criterium_in_een_cluster_krijgt_geen_nummer():
+    pagina = PAGINA.replace("- Eerste.", "- [C1 Iets doen](#c1-iets-doen)")
+    tekst, nieuw, _ = nummeren.nummer(pagina)
+    assert nieuw == ["63-O1", "63-O2", "12a-O2"] and "- [C1 Iets doen](#c1-iets-doen)\n" in tekst
+
+
 def test_pakketten_overlappen_niet():
     pakketten = sys.modules["pakketten"].PAKKETTEN.values()
     alle = [n for p in pakketten for n in p.pve]

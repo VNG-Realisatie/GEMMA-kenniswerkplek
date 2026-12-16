@@ -67,77 +67,19 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 **Acceptatiecriteria**
 
-*Toegang geven*
-
-- **O1** Een aanbod-beheerder of gebruik-beheerder van een organisatie kan zijn collega's toegang geven tot de catalogus, zonder tussenkomst van VNG Realisatie ([PvE 78](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Met beheerder van de organisatie wordt in deze notitie een aanbod-beheerder of gebruik-beheerder bedoeld. Hiervoor is geen afzonderlijke nieuwe rol vastgesteld." ([document §2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O3** "Een aanbod-beheerder kan een gebruiker toevoegen aan de eigen organisatie." en "Een gebruik-beheerder kan een gebruiker toevoegen aan de eigen organisatie." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O4** "Een beheerder mag gebruikers voor de eigen organisatie aanmaken en hun organisatierechten beheren." ([document §3.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O5** "De beheerder beoordeelt de aanvraag en maakt de gebruiker handmatig aan, of koppelt een bestaand account aan de organisatie met de juiste rol." ([document §4.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd))
-- **O6** "Voor een bestaand account is een nieuwe organisatiekoppeling nodig, geen tweede persoonlijk account." ([document §4.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd))
-- **O7** "Beheerders beheren uitsluitend de organisatiekoppelingen waarvoor zij bevoegd zijn." ([document §3.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O8** "Een organisatiebeheerder kan geen rechten wijzigen voor organisaties waarvoor deze geen beheerrechten heeft." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O9** "Er kunnen meerdere beheerders van een organisatie zijn." ([document §3.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O10** Een beheerder kan alleen rollen kiezen die bij zijn organisatie passen: "De rollen dienen nog gekoppeld te worden het type organisatie" ([#65](../../bronduidingen/issues/65.md) r5).
-- **O11** Dat zijn de gebruikersrollen die passen bij de deelname van de eigen organisatie: aanbod-beheerder bij een aanbieder; gebruik-beheerder en gebruik-raadpleger bij een afnemer. Voorzieningsbrede rollen kent alleen de functioneel beheerder toe.
-- **O12** Toegang geven en een contactpersoon aanwijzen ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)) zijn twee handelingen: de beheerder voegt eerst een gebruiker toe en bepaalt daarna of die contactpersoon is: "Is het eigenlijk 'Gebruiker toevoegen', waarna je daarna pas bepaald of het een contactpersoon is" ([#65](../../bronduidingen/issues/65.md) r13).
-- **O13** De autorisatiematrix geeft bij "Beheren gebruikers en rollen" "Ja (eigen organisatie)" aan de aanbod-beheerder en de gebruik-beheerder, "Ja (alles)" aan de functioneel beheerder, en "Nee" aan de gebruik-raadpleger, de VNG-raadpleger en de bezoeker ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-
-*Uitnodigen en inloggen*
-
-- **O14** Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen. Tot de activering heeft het account de accountstatus uitgenodigd. De functioneel beheerder ziet de verstuurde uitnodigingen in zijn overzicht ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-16).
-- **O15** Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
-- **O16** "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
-- **O17** De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres en telefoonnummer ([#65](../../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Gebruikersaccount; een contactpersoon heeft geen eigen gegevens ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount)).
-
-*Contactpersoon*
-
-- **O19** Contactpersoon is één rol; de relatie bepaalt waarvoor iemand contactpersoon is: de organisatie, een applicatie, een dienst of een gebruik (besluit van de redacteur, 2026-12-13).
-- **O20** Een beheerder wijst de contactpersonen van de eigen organisatie aan, een aanbod-beheerder of gebruik-beheerder de contactpersonen van haar applicaties, diensten of gebruiken, steeds uit de accounts die aan de eigen organisatie gekoppeld zijn ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R9).
-- **O21** Een account zonder voornaam en achternaam is niet te kiezen als contactpersoon, en wie die rol heeft, maakt zijn naam niet leeg ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R8). Een gemigreerde contactpersoon zonder naam is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
-- **O22** Een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R19): die van een aanbieder, en van een applicatie of dienst waarvan de aanbieder de gegevens bijhoudt, is publiek; die van een organisatie die alleen afnemer is, en van een gebruik, wordt gedeeld met andere gemeenten en samenwerkingen. Een account dat nergens contactpersoon voor is, ziet alleen de eigen organisatie (besluit van de redacteur, 2026-12-13).
-- **O23** Het formulier toont bij elke contactpersoon voor wie hij zichtbaar is: bij een aanbieder "Naam publiek zichtbaar, contactgegevens gedeeld met gemeenten, samenwerkingen en VNG" (wie welke gegevens ziet: [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)), bij een afnemer "Gedeeld met andere gemeenten en samenwerkingen" (besluit van de redacteur, 2026-12-13).
-- **O52** Een contactpersoon heeft per organisatie een functie, niet verplicht: zij staat bij de accountkoppeling ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-toegangsbeveiliging)), want iemand kan bij meer organisaties horen, met bij elke een andere functie. De gebruiker zelf en de beheerder van die organisatie kunnen haar wijzigen. Wie het e-mailadres van de contactpersoon ziet, ziet ook zijn functie ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)) (besluit van de redacteur, 2026-12-16).
-- **O24** Elk account logt in met twee factoren, ook een raadpleger; welke factoren, staat in [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
-
-*Continuïteit en inactiviteit*
-
-- **O25** "Een organisatie is zelf verantwoordelijk voor continuïteit van het beheer, bijvoorbeeld bij vertrek of afwezigheid van een beheerder." ([document §3.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-78-collegas-toegang-geven-aanvullend))
-- **O26** "Langdurige inactiviteit leidt niet automatisch tot het intrekken van rechten." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-- **O27** "De beheerder kan voor gebruikers van de eigen organisatie de laatste inlog zien." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-- **O28** Naast de laatste inlog van het account ziet de beheerder de laatste activiteit van de accountkoppeling: wanneer de gebruiker het laatst met de eigen organisatie als actieve organisatie werkte.
-- **O29** De laatste beheerdersrol van een organisatie kan niet worden ingetrokken. Is er toch geen beheerder meer, dan wijst de functioneel beheerder een nieuwe aan langs de route van [80](#80-het-eerste-beheeraccount).
-- **O30** "De organisatie bepaalt zelf of bestaande rechten moeten worden aangepast of ingetrokken." ([document §3.5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-
-*Intrekken*
-
-- **O31** "Een beheerder kan rechten van een gebruiker direct intrekken." ([document §3.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
-- **O32** "Een beheerder kan de rechten of de organisatiekoppeling van een gebruiker voor de eigen organisatie direct verwijderen. Vanaf dat moment mag de gebruiker geen handelingen meer uitvoeren waarvoor die rechten nodig waren." ([document §7.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
-- **O33** "Het intrekken van rechten werkt direct, ook binnen een bestaande sessie." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
-- **O34** "Het intrekken van één rol laat alleen de overige, nog geldige rechten bestaan." ([document §7.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
-- **O35** "Verwijdering van een organisatiekoppeling laat de rechten bij andere organisaties intact." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)) Voorbeeld: "een gebruiker beheert gemeente A, gemeente B en samenwerking C. De beheerder van gemeente A trekt de toegang tot A in. De gebruiker kan daarna nog werken voor B en C, volgens de daar toegekende rechten" ([document §7.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78)).
-- **O36** Trekt een beheerder een accountkoppeling met de eigen organisatie in, dan waarschuwt de catalogus vooraf en noemt hij waar het account voor die organisatie contactpersoon is; na bevestiging vervallen die rollen (R9).
-- **O37** Een applicatie, dienst of gebruik waarvan de contactpersoon vervalt, is een object zonder contactpersoon, zoals een dat er nooit een had ([Aanbod 3](aanbod.md#3-contactpersoon-per-applicatie)); er is geen terugval. Wat vervalt, ziet alleen de organisatie zelf, bij de waarschuwing (besluit van de redacteur, 2026-12-12).
-- **O38** De laatste contactpersoon van een organisatie kan niet worden ingetrokken zonder opvolger.
-- **O39** "Het verwijderen van organisatierechten is een andere handeling dan het verwijderen of blokkeren van het gehele account." ([document §7.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#intrekken-aanvullend-pve-78))
-- **O40** De functioneel beheerder blokkeert (accountstatus geblokkeerd) en verwijdert accounts; een gebruiker kan zijn eigen account verwijderen.
-
-*Eigen gegevens*
-
-- **O41** Naam en e-mailadres beheert de gebruiker zelf; een nieuw e-mailadres geldt pas na bevestiging. Een contactpersoon maakt zijn voornaam en achternaam niet leeg (R8). Een beheerder beheert alleen de accountkoppeling en de gebruikersrollen bij de eigen organisatie.
-
-*Logging*
-
-- **O42** "Wijzigingen in gebruikersrechten worden gelogd." ([document §8](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-- **O43** "Toekenning, wijziging en intrekking van rollen en organisatiekoppelingen zijn herleidbaar in de logging." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-- **O44** De logging legt per gebeurtenis vast ([document §8](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend)):
-  - **O45** "Gebruiker toegevoegd aan organisatie": "Tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie en toegekende rollen."
-  - **O46** "Rol toegekend of gewijzigd": "Tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie, oude en nieuwe rollen."
-  - **O47** "Rol of organisatiekoppeling ingetrokken": "Tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie en ingetrokken rechten."
-  - **O48** "Eerste beheeraccount aangemaakt of gefiatteerd": "Tijdstip, uitvoerende functioneel beheerder, betrokken gebruiker en organisatie."
-- **O49** "Bewaar de herleidbaarheid van een wijziging ook nadat de bijbehorende organisatiekoppeling is verwijderd." ([document §8](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#inactiviteit-en-logging-aanvullend))
-- **O50** De functioneel beheerder raadpleegt alle logging van rechten, een beheerder die van de eigen organisatie.
-- **O51** De logging van rechten is een deel van de audit-logging van [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten).
+- [C1 Gebruiker toevoegen](#c1-gebruiker-toevoegen)
+- [C2 Account activeren](#c2-account-activeren)
+- [C3 Gebruikers van de eigen organisatie bekijken](#c3-gebruikers-van-de-eigen-organisatie-bekijken)
+- [C4 Contactpersoon kiezen](#c4-contactpersoon-kiezen)
+- [C5 Functie vastleggen](#c5-functie-vastleggen)
+- [C6 Eigen gegevens wijzigen](#c6-eigen-gegevens-wijzigen)
+- [C7 Rollen wijzigen](#c7-rollen-wijzigen)
+- [C20 Accountkoppeling intrekken](#c20-accountkoppeling-intrekken)
+- [C21 Account blokkeren](#c21-account-blokkeren)
+- [C22 Account verwijderen](#c22-account-verwijderen)
+- [C23 Eigen account verwijderen](#c23-eigen-account-verwijderen)
+- [C24 Beheerder aanwijzen](#c24-beheerder-aanwijzen)
+- [C25 Logging van rechten raadplegen](#c25-logging-van-rechten-raadplegen)
 
 **Conflicten**
 
@@ -162,28 +104,13 @@ Geen.
 
 **Acceptatiecriteria**
 
-*Rollen*
-
-- **O1** Er zijn meerdere typen gebruikersrollen met bijbehorende rechten, zodat ieder in zijn rol de juiste werkzaamheden kan uitvoeren ([PvE 79](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De rollen zijn aanbod-beheerder, gebruik-beheerder, gebruik-raadpleger, functioneel beheerder en VNG-raadpleger, met de betekenis uit [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md); de bezoeker is geen rol, maar de toegang zonder rol, zonder account (besluit van de redacteur, 2026-12-02, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). Het document noemt de bezoeker als rol ([document §2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)); de aanbod-raadpleger van het PvE is de bezoeker: "Bezoeker (was aanbod-raadpleger)" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O3** Een gebruikersrol wordt toegekend in de accountkoppeling, niet aan het account; zo ook in het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-toegangsbeveiliging). Dat maakt verschillende rollen bij verschillende organisaties mogelijk ([83](#83-meerdere-organisaties-met-één-account)).
-- **O4** CISO en IBD-beheerder, die het PvE noemt (PvE 50, 52, 59, 92) en het Archi-model deels (CISO), zijn nu geen rol; ze komen bij het uitwerken van de IBD-wensen ([todo](../../todo.md), Doorgeschoven).
-- **O5** "Organisatiegebonden rollen worden per organisatie toegekend." ([document §9](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend))
-- **O6** "Rollen worden per organisatie toegekend. Rechten bij organisatie A geven geen bewerkrechten bij organisatie B." ([document §3.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend))
-- **O7** Aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger zijn organisatiegebonden ([document §3.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt)); functioneel beheerder en VNG-raadpleger zijn voorzieningsbreed: hun rechten gelden in de hele catalogus, ze bestaan alleen in een accountkoppeling met een organisatie van type Koepelorganisatie (VNG), en alleen een functioneel beheerder kent ze toe (besluit van de redacteur, 2026-12-02, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)); het document liet ze zonder organisatie.
-
-*Wat iemand mag*
-
-- **O8** De soort organisatie bepaalt welke gegevens een gebruiker mag inzien, de deelname welke functie zijn organisatie vervult, de gebruikersrol welke rechten hij binnen de organisatie heeft ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), besluit van de redacteur 2026-12-01). De regels voor de inzage in het gebruik staan bij [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), de afscherming voor aanbieders bij [84](#84-afscherming-voor-aanbieders).
-- **O9** Gebruik-beheerder en gebruik-raadpleger bestaan alleen bij een organisatie als afnemer, een gemeente of samenwerking *(afgeleid: alleen een afnemer registreert gebruik, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie), R1)*; de aanbod-beheerder alleen bij een organisatie als aanbieder.
+- [C1 Gebruiker toevoegen](#c1-gebruiker-toevoegen)
+- [C15 Werken namens de actieve organisatie](#c15-werken-namens-de-actieve-organisatie)
+- [C16 Gebruik van andere organisaties bekijken](#c16-gebruik-van-andere-organisaties-bekijken)
+- [C17 Afnemers van het eigen aanbod bekijken](#c17-afnemers-van-het-eigen-aanbod-bekijken)
+- [C18 Aanbod bekijken](#c18-aanbod-bekijken)
 
 *Autorisatiematrix*
-
-- **O10** "De autorisatiematrix vormt de basis voor de rechten per rol." ([document §1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-79-rollen-en-rechten-aanvullend)) De rechten per gebruikersrol en de toegang van de bezoeker staan in de matrix hieronder: per functionaliteit *Ja* met een reikwijdte, of *Nee*. De kolom *Eisen* noemt de eisen waarvoor een regel geldt; de criteria bij die eisen werken de reikwijdte uit.
-- **O11** Deze matrix vervangt die van het document (§12, de matrix van GitHub uit 2025), net als deze specificatie het document vervangt (besluit van de redacteur, 2026-12-03). Ze wijkt op deze punten af van §12. Waar §12 het PvE tegenspreekt, gaat het PvE voor (besluit van de redacteur, 2026-12-02): raadplegen van het aanbod, ook via de API, en van de GEMMA-concepten door iedereen; statistieken voor de VNG-raadpleger en de bezoeker; filteren van het eigen applicatieoverzicht door de gebruik-raadpleger; raadplegen van het gebruik door de VNG-raadpleger; plotten door de bezoeker; het overzicht van aanbieders voor iedereen en dat van afnemers voor de gebruik-raadpleger. Dezelfde regel geeft de gebruik-raadpleger het exporteren van zijn applicatieoverzicht (PvE 31) en de aanbod-beheerder het voorstellen van een gebruik (PvE 8). Waar §12 een besluit van de redacteur tegenspreekt, geldt het besluit: de aanbod-beheerder registreert de koppelingen die hij aanbiedt ([Gebruik 40](gebruik.md#40-koppelingen-registreren)), en de gebruik-beheerder registreert een ontbrekende aanbieder ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)) en een ontbrekende applicatie ([Aanbod 10](aanbod.md#10-ontbrekende-applicaties-opvoeren-namens-een-aanbieder)). Reikwijdten waarover §12 zweeg of afweek (besluiten van de redacteur, 2026-12-03): de aanbod-beheerder beheert de eigen organisatie, niet het eigen aanbod; de functioneel beheerder heeft overal *alles*, zonder interne gegevens; bij *Exporteren ArchiMate* exporteert ieder wat hij mag inzien, zoals bij plotten.
-- **O12** *Eigen organisatie* is de actieve organisatie ([83](#83-meerdere-organisaties-met-één-account)); *eigen aanbod* is wat de eigen organisatie aanbiedt; *alles* is de hele catalogus. *Interne gegevens* zijn de interne notitie, de IBP-risicoanalyse en de interne documenten van een gebruik: die ziet alleen de eigen organisatie ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)).
-- **O13** Een accountkoppeling heeft één of meer gebruikersrollen ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging), Gebruikersrol); de gebruiker heeft bij die organisatie de rechten van al die rollen samen, per regel van de matrix de ruimste reikwijdte. Zo is een medewerker van een gemeente die ook aanbieder is, aanbod-beheerder en gebruik-beheerder tegelijk. Met meer accountkoppelingen gelden de rollen van de actieve organisatie, niet die van de andere ([83](#83-meerdere-organisaties-met-één-account)) (besluit van de redacteur, 2026-12-03).
-- **O14** Niet in de matrix (besluit van de redacteur, 2026-12-03): [Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) en de wensen [Aanbod 13](aanbod.md#13-importeren-uit-een-spreadsheet), [18](aanbod.md#18-dienstverleners-beoordelen), [Gebruik 43](gebruik.md#43-advies-met-ai-over-het-eigen-landschap) en [46](gebruik.md#46-applicaties-beoordelen).
 
 | Functionaliteit | Eisen | Aanbod-beheerder | Gebruik-beheerder | Gebruik-raadpleger | Functioneel beheerder | VNG-raadpleger | Bezoeker |
 |---|---|---|---|---|---|---|---|
@@ -214,9 +141,6 @@ Geen.
 | Registreren gebruik API | [API 107](api.md#107-gebruik-registreren-via-een-besloten-api) | Ja (zoals *Registreren gebruikte pakketten* en *Registreren koppelingen*) | Ja (zoals *Registreren gebruikte pakketten* en *Registreren koppelingen*) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Database toegang informatietool | 62 (Management informatie, overgeslagen) | Nee | Nee | Nee | Ja (alles) | Nee | Nee |
 
-- **O15** Welk aanbod iemand ziet: zie de tabel hieronder; welke contactgegevens zichtbaar zijn: zie [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders). Een nieuwe organisatie aanmelden: zie [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden). Wie een organisatie ziet die Ter beoordeling of Inactief is: zie [Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren); ook een VNG-raadpleger ziet een organisatie Ter beoordeling niet (besluit van de redacteur, 2026-12-16).
-- **O16** Een externe toepassing heeft geen eigen kolom. Via de publieke API heeft zij de toegang van de bezoeker ([API 104](api.md#104-het-aanbod-lezen-via-een-publieke-api)). Via een besloten API werkt zij namens een organisatie, met de rechten van de gebruikersrol waarmee zij toegang kreeg: dezelfde regels als in het scherm *(afgeleid: de API ziet wat de organisatie in het scherm ziet, [105](api.md#105-het-gebruik-lezen-via-een-besloten-api), en registreert zoals in het scherm, [106](api.md#106-aanbod-registreren-via-een-besloten-api), [107](api.md#107-gebruik-registreren-via-een-besloten-api))*. Wie haar die toegang geeft en hoe zij zich aanmeldt, is nog niet besloten (Open vragen).
-
 *Wie ziet welk aanbod*
 
 Aanbod is software, een koppeling of een dienst; wie de gegevens bijhoudt, is de registratiebeheerder ([Begrippen](../informatiemodel%20en%20begrippen/begrippen.md#aanbod)).
@@ -231,14 +155,6 @@ Aanbod is software, een koppeling of een dienst; wie de gegevens bijhoudt, is de
 | Naam van de organisatie die het aanbod registreerde | Nee | Nee | Ja |
 | Aantal afnemers van het aanbod | Ja | Ja | Ja |
 | Namen van de afnemers van het aanbod | Nee | Alleen bij eigen aanbod | Ja |
-
-- **O17** Aanbod waarvan de aanbieder de gegevens bijhoudt, is formeel aanbod en publiek. Wat afnemers en derden registreren, is kennis die afnemers delen: niet publiek, en een aanbieder ziet daarvan alleen wat over zijn eigen aanbod gaat. Dat geldt voor handmatig opvoeren, de migratie en de API's gelijk (besluit van de redacteur, 2026-12-13).
-- **O18** Onvolledig aanbod van de aanbieder dat via de API binnenkwam, wordt pas gedeeld als het is aangevuld; gemigreerd aanbod van de aanbieder blijft publiek, ook als het onvolledig is ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren); besluit van de redacteur, 2026-12-13).
-- **O19** De onderste drie rijen gelden voor aanbod dat iemand mag zien. Een aanbieder waarvan een derde of VNG de gegevens bijhoudt, is zelf ook niet publiek.
-- **O20** VNG (functioneel beheerder en VNG-raadpleger) ziet wat een afnemer ziet.
-- **O21** Aanbieders zien niet welke applicaties afnemers gebruiken ([84](#84-afscherming-voor-aanbieders)). Wie een applicatie registreert, gebruikt haar meestal ook; daarom zien zij de naam van de registrator niet, ook niet bij eigen aanbod en niet na het in beheer nemen.
-- **O22** Een koppeling heeft geen eigenaar en valt buiten de tabel ([Gebruik 40](gebruik.md#40-koppelingen-registreren)). Een aangeboden koppeling, waarover een betrokken aanbieder Werkt nu of Onderdeel van het product geeft, ziet iedereen, met de ondersteuningsniveaus. Een koppeling die alleen in gebruik is, ziet een afnemer, en een aanbieder alleen als zij een applicatie of intermediair van hem raakt. Het aantal afnemers van een koppeling ziet wie haar ziet; de namen van de afnemers ziet een aanbieder niet, ook niet bij een koppeling met zijn applicatie, behalve van de afnemers aan wie hij het gebruik zelf voorstelde ([Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)) (besluiten van de redacteur, 2026-12-12) *(afgeleid voor het aantal: de tabel toont het aantal afnemers van aanbod aan iedereen)*.
-- **O23** De tabel geldt ook voor zoekresultaten, filters, exports en API's *(afgeleid: de afscherming geldt voor alles wat de catalogus toont, [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik))*.
 
 **Conflicten**
 
@@ -263,19 +179,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** De functioneel beheerder kan het eerste beheeraccount voor een organisatie aanmaken of fiatteren, zodat de relevante gebruikers de juiste toegangsrechten krijgen ([PvE 80](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "De functioneel beheerder maakt het eerste beheeraccount voor een organisatie aan of fiatteert dit." ([document §3.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend))
-- **O3** "Deze eis is een minimale controle; zij geeft de aanvrager niet automatisch beheerdersrechten." ([document §3.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend)); en bij een valkuil: "geef nooit automatisch rechten op basis van alleen een e-maildomein" ([document §4.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend)).
-- **O4** "Het eerste beheeraccount wordt pas actief met beheerdersrechten na aanmaak of fiattering door functioneel beheer en de afgesproken domeincontrole." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend))
-- **O5** "Na goedkeuring kan de organisatie zelf collega's toevoegen en beheren." ([document §3.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-80-eerste-beheeraccount-aanvullend)); zie [78](#78-collegas-toegang-geven).
-- **O6** De functioneel beheerder kan bij een organisatie die hij opvoert de bijbehorende accounts aanmaken: zie [Organisatie 66](organisatie.md#66-organisaties-opvoeren).
-- **O7** De domeincontrole is een signaal voor de functioneel beheerder, geen harde voorwaarde: het e-maildomein van de aanvrager is gelijk aan het domein van de website van de organisatie, of de functioneel beheerder heeft een afwijking met een reden vastgelegd. Aanleiding: een community heeft vaak geen eigen e-maildomein, en medewerkers van een samenwerking hebben soms een adres van een deelnemende gemeente. Het document eist het domein als minimum ("De aanvrager beschikt minimaal over een e-mailadres met het domein van de website van de organisatie.", §3.2); deze specificatie wijkt daarvan af.
-
-*Eerste beheeraccount en registratie van de organisatie*
-
-- **O8** De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount en de eerste contactpersoon van de organisatie; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling, en hij een melding in plaats van een uitnodiging: met een bestaand account kan iemand nog een organisatie aanmelden. Het formulier accepteert zo'n e-mailadres en zegt niet dat het bekend is (besluit van de redacteur, 2026-12-16).
-- **O9** Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is het account van de contactpersoon van de organisatie dat hij vastlegt, het eerste beheeraccount.
-- **O10** De aanmelder bevestigt zijn e-mailadres na het insturen van de aanmelding ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)); tot het activeren komt hij bij zijn registratie via een link, zonder account. Wie de link heeft, ziet de aanmelding; de link vervalt zodra VNG beslist (besluit van de redacteur, 2026-12-16).
+- [C12 Domein controleren](#c12-domein-controleren)
+- [C13 Organisatie aanmelden met een bestaand account](#c13-organisatie-aanmelden-met-een-bestaand-account)
 
 **Conflicten**
 
@@ -300,16 +205,11 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een aanbod-beheerder, gebruik-beheerder en gebruik-raadpleger is altijd gekoppeld aan een organisatie, zodat duidelijk is van welke organisatie hij is ([PvE 81](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Aanbod-beheerders, gebruik-beheerders en gebruik-raadplegers zijn gekoppeld aan een organisatie." ([document §3.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-81-gekoppeld-aan-een-organisatie-bestaand-verduidelijkt))
-- **O3** Een account is altijd aan minstens één organisatie gekoppeld, en kan aan meer organisaties gekoppeld zijn.
-- **O4** Verwijdert de functioneel beheerder een organisatie ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), of wordt VNG registratiebeheerder omdat haar aanbod nog wordt gebruikt, dan vervallen haar accountkoppelingen en worden de accounts verwijderd die daarna geen organisatie meer hebben. De catalogus toont hem vooraf welke accounts dat zijn en vraagt om bevestiging. Een account dat ook aan een andere organisatie is gekoppeld, blijft bestaan.
-- **O5** Trekt een beheerder de laatste accountkoppeling van een account in, dan vraagt de catalogus om bevestiging en wordt het account verwijderd *(afgeleid: een account heeft altijd een organisatie)*.
-- **O6** Wordt een account verwijderd, door de functioneel beheerder, door de gebruiker zelf of omdat het geen organisatie meer heeft, dan vervallen na een waarschuwing zijn rollen als contactpersoon, zoals bij het intrekken van een accountkoppeling ([78](#78-collegas-toegang-geven)). Verwijdert de functioneel beheerder het account van de laatste contactpersoon van een organisatie die blijft, dan wijst hij eerst een opvolger aan.
-- **O7** Verwijdert de laatste contactpersoon van een organisatie zelf zijn account, dan vraagt de catalogus eerst om een opvolger. Is die er niet, dan wordt het account toch verwijderd en krijgt de functioneel beheerder een melding, zodat hij een nieuwe contactpersoon regelt; tot dan heeft de organisatie er geen (besluit van de product owner, 2026-12-15).
-- **O8** Ook een functioneel beheerder en een VNG-raadpleger zijn gekoppeld aan een organisatie: VNG, met soort organisatie Koepelorganisatie ([79](#79-gebruikersrollen-en-rechten)).
-- **O9** Bij samenvoegen ([Organisatie 65](organisatie.md#65-organisaties-samenvoegen)) gaan de accountkoppelingen, met hun gebruikersrollen, mee naar de organisatie die blijft.
-- **O10** Wordt een organisatie Inactief ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), dan geeft een accountkoppeling met haar geen rechten meer; de accountkoppeling blijft bewaard en geldt weer als de organisatie opnieuw Actief wordt.
+- [C1 Gebruiker toevoegen](#c1-gebruiker-toevoegen)
+- [C19 Inloggen bij een inactieve organisatie](#c19-inloggen-bij-een-inactieve-organisatie)
+- [C20 Accountkoppeling intrekken](#c20-accountkoppeling-intrekken)
+- [C22 Account verwijderen](#c22-account-verwijderen)
+- [C23 Eigen account verwijderen](#c23-eigen-account-verwijderen)
 
 **Conflicten**
 
@@ -334,17 +234,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** "Een nieuwe gebruiker kan per e-mail contact opnemen met de beheerder van de organisatie." ([document §4.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd)); de beheerder voegt hem toe zoals in [78](#78-collegas-toegang-geven).
-- **O2** Een nieuwe gebruiker kan ook toegang vragen met een formulier: hij kiest een organisatie en vult zijn naam en e-mailadres in, alle drie verplicht en als verplicht gemarkeerd. Het formulier toont geen contactgegevens van de organisatie of haar beheerders.
-- **O3** De aanvrager bevestigt zijn e-mailadres via een bevestigingsmail; pas daarna gaat de aanvraag naar de beheerders.
-- **O4** Boven het formulier staan de stappen: invullen en versturen, het e-mailadres bevestigen, de controle door een beheerder, en na goedkeuring toegang *(afgeleid: [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
-- **O5** De aanvrager kan een toelichting meegeven, niet verplicht, die de beheerder bij de beoordeling ziet *(afgeleid: het veld voor vragen of opmerkingen in het [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08)*.
-- **O6** Het formulier maakt geen account aan: dat ontstaat pas na goedkeuring *(afgeleid: het [aanvraagformulier van GEMMA Online](https://www.gemmaonline.nl/wiki/Speciaal:GebruikerAanvragen), geraadpleegd 2026-12-08, "Als alles in orde is, ontvang je daarna je inloggegevens")*. Anders dan daar kiest de aanvrager geen gebruikersnaam: dat is het e-mailadres ([78](#78-collegas-toegang-geven)).
-- **O7** De bescherming tegen spam geldt zoals bij elk publiek formulier: zie [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
-- **O8** De aanvraag verschijnt in de werkvoorraad van alle beheerders van de organisatie, en zij krijgen een e-mail: "alle beheerders van de organisatie krijgen een melding; zij kunnen deze melding aan- of uitzetten" ([document §4.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd)); de aanvraag blijft dan in de werkvoorraad staan.
-- **O9** Een beheerder keurt de aanvraag goed en bepaalt de rol, of wijst haar af. Na goedkeuring volgt de uitnodiging of koppeling van [78](#78-collegas-toegang-geven).
-- **O10** Heeft de organisatie geen beheerder, dan gaat de aanvraag naar de functioneel beheerder.
-- **O11** "Tot goedkeuring geeft een aanvraag geen aanvullende toegang. Eventuele bestaande rechten voor andere organisaties blijven van toepassing." ([document §4.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-82-aanmelden-bij-een-organisatie-gewijzigd))
+- [C8 Toegang vragen](#c8-toegang-vragen)
+- [C9 Aanvraag ontvangen](#c9-aanvraag-ontvangen)
+- [C10 Aanvraag goedkeuren](#c10-aanvraag-goedkeuren)
+- [C11 Aanvraag afwijzen](#c11-aanvraag-afwijzen)
 
 **Conflicten**
 
@@ -369,29 +262,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-*Meerdere organisaties*
-
-- **O1** Een gebruik-beheerder kan met één account de applicatieoverzichten van meerdere organisaties bewerken, en schakelt tussen die organisaties zonder uit- en in te loggen ([PvE 83](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** "Eén account kan verschillende rollen bij meerdere organisaties hebben." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend)); dat geldt voor elke organisatiegebonden rol. "Een gebruik-beheerder kan bijvoorbeeld voor meerdere gemeenten en meerdere samenwerkingen werken." ([document §3.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O3** Eén account mag gekoppeld zijn aan een leverancier én een gemeente, bijvoorbeeld een ingehuurde consultant; elke organisatie besluit zelf of zij een bestaand account koppelt of een nieuw account aanmaakt ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging), besluit van de redacteur 2026-12-01).
-
-*Actieve organisatie*
-
-- **O4** "De gebruiker werkt steeds namens één actieve organisatie." ([document §3.4](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O5** "De actieve organisatie is duidelijk zichtbaar en kan zonder opnieuw inloggen worden gewisseld." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O6** "De actieve organisatie bepaalt namens welke organisatie de gebruiker wijzigingen uitvoert." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O7** "Het wisselen van organisatie verleent geen aanvullende rechten." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O8** "Een wijziging wordt uitsluitend uitgevoerd voor de bedoelde organisatie en binnen de daar toegekende rechten." ([document §10](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O9** Wisselen kan alleen naar een organisatie waaraan het account gekoppeld is *(afgeleid: het account bevat "afzonderlijke rollen en rechten per organisatie", §5, en wisselen geeft geen extra rechten)*. Een samenwerking die gebruik registreert voor haar deelnemers, doet dat als organisatie, niet door te wisselen: zie [Gebruik 39](gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten).
-- **O10** Ook de inzage volgt de actieve organisatie: zie [84](#84-afscherming-voor-aanbieders).
-
-*Bediening*
-
-- **O11** "Toon de naam van de actieve organisatie voortdurend op een herkenbare plek." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend)); getoetst: de naam staat op elk scherm in de kopregel.
-- **O12** "Bied een organisatiekiezer met uitsluitend organisaties waaraan het account is gekoppeld." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend)); wisselen kost hoogstens twee handelingen.
-- **O13** "Toon waar nodig de rol bij de geselecteerde organisatie." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O14** "Handel niet-opgeslagen wijzigingen af voordat de gebruiker van organisatie wisselt." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
-- **O15** "Toon bij het raadplegen van een andere gemeente duidelijk van welke organisatie de gegevens zijn en dat deze niet namens die gemeente worden bewerkt." ([document §5](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-83-meerdere-organisaties-met-één-account-aanvullend))
+- [C1 Gebruiker toevoegen](#c1-gebruiker-toevoegen)
+- [C14 Actieve organisatie kiezen](#c14-actieve-organisatie-kiezen)
+- [C15 Werken namens de actieve organisatie](#c15-werken-namens-de-actieve-organisatie)
+- [C16 Gebruik van andere organisaties bekijken](#c16-gebruik-van-andere-organisaties-bekijken)
 
 **Conflicten**
 
@@ -416,15 +290,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Aanbieders van applicaties en diensten zien de applicatielandschappen en koppelingen van gemeenten en samenwerkingen niet, om acquisitie tegen te gaan ([PvE 84](../../bronduidingen/documenten/pve-bijlage-1-2.md)); wat een aanbieder wel ziet, staat hieronder.
-- **O2** Een accountkoppeling met een leverancier of community geeft geen toegang tot gemeentelijke applicatielandschappen ([Begrippen](../informatiemodel%20en%20begrippen/begrippen.md), besluit van de redacteur 2026-12-01). Het document spreekt van een *leveranciersrol*: "Een leveranciersrol verleent geen toegang tot gemeentelijke applicatielandschappen." (§10); deze specificatie volgt de soort organisatie.
-- **O3** "Een gemeente of samenwerking kan zelf ook aanbieder zijn." ([document §6.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); een accountkoppeling met zo'n organisatie houdt de inzage van een gemeente of samenwerking ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)).
-- **O4** Het optreden als aanbieder, of het deelnemen aan een community of samenwerking die als aanbieder optreedt, geeft op zichzelf geen toegang tot gemeentelijke applicatielandschappen ([document §6.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd), met "community of samenwerking" waar het document "community of stichting" schrijft; stichting is een rechtsvorm, [Begrippen](../informatiemodel%20en%20begrippen/begrippen.md)).
-- **O5** "De combinatie van gemeentelijke betrokkenheid en aanbodbeheer is uitsluitend bedoeld voor deze situaties. Dit is geen algemene mogelijkheid voor commerciële leveranciers om gemeentelijke gebruiksrechten te krijgen." ([document §6.1](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Een gemeente die een account van een leverancier aan zich koppelt (een ingehuurde consultant, [83](#83-meerdere-organisaties-met-één-account)), geeft dat account haar inzage via haar eigen koppeling, alleen zolang het namens haar werkt, en op haar eigen verantwoordelijkheid.
-- **O6** Een aanbieder ziet niet welke organisatie het aanbod registreerde: zie de tabel in [79](#79-gebruikersrollen-en-rechten).
-- **O7** Een aanbieder ziet per eigen applicatie en dienst welke afnemers die gebruiken, en van een koppeling met zijn applicatie niet wie haar gebruikt, behalve de afnemers aan wie hij het gebruik zelf voorstelde ([Gebruik 40](gebruik.md#40-koppelingen-registreren); [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren)): "Aanbieders zien het totaal aantal gemeenten en/of samenwerkingen die de applicatie hebben opgevoerd en kunnen door erop te klikken de gemeenten/samenwerkingen zien. Verdere informatie over het applicatielandschap is niet beschikbaar over het applicatieschap van de afnemers." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)); zie [Aanbod 8](aanbod.md#8-afnemers-van-een-applicatie-registreren).
-- **O8** De inzage volgt de actieve organisatie ([83](#83-meerdere-organisaties-met-één-account)): wie namens een leverancier of community werkt, ziet geen gemeentegegevens, ook als zijn account ook aan een gemeente of samenwerking gekoppeld is; na wisselen naar die gemeente of samenwerking ziet hij ze wel. Zo werkt niemand namens een leverancier met gemeentegegevens in beeld, zoals het document vraagt: "Alleen de actieve organisatie wisselen mag geen onbedoelde toegang opleveren." ([document §6.2](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
-- **O9** Gemeenten en samenwerkingen zien alles van elkaars gebruik, met de uitzonderingen van [Gebruik 36 en 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties); de afscherming geldt ook voor exports en API's: zie [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik).
+- [C16 Gebruik van andere organisaties bekijken](#c16-gebruik-van-andere-organisaties-bekijken)
+- [C17 Afnemers van het eigen aanbod bekijken](#c17-afnemers-van-het-eigen-aanbod-bekijken)
 
 **Conflicten**
 
@@ -451,10 +318,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een functioneel beheerder kan zich voordoen als een ander account, om een organisatie te ondersteunen zonder uit- en in te loggen ([PvE 85](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Bij impersonatie heeft de functioneel beheerder alleen de rechten van het nagebootste account.
-- **O3** De logging legt bij elke handeling beide accounts vast: de functioneel beheerder en het nagebootste account.
-- **O4** De organisatie van het nagebootste account ziet achteraf dat er is meegekeken.
+- [C26 Voordoen als een ander account (wens)](#c26-voordoen-als-een-ander-account-wens)
 
 **Conflicten**
 
@@ -464,10 +328,566 @@ Geen.
 
 Geen.
 
+## Acceptatiecriteria
+
+De eisen hierboven noemen elk hun criteria; hoe je een criterium leest, staat in de [Leeswijzer](../leeswijzer.md#criteria-in-clusters). De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+De autorisatiematrix en de tabel *Wie ziet welk aanbod* blijven in 79, met de begrippen *eigen organisatie*, *eigen aanbod*, *alles* en *interne gegevens*. Elk pakket test de regels van de matrix bij zijn eigen eisen; hier staan alleen de regels die geen ander pakket test.
+
+### 1. Collega's toegang geven (beheerder; PvE 78, 79, 81)
+
+Dekt: [Collega's toegang geven (78)](#78-collegas-toegang-geven), [Gebruikersrollen en rechten (79)](#79-gebruikersrollen-en-rechten), [Altijd gekoppeld aan een organisatie (81)](#81-altijd-gekoppeld-aan-een-organisatie).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §2, §3.1, §3.3, §4.1, §7.1, §7.2, §9, §10, §12; [#65](../../bronduidingen/issues/65.md) r5, r6.
+
+De beheerder van een organisatie is een aanbod-beheerder of gebruik-beheerder; er is geen aparte rol. De organisatie is zelf verantwoordelijk voor de continuïteit van het beheer, en bepaalt zelf of bestaande rechten worden aangepast of ingetrokken.
+
+#### C1 Gebruiker toevoegen
+
+De beheerder voegt een gebruiker toe aan de eigen organisatie, zonder VNG:
+
+- hij vult het e-mailadres in, dat de gebruikersnaam is, en kiest een of meer rollen;
+- als hij wil, vult hij de naam in; heeft het e-mailadres al een account, dan blijft de naam die de gebruiker zelf vastlegde, en ziet de beheerder die na het toevoegen;
+- te kiezen zijn alleen de rollen die passen bij de deelname van de organisatie: aanbod-beheerder bij een aanbieder, gebruik-beheerder en gebruik-raadpleger bij een afnemer;
+- functioneel beheerder en VNG-raadpleger kiest alleen een functioneel beheerder, en alleen bij VNG;
+- heeft het e-mailadres nog geen account, dan maakt de catalogus er een aan, met de accountstatus Uitgenodigd, en krijgt de gebruiker een uitnodiging met een activatielink die 7 dagen geldig is, zonder wachtwoord;
+- heeft het e-mailadres al een account, dan krijgt dat account een accountkoppeling met de organisatie, geen tweede account, en krijgt de gebruiker alleen een melding.
+
+Een rol bestaat alleen in een accountkoppeling, en een beheerder beheert alleen de accountkoppelingen met de eigen organisatie. Een organisatie kan meer beheerders hebben.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open *Gebruikers* van Gemeente Oost en voeg een gebruiker toe → Bij *Rollen* alleen Gebruik-beheerder en Gebruik-raadpleger.
+- Daan: voeg een gebruiker toe aan Gemeente Dal → Bij *Rollen* Aanbod-beheerder, Gebruik-beheerder en Gebruik-raadpleger.
+- Fatima: voeg een gebruiker toe aan VNG → Bij *Rollen* ook Functioneel beheerder en VNG-raadpleger.
+- Pieter: voeg `lotte@test.example` toe met de rol Gebruik-raadpleger, zonder naam → Lotte staat bij *Gebruikers*, met *Status van het account* Uitgenodigd.
+- Bezoeker: open de mailbox van Lotte → Een uitnodiging met een activatielink, zonder wachtwoord.
+- Pieter: voeg `joost@test.example` toe met de rol Gebruik-beheerder → Joost Dijk staat bij *Gebruikers*, met *Status van het account* Actief.
+- Bezoeker: open de mailbox van Joost → Een melding dat hij aan Gemeente Oost is gekoppeld, geen uitnodiging.
+- Ria: zoek bij Gemeente Oost een manier om een gebruiker toe te voegen → Die is er niet.
+- Testrapport: bij een bekend e-mailadres ontstaat geen tweede account.
+
+</small>
+</dd></dl>
+
+#### C2 Account activeren
+
+De nieuwe gebruiker activeert zijn account met de link uit de uitnodiging:
+
+- hij stelt een wachtwoord en een tweede factor in;
+- de accountstatus wordt Actief;
+- is de link verlopen, dan kan hij niet activeren, en kan de beheerder hem opnieuw uitnodigen.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open de activatielink in de mailbox van Lotte en stel een wachtwoord en een tweede factor in → Je bent ingelogd bij Gemeente Oost.
+- Pieter: open Lotte bij *Gebruikers* → *Status van het account* Actief.
+- Bezoeker: open de activatielink in de mailbox van Tom → De link is verlopen.
+- Wim: nodig Tom Wit opnieuw uit → In de mailbox van Tom staat een nieuwe uitnodiging.
+
+</small>
+</dd></dl>
+
+#### C3 Gebruikers van de eigen organisatie bekijken
+
+De beheerder ziet de gebruikers van de eigen organisatie, met per gebruiker:
+
+- de naam, het e-mailadres, de rollen en de accountstatus;
+- de laatste inlog van het account;
+- de laatste activiteit voor de eigen organisatie: wanneer de gebruiker het laatst met haar als actieve organisatie werkte.
+
+Een account dat nergens contactpersoon voor is, ziet niemand buiten de eigen organisatie. Langdurige inactiviteit trekt geen rechten in *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: bekijk *Gebruikers* van Gemeente Oost → Ria, Lotte en Joost, elk met rollen, status, laatste inlog en laatste activiteit; bij Joost wel een laatste inlog, maar geen laatste activiteit.
+- Wim: bekijk *Gebruikers* van Gemeente West → Wim en Tom, niet Lotte.
+- Vera: open Gemeente Oost → Bij *Contactpersonen organisatie* Pieter Bakker; Lotte en Joost staan er niet.
+- Testrapport: een account dat lang niet inlogde, houdt zijn rollen.
+
+</small>
+</dd></dl>
+
+#### C4 Contactpersoon kiezen
+
+De gebruik-beheerder kiest de contactpersonen van de eigen organisatie en van haar gebruiken; de aanbod-beheerder die van de eigen organisatie en haar aanbod, zoals bij Contactpersonen aanwijzen (Organisatie C24). Voor beiden geldt:
+
+- te kiezen zijn alleen accounts die aan de eigen organisatie gekoppeld zijn en een voornaam en achternaam hebben;
+- bij elke contactpersoon zegt het formulier voor wie hij zichtbaar is: bij een aanbieder dat zijn naam publiek is en zijn contactgegevens gedeeld worden met gemeenten, samenwerkingen en VNG; bij een organisatie die alleen afnemer is, en bij een gebruik, dat hij gedeeld wordt met andere gemeenten en samenwerkingen;
+- de laatste contactpersoon van een organisatie haalt hij niet weg zonder een opvolger te kiezen.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: zoek Lotte bij *Contactpersonen organisatie* van Gemeente Oost → Zij is niet te kiezen.
+- Pieter: kies Ria Prins bij *Contactpersonen organisatie* → Ria staat erbij, met de tekst dat zij gedeeld wordt met andere gemeenten en samenwerkingen.
+- Pieter: kies Ria bij *Contactpersonen afnemer* van het gebruik van koppeling 3 → Ria staat erbij.
+- Pieter: haal jezelf weg bij *Contactpersonen organisatie* → Alleen Ria blijft over.
+- Pieter: haal Ria weg bij *Contactpersonen organisatie* → Dat kan pas als je een opvolger kiest; annuleer.
+
+</small>
+</dd></dl>
+
+#### C5 Functie vastleggen
+
+De gebruiker zelf of de beheerder van de organisatie legt de functie van een gebruiker bij die organisatie vast:
+
+- niet verplicht;
+- per organisatie een eigen functie.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: vul bij Ria *Functie* Adviseur in → De functie staat bij Ria, bij Gemeente Oost.
+- Vera: open Gemeente Oost → Ria Prins, met Adviseur en haar e-mailadres.
+
+</small>
+</dd></dl>
+
+#### C6 Eigen gegevens wijzigen
+
+De gebruiker wijzigt zijn eigen naam, e-mailadres en telefoonnummer:
+
+- een nieuw e-mailadres geldt pas na bevestiging via een e-mail naar dat adres;
+- wie contactpersoon is, maakt zijn voornaam en achternaam niet leeg;
+- een beheerder wijzigt deze gegevens niet; hij wijzigt bij de eigen organisatie alleen de accountkoppeling, de rollen en de functie.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: maak je *Achternaam* leeg en sla op → Een foutmelding: een contactpersoon heeft een achternaam.
+- Ria: wijzig je *E-mailadres* → Je ziet dat het nieuwe adres pas geldt na bevestiging; het oude staat er nog.
+- Pieter: open Ria bij *Gebruikers* → Naam en e-mailadres zijn niet te wijzigen, *Rollen* en *Functie* wel.
+
+</small>
+</dd></dl>
+
+#### C7 Rollen wijzigen
+
+De beheerder kent een gebruiker van de eigen organisatie een rol toe of trekt er een in:
+
+- het intrekken werkt direct, ook in een sessie die al loopt: vanaf dat moment kan de gebruiker niets meer waarvoor die rol nodig was;
+- de andere rollen van de gebruiker, en zijn accountkoppelingen met andere organisaties, blijven;
+- de laatste beheerdersrol van een organisatie trekt niemand in.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: geef Ria ook de rol Gebruik-beheerder → Ria heeft beide rollen.
+- Ria: open het gebruik van Zaaksysteem om te wijzigen → Dat kan.
+- Pieter: trek bij Ria Gebruik-beheerder in, terwijl Ria het gebruik nog open heeft → Ria heeft alleen Gebruik-raadpleger.
+- Ria: sla de wijziging op → Dat kan niet meer; je kunt het gebruik nog bekijken.
+- Wim: trek bij Samenwerking Ring je eigen rol Gebruik-beheerder in → Dat kan niet: Ring heeft geen andere beheerder.
+
+</small>
+</dd></dl>
+
+### 2. Toegang vragen (aanvrager en beheerder; PvE 82)
+
+Dekt: [Toegang vragen bij een bestaande organisatie (82)](#82-toegang-vragen-bij-een-bestaande-organisatie).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §4.2.
+
+Een nieuwe gebruiker kan zijn beheerder ook buiten de catalogus om vragen hem toe te voegen; dat is Gebruiker toevoegen ([C1](#c1-gebruiker-toevoegen)).
+
+#### C8 Toegang vragen
+
+Een bezoeker vraagt met een publiek formulier toegang bij een organisatie in de catalogus:
+
+- boven het formulier staan de stappen: invullen en versturen, het e-mailadres bevestigen, de controle door een beheerder, en na goedkeuring toegang;
+- hij kiest een organisatie en vult zijn naam en e-mailadres in, alle drie verplicht;
+- te kiezen zijn de organisaties die Actief zijn, met alleen hun naam, ook gemeenten en samenwerkingen; niet de aanbieders waarvan een derde of VNG de gegevens bijhoudt;
+- als hij wil, geeft hij een toelichting voor de beheerder;
+- het formulier toont geen contactgegevens van de organisatie of haar beheerders;
+- hij krijgt een bevestigingsmail; pas na de bevestiging gaat de aanvraag naar de beheerders;
+- het formulier maakt geen account aan, en een aanvraag geeft geen toegang.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open het formulier om toegang te vragen → Boven het formulier de vier stappen; nergens contactgegevens van een organisatie.
+- Bezoeker: typ Oost bij de organisatie → Gemeente Oost.
+- Bezoeker: typ Ver bij de organisatie → Leverancier Ver verschijnt niet.
+- Bezoeker: vraag als Eva Bos, `eva@test.example`, toegang bij Gemeente Oost, met een toelichting → Je ziet dat de aanvraag is ontvangen en dat je je e-mailadres moet bevestigen.
+- Pieter: open de werkvoorraad → Geen aanvraag van Eva.
+
+</small>
+</dd></dl>
+
+#### C9 Aanvraag ontvangen
+
+Na de bevestiging ontvangen alle beheerders van de organisatie de aanvraag:
+
+- zij staat in hun werkvoorraad, met de toelichting;
+- zij krijgen een e-mail, tenzij een beheerder die e-mail voor zichzelf heeft uitgezet; de aanvraag blijft dan in zijn werkvoorraad;
+- heeft de organisatie geen beheerder, dan ontvangt de functioneel beheerder haar.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: zet de e-mail bij aanvragen voor jezelf uit → De instelling staat uit.
+- Bezoeker: bevestig het e-mailadres met de mail in de mailbox van Eva → Je ziet dat een beheerder de aanvraag beoordeelt.
+- Bezoeker: open de mailbox van Joost en die van Pieter → Joost heeft een e-mail over de aanvraag, Pieter niet.
+- Pieter: open de werkvoorraad → De aanvraag van Eva, met haar toelichting.
+- Testrapport: een aanvraag bij een organisatie zonder beheerder komt bij de functioneel beheerder.
+
+</small>
+</dd></dl>
+
+#### C10 Aanvraag goedkeuren
+
+Een beheerder keurt de aanvraag goed:
+
+- hij kiest de rollen, zoals bij Gebruiker toevoegen ([C1](#c1-gebruiker-toevoegen)), en de aanvrager krijgt een uitnodiging of, met een bestaand account, een melding;
+- de aanvraag verdwijnt uit de werkvoorraad van alle beheerders;
+- een bestaand account houdt zijn rechten bij andere organisaties, ook zolang de aanvraag wacht.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: keur de aanvraag van Eva goed met de rol Gebruik-raadpleger → Eva Bos staat bij *Gebruikers*, met *Status van het account* Uitgenodigd.
+- Bezoeker: open de mailbox van Eva → Een uitnodiging.
+- Joost: wissel naar Gemeente Oost en open de werkvoorraad → De aanvraag van Eva staat er niet meer.
+- Bezoeker: vraag als Sanne Berg, `sanne@test.example`, toegang bij Gemeente West en bevestig → Je ziet dat een beheerder de aanvraag beoordeelt.
+- Sanne: log in → Je werkt voor Leverancier Noord zoals eerst; Gemeente West staat niet in de organisatiekiezer.
+
+</small>
+</dd></dl>
+
+#### C11 Aanvraag afwijzen
+
+Een beheerder wijst de aanvraag af:
+
+- met een toelichting, die verplicht is;
+- de aanvrager krijgt de toelichting per e-mail;
+- de catalogus verwijdert de aanvraag met de persoonsgegevens;
+- een aanvraag die niet binnen 7 dagen is bevestigd, verwijdert de catalogus ook *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: wijs de aanvraag van Sanne af met een toelichting → De aanvraag staat niet meer in je werkvoorraad.
+- Bezoeker: open de mailbox van Sanne → Een e-mail met de toelichting.
+- Testrapport: een aanvraag die 7 dagen niet is bevestigd, is verwijderd.
+
+</small>
+</dd></dl>
+
+### 3. Het eerste beheeraccount (functioneel beheerder; PvE 80)
+
+Dekt: [Het eerste beheeraccount (80)](#80-het-eerste-beheeraccount).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.2, §4.3, §10.
+
+Het eerste beheeraccount van een aangemelde organisatie is dat van de aanmelder, van een opgevoerde organisatie dat van haar contactpersoon (Organisatie, voorstel van 2026-12-16).
+
+#### C12 Domein controleren
+
+Voordat een account het eerste beheeraccount van een organisatie wordt, controleert de functioneel beheerder het domein:
+
+- de catalogus toont hem of het domein van het e-mailadres gelijk is aan dat van de website van de organisatie;
+- wijkt het af, dan kan hij het account toch beheerdersrechten geven, maar pas als hij een reden heeft ingevuld, die verplicht is; de reden komt in de logging van rechten;
+- een account krijgt beheerdersrechten nooit vanzelf, ook niet bij een gelijk domein; pas na zijn activering of fiattering.
+
+Dat geldt bij het activeren van een aanmelding, bij het opvoeren van een organisatie en bij een beheerder die hij aanwijst voor een organisatie zonder beheerder.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open de aanmelding van Leverancier Nieuw → Het domein van `nora@test.example` wijkt af van `www.nieuw.example`.
+- Fatima: activeer Leverancier Nieuw zonder reden → Dat kan niet: de reden is verplicht.
+- Fatima: vul een reden in en activeer → Leverancier Nieuw heeft *Registratiestatus* Actief.
+- Testrapport: bij een gelijk domein geen signaal, en zonder activering geen beheerdersrechten.
+
+</small>
+</dd></dl>
+
+#### C13 Organisatie aanmelden met een bestaand account
+
+Wie al een account heeft, meldt nog een organisatie aan met hetzelfde e-mailadres:
+
+- het aanmeldformulier accepteert het adres en zegt niet dat het bekend is;
+- bij het activeren krijgt het bestaande account de accountkoppeling met de nieuwe organisatie, en de aanmelder een melding in plaats van een uitnodiging.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: meld Community Haven aan met `www.haven.example`, `info@haven.example` en het e-mailadres van Ria, en bevestig → Geen melding dat het adres bekend is.
+- Fatima: activeer Community Haven, met een reden voor het domein → *Registratiestatus* Actief.
+- Bezoeker: open de mailbox van Ria → Een melding van de nieuwe organisatie, geen uitnodiging.
+- Ria: log in en open de organisatiekiezer → Gemeente Oost als Gebruik-raadpleger en Community Haven als Aanbod-beheerder.
+
+</small>
+</dd></dl>
+
+### 4. Werken voor meer organisaties (gebruiker; PvE 79, 81, 83, 84)
+
+Dekt: [Meerdere organisaties met één account (83)](#83-meerdere-organisaties-met-één-account), [Afscherming voor aanbieders (84)](#84-afscherming-voor-aanbieders), [Gebruikersrollen en rechten (79)](#79-gebruikersrollen-en-rechten), [Altijd gekoppeld aan een organisatie (81)](#81-altijd-gekoppeld-aan-een-organisatie).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.3, §3.4, §5, §6.1, §6.2, §6.3, §10.
+
+#### C14 Actieve organisatie kiezen
+
+Een gebruiker met meer accountkoppelingen kiest namens welke organisatie hij werkt:
+
+- na het inloggen is de organisatie actief waarmee hij het laatst werkte;
+- de naam van de actieve organisatie staat op elk scherm in de kopregel;
+- de organisatiekiezer toont alleen de organisaties waaraan zijn account gekoppeld is en die Actief zijn, met zijn rol bij elk;
+- wisselen kost hoogstens twee handelingen, zonder opnieuw in te loggen;
+- heeft hij niet-opgeslagen wijzigingen, dan vraagt de catalogus eerst wat daarmee moet;
+- het wisselen wordt vastgelegd *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: log in → In de kopregel de organisatie waarmee je het laatst werkte.
+- Wim: open de organisatiekiezer → Gemeente West en Samenwerking Ring, elk met Gebruik-beheerder.
+- Wim: wijzig als Gemeente West de gebruiksstatus van Burgerloket zonder op te slaan, en kies Samenwerking Ring → De catalogus vraagt eerst wat er met de wijziging moet.
+- Wim: verwerp de wijziging → In de kopregel Samenwerking Ring, met het applicatieoverzicht van Ring.
+
+</small>
+</dd></dl>
+
+#### C15 Werken namens de actieve organisatie
+
+De gebruiker werkt namens de actieve organisatie:
+
+- een wijziging geldt alleen voor die organisatie;
+- hij heeft de rechten van al zijn rollen bij die organisatie samen, per regel van de autorisatiematrix de ruimste;
+- zijn rollen bij andere organisaties gelden niet, en wisselen geeft geen extra rechten.
+
+<dl><dd><small><em>Test</em>
+
+- Wim: registreer als Samenwerking Ring een gebruik van Zaaksysteem → Het staat in het applicatieoverzicht van Ring, niet in dat van West.
+- Daan: wijzig de omschrijving van Servicebus en registreer een gebruik van Archiefpakket → Beide worden opgeslagen.
+- Ria: wissel naar Gemeente Oost en open het gebruik van Zaaksysteem → Je kunt het bekijken, niet wijzigen.
+
+</small>
+</dd></dl>
+
+#### C16 Gebruik van andere organisaties bekijken
+
+Wat een gebruiker van het gebruik van andere organisaties ziet, volgt de soort van de actieve organisatie:
+
+- namens een gemeente, samenwerking of VNG ziet hij de applicatielandschappen en koppelingen van gemeenten en samenwerkingen, ook als zijn organisatie ook aanbieder is;
+- namens een leverancier of community ziet hij ze niet, ook niet als zijn account ook aan een gemeente gekoppeld is, of zijn organisatie lid is van een community met gemeenten;
+- bij het applicatieoverzicht van een andere organisatie staat duidelijk van wie de gegevens zijn, en dat hij ze niet namens haar bewerkt.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: kies Community Haven en open het applicatieoverzicht van Gemeente West → Het is niet te openen; zoeken in het gebruik geeft niets.
+- Ria: wissel naar Gemeente Oost en open het applicatieoverzicht van Gemeente West → Je ziet het, met erboven dat het van Gemeente West is en dat je het niet namens West bewerkt.
+- Daan: open het applicatieoverzicht van Gemeente West → Je ziet het.
+
+</small>
+</dd></dl>
+
+#### C17 Afnemers van het eigen aanbod bekijken
+
+Een aanbieder ziet bij zijn eigen applicaties en diensten wie ze gebruikt, en niet meer:
+
+- per applicatie en dienst het aantal afnemers, en na een klik hun namen;
+- verder niets van hun applicatielandschap;
+- bij een koppeling met zijn applicatie het aantal afnemers, niet hun namen, behalve van de afnemers aan wie hij het gebruik zelf voorstelde;
+- niet welke organisatie zijn aanbod registreerde, ook niet nadat hij het in beheer nam.
+
+<dl><dd><small><em>Test</em>
+
+- Joost: kies Leverancier Zuid en open Belastingsysteem → 2 afnemers.
+- Joost: klik op het aantal → Gemeente Oost en Samenwerking Ring, zonder hun andere applicaties.
+- Joost: open koppeling 1 → 1 afnemer, zonder naam.
+
+</small>
+</dd></dl>
+
+#### C18 Aanbod bekijken
+
+Wie aanbod ziet, hangt af van wie de gegevens bijhoudt (de tabel *Wie ziet welk aanbod* in 79):
+
+- aanbod waarvan de aanbieder de gegevens bijhoudt, is publiek;
+- wat afnemers en derden registreren, en wat VNG bijhoudt, ziet een bezoeker niet, een aanbieder alleen als het over zijn eigen aanbod gaat, en een afnemer en VNG wel;
+- een koppeling die alleen in gebruik is, ziet een aanbieder alleen als zij een applicatie of intermediair van hem raakt;
+- onvolledig aanbod dat een aanbieder via de API registreerde, ziet alleen hijzelf, tot het is aangevuld; gemigreerd aanbod van de aanbieder blijft publiek, ook als het onvolledig is.
+
+Dat geldt ook voor zoekresultaten, filters, exports en API's.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open Zaaksysteem → Koppelingen 1 en 2, niet koppeling 3.
+- Sanne: open Zaaksysteem → Ook koppeling 3.
+- Joost: kies Leverancier Zuid en zoek de koppelingen met Zaaksysteem → Koppelingen 1 en 2, niet koppeling 3.
+- Testrapport: dezelfde regels in zoekresultaten, filters, exports en API's.
+
+</small>
+</dd></dl>
+
+#### C19 Inloggen bij een inactieve organisatie
+
+Een accountkoppeling met een organisatie die Inactief is, geeft geen rechten:
+
+- de accountkoppeling en haar rollen blijven bewaard;
+- wordt de organisatie weer Actief, dan gelden ze weer;
+- wie alleen accountkoppelingen met inactieve organisaties heeft, ziet na het inloggen een melding met het contactadres van VNG, en verder wat een bezoeker ziet.
+
+<dl><dd><small><em>Test</em>
+
+- Otto: log in → Je ziet dat Leverancier Oud inactief is, met het contactadres van VNG; je kunt niets wijzigen.
+- Fatima: zet Leverancier Oud op Actief → *Registratiestatus* Actief.
+- Otto: log opnieuw in → Leverancier Oud in de kopregel, met de rol Aanbod-beheerder.
+
+</small>
+</dd></dl>
+
+### 5. Rechten intrekken en accounts verwijderen (beheerder, functioneel beheerder, gebruiker; PvE 78, 80, 81)
+
+Dekt: [Collega's toegang geven (78)](#78-collegas-toegang-geven), [Altijd gekoppeld aan een organisatie (81)](#81-altijd-gekoppeld-aan-een-organisatie), [Het eerste beheeraccount (80)](#80-het-eerste-beheeraccount).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §3.1, §3.3, §7.1, §7.2, §10.
+
+Een accountkoppeling intrekken is een andere handeling dan een account blokkeren of verwijderen.
+
+#### C20 Accountkoppeling intrekken
+
+De beheerder trekt de accountkoppeling van een gebruiker met de eigen organisatie in:
+
+- vooraf noemt een waarschuwing waarvoor het account bij deze organisatie contactpersoon is: de organisatie, applicaties, diensten *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))* en gebruiken;
+- is het de laatste contactpersoon van de organisatie, dan kiest hij eerst een opvolger;
+- is het de laatste accountkoppeling van het account, dan zegt de waarschuwing dat het account wordt verwijderd;
+- na bevestiging vervallen de koppeling, de rollen en de rollen als contactpersoon, direct, ook in een sessie die al loopt;
+- wat daardoor zonder contactpersoon is, blijft zonder contactpersoon; er is geen terugval;
+- de accountkoppelingen met andere organisaties blijven, met hun rollen.
+
+De accountkoppeling van de laatste beheerder van een organisatie trekt niemand in.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: trek de accountkoppeling van Joost in → Een waarschuwing zonder rollen als contactpersoon; na bevestiging staat Joost niet meer bij *Gebruikers*.
+- Joost: log in → Je werkt voor Leverancier Zuid zoals eerst; Gemeente Oost staat niet in de organisatiekiezer.
+- Pieter: trek de accountkoppeling van Ria in → De waarschuwing noemt Gemeente Oost en het gebruik van koppeling 3, en vraagt een opvolger voor Gemeente Oost.
+- Pieter: kies jezelf als opvolger en bevestig → Bij *Contactpersonen organisatie* staat Pieter; het gebruik van koppeling 3 heeft geen contactpersoon.
+- Ria: log in → Alleen Community Haven.
+- Pieter: trek de accountkoppeling van Eva in → De waarschuwing zegt dat haar account wordt verwijderd; na bevestiging is zij weg.
+
+</small>
+</dd></dl>
+
+#### C21 Account blokkeren
+
+De functioneel beheerder blokkeert een account:
+
+- de accountstatus wordt Geblokkeerd, en de gebruiker kan niet meer inloggen;
+- een sessie die al loopt, eindigt direct;
+- de accountkoppelingen, de rollen en de rollen als contactpersoon blijven;
+- hij kan het account weer deblokkeren.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: blokkeer het account van Joost → *Status van het account* Geblokkeerd.
+- Joost: log in → Dat kan niet.
+- Fatima: deblokkeer het account van Joost → *Status van het account* Actief.
+
+</small>
+</dd></dl>
+
+#### C22 Account verwijderen
+
+De functioneel beheerder verwijdert een account:
+
+- vooraf noemt een waarschuwing waarvoor het account contactpersoon is, bij alle organisaties;
+- is het de laatste contactpersoon of de laatste beheerder van een organisatie, dan wijst hij eerst een opvolger aan;
+- na bevestiging vervallen alle accountkoppelingen en rollen.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: verwijder het account van Wim → Je moet eerst een opvolger aanwijzen voor Gemeente West en Samenwerking Ring; annuleer.
+- Fatima: verwijder het account van Tom → Tom staat niet meer bij *Gebruikers* van Gemeente West.
+
+</small>
+</dd></dl>
+
+#### C23 Eigen account verwijderen
+
+Een gebruiker verwijdert zijn eigen account:
+
+- vooraf noemt een waarschuwing waarvoor hij contactpersoon is;
+- is hij de laatste contactpersoon of de laatste beheerder van een organisatie, dan vraagt de catalogus eerst om een opvolger;
+- kiest hij er geen, dan verwijdert de catalogus het account toch, en krijgt de functioneel beheerder een melding; tot hij een nieuwe aanwijst, heeft de organisatie geen contactpersoon of beheerder.
+
+<dl><dd><small><em>Test</em>
+
+- Daan: verwijder je account → De waarschuwing noemt Gemeente Dal en Servicebus, en vraagt een opvolger; er is niemand te kiezen.
+- Daan: bevestig zonder opvolger → Je account is verwijderd.
+- Fatima: open de werkvoorraad → Een melding dat Gemeente Dal geen contactpersoon en geen beheerder heeft.
+
+</small>
+</dd></dl>
+
+#### C24 Beheerder aanwijzen
+
+De functioneel beheerder beheert de gebruikers en rollen van elke organisatie:
+
+- hij voegt een gebruiker toe of kiest een rol, zoals een beheerder in Gebruiker toevoegen ([C1](#c1-gebruiker-toevoegen)) en Rollen wijzigen ([C7](#c7-rollen-wijzigen));
+- zo wijst hij een beheerder aan voor een organisatie die er geen heeft, ook voor een gemigreerde organisatie, op verzoek;
+- daarbij controleert hij het domein, zoals in Domein controleren ([C12](#c12-domein-controleren)).
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: voeg `iris@test.example` als Iris Mol toe aan Gemeente Dal, met de rollen Aanbod-beheerder en Gebruik-beheerder → Een signaal dat het domein afwijkt.
+- Fatima: vul een reden in en bevestig → Iris staat bij *Gebruikers* van Gemeente Dal, met *Status van het account* Uitgenodigd.
+- Fatima: kies Iris bij *Contactpersonen organisatie* van Gemeente Dal → Iris staat erbij.
+
+</small>
+</dd></dl>
+
+### 6. Logging van rechten (beheerder en functioneel beheerder; PvE 78, Niet-functioneel 90 (wens))
+
+Dekt: [Collega's toegang geven (78)](#78-collegas-toegang-geven), [Logging van activiteiten (90, wens)](niet-functioneel.md#90-logging-van-activiteiten).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §8, §10.
+
+#### C25 Logging van rechten raadplegen
+
+De catalogus legt elke wijziging in rechten vast, en de beheerder raadpleegt die van de eigen organisatie, de functioneel beheerder alles:
+
+- gebruiker toegevoegd aan een organisatie: tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie en toegekende rollen;
+- rol toegekend of gewijzigd: tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie, oude en nieuwe rollen;
+- rol of accountkoppeling ingetrokken: tijdstip, uitvoerende beheerder, betrokken gebruiker, organisatie en ingetrokken rechten;
+- eerste beheeraccount aangemaakt of gefiatteerd: tijdstip, uitvoerende functioneel beheerder, betrokken gebruiker en organisatie, en bij een afwijkend domein de reden;
+- een gebeurtenis blijft te zien nadat de accountkoppeling is verwijderd;
+- de logging is een deel van de audit-logging, met haar bewaartermijn en bescherming *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open de logging van rechten van Gemeente Oost → Lotte toegevoegd met Gebruik-raadpleger, de rollen van Ria gewijzigd met oude en nieuwe rollen, en de ingetrokken accountkoppelingen van Joost, Ria en Eva, elk met tijdstip en jou als uitvoerder.
+- Wim: open de logging van rechten van Gemeente West → Geen gebeurtenissen van Gemeente Oost.
+- Fatima: open de logging van rechten → Ook het eerste beheeraccount van Leverancier Nieuw, met Nora Post, jou, het tijdstip en de reden voor het domein.
+
+</small>
+</dd></dl>
+
+### 7. Voordoen als een ander account (functioneel beheerder; PvE 85 (wens))
+
+Dekt: [Voordoen als een ander account (85, wens)](#85-voordoen-als-een-ander-account).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C26 Voordoen als een ander account (wens)
+
+De functioneel beheerder doet zich voor als een ander account, om een organisatie te ondersteunen zonder uit- en in te loggen:
+
+- hij heeft dan alleen de rechten van dat account;
+- het wachtwoord, de tweede factor en het e-mailadres van dat account wijzigt hij niet, en het account verwijdert hij niet;
+- op elk scherm staat als wie hij werkt, met een knop om te stoppen;
+- de logging legt bij elke handeling beide accounts vast *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*;
+- de beheerders van de organisatie van dat account zien in de logging van de eigen organisatie wanneer hij begon en stopte.
+
+<dl><dd><small><em>Test</em>
+
+- Vera: zoek een manier om je voor te doen als een ander account → Die is er niet.
+- Fatima: doe je voor als Pieter → In de kopregel Gemeente Oost, met dat je werkt als Pieter en een knop om te stoppen.
+- Fatima: open de eigen gegevens van Pieter → Wachtwoord, tweede factor en e-mailadres zijn niet te wijzigen.
+- Fatima: open het overzicht van organisaties → Dat kan niet.
+- Fatima: stop met voordoen → Je werkt weer als Fatima.
+- Pieter: open de logging van Gemeente Oost → Fatima keek mee, met begin en einde.
+- Testrapport: elke logregel tijdens het voordoen bevat beide accounts.
+
+</small>
+</dd></dl>
+
 ## Wijzigingen
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-16 | 78–85 | De 133 acceptatiecriteria zijn ingedikt tot 26, geordend naar wat een gebruiker doet, met testregels. De autorisatiematrix en de tabel *Wie ziet welk aanbod* blijven bij 79. | De criteria moeten kort en zonder de bronnen te toetsen zijn ([plan](../../werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md)). |
 | 2026-12-16 | [78](#78-collegas-toegang-geven) | De functie hoort niet meer bij een gebruiker, maar bij een contactpersoon, per organisatie en niet verplicht (O18 is vervallen); de gebruiker zelf en de beheerder van de organisatie wijzigen haar. De functioneel beheerder ziet de verstuurde uitnodigingen. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount) | Een VNG-raadpleger ziet geen organisatie Ter beoordeling. Met een bestaand account kan iemand nog een organisatie aanmelden, en het formulier zegt niet dat het adres bekend is. De link naar een aanmelding werkt voor wie haar heeft, tot VNG beslist. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-15 | [81](#81-altijd-gekoppeld-aan-een-organisatie) | De laatste contactpersoon van een organisatie kan zijn eigen account verwijderen zonder opvolger; de functioneel beheerder krijgt dan een melding. De open vraag vervalt. | Wie vertrekt, moet zijn gegevens kunnen laten verwijderen. Besluit van de product owner, 2026-12-15. |

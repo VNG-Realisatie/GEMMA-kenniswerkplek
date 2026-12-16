@@ -98,6 +98,9 @@ wijzigingen:
   - 'Wijzigingen ten opzichte van het informatiemodel van 2026-12-08 (vrijgave `softwarecatalogus-organisatie-en-toegangsbeveiliging`). Het model werd een zuiver conceptueel model, het GIV-Gemeenten: de termen van de gebruiker, met de vastlegging apart (besluiten van de redacteur, 2026-12-10).'
   rijen:
   - datum: '2026-12-16'
+    wijziging: 'De registrator verandert als zijn organisatie bij het samenvoegen opgaat in een andere: dan is de resulterende organisatie de registrator.'
+    reden: 'De oude organisatie bestaat na het samenvoegen niet meer. Uit het indikken van [Organisatie](../eisen/organisatie.md#8-organisaties-samenvoegen-functioneel-beheerder-pve-65), 2026-12-16.'
+  - datum: '2026-12-16'
     wijziging: 'De accountkoppeling heeft een Functie: de functie van een contactpersoon bij die organisatie, niet verplicht.'
     reden: 'Iemand kan bij meer organisaties horen, met bij elke een andere functie. Besluit van de redacteur, 2026-12-16.'
   - datum: '2026-12-16'

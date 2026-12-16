@@ -60,7 +60,8 @@ UX_KOLOMMEN = ("Veld", "Invoer", "Tekst")
 UX_WAARDEKOLOMMEN = ("Waarde", "Aanvullende uitleg")
 # Het veld `ui` van een element: de tekst die de catalogus de gebruiker toont (UX, Formulieren en invoer: Teksten); `terug_label` en `terug_uitleg` alleen bij een relatie met uiteinden.
 UI_SLEUTELS = {"label", "terug_label", "uitleg", "terug_uitleg", "toelichting"}
-# `ui.keuzes` van een generalisatie: per naam van een keuze (soort organisatie) de teksten van het keuzeveld, zonder terug_label.
+# `ui.verborgen: true` bij een relatie die de catalogus zelf invult: zij is in geen van beide richtingen een veld.
+# `ui.keuzes` van een generalisatie: per naam van een keuze (soort organisatie) de teksten van het keuzeveld, zonder terug_label; met `verplicht: true` is het veld verplicht, ook als de keuze niet volledig is (de uitzondering staat in een regel van het model).
 UI_KEUZE_SLEUTELS = UI_SLEUTELS - {"terug_label", "terug_uitleg"}
 # Wie een waardenlijst beheert: vast (werking in de eisen; wijzigen is een nieuwe stand van het model), de functioneel beheerder in de catalogus, of de GEMMA.
 BEHEER = {"vast", "functioneel beheerder", "GEMMA"}
@@ -216,6 +217,10 @@ def controleer_ui(naam: str, e: dict) -> list[str]:
     """Het veld `ui`: bekende sleutels, niet-lege tekst op één regel, een label dat afwijkt van de naam en geen dubbele punt eindigt, een toelichting zonder link."""
     ui = dict(e["ui"]) if isinstance(e["ui"], dict) else e["ui"]
     keuzes = ui.pop("keuzes", None) if isinstance(ui, dict) else None
+    if isinstance(ui, dict) and "verborgen" in ui:
+        if ui != {"verborgen": True} or keuzes is not None or not (e.get("soort") == "relatie" and "van" in e):
+            return [f"{naam}: ui.verborgen is true, zonder andere teksten, en hoort bij een relatie met uiteinden"]
+        return []
     if not isinstance(ui, dict) or not (ui or keuzes) or set(ui) - UI_SLEUTELS:
         return [f"{naam}: ui is een tabel met {', '.join(sorted(UI_SLEUTELS | {'keuzes'}))}"]
     fouten = []
@@ -224,6 +229,9 @@ def controleer_ui(naam: str, e: dict) -> list[str]:
             fouten.append(f"{naam}: ui.keuzes is een tabel per keuze")
         else:
             for keuze, teksten in keuzes.items():
+                teksten = dict(teksten) if isinstance(teksten, dict) else teksten
+                if isinstance(teksten, dict) and teksten.pop("verplicht", True) is not True:
+                    fouten.append(f"{naam}: ui.keuzes.{keuze}.verplicht is true, of staat er niet")
                 if not isinstance(teksten, dict) or not teksten or set(teksten) - UI_KEUZE_SLEUTELS:
                     fouten.append(f"{naam}: ui.keuzes.{keuze} is een tabel met {', '.join(sorted(UI_KEUZE_SLEUTELS))}")
                 else:
@@ -577,12 +585,14 @@ def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
     for keuze, soorten in specialisaties.items():
         teksten = b.get("ui", {}).get("keuzes", {}).get(keuze, {})
         meer = soorten[0].get("indeling") == "overlappend"
-        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:], "ja" if soorten[0].get("volledig") else "nee"), f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), uxtekst(teksten.get("toelichting", ""), "<br>".join([teksten.get("uitleg", "")] * bool(teksten.get("uitleg")) + [("<br>" if i == 0 and not teksten.get("uitleg") else "") + f"*{toonnaam(s)}:* {s['ui']['uitleg']}" for i, s in enumerate(x for x in soorten if x.get("ui", {}).get("uitleg"))]))))  # elke keuze op een eigen regel
+        rijen.append((veldnaam(teksten.get("label"), keuze[:1].upper() + keuze[1:], "ja" if soorten[0].get("volledig") or teksten.get("verplicht") else "nee"), f"keuze uit {', '.join(toonnaam(s) for s in soorten)}" + (" (meer dan één)" if meer else ""), uxtekst(teksten.get("toelichting", ""), "<br>".join([teksten.get("uitleg", "")] * bool(teksten.get("uitleg")) + [("<br>" if i == 0 and not teksten.get("uitleg") else "") + f"*{toonnaam(s)}:* {s['ui']['uitleg']}" for i, s in enumerate(x for x in soorten if x.get("ui", {}).get("uitleg"))]))))  # elke keuze op een eigen regel
     rijen += [uxrij(model, a, attribuutnaam(a), a.get("ui", {}).get("label"), a["kardinaliteit"]) for a in b.get("attributen", [])]
     for r in model.begrippen():
         if r["soort"] != "relatie" or "van" not in r:
             continue
         heen = r.get("ui", {})
+        if heen.get("verborgen"):
+            continue
         if r["van"] == b["id"]:
             rij_ = (veldnaam(heen.get("label"), r["naam"], verplicht_tekst(r["kardinaliteit_naar"])), f"keuze uit {toonnaam(namen[r['naar']])}" + (" (meer dan één)" if r["kardinaliteit_naar"].endswith("*") else ""), uxtekst(heen.get("toelichting", ""), heen.get("uitleg", "")))
             rijen.append(rij_)

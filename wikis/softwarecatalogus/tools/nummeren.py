@@ -1,6 +1,6 @@
 """Nummer de acceptatiecriteria van de eisen in een pakket, per eis: `- **O1** <tekst>`.
 
-Een bestaand nummer blijft staan; een criterium zonder nummer krijgt het volgende nummer van zijn eis. Ook een genest lijstitem is een criterium (zoals `dekking.py` telt).
+Een bestaand nummer blijft staan; een criterium zonder nummer krijgt het volgende nummer van zijn eis. Een link naar een criterium in een cluster (`[C1 Naam](#c1-naam)`) houdt zijn eigen code. Ook een genest lijstitem is een criterium (zoals `dekking.py` telt).
 
 Gebruik: uv run python wikis/softwarecatalogus/tools/nummeren.py [--controleer]
 `--controleer` wijzigt niets en geeft exitcode 1 als er een criterium zonder nummer is of een nummer dubbel voorkomt.
@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dekking import EIS_KOP_RE, GEEN_EISEN, WIKI_ROOT  # noqa: E402
+from dekking import CLUSTER_LINK_RE, EIS_KOP_RE, GEEN_EISEN, WIKI_ROOT  # noqa: E402
 from pakketten import PAKKETTEN  # noqa: E402
 
 ITEM_RE = re.compile(r"^(\s*[-*]\s+)(.*)", re.DOTALL)
@@ -35,7 +35,7 @@ def criteriumregels(regels: list[str]):
             binnen = False
         elif binnen and eis and any(p.bevat(eis) for p in PAKKETTEN.values()):
             item = ITEM_RE.match(regel)
-            if item:
+            if item and not CLUSTER_LINK_RE.match(item.group(2).strip()):
                 yield eis, i, item.group(1), item.group(2)
 
 

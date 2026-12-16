@@ -4,6 +4,8 @@ Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../
 
 ## 2026-12-16
 
+- Pakket 2, 4, 6 en 7 overgenomen in Toegangsbeveiliging, Aanbod, Referentiearchitectuur, API en Beheren content en configuratie; de omschrijvingen van Aanbod 1, 12 en 12a, Referentiearchitectuur 72 en API 104 volgen de criteria, en Mutatiedatum, Bronsysteem en Onvolledig gelden ook voor aanbod via de API.
+- Pakket 1 (Organisatie) overgenomen in de specificatie: 37 criteria met testregels in 9 clusters onder de eisen, met bronnen per cluster; het voorstel is nu de verantwoording. In het GIV-Gemeenten verandert de registrator bij het samenvoegen van organisaties, en in de UX-teksten is de deelname verplicht, vervalt *Behoort tot* bij een afnemer en noemt de uitleg de rechtsvormen. Aanbod 6-O6 en O10 volgen. `dekking.py`, `nummeren.py` en `testdatabase.py` kennen criteria in clusters; `overnemen.py` neemt een voorstel over.
 - Besluiten over de testbevindingen van Organisatie verwerkt in Organisatie 63, 64, 65 en 70, Toegangsbeveiliging 78, 79 en 80 en Aanbod 10; het GIV-Gemeenten heeft een Functie bij de accountkoppeling. De herindeling wacht op de product owner.
 
 ## 2026-12-15

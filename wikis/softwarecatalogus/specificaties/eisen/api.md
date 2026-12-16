@@ -62,16 +62,9 @@ Hoe de issues van deze eisen zijn gebruikt, en welke voorstellen uit issues geen
 
 **Acceptatiecriteria**
 
-- **O1** De catalogus wordt API-first ontwikkeld, in lijn met de NL API-strategie ([PvE 86](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De API's volgen de OpenAPI Specification en de REST-API Design Rules van de lijst van het Forum Standaardisatie ([PvE 86](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** Geldend is steeds de actuele versie op die lijst, ook na de start van de bouw; komt er een nieuwe versie op de lijst, dan voert de opdrachtnemer die binnen een afgesproken termijn door. De standaarden staan niet in het [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), de referentie voor standaarden ([#103](../../bronduidingen/issues/103.md), Ontbrekend): hier geldt de lijst.
-- **O4** De catalogus heeft een datalaag en een serviceslaag, door API's van elkaar gescheiden; de applicatie Softwarecatalogus gebruikt die API's, en eventueel ook andere toepassingen.
-- **O5** Alles wat de applicatie in het scherm doet, loopt via die API's, met dezelfde rechten, afscherming en controles *(afgeleid: de applicatie gebruikt de API's zelf; [#103](../../bronduidingen/issues/103.md), Inzichten)*.
-- **O6** De eis geldt voor elke API van de catalogus: de ArchiMate-API ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)) en de API's voor aanbod en gebruik ([104](#104-het-aanbod-lezen-via-een-publieke-api)–[107](#107-gebruik-registreren-via-een-besloten-api)) *(afgeleid: in het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#apis) realiseren de Softwarecatalogus API en de ArchiMate API beide de beperking *Open API standaard*; [#103](../../bronduidingen/issues/103.md), Inzichten)*.
-- **O7** Een API is pas toetsbaar als zij gedocumenteerd is: "De AMEFF API kan ik niet testen zolang deze niet gedocumenteerd is." ([#70](../../bronduidingen/issues/70.md) r18); de OpenAPI-beschrijving van een API is die documentatie *(afgeleid: [#103](../../bronduidingen/issues/103.md), Inzichten)*.
-- **O8** Elke API heeft een openbare OpenAPI-beschrijving, ook een besloten API: de beschrijving is openbaar, de gegevens niet.
-- **O9** Elke API voldoet aantoonbaar aan de REST-API Design Rules, getoetst met de toetsing die de beheerder van de standaard aanbiedt.
-- **O10** De rechten en de afscherming van gegevens gelden voor een API zoals voor het scherm: "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
+- [C14 API-beschrijving raadplegen](#c14-api-beschrijving-raadplegen)
+- [C15 API aan de standaarden houden](#c15-api-aan-de-standaarden-houden)
+- [C16 Hetzelfde kunnen als op het scherm](#c16-hetzelfde-kunnen-als-op-het-scherm)
 
 **Conflicten**
 
@@ -89,7 +82,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 104 | "Als ontwikkelaar wil ik via een veilige, publieke API toegang hebben tot aanbodinformatie uit de Softwarecatalogus—zoals aanbiedende organisaties, aangeboden softwarepakketten, ondersteunde standaarden en andere relevante eigenschappen—zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten." Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie. |
-| Omschrijving | Een ontwikkelaar leest via een publieke API het aanbod uit de catalogus, om het in een eigen toepassing te gebruiken: de aanbieders, hun applicaties met versies, diensten, de aangeboden koppelingen met de ondersteuningsniveaus en de aansluitingen, de ondersteunde standaardversies en de overige eigenschappen van het aanbod. De API levert wat een bezoeker in de catalogus ziet, niet meer, en leest alleen; iedereen gebruikt haar zonder aanmelding, met een grens aan het aantal verzoeken. |
+| Omschrijving | Een ontwikkelaar leest via een publieke API het aanbod uit de catalogus, om het in een eigen toepassing te gebruiken: de aanbieders, hun applicaties met versies, diensten, de aangeboden koppelingen met de ondersteuningsniveaus en de aansluitingen, de ondersteunde standaardversies en de overige eigenschappen van het aanbod. De API levert wat een bezoeker in de catalogus ziet, waaronder het aantal afnemers, niet meer, en leest alleen; iedereen gebruikt haar zonder aanmelding, met een grens aan het aantal verzoeken. |
 | Informatiemodel | Aanbieder; Softwareproduct met Softwareversie, Licentie, Cloud dienstverleningsmodel, *draait op* Hostingdienst met Hostinglocatie en Jurisdictie, *is geschikt voor* en Compliancy; Dienst met Diensttype; Koppeling met Koppelingstatus en *heeft aansluiting* Aansluiting, en Aanbieder *geeft ondersteuning aan* Koppeling; *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). |
 | Type | Functioneel — raadplegen; API |
 | Prioriteit | Eis |
@@ -99,14 +92,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een ontwikkelaar heeft via een veilige, publieke API toegang tot de aanbodinformatie uit de catalogus: aanbiedende organisaties, aangeboden applicaties, ondersteunde standaarden en andere relevante eigenschappen ([PvE 104](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** In de termen van het informatiemodel zijn dat de aanbieders, hun applicaties met versies, diensten, de aangeboden koppelingen met de ondersteuningsniveaus van de betrokken aanbieders en de aansluitingen, de compliancy met standaardversies, en eigenschappen als licentie, cloud dienstverleningsmodel, de hostingdiensten waarop een applicatie draait met hostinglocatie en jurisdictie, en de referentieconcepten waarvoor een applicatie geschikt is *(afgeleid: [#85](../../bronduidingen/issues/85.md), Inzichten)*.
-- **O3** Iedereen gebruikt de API, ook zonder account: het aanbod dat een bezoeker ziet, is openbaar ([Aanbod 1](aanbod.md#1-zoeken-en-filteren-op-standaarden)) en de API is publiek ([PvE 104](../../bronduidingen/documenten/pve-bijlage-1-2.md)). De autorisatiematrix van het document, die "Raadplegen aanbod API" alleen aan de functioneel beheerder gaf (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
-- **O4** De API levert wat een bezoeker in de catalogus ziet, niet meer: geen organisatie of aanbod dat nog niet is beoordeeld ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), geen onvolledig aanbod ([106](#106-aanbod-registreren-via-een-besloten-api)), geen aanbod waarvan een derde of VNG de gegevens bijhoudt ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) en geen gegevens van het gebruik; die horen bij de besloten API van [105](#105-het-gebruik-lezen-via-een-besloten-api) *(afgeleid: [#85](../../bronduidingen/issues/85.md), Inzichten)*.
-- **O5** Een toepassing gebruikt de API zonder aanmelding of sleutel. Er is een grens aan het aantal verzoeken per afzender, die de OpenAPI-beschrijving noemt; boven de grens geeft de API een duidelijke foutmelding (HTTP 429).
-- **O6** Van personen levert de API wat het scherm toont: de contactpersonen van een organisatie en van een applicatie of dienst, alleen met voornaam en achternaam, zonder e-mailadres of telefoonnummer ([Organisatie 68](organisatie.md#68-overzicht-van-aanbieders) en [70](organisatie.md#70-contactpersonen-per-applicatie); besluit van de redacteur, 2026-12-13).
-- **O7** De API leest alleen; registreren via een API is [106](#106-aanbod-registreren-via-een-besloten-api) *(afgeleid: [#85](../../bronduidingen/issues/85.md), Inzichten)*.
-- **O8** De GEMMA-concepten zelf komen uit de ArchiMate-API ([Referentiearchitectuur 74](referentiearchitectuur.md#74-gemma-concepten-ontsluiten)); de API van het aanbod verwijst ernaar *(afgeleid: het Archi-model kent een *Raadplegen aanbod API* naast de *ArchiMate API*, [#85](../../bronduidingen/issues/85.md), Inzichten)*.
+- [C17 Aanbod opvragen](#c17-aanbod-opvragen)
 
 **Conflicten**
 
@@ -131,13 +117,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een ontwikkelaar heeft via een beveiligde, besloten API toegang tot gebruiksinformatie uit de catalogus: organisaties die de software gebruiken, gebruikte applicaties, koppelingen en andere relevante eigenschappen ([PvE 105](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De eis heeft prioriteit Eis, niet Wens zoals in het PvE.
-- **O3** In de termen van het informatiemodel zijn dat de afnemers, hun gebruik van applicaties, diensten en koppelingen (met status, BIV-classificatie, IBP-risicoanalyse en contactpersoon, en bij een koppeling de standaardversies, het protocol en het maatwerk van het gebruik) en de koppelingen tussen applicaties *(afgeleid: [#84](../../bronduidingen/issues/84.md), Inzichten)*.
-- **O4** Zonder geldige autorisatie geeft de API geen gebruiksinformatie ([PvE 105](../../bronduidingen/documenten/pve-bijlage-1-2.md): "beveiligde, besloten").
-- **O5** "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd)) Via de API ziet een toepassing dus wat de organisatie namens welke zij werkt in het scherm ziet: de regels van [Gebruik 32](gebruik.md#32-zoeken-en-filteren-in-al-het-gebruik), [36](gebruik.md#36-contractinformatie) en [37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties) en [Toegangsbeveiliging 84](toegangsbeveiliging.md#84-afscherming-voor-aanbieders).
-- **O6** De eis is pas vervuld als een externe toepassing de API met een eigen autorisatie gebruikt; dat de applicatie Softwarecatalogus zelf de API gebruikt ([86](#86-api-first-volgens-de-nl-api-strategie)), telt niet *(afgeleid: [#84](../../bronduidingen/issues/84.md), Inzichten)*.
-- **O7** Een gebruik en een koppeling hebben in de API een mutatiedatum, zodat een bronsysteem de wijzigingen in de catalogus kan ophalen ([107](#107-gebruik-registreren-via-een-besloten-api)).
+- [C18 Toepassing toegang geven](#c18-toepassing-toegang-geven)
+- [C19 Gebruik opvragen](#c19-gebruik-opvragen)
+- [C20 Wijzigingen ophalen](#c20-wijzigingen-ophalen)
 
 **Conflicten**
 
@@ -162,13 +144,10 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een ontwikkelaar kan via een beveiligde, besloten API aanbodinformatie in de catalogus registreren, om haar vanuit bestaande bronnen te repliceren of bij te werken ([PvE 106](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De eis heeft prioriteit Eis, niet *Could have* zoals in het PvE.
-- **O3** Registreren is toevoegen, wijzigen en beëindigen van applicaties, versies en diensten, zoals in het scherm ([Aanbod 2](aanbod.md#2-software-registreren-en-classificeren)–[17](aanbod.md#17-afgenomen-diensten-registreren)), en van ondersteuningsniveaus en aansluitingen van koppelingen en de gegevens van koppelingen waarvan de aanbieder registratiebeheerder is ([Gebruik 40](gebruik.md#40-koppelingen-registreren)) *(afgeleid: de applicatie gebruikt dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie))*.
-- **O4** Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier, zoals de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel))*, met één uitzondering: aanbod zonder een verplicht gegeven wordt niet geweigerd (besluit van de redacteur, 2026-12-13).
-- **O5** Aanbod dat zonder een verplicht gegeven binnenkomt, wordt opgeslagen en gemarkeerd als onvolledig; de API meldt welke gegevens ontbreken. De aanbod-beheerder vult het aan in het formulier, en het staat in het blok *Aan te vullen* op het dashboard ([Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol)) (besluit van de redacteur, 2026-12-13).
-- **O6** Onvolledig aanbod wordt pas gedeeld als het is aangevuld: tot dan ziet alleen de aanbieder het, ook niet in de publieke API van [104](#104-het-aanbod-lezen-via-een-publieke-api); gemigreerd aanbod van de aanbieder blijft publiek, ook als het onvolledig is ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); besluit van de redacteur, 2026-12-13).
-- **O7** Wat een externe toepassing mag registreren, volgt uit haar autorisatie ([105](#105-het-gebruik-lezen-via-een-besloten-api)).
+- [C18 Toepassing toegang geven](#c18-toepassing-toegang-geven)
+- [C21 Aanbod leveren](#c21-aanbod-leveren)
+- [C23 Antwoord op een levering krijgen](#c23-antwoord-op-een-levering-krijgen)
+- [C24 Onvolledige gegevens aanvullen](#c24-onvolledige-gegevens-aanvullen)
 
 **Conflicten**
 
@@ -193,24 +172,12 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een ontwikkelaar kan via een beveiligde, besloten API gebruiksinformatie in de catalogus registreren, om haar vanuit bestaande bronnen te repliceren of bij te werken ([PvE 107](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De eis heeft prioriteit Eis, niet *Could have* zoals in het PvE.
-- **O3** Registreren is toevoegen, wijzigen en beëindigen van gebruik en koppelingen, zoals in het scherm ([Gebruik 35](gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)–[41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling)), ook door een samenwerking voor haar deelnemers ([Gebruik 39](gebruik.md#39-een-samenwerking-registreert-voor-haar-gemeenten)) *(afgeleid: de applicatie gebruikt dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie); [#151](../../bronduidingen/issues/151.md), Inzichten)*.
-- **O4** Wat een externe toepassing mag registreren, volgt uit haar autorisatie ([105](#105-het-gebruik-lezen-via-een-besloten-api)).
-
-*Uitwisselen met een bronsysteem*
-
-- **O5** Een gebruik dat via de API wordt bijgehouden, toont dat in het scherm, met de naam van het bronsysteem.
-- **O6** Een levering overschrijft alleen de gegevens die zij meelevert. Gegevens die het bronsysteem niet levert, zoals *wordt gebruikt voor*, beheert de gebruik-beheerder in de catalogus.
-- **O7** Wijzigt een gebruik-beheerder in het scherm een gegeven dat het bronsysteem levert, dan waarschuwt het scherm dat de volgende levering het overschrijft.
-- **O8** Het bronsysteem haalt de wijzigingen in de catalogus op via de API van [105](#105-het-gebruik-lezen-via-een-besloten-api), met de mutatiedatum; zo werkt het bijwerken "over en weer" ([PvE 44](../../bronduidingen/documenten/pve-bijlage-1-2.md), [Gebruik 44](gebruik.md#44-gegevens-uitwisselen-met-externe-bronnen)).
-
-*Controles en onvolledige gegevens*
-
-- **O9** Voor wat via de API binnenkomt, gelden dezelfde controles als in het formulier, zoals de waardenlijsten van het informatiemodel *(afgeleid: formulier en API gebruiken hetzelfde model en dezelfde API's, [86](#86-api-first-volgens-de-nl-api-strategie), [93](../informatiemodel%20en%20begrippen/giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel))*, met één uitzondering: een gebruik zonder een verplicht gegeven wordt niet geweigerd.
-- **O10** Een gebruik dat zonder een verplicht gegeven binnenkomt, zoals *wordt gebruikt voor* ([Gebruik 37](gebruik.md#37-alle-informatie-over-de-eigen-applicaties)), wordt opgeslagen en gemarkeerd als onvolledig, zoals een gemigreerd object ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); de API meldt welke gegevens ontbreken.
-- **O11** Een onvolledig gebruik wordt gedeeld zoals elk gebruik, met de markering *onvolledig*: het is kennis van de afnemer, geen formeel aanbod ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten); besluit van de redacteur, 2026-12-13).
-- **O12** Een onvolledig gebruik staat in het blok *Aan te vullen* op het dashboard ([Beheren content en configuratie 26](beheren-content-en-configuratie.md#26-beginschermen-per-rol)).
+- [C18 Toepassing toegang geven](#c18-toepassing-toegang-geven)
+- [C20 Wijzigingen ophalen](#c20-wijzigingen-ophalen)
+- [C22 Gebruik leveren](#c22-gebruik-leveren)
+- [C23 Antwoord op een levering krijgen](#c23-antwoord-op-een-levering-krijgen)
+- [C24 Onvolledige gegevens aanvullen](#c24-onvolledige-gegevens-aanvullen)
+- [C25 Geleverde gegevens op het scherm wijzigen](#c25-geleverde-gegevens-op-het-scherm-wijzigen)
 
 **Conflicten**
 
@@ -219,3 +186,253 @@ Geen.
 **Open vragen**
 
 - **Autorisatie.** Vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+
+## Acceptatiecriteria
+
+De eisen hierboven noemen elk hun criteria; hoe je een criterium leest, staat in de [Leeswijzer](../leeswijzer.md#criteria-in-clusters). De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+Wat in cluster 1, 2 en 3 staat, doet alleen een functioneel beheerder, zonder ontwikkelaar en zonder nieuwe oplevering. *Content* is een pagina of nieuwsbericht van VNG. Een *toepassing* is een systeem buiten de catalogus dat een API gebruikt, zoals een CMDB of de productcatalogus van een aanbieder; een *levering* is wat zij via een API registreert. Een testregel met een API voert de tester uit met een API-programma, volgens de beschrijving van de API.
+
+### 5. Wat voor elke API geldt (ontwikkelaar en bouwer; PvE 86)
+
+Dekt: [API-first volgens de NL API-strategie (86)](#86-api-first-volgens-de-nl-api-strategie).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.3; [#70](../../bronduidingen/issues/70.md) r18; [#103](../../bronduidingen/issues/103.md); [GEMMA-architectuurmodel, release 2026-10-02](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+
+Dit geldt voor de API's voor het aanbod en het gebruik, en voor de GEMMA-API (Referentiearchitectuur C27).
+
+#### C14 API-beschrijving raadplegen
+
+Iedereen, ook zonder account, raadpleegt van elke API een beschrijving volgens de OpenAPI Specification, zo volledig dat een ontwikkelaar de API met alleen die beschrijving gebruikt. Ook de beschrijving van een besloten API is openbaar; de gegevens zijn dat niet.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: open de beschrijvingen van de API's → Een voor het lezen en een voor het registreren van het aanbod, hetzelfde voor het gebruik, en een voor de GEMMA; zij mogen in één document staan.
+
+</small>
+</dd></dl>
+
+#### C15 API aan de standaarden houden
+
+De bouwer houdt elke API aan de standaarden, in lijn met de NL API-strategie *(automatisch)*:
+
+- de OpenAPI Specification en de REST-API Design Rules, in de actuele versie op de lijst van het Forum Standaardisatie;
+- dat hij aan de REST-API Design Rules voldoet, toont hij aan met de toetsing die de beheerder van die standaard aanbiedt;
+- komt er een nieuwe versie op de lijst, dan voert hij die door binnen de termijn die in het contract staat.
+
+<dl><dd><small><em>Test</em>
+
+- Testrapport: per API de gebruikte versies van beide standaarden, en het resultaat van de toetsing aan de REST-API Design Rules, zonder fouten.
+
+</small>
+</dd></dl>
+
+#### C16 Hetzelfde kunnen als op het scherm
+
+Alles wat een gebruiker op het scherm doet, loopt via de API's van de catalogus, met dezelfde rechten, afscherming en controles. Het scherm en andere toepassingen komen alleen via een API bij de opgeslagen gegevens *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Testrapport: het scherm haalt en bewaart gegevens alleen via de beschreven API's; een verzoek buiten het scherm om dat op het scherm niet mag, wordt geweigerd.
+
+</small>
+</dd></dl>
+
+### 6. Gegevens lezen via een API (ontwikkelaar en beheerder; PvE 104, 105, 106, 107)
+
+Dekt: [Het aanbod lezen via een publieke API (104)](#104-het-aanbod-lezen-via-een-publieke-api), [Het gebruik lezen via een besloten API (105)](#105-het-gebruik-lezen-via-een-besloten-api), en het toegang geven voor [Aanbod registreren via een besloten API (106)](#106-aanbod-registreren-via-een-besloten-api) en [Gebruik registreren via een besloten API (107)](#107-gebruik-registreren-via-een-besloten-api).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.3; [#84](../../bronduidingen/issues/84.md); [#85](../../bronduidingen/issues/85.md).
+
+#### C17 Aanbod opvragen
+
+Iedereen vraagt via een publieke API het aanbod op, zonder account, aanmelding of sleutel, en wijzigt er niets mee. Hij krijgt wat een bezoeker in de catalogus ziet, niet meer:
+
+- de aanbieders en hun software, met versies, licentie, hostingopties, ondersteunde standaardversies en de referentiecomponenten of technologiecomponenten waarvoor zij geschikt is;
+- de hostingdiensten waarop zij draait, met hostinglocatie en jurisdictie *(wens: [Aanbod 14](aanbod.md#14-cloudprovider-hostinglocatie-en-jurisdictie))*, en de aangeboden diensten *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- de aangeboden koppelingen, met hun aansluitingen en de ondersteuningsniveaus van de betrokken aanbieders;
+- van contactpersonen alleen de voornaam en achternaam, en van het gebruik alleen het aantal afnemers;
+- ook software en diensten die niet meer leverbaar zijn, met hun leverbaarheid;
+- een concept uit de GEMMA met zijn naam en Object ID; de rest staat in de GEMMA-API.
+
+Er is een grens aan het aantal verzoeken per afzender, die in de beschrijving staat; erboven krijgt hij een duidelijke foutmelding (HTTP 429) *(automatisch)*. Een ID van een organisatie of applicatie die is samengevoegd, verwijst door naar die welke bleef *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: vraag de aanbieders op → Onder meer Leverancier Noord en Gemeente Dal; niet Leverancier Nieuw (ter beoordeling), Leverancier Ver (bijgehouden door een derde) en Leverancier Oud (inactief).
+- Bezoeker: vraag Zaaksysteem op → Onder meer versies 1.0 en 2.0, StUF ZKN 3.10, Hosting Noord, koppelingen 1 en 2, 2 afnemers zonder naam, en Sanne Berg zonder e-mailadres; niet koppeling 3.
+- Bezoeker: vraag Archiefpakket op → Niet meer leverbaar.
+- Bezoeker: vraag Burgerloket op → Niet gevonden.
+- Bezoeker: stuur een wijziging van Zaaksysteem → Geweigerd.
+- Testrapport: de grens aan het aantal verzoeken, en het opvragen met het ID van een samengevoegde organisatie en applicatie.
+
+</small>
+</dd></dl>
+
+#### C18 Toepassing toegang geven
+
+De beheerder van een organisatie geeft een toepassing toegang tot de besloten API's:
+
+- hij registreert haar met een naam en één gebruikersrol, uit de rollen die bij zijn organisatie passen;
+- zij werkt alleen namens zijn organisatie, en ziet en doet via de API wat een gebruiker met die rol op het scherm mag;
+- hij krijgt haar toegangsgegevens één keer te zien; daarmee meldt zij zich aan volgens OAuth 2.0, met het NL GOV Assurance profile *(aanmelden: automatisch)*;
+- hij trekt de toegang in, en dat werkt direct;
+- zonder geldige toegang, en namens een organisatie die Inactief is, geeft een besloten API niets;
+- elke aanroep wordt vastgelegd, met de toepassing en de organisatie *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*.
+
+De functioneel beheerder kan dit voor elke organisatie.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: registreer voor Gemeente Oost de toepassing CMDB Oost → Te kiezen zijn alleen Gebruik-beheerder en Gebruik-raadpleger.
+- Pieter: kies Gebruik-beheerder en sla op → Je ziet de toegangsgegevens, met de melding dat je ze maar één keer ziet.
+- Ria: zoek een manier om een toepassing te registreren → Die is er niet.
+- Bezoeker: vraag het gebruik van Gemeente Oost op, zonder toegangsgegevens → Geweigerd.
+- Pieter: vraag met CMDB Oost Burgerloket op → Gevonden, met *Gegevens bijgehouden door* Derde: een gemeente ziet dit aanbod ook op het scherm.
+- Wim: registreer voor Gemeente West CMDB West met de rol Gebruik-raadpleger, en vraag met haar het gebruik van West op → Onder meer Burgerloket.
+- Wim: trek de toegang van CMDB West in en doe dezelfde vraag → Geweigerd.
+- Testrapport: het aanmelden volgens het profiel, een toepassing van een inactieve organisatie, en de vastgelegde aanroepen.
+
+</small>
+</dd></dl>
+
+#### C19 Gebruik opvragen
+
+Een toepassing met toegang vraagt via een besloten API het gebruik op: de gemeenten en samenwerkingen, hun gebruik van software, koppelingen en diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))* met al zijn gegevens, ook waar het draait *(wens: [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait))*, en de koppelingen. Zij krijgt precies wat haar organisatie met die rol op het scherm ziet:
+
+- namens een gemeente, samenwerking of VNG het gebruik van alle gemeenten en samenwerkingen;
+- interne gegevens en overeenkomsten die niet gedeeld zijn, alleen van de eigen organisatie;
+- namens een leverancier of community alleen welke afnemers haar eigen software en diensten gebruiken.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: vraag met CMDB Oost het gebruik van Gemeente Oost op → Zaaksysteem, Belastingsysteem, en koppelingen 1 en 3; bij Zaaksysteem de *Interne notitie* en Abonnement Zaaksysteem.
+- Wim: registreer CMDB West opnieuw met de rol Gebruik-raadpleger, en vraag het gebruik van Gemeente Oost op → Dezelfde vier; bij Zaaksysteem geen *Interne notitie*, risico, DPIA Oost of Abonnement Zaaksysteem.
+- Sanne: registreer voor Leverancier Noord de toepassing Productcatalogus Noord met de rol Aanbod-beheerder, en vraag de afnemers van Zaaksysteem op → Gemeente Oost en Gemeente West.
+- Sanne: vraag met Productcatalogus Noord het gebruik van Gemeente Oost op → Alleen Zaaksysteem, zonder de andere gebruiken.
+
+</small>
+</dd></dl>
+
+#### C20 Wijzigingen ophalen
+
+Een toepassing vraagt op wat er sinds een tijdstip in de catalogus is gewijzigd, zodat een bronsysteem zijn eigen gegevens bijwerkt:
+
+- elk object in de API's heeft een mutatiedatum, met het tijdstip;
+- wat sindsdien is verwijderd, staat er ook bij, als verwijderd en zonder verdere gegevens.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: noteer het tijdstip, en kies op het scherm bij het gebruik van Belastingsysteem *Status van het gebruik* In productie → Opgeslagen.
+- Pieter: verwijder op het scherm je gebruik van koppeling 1 → Verwijderd.
+- Pieter: vraag met CMDB Oost op welk gebruik van Gemeente Oost sinds het genoteerde tijdstip is gewijzigd → Alleen Belastingsysteem, met In productie, en het gebruik van koppeling 1, als verwijderd.
+
+</small>
+</dd></dl>
+
+### 7. Gegevens leveren via een API (toepassing en beheerder; PvE 106, 107)
+
+Dekt: [Aanbod registreren via een besloten API (106)](#106-aanbod-registreren-via-een-besloten-api), [Gebruik registreren via een besloten API (107)](#107-gebruik-registreren-via-een-besloten-api).
+
+Bronnen: [#151](../../bronduidingen/issues/151.md).
+
+#### C21 Aanbod leveren
+
+Een aanbieder laat een toepassing het aanbod registreren dat hij al elders bijhoudt. Met de rol aanbod-beheerder voegt zij toe, wijzigt en beëindigt zij wat hij op het scherm ook kan:
+
+- software met haar versies en ondersteunde standaardversies, en diensten *(wens: [Aanbod 16](aanbod.md#16-diensten-bij-een-applicatie))*;
+- de ondersteuningsniveaus van zijn organisatie, en de koppelingen, aansluitingen en gegevens van koppelingen die zij bijhoudt.
+
+Nieuw aanbod dat onvolledig is, ziet alleen de aanbieder zelf, tot het is aangevuld; ook de publieke API geeft het niet. Met de rol gebruik-beheerder registreert een toepassing alleen een ontbrekende applicatie namens haar aanbieder, zoals op het scherm.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: lever met Productcatalogus Noord bij Zaaksysteem versie 3.0, Ondersteund → Verwerkt.
+- Bezoeker: open Zaaksysteem → Versies 1.0, 2.0 en 3.0.
+- Sanne: lever met Productcatalogus Noord de applicatie Subsidiesysteem, met Subsidiecomponent, On-premises (self managed), Gesloten en Leverbaar, zonder omschrijving → Het antwoord zegt dat zij onvolledig is, en dat de omschrijving ontbreekt.
+- Bezoeker: zoek Subsidiesysteem op het scherm en vraag haar op via de publieke API → Beide keren niet gevonden.
+- Sanne: lever met Productcatalogus Noord een wijziging van Belastingsysteem → Geweigerd: het is van Leverancier Zuid.
+
+</small>
+</dd></dl>
+
+#### C22 Gebruik leveren
+
+Een gemeente of samenwerking laat een toepassing, zoals haar CMDB, het eigen gebruik bijhouden. Met de rol gebruik-beheerder voegt zij toe, wijzigt en beëindigt zij wat op het scherm ook kan:
+
+- gebruik van software, koppelingen en diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*, en nieuwe koppelingen;
+- voor een samenwerking ook het gebruik voor haar deelnemers.
+
+Gebruik dat onvolledig is, wordt gedeeld zoals elk gebruik, met de markering onvolledig. Met de rol aanbod-beheerder stelt een toepassing alleen een gebruik voor aan een afnemer, zoals op het scherm.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: lever met CMDB Oost het gebruik van Servicebus, met In productie, zonder te zeggen waarvoor Gemeente Oost het gebruikt → Het antwoord zegt dat het gebruik onvolledig is, en wat er ontbreekt.
+- Wim: open het applicatieoverzicht van Gemeente Oost → Servicebus, met de markering onvolledig.
+- Pieter: lever met CMDB Oost een gebruik voor Gemeente West → Geweigerd.
+- Wim: lever met CMDB West een gebruik van Archiefpakket → Geweigerd: de rol Gebruik-raadpleger registreert niet.
+- Testrapport: een samenwerking levert een gebruik voor een deelnemer, en een aanbieder een voorstel.
+
+</small>
+</dd></dl>
+
+#### C23 Antwoord op een levering krijgen
+
+Een toepassing krijgt op elke levering een antwoord. Dezelfde rechten en controles gelden als op het scherm, en daarna gebeurt hetzelfde, zoals het versturen van signalen:
+
+- bij een fout weigert de catalogus het object, en noemt het antwoord per gegeven wat er mis is;
+- ontbreekt een verplicht gegeven, dan slaat de catalogus het object toch op, als onvolledig, en noemt het antwoord wat er ontbreekt;
+- een object dat niet te herkennen is, weigert de catalogus wel: software of een dienst zonder naam, een koppeling zonder kanten of richting, en een gebruik van iets dat de catalogus niet kent;
+- ook een levering die een verplicht gegeven leegmaakt dat al is ingevuld, weigert de catalogus;
+- een waarschuwing die het scherm zou geven, staat in het antwoord, en de levering gaat door;
+- het antwoord geeft het Object ID, waarmee de toepassing het object later bijwerkt; levert zij een gebruik van iets dat de organisatie al gebruikt, dan werkt dat het bestaande gebruik bij.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: lever met Productcatalogus Noord voor Subsidiesysteem de licentievorm Shareware → Geweigerd; het antwoord noemt de licentievorm.
+- Sanne: lever met Productcatalogus Noord een lege omschrijving voor Zaaksysteem → Geweigerd; Zaaksysteem is niet gewijzigd.
+- Pieter: lever met CMDB Oost het gebruik van Applicatie Onbekend → Geweigerd: de catalogus kent haar niet.
+- Pieter: lever met CMDB Oost nog een keer het gebruik van Servicebus, zonder Object ID, met Uit te faseren → Het bestaande gebruik is bijgewerkt; er is geen tweede.
+- Pieter: lever met CMDB Oost het gebruik van Archiefpakket, met In productie en Archiefbeheercomponent → Verwerkt, met de waarschuwing dat Archiefpakket niet meer leverbaar is.
+
+</small>
+</dd></dl>
+
+#### C24 Onvolledige gegevens aanvullen
+
+De aanbod-beheerder of gebruik-beheerder ziet wat er van zijn organisatie onvolledig is en wat er ontbreekt, in het blok *Aan te vullen* op zijn dashboard *(plaats: wens 26)*:
+
+- de organisatie zelf, en het aanbod en het gebruik waarvan zij de gegevens bijhoudt, uit een levering of na de data-migratie;
+- niet wat zij voor een ontbrekende aanbieder registreerde: dat vult de aanbieder aan;
+- vult hij alles aan, dan vervalt de markering, verdwijnt het uit het blok, en is aanbod te zien zoals ander aanbod.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het dashboard → Bij Aan te vullen staat het gebruik van Servicebus, met *Gebruikt voor*.
+- Pieter: kies Gemeentelijke servicebuscomponent en sla op → Servicebus is niet meer onvolledig, en staat niet meer bij Aan te vullen.
+- Sanne: vul bij Subsidiesysteem *Omschrijving* in en sla op → Het staat niet meer bij Aan te vullen.
+- Bezoeker: zoek Subsidiesysteem → Gevonden.
+
+</small>
+</dd></dl>
+
+#### C25 Geleverde gegevens op het scherm wijzigen
+
+Het bronsysteem leidt voor de gegevens die het levert, de catalogus voor de rest:
+
+- bij aanbod en gebruik dat een toepassing bijhoudt, ziet de eigen organisatie de naam van die toepassing;
+- wijzigt een beheerder een gegeven dat zij levert, dan waarschuwt de catalogus dat de volgende levering het overschrijft;
+- een levering overschrijft alleen de gegevens die erin staan; de andere houdt de beheerder zelf bij;
+- trekt de beheerder de toegang van de toepassing in, dan vervallen de naam en de waarschuwing; de gegevens blijven.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het gebruik van Servicebus om te wijzigen → CMDB Oost staat erbij.
+- Pieter: vul een *Interne notitie* in en sla op → Opgeslagen, zonder waarschuwing.
+- Pieter: kies *Status van het gebruik* Gepland → Een waarschuwing dat de volgende levering van CMDB Oost dit overschrijft; sla op.
+- Pieter: lever met CMDB Oost voor Servicebus alleen In productie → Op het scherm staat In productie; *Gebruikt voor* en de *Interne notitie* zijn gebleven.
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Servicebus → CMDB Oost staat er niet bij.
+- Pieter: trek de toegang van CMDB Oost in en open het gebruik van Servicebus om te wijzigen → Het gebruik is er nog, zonder CMDB Oost.
+
+</small>
+</dd></dl>

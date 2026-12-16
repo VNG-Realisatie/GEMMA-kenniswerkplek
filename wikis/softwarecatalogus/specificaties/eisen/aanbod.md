@@ -83,7 +83,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 | Kenmerk | Waarde |
 |---|---|
 | PvE 1 | "Als aanbod-raadpleger wil ik pakketten kunnen zoeken en filteren op ondersteuning van verplichte en aanbevolen standaarden, zodat ik pakketten kan selecteren die goed samenwerken met de door mij gebruikte pakketten en voorzieningen." Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
-| Omschrijving | Elke bezoeker (in het PvE: aanbod-raadpleger) zoekt en filtert applicaties op de standaarden die zij ondersteunen. Welke standaarden verplicht of aanbevolen zijn, komt uit de GEMMA: daar zijn standaarden aan referentiecomponenten gekoppeld, en is dezelfde standaard bij de ene referentiecomponent verplicht en bij de andere aanbevolen. Het filter werkt op wat aanbieders bij hun applicaties opgeven ([4](#4-ondersteunde-standaarden-en-testrapporten)), per standaardversie. |
+| Omschrijving | Elke bezoeker (in het PvE: aanbod-raadpleger) zoekt en filtert applicaties op de standaarden die zij ondersteunen. Welke standaarden verplicht of aanbevolen zijn, komt uit de GEMMA: daar zijn standaarden aan referentiecomponenten gekoppeld, en is dezelfde standaard bij de ene referentiecomponent verplicht en bij de andere aanbevolen. Het filter werkt op wat aanbieders bij hun applicaties opgeven ([4](#4-ondersteunde-standaarden-en-testrapporten)), per standaardversie. Aanbod is daarbij altijd te vinden op naam en aanbieder, en te filteren op aanbod waarvan de aanbieder de gegevens zelf bijhoudt. |
 | Informatiemodel | Softwareproduct, Compliancy met een Standaardversie, Koppeling *loopt via* Softwareproduct en *heeft aansluiting* Aansluiting, die *ondersteunt* Standaardversie ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod)); Referentiecomponent, Standaard met Beheerder en URL, en Standaardversie met Beheerstatus uit de GEMMA ([GIV-Gemeenten, Referentiearchitectuur](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiearchitectuur); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Eis |
@@ -93,29 +93,10 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 **Acceptatiecriteria**
 
-*Zoeken en filteren*
-
-- **O1** Een bezoeker kan applicaties zoeken en filteren op ondersteuning van verplichte en aanbevolen standaarden ([PvE 1](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Zoeken en filteren in het aanbod kan iedereen, ook zonder account ([PvE 1](../../bronduidingen/documenten/pve-bijlage-1-2.md), organisatie "Gemeenten, publiek").
-- **O3** Het raadplegen van het aanbod staat open voor elke rol en voor bezoekers zonder account; de autorisatiematrix, die het aan bezoekers en gebruik-raadplegers ontzegt (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook voor [12](#12-zoeken-en-filteren-op-diensten) en [21](#21-applicaties-vergelijken).
-- **O4** Meerdere gekozen filters en waarden werken samen als EN: een applicatie voldoet aan alles wat is gekozen.
-- **O5** Applicaties van een aanbieder die niet Actief is, staan niet in zoekresultaten en overzichten van het aanbod; in het applicatieoverzicht van een afnemer blijven ze staan, met de vermelding dat de aanbieder inactief is ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)).
-- **O6** Een bezoeker ziet alleen aanbod waarvan de aanbieder de gegevens bijhoudt: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook voor [12](#12-zoeken-en-filteren-op-diensten) en [21](#21-applicaties-vergelijken).
-
-*Standaarden*
-
-- **O7** De verplichte en aanbevolen standaarden komen uit de GEMMA, waar ze aan referentiecomponenten zijn gekoppeld ([#3](../../bronduidingen/issues/3.md) r3).
-- **O8** Verplicht of aanbevolen is een eigenschap van de relatie *vraagt* tussen referentiecomponent en standaard, de Verbindingsrol ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-referentiearchitectuur)): dezelfde standaard kan bij de ene referentiecomponent verplicht en bij de andere aanbevolen zijn ([GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md#inhoud)).
-- **O9** Kiest de bezoeker een referentiecomponent, dan toont de catalogus meteen de gekoppelde verplichte en aanbevolen standaarden, met per standaard of zij verplicht of aanbevolen is ([#3](../../bronduidingen/issues/3.md) r3).
-- **O10** Het filter werkt op de standaardversies die aanbieders als ondersteund opgaven *(afgeleid: de ondersteuning van een standaard legt de aanbieder vast als compliancy met een standaardversie, [4](#4-ondersteunde-standaarden-en-testrapporten); [#3](../../bronduidingen/issues/3.md) verbindt het filter met die opgave)*.
-- **O11** De bezoeker kan filteren op een standaard, waarbij elke versie meetelt, en op een standaardversie *(afgeleid: een referentiecomponent vraagt een standaard, een applicatie ondersteunt een versie; [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md), Inzichten)*.
-- **O12** Het filter toont ook applicaties die een standaard via een intermediair ondersteunen: een koppeling met de applicatie loopt via een intermediair, en de aansluiting aan de andere kant ondersteunt de standaardversie ([Gebruik 41](gebruik.md#41-standaard-en-toelichting-bij-een-koppeling)). Bij zo'n applicatie staat expliciet dat het via een intermediair is, met de naam van de intermediair en een link naar de koppeling (besluit van de redacteur, 2026-12-13).
-- **O13** Ondersteunt een applicatie alleen een standaardversie met de beheerstatus Einde ondersteuning of Teruggetrokken, dan toont de catalogus die beheerstatus bij de applicatie en in het filter.
-- **O14** Bij een standaard toont de catalogus de beheerder, zoals Logius, en een link naar de standaard bij de beheerder als aanvullende uitleg ([UX, Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)), niet in het filter zelf (besluit van de redacteur, 2026-12-12; [Standaard](../informatiemodel%20en%20begrippen/giv-gemeenten.md#standaard): Beheerder, URL).
-
-*Goed samenwerken met de eigen applicaties*
-
-- **O15** Om applicaties te vinden die goed samenwerken met de eigen applicaties en voorzieningen ([PvE 1](../../bronduidingen/documenten/pve-bijlage-1-2.md)), kan een gebruiker filteren op standaarden, filteren op beschikbare en/of gebruikte koppelingen, en vergelijkbare gemeenten vinden om bij hen ervaringen op te vragen.
+- [C1 Zoeken en filteren in het aanbod](#c1-zoeken-en-filteren-in-het-aanbod)
+- [C2 Filteren op standaarden](#c2-filteren-op-standaarden)
+- [C3 Ondersteuning via een intermediair bekijken](#c3-ondersteuning-via-een-intermediair-bekijken)
+- [C4 Filteren op koppelingen](#c4-filteren-op-koppelingen)
 
 **Conflicten**
 
@@ -291,14 +272,14 @@ Geen.
 - **O3** De aanbieder is dan registratiebeheerder ([#8](../../bronduidingen/issues/8.md) r14): de vermelding *Gegevens bijgehouden door derde* vervalt, en de aanbod-beheerder kan de registratie aanvullen en verbeteren ([PvE 6](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
 - **O4** Zo neemt een aanbieder ook een registratie in beheer waarvan VNG de registratiebeheerder is.
 - **O5** Een koppeling heeft geen eigenaar en geen derde als registratiebeheerder. Een betrokken aanbieder wordt registratiebeheerder door er een ondersteuningsniveau over te geven, met hetzelfde gevolg als in beheer nemen: de afnemer die haar registreerde, wijzigt haar niet meer ([Gebruik 40](gebruik.md#40-koppelingen-registreren); [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#koppeling), R3).
-- **O6** Een applicatie houdt vast welke organisatie de registrator is, los van de aanbieder die er eigenaar van is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)); de registrator verandert nooit, en een aanbieder ziet hem niet, ook niet na het in beheer nemen ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)).
+- **O6** Een applicatie houdt vast welke organisatie de registrator is, los van de aanbieder die er eigenaar van is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-aanbod)); de registrator verandert alleen als zijn organisatie bij het samenvoegen opgaat in een andere ([Organisatie C32](organisatie.md#c32-resulterende-organisatie-bekijken)), en een aanbieder ziet hem niet, ook niet na het in beheer nemen ([Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)).
 - **O7** Na het in beheer nemen wijzigt alleen de aanbieder de registratie; de derde die haar maakte, kan dat niet meer. Het gebruik van een afnemer blijft staan *(afgeleid: het gebruik is van de applicatie, niet van de registratie, [#8](../../bronduidingen/issues/8.md))*.
 - **O8** De aanbod-beheerder kan weigeren een registratie in beheer te nemen, met een reden; VNG wordt dan registratiebeheerder en de functioneel beheerder handelt de registratie af ([9](#9-overzicht-van-door-derden-geregistreerde-applicaties-en-aanbieders)).
 - **O9** Een aanbod-beheerder heeft een overzicht van de signalen en suggesties die openstaan of zijn geaccepteerd ([#54](../../bronduidingen/issues/54.md) r6); suggesties zijn de gebruiken die hij voorstelde ([8](#8-afnemers-van-een-applicatie-registreren)).
 
 *Een aanbieder die zich later aanmeldt*
 
-- **O10** De controle of een organisatie al bestaat bij het aanmelden ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) vindt ook aanbieders die een derde registreerde ([Organisatie 67](organisatie.md#67-een-ontbrekende-aanbieder-registreren)), op naam en website.
+- **O10** Meldt een aanbieder zich aan die een derde registreerde, dan ziet de functioneel beheerder haar bij de beoordeling als mogelijke dubbele registratie, op naam en website ([Organisatie C10](organisatie.md#c10-aanmelding-beoordelen)); het aanmeldformulier toont haar niet, want zij is niet publiek ([Organisatie C2](organisatie.md#c2-organisatie-zoeken)) (besluit van de redacteur, 2026-12-16).
 - **O11** Na activering krijgt de aanbieder een signaal per applicatie die derden voor haar registreerden, en neemt zij de registratie in beheer zoals hierboven.
 
 **Conflicten**
@@ -465,9 +446,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een raadpleger krijgt met AI inzicht in leveranciers en applicaties, met advies over ondersteunde standaarden, vaak gebruikte applicaties en andere relevante inzichten ([PvE 11](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Het advies geeft geen inzicht in het specifieke gebruik van applicaties door gemeenten en samenwerkingsverbanden ([PvE 11](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** De voorwaarde geldt voor wie het gebruik niet mag zien (gebruikers van leveranciers en communities, bezoekers); een vrager van een gemeente of samenwerking krijgt advies binnen zijn eigen inzage. Het advies toont nooit meer dan de vrager in de catalogus mag zien.
+- [C19 Advies vragen (wens)](#c19-advies-vragen-wens)
 
 **Conflicten**
 
@@ -482,7 +461,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 12 | "Als aanbod-raadpleger wil ik kunnen zoeken en filteren op aangeboden diensten, zodat ik dienstverleners kan selecteren die passen bij mijn wensen" Rol: Aanbod-raadpleger; organisatie: Gemeenten, publiek. |
-| Omschrijving | Elke bezoeker zoekt en filtert op aangeboden diensten, zodat hij dienstverleners kan kiezen die passen bij zijn wensen. Een dienst heeft een diensttype en wordt aangeboden voor een applicatie of een koppeling, ook door een andere organisatie dan de eigenaar van de applicatie of een betrokken aanbieder van de koppeling ([16](#16-diensten-bij-een-applicatie)). |
+| Omschrijving | Elke bezoeker zoekt en filtert op aangeboden diensten, zodat hij dienstverleners kan kiezen die passen bij zijn wensen. Een dienst heeft een diensttype en wordt aangeboden voor een applicatie of een koppeling, ook door een andere organisatie dan de eigenaar van de applicatie of een betrokken aanbieder van de koppeling ([16](#16-diensten-bij-een-applicatie)). Een dienst is altijd te vinden op naam, aanbieder en soort, en te filteren op diensten waarvan de aanbieder de gegevens zelf bijhoudt. |
 | Informatiemodel | Dienst met Diensttype, *is aangeboden voor* Softwareproduct of Koppeling; Aanbieder *is eigenaar van* Dienst ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — raadplegen |
 | Prioriteit | Wens |
@@ -492,10 +471,7 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een bezoeker kan zoeken en filteren op aangeboden diensten, en daaruit dienstverleners selecteren ([PvE 12](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Er zijn filters op diensttype, aanbieder (van elke soort organisatie), applicatie, referentiecomponent van de applicatie en koppeling.
-- **O3** Het filter op diensttype gebruikt de diensttypen van de catalogus ([16](#16-diensten-bij-een-applicatie)).
-- **O4** Wie het aanbod raadpleegt: zie [1](#1-zoeken-en-filteren-op-standaarden).
+- [C5 Zoeken en filteren op diensten (wens)](#c5-zoeken-en-filteren-op-diensten-wens)
 
 **Conflicten**
 
@@ -510,7 +486,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 12a | "Als aanbod- en gebruik-beheerder wil ik data vanuit de softwarecatalogus kunnen exporteren , zodat ik deze in een spreadsheet kan bewerken en/of kan gebruiken voor een andere toepassing." Rol: Aanbod- en gebruik-beheerder; organisatie: Leverancier, Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een aanbod-beheerder en een gebruik-beheerder exporteren de gegevens van hun eigen organisatie, over aanbod en gebruik, naar een spreadsheet (Excel, en als extra formaat CSV), om ze te bewerken of elders te gebruiken. De export bevat per object de naam en het Object ID, zodat hij weer is in te lezen ([13](#13-importeren-uit-een-spreadsheet)), en niets wat de gebruiker in de catalogus niet mag zien. Deze export is niet de AMEFF-export voor een ArchiMate-tool (PvE 72). |
+| Omschrijving | Een aanbod-beheerder, een gebruik-beheerder en een gebruik-raadpleger exporteren de gegevens van hun eigen organisatie, over aanbod en gebruik, en de functioneel beheerder die van alle organisaties, naar een spreadsheet (Excel, en als extra formaat CSV), om ze te bewerken of elders te gebruiken. De export bevat per object de naam en het Object ID, zodat hij weer is in te lezen ([13](#13-importeren-uit-een-spreadsheet)), en niets wat de gebruiker in de catalogus niet mag zien. Deze export is niet de AMEFF-export voor een ArchiMate-tool (PvE 72). |
 | Informatiemodel | De objecten van aanbod en gebruik met hun relaties: Softwareproduct, Softwareversie, Dienst, Koppeling, Gebruik ([GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — export; niet-functioneel — beveiliging (afscherming) |
 | Prioriteit | Eis |
@@ -520,16 +496,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een aanbod-beheerder en een gebruik-beheerder kunnen data uit de catalogus exporteren, om die in een spreadsheet te bewerken of voor een andere toepassing te gebruiken ([PvE 12a](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De export betreft aanbod en gebruik ([#15](../../bronduidingen/issues/15.md) r11).
-- **O3** De autorisatiematrix geeft "Aanbod exporteren" aan de aanbod-beheerder, de gebruik-beheerder en de functioneel beheerder, en "Gebruik exporteren" aan de gebruik-beheerder en de functioneel beheerder ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O4** Alleen de gegevens van de eigen organisatie worden geëxporteerd: "alleen de producten van het eigen ICT landschap" ([#15](../../bronduidingen/issues/15.md) r6). Wat een gebruiker van andere organisaties mag zien, exporteert hij niet.
-- **O5** Een aanbieder exporteert bij haar eigen applicaties, diensten en koppelingen ook de namen van de afnemers ([8](#8-afnemers-van-een-applicatie-registreren)).
-- **O6** De export bevat wat op dat moment in het overzicht is gefilterd; zonder filter alles van de eigen organisatie.
-- **O7** Per object bevat de export de gegevens van het informatiemodel; van elk object en elke relatie de naam en het Object ID, in aparte kolommen ([#15](../../bronduidingen/issues/15.md) r13).
-- **O8** De export bevat geen gegevens en geen kolommen die de gebruiker in de catalogus niet mag zien ([#15](../../bronduidingen/issues/15.md) r16).
-- **O9** "De eventuele afscherming van interne detailgegevens moet ook gelden voor exports, API's en andere manieren waarop dezelfde informatie wordt ontsloten." ([document §6.3](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md#pve-84-afscherming-voor-aanbieders-gewijzigd))
-- **O10** Export en import gebruiken Excel ([#16](../../bronduidingen/issues/16.md) r3); CSV is een extra exportformaat.
+- [C11 Overzicht naar een spreadsheet exporteren](#c11-overzicht-naar-een-spreadsheet-exporteren)
+- [C12 Geëxporteerde gegevens bekijken](#c12-geëxporteerde-gegevens-bekijken)
 
 **Conflicten**
 
@@ -554,15 +522,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een aanbod- of gebruik-beheerder kan uit de catalogus geëxporteerde en door hem aangepaste gegevens weer importeren ([PvE 13](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De import leest het bestand van de export van [12a](#12a-exporteren-naar-een-spreadsheet): Excel ([#16](../../bronduidingen/issues/16.md) r3), met per object de naam en het Object ID; de Object ID's maken het bestand "geschikt om te importeren" ([#15](../../bronduidingen/issues/15.md) r13).
-- **O3** Het Object ID bepaalt welk object wordt bijgewerkt; de naam is voor de lezer *(afgeleid: [#15](../../bronduidingen/issues/15.md) r13 noemt de namen voor de leesbaarheid en de id's voor het importeren; die zijn het Object ID)*.
-- **O4** Per regel gelden dezelfde rechten en controles als bij bewerken in de catalogus *(afgeleid: een import is een reeks bewerkingen)*.
-- **O5** Een regel met een bekend Object ID werkt dat object bij; bij een verschil tussen Object ID en naam wint het Object ID.
-- **O6** Een regel zonder Object ID maakt een nieuw object.
-- **O7** Een object waarvan de regel ontbreekt, blijft ongewijzigd.
-- **O8** De import toont vooraf wat er verandert; bevat één regel een fout, dan verwerkt de import niets en meldt hij per regel wat er mis is.
-- **O9** Objecten die na de export door een ander zijn gewijzigd, meldt de import; de beheerder kiest per object welke versie blijft.
+- [C13 Spreadsheet importeren (wens)](#c13-spreadsheet-importeren-wens)
+- [C14 Geïmporteerde gegevens bekijken (wens)](#c14-geïmporteerde-gegevens-bekijken-wens)
+- [C15 Kiezen bij een tussentijdse wijziging (wens)](#c15-kiezen-bij-een-tussentijdse-wijziging-wens)
 
 **Conflicten**
 
@@ -741,11 +703,8 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een aanbod- en gebruik-beheerder kan zijn applicatieoverzicht, koppelingen en portfolio beheren in een overzichtelijke tabel ([PvE 19](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Het portfolio is het aanbod van de aanbieder: de applicaties en diensten waarvan zij eigenaar is, en de koppelingen waarover zij een ondersteuningsniveau geeft *(afgeleid: naast "pakketoverzicht" en "koppelingen", het gebruik van een afnemer, is het portfolio de aanbodkant; [#33](../../bronduidingen/issues/33.md), Inzichten)*.
-- **O3** De tabel toont de belangrijkste gegevens per object; de gebruiker wijzigt een gegeven in de cel, en past dezelfde wijziging in één keer toe op meer regels.
-- **O4** In de tabel gelden dezelfde rechten en controles als in het formulier.
-- **O5** Applicaties die niet meer leverbaar zijn, staan standaard niet in het portfolio: zie [2](#2-software-registreren-en-classificeren).
+- [C9 Gegeven wijzigen in de tabel (wens)](#c9-gegeven-wijzigen-in-de-tabel-wens)
+- [C10 Meer regels tegelijk wijzigen (wens)](#c10-meer-regels-tegelijk-wijzigen-wens)
 
 **Conflicten**
 
@@ -770,29 +729,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een raadpleger ziet statistieken over de inhoud van de catalogus, over het aanbod en het gebruik van applicaties ([PvE 20](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** Gebruik-raadplegers zien gemeente-specifieke informatie, aanbod-raadplegers niet ([PvE 20](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O3** De autorisatiematrix geeft de aanbod-beheerder bij "Tonen statistieken gebruik" "Ja (van eigen pakketten en dienstverlening)" ([document §12](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md)).
-- **O4** De VNG-raadpleger ziet statistieken; een bezoeker ziet landelijke aantallen zonder gemeente-specifieke informatie. De autorisatiematrix, die beide "Nee" geeft bij "Tonen statistieken gebruik" (§12), is daarop bijgewerkt in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten).
-
-*Statistieken voor gemeenten en samenwerkingen*
-
-- **O5** Een gebruiker van een gemeente of samenwerking ziet: het aantal opgevoerde applicaties, diensten en koppelingen; het aantal gebruikte referentiecomponenten en standaarden; het percentage standaarden zonder rapportage; het aantal unieke leveranciers waarvan applicaties zijn afgenomen; het aantal exports; het aantal keer dat een view is geladen; de laatste datum van inloggen van gebruikers; hoeveel andere gemeenten een applicatie opvoerden in de laatste drie maanden of in een tijdlijn; welke applicaties het meest met elkaar worden vergeleken; welke applicaties het meest zijn gezocht in de laatste drie maanden; en het aantal bewerkingen door gemeenten en leveranciers in de laatste drie maanden ([#32](../../bronduidingen/issues/32.md) r3).
-
-*Statistieken voor aanbieders*
-
-- **O6** Een aanbieder ziet het totaal aantal afnemers per applicatie, dienst en koppeling; het totaal aantal opgevoerde diensten en koppelingen met haar applicatie; en het aantal referentiecomponenten dat zij bij haar applicaties opgaf tegenover het aantal dat gemeenten en samenwerkingen opgaven ([#54](../../bronduidingen/issues/54.md) r6).
-- **O7** Een aanbieder ziet verder: wie de afnemers van een applicatie of dienst zijn; welke van haar applicaties onlangs zijn bekeken; de datum van de laatste bewerking van een applicatie of dienst (de mutatiedatum); hoe volledig een applicatie is ingevuld, als percentage van de velden, met een balk; hoe vaak een applicatie in een vergelijking is geplaatst, en met welke; het aantal standaarden zonder compliancy-rapport; de laatste datum van inloggen van gebruikers; en hoeveel andere leveranciers een applicatie opvoerden in de laatste drie maanden of in een tijdlijn ([#32](../../bronduidingen/issues/32.md) r3, "Voor leveranciers").
-- **O8** Welke afnemers het eigen aanbod gebruiken: zie [8](#8-afnemers-van-een-applicatie-registreren); open en geaccepteerde signalen en suggesties: zie [6](#6-registraties-van-derden-in-beheer-nemen).
-
-*Activiteit*
-
-- **O9** Er zijn statistieken over hoe actief aanbieders en afnemers zijn, met de gegevens hierboven, zoals het aantal bewerkingen en de laatste datum van inloggen. Wie wat ziet, volgt de criteria hierboven. Sterren voor gemeenten (PvE 20, 42) komen er niet (besluit van de product owner, 2026-12-15).
-
-*Landelijk*
-
-- **O10** Marktverdeling: per referentiecomponent het aandeel van elke aanbieder in het aantal gebruiken, als aantal, zonder namen van afnemers.
-- **O11** De catalogus legt de gebeurtenissen vast die deze statistieken vragen: exports, geladen views, zoekopdrachten, vergelijkingen, bekeken applicaties, bewerkingen en inloggen. De statistieken komen uit de audit-logging en de gebruiksgebeurtenissen van [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten), niet uit het webstatistiekenpakket ([97](niet-functioneel.md#97-webstatistieken)).
+- [C16 Statistieken over de catalogus bekijken (wens)](#c16-statistieken-over-de-catalogus-bekijken-wens)
+- [C17 Statistieken over het eigen aanbod bekijken (wens)](#c17-statistieken-over-het-eigen-aanbod-bekijken-wens)
+- [C18 Landelijke aantallen bekijken (wens)](#c18-landelijke-aantallen-bekijken-wens)
 
 **Conflicten**
 
@@ -819,17 +758,9 @@ Geen.
 
 **Acceptatiecriteria**
 
-- **O1** Een bezoeker kan meerdere applicaties selecteren en ze in een overzichtelijke tabel naast elkaar vergelijken op eigenschappen en statistieken ([PvE 21](../../bronduidingen/documenten/pve-bijlage-1-2.md)).
-- **O2** De eigenschappen zijn onder meer de referentiecomponenten, de standaarden, de cloud dienstverleningsmodellen en de licenties ([#31](../../bronduidingen/issues/31.md) r3).
-- **O3** De statistieken zijn het aantal afnemers van elke applicatie ([#31](../../bronduidingen/issues/31.md) r3) en het aantal aanbieders dat diensten voor haar aanbiedt (besluit van de redacteur, 2026-12-13).
-- **O4** De vergelijking toont de bedrijfsobjecten die een applicatie beheert of raadpleegt, als de aanbieder ze opgaf.
-- **O5** De vergelijking toont per applicatie welke diensten ervoor beschikbaar zijn (*is aangeboden voor*, [16](#16-diensten-bij-een-applicatie)), met hun soort dienst en aanbieder (besluit van de redacteur, 2026-12-13).
-- **O6** De vergelijking toont per applicatie de hostingdiensten waarop zij draait, met hostinglocatie en jurisdictie ([14](#14-cloudprovider-hostinglocatie-en-jurisdictie)): hosting is een keuzecriterium voor gemeenten (besluit van de redacteur, 2026-12-13).
-- **O7** Een bezoeker ziet het aantal afnemers, niet wie het zijn *(afgeleid: PvE 20, "aanbod-raadplegers niet" gemeente-specifiek; de inzage volgt de soort organisatie, [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie))*.
-- **O8** De bezoeker kiest de applicaties vanuit de zoekresultaten ([1](#1-zoeken-en-filteren-op-standaarden)); een vergelijking heeft minstens twee en hoogstens vier applicaties.
-- **O9** Een bezoeker kan ook diensten met elkaar vergelijken, in een eigen vergelijking, los van de vergelijking van applicaties.
-- **O10** Diensten worden vergeleken op soort dienst (hostingdienst of het diensttype), naam, omschrijving, aanbieder, de applicaties en koppelingen waarvoor de dienst is ([16](#16-diensten-bij-een-applicatie)), en op de statistieken aantal afnemers en aantal aanbieders: hoeveel aanbieders een dienst van dezelfde soort voor dezelfde applicaties of koppelingen aanbieden (besluit van de redacteur, 2026-12-13).
-- **O11** Wie het aanbod raadpleegt: zie [1](#1-zoeken-en-filteren-op-standaarden).
+- [C6 Kiezen wat je vergelijkt (wens)](#c6-kiezen-wat-je-vergelijkt-wens)
+- [C7 Applicaties vergelijken (wens)](#c7-applicaties-vergelijken-wens)
+- [C8 Diensten vergelijken (wens)](#c8-diensten-vergelijken-wens)
 
 **Conflicten**
 
@@ -838,3 +769,422 @@ Geen.
 **Open vragen**
 
 Geen.
+
+## Acceptatiecriteria: aanbod vinden en in bulk bijwerken
+
+De eisen hierboven noemen elk hun criteria; hoe je een criterium leest, staat in de [Leeswijzer](../leeswijzer.md#criteria-in-clusters). De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../testdatabase/testdatabase.md) en de labels uit [UX-teksten](ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+
+*Software* is een applicatie of systeemsoftware. Het *applicatieoverzicht* is al het gebruik van één gemeente of samenwerking; het *portfolio* is het aanbod van één aanbieder: zijn software en diensten, en de koppelingen waarvoor hij een ondersteuningsniveau geeft.
+
+### 1. Software vinden (iedereen; PvE 1)
+
+Dekt: [Zoeken en filteren op standaarden (1)](#1-zoeken-en-filteren-op-standaarden).
+
+Bronnen: [#3](../../bronduidingen/issues/3.md) r3; [GEMMA-architectuurmodel, release 2026-10-02](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md).
+
+#### C1 Zoeken en filteren in het aanbod
+
+Iedereen, ook zonder account, zoekt en filtert in het aanbod:
+
+- software is altijd te vinden op haar naam en op haar aanbieder, met een zoekterm en zonder eerst iets anders te kiezen; op aanbieder kan hij ook filteren;
+- wie ook aanbod ziet waarvan een derde of VNG de gegevens bijhoudt, kan filteren op aanbod waarvan de aanbieder de gegevens zelf bijhoudt; een bezoeker ziet alleen zulk aanbod;
+- het resultaat voldoet aan alles wat hij koos: de zoekterm, elk filter en elke waarde binnen een filter;
+- van een gegeven dat maar één waarde heeft, zoals de aanbieder, kiest hij één waarde tegelijk;
+- het aanbod van een aanbieder die niet Actief is, staat niet in het resultaat en niet in de overzichten van het aanbod.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: filter bij *Referentiecomponenten* op Generiek zaakafhandelcomponent en Belastingencomponent → Geen software: geen enkele is voor beide geschikt.
+- Bezoeker: haal Belastingencomponent weg → Zaaksysteem.
+- Bezoeker: haal alle filters weg, filter bij *Aanbieder* op Leverancier Noord en kies daarna Leverancier Zuid → Alleen Belastingsysteem; Leverancier Noord is niet meer gekozen.
+- Bezoeker: haal het filter weg en zoek op Leverancier Zuid → Onder meer Belastingsysteem.
+- Ria: filter bij *Aanbieder* op Leverancier Ver → Burgerloket en Afsprakenmodule.
+- Ria: filter ook bij *Gegevens bijgehouden door* op Aanbieder → Geen software: een derde houdt de gegevens van beide bij.
+- Ria: haal het filter bij *Aanbieder* weg → Onder meer Zaaksysteem en Belastingsysteem, niet Burgerloket.
+- Fatima: zet Leverancier Zuid op Inactief, met een reden → Opgeslagen.
+- Bezoeker: zoek Belastingsysteem → Niet gevonden.
+- Fatima: zet Leverancier Zuid weer op Actief → Opgeslagen.
+
+</small>
+</dd></dl>
+
+#### C2 Filteren op standaarden
+
+Iedereen filtert software op de standaarden die de aanbieder als ondersteund opgaf:
+
+- op een standaard, waarbij elke versie meetelt, of op één standaardversie;
+- kiest hij een referentiecomponent, dan toont het filter meteen de standaarden die de GEMMA daarbij vraagt, elk met verplicht of aanbevolen; bij meer referentiecomponenten staat dat er per referentiecomponent bij;
+- ondersteunt software van een standaard alleen versies met de beheerstatus Einde ondersteuning of Teruggetrokken, dan staat die beheerstatus bij de software en in het filter.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: filter bij *Referentiecomponenten* op Generiek zaakafhandelcomponent → Het filter op standaarden toont onder meer RGBZ (verplicht) en StUF ZKN (aanbevolen).
+- Bezoeker: kies in plaats daarvan Belastingencomponent → RGBZ is nu aanbevolen.
+- Bezoeker: haal de referentiecomponent weg en filter op de standaard StUF ZKN → Onder meer Zaaksysteem.
+- Bezoeker: filter op de versie StUF ZKN 2.01 → Geen software: Zaaksysteem ondersteunt alleen 3.10.
+- Bezoeker: filter op de standaard Digikoppeling WUS → Servicebus; bij de software en in het filter staat Teruggetrokken bij versie 3.0.
+
+</small>
+</dd></dl>
+
+#### C3 Ondersteuning via een intermediair bekijken
+
+Het filter op standaarden toont ook software die een standaardversie via een intermediair ondersteunt: een koppeling met die software loopt via een intermediair, en de aansluiting aan de andere kant ondersteunt de standaardversie.
+
+- bij de software staat dat het via een intermediair is, met de naam van de intermediair en een link naar de koppeling;
+- alleen een koppeling die de gebruiker mag zien, telt mee.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: filter op de standaard Betalen en invorderen services → Belastingsysteem, en Zaaksysteem met de vermelding dat het via een intermediair is, Servicebus.
+- Bezoeker: klik bij Zaaksysteem op de link → Koppeling 2 opent.
+- Testrapport: een koppeling die alleen in gebruik is, telt niet mee voor een bezoeker, en wel voor een gemeente.
+
+</small>
+</dd></dl>
+
+#### C4 Filteren op koppelingen
+
+De gebruiker vindt software die samenwerkt met wat hij al heeft:
+
+- hij kiest een of meer applicaties of buitengemeentelijke voorzieningen, en ziet de software met een koppeling waarvan een gekozen applicatie of voorziening de andere kant is;
+- hij kan kiezen of de koppeling aangeboden wordt, in gebruik is, of beide;
+- alleen koppelingen die hij mag zien, tellen mee.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: filter op een koppeling met Belastingsysteem → Zaaksysteem.
+- Bezoeker: filter op een koppeling met LV-BAG → Geen software.
+- Ria: filter op een koppeling met LV-BAG → Zaaksysteem.
+- Ria: kies ook *Status van de koppeling* Aangeboden → Geen software: koppeling 3 is alleen in gebruik.
+
+</small>
+</dd></dl>
+
+### 2. Diensten vinden (iedereen; PvE 12 (wens))
+
+Dekt: [Zoeken en filteren op diensten (12, wens)](#12-zoeken-en-filteren-op-diensten).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C5 Zoeken en filteren op diensten (wens)
+
+Iedereen, ook zonder account, zoekt en filtert de aangeboden diensten, en opent vanuit het resultaat een dienst en haar dienstverlener. Een dienst is altijd te vinden op haar naam, haar soort en haar aanbieder, zonder eerst software te kiezen. Hij zoekt op naam en aanbieder, en filtert op:
+
+- soort dienst: de diensttypen en Hostingdienst;
+- aanbieder, van elke soort organisatie;
+- diensten waarvan de aanbieder de gegevens zelf bijhoudt, zoals bij software (C1);
+- software waarvoor de dienst wordt aangeboden, bij een hostingdienst de software die erop draait *(wens: 14)*;
+- referentiecomponent van die software;
+- koppeling.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: zoek in de diensten op Hosting Noord → Hosting Noord, van Leverancier Noord.
+- Bezoeker: haal de zoekterm weg en filter de diensten bij *Aanbieder* op Leverancier Zuid → Implementatie Zuid.
+- Bezoeker: haal dat filter weg en filter de diensten bij *Soort dienst* op Implementatieondersteuning → Implementatie Zuid, van Leverancier Zuid.
+- Bezoeker: filter in plaats daarvan op de software Zaaksysteem → Implementatie Zuid en Hosting Noord.
+- Bezoeker: filter in plaats daarvan op Generiek zaakafhandelcomponent → Dezelfde twee diensten.
+- Bezoeker: filter in plaats daarvan op koppeling 2 → Koppelbeheer Dal.
+- Bezoeker: open Koppelbeheer Dal en klik op de dienstverlener → Gemeente Dal.
+- Testrapport: een dienst waarvan een derde de gegevens bijhoudt, valt weg bij het filter op wat de aanbieder zelf bijhoudt.
+
+</small>
+</dd></dl>
+
+### 3. Vergelijken (iedereen; PvE 21 (wens))
+
+Dekt: [Applicaties vergelijken (21, wens)](#21-applicaties-vergelijken).
+
+Bronnen: [#31](../../bronduidingen/issues/31.md) r3.
+
+#### C6 Kiezen wat je vergelijkt (wens)
+
+Iedereen, ook zonder account, kiest in de zoekresultaten wat hij wil vergelijken:
+
+- minstens twee en hoogstens vier applicaties, of minstens twee en hoogstens vier diensten *(wens: 12)*;
+- applicaties en diensten staan nooit in dezelfde vergelijking.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: kies in de zoekresultaten Zaaksysteem, Belastingsysteem, Servicebus, Burgerloket en Afsprakenmodule → De vijfde is niet te kiezen.
+- Bezoeker: kies in de zoekresultaten alleen Zaaksysteem → Vergelijken kan nog niet: kies er minstens twee.
+- Bezoeker: kies ook Belastingsysteem en Servicebus → Vergelijken kan.
+
+</small>
+</dd></dl>
+
+#### C7 Applicaties vergelijken (wens)
+
+De gebruiker ziet de gekozen applicaties naast elkaar in een tabel, met minstens:
+
+- de referentiecomponenten, de ondersteunde standaarden, de hostingopties en de licentie;
+- de bedrijfsobjecten die de applicatie beheert of raadpleegt, als de aanbieder ze opgaf;
+- de hostingdiensten waarop zij draait, met hostinglocatie en jurisdictie *(wens: 14)*;
+- de diensten die ervoor worden aangeboden, met hun soort en aanbieder *(wens: 16)*;
+- het aantal afnemers, zonder hun namen;
+- het aantal aanbieders dat er een dienst voor aanbiedt; een hostingdienst telt daarbij niet mee *(wens: 16)*.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: vergelijk Zaaksysteem, Belastingsysteem en Servicebus → Ze staan naast elkaar, met onder meer *Referentiecomponenten*, *Ondersteunde standaarden* en *Hostingopties*; alleen bij Servicebus Open source, met de EUPL.
+- Bezoeker: bekijk het aantal afnemers → 2 bij Zaaksysteem, 1 bij Belastingsysteem en 0 bij Servicebus, zonder namen.
+- Bezoeker: bekijk bij Zaaksysteem de diensten en de hosting → Implementatieondersteuning van Leverancier Zuid, 1 aanbieder; Hosting Noord, met Nederland en Nederlands recht.
+- Bedrijfsobjecten zijn nog niet te testen: ze hebben in de GEMMA-release van 2026-10-02 geen status, en zulke concepten toont de catalogus niet.
+
+</small>
+</dd></dl>
+
+#### C8 Diensten vergelijken (wens)
+
+De gebruiker ziet de gekozen diensten *(wens: 12, 16)* naast elkaar in een tabel, met:
+
+- de soort dienst, de naam, de omschrijving en de aanbieder;
+- de software en koppelingen waarvoor de dienst wordt aangeboden;
+- het aantal afnemers, zonder hun namen;
+- het aantal aanbieders van een dienst van dezelfde soort voor dezelfde software of koppelingen.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: vergelijk Implementatie Zuid en Koppelbeheer Dal → Implementatieondersteuning van Leverancier Zuid voor Zaaksysteem, naast Technisch beheer van Gemeente Dal voor koppeling 2.
+- Bezoeker: bekijk de aantallen → Bij beide 0 afnemers en 1 aanbieder.
+- Testrapport: twee aanbieders met dezelfde soort dienst voor dezelfde applicatie geven 2 aanbieders.
+
+</small>
+</dd></dl>
+
+### 4. Beheren in een tabel (aanbod-beheerder en gebruik-beheerder; PvE 19 (wens))
+
+Dekt: [Beheren in een tabel (19, wens)](#19-beheren-in-een-tabel).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C9 Gegeven wijzigen in de tabel (wens)
+
+De beheerder bekijkt de gegevens van de eigen organisatie in een tabel en wijzigt een gegeven in de cel:
+
+- een gebruik-beheerder in het applicatieoverzicht, met de koppelingen; een aanbod-beheerder in het portfolio, met de koppelingen en de diensten *(wens: 16)*;
+- de tabel toont per regel de belangrijkste gegevens;
+- dezelfde rechten, controles en waarschuwingen gelden als in het formulier.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het applicatieoverzicht van Gemeente Oost als tabel → Zaaksysteem, Belastingsysteem, koppeling 1 en koppeling 3, met onder meer *Status van het gebruik*.
+- Pieter: wijzig in de cel bij koppeling 3 *Status van het gebruik* in Uit te faseren → Opgeslagen.
+- Pieter: maak in de cel bij Zaaksysteem *Gebruikt voor* leeg → Een foutmelding: kies er minstens één.
+- Wim: open het applicatieoverzicht van Gemeente West als tabel en wijzig *Status van het gebruik* van Belastingsysteem → Dat kan niet: Samenwerking Ring registreerde dit gebruik.
+- Ria: open het applicatieoverzicht van Gemeente Oost en wijzig een gegeven → Dat kan niet.
+- Sanne: open het portfolio van Leverancier Noord als tabel → Zaaksysteem, Hosting Noord, en koppelingen 1 en 2.
+
+</small>
+</dd></dl>
+
+#### C10 Meer regels tegelijk wijzigen (wens)
+
+De beheerder past dezelfde wijziging in één keer toe op meer regels van de tabel. Is de wijziging bij één regel niet toegestaan, dan wijzigt er niets, en ziet hij bij welke regel het misgaat.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: kies Belastingsysteem en koppeling 1, en zet *Status van het gebruik* in één keer op In productie → Beide zijn In productie.
+- Wim: kies in het applicatieoverzicht van Gemeente West Burgerloket en Belastingsysteem, en zet *Status van het gebruik* op Uitgefaseerd → Een foutmelding bij Belastingsysteem; Burgerloket is nog In productie.
+
+</small>
+</dd></dl>
+
+### 5. Exporteren en importeren (aanbod-beheerder en gebruik-beheerder; PvE 12a, 13 (wens))
+
+Dekt: [Exporteren naar een spreadsheet (12a)](#12a-exporteren-naar-een-spreadsheet), [Importeren uit een spreadsheet (13, wens)](#13-importeren-uit-een-spreadsheet).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §6.3, §12; [#15](../../bronduidingen/issues/15.md) r6, r11, r13, r16; [#16](../../bronduidingen/issues/16.md) r3.
+
+Deze export is om gegevens te bewerken of elders te gebruiken. De export naar een architectuurtool staat bij Overzicht exporteren (Referentiearchitectuur C16).
+
+#### C11 Overzicht naar een spreadsheet exporteren
+
+De gebruiker exporteert de gegevens van de eigen organisatie:
+
+- een gebruik-beheerder het applicatieoverzicht, met de gegevens van de software, koppelingen en diensten daarin *(wens: 16)*;
+- een gebruik-raadpleger het applicatieoverzicht, zonder die gegevens van het aanbod;
+- een aanbod-beheerder het portfolio;
+- een functioneel beheerder beide, van elke organisatie;
+- een VNG-raadpleger en een bezoeker niets; ook wat een gebruiker van een andere organisatie mag inzien, exporteert hij hier niet.
+
+Hij kiest Excel, of CSV als extra formaat. De export bevat wat het overzicht op dat moment toont: met een filter wat is gefilterd, zonder filter alles.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: filter het applicatieoverzicht op *Status van het gebruik* In productie en exporteer naar Excel → Zaaksysteem, Belastingsysteem en koppeling 1, niet koppeling 3.
+- Pieter: haal het filter weg en exporteer naar Excel en naar CSV → Twee bestanden, ook met koppeling 3.
+- Ria: exporteer het applicatieoverzicht van Gemeente Oost → Een bestand met dezelfde gebruiken.
+- Ria: open het applicatieoverzicht van Gemeente West en zoek de export naar een spreadsheet → Die is er niet.
+- Sanne: exporteer het portfolio van Leverancier Noord → Niet Archiefpakket: het overzicht toont standaard alleen wat leverbaar is.
+- Bezoeker: open het portfolio van Leverancier Noord en zoek de export → Die is er niet.
+
+</small>
+</dd></dl>
+
+#### C12 Geëxporteerde gegevens bekijken
+
+De gebruiker vindt in het bestand software met haar versies, koppelingen, gebruik en diensten *(wens: 16)*, elk met de gegevens uit het GIV-Gemeenten:
+
+- elk object, en elk object waarnaar het verwijst, heeft een kolom met de naam en een kolom met het Object ID; ook een relatie heeft een Object ID;
+- er staan geen gegevens en geen kolommen in die hij in de catalogus niet mag zien;
+- de interne gegevens van een gebruik staan alleen in de export van de eigen organisatie, niet in die van de functioneel beheerder;
+- een aanbieder ziet bij zijn software en diensten de namen van de afnemers; bij een koppeling alleen het aantal, en de namen van de afnemers aan wie hij het gebruik voorstelde.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open het Excel-bestand zonder filter → Bij elk gebruik het Object ID, en de naam en het Object ID van de software of koppeling; bij Zaaksysteem de *Interne notitie* Contract loopt tot eind volgend jaar.
+- Fatima: exporteer het applicatieoverzicht van Gemeente Oost en open het → Geen kolom *Interne notitie*.
+- Joost: exporteer het portfolio van Leverancier Zuid en open het → Bij Belastingsysteem Gemeente Oost en Gemeente West; bij koppeling 1 alleen 1 afnemer, zonder naam.
+
+</small>
+</dd></dl>
+
+#### C13 Spreadsheet importeren (wens)
+
+Een aanbod-beheerder of gebruik-beheerder importeert een Excel-bestand dat hij exporteerde en aanpaste:
+
+- vóór het verwerken ziet hij wat er verandert;
+- per regel gelden dezelfde rechten, controles en waarschuwingen als in het formulier;
+- bevat één regel een fout, dan verwerkt de import niets, en ziet hij per regel wat er mis is; ook een Object ID dat de catalogus niet kent, is een fout.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: zoek een manier om te importeren → Die is er niet.
+- Pieter: wijzig in het Excel-bestand de *Omschrijving* van Zaaksysteem en importeer het → Een foutmelding bij die regel: je mag Zaaksysteem niet wijzigen.
+- Sanne: toon in het portfolio ook wat niet meer leverbaar is, en exporteer het naar Excel → Ook Archiefpakket.
+- Sanne: maak in het bestand de *Omschrijving* van Zaaksysteem leeg en importeer het → Een foutmelding bij die regel; er is niets geïmporteerd.
+- Sanne: vul een nieuwe *Omschrijving* van Zaaksysteem in, verwijder de regel van Hosting Noord, en voeg zonder Object ID de dienst Implementatie Noord toe, met Implementatieondersteuning, een *Omschrijving* en het Object ID van Zaaksysteem; importeer het → Vooraf zie je 1 wijziging, bij Zaaksysteem, en 1 nieuwe dienst; Hosting Noord staat er niet bij.
+
+</small>
+</dd></dl>
+
+#### C14 Geïmporteerde gegevens bekijken (wens)
+
+Na het bevestigen staan de wijzigingen in de catalogus:
+
+- een regel met een Object ID werkt dat object bij; een regel zonder maakt een nieuw object, behalve bij een gebruik dat er al is: dat herkent de catalogus zoals bij Gegevens uitwisselen via een bestand (Gebruik C33);
+- een object waarvan de regel ontbreekt, blijft zoals het was;
+- het Object ID bepaalt om welk object het gaat, ook bij een verwijzing; staat daar een andere naam bij, dan telt die niet.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: bevestig de import → Zaaksysteem heeft de nieuwe *Omschrijving*.
+- Bezoeker: bekijk *Diensten* van Leverancier Noord → Hosting Noord en Implementatie Noord.
+- Testrapport: een verwijzing met het Object ID van het ene object en de naam van een ander.
+
+</small>
+</dd></dl>
+
+#### C15 Kiezen bij een tussentijdse wijziging (wens)
+
+Wijzigde een ander een object na de export, dan meldt de import dat, ook als de beheerder die regel zelf niet aanpaste. Hij kiest per object welke versie blijft.
+
+<dl><dd><small><em>Test</em>
+
+- Sanne: exporteer het portfolio opnieuw, ook met wat niet meer leverbaar is → Een nieuw bestand.
+- Bas: wijzig de *Omschrijving* van Archiefpakket → Opgeslagen.
+- Sanne: wijzig in het nieuwe bestand de *Omschrijving* van Archiefpakket en importeer het → Een melding dat Archiefpakket na de export is gewijzigd, met beide versies.
+- Sanne: kies de versie in de catalogus en bevestig → Archiefpakket heeft de *Omschrijving* van Bas.
+
+</small>
+</dd></dl>
+
+### 6. Statistieken (PvE 20 (wens))
+
+Dekt: [Statistieken (20, wens)](#20-statistieken).
+
+Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12; [#32](../../bronduidingen/issues/32.md) r3; [#54](../../bronduidingen/issues/54.md) r6.
+
+Statistieken over het eigen applicatieoverzicht van een gemeente staan bij [Gebruik 42](gebruik.md#42-statistieken-over-het-eigen-applicatieoverzicht). Het aantal afnemers telt overal hetzelfde: bevestigd gebruik dat In productie of Uit te faseren is, en elke deelnemer voor wie een samenwerking het registreerde.
+
+#### C16 Statistieken over de catalogus bekijken (wens)
+
+Gebruikers van gemeenten, samenwerkingen en VNG zien statistieken over de hele catalogus, ook per gemeente en samenwerking:
+
+- inhoud: het aantal applicaties, diensten *(wens: 16)* en koppelingen, gebruikte referentiecomponenten en standaarden, en aanbieders waarvan applicaties zijn afgenomen; en het percentage ondersteunde standaardversies zonder testrapport;
+- ontwikkeling: hoeveel gemeenten een applicatie opvoerden, in de laatste drie maanden of in een tijdlijn;
+- activiteit: het aantal exports en geladen views, het aantal bewerkingen door gemeenten en door leveranciers in de laatste drie maanden, en per organisatie de datum waarop er het laatst iemand inlogde, zonder naam;
+- belangstelling: welke applicaties het meest met elkaar zijn vergeleken *(wens: 21)*, en welke in de laatste drie maanden het meest zijn gezocht.
+
+De cijfers over activiteit en belangstelling komen uit de audit-logging en de gebruiksgebeurtenissen, niet uit het webstatistiekenpakket *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*.
+
+<dl><dd><small><em>Test</em>
+
+- Ria: bekijk van hoeveel aanbieders applicaties zijn afgenomen → 3: Leverancier Noord, Leverancier Zuid en Leverancier Ver.
+- Ria: bekijk het percentage standaardversies zonder testrapport → 67%: 2 van de 3.
+- Ria: bekijk de cijfers van Gemeente Oost → 2 applicaties en 2 koppelingen.
+- Ria: bekijk welke applicaties het meest met elkaar zijn vergeleken → Zaaksysteem, Belastingsysteem en Servicebus.
+- Vera: bekijk dezelfde statistieken → Dezelfde cijfers.
+- Testrapport: de cijfers over drie maanden en in een tijdlijn, en de bron van elk cijfer.
+
+</small>
+</dd></dl>
+
+#### C17 Statistieken over het eigen aanbod bekijken (wens)
+
+De aanbod-beheerder ziet statistieken over het aanbod van de eigen organisatie, en niet over dat van een ander:
+
+- het aantal afnemers per applicatie, dienst *(wens: 16)* en koppeling;
+- het aantal koppelingen met en diensten *(wens: 16)* voor zijn applicaties;
+- het aantal referentiecomponenten dat hij bij zijn applicaties opgaf, naast het aantal waarvoor afnemers ze gebruiken;
+- het aantal ondersteunde standaardversies zonder testrapport;
+- per applicatie hoe volledig zij is ingevuld, als percentage van de velden met een balk, en per applicatie en dienst de datum van de laatste bewerking;
+- welke applicaties onlangs zijn bekeken, zonder door wie *(wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*;
+- hoe vaak een applicatie in een vergelijking stond, en met welke andere *(wens: 21, [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*;
+- de datum waarop de gebruikers van de eigen organisatie het laatst inlogden;
+- hoeveel andere aanbieders een applicatie opvoerden, in de laatste drie maanden of in een tijdlijn.
+
+<dl><dd><small><em>Test</em>
+
+- Joost: bekijk de statistieken van Leverancier Zuid → Belastingsysteem met 2 afnemers en 2 koppelingen, en 1 standaardversie zonder testrapport.
+- Joost: bekijk hoe vaak Belastingsysteem is vergeleken → 1 keer, met Zaaksysteem en Servicebus.
+- Joost: noteer hoe volledig Belastingsysteem is ingevuld, en vul een *Productpagina* in → Het percentage is hoger, en de laatste bewerking is van vandaag.
+- Joost: zoek de statistieken van Zaaksysteem → Die zijn er niet.
+
+</small>
+</dd></dl>
+
+#### C18 Landelijke aantallen bekijken (wens)
+
+Iedereen, ook zonder account, ziet landelijke aantallen, zonder namen van afnemers en zonder cijfers per gemeente:
+
+- het aantal aanbieders, gemeenten, samenwerkingen, applicaties, koppelingen en diensten *(wens: 16)*;
+- per standaard het aantal applicaties dat haar ondersteunt;
+- de marktverdeling: per referentiecomponent het aantal afnemers van elke aanbieder.
+
+Een aanbieder die de gebruiker niet mag zien, telt mee als *overig*, zonder naam.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: bekijk de marktverdeling bij Belastingencomponent → Leverancier Zuid, 2.
+- Bezoeker: bekijk de marktverdeling bij Mijngemeentecomponent → Overig, 1.
+- Ria: bekijk de marktverdeling bij Mijngemeentecomponent → Leverancier Ver, 1.
+- Bezoeker: zoek de cijfers van Gemeente Oost → Die zijn er niet.
+
+</small>
+</dd></dl>
+
+### 7. Advies met AI (iedereen; PvE 11 (wens))
+
+Dekt: [Advies met AI (11, wens)](#11-advies-met-ai).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner.
+
+#### C19 Advies vragen (wens)
+
+De gebruiker vraagt AI om inzicht in aanbieders en applicaties, en krijgt advies over ondersteunde standaarden, vaak gebruikte applicaties en andere relevante inzichten. Het advies toont nooit meer dan hij in de catalogus mag zien:
+
+- een bezoeker en een aanbieder krijgen geen inzicht in het gebruik door een bepaalde gemeente of samenwerking, behalve een aanbieder in wie zijn eigen software en diensten gebruikt;
+- een gebruiker van een gemeente, samenwerking of VNG krijgt advies binnen zijn eigen inzage.
+
+<dl><dd><small><em>Test</em>
+
+- Bezoeker: vraag welke applicaties voor zaakafhandeling StUF ZKN ondersteunen → Onder meer Zaaksysteem van Leverancier Noord.
+- Bezoeker: vraag welke gemeenten Zaaksysteem gebruiken → Hoogstens het aantal, 2, zonder namen.
+- Joost: vraag welke applicaties Gemeente Oost gebruikt → Alleen Belastingsysteem, niet Zaaksysteem.
+- Ria: vraag welke gemeenten Zaaksysteem gebruiken → Gemeente Oost en Gemeente West.
+
+</small>
+</dd></dl>
