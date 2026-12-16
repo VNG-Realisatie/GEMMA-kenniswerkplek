@@ -18,6 +18,7 @@ Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al i
 | Bronduiding | [werkwijze/regels/bronduiding.md](werkwijze/regels/bronduiding.md) |
 | Specificaties | [werkwijze/regels/specificaties.md](werkwijze/regels/specificaties.md) |
 | Informatiemodel: bron is `werkwijze/informatiemodel/*.yaml`, de pagina is gegenereerd | [werkwijze/regels/specificaties.md](werkwijze/regels/specificaties.md#informatiemodel) |
+| Testdatabase: bron is `werkwijze/testdatabase/testdatabase.yaml`, pagina en JSON zijn gegenereerd | [werkwijze/regels/specificaties.md](werkwijze/regels/specificaties.md#acceptatiecriteria) |
 
 Lees het bestand dat bij je taak hoort voordat je begint.
 

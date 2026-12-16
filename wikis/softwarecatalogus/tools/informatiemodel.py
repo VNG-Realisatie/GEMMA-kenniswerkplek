@@ -1,7 +1,7 @@
 """GIV-Gemeenten van de wiki softwarecatalogus: de YAML in `werkwijze/informatiemodel/` is de bron; de pagina's `giv-gemeenten.md`, `afbeelding-op-het-giv.md`, `eisen-aan-het-logisch-model.md` en `ux-teksten.md` en de platen in `platen/` worden eruit gegenereerd.
 
 Opdrachten:
-  render   schrijf de pagina's en platen (met --controleer: alleen vergelijken, exitcode 1 bij verschil)
+  render   schrijf de pagina's en platen (met --controleer: alleen vergelijken, exitcode 1 bij verschil); doet hetzelfde voor de testdatabase (`tools/testdatabase.py`), die de ids van het model gebruikt
   dekking  controleer of elk `archi`-id nog bestaat in het Archi-model (nieuwste momentopname in bronnen/modellen/)
 
 Gebruik: uv run python wikis/softwarecatalogus/tools/informatiemodel.py <opdracht>
@@ -830,6 +830,15 @@ def dekking(model: Model, bekend: set[str]) -> list[str]:
     return [f"{naam}: Archi-id {i} bestaat niet in het Archi-model" for naam, e in gegevenselementen(model) for i in archi_ids(e) if i not in bekend]
 
 
+def _testdatabase():
+    """tools/testdatabase.py; pas bij render geladen, omdat zij dit bestand zelf importeert."""
+    spec = importlib.util.spec_from_file_location("sc_testdatabase", Path(__file__).with_name("testdatabase.py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # dataclasses zoekt de module op
+    spec.loader.exec_module(module)
+    return module
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("opdracht", choices=["render", "dekking"])
@@ -841,10 +850,13 @@ def main(argv: list[str] | None = None) -> int:
         fouten = dekking(model, archi_bekend(nieuwste_archi()))
     if args.opdracht == "render" and not fouten:
         bestanden = uitvoer(model)
+        testdatabase = _testdatabase()
+        td_bestanden, fouten = testdatabase.uitvoer(model)
         if args.controleer:
-            fouten = verschillen(WIKI_ROOT, bestanden)
+            fouten += verschillen(WIKI_ROOT, bestanden) + testdatabase.verschillen(WIKI_ROOT, td_bestanden)
         else:
             schrijf(WIKI_ROOT, bestanden)
+            testdatabase.schrijf(WIKI_ROOT, td_bestanden)
     for f in fouten:
         print(f"FOUT {f}")
     return 1 if fouten else 0

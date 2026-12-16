@@ -1,0 +1,1527 @@
+{
+  "titel": "Testdatabase",
+  "bijgewerkt": "2026-12-16",
+  "bron": "werkwijze/testdatabase/testdatabase.yaml",
+  "uitleg": "Beginstand van de testdatabase in de namen van het GIV-Gemeenten. objecten: wat de bouwer aanmaakt; extern: wat de catalogus inleest (GEMMA) en hier alleen wordt genoemd; relaties: tussen objecten uit beide, met 'relatie' als zin van van-soort naar naar-soort; invoer: wat een test invoert. Een datum als -P30D is een duur ten opzichte van de testdag (ISO 8601).",
+  "objecten": [
+    {
+      "id": "Leverancier Noord",
+      "type": "Organisatie",
+      "soorten": [
+        "Leverancier",
+        "Aanbieder"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Leverancier Noord",
+        "Registratiestatus": "Actief",
+        "Website": "www.noord.example",
+        "Algemeen e-mailadres": "info@noord.example",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Leverancier Zuid",
+      "type": "Organisatie",
+      "soorten": [
+        "Leverancier",
+        "Aanbieder"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Leverancier Zuid",
+        "Registratiestatus": "Actief",
+        "Website": "www.zuid.example",
+        "Algemeen e-mailadres": "info@zuid.example",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Leverancier Ver",
+      "type": "Organisatie",
+      "soorten": [
+        "Leverancier",
+        "Aanbieder"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Leverancier Ver",
+        "Registratiestatus": "Actief",
+        "Website": "www.ver.example",
+        "Algemeen e-mailadres": "info@ver.example",
+        "Registratiebeheerder": "Derde"
+      }
+    },
+    {
+      "id": "Leverancier Nieuw",
+      "type": "Organisatie",
+      "soorten": [
+        "Leverancier",
+        "Aanbieder"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Leverancier Nieuw",
+        "Registratiestatus": "Ter beoordeling",
+        "Website": "www.nieuw.example",
+        "Algemeen e-mailadres": "info@nieuw.example",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Leverancier Oud",
+      "type": "Organisatie",
+      "soorten": [
+        "Leverancier",
+        "Aanbieder"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Leverancier Oud",
+        "Registratiestatus": "Inactief",
+        "Reden van Inactief": "Gestopt met leveren aan gemeenten",
+        "Website": "www.oud.example",
+        "Algemeen e-mailadres": "info@oud.example",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Gemeente Oost",
+      "type": "Organisatie",
+      "soorten": [
+        "Gemeente",
+        "Afnemer"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Gemeente Oost",
+        "Registratiestatus": "Actief",
+        "Website": "www.oost.example",
+        "Algemeen e-mailadres": "info@oost.example",
+        "CBS-nummer": "9901"
+      }
+    },
+    {
+      "id": "Gemeente West",
+      "type": "Organisatie",
+      "soorten": [
+        "Gemeente",
+        "Afnemer"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Gemeente West",
+        "Registratiestatus": "Actief",
+        "Website": "www.west.example",
+        "Algemeen e-mailadres": "info@west.example",
+        "CBS-nummer": "9902"
+      }
+    },
+    {
+      "id": "Gemeente Dal",
+      "type": "Organisatie",
+      "soorten": [
+        "Gemeente",
+        "Aanbieder",
+        "Afnemer"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Gemeente Dal",
+        "Registratiestatus": "Actief",
+        "Website": "www.dal.example",
+        "Algemeen e-mailadres": "info@dal.example",
+        "CBS-nummer": "9903",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Samenwerking Ring",
+      "type": "Organisatie",
+      "soorten": [
+        "Samenwerking",
+        "Afnemer"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Samenwerking Ring",
+        "Registratiestatus": "Actief",
+        "Website": "www.ring.example",
+        "Algemeen e-mailadres": "info@ring.example",
+        "Samenwerkingtype": "ICT-samenwerking"
+      }
+    },
+    {
+      "id": "Community Plein",
+      "type": "Organisatie",
+      "soorten": [
+        "Community",
+        "Aanbieder"
+      ],
+      "gegevens": {
+        "Organisatienaam": "Community Plein",
+        "Registratiestatus": "Actief",
+        "Website": "www.plein.example",
+        "Algemeen e-mailadres": "info@plein.example",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "VNG",
+      "type": "Organisatie",
+      "soorten": [
+        "Koepelorganisatie"
+      ],
+      "gegevens": {
+        "Organisatienaam": "VNG",
+        "Registratiestatus": "Actief",
+        "Website": "www.vng.example",
+        "Algemeen e-mailadres": "info@vng.example"
+      }
+    },
+    {
+      "id": "Gemeenten",
+      "type": "Sector",
+      "gegevens": {
+        "Sectornaam": "Gemeenten"
+      }
+    },
+    {
+      "id": "Fatima",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Fatima",
+        "Achternaam": "Vos",
+        "E-mailadres": "fatima@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Vera",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Vera",
+        "Achternaam": "Smit",
+        "E-mailadres": "vera@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Sanne",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Sanne",
+        "Achternaam": "Berg",
+        "E-mailadres": "sanne@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Bas",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Bas",
+        "Achternaam": "Kramer",
+        "E-mailadres": "bas@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Joost",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Joost",
+        "Achternaam": "Dijk",
+        "E-mailadres": "joost@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Otto",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Otto",
+        "Achternaam": "Blom",
+        "E-mailadres": "otto@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Pieter",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Pieter",
+        "Achternaam": "Bakker",
+        "E-mailadres": "pieter@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Ria",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Ria",
+        "Achternaam": "Prins",
+        "E-mailadres": "ria@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Wim",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Wim",
+        "Achternaam": "Maas",
+        "E-mailadres": "wim@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Tom",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Tom",
+        "Achternaam": "Wit",
+        "E-mailadres": "tom@test.example",
+        "Accountstatus": "Uitgenodigd"
+      }
+    },
+    {
+      "id": "Daan",
+      "type": "Gebruikersaccount",
+      "gegevens": {
+        "Voornaam": "Daan",
+        "Achternaam": "Visser",
+        "E-mailadres": "daan@test.example",
+        "Accountstatus": "Actief"
+      }
+    },
+    {
+      "id": "Zaaksysteem",
+      "type": "Softwareproduct",
+      "soorten": [
+        "Applicatie"
+      ],
+      "gegevens": {
+        "Productnaam": "Zaaksysteem",
+        "Omschrijving": "Verzonnen product voor de tests",
+        "Cloud dienstverleningsmodel": [
+          "SaaS"
+        ],
+        "Licentievorm": "Gesloten",
+        "Leverbaarheid": "Leverbaar",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Archiefpakket",
+      "type": "Softwareproduct",
+      "soorten": [
+        "Applicatie"
+      ],
+      "gegevens": {
+        "Productnaam": "Archiefpakket",
+        "Omschrijving": "Verzonnen product voor de tests",
+        "Cloud dienstverleningsmodel": [
+          "On-premises (self managed)"
+        ],
+        "Licentievorm": "Gesloten",
+        "Leverbaarheid": "Niet meer leverbaar",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Belastingsysteem",
+      "type": "Softwareproduct",
+      "soorten": [
+        "Applicatie"
+      ],
+      "gegevens": {
+        "Productnaam": "Belastingsysteem",
+        "Omschrijving": "Verzonnen product voor de tests",
+        "Cloud dienstverleningsmodel": [
+          "On-premises (self managed)"
+        ],
+        "Licentievorm": "Gesloten",
+        "Leverbaarheid": "Leverbaar",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Servicebus",
+      "type": "Softwareproduct",
+      "soorten": [
+        "Applicatie"
+      ],
+      "gegevens": {
+        "Productnaam": "Servicebus",
+        "Omschrijving": "Verzonnen product voor de tests",
+        "Cloud dienstverleningsmodel": [
+          "On-premises (self managed)"
+        ],
+        "Licentievorm": "Gesloten",
+        "Leverbaarheid": "Leverbaar",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Burgerloket",
+      "type": "Softwareproduct",
+      "soorten": [
+        "Applicatie"
+      ],
+      "gegevens": {
+        "Productnaam": "Burgerloket",
+        "Omschrijving": "Verzonnen product voor de tests",
+        "Cloud dienstverleningsmodel": [
+          "On-premises (self managed)"
+        ],
+        "Licentievorm": "Gesloten",
+        "Leverbaarheid": "Leverbaar",
+        "Registratiebeheerder": "Derde"
+      }
+    },
+    {
+      "id": "Afsprakenmodule",
+      "type": "Softwareproduct",
+      "soorten": [
+        "Applicatie"
+      ],
+      "gegevens": {
+        "Productnaam": "Afsprakenmodule",
+        "Omschrijving": "Verzonnen product voor de tests",
+        "Cloud dienstverleningsmodel": [
+          "On-premises (self managed)"
+        ],
+        "Licentievorm": "Gesloten",
+        "Leverbaarheid": "Leverbaar",
+        "Registratiebeheerder": "Derde"
+      }
+    },
+    {
+      "id": "Zaaksysteem 1.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "1.0",
+        "Ondersteuningsstatus": "Einde ondersteuning"
+      }
+    },
+    {
+      "id": "Zaaksysteem 2.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "2.0",
+        "Ondersteuningsstatus": "Ondersteund"
+      }
+    },
+    {
+      "id": "Archiefpakket 1.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "1.0",
+        "Ondersteuningsstatus": "Einde ondersteuning"
+      }
+    },
+    {
+      "id": "Belastingsysteem 1.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "1.0",
+        "Ondersteuningsstatus": "Ondersteund"
+      }
+    },
+    {
+      "id": "Servicebus 1.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "1.0",
+        "Ondersteuningsstatus": "Ondersteund"
+      }
+    },
+    {
+      "id": "Burgerloket 1.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "1.0",
+        "Ondersteuningsstatus": "Ondersteund"
+      }
+    },
+    {
+      "id": "Afsprakenmodule 1.0",
+      "type": "Softwareversie",
+      "gegevens": {
+        "Versienaam": "1.0",
+        "Ondersteuningsstatus": "Ondersteund"
+      }
+    },
+    {
+      "id": "Compliancy van Zaaksysteem met StUF ZKN 3.10",
+      "type": "Compliancy",
+      "gegevens": {}
+    },
+    {
+      "id": "Hosting Noord",
+      "type": "Dienst",
+      "soorten": [
+        "Hostingdienst"
+      ],
+      "gegevens": {
+        "Dienstnaam": "Hosting Noord",
+        "Omschrijving": "Verzonnen dienst voor de tests",
+        "Registratiebeheerder": "Aanbieder",
+        "Hostinglocatie": [
+          "Nederland"
+        ],
+        "Jurisdictie": [
+          "Nederlands recht"
+        ]
+      }
+    },
+    {
+      "id": "Implementatie Zuid",
+      "type": "Dienst",
+      "gegevens": {
+        "Dienstnaam": "Implementatie Zuid",
+        "Diensttype": "Implementatieondersteuning",
+        "Omschrijving": "Verzonnen dienst voor de tests",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Koppeling 1",
+      "type": "Koppeling",
+      "gegevens": {
+        "Richting": "Rechts",
+        "Koppelingstatus": [
+          "Aangeboden",
+          "In gebruik"
+        ],
+        "Registratiebeheerder": "Aanbieder"
+      },
+      "verbindt": {
+        "relatie": "Applicatie heeft interne koppeling met Applicatie",
+        "links": "Zaaksysteem",
+        "rechts": "Belastingsysteem"
+      }
+    },
+    {
+      "id": "Koppeling 2",
+      "type": "Koppeling",
+      "gegevens": {
+        "Richting": "Rechts",
+        "Koppelingstatus": [
+          "Aangeboden"
+        ],
+        "Registratiebeheerder": "Aanbieder"
+      },
+      "verbindt": {
+        "relatie": "Applicatie heeft interne koppeling met Applicatie",
+        "links": "Zaaksysteem",
+        "rechts": "Belastingsysteem"
+      }
+    },
+    {
+      "id": "Koppeling 3",
+      "type": "Koppeling",
+      "gegevens": {
+        "Richting": "Links",
+        "Koppelingstatus": [
+          "In gebruik"
+        ],
+        "Registratiebeheerder": "Afnemer"
+      },
+      "verbindt": {
+        "relatie": "Applicatie heeft externe koppeling met Buitengemeentelijke voorziening",
+        "links": "Zaaksysteem",
+        "rechts": "LV-BAG - Basisregistratie Adressen en Gebouwen"
+      }
+    },
+    {
+      "id": "Aansluiting van Koppeling 1",
+      "type": "Aansluiting",
+      "gegevens": {
+        "Kant": "Beide",
+        "Protocol": [
+          "API"
+        ],
+        "Maatwerk": false
+      }
+    },
+    {
+      "id": "Gebruik Oost Zaaksysteem",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "In productie",
+        "Risico": [
+          "Uitval van de koppeling met het belastingsysteem."
+        ],
+        "Maatregel": [
+          "Dagelijkse controle op de berichtenwachtrij."
+        ],
+        "Interne notitie": "Contract loopt tot eind volgend jaar."
+      }
+    },
+    {
+      "id": "Gebruik Oost Belastingsysteem",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "Gepland"
+      }
+    },
+    {
+      "id": "Gebruik Oost Koppeling 1",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "Gepland"
+      }
+    },
+    {
+      "id": "Gebruik Oost Koppeling 3",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "In productie"
+      }
+    },
+    {
+      "id": "Gebruik West Zaaksysteem",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "Uit te faseren"
+      }
+    },
+    {
+      "id": "Gebruik West Burgerloket",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "In productie"
+      }
+    },
+    {
+      "id": "Gebruik Ring Belastingsysteem",
+      "type": "Gebruik",
+      "gegevens": {
+        "Gebruiksstatus": "In productie"
+      }
+    },
+    {
+      "id": "Certificaat Zuid",
+      "type": "Document",
+      "gegevens": {
+        "Documenttype": "ISO-certificering",
+        "Documentnaam": "Certificaat Zuid"
+      }
+    },
+    {
+      "id": "Testrapport Zaaksysteem",
+      "type": "Document",
+      "gegevens": {
+        "Documenttype": "Testrapport",
+        "Documentnaam": "Testrapport Zaaksysteem"
+      }
+    },
+    {
+      "id": "DPIA Oost",
+      "type": "Document",
+      "gegevens": {
+        "Documenttype": "DPIA",
+        "Documentnaam": "DPIA Oost",
+        "Gedeeld": false
+      }
+    },
+    {
+      "id": "Abonnement Zaaksysteem",
+      "type": "Overeenkomst",
+      "gegevens": {
+        "Overeenkomsttype": "Abonnement",
+        "Ingangsdatum": "-P1Y",
+        "Overeenkomstnaam": "Abonnement Zaaksysteem",
+        "Gedeeld": false
+      }
+    }
+  ],
+  "extern": [
+    {
+      "id": "GEMMA",
+      "type": "Referentiearchitectuur",
+      "gegevens": {
+        "Referentiearchitectuurnaam": "GEMMA",
+        "Datum": "2026-10-02"
+      }
+    },
+    {
+      "id": "Generiek zaakafhandelcomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Generiek zaakafhandelcomponent"
+      }
+    },
+    {
+      "id": "Archiefbeheercomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Archiefbeheercomponent"
+      }
+    },
+    {
+      "id": "Belastingencomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Belastingencomponent"
+      }
+    },
+    {
+      "id": "Gemeentelijke servicebuscomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Gemeentelijke servicebuscomponent"
+      }
+    },
+    {
+      "id": "Mijngemeentecomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Mijngemeentecomponent"
+      }
+    },
+    {
+      "id": "LV-BAG - Basisregistratie Adressen en Gebouwen",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Buitengemeentelijke voorziening"
+      ],
+      "gegevens": {
+        "Conceptnaam": "LV-BAG - Basisregistratie Adressen en Gebouwen"
+      }
+    },
+    {
+      "id": "StUF ZKN 3.10",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "StUF ZKN 3.10"
+      }
+    }
+  ],
+  "relaties": [
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Leverancier Noord",
+      "naar": "Sanne"
+    },
+    {
+      "relatie": "Leverancier is lid van Community",
+      "van": "Leverancier Zuid",
+      "naar": "Community Plein"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Leverancier Zuid",
+      "naar": "Joost"
+    },
+    {
+      "relatie": "Aanbieder is geregistreerd door Organisatie",
+      "van": "Leverancier Ver",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Leverancier Oud",
+      "naar": "Otto"
+    },
+    {
+      "relatie": "Gemeente is lid van Community",
+      "van": "Gemeente Oost",
+      "naar": "Community Plein"
+    },
+    {
+      "relatie": "Gemeente is deelnemer van Samenwerking",
+      "van": "Gemeente Oost",
+      "naar": "Samenwerking Ring"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Gemeente Oost",
+      "naar": "Pieter"
+    },
+    {
+      "relatie": "Afnemer behoort tot Sector",
+      "van": "Gemeente Oost",
+      "naar": "Gemeenten"
+    },
+    {
+      "relatie": "Gemeente is deelnemer van Samenwerking",
+      "van": "Gemeente West",
+      "naar": "Samenwerking Ring"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Gemeente West",
+      "naar": "Wim"
+    },
+    {
+      "relatie": "Afnemer behoort tot Sector",
+      "van": "Gemeente West",
+      "naar": "Gemeenten"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Gemeente Dal",
+      "naar": "Daan"
+    },
+    {
+      "relatie": "Afnemer behoort tot Sector",
+      "van": "Gemeente Dal",
+      "naar": "Gemeenten"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Samenwerking Ring",
+      "naar": "Wim"
+    },
+    {
+      "relatie": "Afnemer behoort tot Sector",
+      "van": "Samenwerking Ring",
+      "naar": "Gemeenten"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "Community Plein",
+      "naar": "Sanne"
+    },
+    {
+      "relatie": "Organisatie heeft contactpersoon Gebruikersaccount",
+      "van": "VNG",
+      "naar": "Fatima"
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Fatima",
+      "naar": "VNG",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Functioneel beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Vera",
+      "naar": "VNG",
+      "gegevens": {
+        "Gebruikersrol": [
+          "VNG-raadpleger"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Sanne",
+      "naar": "Leverancier Noord",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Aanbod-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Sanne",
+      "naar": "Community Plein",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Aanbod-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Bas",
+      "naar": "Leverancier Noord",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Aanbod-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Joost",
+      "naar": "Leverancier Zuid",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Aanbod-beheerder"
+        ],
+        "Functie": "Productmanager"
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Otto",
+      "naar": "Leverancier Oud",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Aanbod-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Pieter",
+      "naar": "Gemeente Oost",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Gebruik-beheerder"
+        ],
+        "Functie": "Informatiemanager"
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Ria",
+      "naar": "Gemeente Oost",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Gebruik-raadpleger"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Wim",
+      "naar": "Gemeente West",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Gebruik-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Wim",
+      "naar": "Samenwerking Ring",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Gebruik-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Tom",
+      "naar": "Gemeente West",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Gebruik-raadpleger"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruikersaccount is gekoppeld aan Organisatie",
+      "van": "Daan",
+      "naar": "Gemeente Dal",
+      "gegevens": {
+        "Gebruikersrol": [
+          "Aanbod-beheerder",
+          "Gebruik-beheerder"
+        ]
+      }
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Softwareproduct",
+      "van": "Leverancier Noord",
+      "naar": "Zaaksysteem"
+    },
+    {
+      "relatie": "Softwareproduct is geregistreerd door Organisatie",
+      "van": "Zaaksysteem",
+      "naar": "Leverancier Noord"
+    },
+    {
+      "relatie": "Applicatie is geschikt voor Referentiecomponent",
+      "van": "Zaaksysteem",
+      "naar": "Generiek zaakafhandelcomponent"
+    },
+    {
+      "relatie": "Softwareproduct heeft contactpersoon Gebruikersaccount",
+      "van": "Zaaksysteem",
+      "naar": "Sanne"
+    },
+    {
+      "relatie": "Softwareproduct draait op Hostingdienst",
+      "van": "Zaaksysteem",
+      "naar": "Hosting Noord",
+      "gegevens": {
+        "Hostinglocatie": [
+          "Nederland"
+        ],
+        "Jurisdictie": [
+          "Nederlands recht"
+        ]
+      }
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Softwareproduct",
+      "van": "Leverancier Noord",
+      "naar": "Archiefpakket"
+    },
+    {
+      "relatie": "Softwareproduct is geregistreerd door Organisatie",
+      "van": "Archiefpakket",
+      "naar": "Leverancier Noord"
+    },
+    {
+      "relatie": "Applicatie is geschikt voor Referentiecomponent",
+      "van": "Archiefpakket",
+      "naar": "Archiefbeheercomponent"
+    },
+    {
+      "relatie": "Softwareproduct heeft contactpersoon Gebruikersaccount",
+      "van": "Archiefpakket",
+      "naar": "Sanne"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Softwareproduct",
+      "van": "Leverancier Zuid",
+      "naar": "Belastingsysteem"
+    },
+    {
+      "relatie": "Softwareproduct is geregistreerd door Organisatie",
+      "van": "Belastingsysteem",
+      "naar": "Leverancier Zuid"
+    },
+    {
+      "relatie": "Applicatie is geschikt voor Referentiecomponent",
+      "van": "Belastingsysteem",
+      "naar": "Belastingencomponent"
+    },
+    {
+      "relatie": "Softwareproduct heeft contactpersoon Gebruikersaccount",
+      "van": "Belastingsysteem",
+      "naar": "Joost"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Softwareproduct",
+      "van": "Gemeente Dal",
+      "naar": "Servicebus"
+    },
+    {
+      "relatie": "Softwareproduct is geregistreerd door Organisatie",
+      "van": "Servicebus",
+      "naar": "Gemeente Dal"
+    },
+    {
+      "relatie": "Applicatie is geschikt voor Referentiecomponent",
+      "van": "Servicebus",
+      "naar": "Gemeentelijke servicebuscomponent"
+    },
+    {
+      "relatie": "Softwareproduct heeft contactpersoon Gebruikersaccount",
+      "van": "Servicebus",
+      "naar": "Daan"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Softwareproduct",
+      "van": "Leverancier Ver",
+      "naar": "Burgerloket"
+    },
+    {
+      "relatie": "Softwareproduct is geregistreerd door Organisatie",
+      "van": "Burgerloket",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Applicatie is geschikt voor Referentiecomponent",
+      "van": "Burgerloket",
+      "naar": "Mijngemeentecomponent"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Softwareproduct",
+      "van": "Leverancier Ver",
+      "naar": "Afsprakenmodule"
+    },
+    {
+      "relatie": "Softwareproduct is geregistreerd door Organisatie",
+      "van": "Afsprakenmodule",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Applicatie is geschikt voor Referentiecomponent",
+      "van": "Afsprakenmodule",
+      "naar": "Mijngemeentecomponent"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Zaaksysteem",
+      "naar": "Zaaksysteem 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Zaaksysteem",
+      "naar": "Zaaksysteem 2.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Archiefpakket",
+      "naar": "Archiefpakket 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Belastingsysteem",
+      "naar": "Belastingsysteem 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Servicebus",
+      "naar": "Servicebus 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Burgerloket",
+      "naar": "Burgerloket 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft versie Softwareversie",
+      "van": "Afsprakenmodule",
+      "naar": "Afsprakenmodule 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft Compliancy",
+      "van": "Zaaksysteem",
+      "naar": "Compliancy van Zaaksysteem met StUF ZKN 3.10"
+    },
+    {
+      "relatie": "Compliancy betreft Standaardversie",
+      "van": "Compliancy van Zaaksysteem met StUF ZKN 3.10",
+      "naar": "StUF ZKN 3.10"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Dienst",
+      "van": "Leverancier Noord",
+      "naar": "Hosting Noord"
+    },
+    {
+      "relatie": "Dienst is geregistreerd door Organisatie",
+      "van": "Hosting Noord",
+      "naar": "Leverancier Noord"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Dienst",
+      "van": "Leverancier Zuid",
+      "naar": "Implementatie Zuid"
+    },
+    {
+      "relatie": "Dienst is geregistreerd door Organisatie",
+      "van": "Implementatie Zuid",
+      "naar": "Leverancier Zuid"
+    },
+    {
+      "relatie": "Dienst is aangeboden voor Softwareproduct",
+      "van": "Implementatie Zuid",
+      "naar": "Zaaksysteem"
+    },
+    {
+      "relatie": "Koppeling is geregistreerd door Organisatie",
+      "van": "Koppeling 1",
+      "naar": "Leverancier Noord"
+    },
+    {
+      "relatie": "Aanbieder geeft ondersteuning aan Koppeling",
+      "van": "Leverancier Noord",
+      "naar": "Koppeling 1",
+      "gegevens": {
+        "Ondersteuningsniveau": "Onderdeel van het product"
+      }
+    },
+    {
+      "relatie": "Aanbieder geeft ondersteuning aan Koppeling",
+      "van": "Leverancier Zuid",
+      "naar": "Koppeling 1",
+      "gegevens": {
+        "Ondersteuningsniveau": "Onderdeel van het product"
+      }
+    },
+    {
+      "relatie": "Koppeling loopt via Softwareproduct",
+      "van": "Koppeling 2",
+      "naar": "Servicebus"
+    },
+    {
+      "relatie": "Koppeling is geregistreerd door Organisatie",
+      "van": "Koppeling 2",
+      "naar": "Leverancier Noord"
+    },
+    {
+      "relatie": "Aanbieder geeft ondersteuning aan Koppeling",
+      "van": "Leverancier Noord",
+      "naar": "Koppeling 2",
+      "gegevens": {
+        "Ondersteuningsniveau": "Onderdeel van het product"
+      }
+    },
+    {
+      "relatie": "Aanbieder geeft ondersteuning aan Koppeling",
+      "van": "Leverancier Zuid",
+      "naar": "Koppeling 2",
+      "gegevens": {
+        "Ondersteuningsniveau": "Werkt nu",
+        "Datum bevestiging": "-P30D"
+      }
+    },
+    {
+      "relatie": "Koppeling is geregistreerd door Organisatie",
+      "van": "Koppeling 3",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Koppeling heeft aansluiting Aansluiting",
+      "van": "Koppeling 1",
+      "naar": "Aansluiting van Koppeling 1"
+    },
+    {
+      "relatie": "Aansluiting ondersteunt Standaardversie",
+      "van": "Aansluiting van Koppeling 1",
+      "naar": "StUF ZKN 3.10"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Gemeente Oost",
+      "naar": "Gebruik Oost Zaaksysteem"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik Oost Zaaksysteem",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Gebruik betreft Softwareproduct",
+      "van": "Gebruik Oost Zaaksysteem",
+      "naar": "Zaaksysteem"
+    },
+    {
+      "relatie": "Gebruik betreft versie Softwareversie",
+      "van": "Gebruik Oost Zaaksysteem",
+      "naar": "Zaaksysteem 2.0"
+    },
+    {
+      "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
+      "van": "Gebruik Oost Zaaksysteem",
+      "naar": "Generiek zaakafhandelcomponent"
+    },
+    {
+      "relatie": "Gebruik draait op Hostingdienst",
+      "van": "Gebruik Oost Zaaksysteem",
+      "naar": "Hosting Noord",
+      "gegevens": {
+        "Hostinglocatie": [
+          "Nederland"
+        ],
+        "Jurisdictie": [
+          "Nederlands recht"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruik heeft contactpersoon Gebruikersaccount",
+      "van": "Gebruik Oost Zaaksysteem",
+      "naar": "Pieter"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Gemeente Oost",
+      "naar": "Gebruik Oost Belastingsysteem"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik Oost Belastingsysteem",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Gebruik betreft Softwareproduct",
+      "van": "Gebruik Oost Belastingsysteem",
+      "naar": "Belastingsysteem"
+    },
+    {
+      "relatie": "Gebruik betreft versie Softwareversie",
+      "van": "Gebruik Oost Belastingsysteem",
+      "naar": "Belastingsysteem 1.0"
+    },
+    {
+      "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
+      "van": "Gebruik Oost Belastingsysteem",
+      "naar": "Belastingencomponent"
+    },
+    {
+      "relatie": "Gebruik heeft contactpersoon Gebruikersaccount",
+      "van": "Gebruik Oost Belastingsysteem",
+      "naar": "Pieter"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Gemeente Oost",
+      "naar": "Gebruik Oost Koppeling 1"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik Oost Koppeling 1",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Gebruik betreft Koppeling",
+      "van": "Gebruik Oost Koppeling 1",
+      "naar": "Koppeling 1"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Gemeente Oost",
+      "naar": "Gebruik Oost Koppeling 3"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik Oost Koppeling 3",
+      "naar": "Gemeente Oost"
+    },
+    {
+      "relatie": "Gebruik betreft Koppeling",
+      "van": "Gebruik Oost Koppeling 3",
+      "naar": "Koppeling 3"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Gemeente West",
+      "naar": "Gebruik West Zaaksysteem"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik West Zaaksysteem",
+      "naar": "Gemeente West"
+    },
+    {
+      "relatie": "Gebruik betreft Softwareproduct",
+      "van": "Gebruik West Zaaksysteem",
+      "naar": "Zaaksysteem"
+    },
+    {
+      "relatie": "Gebruik betreft versie Softwareversie",
+      "van": "Gebruik West Zaaksysteem",
+      "naar": "Zaaksysteem 1.0"
+    },
+    {
+      "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
+      "van": "Gebruik West Zaaksysteem",
+      "naar": "Generiek zaakafhandelcomponent"
+    },
+    {
+      "relatie": "Gebruik draait op Hostingdienst",
+      "van": "Gebruik West Zaaksysteem",
+      "naar": "Hosting Noord",
+      "gegevens": {
+        "Hostinglocatie": [
+          "Nederland"
+        ],
+        "Jurisdictie": [
+          "Nederlands recht"
+        ]
+      }
+    },
+    {
+      "relatie": "Gebruik heeft contactpersoon Gebruikersaccount",
+      "van": "Gebruik West Zaaksysteem",
+      "naar": "Wim"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Gemeente West",
+      "naar": "Gebruik West Burgerloket"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik West Burgerloket",
+      "naar": "Gemeente West"
+    },
+    {
+      "relatie": "Gebruik betreft Softwareproduct",
+      "van": "Gebruik West Burgerloket",
+      "naar": "Burgerloket"
+    },
+    {
+      "relatie": "Gebruik betreft versie Softwareversie",
+      "van": "Gebruik West Burgerloket",
+      "naar": "Burgerloket 1.0"
+    },
+    {
+      "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
+      "van": "Gebruik West Burgerloket",
+      "naar": "Mijngemeentecomponent"
+    },
+    {
+      "relatie": "Gebruik heeft contactpersoon Gebruikersaccount",
+      "van": "Gebruik West Burgerloket",
+      "naar": "Wim"
+    },
+    {
+      "relatie": "Afnemer registreert Gebruik",
+      "van": "Samenwerking Ring",
+      "naar": "Gebruik Ring Belastingsysteem"
+    },
+    {
+      "relatie": "Gebruik is geregistreerd door Organisatie",
+      "van": "Gebruik Ring Belastingsysteem",
+      "naar": "Samenwerking Ring"
+    },
+    {
+      "relatie": "Gebruik betreft Softwareproduct",
+      "van": "Gebruik Ring Belastingsysteem",
+      "naar": "Belastingsysteem"
+    },
+    {
+      "relatie": "Gebruik betreft versie Softwareversie",
+      "van": "Gebruik Ring Belastingsysteem",
+      "naar": "Belastingsysteem 1.0"
+    },
+    {
+      "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
+      "van": "Gebruik Ring Belastingsysteem",
+      "naar": "Belastingencomponent"
+    },
+    {
+      "relatie": "Gebruik is voor deelnemer Gemeente",
+      "van": "Gebruik Ring Belastingsysteem",
+      "naar": "Gemeente West"
+    },
+    {
+      "relatie": "Gebruik heeft contactpersoon Gebruikersaccount",
+      "van": "Gebruik Ring Belastingsysteem",
+      "naar": "Wim"
+    },
+    {
+      "relatie": "Document gaat over Organisatie",
+      "van": "Certificaat Zuid",
+      "naar": "Leverancier Zuid"
+    },
+    {
+      "relatie": "Document gaat over Compliancy",
+      "van": "Testrapport Zaaksysteem",
+      "naar": "Compliancy van Zaaksysteem met StUF ZKN 3.10"
+    },
+    {
+      "relatie": "Document gaat over Gebruik",
+      "van": "DPIA Oost",
+      "naar": "Gebruik Oost Zaaksysteem"
+    },
+    {
+      "relatie": "Aanbieder sluit Overeenkomst",
+      "van": "Leverancier Noord",
+      "naar": "Abonnement Zaaksysteem"
+    },
+    {
+      "relatie": "Afnemer sluit Overeenkomst",
+      "van": "Gemeente Oost",
+      "naar": "Abonnement Zaaksysteem"
+    },
+    {
+      "relatie": "Overeenkomst betreft Gebruik",
+      "van": "Abonnement Zaaksysteem",
+      "naar": "Gebruik Oost Zaaksysteem"
+    },
+    {
+      "relatie": "Referentiearchitectuur behoort tot Sector",
+      "van": "GEMMA",
+      "naar": "Gemeenten"
+    }
+  ],
+  "personen": [
+    {
+      "voornaam": "Nora",
+      "achternaam": "Post",
+      "e-mailadres": "nora@test.example",
+      "wat": "meldde Leverancier Nieuw aan en bevestigde haar e-mailadres; zij heeft nog geen account."
+    }
+  ],
+  "invoer": {
+    "objecten": [
+      {
+        "id": "Community Bron",
+        "type": "Organisatie",
+        "soorten": [
+          "Community"
+        ],
+        "gegevens": {
+          "Organisatienaam": "Community Bron"
+        },
+        "noot": "Bram Kok, met het aanmeldformulier"
+      },
+      {
+        "id": "Gemeente Meer",
+        "type": "Organisatie",
+        "soorten": [
+          "Gemeente"
+        ],
+        "gegevens": {
+          "Organisatienaam": "Gemeente Meer"
+        },
+        "noot": "Fatima, bij het opvoeren"
+      },
+      {
+        "id": "Leverancier Kust",
+        "type": "Organisatie",
+        "soorten": [
+          "Leverancier"
+        ],
+        "gegevens": {
+          "Organisatienaam": "Leverancier Kust"
+        },
+        "noot": "Pieter, als ontbrekende aanbieder"
+      },
+      {
+        "id": "Community Haven",
+        "type": "Organisatie",
+        "soorten": [
+          "Community"
+        ],
+        "gegevens": {
+          "Organisatienaam": "Community Haven"
+        },
+        "noot": "Ria, met het aanmeldformulier"
+      }
+    ],
+    "personen": [
+      {
+        "voornaam": "Bram",
+        "achternaam": "Kok",
+        "e-mailadres": "bram@test.example",
+        "wat": "meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account."
+      },
+      {
+        "voornaam": "Mila",
+        "achternaam": "Groen",
+        "e-mailadres": "mila@test.example",
+        "wat": "wordt contactpersoon van Gemeente Meer."
+      },
+      {
+        "voornaam": "Lotte",
+        "e-mailadres": "lotte@test.example",
+        "wat": "voegt Pieter toe aan Gemeente Oost, zonder naam."
+      },
+      {
+        "voornaam": "Eva",
+        "achternaam": "Bos",
+        "e-mailadres": "eva@test.example",
+        "wat": "vraagt toegang bij Gemeente Oost."
+      },
+      {
+        "voornaam": "Iris",
+        "achternaam": "Mol",
+        "e-mailadres": "iris@test.example",
+        "wat": "voegt Fatima toe aan Gemeente Dal."
+      }
+    ]
+  }
+}

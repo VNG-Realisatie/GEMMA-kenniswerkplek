@@ -24,7 +24,7 @@ De overige wensen zijn los te trekken: geen criterium van dit pakket steunt erop
 
 ## Acceptatiecriteria
 
-Een criterium is de eis, voor bouwer en product owner. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](testdatabase.md) en de labels uit [UX-teksten](../../specificaties/eisen/ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
+Een criterium is de eis, voor bouwer en product owner. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../../specificaties/testdatabase/testdatabase.md) en de labels uit [UX-teksten](../../specificaties/eisen/ux-teksten.md). De testregels volgen elkaar op: wat een eerdere regel wijzigde, geldt in de volgende.
 
 De autorisatiematrix en de tabel *Wie ziet welk aanbod* blijven in 79, met de begrippen *eigen organisatie*, *eigen aanbod*, *alles* en *interne gegevens*. Elk pakket test de regels van de matrix bij zijn eigen eisen; hier staan alleen de regels die geen ander pakket test.
 

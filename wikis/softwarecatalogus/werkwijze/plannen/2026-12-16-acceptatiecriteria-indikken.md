@@ -1,6 +1,6 @@
 # Plan: acceptatiecriteria indikken
 
-Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorbereiding is uitgevoerd: [nummeren.py](../../tools/nummeren.py), [dossier.py](../../tools/dossier.py), de [testdatabase](../indikken/testdatabase.md), met de tests die overal gelden, en de skill. De pakketindeling staat in [pakketten.py](../../tools/pakketten.py).
+Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorbereiding is uitgevoerd: [nummeren.py](../../tools/nummeren.py), [dossier.py](../../tools/dossier.py), de [testdatabase](../../specificaties/testdatabase/testdatabase.md), met de tests die overal gelden, en de skill. De pakketindeling staat in [pakketten.py](../../tools/pakketten.py).
 
 ## Doel
 

@@ -51,6 +51,7 @@ De rangorde van de bronnen staat in de plaat in [Bronnen, Voorrang](../../docs/b
 - Uit de PvE-tekst: eindigt met *(PvE <nr>)* als link naar `bronduidingen/documenten/pve-bijlage-1-2.md`, niet naar de bronduiding van een issue; geen label ervoor (besluiten van de redacteur, 2026-12-01).
 - Zonder verwijzing: een besluit van de redacteur.
 - Wat voor elk scherm en elke handeling geldt (UX 88 met zijn richtlijnen, 89, 90, 92, 102 en de rechten van 79), herhaalt een andere eis niet; zij noemt alleen een afwijking.
+- Testregels gebruiken de [testdatabase](../../specificaties/testdatabase/testdatabase.md): één beginstand voor alle pakketten, ook voor de bouwer. De bron is `werkwijze/testdatabase/testdatabase.yaml`, in de ids van het GIV-Gemeenten; `tools/testdatabase.py render` maakt de pagina en `testdatabase.json` (de beginstand om te laden) en controleert de YAML tegen het model: soorten, gegevens, waarden, relaties, kardinaliteit, en in de beginstand alles wat het model verplicht stelt. `tools/informatiemodel.py render` draait die controle mee: een wijziging van het model die de testdatabase raakt, faalt tot de YAML is bijgewerkt. Pagina en JSON worden nooit met de hand bewerkt.
 - In de pakketten van [pakketten.py](../../tools/pakketten.py) is elk criterium per eis genummerd (`- **O1** <tekst>`). Een nummer wordt niet hergebruikt of veranderd; een nieuw criterium nummert [nummeren.py](../../tools/nummeren.py).
 
 ## Swimlane

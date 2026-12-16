@@ -1,0 +1,425 @@
+# Bron van de testdatabase. tools/testdatabase.py render maakt er specificaties/testdatabase/testdatabase.md en testdatabase.json van, en controleert alles tegen het GIV-Gemeenten (werkwijze/informatiemodel/*.yaml).
+#
+# Per tabel:
+#   type        id van een entiteit in het informatiemodel
+#   naam        id van het attribuut waarvan de waarde de id van het object is (zonder naam: de id is alleen een sleutel)
+#   extern      ja: de objecten komen uit een bron die de catalogus inleest (de GEMMA); geen controle op volledigheid
+#   noot        kop van een kolom met vrije tekst (veld noot van een object)
+#   standaard   gegevens (attribuut-id) en relaties (relatie-id) die elk object krijgt waarvoor ze bestaan, tenzij het object ze zelf noemt; {kort} is het laatste woord van de id, in kleine letters
+# Per sectie: kop, tekst (alinea's), tabellen, notities (lijstitems), personen (zonder account: voornaam, achternaam, wat), en
+#   invoer      ja: de objecten en personen zijn niet in de beginstand; een test voert ze in; geen controle op volledigheid
+# Per object:
+#   id          uniek in de hele testdatabase; een relatie verwijst ernaar
+#   soort       ids van specialisaties
+#   gegevens    attribuut-id -> waarde; een lijst bij meer waarden; een datum als ISO-datum of als duur ten opzichte van de testdag (-P30D)
+#   relaties    relatie-id -> lijst van ids, of van {met: id, <attribuut-id>: waarde} bij een relatie met attributen; het object staat aan de van- of de naarkant
+#   verbindt    bij een relatieklasse (Koppeling): {relatie: id, links: id, rechts: id}
+
+titel: Testdatabase
+bijgewerkt: 2026-12-16
+inleiding:
+- Eén vaste beginstand voor de tests van alle pakketten, met de namen en waarden van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md). De bouwer zet haar vóór elke testronde terug, want een test mag haar wijzigen, zoals bij samenvoegen. Er staat in wat een test nodig heeft, plus wat het GIV-Gemeenten verplicht stelt. Alle namen en adressen zijn verzonnen, behalve de GEMMA-concepten; een datum is ten opzichte van de testdag.
+- De bouwer laadt de beginstand uit [testdatabase.json](testdatabase.json), met dezelfde gegevens als deze pagina, in de namen van het GIV-Gemeenten. Een datum als `-P30D` is een duur ten opzichte van de testdag (ISO 8601).
+secties:
+- kop: Organisatie
+  tabellen:
+  - type: organisatie
+    naam: naam
+    standaard:
+      gegevens:
+        registratiestatus: Actief
+        website: www.{kort}.example
+        algemeen-e-mailadres: info@{kort}.example
+      relaties:
+        behoort-tot: [Gemeenten]
+    objecten:
+    - id: Leverancier Noord
+      soort: [leverancier, aanbieder]
+      gegevens: {registratiebeheerder: Aanbieder}
+      relaties: {organisatie-heeft-contactpersoon: [Sanne]}
+    - id: Leverancier Zuid
+      soort: [leverancier, aanbieder]
+      gegevens: {registratiebeheerder: Aanbieder}
+      relaties: {leverancier-is-lid-van: [Community Plein], organisatie-heeft-contactpersoon: [Joost]}
+    - id: Leverancier Ver
+      soort: [leverancier, aanbieder]
+      gegevens: {registratiebeheerder: Derde}
+      relaties: {aanbieder-is-geregistreerd-door: [Gemeente Oost]}
+    - id: Leverancier Nieuw
+      soort: [leverancier, aanbieder]
+      gegevens: {registratiestatus: Ter beoordeling, registratiebeheerder: Aanbieder}
+    - id: Leverancier Oud
+      soort: [leverancier, aanbieder]
+      gegevens: {registratiestatus: Inactief, reden-inactief: Gestopt met leveren aan gemeenten, registratiebeheerder: Aanbieder}
+      relaties: {organisatie-heeft-contactpersoon: [Otto]}
+    - id: Gemeente Oost
+      soort: [gemeente, afnemer]
+      gegevens: {cbs-nummer: '9901'}
+      relaties: {gemeente-is-lid-van: [Community Plein], is-deelnemer-van: [Samenwerking Ring], organisatie-heeft-contactpersoon: [Pieter]}
+    - id: Gemeente West
+      soort: [gemeente, afnemer]
+      gegevens: {cbs-nummer: '9902'}
+      relaties: {is-deelnemer-van: [Samenwerking Ring], organisatie-heeft-contactpersoon: [Wim]}
+    - id: Gemeente Dal
+      soort: [gemeente, aanbieder, afnemer]
+      gegevens: {cbs-nummer: '9903', registratiebeheerder: Aanbieder}
+      relaties: {organisatie-heeft-contactpersoon: [Daan]}
+    - id: Samenwerking Ring
+      soort: [samenwerking, afnemer]
+      gegevens: {samenwerkingtype: ICT-samenwerking}
+      relaties: {organisatie-heeft-contactpersoon: [Wim]}
+    - id: Community Plein
+      soort: [community, aanbieder]
+      gegevens: {registratiebeheerder: Aanbieder}
+      relaties: {organisatie-heeft-contactpersoon: [Sanne]}
+    - id: VNG
+      soort: [koepelorganisatie]
+      relaties: {organisatie-heeft-contactpersoon: [Fatima]}
+  - type: sector
+    naam: naam
+    objecten:
+    - id: Gemeenten
+  notities:
+  - Leverancier Ver heeft geen accounts en dus geen contactpersoon.
+  personen:
+  - voornaam: Nora
+    achternaam: Post
+    wat: meldde Leverancier Nieuw aan en bevestigde haar e-mailadres; zij heeft nog geen account.
+
+- kop: Gebruikersaccount en accountkoppeling
+  tekst:
+  - 'Elk account heeft een ingestelde tweede factor, behalve Tom: zijn uitnodiging ging 8 dagen geleden uit en is verlopen. Het e-mailadres staat in een mailbox die de tester kan openen. Een bezoeker is een venster zonder account.'
+  tabellen:
+  - type: account
+    naam: voornaam
+    standaard:
+      gegevens:
+        e-mailadres: '{kort}@test.example'
+        accountstatus: Actief
+    objecten:
+    - id: Fatima
+      gegevens: {achternaam: Vos}
+      relaties: {is-gekoppeld-aan: [{met: VNG, gebruikersrollen: [Functioneel beheerder]}]}
+    - id: Vera
+      gegevens: {achternaam: Smit}
+      relaties: {is-gekoppeld-aan: [{met: VNG, gebruikersrollen: [VNG-raadpleger]}]}
+    - id: Sanne
+      gegevens: {achternaam: Berg}
+      relaties: {is-gekoppeld-aan: [{met: Leverancier Noord, gebruikersrollen: [Aanbod-beheerder]}, {met: Community Plein, gebruikersrollen: [Aanbod-beheerder]}]}
+    - id: Bas
+      gegevens: {achternaam: Kramer}
+      relaties: {is-gekoppeld-aan: [{met: Leverancier Noord, gebruikersrollen: [Aanbod-beheerder]}]}
+    - id: Joost
+      gegevens: {achternaam: Dijk}
+      relaties: {is-gekoppeld-aan: [{met: Leverancier Zuid, gebruikersrollen: [Aanbod-beheerder], functie: Productmanager}]}
+    - id: Otto
+      gegevens: {achternaam: Blom}
+      relaties: {is-gekoppeld-aan: [{met: Leverancier Oud, gebruikersrollen: [Aanbod-beheerder]}]}
+    - id: Pieter
+      gegevens: {achternaam: Bakker}
+      relaties: {is-gekoppeld-aan: [{met: Gemeente Oost, gebruikersrollen: [Gebruik-beheerder], functie: Informatiemanager}]}
+    - id: Ria
+      gegevens: {achternaam: Prins}
+      relaties: {is-gekoppeld-aan: [{met: Gemeente Oost, gebruikersrollen: [Gebruik-raadpleger]}]}
+    - id: Wim
+      gegevens: {achternaam: Maas}
+      relaties: {is-gekoppeld-aan: [{met: Gemeente West, gebruikersrollen: [Gebruik-beheerder]}, {met: Samenwerking Ring, gebruikersrollen: [Gebruik-beheerder]}]}
+    - id: Tom
+      gegevens: {achternaam: Wit, accountstatus: Uitgenodigd}
+      relaties: {is-gekoppeld-aan: [{met: Gemeente West, gebruikersrollen: [Gebruik-raadpleger]}]}
+    - id: Daan
+      gegevens: {achternaam: Visser}
+      relaties: {is-gekoppeld-aan: [{met: Gemeente Dal, gebruikersrollen: [Aanbod-beheerder, Gebruik-beheerder]}]}
+
+- kop: Softwareproduct en softwareversie
+  tabellen:
+  - type: software
+    naam: naam
+    standaard:
+      gegevens:
+        omschrijving: Verzonnen product voor de tests
+        licentievorm: Gesloten
+        cloud-dienstverleningsmodel: [On-premises (self managed)]
+        leverbaarheid: Leverbaar
+        registratiebeheerder: Aanbieder
+    objecten:
+    - id: Zaaksysteem
+      soort: [applicatie]
+      gegevens: {cloud-dienstverleningsmodel: [SaaS]}
+      relaties:
+        aanbieder-is-eigenaar-van-software: [Leverancier Noord]
+        software-is-geregistreerd-door: [Leverancier Noord]
+        applicatie-is-geschikt-voor: [Generiek zaakafhandelcomponent]
+        software-heeft-contactpersoon: [Sanne]
+        software-draait-op: [{met: Hosting Noord, hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}]
+    - id: Archiefpakket
+      soort: [applicatie]
+      gegevens: {leverbaarheid: Niet meer leverbaar}
+      relaties:
+        aanbieder-is-eigenaar-van-software: [Leverancier Noord]
+        software-is-geregistreerd-door: [Leverancier Noord]
+        applicatie-is-geschikt-voor: [Archiefbeheercomponent]
+        software-heeft-contactpersoon: [Sanne]
+    - id: Belastingsysteem
+      soort: [applicatie]
+      relaties:
+        aanbieder-is-eigenaar-van-software: [Leverancier Zuid]
+        software-is-geregistreerd-door: [Leverancier Zuid]
+        applicatie-is-geschikt-voor: [Belastingencomponent]
+        software-heeft-contactpersoon: [Joost]
+    - id: Servicebus
+      soort: [applicatie]
+      relaties:
+        aanbieder-is-eigenaar-van-software: [Gemeente Dal]
+        software-is-geregistreerd-door: [Gemeente Dal]
+        applicatie-is-geschikt-voor: [Gemeentelijke servicebuscomponent]
+        software-heeft-contactpersoon: [Daan]
+    - id: Burgerloket
+      soort: [applicatie]
+      gegevens: {registratiebeheerder: Derde}
+      relaties:
+        aanbieder-is-eigenaar-van-software: [Leverancier Ver]
+        software-is-geregistreerd-door: [Gemeente Oost]
+        applicatie-is-geschikt-voor: [Mijngemeentecomponent]
+    - id: Afsprakenmodule
+      soort: [applicatie]
+      gegevens: {registratiebeheerder: Derde}
+      relaties:
+        aanbieder-is-eigenaar-van-software: [Leverancier Ver]
+        software-is-geregistreerd-door: [Gemeente Oost]
+        applicatie-is-geschikt-voor: [Mijngemeentecomponent]
+  - type: softwareversie
+    objecten:
+    - id: Zaaksysteem 1.0
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Einde ondersteuning}
+      relaties: {software-heeft-versie: [Zaaksysteem]}
+    - id: Zaaksysteem 2.0
+      gegevens: {versienaam: '2.0', ondersteuningsstatus: Ondersteund}
+      relaties: {software-heeft-versie: [Zaaksysteem]}
+    - id: Archiefpakket 1.0
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Einde ondersteuning}
+      relaties: {software-heeft-versie: [Archiefpakket]}
+    - id: Belastingsysteem 1.0
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Ondersteund}
+      relaties: {software-heeft-versie: [Belastingsysteem]}
+    - id: Servicebus 1.0
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Ondersteund}
+      relaties: {software-heeft-versie: [Servicebus]}
+    - id: Burgerloket 1.0
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Ondersteund}
+      relaties: {software-heeft-versie: [Burgerloket]}
+    - id: Afsprakenmodule 1.0
+      gegevens: {versienaam: '1.0', ondersteuningsstatus: Ondersteund}
+      relaties: {software-heeft-versie: [Afsprakenmodule]}
+  - type: compliancy
+    objecten:
+    - id: Compliancy van Zaaksysteem met StUF ZKN 3.10
+      relaties: {software-heeft-compliancy: [Zaaksysteem], compliancy-betreft: [StUF ZKN 3.10]}
+
+- kop: Dienst
+  tabellen:
+  - type: dienst
+    naam: naam
+    standaard:
+      gegevens:
+        omschrijving: Verzonnen dienst voor de tests
+        registratiebeheerder: Aanbieder
+    objecten:
+    - id: Hosting Noord
+      soort: [hostingdienst]
+      gegevens: {hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}
+      relaties: {aanbieder-is-eigenaar-van-dienst: [Leverancier Noord], dienst-is-geregistreerd-door: [Leverancier Noord]}
+    - id: Implementatie Zuid
+      gegevens: {diensttype: Implementatieondersteuning}
+      relaties: {aanbieder-is-eigenaar-van-dienst: [Leverancier Zuid], dienst-is-geregistreerd-door: [Leverancier Zuid], dienst-is-aangeboden-voor-software: [Zaaksysteem]}
+
+- kop: Koppeling en ondersteuningsniveau
+  tabellen:
+  - type: koppeling
+    objecten:
+    - id: Koppeling 1
+      verbindt: {relatie: interne-koppeling, links: Zaaksysteem, rechts: Belastingsysteem}
+      gegevens: {richting: Rechts, koppelingstatus: [Aangeboden, In gebruik], registratiebeheerder: Aanbieder}
+      relaties:
+        koppeling-is-geregistreerd-door: [Leverancier Noord]
+        geeft-ondersteuning-aan: [{met: Leverancier Noord, ondersteuningsniveau: Onderdeel van het product}, {met: Leverancier Zuid, ondersteuningsniveau: Onderdeel van het product}]
+    - id: Koppeling 2
+      verbindt: {relatie: interne-koppeling, links: Zaaksysteem, rechts: Belastingsysteem}
+      gegevens: {richting: Rechts, koppelingstatus: [Aangeboden], registratiebeheerder: Aanbieder}
+      relaties:
+        loopt-via: [Servicebus]
+        koppeling-is-geregistreerd-door: [Leverancier Noord]
+        geeft-ondersteuning-aan: [{met: Leverancier Noord, ondersteuningsniveau: Onderdeel van het product}, {met: Leverancier Zuid, ondersteuningsniveau: Werkt nu, datum-bevestiging: -P30D}]
+    - id: Koppeling 3
+      verbindt: {relatie: externe-koppeling, links: Zaaksysteem, rechts: LV-BAG - Basisregistratie Adressen en Gebouwen}
+      gegevens: {richting: Links, koppelingstatus: [In gebruik], registratiebeheerder: Afnemer}
+      relaties: {koppeling-is-geregistreerd-door: [Gemeente Oost]}
+  - type: aansluiting
+    objecten:
+    - id: Aansluiting van Koppeling 1
+      gegevens: {kant: Beide, protocol: [API], maatwerk: false}
+      relaties: {heeft-aansluiting: [Koppeling 1], ondersteunt: [StUF ZKN 3.10]}
+
+- kop: Gebruik
+  tabellen:
+  - type: gebruik
+    objecten:
+    - id: Gebruik Oost Zaaksysteem
+      gegevens: {gebruiksstatus: In productie, interne-notitie: Contract loopt tot eind volgend jaar., risico: [Uitval van de koppeling met het belastingsysteem.], maatregel: [Dagelijkse controle op de berichtenwachtrij.]}
+      relaties:
+        registreert: [Gemeente Oost]
+        gebruik-is-geregistreerd-door: [Gemeente Oost]
+        gebruik-betreft-software: [Zaaksysteem]
+        betreft-versie: [Zaaksysteem 2.0]
+        is-voor: [Generiek zaakafhandelcomponent]
+        gebruik-draait-op: [{met: Hosting Noord, hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}]
+        gebruik-heeft-contactpersoon: [Pieter]
+    - id: Gebruik Oost Belastingsysteem
+      gegevens: {gebruiksstatus: Gepland}
+      relaties:
+        registreert: [Gemeente Oost]
+        gebruik-is-geregistreerd-door: [Gemeente Oost]
+        gebruik-betreft-software: [Belastingsysteem]
+        betreft-versie: [Belastingsysteem 1.0]
+        is-voor: [Belastingencomponent]
+        gebruik-heeft-contactpersoon: [Pieter]
+    - id: Gebruik Oost Koppeling 1
+      gegevens: {gebruiksstatus: Gepland}
+      relaties: {registreert: [Gemeente Oost], gebruik-is-geregistreerd-door: [Gemeente Oost], gebruik-betreft-koppeling: [Koppeling 1]}
+    - id: Gebruik Oost Koppeling 3
+      gegevens: {gebruiksstatus: In productie}
+      relaties: {registreert: [Gemeente Oost], gebruik-is-geregistreerd-door: [Gemeente Oost], gebruik-betreft-koppeling: [Koppeling 3]}
+    - id: Gebruik West Zaaksysteem
+      gegevens: {gebruiksstatus: Uit te faseren}
+      relaties:
+        registreert: [Gemeente West]
+        gebruik-is-geregistreerd-door: [Gemeente West]
+        gebruik-betreft-software: [Zaaksysteem]
+        betreft-versie: [Zaaksysteem 1.0]
+        is-voor: [Generiek zaakafhandelcomponent]
+        gebruik-draait-op: [{met: Hosting Noord, hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}]
+        gebruik-heeft-contactpersoon: [Wim]
+    - id: Gebruik West Burgerloket
+      gegevens: {gebruiksstatus: In productie}
+      relaties:
+        registreert: [Gemeente West]
+        gebruik-is-geregistreerd-door: [Gemeente West]
+        gebruik-betreft-software: [Burgerloket]
+        betreft-versie: [Burgerloket 1.0]
+        is-voor: [Mijngemeentecomponent]
+        gebruik-heeft-contactpersoon: [Wim]
+    - id: Gebruik Ring Belastingsysteem
+      gegevens: {gebruiksstatus: In productie}
+      relaties:
+        registreert: [Samenwerking Ring]
+        gebruik-is-geregistreerd-door: [Samenwerking Ring]
+        gebruik-betreft-software: [Belastingsysteem]
+        betreft-versie: [Belastingsysteem 1.0]
+        is-voor: [Belastingencomponent]
+        is-voor-deelnemer: [Gemeente West]
+        gebruik-heeft-contactpersoon: [Wim]
+
+- kop: Document en overeenkomst
+  tabellen:
+  - type: document
+    naam: naam
+    objecten:
+    - id: Certificaat Zuid
+      gegevens: {documenttype: ISO-certificering}
+      relaties: {document-gaat-over-organisatie: [Leverancier Zuid]}
+    - id: Testrapport Zaaksysteem
+      gegevens: {documenttype: Testrapport}
+      relaties: {document-gaat-over-compliancy: [Compliancy van Zaaksysteem met StUF ZKN 3.10]}
+    - id: DPIA Oost
+      gegevens: {documenttype: DPIA, gedeeld: false}
+      relaties: {document-gaat-over-gebruik: [Gebruik Oost Zaaksysteem]}
+  - type: overeenkomst
+    naam: naam
+    objecten:
+    - id: Abonnement Zaaksysteem
+      gegevens: {overeenkomsttype: Abonnement, ingangsdatum: -P1Y, gedeeld: false}
+      relaties: {aanbieder-sluit: [Leverancier Noord], afnemer-sluit: [Gemeente Oost], overeenkomst-betreft-gebruik: [Gebruik Oost Zaaksysteem]}
+
+- kop: Referentiearchitectuur
+  tekst:
+  - De GEMMA-release van 2026-10-02 is ingelezen. De testdatabase noemt alleen de concepten die zij gebruikt; de catalogus maakt ze niet aan, maar leest ze in met de release.
+  tabellen:
+  - type: referentiearchitectuur
+    naam: naam
+    extern: true
+    objecten:
+    - id: GEMMA
+      gegevens: {datum: '2026-10-02'}
+      relaties: {referentiearchitectuur-behoort-tot: [Gemeenten]}
+  - type: referentieconcept
+    naam: naam
+    extern: true
+    objecten:
+    - id: Generiek zaakafhandelcomponent
+      soort: [referentiecomponent]
+    - id: Archiefbeheercomponent
+      soort: [referentiecomponent]
+    - id: Belastingencomponent
+      soort: [referentiecomponent]
+    - id: Gemeentelijke servicebuscomponent
+      soort: [referentiecomponent]
+    - id: Mijngemeentecomponent
+      soort: [referentiecomponent]
+    - id: LV-BAG - Basisregistratie Adressen en Gebouwen
+      soort: [buitengemeentelijke-voorziening]
+    - id: StUF ZKN 3.10
+      soort: [standaardversie]
+
+- kop: Invoer van de tests
+  invoer: true
+  tekst:
+  - 'Niet in de beginstand: deze organisaties en personen voert een test in.'
+  tabellen:
+  - type: organisatie
+    naam: naam
+    noot: Ingevoerd door
+    objecten:
+    - id: Community Bron
+      soort: [community]
+      noot: Bram Kok, met het aanmeldformulier
+    - id: Gemeente Meer
+      soort: [gemeente]
+      noot: Fatima, bij het opvoeren
+    - id: Leverancier Kust
+      soort: [leverancier]
+      noot: Pieter, als ontbrekende aanbieder
+    - id: Community Haven
+      soort: [community]
+      noot: Ria, met het aanmeldformulier
+  personen:
+  - voornaam: Bram
+    achternaam: Kok
+    wat: meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account.
+  - voornaam: Mila
+    achternaam: Groen
+    wat: wordt contactpersoon van Gemeente Meer.
+  - voornaam: Lotte
+    wat: voegt Pieter toe aan Gemeente Oost, zonder naam.
+  - voornaam: Eva
+    achternaam: Bos
+    wat: vraagt toegang bij Gemeente Oost.
+  - voornaam: Iris
+    achternaam: Mol
+    wat: voegt Fatima toe aan Gemeente Dal.
+
+- kop: Tests die overal gelden
+  tekst:
+  - Eén keer testen, niet per pakket. Wat de catalogus moet doen, staat bij de eis.
+  - |-
+    | Test | Eis |
+    |---|---|
+    | Maak een applicatie niet meer leverbaar, kies eerst *Annuleren* en bevestig daarna | [Meldingen en bevestigen](../eisen/ux-vormgeving.md#meldingen-en-bevestigen) |
+    | Sla een wijziging op | [Meldingen en bevestigen](../eisen/ux-vormgeving.md#meldingen-en-bevestigen) |
+    | Verstuur een formulier met een leeg verplicht veld en een ongeldig e-mailadres | [Validatie en foutmeldingen](../eisen/ux-formulier-richtlijnen.md#validatie-en-foutmeldingen) |
+    | Vul een website in als `vng.nl`, en kies een applicatie door een deel van de naam te typen | [Invoervelden](../eisen/ux-formulier-richtlijnen.md#invoervelden) |
+    | Doorloop een formulier van meer stappen, ga terug en weer vooruit | [Hergebruik van gegevens](../eisen/ux-formulier-richtlijnen.md#hergebruik-van-gegevens) |
+    | Vervang één tekst bij een veld en bekijk haar op twee schermen | [Teksten](../eisen/ux-formulier-richtlijnen.md#teksten) |
+    | Zoek op een naam die niet bestaat | [Schermpatronen](../eisen/ux-vormgeving.md#schermpatronen) |
+    | Verstuur een publiek formulier en bevestig via de e-mail | [Niet-functioneel 92](../eisen/niet-functioneel.md#92-inloggen-met-twee-factoren) |
+    | Open als gebruik-raadpleger een applicatie van de eigen organisatie | [Toegangsbeveiliging 79](../eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) |
+  - Wachttijden, logging en toegankelijkheid toont de bouwer aan met een testrapport.

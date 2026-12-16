@@ -62,9 +62,9 @@ Los niets stil op. Elk punt krijgt één uitkomst:
 
 1. `<account>: <wat je doet> → <wat je ziet>`: één handeling en één resultaat per regel, ook voor wat niet mag. De rol staat in het criterium. Een testregel voegt nooit een eis toe.
 2. Schermlabels schuingedrukt en letterlijk uit [UX-teksten](../../../specificaties/eisen/ux-teksten.md). Is een label los niet te begrijpen, stel dan voor het te wijzigen.
-3. Accounts en gegevens uit de [testdatabase](../../../werkwijze/indikken/testdatabase.md). Vul je haar aan, controleer dan de testregels van alle voorstellen. Een nieuw account of persoon krijgt een voornaam, die nog niet in de testdatabase staat.
+3. Accounts en gegevens uit de [testdatabase](../../../specificaties/testdatabase/testdatabase.md). Vul je haar aan in de bron, [testdatabase.yaml](../../../werkwijze/testdatabase/testdatabase.yaml), en draai `uv run python tools/testdatabase.py render`; die controleert haar tegen het GIV-Gemeenten en de testregels van alle voorstellen. Een nieuw account of persoon krijgt een voornaam, die nog niet in de testdatabase staat.
 4. Weinig stappen: laat een realistisch geval (een overname) door zoveel mogelijk criteria lopen, met ingrijpende handelingen zo laat mogelijk. Van varianten die er hetzelfde uitzien, één. Wachttijd: controleer bij de volgende testronde.
-5. Niet opnieuw testen wat een ander pakket al test of wat [overal geldt](../../../werkwijze/indikken/testdatabase.md#tests-die-overal-gelden).
+5. Niet opnieuw testen wat een ander pakket al test of wat [overal geldt](../../../specificaties/testdatabase/testdatabase.md#tests-die-overal-gelden).
 6. Niet op het scherm te zien en niet al *(automatisch)*: `Testrapport: <wat de bouwer aantoont>`. Nog niet te testen: één regel met de reden.
 
 ## Sjabloon
@@ -86,7 +86,7 @@ De eisen van het pakket, en de wensen buiten het pakket waarop een criterium ste
 
 ## Acceptatiecriteria
 
-Een criterium is de eis, voor bouwer en product owner. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](testdatabase.md) en de labels uit [UX-teksten](../../specificaties/eisen/ux-teksten.md).
+Een criterium is de eis, voor bouwer en product owner. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](../../specificaties/testdatabase/testdatabase.md) en de labels uit [UX-teksten](../../specificaties/eisen/ux-teksten.md).
 
 ### 1. <Onderwerp> (<rol>; PvE <nr>, <nr> (wens))
 
