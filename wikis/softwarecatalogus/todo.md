@@ -9,6 +9,7 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 ### Organisatie
 
 - [ ] **Een aanmelding samenvoegen met een bestaande organisatie.** Dat werkt zoals het samenvoegen van organisaties, waarbij de accounts meegaan. Maar een aanmelder heeft vóór het activeren nog geen account. Krijgt hij na het samenvoegen toegang tot de bestaande organisatie, en met welke rol? Suggestie: geen automatische toegang; hij krijgt bericht dat zijn organisatie al bestaat en vraagt toegang aan bij haar beheerder. PvE 64, 65, 80; [Organisatie 64](specificaties/eisen/organisatie.md#64-aanmeldingen-beoordelen-en-activeren).
+- [ ] **Herindeling: vooraf overnemen of samenvoegen.** VNG voert de nieuwe gemeente vóór de ingangsdatum op. Vinken de oude gemeenten vooraf aan welk gebruik, met documenten en andere relaties, overgaat, waarna VNG hen na de ingangsdatum verwijdert (A)? Of voegt de catalogus op de ingangsdatum samen, waarbij alles meegaat en dubbel gebruik vervalt (B)? Advies: A, met een controle op wat niet is overgenomen. PvE 65, 66; [uitwerking](testbevindingen/organisatie-testronde-1-feedback.md#hoe-gaat-het-gebruik-bij-een-herindeling-over-naar-de-nieuwe-gemeente).
 
 ### Gebruik
 
