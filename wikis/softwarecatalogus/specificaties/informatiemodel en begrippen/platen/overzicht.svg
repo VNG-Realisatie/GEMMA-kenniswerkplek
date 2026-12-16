@@ -397,7 +397,7 @@
 <path fill="none" stroke="black" d="M998.45,-1055.29C867.01,-1047.78 533.87,-1024.17 533.87,-977.5 533.87,-977.5 533.87,-977.5 533.87,-851.75 533.87,-825.12 533.73,-816.06 547.87,-793.5 558.05,-777.24 797.44,-582.51 814.87,-574.5 850.51,-558.11 893.01,-549.37 929.48,-544.71"/>
 <polygon fill="black" stroke="black" points="939.39,-543.54 929.98,-549.19 935.63,-543.99 929.45,-544.72 929.45,-544.72 929.45,-544.72 935.63,-543.99 928.93,-540.25 939.39,-543.54"/>
 <text xml:space="preserve" text-anchor="middle" x="591.37" y="-808.2" font-family="Helvetica,sans-Serif" font-size="9.00">Heeft contactpersoon</text>
-<text xml:space="preserve" text-anchor="middle" x="920.38" y="-531.42" font-family="Helvetica,sans-Serif" font-size="9.00">1..*</text>
+<text xml:space="preserve" text-anchor="middle" x="920.38" y="-531.42" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 <text xml:space="preserve" text-anchor="middle" x="980.1" y="-1039.85" font-family="Helvetica,sans-Serif" font-size="9.00">0..*</text>
 </g>
 <g id="node34" class="node">

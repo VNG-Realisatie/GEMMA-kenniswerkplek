@@ -11,7 +11,7 @@ pve:
 - '83'
 - '84'
 - '85'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-16
 ---
 
 # Toegangsbeveiliging
@@ -85,11 +85,10 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 
 *Uitnodigen en inloggen*
 
-- **O14** Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen. Tot de activering heeft het account de accountstatus uitgenodigd.
+- **O14** Een nieuwe gebruiker krijgt een uitnodiging met een activatielink die 7 dagen geldig is; de e-mail bevat geen wachtwoord. Is de link verlopen, dan kan de beheerder opnieuw uitnodigen. Tot de activering heeft het account de accountstatus uitgenodigd. De functioneel beheerder ziet de verstuurde uitnodigingen in zijn overzicht ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-16).
 - **O15** Een bestaand account dat aan de organisatie wordt gekoppeld, krijgt alleen een melding van de nieuwe koppeling.
 - **O16** "De gebruikersnaam gelijkmaken aan E-mailadres" ([#65](../../bronduidingen/issues/65.md) r6): de gebruikersnaam is het e-mailadres.
 - **O17** De gegevens van een gebruiker zijn voornaam, tussenvoegsel, achternaam, e-mailadres en telefoonnummer ([#65](../../bronduidingen/issues/65.md) r6); het informatiemodel neemt ze op bij Gebruikersaccount; een contactpersoon heeft geen eigen gegevens ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount)).
-- **O18** De catalogus legt geen functie van een gebruiker vast: een functie hoort bij één organisatie, en een gebruikersaccount kan aan meer organisaties gekoppeld zijn.
 
 *Contactpersoon*
 
@@ -98,6 +97,7 @@ Hoe de issues van deze functionaliteitgroepen zijn gebruikt, en welke voorstelle
 - **O21** Een account zonder voornaam en achternaam is niet te kiezen als contactpersoon, en wie die rol heeft, maakt zijn naam niet leeg ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R8). Een gemigreerde contactpersoon zonder naam is onvolledig ([Data-migratie 30](../data-migratie/data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)).
 - **O22** Een contactpersoon is zichtbaar zoals datgene waarvoor hij contactpersoon is ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruikersaccount), R19): die van een aanbieder, en van een applicatie of dienst waarvan de aanbieder de gegevens bijhoudt, is publiek; die van een organisatie die alleen afnemer is, en van een gebruik, wordt gedeeld met andere gemeenten en samenwerkingen. Een account dat nergens contactpersoon voor is, ziet alleen de eigen organisatie (besluit van de redacteur, 2026-12-13).
 - **O23** Het formulier toont bij elke contactpersoon voor wie hij zichtbaar is: bij een aanbieder "Naam publiek zichtbaar, contactgegevens gedeeld met gemeenten, samenwerkingen en VNG" (wie welke gegevens ziet: [Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)), bij een afnemer "Gedeeld met andere gemeenten en samenwerkingen" (besluit van de redacteur, 2026-12-13).
+- **O52** Een contactpersoon heeft per organisatie een functie, niet verplicht: zij staat bij de accountkoppeling ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#relaties-in-toegangsbeveiliging)), want iemand kan bij meer organisaties horen, met bij elke een andere functie. De gebruiker zelf en de beheerder van die organisatie kunnen haar wijzigen. Wie het e-mailadres van de contactpersoon ziet, ziet ook zijn functie ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)) (besluit van de redacteur, 2026-12-16).
 - **O24** Elk account logt in met twee factoren, ook een raadpleger; welke factoren, staat in [Niet-functioneel 92](niet-functioneel.md#92-inloggen-met-twee-factoren).
 
 *Continuïteit en inactiviteit*
@@ -214,7 +214,7 @@ Geen.
 | Registreren gebruik API | [API 107](api.md#107-gebruik-registreren-via-een-besloten-api) | Ja (zoals *Registreren gebruikte pakketten* en *Registreren koppelingen*) | Ja (zoals *Registreren gebruikte pakketten* en *Registreren koppelingen*) | Nee | Ja (alles, zonder interne gegevens) | Nee | Nee |
 | Database toegang informatietool | 62 (Management informatie, overgeslagen) | Nee | Nee | Nee | Ja (alles) | Nee | Nee |
 
-- **O15** Welk aanbod iemand ziet: zie de tabel hieronder; welke contactgegevens zichtbaar zijn: zie [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders). Een nieuwe organisatie aanmelden: zie [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden).
+- **O15** Welk aanbod iemand ziet: zie de tabel hieronder; welke contactgegevens zichtbaar zijn: zie [Organisatie 68](organisatie.md#68-overzicht-van-aanbieders). Een nieuwe organisatie aanmelden: zie [Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden). Wie een organisatie ziet die Ter beoordeling of Inactief is: zie [Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren); ook een VNG-raadpleger ziet een organisatie Ter beoordeling niet (besluit van de redacteur, 2026-12-16).
 - **O16** Een externe toepassing heeft geen eigen kolom. Via de publieke API heeft zij de toegang van de bezoeker ([API 104](api.md#104-het-aanbod-lezen-via-een-publieke-api)). Via een besloten API werkt zij namens een organisatie, met de rechten van de gebruikersrol waarmee zij toegang kreeg: dezelfde regels als in het scherm *(afgeleid: de API ziet wat de organisatie in het scherm ziet, [105](api.md#105-het-gebruik-lezen-via-een-besloten-api), en registreert zoals in het scherm, [106](api.md#106-aanbod-registreren-via-een-besloten-api), [107](api.md#107-gebruik-registreren-via-een-besloten-api))*. Wie haar die toegang geeft en hoe zij zich aanmeldt, is nog niet besloten (Open vragen).
 
 *Wie ziet welk aanbod*
@@ -273,9 +273,9 @@ Geen.
 
 *Eerste beheeraccount en registratie van de organisatie*
 
-- **O8** De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount en de eerste contactpersoon van de organisatie; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling.
+- **O8** De aanmelder van een organisatie ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) wordt bij het activeren ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)), na de domeincontrole, het eerste beheeraccount en de eerste contactpersoon van de organisatie; de e-mail met inloggegevens na goedkeuring (Organisatie 63) is zijn uitnodiging ([78](#78-collegas-toegang-geven)). Heeft zijn e-mailadres al een account, dan krijgt dat account de accountkoppeling, en hij een melding in plaats van een uitnodiging: met een bestaand account kan iemand nog een organisatie aanmelden. Het formulier accepteert zo'n e-mailadres en zegt niet dat het bekend is (besluit van de redacteur, 2026-12-16).
 - **O9** Bij een organisatie die de functioneel beheerder opvoert ([Organisatie 66](organisatie.md#66-organisaties-opvoeren)), is het account van de contactpersoon van de organisatie dat hij vastlegt, het eerste beheeraccount.
-- **O10** De aanmelder bevestigt zijn e-mailadres na het insturen van de aanmelding ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)); tot het activeren komt hij bij zijn registratie via een beperkt geldige link, zonder account.
+- **O10** De aanmelder bevestigt zijn e-mailadres na het insturen van de aanmelding ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)); tot het activeren komt hij bij zijn registratie via een link, zonder account. Wie de link heeft, ziet de aanmelding; de link vervalt zodra VNG beslist (besluit van de redacteur, 2026-12-16).
 
 **Conflicten**
 
@@ -468,8 +468,10 @@ Geen.
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-16 | [78](#78-collegas-toegang-geven) | De functie hoort niet meer bij een gebruiker, maar bij een contactpersoon, per organisatie en niet verplicht (O18 is vervallen); de gebruiker zelf en de beheerder van de organisatie wijzigen haar. De functioneel beheerder ziet de verstuurde uitnodigingen. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
+| 2026-12-16 | [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount) | Een VNG-raadpleger ziet geen organisatie Ter beoordeling. Met een bestaand account kan iemand nog een organisatie aanmelden, en het formulier zegt niet dat het adres bekend is. De link naar een aanmelding werkt voor wie haar heeft, tot VNG beslist. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-15 | [81](#81-altijd-gekoppeld-aan-een-organisatie) | De laatste contactpersoon van een organisatie kan zijn eigen account verwijderen zonder opvolger; de functioneel beheerder krijgt dan een melding. De open vraag vervalt. | Wie vertrekt, moet zijn gegevens kunnen laten verwijderen. Besluit van de product owner, 2026-12-15. |
 | 2026-12-15 | [78](#78-collegas-toegang-geven) | Het formulier zegt bij een contactpersoon van een aanbieder dat zijn naam publiek zichtbaar is en zijn contactgegevens gedeeld worden met gemeenten, samenwerkingen en VNG. | Besluit van de product owner, 2026-12-15 ([Organisatie 70](organisatie.md#70-contactpersonen-per-applicatie)). |
-| 2026-12-14 | 78–84 | Termen van het GIV-Gemeenten: soort organisatie en Gebruikersaccount; bij 78 vervalt de functie van een gebruiker. Geen wijziging van de inhoud. | Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-13. |
+| 2026-12-14 | 78–84 | Termen van het GIV-Gemeenten: soort organisatie en Gebruikersaccount. Geen wijziging van de inhoud. | Besluiten van de redacteur, 2026-12-10 tot en met 2026-12-13. |
 | 2026-12-14 | [78](#78-collegas-toegang-geven), [79](#79-gebruikersrollen-en-rechten), [80](#80-het-eerste-beheeraccount), [81](#81-altijd-gekoppeld-aan-een-organisatie) | Aanspreekpunt en contactpersoon zijn één rol, Contactpersoon: een account van de eigen organisatie, met een naam die niet leeg kan, zichtbaar zoals datgene waarvoor hij contactpersoon is (R8, R9, R19). Bij het intrekken van een accountkoppeling of het verwijderen van een account vervallen zijn rollen na een waarschuwing; de laatste contactpersoon gaat niet weg zonder opvolger (bij 81 een vraag aan de product owner). De aanmelder wordt bij het activeren ook de eerste contactpersoon. | Een contactpersoon is een rol van een gebruikersaccount namens een organisatie. Besluiten van de redacteur, 2026-12-12 en 2026-12-13 ([plan impact GIV-Gemeenten](../../werkwijze/plannen/2026-12-12-impact-giv-gemeenten-op-de-eisen.md)). |
 | 2026-12-14 | [79](#79-gebruikersrollen-en-rechten), [84](#84-afscherming-voor-aanbieders) | Een koppeling heeft geen eigenaar. De aanbod-beheerder geeft een ondersteuningsniveau over een koppeling met een eigen applicatie of intermediair en legt de aansluitingen vast; de gebruik-beheerder legt standaard, protocol en maatwerk vast bij het eigen gebruik en registreert geen concept namens een aanbieder. Een aanbieder ziet de koppelingen met zijn applicaties, maar niet welke afnemers ze gebruiken, behalve die aan wie hij het gebruik zelf voorstelde; aanbod dat een derde of VNG bijhoudt en koppelingen die een afnemer bijhoudt, ziet hij alleen als het over zijn eigen aanbod gaat, en onvolledig aanbod via de API pas na aanvullen. | Een koppeling is gedeelde kennis; onderscheid tussen formeel aanbod en kennis die afnemers delen, voor handmatig opvoeren, migratie en API's gelijk. Besluiten van de redacteur, 2026-12-12 en 2026-12-13 ([Gebruik 40](gebruik.md#40-koppelingen-registreren); [GIV-Gemeenten, Wijzigingen](../informatiemodel%20en%20begrippen/giv-gemeenten.md#wijzigingen)). |

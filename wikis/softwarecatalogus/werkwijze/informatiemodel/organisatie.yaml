@@ -37,6 +37,18 @@ begrippen:
     andere_termen: 'Archi-model: ontbreekt'
     giv:
       ontbreekt: true
+  - id: reden-inactief
+    naam: Reden van Inactief
+    ui:
+      toelichting: Waarom deze organisatie niet meer deelneemt. Alleen VNG ziet dit.
+      uitleg: Verplicht bij Inactief; bij een andere registratiestatus is het veld er niet.
+    definitie: Waarom de functioneel beheerder de organisatie op Inactief zette; alleen VNG ziet haar.
+    regel: Verplicht bij registratiestatus Inactief, anders leeg.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: besluit van de redacteur, 2026-12-16 ([Organisatie 64](../eisen/organisatie.md#64-aanmeldingen-beoordelen-en-activeren))
+    giv:
+      ontbreekt: true
   - id: website
     naam: Website
     ui:
@@ -412,7 +424,6 @@ begrippen:
   - id: ondersteuningsniveau
     naam: Ondersteuningsniveau
     ui:
-      label: Niveau
       toelichting: Kies hoe je de koppeling ondersteunt.
     definitie: Hoe de aanbieder de koppeling ondersteunt.
     type: waardenlijst
@@ -509,14 +520,16 @@ begrippen:
     label: Contactpersonen organisatie
     terug_label: Contactpersoon voor
     toelichting: Personen die vragen over je organisatie kunnen beantwoorden.
+    uitleg: Minstens één, behalve zolang een derde de gegevens van de organisatie bijhoudt.
+    terug_uitleg: Waarvoor deze persoon contactpersoon is.
   soort: relatie
   van: organisatie
   naar: account
   kardinaliteit_van: 0..*
-  kardinaliteit_naar: 1..*
+  kardinaliteit_naar: 0..*
   terugnaam: Is contactpersoon voor
-  definitie: 'Wie de organisatie vertegenwoordigt bij de catalogus en benaderd kan worden over de organisatie en haar registratie; elke organisatie heeft er minstens één. Het gebruikersaccount is aan de organisatie gekoppeld (R9); contactpersoon zijn geeft geen rechten, die volgen uit de gebruikersrollen in de accountkoppeling. Zichtbaar zoals de organisatie (R19).'
-  bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersrol `isAanspreekpunt`; besluiten van de redacteur, 2026-12-01 en 2026-12-12 (relatie, geen ja/nee bij de contactpersoon) en 2026-12-13 (één rol Contactpersoon)'
+  definitie: 'Wie de organisatie vertegenwoordigt bij de catalogus en benaderd kan worden over de organisatie en haar registratie; elke organisatie heeft er minstens één, behalve een aanbieder met registratiebeheerder Derde: die heeft er geen, tot zij haar registratie in beheer neemt. Het gebruikersaccount is aan de organisatie gekoppeld (R9); contactpersoon zijn geeft geen rechten, die volgen uit de gebruikersrollen in de accountkoppeling. Zichtbaar zoals de organisatie (R19).'
+  bron: '[document](../../bronduidingen/documenten/registratie-van-organisaties-0.1.md) §4; [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#organisatie-view-informatiedomein-organisatie), `isAanspreekpunt`; [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), Gebruikersrol `isAanspreekpunt`; besluiten van de redacteur, 2026-12-01 en 2026-12-12 (relatie, geen ja/nee bij de contactpersoon) en 2026-12-13 (één rol Contactpersoon) en 2026-12-16 (geen bij registratiebeheerder Derde, [Organisatie 67](../eisen/organisatie.md#67-een-ontbrekende-aanbieder-registreren))'
   andere_termen: 'Document §4 en §9 en eerder in de wiki: aanspreekpunt (*heeft aanspreekpunt*). Archi-model: Contactpersoon met `isAanspreekpunt`. Document §6 stap 7: contactpersoon. [#65](../../bronduidingen/issues/65.md) r13: "Contactpersoon namens de organisatie". [#73](../../bronduidingen/issues/73.md) r9: term onduidelijk ([todo](../../todo.md))'
   giv:
     element: Gebruikersrol, isAanspreekpunt

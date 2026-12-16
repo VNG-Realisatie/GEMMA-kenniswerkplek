@@ -44,17 +44,6 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 - [ ] **Kleuren voor de donkere weergave.** De VNG-huisstijl heeft ze niet. Staan ze in de huisstijldocumenten van de leverancier, of stelt VNG ze vast? [Vormgeving en componenten](specificaties/eisen/ux-vormgeving.md#huisstijl-en-weergave).
 - [ ] **Logo: bestandssoorten en grootte.** Welke bestandssoorten (PNG, JPG, ook SVG?) en welke maximale grootte? [Formulieren en invoer](specificaties/eisen/ux-formulier-richtlijnen.md#invoervelden).
 
-## Testbevindingen verwerken
-
-Bevindingen uit [testronde 1 van Organisatie](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) die een criterium van [Organisatie 63](specificaties/eisen/organisatie.md#63-zelf-een-organisatie-aanmelden) raken en niet bij UX horen; voor een volgende ronde over Organisatie.
-
-- [ ] **Impact van de testexports van 2026-12-14 op de eisen.** Analyseer de bevindingen en opmerkingen van de testers in `testbevindingen/PvE-63_*.md`, `PvE-64_*.md` en `PvE-65_*.md`: welke eis raken ze, en wat vraagt een besluit? Vóór het indikken van pakket 1 ([plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md#stappen-per-pakket)). De bevindingnummers betekenen daar iets anders dan in de export van 2026-12-09, waar de punten hieronder naar verwijzen.
-- [ ] **Deelname op het publieke formulier** (ORG-B001, B014). Verbergt het publieke formulier de keuze van de deelname (altijd aanbieder, zoals 63-A35), en kan een leverancier of community ook afnemer zijn?
-- [ ] **Leden van een community** (ORG-B017 tegen 63-A33). Minstens één lid, of optioneel?
-- [ ] **Status Concept** (ORG-B005). Het criterium bij 63-A4 noemt Concept nog, terwijl de registratiestatus geen Concept kent.
-- [ ] **Inzage via een gedeelde link** (ORG-B010 tegen 63-A14). Mag de link naar een aanmelding Ter beoordeling werken voor wie haar krijgt?
-- [ ] **Te verduidelijken criteria** (63-A27, A28, A29, A37, A38, A47). De testers vragen wat de deelnamekeuze is, hoe een intern ID en het scheiden van organisatie- en persoonsgegevens te testen zijn, welke beperking bedoeld is, en wat de verwijzing naar 64 betekent.
-
 ## Voor de beheerder van de GEMMA
 
 - [ ] **Status voor alle concepten.** In de release van 2026-10-02 hebben alle 83 bedrijfsobjecten, 2 referentiecomponenten, 1 technologiecomponent en 1 buitengemeentelijke voorziening geen GEMMA status, en zijn alle technologiecomponenten *in ontwikkeling*. De catalogus toont alleen concepten *in gebruik* of *einde ondersteuning*; de GEMMA moet deze concepten een status geven, anders zijn het filter op bedrijfsobjecten en de classificatie van systeemsoftware leeg (besluit van de redacteur, 2026-12-13). [Referentiearchitectuur 74](specificaties/eisen/referentiearchitectuur.md#74-gemma-concepten-ontsluiten).

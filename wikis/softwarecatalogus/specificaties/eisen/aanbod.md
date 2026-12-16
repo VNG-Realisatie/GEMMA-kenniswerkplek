@@ -25,7 +25,7 @@ pve:
 - '19'
 - '20'
 - '21'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-16
 ---
 
 # Aanbod
@@ -434,7 +434,7 @@ Geen.
 - **O8** De gebruik-beheerder vult geen contactpersoon in; dat is aan de aanbieder ([#12](../../bronduidingen/issues/12.md) r8).
 - **O9** Bestaat de aanbieder, dan krijgt zij een signaal en kan zij de registratie direct in beheer nemen ([#12](../../bronduidingen/issues/12.md) r8; [6](#6-registraties-van-derden-in-beheer-nemen)).
 - **O10** Bestaat de aanbieder niet, dan komt de applicatie beschikbaar in een overzicht; ook als de aanbieder niet toetreedt, kunnen andere afnemers de applicatie gebruiken ([#12](../../bronduidingen/issues/12.md) r8).
-- **O11** De gemeente of samenwerking die een ontbrekende aanbieder registreert, legt het eerste contact: zij nodigt de aanbieder uit met een standaardformulier in de catalogus, dat een standaardtekst verstuurt met een link naar het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) (besluit van de product owner, 2026-12-15).
+- **O11** De gemeente of samenwerking die een ontbrekende aanbieder registreert, legt het eerste contact: zij nodigt de aanbieder uit met een standaardformulier in de catalogus, dat een standaardtekst verstuurt met een link naar het aanmeldformulier ([Organisatie 63](organisatie.md#63-zelf-een-organisatie-aanmelden)) (besluit van de product owner, 2026-12-15). De functioneel beheerder ziet de verstuurde uitnodigingen in zijn overzicht ([Organisatie 64](organisatie.md#64-aanmeldingen-beoordelen-en-activeren)) (besluit van de redacteur, 2026-12-16).
 - **O12** Heeft de aanbieder zich vier weken na de registratie nog niet aangemeld, ook als geen uitnodiging is verstuurd, dan krijgt de functioneel beheerder een signaal in zijn werkvoorraad en neemt VNG het contact over. De functioneel beheerder kan de termijn aanpassen (besluit van de product owner, 2026-12-15).
 - **O13** Reageert de aanbieder ook dan niet, dan blijft de registratie bruikbaar, met de vermelding *Gegevens bijgehouden door derde* (besluit van de product owner, 2026-12-15).
 - **O14** Wie zo'n applicatie ziet, en wie ziet welke organisatie de registrator is: zie de tabel in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten). Dit geldt ook als de aanbieder actief is.

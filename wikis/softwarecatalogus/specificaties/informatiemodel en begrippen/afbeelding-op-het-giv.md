@@ -1,7 +1,7 @@
 ---
 id: afbeelding-op-het-giv
 type: specificaties
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-16
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -135,6 +135,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Hostingdienst: Hostinglocatie | *ontbreekt in het GIV* |
 | Hostingdienst: Jurisdictie | *ontbreekt in het GIV* |
 | Hostinglocatie | *ontbreekt in het GIV* |
+| Is gekoppeld aan: Functie | *ontbreekt in het GIV* |
 | Is gekoppeld aan: Gebruikersrol | `roltype` |
 | Jurisdictie | *ontbreekt in het GIV* |
 | Kant | *ontbreekt in het GIV* |
@@ -165,6 +166,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Organisatie: Lange beschrijving | *ontbreekt in het GIV* |
 | Organisatie: Logo | *ontbreekt in het GIV* |
 | Organisatie: Organisatienaam | `organisatienaam` |
+| Organisatie: Reden van Inactief | *ontbreekt in het GIV* |
 | Organisatie: Registratiestatus | *ontbreekt in het GIV* |
 | Overeenkomst | `Contract` — *bewuste afwijking:* zonder `contractnummer`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03) |
 | Overeenkomst betreft Gebruik | `Contract betreft Voorzieninggebruik` — *bewuste afwijking:* een of meer gebruiken in plaats van één ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)) |

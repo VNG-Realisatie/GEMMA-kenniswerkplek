@@ -1,7 +1,7 @@
 ---
 id: ux-teksten
 type: specificaties
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-16
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -35,8 +35,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Onderdeel van (niet verplicht) *(model: Maakt deel uit van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | *Uitleg:* De suite waarvan deze software deel uitmaakt. |
 | Diensten (niet verplicht) *(model: Heeft dienst)* | keuze uit Dienst (meer dan één) | |
 | Hostingdiensten (niet verplicht) *(model: Draait op)* | keuze uit Hostingdienst (meer dan één) | De hostingdiensten waarop de software draait. |
-| Draait op: Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software op deze hostingdienst wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
-| Draait op: Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
+| Hostingdiensten: Hostinglocatie *(model: Draait op: Hostinglocatie)* | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software op deze hostingdienst wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
+| Hostingdiensten: Jurisdictie *(model: Draait op: Jurisdictie)* | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
 | Ondersteunde standaarden (niet verplicht) *(model: Heeft)* | keuze uit Ondersteunde standaard (meer dan één) | |
 | Intermediair voor (niet verplicht) *(model: Is intermediair van)* | keuze uit Koppeling (meer dan één) | *Uitleg:* De koppelingen waarvoor deze software gegevens tussen applicaties doorgeeft. |
 | Contactpersonen aanbieder (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen bij de aanbieder die vragen over deze software kunnen beantwoorden. |
@@ -162,8 +162,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Gebruikt voor (niet verplicht) *(model: Wordt gebruikt voor)* | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. *Uitleg:* Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Deelnemende gemeenten (niet verplicht) *(model: Is voor deelnemer)* | keuze uit Gemeente (meer dan één) | Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert. |
 | Hostingdienst (niet verplicht) *(model: Draait op)* | keuze uit Hostingdienst | De hostingdienst waarop de software voor je organisatie draait. |
-| Draait op: Hostinglocatie | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software voor je organisatie wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
-| Draait op: Jurisdictie | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
+| Hostingdienst: Hostinglocatie *(model: Draait op: Hostinglocatie)* | keuze uit Hostinglocatie (meer dan één) | Kies de gebieden waar de software voor je organisatie wordt gehost. *Uitleg per waarde:* [Hostinglocatie](#hostinglocatie) |
+| Hostingdienst: Jurisdictie *(model: Draait op: Jurisdictie)* | keuze uit Jurisdictie (meer dan één) | *Uitleg:* Onder welk recht de gegevens vallen, zoals Nederlands of Amerikaans recht. *Uitleg per waarde:* [Jurisdictie](#jurisdictie) |
 | Afgenomen voor (niet verplicht) *(model: Is afgenomen voor)* | keuze uit Gebruik (meer dan één) | De applicatie of koppeling waarvoor je organisatie de dienst afneemt. |
 | Afgenomen diensten (niet verplicht) *(model: Heeft afgenomen dienst)* | keuze uit Gebruik (meer dan één) | *Uitleg:* De diensten die je organisatie afneemt voor dit gebruik. |
 | Contactpersonen afnemer (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen bij de afnemer die vragen over dit gebruik kunnen beantwoorden. |
@@ -182,6 +182,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Wat doet je organisatie in de catalogus? (niet verplicht) *(model: Deelname)* | keuze uit Aanbieder, Afnemer (meer dan één) | Je kunt beide kiezen. *Uitleg:* <br>*Aanbieder:* Je organisatie biedt software of diensten aan.<br>*Afnemer:* Je organisatie registreert welke software zij gebruikt. |
 | Organisatienaam | tekst | De naam waaronder je organisatie bekendstaat. |
 | Registratiestatus | keuze uit Registratiestatus | *Uitleg per waarde:* [Registratiestatus](#registratiestatus) |
+| Reden van Inactief (niet verplicht) | tekst | Waarom deze organisatie niet meer deelneemt. Alleen VNG ziet dit. *Uitleg:* Verplicht bij Inactief; bij een andere registratiestatus is het veld er niet. |
 | Contactgegevens: Website | URL | Bijvoorbeeld www.voorbeeld.nl. |
 | Contactgegevens: Algemeen e-mailadres | e-mailadres | Een adres van de organisatie, niet van een persoon, bijvoorbeeld info@voorbeeld.nl. |
 | Algemeen telefoonnummer (niet verplicht) *(model: Contactgegevens: Telefoonnummer)* | telefoonnummer | |
@@ -193,7 +194,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Registraties (niet verplicht) *(model: Heeft geregistreerd)* | keuze uit Koppeling (meer dan één) | |
 | Registraties (niet verplicht) *(model: Heeft geregistreerd)* | keuze uit Gebruik (meer dan één) | |
 | Registraties (niet verplicht) *(model: Heeft geregistreerd)* | keuze uit Aanbieder (meer dan één) | |
-| Contactpersonen organisatie *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen die vragen over je organisatie kunnen beantwoorden. |
+| Contactpersonen organisatie (niet verplicht) *(model: Heeft contactpersoon)* | keuze uit Gebruiker (meer dan één) | Personen die vragen over je organisatie kunnen beantwoorden. *Uitleg:* Minstens één, behalve zolang een derde de gegevens van de organisatie bijhoudt. |
 | Gebruikers (niet verplicht) *(model: Heeft account)* | keuze uit Gebruiker (meer dan één) | *Uitleg:* De gebruikers die toegang hebben tot deze organisatie in de catalogus. |
 | Documenten (niet verplicht) *(model: Heeft document)* | keuze uit Document (meer dan één) | |
 
@@ -238,7 +239,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Applicaties en systeemsoftware (niet verplicht) *(model: Is eigenaar van)* | keuze uit Applicatie of systeemsoftware (meer dan één) | |
 | Diensten (niet verplicht) *(model: Is eigenaar van)* | keuze uit Dienst (meer dan één) | |
 | Ondersteunde koppelingen (niet verplicht) *(model: Geeft ondersteuning aan)* | keuze uit Koppeling (meer dan één) | *Uitleg:* Per aanbieder of en hoe die de koppeling ondersteunt: werkt zij nu, en blijft zij werken bij nieuwe releases van de software aan beide kanten en nieuwe versies van standaarden. |
-| Ondersteunde koppelingen: Niveau *(model: Geeft ondersteuning aan: Ondersteuningsniveau)* | keuze uit Ondersteuningsniveau | Kies hoe je de koppeling ondersteunt. *Uitleg per waarde:* [Ondersteuningsniveau](#ondersteuningsniveau) |
+| Ondersteunde koppelingen: Ondersteuningsniveau *(model: Geeft ondersteuning aan: Ondersteuningsniveau)* | keuze uit Ondersteuningsniveau | Kies hoe je de koppeling ondersteunt. *Uitleg per waarde:* [Ondersteuningsniveau](#ondersteuningsniveau) |
 | Ondersteunde koppelingen: Bevestigd op (niet verplicht) *(model: Geeft ondersteuning aan: Datum bevestiging)* | datum | *Uitleg:* Wanneer de aanbieder voor het laatst bevestigde dat de koppeling werkt. |
 | Ondersteunde koppelingen: Toelichting op de ondersteuning (niet verplicht) *(model: Geeft ondersteuning aan: Toelichting)* | tekst | |
 | Biedt aan voor (verplicht nog niet beslist) | keuze uit Sector (meer dan één) | |
@@ -277,9 +278,10 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Contactpersoon voor (niet verplicht) *(model: Is contactpersoon voor)* | keuze uit Applicatie of systeemsoftware (meer dan één) | |
 | Contactpersoon voor (niet verplicht) *(model: Is contactpersoon voor)* | keuze uit Dienst (meer dan één) | |
 | Contactpersoon voor (niet verplicht) *(model: Is contactpersoon voor)* | keuze uit Gebruik (meer dan één) | |
-| Contactpersoon voor (niet verplicht) *(model: Is contactpersoon voor)* | keuze uit Organisatie (meer dan één) | |
+| Contactpersoon voor (niet verplicht) *(model: Is contactpersoon voor)* | keuze uit Organisatie (meer dan één) | *Uitleg:* Waarvoor deze persoon contactpersoon is. |
 | Organisaties *(model: Is gekoppeld aan)* | keuze uit Organisatie (meer dan één) | *Uitleg:* De organisaties waarvoor deze gebruiker toegang heeft. |
 | Organisaties: Rollen *(model: Is gekoppeld aan: Gebruikersrol)* | keuze uit Gebruikersrol (meer dan één) | Kies één of meer rollen bij deze organisatie. *Uitleg per waarde:* [Gebruikersrol](#gebruikersrol) |
+| Organisaties: Functie (niet verplicht) *(model: Is gekoppeld aan: Functie)* | tekst | De functie bij deze organisatie, bijvoorbeeld informatiemanager. |
 
 ## Documentatie
 

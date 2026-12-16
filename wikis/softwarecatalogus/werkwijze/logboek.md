@@ -2,6 +2,10 @@
 
 Wat gedaan is, nieuwste eerst. De besluiten zelf staan in de [specificaties](../README.md#specificaties).
 
+## 2026-12-16
+
+- Besluiten over de testbevindingen van Organisatie verwerkt in Organisatie 63, 64, 65 en 70, Toegangsbeveiliging 78, 79 en 80 en Aanbod 10; het GIV-Gemeenten heeft een Functie bij de accountkoppeling. De herindeling wacht op de product owner.
+
 ## 2026-12-15
 
 - Vragen over Organisatie beantwoord door de product owner: afnemers en VNG zien alle contactgegevens van contactpersonen, anderen alleen de naam met een contactformulier (Organisatie 70); het samenwerkingtype begint met zeven waarden, met een bijgewerkte omzetting.

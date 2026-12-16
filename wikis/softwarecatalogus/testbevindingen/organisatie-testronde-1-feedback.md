@@ -1,15 +1,15 @@
 # Feedback op testronde 1, Organisatie
 
-Voor de product owner. Stand van 2026-12-16. Per bevinding van de testers: welke eis zij raakt, wat het besluit is, en waarom. De redacteur of de product owner beslist. De eisen zelf zijn nog niet gewijzigd; dat gebeurt als alle punten besloten zijn.
+Voor de product owner. Stand van 2026-12-16. Per bevinding van de testers: welke eis zij raakt, wat het besluit is, en waarom. De redacteur of de product owner beslist. De besluiten zijn op 2026-12-16 in de eisen verwerkt; wat van de werkwijze bij een herindeling afhangt, wacht op de [open vraag](#open-vragen).
 
 | Status | Betekenis |
 |---|---|
-| Besloten | De redacteur of de product owner heeft besloten; de genoemde eis wordt aangepast |
+| Besloten | De redacteur of de product owner heeft besloten; waar nodig is de genoemde eis aangepast |
 | Vraag | Nog niet besloten: de keuze staat onder [Open vragen](#open-vragen) |
 | Bouwfout | De eis klopt, de catalogus nog niet. Na herstel opnieuw testen |
 | Afgerond | Er is niets meer nodig |
 
-Een code zoals *63-O21* is criterium O21 van PvE 63 in [Organisatie](../specificaties/eisen/organisatie.md). De bevindingen van 9 en 14 december gebruiken dezelfde nummers voor verschillende punten; daarom staat de datum erbij.
+Een code zoals *63-O21* is criterium O21 van PvE 63 in [Organisatie](../specificaties/eisen/organisatie.md). De criteria 63-O12, O23, O24 en O38 en 78-O18 bestaan niet meer: zij zijn samengevoegd of vervallen. De bevindingen van 9 en 14 december gebruiken dezelfde nummers voor verschillende punten; daarom staat de datum erbij.
 
 ## Aanmelden van een organisatie (PvE 63)
 
