@@ -20,13 +20,13 @@ Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is
 Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md). Pakket 1 (organisatie): stap 1 tot en met 4 zijn klaar.
 
 - Voorstel: [organisatie.md](werkwijze/indikken/organisatie.md), 9 eisen, van 130 naar 37 criteria in 9 clusters, 124 testregels, met de tabel *PvE-eisen en wensen*. 65-O10 en 66-O12 staan onder *Nog niet ingedikt*. De [testdatabase](werkwijze/indikken/testdatabase.md) is aangevuld, met Nederlandse namen.
-- Besloten door de redacteur (2026-12-16): zes vragen met het advies (zie *Bij dit voorstel*); door met hele onderwerpen (plan, Beslismoment). De skill markeert wensen en geeft per wens advies.
+- Besloten door de redacteur (2026-12-16): de vragen bij dit voorstel, verwerkt in de criteria; door met hele onderwerpen (plan, Beslismoment). De skill markeert wensen en geeft per wens advies.
 - Voor de product owner: de herindeling (werkwijze A of B), een aanmelding samenvoegen, en de wensen die als eis behandeld moeten worden ([todo](todo.md)).
-- De redacteur beantwoordt nu de 8 vragen over samenvoegen (vragen 1–8 in het voorstel).
+- De 8 vragen over samenvoegen zijn beantwoord door de redacteur (2026-12-16) en verwerkt; de vastgelegde samenvoeging wacht op de keuze over de herindeling.
 - Stap 6 (overnemen in de specificatie) neemt ook Aanbod 6-O10 en drie herstelpunten in de UX-teksten mee (zie *Getoetst aan*).
 - Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), en `tests/test_modellen.py` heeft één falende test.
 
-Volgende stap: de antwoorden op de 8 vragen verwerken; daarna pakket 2 (toegangsbeveiliging), terwijl pakket 1 bij de product owner ligt. Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+Volgende stap: pakket 2 (toegangsbeveiliging), terwijl pakket 1 bij de product owner ligt. Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
 
 > Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 2 (toegangsbeveiliging) met skill softwarecatalogus-criteria-indikken; pakket 1 ligt bij de product owner. Commit niet; leg vragen één voor één voor, kort, met opties en advies.
 

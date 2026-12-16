@@ -597,13 +597,15 @@ Na een overname van een leverancier of een gemeentelijke herindeling voegt de fu
 De functioneel beheerder kiest:
 
 - een of meer oude organisaties;
-- of zij opgaan in een bestaande of in een nieuwe organisatie.
+- de resulterende organisatie: een bestaande organisatie van dezelfde soort, die Actief is.
+
+Een nieuwe resulterende organisatie voert hij eerst op met Organisatie opvoeren (C14).
 
 <dl><dd><small><em>Test</em>
 
 - Sanne: open Leverancier Noord → Je kunt niet samenvoegen.
 - Fatima: start een samenvoeging en kies Leverancier Zuid als oude organisatie → Zuid is gekozen.
-- Fatima: bekijk waarin Zuid kan opgaan → Een bestaande of een nieuwe organisatie.
+- Fatima: bekijk waarin Zuid kan opgaan → Alleen leveranciers die Actief zijn; Gemeente Oost staat er niet bij.
 - Fatima: kies Leverancier Noord → Noord is gekozen.
 
 </small>
@@ -631,12 +633,13 @@ De functioneel beheerder kiest welke gegevens blijven:
 
 De functioneel beheerder bevestigt het samenvoegen:
 
-- eerst ziet hij een waarschuwing met het aantal applicaties, gebruiken, accounts en koppelingen dat meegaat;
+- eerst ziet hij een waarschuwing met het aantal applicaties, accounts en koppelingen dat meegaat;
+- de waarschuwing noemt apart het eigen gebruik en het gebruik van het aanbod door afnemers;
 - pas als hij bevestigt, voegt de catalogus samen.
 
 <dl><dd><small><em>Test</em>
 
-- Fatima: ga naar de waarschuwing → Er gaan 1 applicatie, geen eigen gebruik, 1 gebruiker en 2 koppelingen mee.
+- Fatima: ga naar de waarschuwing → Er gaan 1 applicatie, 1 gebruiker en 2 koppelingen mee; geen eigen gebruik, en 2 gebruiken van Belastingsysteem door afnemers.
 - Fatima: annuleer en zoek Leverancier Zuid → Zuid bestaat nog.
 - Fatima: doorloop Organisaties kiezen (C29) en Gegevens kiezen (C30) opnieuw en bevestig → Je ziet dat Zuid is samengevoegd met Noord.
 
@@ -653,6 +656,7 @@ Na het samenvoegen heeft de resulterende organisatie:
 - het gebruik, met elke applicatie en koppeling één keer;
 - het gebruik van diensten, met elke dienst één keer *(wens: Aanbod 17)*;
 - de samenwerkingen, communities, documenten en overeenkomsten, ook de documenten en overeenkomsten van elk gebruik dat dubbel was;
+- de registraties van de oude organisatie: zij is de organisatie die ze registreerde *(automatisch)*;
 - alle andere relaties: geen enkele verwijst nog naar de oude organisatie *(automatisch)*.
 
 <dl><dd><small><em>Test</em>
@@ -662,6 +666,7 @@ Na het samenvoegen heeft de resulterende organisatie:
 - Fatima: bekijk *Diensten* → Hosting Noord en Implementatie Zuid.
 - Fatima: bekijk *Ondersteunde koppelingen* → Koppelingen 1 en 2, elk één keer.
 - Fatima: bekijk *Communities* en *Documenten* → Community Plein en Certificaat Zuid.
+- Pieter: open Belastingsysteem → *Geregistreerd door* Leverancier Noord.
 
 </small>
 </dd></dl>
@@ -693,14 +698,17 @@ Een gebruiker van de oude organisatie werkt verder:
 - hij logt in met hetzelfde e-mailadres, hetzelfde wachtwoord en dezelfde tweede factor;
 - zijn account hoort bij de resulterende organisatie, met dezelfde gebruikersrollen;
 - waarvoor hij contactpersoon was, is hij dat nog;
+- de eerste keer dat hij inlogt, ziet hij een melding dat zijn account nu bij de resulterende organisatie hoort; er gaat geen e-mail uit;
+- had hij bij de samengevoegde organisaties een andere functie, dan blijft die bij de resulterende organisatie;
 - hoorde zijn account al bij meer van de samengevoegde organisaties, dan ziet hij de resulterende organisatie één keer, met al zijn gebruikersrollen.
 
 <dl><dd><small><em>Test</em>
 
-- Joost: log in zoals vóór het samenvoegen → Inloggen lukt.
+- Joost: log in zoals vóór het samenvoegen → Een melding dat je account nu bij Leverancier Noord hoort.
+- Joost: log daarna opnieuw in → Geen melding meer.
 - Joost: bekijk *Organisaties* en *Rollen* → Alleen Leverancier Noord, met de rol Aanbod-beheerder.
 - Joost: bekijk *Contactpersoon voor* → Leverancier Noord en Belastingsysteem.
-- Testrapport: een gebruiker die bij beide organisaties hoorde, ziet Noord één keer, met al zijn rollen.
+- Testrapport: een gebruiker die bij beide organisaties hoorde, ziet Noord één keer, met al zijn rollen en de functie die hij bij Noord had.
 
 </small>
 </dd></dl>
@@ -709,7 +717,7 @@ Een gebruiker van de oude organisatie werkt verder:
 
 Gaven de samengevoegde aanbieders elk een ondersteuningsniveau voor dezelfde koppeling, dan toont de koppeling er één:
 
-- waren de niveaus gelijk, dan blijft dat niveau, zonder keuze;
+- waren de niveaus gelijk, dan blijft dat niveau, zonder keuze, met de meest recente datum van bevestiging en de toelichting die daarbij hoort;
 - waren zij verschillend, dan geldt voorlopig het laagste en krijgt de aanbod-beheerder een signaal in zijn werkvoorraad.
 
 <dl><dd><small><em>Test</em>
@@ -717,6 +725,7 @@ Gaven de samengevoegde aanbieders elk een ondersteuningsniveau voor dezelfde kop
 - Joost: open koppeling 1 → Onder *Ondersteuning door aanbieders* heeft Leverancier Noord het *Ondersteuningsniveau* Onderdeel van het product.
 - Joost: open koppeling 2 → Daar heeft Leverancier Noord het *Ondersteuningsniveau* Werkt nu.
 - Joost: open je werkvoorraad → Er is een signaal voor koppeling 2, niet voor koppeling 1.
+- Testrapport: bij een gelijk niveau met verschillende datums van bevestiging blijft de meest recente datum, met haar toelichting.
 
 </small>
 </dd></dl>
@@ -739,7 +748,10 @@ Waren de ondersteuningsniveaus van de samengevoegde aanbieders verschillend:
 
 #### C37 Interne gegevens van een gebruik bekijken
 
-De gebruik-beheerder van de resulterende organisatie ziet bij een gebruik de interne notities en de interne documenten van de oude organisaties, ook als het gebruik dubbel was.
+De gebruik-beheerder van de resulterende organisatie ziet bij een gebruik de interne gegevens van de oude organisaties:
+
+- de interne documenten, de risico's en de maatregelen van alle samengevoegde gebruiken;
+- was het gebruik dubbel, dan staan de interne notities onder elkaar, met tussen twee notities een regel die zegt van welke oude organisatie de volgende komt.
 
 <dl><dd><small><em>Test:</em> volgt met het geval Herindeling (wacht op de product owner).</small></dd></dl>
 
@@ -754,45 +766,21 @@ Deze criteria blijven staan zoals in de specificatie, tot de product owner de we
 
 Voor de product owner; vervalt na akkoord. Voorstel van 2026-12-16 bij de [specificatie](../../specificaties/eisen/organisatie.md), met de besluiten over de [testbevindingen](../../testbevindingen/organisatie-testronde-1-feedback.md) van die dag: 9 eisen, van 130 naar 37 criteria in 9 clusters; 2 criteria blijven staan tot de keuze over de herindeling. Het proefvoorstel van PvE 65 is opgegaan in de clusters 8 en 9: zijn codes C1–C10 heten nu C29–C37, en Ingangsdatum kiezen (C3) is weer 65-O10.
 
-**Wacht op de product owner**
+### Wacht op de product owner
 
 - [Hoe het gebruik bij een herindeling overgaat](../../testbevindingen/organisatie-testronde-1-feedback.md#hoe-gaat-het-gebruik-bij-een-herindeling-over-naar-de-nieuwe-gemeente): vooraf overnemen (werkwijze A) of samenvoegen op de ingangsdatum (werkwijze B). Na de keuze worden Ingangsdatum (65-O10) en Ingangsdatum van een wijziging (66-O12) criteria, en volgen de testregels van het geval Herindeling. Bij A komen er criteria bij voor het aanvinken en overnemen; bij B vervalt voor een herindeling de keuze bij dubbel gebruik in Gegevens kiezen (C30).
+- **Een vastgelegde samenvoeging (65-O10).** Kan de functioneel beheerder haar tot de ingangsdatum wijzigen of annuleren, gaat zij vanzelf in, en wat blijft er bij dubbel gebruik dat intussen ontstaat? Volgt na de keuze over de herindeling (besluit van de redacteur, 2026-12-16). Advies: ja, vanzelf; bij nieuw dubbel gebruik blijven de laatst gewijzigde gegevens.
 - [Een aanmelding samenvoegen met een bestaande organisatie](../../todo.md#organisatie): krijgt de aanmelder toegang tot een organisatie die al accounts heeft? Raakt Aanmelding samenvoegen met een bestaande organisatie (C12); voor een organisatie die een derde registreerde, is het besloten.
 
-**Vragen die de bouw blokkeren**
+### Vragen die de bouw blokkeren
 
-Aangehouden door de redacteur (2026-12-16), met alle vragen over samenvoegen: 1 tot en met 8.
+Geen.
 
-1. **Interne gegevens bij dubbel gebruik (C37).** Een gebruik heeft één interne notitie en één IBP-risicoanalyse. Wat blijft er als twee gebruiken één worden? De functioneel beheerder mag deze gegevens niet zien (PvE 79) en kan dus niet kiezen.
-   - Advies: alles gaat mee, bij elk samenvoegen van gemeenten of samenwerkingen. De notities komen onder elkaar, met de naam van de oude organisatie; de gebruik-beheerder ruimt op.
-2. **Welke organisaties samen mogen (C29).** Mag een gemeente opgaan in een leverancier, of een organisatie in een die Inactief is? Dan kan het gebruik niet mee (GIV-Gemeenten, R1), of verliezen gebruikers hun rechten.
-   - Advies: nee. Alleen organisaties van dezelfde soort, en de resulterende organisatie is Actief.
-3. **Samenvoegen tot een nieuwe organisatie (C29, C30).** Moet je tijdens het samenvoegen een nieuwe organisatie kunnen maken? VNG kan haar ook eerst opvoeren (Organisatie opvoeren, C14).
-   - Advies: nee, eerst opvoeren en dan samenvoegen. Dat scheelt een tweede formulier.
-4. **Wie iets registreerde (C32).** Wie staat als registrerende organisatie bij software, diensten en koppelingen van de oude organisatie? Volgens het GIV-Gemeenten verandert dat nooit, maar de oude organisatie verdwijnt.
-   - Advies: de resulterende organisatie, als uitzondering in het GIV-Gemeenten.
+### Vragen waarbij de bouw met het advies verder kan
 
-**Vragen waarbij de bouw met het advies verder kan**
+Geen.
 
-5. **Een vastgelegde samenvoeging (65-O10).** Kan de functioneel beheerder haar tot de ingangsdatum wijzigen of annuleren, en gaat zij daarna vanzelf in? En wat blijft er bij dubbel gebruik dat intussen ontstaat? *(Aangehouden.)*
-   - Advies: ja, op beide. Bij nieuw dubbel gebruik blijven de laatst gewijzigde gegevens.
-6. **Bericht aan gebruikers (C34).** Krijgen de gebruikers van de oude organisatie bericht? De eis noemt het niet; bij het samenvoegen van applicaties (PvE 9) krijgen afnemers wel een melding. *(Aangehouden.)*
-   - Advies: ja, per e-mail, zodat zij weten waarom zij bij een andere organisatie horen.
-7. **Dubbele gegevens zonder keuze (C34, C35).** Wat blijft er als bij een gelijk ondersteuningsniveau de bevestigingsdatum en toelichting verschillen, of als een gebruiker bij beide organisaties een andere functie had? *(Aangehouden.)*
-   - Advies: de meest recente datum met haar toelichting, en de functie bij de resulterende organisatie.
-8. **Wat telt als gebruik in de waarschuwing (C31).** Telt bij een leverancier het gebruik van haar applicaties door afnemers, of alleen haar eigen gebruik? Dat laatste heeft zij niet. *(Aangehouden.)*
-   - Advies: toon beide apart. Het eerste zegt hoeveel afnemers het samenvoegen merken.
-
-**Besloten door de redacteur (2026-12-16), met het advies**
-
-- **Welke organisaties het naamveld toont (C2).** Alleen wat een bezoeker mag zien; aanbieders die een derde registreerde, ziet de functioneel beheerder als mogelijke dubbele registratie (C10). Aanbod 6-O10 wijzigt mee bij het overnemen.
-- **Wat de beheerder van een organisatie zelf wijzigt (C16).** Alle organisatiegegevens, behalve de soort organisatie, de deelname en de registratiestatus.
-- **Deelname intrekken (C15).** Alleen als er geen gebruik of aanbod meer is.
-- **Contactgegevens van een gemeente die aanbieder is (C21).** De deelname beslist: van een aanbieder zijn ze publiek, ook bij een gemeente of samenwerking (R19).
-- **Wat het overzicht van afnemers toont (C20).** Naam, soort organisatie en het aantal applicaties in gebruik.
-- **Zoeken op documenttype en overeenkomsttype (C19).** Filters in het overzicht van aanbieders; de open vraag bij 68 vervalt.
-
-**Aangevuld uit andere eisen en het GIV-Gemeenten**
+### Aangevuld uit andere eisen en het GIV-Gemeenten
 
 | Aanvulling | Bron |
 |---|---|
@@ -808,20 +796,20 @@ Aangehouden door de redacteur (2026-12-16), met alle vragen over samenvoegen: 1 
 | Documenten en overeenkomsten gaan ook bij een overname mee: Resulterende organisatie bekijken (C32) | [GIV-Gemeenten, Documentatie](../../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie): beide zijn relaties van een organisatie |
 | Een account dat bij meer van de organisaties hoorde, krijgt één accountkoppeling met alle gebruikersrollen: Inloggen (C34) | [Toegangsbeveiliging 79](../../specificaties/eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten): een accountkoppeling heeft een of meer gebruikersrollen |
 
-**Getoetst aan**
+### Getoetst aan
 
 | Waaraan | Uitkomst |
 |---|---|
-| GIV-Gemeenten: regels R1, R2, R8, R9, R15, R19 en de relaties van Organisatie, Aanbod, Gebruik, Documentatie en Toegangsbeveiliging | Vragen 1–4 en 7, het besluit over contactgegevens; zes aanvullingen |
+| GIV-Gemeenten: regels R1, R2, R8, R9, R15, R19 en de relaties van Organisatie, Aanbod, Gebruik, Documentatie en Toegangsbeveiliging | Besluiten over samenvoegen en contactgegevens; zes aanvullingen. Bij het overnemen te verwerken: na een samenvoeging is de resulterende organisatie de registrator (C32), een uitzondering op de regel dat de registrator nooit verandert |
 | [UX-teksten](../../specificaties/eisen/ux-teksten.md), uit het GIV-Gemeenten gegenereerd | Bij het overnemen te herstellen in het model: de deelname heet daar *(niet verplicht)*, maar is verplicht behalve bij een koepelorganisatie (63-O10, R2); het veld *Behoort tot* bij een afnemer vervalt (66-O5); de uitleg bij *Soort organisatie* mist de rechtsvormen (63-O34) en de gemeente |
 | Toegangsbeveiliging 78, 80 en 81 | Dubbel met dit voorstel, te laten vervallen in pakket 2: 78-O20 (Contactpersonen aanwijzen, C24), 80-O10 (Aanmelding bekijken, C6). Hier vervallen: 70-O3, O4 en O11, die 78-O21, O23, O36 en O37 herhalen. 80-O8 en 81-O4, O9 en O10 blijven in pakket 2 |
 | Aanbod 1, 6 en 10; Gebruik 33 | Besluit over het naamveld, met een wijziging van Aanbod 6-O10; ontbrekende applicaties en het in beheer nemen van aanbod (Aanbod 6-O11) blijven in pakket 3 |
-| Autorisatiematrix (PvE 79) | Vraag 1, de besluiten over wijzigen en contactgegevens; twee aanvullingen |
+| Autorisatiematrix (PvE 79) | Besluiten over interne gegevens, wijzigen en contactgegevens; twee aanvullingen |
 | Wat overal geldt: UX 88 met zijn richtlijnen, 90, 92; data-migratie (PvE 30) | Vervallen als dubbel: verplichte velden en *(niet verplicht)* (63-O31 deels, 64-O2), uitleg over wat niet te kiezen is (63-O4 deels), spam (63-O29 deels); de migratie (63-O11) staat bij 30. Een oud organisatie-ID in de API staat al in de [todo](../../todo.md) |
 | [Testbevindingen](organisatie-testbevindingen.md) van 2026-12-09 en 2026-12-14 | In stap 3 verwerkt in de specificatie; werken vóór de ingangsdatum wacht op de werkwijze bij een herindeling |
 | De testdatabase | Aangevuld: account Bas Kramer, applicatie Afsprakenmodule, het gebruik van Burgerloket door Gemeente West, en de invoer van de tests |
 
-**Van oud naar nieuw**
+### Van oud naar nieuw
 
 | Oud | Nieuw |
 |---|---|
@@ -857,7 +845,7 @@ Aangehouden door de redacteur (2026-12-16), met alle vragen over samenvoegen: 1 
 | Verstuurde uitnodigingen (64-O24) | Verstuurde uitnodigingen bekijken (C9) |
 | Verwijderen (64-O16, O17, O18, O19) | Organisatie verwijderen (C28) |
 | Inactief zichtbaar voor (64-O22), Inactieve aanbieder in het landschap (64-O23) | Organisatie Inactief zetten (C27) |
-| Samenvoegen met bestaande (65-O1), Samenvoegen tot nieuwe (65-O2) | Organisaties kiezen (C29) |
+| Samenvoegen met bestaande (65-O1), Samenvoegen tot nieuwe (65-O2) | Organisaties kiezen (C29); een nieuwe organisatie wordt eerst opgevoerd met Organisatie opvoeren (C14) (besluit van de redacteur) |
 | Aanbod en gebruik mee (65-O3) | Resulterende organisatie bekijken (C32) |
 | Ondersteuningsniveau van een koppeling (65-O4) | Ondersteuning van een koppeling bekijken (C35), Ondersteuningsniveau van een koppeling kiezen (C36) |
 | Accounts mee en blijven inloggen (65-O5) | Inloggen (C34) |

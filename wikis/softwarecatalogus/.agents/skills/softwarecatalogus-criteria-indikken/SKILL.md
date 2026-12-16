@@ -27,7 +27,7 @@ metadata:
    - *Tester:* is elk punt dat niet automatisch is, te zien in een testregel? Klopt elk resultaat met de testdatabase en met wat eerdere testregels wijzigden?
    - *Product owner:* leest het als een eis, en kan er nog iets weg?
    - Draai `uv run python tools/testdatabase.py`, `uv run python -m llmwiki lint` en `uv run python tools/dekking.py`.
-6. **Voorleggen** (laag): aantallen, wat vervalt, wat is aangevuld, en alle vragen, te beantwoorden zonder het bestand. Commit niet. Overnemen in de specificatie is een aparte stap, na besluit van de redacteur ([Specificaties](../../../werkwijze/regels/specificaties.md#acceptatiecriteria)).
+6. **Voorleggen** (laag): aantallen, wat vervalt, wat is aangevuld, en alle vragen, te beantwoorden zonder het bestand. Verwerk elk antwoord van de redacteur in de criteria en testregels, en haal de vraag weg uit *Bij dit voorstel*; wat op een ander wacht, staat onder *Wacht op de product owner*. Commit niet. Overnemen in de specificatie is een aparte stap, na besluit van de redacteur ([Specificaties](../../../werkwijze/regels/specificaties.md#acceptatiecriteria)).
 
 ## Toetsen
 
@@ -119,6 +119,10 @@ Dekt: <titel (PvE nr)>, <titel (PvE nr, wens)>.
 ## Bij dit voorstel
 
 Voor de product owner; vervalt na akkoord. Voorstel van <datum> bij de [specificatie](<link>): <n> eisen, van <x> naar <y> criteria in <n> clusters.
+
+### Wacht op de product owner
+
+- **<Onderwerp> (C1).** <Wat open is, en waarop het wacht.>
 
 ### Vragen die de bouw blokkeren
 
