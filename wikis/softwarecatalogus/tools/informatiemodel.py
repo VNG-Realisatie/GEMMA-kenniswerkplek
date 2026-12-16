@@ -586,7 +586,7 @@ def uxrijen(model: Model, b: dict) -> list[tuple[str, ...]]:
         if r["van"] == b["id"]:
             rij_ = (veldnaam(heen.get("label"), r["naam"], verplicht_tekst(r["kardinaliteit_naar"])), f"keuze uit {toonnaam(namen[r['naar']])}" + (" (meer dan één)" if r["kardinaliteit_naar"].endswith("*") else ""), uxtekst(heen.get("toelichting", ""), heen.get("uitleg", "")))
             rijen.append(rij_)
-            rijen += [uxrij(model, a, f"{r['naam']}: {a['naam']}", f"{heen['label']}: {a['ui']['label']}" if heen.get("label") and a.get("ui", {}).get("label") else None, a["kardinaliteit"]) for a in r.get("attributen", [])]
+            rijen += [uxrij(model, a, f"{r['naam']}: {a['naam']}", f"{heen.get('label', r['naam'])}: {toonnaam(a)}" if heen.get("label") or a.get("ui", {}).get("label") else None, a["kardinaliteit"]) for a in r.get("attributen", [])]
         if r["naar"] == b["id"] and (r.get("terugnaam") or r["van"] != r["naar"]):
             terug = r.get("terugnaam") or r["naam"]
             rijen.append((veldnaam(heen.get("terug_label"), terug, verplicht_tekst(r["kardinaliteit_van"])), f"keuze uit {toonnaam(namen[r['van']])}" + (" (meer dan één)" if str(r["kardinaliteit_van"]).endswith("*") else ""), uxtekst("", heen.get("terug_uitleg", heen.get("uitleg", "")))))  # de toelichting is een invulinstructie: alleen in de richting van de relatie; zonder terug_uitleg geldt de uitleg in beide richtingen
