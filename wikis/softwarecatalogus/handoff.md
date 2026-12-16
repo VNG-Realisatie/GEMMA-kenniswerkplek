@@ -44,9 +44,32 @@ Pakket 3 (aanbod vastleggen): stap 4 is klaar.
 - Voor pakket 5 (gebruik): 38-O2, O3, O5, O6 en O7, 40-O28 en 41-O12 zijn dubbel met dit voorstel.
 - Niet schoon, buiten dit werk: `dekking.py` meldt ook drie fouten over `specificaties/testdatabase/testdatabase.md` (geen bronlink, swimlane of eisen), sinds de pagina in `specificaties/` staat.
 
-Volgende stap: pakket 4 (aanbod vinden en in bulk bijwerken, PvE 1, 11–13, 19–21). Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+Pakket 6 (referentiearchitectuur): stap 4 is klaar.
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 4 (aanbod-vinden) met skill softwarecatalogus-criteria-indikken; de testdatabase en het voorstel van pakket 3 (aanbod-vastleggen) zijn de basis. Pakketten gaan niet apart langs de product owner; zijn vragen staan in todo.md. Commit niet; vragen volgens AGENTS.md, Vragen.
+- Voorstel: [referentiearchitectuur.md](werkwijze/indikken/referentiearchitectuur.md), 6 eisen, van 123 naar 30 criteria in 7 clusters, 86 testregels. Cluster 7 (plaat als menu) is een wens en kan los.
+- Geen open vragen bij het voorstel; aannames staan als *aanname* onder *Aangevuld*. De testdatabase is aangevuld met Notificatierouteringcomponent en drie testbestanden voor de import, die de bouwer maakt. In [todo](todo.md) staat een nieuw punt voor de beheerder van de GEMMA (view met technologiecomponenten).
+- Bij het overnemen te wijzigen in de specificatie: 72-O5 en de omschrijving van 72 (exporteren wat je mag inzien, 79-O11), 74-O10 (de view *Softwarecatalogus afgeleide relaties* staat niet in de release van 2026-10-02), 74-O13 (standaardversies hebben geen GEMMA status), 75-O7 (geen bedrijfsfunctie als keuze) en 77-O18 (388 nodes is niet de grootste view).
+- Voor pakket 4: filteren en zoeken op concepten staan hier (C1, C2). Voor pakket 5: plotten, exporteren en een concept kiezen staan hier (C9, C16, C5). Voor pakket 7: 74-O21 is deels dubbel met API 86.
+
+Pakket 4 (aanbod-vinden): stap 4 is klaar.
+
+- Voorstel: [aanbod-vinden.md](werkwijze/indikken/aanbod-vinden.md), 8 eisen, van 68 naar 19 criteria in 7 clusters, 86 testregels. Alleen PvE 1 en 12a zijn eisen; 11, 12, 13, 19, 20 en 21 zijn wensen die los kunnen.
+- Geen open vragen bij het voorstel; aannames staan als *aanname* onder *Aangevuld*. De testdatabase is aangevuld met twee standaardversies, aansluitingen bij koppeling 2, de dienst Koppelbeheer Dal, en Implementatie Noord als invoer van de import.
+- Bij het overnemen te wijzigen in de specificatie: 12a-O3 en de omschrijving van 12a (ook de gebruik-raadpleger en de functioneel beheerder exporteren), 12a-O4 (de functioneel beheerder exporteert alles), 12a-O5 (geen namen van afnemers bij een koppeling, 79-O22) 20-O5 (laatste inlog alleen per organisatie, zonder naam), en 1 en 12 (besluit van de redacteur, 2026-12-16: aanbod altijd te vinden op naam en aanbieder, een dienst ook op soort, met een filter op wat de aanbieder zelf bijhoudt).
+- Voor pakket 5: de export naar een spreadsheet (31-O2), applicaties naast elkaar zetten (34-O11) en de waarschuwing bij een import (35-O11) staan hier (C11, C6 en C7, C13); 43-O2 is dubbel met C19. Vergelijkbare gemeenten vinden (1-O15, derde deel) hoort bij 33. Voor pakket 7: de voorgeschreven filters van Beheren content en configuratie 25 zijn die van C1 tot en met C5, en bij 27-O1 kan de functioneel beheerder naam en aanbieder niet als zoekveld uitzetten.
+
+Pakket 5 (gebruik): stap 4 is klaar.
+
+- Voorstel: [gebruik.md](werkwijze/indikken/gebruik.md), 16 eisen, van 158 naar 33 criteria in 8 clusters, 131 testregels. Gebruik 46 staat onder *Nog niet ingedikt*. 38 is helemaal dubbel met pakket 3 (C24, C25).
+- Geen open vragen bij het voorstel; aannames staan als *aanname* onder *Aangevuld*. De testdatabase is aangevuld met BAG Extract 2.1.
+- Besloten door de redacteur (2026-12-16): een afnemer geeft bij elk gebruik een toelichting om te delen, los van de interne notitie (C32); uitwisselen met een CMDB kan ook op het scherm, met een bestand (C33, wens); vergelijkbare gemeenten vergelijk je op al het gebruik, of alleen op software, diensten of koppelingen (C27); de GEMMA wijst de intermediairs aan op de view *Definitie intermediaircomponenten* (C12). Die view staat nog niet in de release ([todo](todo.md), beheerder van de GEMMA).
+- C32 en C33 staan niet op nummervolgorde: criteria worden na het voorleggen niet hernummerd.
+- Bij het overnemen te wijzigen in het GIV-Gemeenten: Gebruik krijgt een Toelichting, en *loopt via* volgt de view met intermediairs. In de specificatie: 40-O6, 44 (omschrijving en O2), 37-O5 (107 slaat een onvolledig gebruik wel op), de open vraag bij 32 over andere sectoren (vervallen), *Filteren pakketoverzicht* in de autorisatiematrix, *Signaal* in Begrippen, en de UX-teksten; en de testregels van Organisatie C20 (Gemeente West heeft 3 applicaties). Zie *Getoetst aan* in het voorstel.
+- Voor pakket 7: uitwisselen met een CMDB via de API hoort bij API 105 en 107; met een bestand staat het in pakket 5 (C33).
+
+Volgende stap: pakket 7 (content-en-api), het laatste. Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
+
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin met pakket 7 (content-en-api) met skill softwarecatalogus-criteria-indikken; de testdatabase en de voorstellen van pakket 1 tot en met 6 zijn de basis. Pakketten gaan niet apart langs de product owner; zijn vragen staan in todo.md. Commit niet; vragen volgens AGENTS.md, Vragen.
 
 ## Advies en startprompt
 

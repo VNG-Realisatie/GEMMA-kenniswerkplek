@@ -216,6 +216,10 @@ secties:
     objecten:
     - id: Compliancy van Zaaksysteem met StUF ZKN 3.10
       relaties: {software-heeft-compliancy: [Zaaksysteem], compliancy-betreft: [StUF ZKN 3.10]}
+    - id: Compliancy van Belastingsysteem met Betalen en invorderen services 1.0
+      relaties: {software-heeft-compliancy: [Belastingsysteem], compliancy-betreft: [Betalen en invorderen services 1.0]}
+    - id: Compliancy van Servicebus met Digikoppeling WUS 3.0
+      relaties: {software-heeft-compliancy: [Servicebus], compliancy-betreft: [Digikoppeling WUS 3.0]}
 
 - kop: Dienst
   tabellen:
@@ -233,6 +237,9 @@ secties:
     - id: Implementatie Zuid
       gegevens: {diensttype: Implementatieondersteuning}
       relaties: {aanbieder-is-eigenaar-van-dienst: [Leverancier Zuid], dienst-is-geregistreerd-door: [Leverancier Zuid], dienst-is-aangeboden-voor-software: [Zaaksysteem]}
+    - id: Koppelbeheer Dal
+      gegevens: {diensttype: Technisch beheer}
+      relaties: {aanbieder-is-eigenaar-van-dienst: [Gemeente Dal], dienst-is-geregistreerd-door: [Gemeente Dal], dienst-is-aangeboden-voor-koppeling: [Koppeling 2]}
 
 - kop: Koppeling en ondersteuningsniveau
   tabellen:
@@ -260,6 +267,12 @@ secties:
     - id: Aansluiting van Koppeling 1
       gegevens: {kant: Beide, protocol: [API], maatwerk: false}
       relaties: {heeft-aansluiting: [Koppeling 1], ondersteunt: [StUF ZKN 3.10]}
+    - id: Linker aansluiting van Koppeling 2
+      gegevens: {kant: Links, protocol: [Webservice], maatwerk: false}
+      relaties: {heeft-aansluiting: [Koppeling 2], ondersteunt: [StUF ZKN 3.10]}
+    - id: Rechter aansluiting van Koppeling 2
+      gegevens: {kant: Rechts, protocol: [Webservice], maatwerk: false}
+      relaties: {heeft-aansluiting: [Koppeling 2], ondersteunt: [Betalen en invorderen services 1.0]}
 
 - kop: Gebruik
   tabellen:
@@ -370,6 +383,9 @@ secties:
       soort: [referentiecomponent]
     - id: Baliecomponent
       soort: [referentiecomponent]
+    - id: Notificatierouteringcomponent
+      soort: [referentiecomponent]
+      gegevens: {architectuurstatus: In ontwikkeling}
     - id: LV-BAG - Basisregistratie Adressen en Gebouwen
       soort: [buitengemeentelijke-voorziening]
     - id: StUF ZKN 3.10
@@ -379,6 +395,12 @@ secties:
     - id: StUF BG 3.10
       soort: [standaardversie]
     - id: RGBZ 1.0
+      soort: [standaardversie]
+    - id: Betalen en invorderen services 1.0
+      soort: [standaardversie]
+    - id: Digikoppeling WUS 3.0
+      soort: [standaardversie]
+    - id: BAG Extract 2.1
       soort: [standaardversie]
 
 - kop: Invoer van de tests
@@ -423,6 +445,8 @@ secties:
       noot: Daan, voor Gemeente Dal
     - id: Beheer Noord
       noot: Pieter, als ontbrekende dienst van Leverancier Noord
+    - id: Implementatie Noord
+      noot: Sanne, met een import, voor Leverancier Noord
   personen:
   - voornaam: Bram
     achternaam: Kok
@@ -438,6 +462,26 @@ secties:
   - voornaam: Iris
     achternaam: Mol
     wat: voegt Fatima toe aan Gemeente Dal.
+
+- kop: Testbestanden
+  tekst:
+  - De bouwer maakt deze bestanden uit de GEMMA-release van 2026-10-02, voor de tests van het importeren (Referentiearchitectuur 73).
+  - |-
+    | Bestand | Formaat | Inhoud |
+    |---|---|---|
+    | Release 2026-10-02 | `.archimate` | De release van de beginstand, ongewijzigd |
+    | Testrelease | AMEFF | Dezelfde release, met de wijzigingen hieronder |
+    | Ongeldig bestand | AMEFF | De Testrelease, waarin Baliecomponent een ArchiMate-type heeft dat niet bestaat |
+  - 'De Testrelease wijkt op deze punten af:'
+  - |-
+    | Onderdeel | Wijziging |
+    |---|---|
+    | Eigenschap *Release* van het model | Testrelease |
+    | Mijngemeentecomponent | Verwijderd, met haar 32 relaties en uit de 33 views waarop zij staat |
+    | Belastingencomponent | Heet Component gemeentelijke belastingen, met hetzelfde Object ID |
+    | Archiefbeheercomponent | GEMMA status Einde ondersteuning |
+    | Testcomponent | Nieuwe referentiecomponent, met GEMMA status In gebruik, zonder Object ID, relaties en plek op een view |
+    | View SD02 Bedrijfsfuncties sociaal domein met referentiecomponenten | Korte titel Bedrijfsfuncties bestuur, die ook een andere view heeft |
 
 - kop: Tests die overal gelden
   tekst:

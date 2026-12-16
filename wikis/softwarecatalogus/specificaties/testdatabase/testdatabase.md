@@ -103,13 +103,16 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen product voor de tests
 | Compliancy | Is van | Betreft |
 |---|---|---|
 | Compliancy van Zaaksysteem met StUF ZKN 3.10 | Zaaksysteem | StUF ZKN 3.10 |
+| Compliancy van Belastingsysteem met Betalen en invorderen services 1.0 | Belastingsysteem | Betalen en invorderen services 1.0 |
+| Compliancy van Servicebus met Digikoppeling WUS 3.0 | Servicebus | Digikoppeling WUS 3.0 |
 
 ## Dienst
 
-| Dienstnaam | Soort dienst | Diensttype | Hostinglocatie | Jurisdictie | Is aangeboden voor | Is geregistreerd door | Is van |
-|---|---|---|---|---|---|---|---|
-| Hosting Noord | Hostingdienst | | Nederland | Nederlands recht | | Leverancier Noord | Leverancier Noord |
-| Implementatie Zuid | | Implementatieondersteuning | | | Zaaksysteem | Leverancier Zuid | Leverancier Zuid |
+| Dienstnaam | Soort dienst | Diensttype | Hostinglocatie | Jurisdictie | Is aangeboden voor (Softwareproduct) | Is aangeboden voor (Koppeling) | Is geregistreerd door | Is van |
+|---|---|---|---|---|---|---|---|---|
+| Hosting Noord | Hostingdienst | | Nederland | Nederlands recht | | | Leverancier Noord | Leverancier Noord |
+| Implementatie Zuid | | Implementatieondersteuning | | | Zaaksysteem | | Leverancier Zuid | Leverancier Zuid |
+| Koppelbeheer Dal | | Technisch beheer | | | | Koppeling 2 | Gemeente Dal | Gemeente Dal |
 
 Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests; Registratiebeheerder: Aanbieder.
 
@@ -131,6 +134,8 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests;
 | Aansluiting | Kant | Protocol | Maatwerk | Is aansluiting van | Ondersteunt |
 |---|---|---|---|---|---|
 | Aansluiting van Koppeling 1 | Beide | API | Nee | Koppeling 1 | StUF ZKN 3.10 |
+| Linker aansluiting van Koppeling 2 | Links | Webservice | Nee | Koppeling 2 | StUF ZKN 3.10 |
+| Rechter aansluiting van Koppeling 2 | Rechts | Webservice | Nee | Koppeling 2 | Betalen en invorderen services 1.0 |
 
 ## Gebruik
 
@@ -169,20 +174,24 @@ De GEMMA-release van 2026-10-02 is ingelezen. De testdatabase noemt alleen de co
 |---|---|---|
 | GEMMA | 2026-10-02 | Gemeenten |
 
-| Conceptnaam | Soort referentieconcept |
-|---|---|
-| Generiek zaakafhandelcomponent | Referentiecomponent |
-| Archiefbeheercomponent | Referentiecomponent |
-| Belastingencomponent | Referentiecomponent |
-| Gemeentelijke servicebuscomponent | Referentiecomponent |
-| Mijngemeentecomponent | Referentiecomponent |
-| Subsidiecomponent | Referentiecomponent |
-| Baliecomponent | Referentiecomponent |
-| LV-BAG - Basisregistratie Adressen en Gebouwen | Buitengemeentelijke voorziening |
-| StUF ZKN 3.10 | Standaardversie |
-| StUF ZKN 2.01 | Standaardversie |
-| StUF BG 3.10 | Standaardversie |
-| RGBZ 1.0 | Standaardversie |
+| Conceptnaam | Soort referentieconcept | Architectuurstatus |
+|---|---|---|
+| Generiek zaakafhandelcomponent | Referentiecomponent | |
+| Archiefbeheercomponent | Referentiecomponent | |
+| Belastingencomponent | Referentiecomponent | |
+| Gemeentelijke servicebuscomponent | Referentiecomponent | |
+| Mijngemeentecomponent | Referentiecomponent | |
+| Subsidiecomponent | Referentiecomponent | |
+| Baliecomponent | Referentiecomponent | |
+| Notificatierouteringcomponent | Referentiecomponent | In ontwikkeling |
+| LV-BAG - Basisregistratie Adressen en Gebouwen | Buitengemeentelijke voorziening | |
+| StUF ZKN 3.10 | Standaardversie | |
+| StUF ZKN 2.01 | Standaardversie | |
+| StUF BG 3.10 | Standaardversie | |
+| RGBZ 1.0 | Standaardversie | |
+| Betalen en invorderen services 1.0 | Standaardversie | |
+| Digikoppeling WUS 3.0 | Standaardversie | |
+| BAG Extract 2.1 | Standaardversie | |
 
 ## Invoer van de tests
 
@@ -205,12 +214,34 @@ Niet in de beginstand: deze organisaties, software, diensten en personen voert e
 |---|---|
 | Zaakadvies Dal | Daan, voor Gemeente Dal |
 | Beheer Noord | Pieter, als ontbrekende dienst van Leverancier Noord |
+| Implementatie Noord | Sanne, met een import, voor Leverancier Noord |
 
 - Bram Kok (`bram@test.example`) meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account.
 - Mila Groen (`mila@test.example`) wordt contactpersoon van Gemeente Meer.
 - Lotte (`lotte@test.example`) voegt Pieter toe aan Gemeente Oost, zonder naam.
 - Eva Bos (`eva@test.example`) vraagt toegang bij Gemeente Oost.
 - Iris Mol (`iris@test.example`) voegt Fatima toe aan Gemeente Dal.
+
+## Testbestanden
+
+De bouwer maakt deze bestanden uit de GEMMA-release van 2026-10-02, voor de tests van het importeren (Referentiearchitectuur 73).
+
+| Bestand | Formaat | Inhoud |
+|---|---|---|
+| Release 2026-10-02 | `.archimate` | De release van de beginstand, ongewijzigd |
+| Testrelease | AMEFF | Dezelfde release, met de wijzigingen hieronder |
+| Ongeldig bestand | AMEFF | De Testrelease, waarin Baliecomponent een ArchiMate-type heeft dat niet bestaat |
+
+De Testrelease wijkt op deze punten af:
+
+| Onderdeel | Wijziging |
+|---|---|
+| Eigenschap *Release* van het model | Testrelease |
+| Mijngemeentecomponent | Verwijderd, met haar 32 relaties en uit de 33 views waarop zij staat |
+| Belastingencomponent | Heet Component gemeentelijke belastingen, met hetzelfde Object ID |
+| Archiefbeheercomponent | GEMMA status Einde ondersteuning |
+| Testcomponent | Nieuwe referentiecomponent, met GEMMA status In gebruik, zonder Object ID, relaties en plek op een view |
+| View SD02 Bedrijfsfuncties sociaal domein met referentiecomponenten | Korte titel Bedrijfsfuncties bestuur, die ook een andere view heeft |
 
 ## Tests die overal gelden
 

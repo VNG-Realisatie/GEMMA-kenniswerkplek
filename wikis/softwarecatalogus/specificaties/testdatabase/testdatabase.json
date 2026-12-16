@@ -456,6 +456,16 @@
       "gegevens": {}
     },
     {
+      "id": "Compliancy van Belastingsysteem met Betalen en invorderen services 1.0",
+      "type": "Compliancy",
+      "gegevens": {}
+    },
+    {
+      "id": "Compliancy van Servicebus met Digikoppeling WUS 3.0",
+      "type": "Compliancy",
+      "gegevens": {}
+    },
+    {
       "id": "Hosting Noord",
       "type": "Dienst",
       "soorten": [
@@ -479,6 +489,16 @@
       "gegevens": {
         "Dienstnaam": "Implementatie Zuid",
         "Diensttype": "Implementatieondersteuning",
+        "Omschrijving": "Verzonnen dienst voor de tests",
+        "Registratiebeheerder": "Aanbieder"
+      }
+    },
+    {
+      "id": "Koppelbeheer Dal",
+      "type": "Dienst",
+      "gegevens": {
+        "Dienstnaam": "Koppelbeheer Dal",
+        "Diensttype": "Technisch beheer",
         "Omschrijving": "Verzonnen dienst voor de tests",
         "Registratiebeheerder": "Aanbieder"
       }
@@ -539,6 +559,28 @@
         "Kant": "Beide",
         "Protocol": [
           "API"
+        ],
+        "Maatwerk": false
+      }
+    },
+    {
+      "id": "Linker aansluiting van Koppeling 2",
+      "type": "Aansluiting",
+      "gegevens": {
+        "Kant": "Links",
+        "Protocol": [
+          "Webservice"
+        ],
+        "Maatwerk": false
+      }
+    },
+    {
+      "id": "Rechter aansluiting van Koppeling 2",
+      "type": "Aansluiting",
+      "gegevens": {
+        "Kant": "Rechts",
+        "Protocol": [
+          "Webservice"
         ],
         "Maatwerk": false
       }
@@ -719,6 +761,17 @@
       }
     },
     {
+      "id": "Notificatierouteringcomponent",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Referentiecomponent"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Notificatierouteringcomponent",
+        "Architectuurstatus": "In ontwikkeling"
+      }
+    },
+    {
       "id": "LV-BAG - Basisregistratie Adressen en Gebouwen",
       "type": "Referentieconcept",
       "soorten": [
@@ -766,6 +819,36 @@
       ],
       "gegevens": {
         "Conceptnaam": "RGBZ 1.0"
+      }
+    },
+    {
+      "id": "Betalen en invorderen services 1.0",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Betalen en invorderen services 1.0"
+      }
+    },
+    {
+      "id": "Digikoppeling WUS 3.0",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "Digikoppeling WUS 3.0"
+      }
+    },
+    {
+      "id": "BAG Extract 2.1",
+      "type": "Referentieconcept",
+      "soorten": [
+        "Standaardversie"
+      ],
+      "gegevens": {
+        "Conceptnaam": "BAG Extract 2.1"
       }
     }
   ],
@@ -1162,6 +1245,26 @@
       "naar": "StUF ZKN 3.10"
     },
     {
+      "relatie": "Softwareproduct heeft Compliancy",
+      "van": "Belastingsysteem",
+      "naar": "Compliancy van Belastingsysteem met Betalen en invorderen services 1.0"
+    },
+    {
+      "relatie": "Compliancy betreft Standaardversie",
+      "van": "Compliancy van Belastingsysteem met Betalen en invorderen services 1.0",
+      "naar": "Betalen en invorderen services 1.0"
+    },
+    {
+      "relatie": "Softwareproduct heeft Compliancy",
+      "van": "Servicebus",
+      "naar": "Compliancy van Servicebus met Digikoppeling WUS 3.0"
+    },
+    {
+      "relatie": "Compliancy betreft Standaardversie",
+      "van": "Compliancy van Servicebus met Digikoppeling WUS 3.0",
+      "naar": "Digikoppeling WUS 3.0"
+    },
+    {
       "relatie": "Aanbieder is eigenaar van Dienst",
       "van": "Leverancier Noord",
       "naar": "Hosting Noord"
@@ -1185,6 +1288,21 @@
       "relatie": "Dienst is aangeboden voor Softwareproduct",
       "van": "Implementatie Zuid",
       "naar": "Zaaksysteem"
+    },
+    {
+      "relatie": "Aanbieder is eigenaar van Dienst",
+      "van": "Gemeente Dal",
+      "naar": "Koppelbeheer Dal"
+    },
+    {
+      "relatie": "Dienst is geregistreerd door Organisatie",
+      "van": "Koppelbeheer Dal",
+      "naar": "Gemeente Dal"
+    },
+    {
+      "relatie": "Dienst is aangeboden voor Koppeling",
+      "van": "Koppelbeheer Dal",
+      "naar": "Koppeling 2"
     },
     {
       "relatie": "Koppeling is geregistreerd door Organisatie",
@@ -1248,6 +1366,26 @@
       "relatie": "Aansluiting ondersteunt Standaardversie",
       "van": "Aansluiting van Koppeling 1",
       "naar": "StUF ZKN 3.10"
+    },
+    {
+      "relatie": "Koppeling heeft aansluiting Aansluiting",
+      "van": "Koppeling 2",
+      "naar": "Linker aansluiting van Koppeling 2"
+    },
+    {
+      "relatie": "Aansluiting ondersteunt Standaardversie",
+      "van": "Linker aansluiting van Koppeling 2",
+      "naar": "StUF ZKN 3.10"
+    },
+    {
+      "relatie": "Koppeling heeft aansluiting Aansluiting",
+      "van": "Koppeling 2",
+      "naar": "Rechter aansluiting van Koppeling 2"
+    },
+    {
+      "relatie": "Aansluiting ondersteunt Standaardversie",
+      "van": "Rechter aansluiting van Koppeling 2",
+      "naar": "Betalen en invorderen services 1.0"
     },
     {
       "relatie": "Afnemer registreert Gebruik",
@@ -1598,6 +1736,14 @@
           "Dienstnaam": "Beheer Noord"
         },
         "noot": "Pieter, als ontbrekende dienst van Leverancier Noord"
+      },
+      {
+        "id": "Implementatie Noord",
+        "type": "Dienst",
+        "gegevens": {
+          "Dienstnaam": "Implementatie Noord"
+        },
+        "noot": "Sanne, met een import, voor Leverancier Noord"
       }
     ],
     "personen": [
