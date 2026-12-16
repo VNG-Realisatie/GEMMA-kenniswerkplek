@@ -15,6 +15,14 @@ Overdracht van 2026-12-14; wordt bij elke overdracht overschreven. Wat gedaan is
 3. Vrijgeven: na akkoord van de redacteur `development` naar `main` mergen, met een tag.
 4. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
+## Acceptatiecriteria indikken (2026-12-16)
+
+Het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md) is goedgekeurd en de voorbereiding is uitgevoerd en gecommit. De vragen bij de proef met Organisatie 65 liggen nog bij de product owner. Op te letten bij pakket 1: [pve-65.md](werkwijze/indikken/pve-65.md) dateert van vóór het besluit over wat overal geldt (*Samenvoegen bevestigen (A4)* volgt al uit [Vormgeving en componenten](specificaties/eisen/ux-vormgeving.md#meldingen-en-bevestigen)). Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), `tests/test_modellen.py` heeft één falende test, `informatiemodel.py render --controleer` meldt drie platen, en `test_sc_dekking.py` heeft op Windows `-X utf8` nodig.
+
+Denkniveau: hoog (Opus 5.5). Nieuwe Sessie: ja.
+
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md, handoff.md en werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md. Voer stap 1 van pakket 1 (organisatie) uit: houd de testbevindingen in testbevindingen/ (testexports van 2026-12-14 en testronde 1) tegen de acceptatiecriteria van eis 63–71, per bevinding welk criterium zij raakt of dat er een ontbreekt, en leg de vragen die een besluit vragen per drie voor in de chat. Nog niet indikken. Commit niet; leg het resultaat eerst voor.
+
 ## Advies en startprompt
 
 Werkwijze van de redacteur (2026-12-13): hij leest de pagina's niet zelf; leg de vragen per drie voor in de chat, zo dat ze zonder de pagina te beantwoorden zijn.

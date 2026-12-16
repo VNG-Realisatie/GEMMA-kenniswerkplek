@@ -50,6 +50,8 @@ De rangorde van de bronnen staat in de plaat in [Bronnen, Voorrang](../../docs/b
 - Uit een document: letterlijk, tussen aanhalingstekens, met de paragraaf; de bronduiding van het document duidt en bevat het citaat niet (besluit van de redacteur, 2026-12-01). Uitzondering: afwijking van het GIV-Gemeenten (zie Voorrang).
 - Uit de PvE-tekst: eindigt met *(PvE <nr>)* als link naar `bronduidingen/documenten/pve-bijlage-1-2.md`, niet naar de bronduiding van een issue; geen label ervoor (besluiten van de redacteur, 2026-12-01).
 - Zonder verwijzing: een besluit van de redacteur.
+- Wat voor elk scherm en elke handeling geldt (UX 88 met zijn richtlijnen, 89, 90, 92, 102 en de rechten van 79), herhaalt een andere eis niet; zij noemt alleen een afwijking.
+- In de pakketten van [pakketten.py](../../tools/pakketten.py) is elk criterium per eis genummerd (`- **O1** <tekst>`). Een nummer wordt niet hergebruikt of veranderd; een nieuw criterium nummert [nummeren.py](../../tools/nummeren.py).
 
 ## Swimlane
 

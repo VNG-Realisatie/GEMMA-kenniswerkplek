@@ -6,6 +6,10 @@ Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerk
 
 De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van Eisen. Een antwoord gaat in de specificatie.
 
+### Organisatie
+
+- [ ] **Een aanmelding samenvoegen met een bestaande organisatie.** Dat werkt zoals het samenvoegen van organisaties, waarbij de accounts meegaan. Maar een aanmelder heeft vóór het activeren nog geen account. Krijgt hij na het samenvoegen toegang tot de bestaande organisatie, en met welke rol? Suggestie: geen automatische toegang; hij krijgt bericht dat zijn organisatie al bestaat en vraagt toegang aan bij haar beheerder. PvE 64, 65, 80; [Organisatie 64](specificaties/eisen/organisatie.md#64-aanmeldingen-beoordelen-en-activeren).
+
 ### Gebruik
 
 - [ ] **Overeenkomst: eis of later?** Een besluitnemer noemde contractinformatie *Buiten scope oplevering*; de leverancier stelde een wens voor. Blijft PvE 36 een eis, in de eerste oplevering? [Gebruik 36](specificaties/eisen/gebruik.md#36-contractinformatie).
@@ -43,6 +47,7 @@ De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van 
 
 Bevindingen uit [testronde 1 van Organisatie](bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) die een criterium van [Organisatie 63](specificaties/eisen/organisatie.md#63-zelf-een-organisatie-aanmelden) raken en niet bij UX horen; voor een volgende ronde over Organisatie.
 
+- [ ] **Impact van de testexports van 2026-12-14 op de eisen.** Analyseer de bevindingen en opmerkingen van de testers in `testbevindingen/PvE-63_*.md`, `PvE-64_*.md` en `PvE-65_*.md`: welke eis raken ze, en wat vraagt een besluit? Vóór het indikken van pakket 1 ([plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md#stappen-per-pakket)). De bevindingnummers betekenen daar iets anders dan in de export van 2026-12-09, waar de punten hieronder naar verwijzen.
 - [ ] **Deelname op het publieke formulier** (ORG-B001, B014). Verbergt het publieke formulier de keuze van de deelname (altijd aanbieder, zoals 63-A35), en kan een leverancier of community ook afnemer zijn?
 - [ ] **Leden van een community** (ORG-B017 tegen 63-A33). Minstens één lid, of optioneel?
 - [ ] **Status Concept** (ORG-B005). Het criterium bij 63-A4 noemt Concept nog, terwijl de registratiestatus geen Concept kent.
@@ -65,6 +70,7 @@ ArchiXL is opdrachtnemer voor GEMMA Online.
 
 Open vragen die bij een ander functiegebied of bij de IBD-wensen horen; ze worden daar opgepakt.
 
+- [ ] **Een oud organisatie-ID in de API.** Na het samenvoegen verwijst het organisatie-ID van de oude organisatie naar de resulterende ([Organisatie 65](specificaties/eisen/organisatie.md#65-organisaties-samenvoegen)), maar de API-eisen zeggen niet wat een ander systeem dan krijgt. Suggestie: een doorverwijzing met het nieuwe ID. PvE 104, 105; [API 104](specificaties/eisen/api.md#104-het-aanbod-lezen-via-een-publieke-api).
 - [ ] **Beoordelingen (wens).** Ratings en testimonials (PvE 18, 46) worden na de eerste oplevering uitgewerkt (besluit van de product owner, 2026-12-15): cijfer, sterren of tekst, wie ze ziet, of de aanbieder mag reageren, anoniem of niet, en of alleen afnemers ze geven. [Aanbod 18](specificaties/eisen/aanbod.md#18-dienstverleners-beoordelen).
 - [ ] **IBD-wensen: Verklaringen.** Het filter veronderstelt dat aanbieders verklaringen delen (PvE 53, functionaliteitgroep IBD-wensen); het [GIV-Gemeenten](specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md#document) heeft daarvoor het Document met een Documenttype.
 - [ ] **IBD-wensen (overgeslagen): Rollen CISO en IBD-beheerder.** Het PvE noemt de CISO (PvE 50, 59, 92) en de IBD-beheerder (PvE 52, 56, 57, 60, 61), het Archi-model de CISO; besluit van de redacteur (2026-12-02): ze komen bij het uitwerken van de wensen. Dan vastleggen: hun rechten, of ze organisatiegebonden (CISO bij een afnemer) of voorzieningsbreed (IBD-beheerder) zijn, en wie ze toekent. Specificatie: 79.

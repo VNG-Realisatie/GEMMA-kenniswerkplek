@@ -24,6 +24,7 @@ Lees het bestand dat bij je taak hoort voordat je begint.
 ## Skills
 
 - `softwarecatalogus-bron-toevoegen` — een document, model of momentopname toevoegen.
+- `softwarecatalogus-criteria-indikken` — de acceptatiecriteria van een pakket PvE-eisen indikken tot één voorstel in `werkwijze/indikken/`.
 
 ## Standaard Workflow
 
