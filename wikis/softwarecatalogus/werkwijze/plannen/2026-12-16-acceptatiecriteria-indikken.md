@@ -1,6 +1,6 @@
 # Plan: acceptatiecriteria indikken
 
-Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorbereiding is uitgevoerd: [nummeren.py](../../tools/nummeren.py), [dossier.py](../../tools/dossier.py), de [testset](../indikken/testset.md), met de tests die overal gelden, en de skill. De pakketindeling staat in [pakketten.py](../../tools/pakketten.py).
+Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorbereiding is uitgevoerd: [nummeren.py](../../tools/nummeren.py), [dossier.py](../../tools/dossier.py), de [testdatabase](../indikken/testdatabase.md), met de tests die overal gelden, en de skill. De pakketindeling staat in [pakketten.py](../../tools/pakketten.py).
 
 ## Doel
 
@@ -26,9 +26,9 @@ Data-migratie (30), UX (88) en de niet-functionele eisen vallen erbuiten: die te
 
 1. **Nummeren.** Een script nummert de originele criteria van de zeven pakketten per eis (O1, O2, …). In een voorstel heten ze 63-O1.
 2. **Dossier.** Een script verzamelt per pakket wat de controle nodig heeft: de criteria zonder bronlinks, de relaties, regels en verplichte gegevens uit het GIV-Gemeenten, de verwijzingen van en naar andere eisen, en de rechten uit de autorisatiematrix (Toegangsbeveiliging 79). Het dossier wordt telkens opnieuw gemaakt en niet bewaard.
-3. **Testset.** Eén set organisaties, accounts en software voor alle pakketten. Een pakket noemt alleen wat het extra nodig heeft.
-4. **Wat overal geldt.** Geen aparte lijst met regels: UX 88 met zijn richtlijnen, 89, 90, 92, 102 en de rechten van 79 zijn de plek; dubbelingen daartussen vervallen. De testset heeft per onderwerp één test, en een criterium noemt alleen een afwijking (besluit van de redacteur, 2026-12-16).
-5. **Skill.** Zij werkt per pakket, met het dossier, de testset.
+3. **Testdatabase.** Eén vaste beginstand voor alle pakketten, in tabellen volgens het GIV-Gemeenten; een pakket vult haar aan. Elk criterium krijgt testregels met een account en gegevens daaruit; [testdatabase.py](../../tools/testdatabase.py) controleert ze (besluit van de redacteur, 2026-12-16).
+4. **Wat overal geldt.** Geen aparte lijst met regels: UX 88 met zijn richtlijnen, 89, 90, 92, 102 en de rechten van 79 zijn de plek; dubbelingen daartussen vervallen. De testdatabase heeft per onderwerp één test, en een criterium noemt alleen een afwijking (besluit van de redacteur, 2026-12-16).
+5. **Skill.** Zij werkt per pakket, met het dossier en de testdatabase.
 
 ## Stappen per pakket
 

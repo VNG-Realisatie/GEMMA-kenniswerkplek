@@ -1,134 +1,114 @@
 ---
 name: softwarecatalogus-criteria-indikken
-description: Dik de acceptatiecriteria van een pakket samenhangende PvE-eisen van de softwarecatalogus (zoals Organisatie, PvE 63–71) in tot één kort document waar de bouwer op bouwt, de tester met zo min mogelijk stappen mee test en de product owner op beoordeelt, gelijkwaardig aan het origineel en getoetst op consistentie en compleetheid, met testgevallen, een tabel oud → nieuw en vragen. Gebruik wanneer de redacteur vraagt acceptatiecriteria van een pakket, onderwerp of eis in te dikken, samen te voegen, te ontdubbelen of testbaar te maken, of om een testopzet vraagt.
+description: Dik de acceptatiecriteria van een pakket PvE-eisen van de softwarecatalogus (zoals Organisatie, PvE 63–71) in tot één kort, gelijkwaardig voorstel, met testregels per criterium, vragen en een tabel oud → nieuw. Gebruik wanneer de redacteur vraagt acceptatiecriteria in te dikken, samen te voegen, te ontdubbelen of testbaar te maken, of om een testopzet vraagt.
 metadata:
   kind: capability
   scope: wiki
-  requires-tools: "llmwiki python:tools/dekking.py python:tools/dossier.py python:tools/nummeren.py"
+  requires-tools: "llmwiki python:tools/dekking.py python:tools/dossier.py python:tools/nummeren.py python:tools/testdatabase.py"
   reads: "specificaties, werkwijze/informatiemodel, werkwijze/indikken"
   writes: "werkwijze/indikken, todo"
 ---
 
 # Acceptatiecriteria indikken
 
-**Doel:** dezelfde eisen, zo kort mogelijk, in één document per pakket, zonder dubbeling.
+**Doel:** dezelfde eisen, zo kort mogelijk en zonder dubbeling, in één voorstel per pakket. De bouwer bouwt op het criterium, de product owner beoordeelt het, de tester volgt de testregels eronder.
 
-| Wie | Doet | Heeft nodig |
-|---|---|---|
-| Bouwer | Realiseert de softwarecatalogus en zet de test klaar | Volledige criteria: wat de catalogus doet |
-| Tester | Test op het scherm; is de bottleneck | Zo min mogelijk stappen, alles voorbereid |
-| Product owner | Is verantwoordelijk voor een complete set eisen en criteria, en accepteert of niet op basis van de testuitslagen | Een logisch geordend geheel, te beoordelen zonder toelichting |
-
-**Kern van de opzet:** een criterium is één handeling, met wat de catalogus dan doet of toont. Een cluster is een reeks handelingen van één rol over één onderwerp, en tegelijk één teststap: de tester loopt de criteria van boven naar beneden af. Wat de bouwer maakt en wat de tester controleert, staat er daardoor één keer.
-
-**Invoer:** een pakket uit [pakketten.py](../../../tools/pakketten.py), met zijn sleutel (`organisatie`, `gebruik`, …). Noemt de redacteur één eis, stel dan het pakket voor waar zij bij hoort. **Uitvoer:** één voorstel per pakket in `werkwijze/indikken/<sleutel>.md`. De specificatie wijzigt niet. De testbevindingen van het pakket zijn dan al tegen de criteria gehouden en verwerkt ([plan, Stappen per pakket](../../../werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md#stappen-per-pakket)); is dat niet gebeurd, meld dat en stop.
-
-**Vaste delen**, voor alle pakketten:
-
-- Wat overal geldt: UX 88 met zijn richtlijnen ([formulieren](../../../specificaties/eisen/ux-formulier-richtlijnen.md), [vormgeving](../../../specificaties/eisen/ux-vormgeving.md)), 89, 90, 92 (publieke formulieren), 102 en de autorisatiematrix van 79. Een criterium herhaalt dat niet; het noemt alleen een afwijking.
-- [Testset](../../../werkwijze/indikken/testset.md): organisaties, accounts en software.
-- Vorm: [PvE 65](../../../werkwijze/indikken/pve-65.md) is het voorbeeld; het dateert van vóór de testset en de tests die overal gelden.
+- **Invoer:** een pakket uit [pakketten.py](../../../tools/pakketten.py). Noemt de redacteur één eis, stel dan haar pakket voor. De testbevindingen zijn al verwerkt ([plan](../../../werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md#stappen-per-pakket)); zo niet, meld dat en stop.
+- **Uitvoer:** `werkwijze/indikken/<sleutel>.md`, volgens het [sjabloon](#sjabloon). De specificatie wijzigt niet.
 
 ## Stappen
 
-1. **Nummers controleren** (laag): `uv run python tools/nummeren.py --controleer`. De originele criteria heten in het voorstel *63-O1*. Ontbreekt een nummer of komt het dubbel voor, meld dat en stop.
-2. **Dossier maken** (laag): `uv run python tools/dossier.py <sleutel>` schrijft in `.work/` de originele criteria, de elementen, relaties en regels van het GIV-Gemeenten, de verwijzingen van en naar andere eisen en de rijen van de autorisatiematrix. Lees het helemaal. Lees daarna in de eisen zelf wat het dossier niet heeft: omschrijving, conflicten en open vragen. Noteer wat het dossier miste, voor het beslismoment na pakket 1.
-3. **Toetsen op consistentie en compleetheid** (hoog): zie Toetsen. Doe dit vóór het herschrijven.
-4. **Ordenen** (hoog): bepaal de handelingen, zet ze in de volgorde waarin de gebruiker ze doet en cluster ze per rol en onderwerp, over de grenzen van de eisen heen. Komt een handeling in meer eisen voor, maak er één criterium van. Hang elk gevolg en elke regel uit het origineel bij de handeling waar de gebruiker het ziet.
-5. **Schrijven** (hoog) volgens de schrijfregels en de opbouw. Zet elk cluster meteen in het bestand, met zijn vragen en zijn rijen in de tabel oud → nieuw. Bestaat het bestand al: lees het eerst en behoud de antwoorden van de product owner.
-6. **Controleren** (hoog), over het hele pakket.
-   - *Bouwer:* leg elk origineel criterium naast de nieuwe. Zou een bouwer met alleen de nieuwe criteria hetzelfde bouwen? Let op voorwaarden, uitzonderingen, rollen, aantallen en wat juist niet mag. Staat er iets alleen bij *Test*, zet het dan in het criterium.
-   - *Tester:* is elk punt dat niet automatisch is, te zien in een van de testgevallen? Kan er nog een stap, sessie of wachttijd weg?
-   - *Product owner:* leest het als een eis, niet als een testscript?
-   - *Lengte:* schrap wat dubbel staat of niets toevoegt.
-   - Draai `uv run python -m llmwiki lint` en `uv run python tools/dekking.py`.
-7. **Voorleggen** (laag): de aantallen, wat automatisch wordt getest, wat vervalt, wat is aangevuld en de vragen, te beantwoorden zonder het bestand; alle vragen van het pakket in één keer. Overnemen in de specificatie is een aparte stap, na besluit van de redacteur, volgens [Specificaties](../../../werkwijze/regels/specificaties.md#acceptatiecriteria).
+1. **Voorbereiden** (laag): draai `uv run python tools/nummeren.py --controleer` (bij een fout: melden en stoppen) en `uv run python tools/dossier.py <sleutel>`. Lees het dossier helemaal, en in de eisen zelf de omschrijving, conflicten en open vragen. Noteer wat het dossier miste.
+2. **Toetsen** (hoog), vóór het schrijven; zie Toetsen.
+3. **Ordenen** (hoog): zet de handelingen in de volgorde van de gebruiker en cluster ze per rol en onderwerp, over de eisen heen. Een handeling die in meer eisen staat, wordt één criterium.
+4. **Schrijven** (hoog): zet elk cluster meteen in het bestand, met zijn testregels, vragen en rijen oud → nieuw. Behoud antwoorden van de product owner die er al staan.
+5. **Controleren** (hoog):
+   - *Bouwer:* leg elk origineel criterium naast het nieuwe. Bouwt hij hetzelfde? Let op voorwaarden, uitzonderingen, rollen, aantallen en wat niet mag.
+   - *Tester:* is elk punt dat niet automatisch is, te zien in een testregel? Klopt elk resultaat met de testdatabase en met wat eerdere testregels wijzigden?
+   - *Product owner:* leest het als een eis, en kan er nog iets weg?
+   - Draai `uv run python tools/testdatabase.py`, `uv run python -m llmwiki lint` en `uv run python tools/dekking.py`.
+6. **Voorleggen** (laag): aantallen, wat vervalt, wat is aangevuld, en alle vragen, te beantwoorden zonder het bestand. Commit niet. Overnemen in de specificatie is een aparte stap, na besluit van de redacteur ([Specificaties](../../../werkwijze/regels/specificaties.md#acceptatiecriteria)).
 
 ## Toetsen
 
-Zoek actief, niet alleen wat tijdens het schrijven opvalt. Lees de bron zelf, niet alleen zoekresultaten.
+Zoek actief, in de bron zelf:
 
-| Waaraan | Waarop letten |
-|---|---|
-| [GIV-Gemeenten](../../../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md): de elementen uit de rij *Informatiemodel* | Alle relaties en regels (R1, R2, …) van die elementen, verplichte gegevens, aantallen, waarden en "verandert nooit" |
-| De eisen van het pakket onderling, en de eisen daarbuiten waarnaar zij verwijzen of die naar hen verwijzen; zoek ook op de handeling | Dezelfde handeling anders beschreven, dubbele of ontbrekende gevolgen |
-| Autorisatiematrix ([Toegangsbeveiliging 79](../../../specificaties/eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten)) | Mag en ziet de rol alles wat de handeling vraagt? |
-| Wat overal geldt (zie Vaste delen) | Wijkt de handeling af, of herhaalt een origineel criterium wat overal al geldt? |
-| Algemene eisen: UX (88), logging (90), API (104–107), data-migratie (30) | Wat daar al geldt voor deze handeling |
-| De handeling zelf | Wie mag het, wanneer niet, wijzigen of annuleren, wie krijgt bericht, wat als gegevens ontbreken of dubbel zijn? |
+- **[GIV-Gemeenten](../../../specificaties/informatiemodel%20en%20begrippen/giv-gemeenten.md):** relaties, regels (R1, R2, …), verplichte gegevens, aantallen, waarden en "verandert nooit".
+- **Andere eisen** over dezelfde handeling, ook buiten het pakket, en de andere voorstellen in `werkwijze/indikken/`: tegenspraak, dubbele of ontbrekende gevolgen.
+- **[Autorisatiematrix](../../../specificaties/eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten):** mag en ziet de rol alles wat de handeling vraagt?
+- **Wat overal geldt:** UX 88 met zijn richtlijnen ([formulieren](../../../specificaties/eisen/ux-formulier-richtlijnen.md), [vormgeving](../../../specificaties/eisen/ux-vormgeving.md)), 89, 90, 92, 102, API (104–107) en data-migratie (30). Een criterium noemt alleen een afwijking.
+- **De handeling zelf:** wie, wanneer niet, wijzigen of annuleren, bericht, ontbrekende of dubbele gegevens.
 
-Per punt één uitkomst:
+Los niets stil op. Elk punt krijgt één uitkomst:
 
-- **Ligt al vast** in een andere eis of het GIV-Gemeenten: verwerk het in het criterium en noem het met de bron bij *Aangevuld*.
-- **Open of in tegenspraak**: een vraag met een advies. Eerst wat de bouw blokkeert, dan waar de bouw met het advies verder kan. Voeg vragen over hetzelfde onderwerp samen.
-- **Hoort bij een andere eis, het GIV-Gemeenten of een ander functiegebied**: een todo in `todo.md`, niet oplossen.
+- **ligt al vast:** verwerk het, met de bron bij *Aangevuld*;
+- **open of in tegenspraak:** een vraag met advies; stel een vraag uit een ander voorstel niet opnieuw;
+- **hoort elders:** een todo in `todo.md`.
 
-Geldt een antwoord van de product owner voor meer eisen dan die van het pakket, noem dan de eis waar het thuishoort. Een origineel criterium dat onder iets valt dat overal geldt, staat in de tabel oud → nieuw met die eis.
+## Criterium
 
-Los niets stil op. Vergelijk ook met de voorstellen van andere pakketten in `werkwijze/indikken/`: stel een vraag die daar al staat niet opnieuw, maar verwijs ernaar.
+1. **Eén handeling** van één persoon op één moment; de naam is de handeling (*Ingangsdatum kiezen*). Daarna in gewone zinnen wat de rol kan en wat de catalogus doet of toont; een lijstje bij meer dan twee gevolgen. Geen gegeven / als / dan.
+2. Een regel die altijd geldt, staat bij de handeling waar de gebruiker haar merkt.
+3. Het staat op zichzelf (geen "zie 64") en elk gevolg staat er één keer. Noem een eigenschap met het ding waar zij bij hoort: *het ondersteuningsniveau van een koppeling*.
+4. *(automatisch)* achter wat niet op een scherm te zien is; de bouwer toont het aan met een testrapport.
+5. Van tekst op het scherm alleen de plaats en de [maximale lengte](../../../specificaties/eisen/ux-formulier-richtlijnen.md#teksten); de woorden past VNG zelf aan.
+6. Code C1, C2, … over het hele pakket, na het voorleggen niet hernummeren. Verwijs met naam en code, *Inloggen (C7)*, ook bij originele criteria, *Ingangsdatum (65-O10)*; een vraag noemt alleen de codes, achter haar titel.
+7. Termen uit [Begrippen](../../../specificaties/informatiemodel%20en%20begrippen/begrippen.md) en het GIV-Gemeenten. *Bouwer* realiseert de catalogus; *leverancier* is alleen een soort organisatie.
+8. Vervallen kan alleen wat dubbel is, bij een eis buiten het pakket staat of waarover een besluit bestaat; noem welke.
 
-## Schrijfregels
+## Testregels
 
-1. **Criterium = handeling:** een "kleinst mogelijke eenheid van werk, uitgevoerd door één persoon of machine op één plek op één moment" ([GEMMA](../../../../../sources/raw/2026-vng-gemma-proceshierarchie.md)), zoals kiezen, vastleggen, bekijken, opzoeken of inloggen.
-2. **Vorm:** de naam is de handeling (*Ingangsdatum kiezen*). Daarna in gewone zinnen wat de rol kan en wat de catalogus doet of toont, met een lijstje bij meer dan twee gevolgen. Geen gegeven / als / dan: dat leest als een testgeval.
-3. Een regel die altijd geldt, los van een handeling, is een punt bij de handeling waar de gebruiker haar merkt.
-4. Elk criterium staat op zichzelf (geen "zie 64" of "deze beperking") en elk gevolg staat er één keer. Noem een eigenschap altijd met het ding waar zij bij hoort: *het ondersteuningsniveau van een koppeling*, niet *het ondersteuningsniveau*.
-5. *(automatisch)* achter een punt dat niet op een scherm te zien is (ID, opslag, API, rechten buiten het scherm, "geen enkele …"). De bouwer toont het aan met een testrapport.
-6. Tekst op het scherm: noem de plaats en de maximale lengte, niet de woorden; die past VNG zelf aan. Plaats en lengte: [Formulieren en invoer](../../../specificaties/eisen/ux-formulier-richtlijnen.md#teksten); ontbreekt de lengte, stel een vraag.
-7. Code (A1, A2, …, doorgenummerd over het pakket) plus een korte, unieke naam. Na het voorleggen niet hernummeren. Verwijs altijd met naam en code: *E-mailadres al bekend (A3)*, ook bij originele criteria en andere eisen.
-8. Eenvoudig Nederlands, met de termen uit [Begrippen](../../../specificaties/informatiemodel%20en%20begrippen/begrippen.md) en het GIV-Gemeenten. *Bouwer* is wie de catalogus realiseert; *leverancier* is alleen een soort organisatie in de catalogus.
+1. `<account>: <wat je doet> → <wat je ziet>`: één handeling en één resultaat per regel, ook voor wat niet mag. De rol staat in het criterium. Een testregel voegt nooit een eis toe.
+2. Schermlabels schuingedrukt en letterlijk uit [UX-teksten](../../../specificaties/eisen/ux-teksten.md). Is een label los niet te begrijpen, stel dan voor het te wijzigen.
+3. Accounts en gegevens uit de [testdatabase](../../../werkwijze/indikken/testdatabase.md). Vul je haar aan, controleer dan de testregels van alle voorstellen.
+4. Weinig stappen: laat een realistisch geval (een overname) door zoveel mogelijk criteria lopen, met ingrijpende handelingen zo laat mogelijk. Van varianten die er hetzelfde uitzien, één. Wachttijd: controleer bij de volgende testronde.
+5. Niet opnieuw testen wat een ander pakket al test of wat [overal geldt](../../../werkwijze/indikken/testdatabase.md#tests-die-overal-gelden).
+6. Niet op het scherm te zien en niet al *(automatisch)*: `Testrapport: <wat de bouwer aantoont>`. Nog niet te testen: één regel met de reden.
 
-Vervallen kan alleen wat dubbel is, bij een eis buiten het pakket staat (noem welke) of waarover een besluit bestaat (noem het). Verzin geen antwoord op een open punt.
-
-## Testen met weinig stappen
-
-- **Testgevallen:** zo min mogelijk, samen dekkend. Kies realistische gevallen die het PvE of de praktijk noemt (een overname van een leverancier, een gemeentelijke herindeling), geen kunstmatige combinatie om een stap te sparen.
-- **Testgegevens:** gebruik de [testset](../../../werkwijze/indikken/testset.md) en noem alleen wat een geval extra nodig heeft; ontbreekt iets dat meer pakketten gebruiken, zet het dan in de testset. Wat overal geldt, wordt niet per pakket opnieuw getest ([Tests die overal gelden](../../../werkwijze/indikken/testset.md#tests-die-overal-gelden)), alleen een afwijking. Kies de gegevens zo dat een geval zoveel mogelijk criteria toont. De bouwer zet alles klaar en doorloopt de test eerst zelf; de tester voert alleen in wat hij test.
-- **Niet herhalen** wat de tester moet zien: noem per geval de gegevens, de keuzes en de criteria die hij doorloopt.
-- **Sessies:** één per rol, naast elkaar open in eigen browserprofielen, in plaats van in- en uitloggen. Combineer rollen in één account en laat een sessie weg als de test daardoor niet minder zegt.
-- **Wachttijd** (een datum, een e-mail): controleer bij de volgende testsessie.
-- **Varianten** die er op het scherm hetzelfde uitzien: de tester ziet er één, de rest is automatisch. Een variant met andere velden, keuzes of meldingen ziet hij wel.
-- **Doorlopende gevallen:** laat een testgeval waar dat kan door meer clusters lopen, met dezelfde organisaties en accounts (aanmelden, beoordelen, inloggen). Wat in een ander pakket al wordt getest, niet nog eens.
-
-## Opbouw van het bestand
+## Sjabloon
 
 ```markdown
 # <Pakket> (PvE <nrs>)
 
-<Wie doet wat en waarom, in één of twee zinnen; alleen begrippen die nodig zijn.>
+<Wie doet wat en waarom, in één of twee zinnen.>
 
 ## Acceptatiecriteria
+
+Een criterium is de eis, voor bouwer en product owner. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](testdatabase.md) en de labels uit [UX-teksten](../../specificaties/eisen/ux-teksten.md).
 
 ### 1. <Onderwerp> (<rol>)
 
 Dekt: <titel (PvE nr)>, <titel (PvE nr)>.
 
-**A1 <Handeling>.** <Wat de rol kan en wat de catalogus dan doet of toont.>
+#### C1 <Handeling>
 
-**A2 <Handeling>.** <Wat de catalogus toont:>
+<Wat de rol kan en wat de catalogus doet of toont:>
 
 - <gevolg>;
 - <gevolg> *(automatisch)*.
 
-## Test
+<dl><dd><small><em>Test</em>
 
-De bouwer zet klaar: de [testset](testset.md), en <wat de gevallen extra nodig hebben>.
+- <Account>: <wat je doet> → <wat je ziet>
+- <Account>: <wat je doet> → <wat je ziet>
 
-<Eén tabel per reeks clusters die de tester achter elkaar doorloopt, met hoogstens drie gevallen; bij meer dan één reeks elk met een kop `### <Reeks>`.>
+</small>
+</dd></dl>
 
-| | <Geval 1> | <Geval 2> |
-|---|---|---|
-| <Gegevens> | | |
-| Kies | | |
-| Doorloop | <sessie: criteria> | <sessie: criteria> |
+#### C2 <Handeling>
+
+<Eis.>
+
+<dl><dd><small><em>Test:</em> <waarom dit nog niet te testen is>.</small></dd></dl>
 
 ## Bij dit voorstel
 
-Voor de product owner; vervalt na akkoord. Voorstel van <datum> bij de [specificatie](<link>): <n> eisen, van <x> naar <y> criteria in <n> clusters, te testen met <n> gevallen en <n> sessies.
+Voor de product owner; vervalt na akkoord. Voorstel van <datum> bij de [specificatie](<link>): <n> eisen, van <x> naar <y> criteria in <n> clusters.
 
 **Vragen die de bouw blokkeren**
 
-1. **<Onderwerp>.** <Wat onduidelijk is, zich tegenspreekt of ontbreekt.> <Vraag.> Advies: <advies>. Raakt: <korte naam (A1)>.
+1. **<Onderwerp> (C1).** <Vraag, met in één zin wat onduidelijk is.>
+   - Advies: <advies, zo nodig met één zin waarom>.
 
 **Vragen waarbij de bouw met het advies verder kan**
 
@@ -148,9 +128,5 @@ Voor de product owner; vervalt na akkoord. Voorstel van <datum> bij de [specific
 
 | Oud | Nieuw |
 |---|---|
-| <korte naam (63-O1)>, <korte naam (64-O2)> | <korte naam (A1)>; <wat vervalt, met de reden> |
+| <naam (63-O1)>, <naam (64-O2)> | <naam (C1)>; <wat vervalt, met de reden> |
 ```
-
-## Afsluiten
-
-Commit niet: de redacteur beoordeelt eerst het resultaat. Meld dat het voorstel nog niet is gecommit en geef advies voor de volgende stap (repository-Rules, Afsluiten en overdragen). Vraagt de redacteur daarna om een commit: prefix `add:` (nieuw) of `update:` (bijgesteld), controle met `uv run python -m llmwiki commit-check`.
