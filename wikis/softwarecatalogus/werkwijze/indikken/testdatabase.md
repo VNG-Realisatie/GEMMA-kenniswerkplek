@@ -8,16 +8,16 @@ De website is `www.<naam>.example` en het algemene e-mailadres `info@<naam>.exam
 
 | Organisatienaam | Soort organisatie | Deelname | Registratiestatus | Registratiebeheerder | Is lid van | Is deelnemer van | Contactpersoon |
 |---|---|---|---|---|---|---|---|
-| Leverancier Noord | Leverancier | Aanbieder | Actief | Aanbieder | | | Nadia |
-| Leverancier Zuid | Leverancier | Aanbieder | Actief | Aanbieder | Community Plein | | Zeno |
+| Leverancier Noord | Leverancier | Aanbieder | Actief | Aanbieder | | | Sanne |
+| Leverancier Zuid | Leverancier | Aanbieder | Actief | Aanbieder | Community Plein | | Joost |
 | Leverancier Ver | Leverancier | Aanbieder | Actief | Derde | | | |
 | Leverancier Nieuw | Leverancier | Aanbieder | Ter beoordeling | Aanbieder | | | |
 | Leverancier Oud | Leverancier | Aanbieder | Inactief | Aanbieder | | | Otto |
-| Gemeente Oost | Gemeente | Afnemer | Actief | | Community Plein | Samenwerking Ring | Omar |
+| Gemeente Oost | Gemeente | Afnemer | Actief | | Community Plein | Samenwerking Ring | Pieter |
 | Gemeente West | Gemeente | Afnemer | Actief | | | Samenwerking Ring | Wim |
-| Gemeente Dal | Gemeente | Aanbieder, Afnemer | Actief | Aanbieder | | | Dana |
+| Gemeente Dal | Gemeente | Aanbieder, Afnemer | Actief | Aanbieder | | | Daan |
 | Samenwerking Ring | Samenwerking | Afnemer | Actief | | | | Wim |
-| Community Plein | Community | Aanbieder | Actief | Aanbieder | | | Nadia |
+| Community Plein | Community | Aanbieder | Actief | Aanbieder | | | Sanne |
 | VNG | Koepelorganisatie | | Actief | | | | Fatima |
 
 - Samenwerking Ring heeft samenwerkingtype ICT-samenwerking.
@@ -33,27 +33,29 @@ Elk account is Actief en heeft een ingestelde tweede factor. Het e-mailadres is 
 |---|---|---|---|---|
 | Fatima | Vos | VNG | Functioneel beheerder | |
 | Vera | Smit | VNG | VNG-raadpleger | |
-| Nadia | Berg | Leverancier Noord | Aanbod-beheerder | |
-| Nadia | Berg | Community Plein | Aanbod-beheerder | |
-| Zeno | Dijk | Leverancier Zuid | Aanbod-beheerder | Productmanager |
+| Sanne | Berg | Leverancier Noord | Aanbod-beheerder | |
+| Sanne | Berg | Community Plein | Aanbod-beheerder | |
+| Bas | Kramer | Leverancier Noord | Aanbod-beheerder | |
+| Joost | Dijk | Leverancier Zuid | Aanbod-beheerder | Productmanager |
 | Otto | Blom | Leverancier Oud | Aanbod-beheerder | |
-| Omar | Bakker | Gemeente Oost | Gebruik-beheerder | Informatiemanager |
+| Pieter | Bakker | Gemeente Oost | Gebruik-beheerder | Informatiemanager |
 | Ria | Prins | Gemeente Oost | Gebruik-raadpleger | |
 | Wim | Maas | Gemeente West | Gebruik-beheerder | |
 | Wim | Maas | Samenwerking Ring | Gebruik-beheerder | |
-| Dana | Visser | Gemeente Dal | Aanbod-beheerder, Gebruik-beheerder | |
+| Daan | Visser | Gemeente Dal | Aanbod-beheerder, Gebruik-beheerder | |
 
 ## Softwareproduct en softwareversie
 
-Elk softwareproduct is een applicatie met licentievorm Gesloten en een korte omschrijving. De aanbieder registreerde het zelf, behalve Burgerloket: dat deed Gemeente Oost.
+Elk softwareproduct is een applicatie met licentievorm Gesloten en een korte omschrijving. De aanbieder registreerde het zelf, behalve Burgerloket en Afsprakenmodule: die registreerde Gemeente Oost.
 
 | Productnaam | Is van | Cloud dienstverleningsmodel | Leverbaarheid | Versies | Is geschikt voor | Registratiebeheerder | Contactpersoon |
 |---|---|---|---|---|---|---|---|
-| Zaaksysteem | Leverancier Noord | SaaS | Leverbaar | 1.0 Einde ondersteuning; 2.0 Ondersteund | Generiek zaakafhandelcomponent | Aanbieder | Nadia |
-| Archiefpakket | Leverancier Noord | On-premises (self managed) | Niet meer leverbaar | 1.0 Einde ondersteuning | Archiefbeheercomponent | Aanbieder | Nadia |
-| Belastingsysteem | Leverancier Zuid | On-premises (self managed) | Leverbaar | 1.0 Ondersteund | Belastingencomponent | Aanbieder | Zeno |
-| Servicebus | Gemeente Dal | On-premises (self managed) | Leverbaar | 1.0 Ondersteund | Gemeentelijke servicebuscomponent | Aanbieder | Dana |
+| Zaaksysteem | Leverancier Noord | SaaS | Leverbaar | 1.0 Einde ondersteuning; 2.0 Ondersteund | Generiek zaakafhandelcomponent | Aanbieder | Sanne |
+| Archiefpakket | Leverancier Noord | On-premises (self managed) | Niet meer leverbaar | 1.0 Einde ondersteuning | Archiefbeheercomponent | Aanbieder | Sanne |
+| Belastingsysteem | Leverancier Zuid | On-premises (self managed) | Leverbaar | 1.0 Ondersteund | Belastingencomponent | Aanbieder | Joost |
+| Servicebus | Gemeente Dal | On-premises (self managed) | Leverbaar | 1.0 Ondersteund | Gemeentelijke servicebuscomponent | Aanbieder | Daan |
 | Burgerloket | Leverancier Ver | On-premises (self managed) | Leverbaar | 1.0 Ondersteund | Mijngemeentecomponent | Derde | |
+| Afsprakenmodule | Leverancier Ver | On-premises (self managed) | Leverbaar | 1.0 Ondersteund | Mijngemeentecomponent | Derde | |
 
 Zaaksysteem draait op Hosting Noord (Nederland, Nederlands recht) en heeft een compliancy met de standaardversie StUF ZKN 3.10.
 
@@ -87,11 +89,12 @@ De afnemer registreerde elk gebruik zelf.
 
 | Is van | Betreft | Versie | Gebruiksstatus | Wordt gebruikt voor | Draait op | Is voor deelnemer | Contactpersoon |
 |---|---|---|---|---|---|---|---|
-| Gemeente Oost | Zaaksysteem | 2.0 | In productie | Generiek zaakafhandelcomponent | Hosting Noord | | Omar |
-| Gemeente Oost | Belastingsysteem | 1.0 | Gepland | Belastingencomponent | | | Omar |
+| Gemeente Oost | Zaaksysteem | 2.0 | In productie | Generiek zaakafhandelcomponent | Hosting Noord | | Pieter |
+| Gemeente Oost | Belastingsysteem | 1.0 | Gepland | Belastingencomponent | | | Pieter |
 | Gemeente Oost | Koppeling 1 | | Gepland | | | | |
 | Gemeente Oost | Koppeling 3 | | In productie | | | | |
 | Gemeente West | Zaaksysteem | 1.0 | Uit te faseren | Generiek zaakafhandelcomponent | Hosting Noord | | Wim |
+| Gemeente West | Burgerloket | 1.0 | In productie | Mijngemeentecomponent | | | Wim |
 | Samenwerking Ring | Belastingsysteem | 1.0 | In productie | Belastingencomponent | | Gemeente West | Wim |
 
 Het gebruik van Zaaksysteem door Gemeente Oost heeft een interne notitie, één risico en één maatregel.
@@ -111,6 +114,19 @@ Het gebruik van Zaaksysteem door Gemeente Oost heeft een interne notitie, één 
 ## Referentiearchitectuur
 
 De GEMMA-release van 2026-10-02 is ingelezen.
+
+## Invoer van de tests
+
+Niet in de beginstand: deze organisaties en personen voert een test in.
+
+| Organisatienaam | Soort organisatie | Ingevoerd door |
+|---|---|---|
+| Community Bron | Community | Bram Kok, met het aanmeldformulier |
+| Gemeente Meer | Gemeente | Fatima, bij het opvoeren |
+| Leverancier Kust | Leverancier | Pieter, als ontbrekende aanbieder |
+
+- Bram Kok (`bram@test.example`) meldt Community Bron en Leverancier Ver aan; hij heeft nog geen account.
+- Mila Groen (`mila@test.example`) wordt contactpersoon van Gemeente Meer.
 
 ## Tests die overal gelden
 

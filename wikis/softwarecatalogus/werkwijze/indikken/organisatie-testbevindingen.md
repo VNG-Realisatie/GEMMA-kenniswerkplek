@@ -77,7 +77,7 @@ Bronnen: de exports van 2026-12-14 ([63](../../testbevindingen/PvE-63_Beheren%20
 | 5 | Wie ziet een organisatie die Ter beoordeling is, en werkt een gedeelde link? | 63-O28; 64-O20, O21 | Functioneel beheerder en wie de link heeft; de link vervalt bij het besluit; een VNG-raadpleger ziet haar niet | Akkoord met het advies (besluit van de redacteur, 2026-12-16) |
 | 6 | Vraagt Inactief zetten een reden, en wie ziet de organisatie dan nog? | 64-O4, O22, O23 | Reden verplicht, alleen zichtbaar voor VNG; de organisatie zichtbaar voor VNG, en voor afnemers die haar aanbod gebruiken | Akkoord met het advies (besluit van de redacteur, 2026-12-16) |
 | 7 | Heeft een community minstens één lid? | 63-O19 | Nee, optioneel | Akkoord met het advies (besluit van de redacteur, 2026-12-16) |
-| 8 | Kunnen beheerders vóór de ingangsdatum blijven werken, ook aan het nieuwe landschap? | 65-O10 | Zie [Herindeling](#herindeling). Aanvulling op vraag 5 van [PvE 65](pve-65.md) | Werkwijze: vraag aan de product owner. Besloten: 8b en 8c hieronder |
+| 8 | Kunnen beheerders vóór de ingangsdatum blijven werken, ook aan het nieuwe landschap? | 65-O10 | Zie [Herindeling](#herindeling). Aanvulling op vraag 5 van [Organisatie](organisatie.md#bij-dit-voorstel) | Werkwijze: vraag aan de product owner. Besloten: 8b en 8c hieronder |
 | 9 | Legt de catalogus een functie vast (14-B001)? | 63-O37; Toegangsbeveiliging 78-O17, O18; Organisatie 70-O6, O7; GIV-Gemeenten, Accountkoppeling | | Ja: een contactpersoon heeft een functie per organisatie; wijziging van het GIV-Gemeenten (besluit van de redacteur, 2026-12-16). Wie ook het e-mailadres ziet (Organisatie 70-O6), ziet de functie; zij is niet verplicht (besluit van de redacteur, 2026-12-16) |
 
 ## Herindeling
@@ -95,12 +95,12 @@ Uitwerking van vraag 8. In beide werkwijzen voert de functioneel beheerder de ni
 
 Besloten (besluit van de redacteur, 2026-12-16), voor beide werkwijzen:
 
-- **8b.** Overeenkomsten, documenten en notities gaan over naar het gebruik dat blijft (65-O6, O8; beantwoordt voor een herindeling vraag 1 van [PvE 65](pve-65.md)).
+- **8b.** Overeenkomsten, documenten en notities gaan over naar het gebruik dat blijft (65-O6, O8; beantwoordt voor een herindeling vraag 1 van [Organisatie](organisatie.md#bij-dit-voorstel)).
 - **8c.** De nieuwe gemeente telt pas mee als afnemer vanaf de ingangsdatum; er zijn geen dubbele tellingen (Aanbod 20; Toegangsbeveiliging 79, *Aantal afnemers*).
 
 Gevolgen om te verwerken na de keuze:
 
-- **Beide:** een organisatie krijgt een ingangsdatum, een wijziging van het GIV-Gemeenten; alle tellingen houden er rekening mee. De zin in 65-O10 dat de organisaties tot die datum ongewijzigd blijven, vervalt. Het testgeval Herindeling in [PvE 65](pve-65.md) begint met een vooraf opgevoerde gemeente.
+- **Beide:** een organisatie krijgt een ingangsdatum, een wijziging van het GIV-Gemeenten; alle tellingen houden er rekening mee. De zin in 65-O10 dat de organisaties tot die datum ongewijzigd blijven, vervalt. Het testgeval Herindeling in [Organisatie](organisatie.md) begint met een vooraf opgevoerde gemeente.
 - **A:** nieuwe criteria bij PvE 65 voor aanvinken en kopiëren. Een gebruik-beheerder van een oude gemeente zet daarmee gegevens bij een andere organisatie; de autorisatiematrix (Toegangsbeveiliging 79) staat dat nu niet toe. Eigen aanbod dat anderen gebruiken, moet ook over: zo'n organisatie is niet te verwijderen (64-O17). De oude link en het organisatie-ID verwijzen ook na verwijderen naar de nieuwe gemeente (65-O9).
 - **B:** heeft de nieuwe gemeente het gebruik al, dan kiest de functioneel beheerder niet meer welke gegevens blijven (65-O8).
 - Een overname van een leverancier blijft samenvoegen zoals in PvE 65.

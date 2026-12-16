@@ -37,6 +37,7 @@ Zoek actief, in de bron zelf:
 - **Andere eisen** over dezelfde handeling, ook buiten het pakket, en de andere voorstellen in `werkwijze/indikken/`: tegenspraak, dubbele of ontbrekende gevolgen.
 - **[Autorisatiematrix](../../../specificaties/eisen/toegangsbeveiliging.md#79-gebruikersrollen-en-rechten):** mag en ziet de rol alles wat de handeling vraagt?
 - **Wat overal geldt:** UX 88 met zijn richtlijnen ([formulieren](../../../specificaties/eisen/ux-formulier-richtlijnen.md), [vormgeving](../../../specificaties/eisen/ux-vormgeving.md)), 89, 90, 92, 102, API (104–107) en data-migratie (30). Een criterium noemt alleen een afwijking.
+- **Wensen:** welke eisen in en buiten het pakket prioriteit Wens hebben, en welke criteria daarop steunen. Geef per wens advies in de tabel *PvE-eisen en wensen*: *los te trekken* (niets steunt erop), *los te trekken met reparatie* (noem de reparatie) of *verweven* (eruit halen laat gaten in eisen of het GIV-Gemeenten; noem welke). Een verweven wens krijgt in de kolom Prioriteit *Wens (advies: Eis)*.
 - **De handeling zelf:** wie, wanneer niet, wijzigen of annuleren, bericht, ontbrekende of dubbele gegevens.
 
 Los niets stil op. Elk punt krijgt één uitkomst:
@@ -47,20 +48,21 @@ Los niets stil op. Elk punt krijgt één uitkomst:
 
 ## Criterium
 
-1. **Eén handeling** van één persoon op één moment; de naam is de handeling (*Ingangsdatum kiezen*). Daarna in gewone zinnen wat de rol kan en wat de catalogus doet of toont; een lijstje bij meer dan twee gevolgen. Geen gegeven / als / dan.
+1. **Eén handeling** van één persoon op één moment; de naam is de handeling (*Ingangsdatum kiezen*). Daarna één zin die de handeling noemt, en waar het kan een lijst met wat de rol kan en wat de catalogus doet of toont. Elk lijstpunt voegt iets toe dat los van de andere te begrijpen is; een regel die voor het hele criterium geldt, staat als zin na de lijst. Geen gegeven / als / dan.
 2. Een regel die altijd geldt, staat bij de handeling waar de gebruiker haar merkt.
 3. Het staat op zichzelf (geen "zie 64") en elk gevolg staat er één keer. Noem een eigenschap met het ding waar zij bij hoort: *het ondersteuningsniveau van een koppeling*.
 4. *(automatisch)* achter wat niet op een scherm te zien is; de bouwer toont het aan met een testrapport.
 5. Van tekst op het scherm alleen de plaats en de [maximale lengte](../../../specificaties/eisen/ux-formulier-richtlijnen.md#teksten); de woorden past VNG zelf aan.
 6. Code C1, C2, … over het hele pakket, na het voorleggen niet hernummeren. Verwijs met naam en code, *Inloggen (C7)*, ook bij originele criteria, *Ingangsdatum (65-O10)*; een vraag noemt alleen de codes, achter haar titel.
 7. Termen uit [Begrippen](../../../specificaties/informatiemodel%20en%20begrippen/begrippen.md) en het GIV-Gemeenten. *Bouwer* realiseert de catalogus; *leverancier* is alleen een soort organisatie.
-8. Vervallen kan alleen wat dubbel is, bij een eis buiten het pakket staat of waarover een besluit bestaat; noem welke.
+8. Markeer elke PvE-wens expliciet: *(wens)* achter het PvE-nummer in de kop van het cluster en bij *Dekt*, achter de naam van een criterium dat uit een wens komt, en achter een lijstpunt dat uit een wens komt of op een wens buiten het pakket steunt, met het nummer: *(wens: Aanbod 16)*. Zo blijft zichtbaar wat vervalt als de wensen eruit gaan.
+9. Vervallen kan alleen wat dubbel is, bij een eis buiten het pakket staat of waarover een besluit bestaat; noem welke.
 
 ## Testregels
 
 1. `<account>: <wat je doet> → <wat je ziet>`: één handeling en één resultaat per regel, ook voor wat niet mag. De rol staat in het criterium. Een testregel voegt nooit een eis toe.
 2. Schermlabels schuingedrukt en letterlijk uit [UX-teksten](../../../specificaties/eisen/ux-teksten.md). Is een label los niet te begrijpen, stel dan voor het te wijzigen.
-3. Accounts en gegevens uit de [testdatabase](../../../werkwijze/indikken/testdatabase.md). Vul je haar aan, controleer dan de testregels van alle voorstellen.
+3. Accounts en gegevens uit de [testdatabase](../../../werkwijze/indikken/testdatabase.md). Vul je haar aan, controleer dan de testregels van alle voorstellen. Een nieuw account of persoon krijgt een voornaam, die nog niet in de testdatabase staat.
 4. Weinig stappen: laat een realistisch geval (een overname) door zoveel mogelijk criteria lopen, met ingrijpende handelingen zo laat mogelijk. Van varianten die er hetzelfde uitzien, één. Wachttijd: controleer bij de volgende testronde.
 5. Niet opnieuw testen wat een ander pakket al test of wat [overal geldt](../../../werkwijze/indikken/testdatabase.md#tests-die-overal-gelden).
 6. Niet op het scherm te zien en niet al *(automatisch)*: `Testrapport: <wat de bouwer aantoont>`. Nog niet te testen: één regel met de reden.
@@ -72,20 +74,33 @@ Los niets stil op. Elk punt krijgt één uitkomst:
 
 <Wie doet wat en waarom, in één of twee zinnen.>
 
+## PvE-eisen en wensen
+
+De eisen van het pakket, en de wensen buiten het pakket waarop een criterium steunt.
+
+| PvE | Titel | Prioriteit | Clusters | Advies bij een wens |
+|---|---|---|---|---|
+| <nr> | <titel> | Eis | <1, 2> | |
+| <nr> | <titel> | Wens | <C3, C7> | <los te trekken / los te trekken met reparatie: …> |
+| <nr> | <titel> | Wens (advies: Eis) | <C5> | <verweven: …> |
+
 ## Acceptatiecriteria
 
 Een criterium is de eis, voor bouwer en product owner. De kleine, ingesprongen tekst eronder is voor de tester: per regel wie test, wat je doet → wat je ziet, met de gegevens uit de [testdatabase](testdatabase.md) en de labels uit [UX-teksten](../../specificaties/eisen/ux-teksten.md).
 
-### 1. <Onderwerp> (<rol>)
+### 1. <Onderwerp> (<rol>; PvE <nr>, <nr> (wens))
 
-Dekt: <titel (PvE nr)>, <titel (PvE nr)>.
+Dekt: <titel (PvE nr)>, <titel (PvE nr, wens)>.
 
 #### C1 <Handeling>
 
-<Wat de rol kan en wat de catalogus doet of toont:>
+<Eén zin die de handeling noemt:>
 
 - <gevolg>;
-- <gevolg> *(automatisch)*.
+- <gevolg> *(automatisch)*;
+- <gevolg> *(wens: <eis>)*.
+
+<Regel die voor het hele criterium geldt, als die er is.>
 
 <dl><dd><small><em>Test</em>
 
@@ -105,26 +120,26 @@ Dekt: <titel (PvE nr)>, <titel (PvE nr)>.
 
 Voor de product owner; vervalt na akkoord. Voorstel van <datum> bij de [specificatie](<link>): <n> eisen, van <x> naar <y> criteria in <n> clusters.
 
-**Vragen die de bouw blokkeren**
+### Vragen die de bouw blokkeren
 
 1. **<Onderwerp> (C1).** <Vraag, met in één zin wat onduidelijk is.>
    - Advies: <advies, zo nodig met één zin waarom>.
 
-**Vragen waarbij de bouw met het advies verder kan**
+### Vragen waarbij de bouw met het advies verder kan
 
 2. <idem>
 
-**Aangevuld uit andere eisen en het GIV-Gemeenten**
+### Aangevuld uit andere eisen en het GIV-Gemeenten
 
 | Aanvulling | Bron |
 |---|---|
 
-**Getoetst aan**
+### Getoetst aan
 
 | Waaraan | Uitkomst |
 |---|---|
 
-**Van oud naar nieuw**
+### Van oud naar nieuw
 
 | Oud | Nieuw |
 |---|---|

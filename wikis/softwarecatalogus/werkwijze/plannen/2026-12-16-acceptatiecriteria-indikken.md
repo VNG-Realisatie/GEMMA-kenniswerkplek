@@ -4,7 +4,7 @@ Voorstel van 2026-12-16, goedgekeurd door de redacteur op 2026-12-16. De voorber
 
 ## Doel
 
-Minder acceptatiecriteria en teststappen, zonder dat de bouwer iets verliest. De tester ziet alle functionaliteit die op schermen zichtbaar is. Het indikken controleert de eisen meteen op consistentie en compleetheid. De proef met Organisatie 65 staat in [pve-65.md](../indikken/pve-65.md).
+Minder acceptatiecriteria en teststappen, zonder dat de bouwer iets verliest. De tester ziet alle functionaliteit die op schermen zichtbaar is. Het indikken controleert de eisen meteen op consistentie en compleetheid. De proef met Organisatie 65 is opgegaan in het voorstel voor [Organisatie](../indikken/organisatie.md).
 
 ## Pakketten
 
@@ -57,3 +57,5 @@ Er ligt steeds hoogstens één pakket bij de product owner, terwijl de AI aan he
 ## Beslismoment na pakket 1
 
 Meet het aantal criteria, teststappen en vragen, en noteer wat het dossier miste. Ga door met hele onderwerpen als de redacteur het voorstel in één keer kan beoordelen en steekproeven geen verloren criteria tonen. Lukt dat niet, splits dan de volgende pakketten in tweeën.
+
+Uitkomst van pakket 1: van 130 naar 37 criteria, 124 testregels, 14 vragen; het dossier miste de UX-teksten van het pakket. Besluit: door met hele onderwerpen; de volgende pakketten worden niet gesplitst (besluit van de redacteur, 2026-12-16).

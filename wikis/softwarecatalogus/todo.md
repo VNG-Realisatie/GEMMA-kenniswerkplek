@@ -6,6 +6,10 @@ Wat nu niet in de wiki kan worden opgelost, omdat een bron moet worden bijgewerk
 
 De redacteur legt ze per onderwerp voor. *PvE n* is eis n van het Programma van Eisen. Een antwoord gaat in de specificatie.
 
+### Wensen
+
+- [ ] **Wensen die als eis behandeld moeten worden.** Een aantal wensen is zo verweven met eisen en het GIV-Gemeenten dat eruit halen gaten achterlaat. Aanbod 16 (diensten bij een applicatie) is de enige manier om een dienst te registreren, terwijl PvE 68, 71 en API 105 en 106 (Eis) diensten vragen. Niet-functioneel 90 (logging) draagt de logging van een afwijzing (Organisatie 64) en van rechten (Toegangsbeveiliging 78). Aanbod 14 en 15 (hosting) staan in het GIV-Gemeenten (R12, R13), en Gebruik 31 en Data-migratie 30 steunen op 15. Advies: 16, 90, en 14 en 15 samen, als eis behandelen; de andere wensen kunnen los. Per pakket staat het advies in de tabel *PvE-eisen en wensen* van het voorstel, zoals in [Organisatie](werkwijze/indikken/organisatie.md#pve-eisen-en-wensen).
+
 ### Organisatie
 
 - [ ] **Een aanmelding samenvoegen met een bestaande organisatie.** Dat werkt zoals het samenvoegen van organisaties, waarbij de accounts meegaan. Maar een aanmelder heeft vóór het activeren nog geen account. Krijgt hij na het samenvoegen toegang tot de bestaande organisatie, en met welke rol? Suggestie: geen automatische toegang; hij krijgt bericht dat zijn organisatie al bestaat en vraagt toegang aan bij haar beheerder. PvE 64, 65, 80; [Organisatie 64](specificaties/eisen/organisatie.md#64-aanmeldingen-beoordelen-en-activeren).

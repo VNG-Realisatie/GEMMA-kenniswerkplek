@@ -11,23 +11,24 @@ Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is
 ## Volgende stappen
 
 1. De vragen aan de product owner voorleggen ([todo](todo.md)) en de antwoorden verwerken.
-2. Pakket 1 (organisatie) indikken (zie hieronder).
+2. Pakket 1 (organisatie): beoordelen en overnemen (zie hieronder).
 3. Vrijgeven: na akkoord van de redacteur `development` naar `main` mergen, met een tag.
 4. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
 ## Acceptatiecriteria indikken (2026-12-16)
 
-Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md). Stap 1 tot en met 3 van pakket 1 (organisatie) zijn klaar, behalve wat op de product owner wacht.
+Volgens het [plan](werkwijze/plannen/2026-12-16-acceptatiecriteria-indikken.md). Pakket 1 (organisatie): stap 1 tot en met 4 zijn klaar.
 
-- Verwerkt: Organisatie 63, 64, 65, 67 en 70, Toegangsbeveiliging 78, 79 en 80, Aanbod 10, en in het GIV-Gemeenten Functie bij de accountkoppeling, Reden van Inactief bij de organisatie en geen contactpersoon bij registratiebeheerder Derde. Per bevinding: [feedback](testbevindingen/organisatie-testronde-1-feedback.md) en [organisatie-testbevindingen.md](werkwijze/indikken/organisatie-testbevindingen.md).
-- Aangehouden door de redacteur (2026-12-16): alle vragen over samenvoegen (PvE 65), ook de herindeling; hij denkt na over een simpelere oplossing. Leg ze nog niet voor aan de product owner.
-- Voor de product owner: de werkwijze bij een herindeling (A of B, zelfde feedback), met de ingangsdatum van een organisatie en de tellingen; een aanmelding samenvoegen met een bestaande organisatie ([todo](todo.md)); de vragen bij [pve-65.md](werkwijze/indikken/pve-65.md). Dat voorstel is op 2026-12-16 opnieuw gemaakt, met de besluiten van die dag; C3 en het testgeval Herindeling wijzigen nog na de keuze over samenvoegen.
-- Vorm (akkoord van de redacteur, 2026-12-16): testregels per criterium op één [testdatabase](werkwijze/indikken/testdatabase.md) voor alle pakketten, die de testset vervangt; vastgelegd in de skill, controle met `tools/testdatabase.py`. De skill heeft het sjabloon; [pve-65.md](werkwijze/indikken/pve-65.md) gaat bij stap 4 op in `organisatie.md`.
-- Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), en `tests/test_modellen.py` heeft één falende test. De exports van 2026-12-14 hebben nog geen map met manifest en bronduiding ([Bronnen](docs/bronnen.md)).
+- Voorstel: [organisatie.md](werkwijze/indikken/organisatie.md), 9 eisen, van 130 naar 37 criteria in 9 clusters, 124 testregels, met de tabel *PvE-eisen en wensen*. 65-O10 en 66-O12 staan onder *Nog niet ingedikt*. De [testdatabase](werkwijze/indikken/testdatabase.md) is aangevuld, met Nederlandse namen.
+- Besloten door de redacteur (2026-12-16): zes vragen met het advies (zie *Bij dit voorstel*); door met hele onderwerpen (plan, Beslismoment). De skill markeert wensen en geeft per wens advies.
+- Voor de product owner: de herindeling (werkwijze A of B), een aanmelding samenvoegen, en de wensen die als eis behandeld moeten worden ([todo](todo.md)).
+- De redacteur beantwoordt nu de 8 vragen over samenvoegen (vragen 1–8 in het voorstel).
+- Stap 6 (overnemen in de specificatie) neemt ook Aanbod 6-O10 en drie herstelpunten in de UX-teksten mee (zie *Getoetst aan*).
+- Niet schoon, buiten dit werk: `dekking.py` meldt `testbevindingen/data`, `llmwiki lint` de drie testexports in `testbevindingen/` (daardoor faalt ook `tests/test_lint.py`), en `tests/test_modellen.py` heeft één falende test.
 
-Volgende stap: stap 4 (indikken). Denkniveau hoog (Opus 5.5). Nieuwe Sessie voor stap 4: ja.
+Volgende stap: de antwoorden op de 8 vragen verwerken; daarna pakket 2 (toegangsbeveiliging), terwijl pakket 1 bij de product owner ligt. Denkniveau hoog (Opus 5.5). Nieuwe Sessie: ja.
 
-> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Voer stap 4 van pakket 1 (organisatie) uit met skill softwarecatalogus-criteria-indikken, met werkwijze/indikken/pve-65.md als basis. De herindeling wacht op de product owner: laat PvE 65-O10 en 66-O12 staan en noem de vraag. Commit niet; leg het voorstel eerst voor, met vragen één voor één, kort, met opties en advies.
+> Wiki softwarecatalogus, branch development: lees wikis/softwarecatalogus/AGENTS.md en handoff.md. Begin pakket 2 (toegangsbeveiliging) met skill softwarecatalogus-criteria-indikken; pakket 1 ligt bij de product owner. Commit niet; leg vragen één voor één voor, kort, met opties en advies.
 
 ## Advies en startprompt
 
