@@ -9,6 +9,8 @@ Deze wiki valt onder de repository-Rules in `../../AGENTS.md`. Als die niet al i
 - Doelgroep: de opdrachtgever, de inkopers en de bouwers van de vernieuwing. Een specificatie moet zonder de bronnen te begrijpen en objectief toetsbaar zijn.
 - Taal: Nederlands; namen uit het PvE (rollen, functionaliteitgroepen) letterlijk.
 
+- Deze repository is openbaar: projectdocumentatie (planning, partijen, notities van en aan de bouwer) hoort hier niet; vraag bij twijfel eerst de redacteur.
+
 ## Waar staat wat
 
 | Onderwerp | Bestand |
