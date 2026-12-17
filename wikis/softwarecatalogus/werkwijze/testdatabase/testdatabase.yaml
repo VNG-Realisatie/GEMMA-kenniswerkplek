@@ -280,12 +280,12 @@ secties:
   - type: gebruik
     objecten:
     - id: Gebruik Oost Zaaksysteem
-      gegevens: {gebruiksstatus: In productie, hostingoptie: SaaS, interne-notitie: Contract loopt tot eind volgend jaar., risico: [Uitval van de koppeling met het belastingsysteem.], maatregel: [Dagelijkse controle op de berichtenwachtrij.]}
+      gegevens: {gebruiksstatus: In gebruik, hostingoptie: SaaS, interne-notitie: Contract loopt tot eind volgend jaar., risico: [Uitval van de koppeling met het belastingsysteem.], maatregel: [Dagelijkse controle op de berichtenwachtrij.]}
       relaties:
         registreert: [Gemeente Oost]
         gebruik-is-geregistreerd-door: [Gemeente Oost]
         gebruik-betreft-software: [Zaaksysteem]
-        betreft-versie: [Zaaksysteem 2.0]
+        betreft-versie: [{met: Zaaksysteem 2.0, versiestatus: In productie}]
         is-voor: [Generiek zaakafhandelcomponent]
         gebruik-draait-op: [{met: Hosting Noord, hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}]
         gebruik-heeft-contactpersoon: [Pieter]
@@ -295,41 +295,41 @@ secties:
         registreert: [Gemeente Oost]
         gebruik-is-geregistreerd-door: [Gemeente Oost]
         gebruik-betreft-software: [Belastingsysteem]
-        betreft-versie: [Belastingsysteem 1.0]
+        betreft-versie: [{met: Belastingsysteem 1.0, versiestatus: Gepland}]
         is-voor: [Belastingencomponent]
         gebruik-heeft-contactpersoon: [Pieter]
     - id: Gebruik Oost Koppeling 1
       gegevens: {gebruiksstatus: Gepland}
       relaties: {registreert: [Gemeente Oost], gebruik-is-geregistreerd-door: [Gemeente Oost], gebruik-betreft-koppeling: [Koppeling 1]}
     - id: Gebruik Oost Koppeling 3
-      gegevens: {gebruiksstatus: In productie}
+      gegevens: {gebruiksstatus: In gebruik}
       relaties: {registreert: [Gemeente Oost], gebruik-is-geregistreerd-door: [Gemeente Oost], gebruik-betreft-koppeling: [Koppeling 3]}
     - id: Gebruik West Zaaksysteem
-      gegevens: {gebruiksstatus: Uit te faseren, hostingoptie: SaaS}
+      gegevens: {gebruiksstatus: In gebruik, hostingoptie: SaaS}
       relaties:
         registreert: [Gemeente West]
         gebruik-is-geregistreerd-door: [Gemeente West]
         gebruik-betreft-software: [Zaaksysteem]
-        betreft-versie: [Zaaksysteem 1.0]
+        betreft-versie: [{met: Zaaksysteem 1.0, versiestatus: Uit te faseren}]
         is-voor: [Generiek zaakafhandelcomponent]
         gebruik-draait-op: [{met: Hosting Noord, hostinglocatie: [Nederland], jurisdictie: [Nederlands recht]}]
         gebruik-heeft-contactpersoon: [Wim]
     - id: Gebruik West Burgerloket
-      gegevens: {gebruiksstatus: In productie}
+      gegevens: {gebruiksstatus: In gebruik}
       relaties:
         registreert: [Gemeente West]
         gebruik-is-geregistreerd-door: [Gemeente West]
         gebruik-betreft-software: [Burgerloket]
-        betreft-versie: [Burgerloket 1.0]
+        betreft-versie: [{met: Burgerloket 1.0, versiestatus: In productie}]
         is-voor: [Mijngemeentecomponent]
         gebruik-heeft-contactpersoon: [Wim]
     - id: Gebruik Ring Belastingsysteem
-      gegevens: {gebruiksstatus: In productie}
+      gegevens: {gebruiksstatus: In gebruik}
       relaties:
         registreert: [Samenwerking Ring]
         gebruik-is-geregistreerd-door: [Samenwerking Ring]
         gebruik-betreft-software: [Belastingsysteem]
-        betreft-versie: [Belastingsysteem 1.0]
+        betreft-versie: [{met: Belastingsysteem 1.0, versiestatus: In productie}]
         is-voor: [Belastingencomponent]
         is-voor-deelnemer: [Gemeente West]
         gebruik-heeft-contactpersoon: [Wim]
@@ -351,8 +351,8 @@ secties:
   - type: overeenkomst
     naam: naam
     objecten:
-    - id: Abonnement Zaaksysteem
-      gegevens: {overeenkomsttype: Abonnement, ingangsdatum: -P1Y, gedeeld: false}
+    - id: Verwerkersovereenkomst Zaaksysteem
+      gegevens: {overeenkomsttype: Verwerkersovereenkomst, kenmerk: VWO-001, overeenkomststatus: Van kracht, datum-ondertekening: -P1Y, ingangsdatum: -P1Y, gedeeld: false}
       relaties: {aanbieder-sluit: [Leverancier Noord], afnemer-sluit: [Gemeente Oost], overeenkomst-betreft-gebruik: [Gebruik Oost Zaaksysteem]}
 
 - kop: Referentiearchitectuur

@@ -116,6 +116,8 @@ begrippen:
     vastlegging: 'Opgemaakte tekst met koppen, vet, cursief, lijsten en links ([Organisatie 71](../eisen/organisatie.md#71-aanvullende-informatie-over-de-organisatie)).'
   - id: logo
     naam: Logo
+    ui:
+      toelichting: PNG, JPG of WebP, maximaal 2 MB.
     definitie: Logo van de organisatie.
     type: document
     kardinaliteit: 0..1
@@ -310,6 +312,33 @@ begrippen:
     bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md)'
     giv:
       element: volledigeNaam
+- id: gaat-op-in
+  naam: Gaat op in
+  ui:
+    uitleg: De nieuwe gemeente waarin deze gemeente bij een herindeling opgaat.
+    terug_uitleg: De gemeenten die bij een herindeling in deze gemeente opgaan.
+  soort: relatie
+  van: gemeente
+  naar: gemeente
+  kardinaliteit_van: 0..*
+  kardinaliteit_naar: 0..*
+  terugnaam: Ontstaat uit
+  relatieklasse: Herindeling
+  definitie: 'Een oude gemeente gaat bij een herindeling op in een nieuwe gemeente; bij een splitsing in meer dan een. De relatie vervalt als de oude gemeente is verwijderd.'
+  bron: 'besluit van de redacteur, 2026-12-17 ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen))'
+  giv:
+    ontbreekt: true
+  attributen:
+  - id: ingangsdatum
+    naam: Ingangsdatum
+    ui:
+      label: Ingangsdatum van de herindeling
+    definitie: Datum waarop de herindeling ingaat.
+    type: datum
+    kardinaliteit: '1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen))'
+    giv:
+      ontbreekt: true
 - id: is-deelnemer-van
   naam: Is deelnemer van
   ui:

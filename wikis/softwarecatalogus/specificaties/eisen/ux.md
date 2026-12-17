@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Gebruikersvriendelijkheid (UX)
 pve:
 - '88'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-17
 ---
 
 # Gebruikersvriendelijkheid (UX)
@@ -56,7 +56,7 @@ De criteria zijn van twee soorten. Automatische tests controleren of concrete af
 - Gebruikers begrijpen de status, actualiteit en volledigheid van informatie.
 - Gebruikers begrijpen foutmeldingen en herstellen fouten zelfstandig.
 - Gebruikers vinden hun weg tussen gerelateerde informatie en onderdelen van de catalogus.
-- De toets is een gebruikerstest met minstens vijf gebruikers per groep (aanbieder, afnemer, bezoeker) op de acceptatieomgeving; elk voert zonder uitleg vooraf de taken uit die bij zijn rol horen (zoeken en vergelijken, een applicatie registreren, gebruik registreren, een collega toegang geven); de eis is gehaald als de meesten elke taak zelfstandig afronden ([#101](../../bronduidingen/issues/101.md) r3, een voorstel dat de redacteur overneemt, 2026-12-14). De taken en de drempel stelt VNG vooraf vast; bevindingen en verbeterpunten staan in het testrapport ([88h](#88h-onderzoek-en-toetsing)).
+- De toets is een gebruikerstest met minstens vijf gebruikers per groep (aanbieder, afnemer, bezoeker) op de acceptatieomgeving; elk voert zonder uitleg vooraf de taken uit die bij zijn rol horen (zoeken en vergelijken, een applicatie registreren, gebruik registreren, een collega toegang geven); de eis is gehaald als per groep en per taak minstens 80% de taak zelfstandig afrondt, bij vijf gebruikers dus minstens vier (besluit van de product owner, 2026-12-17; opzet: [#101](../../bronduidingen/issues/101.md) r3, een voorstel dat de redacteur overneemt, 2026-12-14). Een knelpunt waardoor een gebruiker een taak niet afrondt, wordt opgelost en opnieuw getest. De kerntaken per groep stelt VNG vooraf vast; bevindingen en verbeterpunten staan in het testrapport ([88h](#88h-onderzoek-en-toetsing)).
 
 *Automatisch toetsbaar*
 
@@ -152,6 +152,12 @@ Ontwerpbeslissingen volgen uit de behoeften van gebruikers en worden getoetst me
 
 **Open vragen**
 
-- **Taken en drempel van de gebruikerstest.** Welke taken per groep, en wanneer is "de meesten" gehaald (bijvoorbeeld vier van de vijf)? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Kerntaken van de gebruikerstest.** Welke taken voert elke groep uit? VNG werkt ze uit ([todo](../../todo.md)).
 - **Kleuren voor de donkere weergave.** Het [kleurenschema van VNG](../../bronduidingen/richtlijnen/vng-huisstijl-kleuren-2024-06-20.md) heeft geen kleuren voor een donkere achtergrond. Staan ze in de huisstijldocumenten van de leverancier, of stelt VNG ze vast? *Vraag aan VNG* ([todo](../../todo.md)).
 - **Wanneer een wizard?** NL DS vraagt eerst gebruikersonderzoek ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), meerdere stappen); kandidaten en criteria staan in [Formulieren en invoer](ux-formulier-richtlijnen.md#enkel-formulier-of-wizard). *Vraag aan de product owner* ([todo](../../todo.md)).
+
+## Wijzigingen
+
+| Datum | Eis | Wijziging | Reden |
+|---|---|---|---|
+| 2026-12-17 | [88](#88-intuïtief-en-eenvoudig-te-gebruiken) | De gebruikerstest is gehaald als per groep en per taak minstens 80% slaagt; kritieke knelpunten worden opnieuw getest. Voor een logo staan de bestandssoorten en de maximale grootte vast. | Besluiten van de product owner en de redacteur, 2026-12-17. |

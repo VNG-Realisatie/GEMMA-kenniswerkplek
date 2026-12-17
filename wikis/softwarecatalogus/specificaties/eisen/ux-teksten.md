@@ -1,7 +1,7 @@
 ---
 id: ux-teksten
 type: specificaties
-bijgewerkt: 2026-12-16
+bijgewerkt: 2026-12-17
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -22,7 +22,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Productnaam | tekst | De naam waaronder de software bekendstaat, zonder versienummer. |
 | Omschrijving | tekst | Beschrijf kort wat de software doet. |
 | Productpagina (niet verplicht) *(model: URL productpagina)* | URL | De pagina waarop je de software beschrijft. |
-| Logo (niet verplicht) | document | |
+| Logo (niet verplicht) | document | PNG, JPG of WebP, maximaal 2 MB. |
 | Hostingopties *(model: Cloud dienstverleningsmodel)* | keuze uit Cloud dienstverleningsmodel (meer dan één) | Kies alle manieren waarop je de software levert. *Uitleg:* Op servers van de afnemer (on-premises) of in de cloud (IaaS, PaaS of SaaS). *Uitleg per waarde:* [Cloud dienstverleningsmodel](#cloud-dienstverleningsmodel) |
 | Licentie: Licentievorm | keuze uit Licentievorm | *Uitleg per waarde:* [Licentievorm](#licentievorm) |
 | Licentie (verplicht bij open source) *(model: Licentie: Licentienaam)* | keuze uit Licentie | Bijvoorbeeld MIT of GPL. *Uitleg per waarde:* [Licentie](#licentie) |
@@ -143,8 +143,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Veld | Invoer | Tekst |
 |---|---|---|
 | Status van het gebruik *(model: Gebruiksstatus)* | keuze uit Gebruiksstatus | *Uitleg per waarde:* [Gebruiksstatus](#gebruiksstatus) |
-| Datum waarop de status ingaat (niet verplicht) *(model: Datum gebruiksstatus)* | datum | Mag in het verleden of in de toekomst liggen. |
+| Datum bij de status (niet verplicht) *(model: Datum gebruiksstatus)* | datum | Bij Gepland: vanaf wanneer je organisatie het wil gebruiken. Bij Niet meer in gebruik: vanaf wanneer je organisatie stopt of stopte. |
 | Bevestiging (niet verplicht) *(model: Bevestigingsstatus)* | keuze uit Bevestigingsstatus | *Uitleg:* Een aanbieder kan voorstellen dat je organisatie dit gebruik registreert. Het gebruik telt pas mee nadat je het hebt bevestigd. *Uitleg per waarde:* [Bevestigingsstatus](#bevestigingsstatus) |
+| Gemeente van herkomst (niet verplicht) | tekst | *Uitleg:* De gemeente die dit gebruik vóór de herindeling registreerde. |
 | Protocol (niet verplicht) | keuze uit Protocol (meer dan één) | Hoe de koppeling gegevens uitwisselt, bijvoorbeeld via een API. *Uitleg per waarde:* [Protocol](#protocol) |
 | Wisselt de koppeling ook gegevens uit die niet in een standaard zijn beschreven? (niet verplicht) *(model: Maatwerk)* | ja/nee | |
 | Hostingoptie (niet verplicht) | keuze uit Cloud dienstverleningsmodel | Kies hoe je organisatie de software afneemt: op eigen servers of in de cloud. *Uitleg per waarde:* [Cloud dienstverleningsmodel](#cloud-dienstverleningsmodel) |
@@ -161,6 +162,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Koppeling (niet verplicht) *(model: Betreft)* | keuze uit Koppeling | |
 | Standaarden (verplicht bij een koppeling zonder maatwerk, tenzij je weet ik niet kiest) *(model: Implementeert)* | keuze uit Standaardversie (meer dan één) | Kies de standaardversies waarmee je organisatie de koppeling heeft gebouwd, of kies *weet ik niet*. |
 | Versies in gebruik (niet verplicht) *(model: Betreft versie)* | keuze uit Softwareversie (meer dan één) | Kies de versies die je organisatie gebruikt. |
+| Versies in gebruik: Status van de versie *(model: Betreft versie: Versiestatus)* | keuze uit Versiestatus | *Uitleg per waarde:* [Versiestatus](#versiestatus) |
+| Versies in gebruik: Datum bij de versie (niet verplicht) *(model: Betreft versie: Datum versiestatus)* | datum | Wanneer de status ingaat of inging; bij Uit te faseren de dag waarop je van de versie af wilt zijn. |
 | Gebruikt voor (verplicht bij een applicatie of systeemsoftware) *(model: Wordt gebruikt voor)* | keuze uit GEMMA-concept (meer dan één) | Kies waarvoor je organisatie de software gebruikt. *Uitleg:* Referentiecomponenten bij een applicatie, technologiecomponenten bij systeemsoftware. |
 | Deelnemende gemeenten (niet verplicht) *(model: Is voor deelnemer)* | keuze uit Gemeente (meer dan één) | Kies de deelnemende gemeenten voor wie de samenwerking dit gebruik registreert. |
 | Hostingdienst (verplicht bij IaaS, PaaS en SaaS) *(model: Draait op)* | keuze uit Hostingdienst | De hostingdienst waarop de software voor je organisatie draait. |
@@ -190,7 +193,7 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Algemeen telefoonnummer (niet verplicht) *(model: Contactgegevens: Telefoonnummer)* | telefoonnummer | |
 | Korte beschrijving (niet verplicht) | tekst | Beschrijf kort wat je organisatie doet; deze tekst verschijnt in zoekresultaten. |
 | Lange beschrijving (niet verplicht) | tekst | Geef meer informatie over je organisatie; deze tekst verschijnt op de organisatiepagina. |
-| Logo (niet verplicht) | document | |
+| Logo (niet verplicht) | document | PNG, JPG of WebP, maximaal 2 MB. |
 | Registraties (niet verplicht) *(model: Heeft geregistreerd)* | keuze uit Applicatie of systeemsoftware (meer dan één) | |
 | Registraties (niet verplicht) *(model: Heeft geregistreerd)* | keuze uit Dienst (meer dan één) | |
 | Registraties (niet verplicht) *(model: Heeft geregistreerd)* | keuze uit Koppeling (meer dan één) | |
@@ -206,6 +209,9 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|---|
 | Gemeentecode (CBS) *(model: CBS-nummer)* | tekst | Vier cijfers, bijvoorbeeld 0344 voor Utrecht. |
 | Gebruik via samenwerking (niet verplicht) *(model: Heeft gebruik via samenwerking)* | keuze uit Gebruik (meer dan één) | |
+| Gaat op in (niet verplicht) | keuze uit Gemeente (meer dan één) | *Uitleg:* De nieuwe gemeente waarin deze gemeente bij een herindeling opgaat. |
+| Gaat op in: Ingangsdatum van de herindeling *(model: Gaat op in: Ingangsdatum)* | datum | |
+| Ontstaat uit (niet verplicht) | keuze uit Gemeente (meer dan één) | *Uitleg:* De gemeenten die bij een herindeling in deze gemeente opgaan. |
 | Samenwerkingen (niet verplicht) *(model: Is deelnemer van)* | keuze uit Samenwerking (meer dan één) | |
 | Communities (niet verplicht) *(model: Is lid van)* | keuze uit Community (meer dan één) | |
 
@@ -314,6 +320,12 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Prijs: Jaarlijkse kosten (niet verplicht) | bedrag | |
 | Verlengingsopties (niet verplicht) | tekst | Bijvoorbeeld: twee keer stilzwijgend met een jaar verlengen. |
 | Overeenkomstnaam | tekst | Een herkenbare naam voor de overeenkomst, ook als deze voor meerdere applicaties geldt. |
+| Kenmerk | tekst | Bijvoorbeeld het nummer uit je contractregister of zaaksysteem. |
+| Status van de overeenkomst *(model: Overeenkomststatus)* | keuze uit Overeenkomststatus | *Uitleg per waarde:* [Overeenkomststatus](#overeenkomststatus) |
+| Datum ondertekening (verplicht behalve bij In voorbereiding) | datum | |
+| Volgende beoordelingsdatum (niet verplicht) | datum | Wanneer je organisatie wil nagaan of de afspraken nog kloppen. |
+| Ondertekende overeenkomst: Link (niet verplicht) | URL | Geef een link of voeg een bestand toe. |
+| Ondertekende overeenkomst: Bestand (niet verplicht) | document | |
 | Delen met andere afnemers? *(model: Gedeeld)* | ja/nee | |
 | Gebruik *(model: Betreft)* | keuze uit Gebruik (meer dan één) | Kies het gebruik waarvoor de overeenkomst geldt. |
 | Aanbieder *(model: Is gesloten door)* | keuze uit Aanbieder | |
@@ -501,9 +513,8 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Waarde | Aanvullende uitleg |
 |---|---|
 | Gepland | Nog niet in gebruik. |
-| In productie | In gebruik. |
-| Uit te faseren | Wordt afgebouwd. |
-| Uitgefaseerd | Niet meer in gebruik. |
+| In gebruik | Je organisatie gebruikt het. |
+| Niet meer in gebruik | Je organisatie gebruikt het niet meer, of stopt op de datum die je invult. |
 
 ### Hostinglocatie
 
@@ -577,13 +588,21 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 | Ondersteund | De aanbieder onderhoudt deze versie. |
 | Einde ondersteuning | De aanbieder onderhoudt deze versie niet meer. |
 
+### Overeenkomststatus
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| In voorbereiding | De overeenkomst is nog niet ondertekend. |
+| Van kracht | De overeenkomst is ondertekend en geldt. |
+| Beëindigd | De overeenkomst geldt niet meer. |
+
 ### Overeenkomsttype
 
 | Waarde | Aanvullende uitleg |
 |---|---|
 | Gebruiksrecht | Het recht om de software te gebruiken, zoals een licentie. |
 | Abonnement | Een doorlopende afname tegen een vast bedrag per periode. |
-| Verwerkersovereenkomst | Afspraken over de verwerking van persoonsgegevens door de aanbieder. |
+| Verwerkersovereenkomst | Afspraken over de verwerking van persoonsgegevens: je organisatie is de verwerkingsverantwoordelijke, de aanbieder de verwerker. |
 | Dienstverleningsovereenkomst | Afspraken over een dienst, zoals beheer of hosting. |
 
 ### Protocol
@@ -639,3 +658,12 @@ Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../
 |---|---|
 | Verplicht | De GEMMA verplicht deze standaard voor dit soort applicatie. |
 | Aanbevolen | De GEMMA raadt deze standaard aan voor dit soort applicatie. |
+
+### Versiestatus
+
+| Waarde | Aanvullende uitleg |
+|---|---|
+| Gepland | Je organisatie stapt over op deze versie. |
+| In productie | Je organisatie gebruikt deze versie. |
+| Uit te faseren | Je organisatie gebruikt deze versie nog, maar stapt ervan af. |
+| Uitgefaseerd | Je organisatie gebruikt deze versie niet meer. |

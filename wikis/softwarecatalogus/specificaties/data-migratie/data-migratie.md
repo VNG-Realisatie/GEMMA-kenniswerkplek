@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-17
 ---
 
 # Data-migratie
@@ -102,9 +102,10 @@ Hoe het issue van deze functionaliteitgroep is gebruikt, staat in [Issues als ac
 
 *Gebruik*
 
-- Het gebruik dat gemeenten en samenwerkingen registreerden, gaat mee: *Gemma uses product* wordt een gebruik ([Bijlage 1.1, *Mapping naar informatiemodel*, Product version en Municipality](../../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)), met gebruiksstatus en datum.
-- Per afnemer en applicatie komt er één gebruik ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)): zonder versie als de afnemer geen versie opgaf, anders met alle versies die zij gebruikt, en met alle referentieconcepten waarvoor zij ze gebruikt (*wordt gebruikt voor*) ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik): een gebruik heeft nul of meer versies).
-- Het samengevoegde gebruik krijgt de meest actieve gebruiksstatus, in de volgorde in productie, uit te faseren, gepland, uitgefaseerd, met de datum daarvan; het migratieverslag noemt de samengevoegde gebruiken met een andere status of datum.
+- Het gebruik dat gemeenten en samenwerkingen registreerden, gaat mee: *Gemma uses product* wordt een gebruik ([Bijlage 1.1, *Mapping naar informatiemodel*, Product version en Municipality](../../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)), met haar status en datum.
+- Per afnemer en applicatie komt er één gebruik ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)): zonder versie als de afnemer geen versie opgaf, anders met alle versies die zij gebruikt, elk met de status en de datum uit haar eigen registratie als versiestatus, en met alle referentieconcepten waarvoor zij ze gebruikt (*wordt gebruikt voor*) ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik): een gebruik heeft nul of meer versies).
+- De gebruiksstatus volgt uit de samengevoegde registraties: In gebruik als er minstens één in productie of uit te faseren is, anders Gepland als er minstens één gepland is, anders Niet meer in gebruik. Bij Gepland gaat de vroegste datum mee, bij Niet meer in gebruik de laatste (besluit van de redacteur, 2026-12-17; de keuze van de datum is een aanname).
+- Een registratie zonder versie, of van een koppeling, die uit te faseren is, wordt In gebruik zonder datum; het migratieverslag noemt haar, zodat de afnemer zelf een einddatum kan invullen.
 - De relaties van het gebruik met referentiecomponenten gaan mee als *wordt gebruikt voor*: "De relaties vanuit gebruik en aanbod met een referentiecomponent moeten worden overgenomen" ([Bijlage 1.1, *Mapping naar informatiemodel*, Reference component](../../bronduidingen/documenten/pve-bijlage-1-1-2024-10-18.md#mapping-naar-het-informatiemodel-aanvullend)).
 - Een gemigreerd gebruik is bevestigd, ook een gebruik dat een leverancier als klant registreerde (*heeft klant*); het komt niet als voorgesteld gebruik in de werkvoorraad ([Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen)).
 - De gebruikte technologie (on premise of SaaS) bij een gebruik gaat naar het cloud dienstverleningsmodel van het gebruik ([Aanbod 15](../eisen/aanbod.md#15-waar-een-gebruikte-applicatie-draait)); heeft de applicatie dat model nog niet, dan krijgt de applicatie het erbij. Bijlage 1.1 noemt de gebruikte technologie een "Eigenschap van voorziening" (*Mapping overig*).

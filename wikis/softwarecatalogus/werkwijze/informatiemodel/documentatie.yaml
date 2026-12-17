@@ -84,7 +84,7 @@ begrippen:
     ui:
       label: Delen met andere afnemers?
     definitie: Of het document met andere afnemers wordt gedeeld of intern is.
-    regel: 'Precies één bij een document over een gebruik; wie een intern document ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties).'
+    regel: 'Precies één bij een document over een gebruik; wie een intern document ziet: [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties). Met welke organisaties delen mag en de standaardkeuze, volgen uit de instelling bij het documenttype ([Beheren content en configuratie 23](../eisen/beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).'
     type: ja/nee
     kardinaliteit: 0..1
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
@@ -94,12 +94,11 @@ begrippen:
   naam: Overeenkomst
   soort: entiteit
   archi: id-20b7f683a2bc4be29dd1e72d4be22cbf
-  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een of meer gebruiken van dezelfde afnemer, en via die gebruiken het softwareproduct, de dienst of de koppeling. Optioneel: de afnemer kiest of zij bij een gebruik een overeenkomst vastlegt, en of zij die deelt met andere afnemers (*Gedeeld*). Of de overeenkomst nu al in de catalogus komt of later, is een vraag aan de product owner ([todo](../../todo.md)). Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
+  definitie: '"Bindende afspraak tussen aanbieder en afnemer over rechten en verplichtingen met betrekking tot levering en gebruik van een product"; betreft een of meer gebruiken van dezelfde afnemer, en via die gebruiken het softwareproduct, de dienst of de koppeling. Optioneel: de afnemer kiest of zij bij een gebruik een overeenkomst vastlegt, en of zij die deelt met andere afnemers (*Gedeeld*). De eerste oplevering kent de verwerkersovereenkomst en de dienstverleningsovereenkomst; de contracten (gebruiksrecht en abonnement), de prijs en de verlengingsopties volgen in een latere oplevering (besluit van de redacteur, 2026-12-17). Wie de contractinformatie ziet: [Gebruik 36](../eisen/gebruik.md#36-contractinformatie).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik), Overeenkomst (Contract); PvE 36 (geciteerd in [#17](../../bronduidingen/issues/17.md)); besluit van de redacteur, 2026-12-02 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)); besluit van de redacteur, 2026-12-12 (optioneel, delen, alleen via gebruik)'
   andere_termen: 'PvE 36: contractinformatie'
   giv:
     element: Contract
-    afwijking: 'zonder `contractnummer`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03)'
   attributen:
   - id: overeenkomsttype
     naam: Overeenkomsttype
@@ -134,6 +133,7 @@ begrippen:
     naam: Eenmalige kosten
     groep: Prijs
     definitie: Bedrag.
+    regel: Latere oplevering (besluit van de redacteur, 2026-12-17).
     type: bedrag
     kardinaliteit: 0..1
     bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
@@ -143,6 +143,7 @@ begrippen:
     naam: Jaarlijkse kosten
     groep: Prijs
     definitie: Bedrag per jaar.
+    regel: Latere oplevering (besluit van de redacteur, 2026-12-17).
     type: bedrag
     kardinaliteit: 0..1
     bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
@@ -153,6 +154,7 @@ begrippen:
     ui:
       toelichting: 'Bijvoorbeeld: twee keer stilzwijgend met een jaar verlengen.'
     definitie: Mogelijkheden om de overeenkomst te verlengen.
+    regel: Latere oplevering (besluit van de redacteur, 2026-12-17).
     type: tekst
     kardinaliteit: 0..1
     bron: '[PvE 36](../../bronduidingen/documenten/pve-bijlage-1-2.md); [Gebruik 36](../eisen/gebruik.md#36-contractinformatie); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
@@ -168,11 +170,76 @@ begrippen:
     bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03 (overgenomen uit het GIV)'
     giv:
       element: titel
+  - id: kenmerk
+    naam: Kenmerk
+    ui:
+      toelichting: 'Bijvoorbeeld het nummer uit je contractregister of zaaksysteem.'
+    definitie: 'Uniek kenmerk waarmee de afnemer de overeenkomst in de eigen administratie terugvindt.'
+    regel: 'Uniek binnen de afnemer.'
+    type: tekst
+    kardinaliteit: '1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+    giv:
+      element: contractnummer
+  - id: overeenkomststatus
+    naam: Overeenkomststatus
+    ui:
+      label: 'Status van de overeenkomst'
+    definitie: 'Stand van de overeenkomst volgens de afnemer.'
+    type: waardenlijst
+    waardenlijst: overeenkomststatus
+    kardinaliteit: '1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+    giv:
+      ontbreekt: true
+  - id: datum-ondertekening
+    naam: Datum ondertekening
+    ui:
+      verplicht: 'behalve bij In voorbereiding'
+    definitie: 'Datum waarop de overeenkomst is ondertekend.'
+    regel: 'Alleen leeg bij overeenkomststatus In voorbereiding.'
+    type: datum
+    kardinaliteit: '0..1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+    giv:
+      ontbreekt: true
+  - id: volgende-beoordelingsdatum
+    naam: Volgende beoordelingsdatum
+    ui:
+      toelichting: 'Wanneer je organisatie wil nagaan of de afspraken nog kloppen.'
+    definitie: 'Datum waarop de afnemer de overeenkomst opnieuw beoordeelt.'
+    type: datum
+    kardinaliteit: '0..1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+    giv:
+      ontbreekt: true
+  - id: link
+    naam: Link
+    ui:
+      toelichting: 'Geef een link of voeg een bestand toe.'
+    groep: Ondertekende overeenkomst
+    definitie: 'Adres waar de ondertekende overeenkomst staat.'
+    regel: 'De ondertekende overeenkomst is een link of een bestand.'
+    type: URL
+    kardinaliteit: '0..1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+    giv:
+      ontbreekt: true
+  - id: bestand
+    naam: Bestand
+    groep: Ondertekende overeenkomst
+    definitie: 'De ondertekende overeenkomst als bestand.'
+    type: document
+    kardinaliteit: '0..1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+    giv:
+      ontbreekt: true
   - id: gedeeld
     naam: Gedeeld
     ui:
       label: Delen met andere afnemers?
     definitie: Of de afnemer de overeenkomst deelt met andere afnemers; een overeenkomst die niet gedeeld is, ziet alleen de afnemer zelf.
+    regel: 'Met welke organisaties delen mag en de standaardkeuze, volgen uit de instelling bij het overeenkomsttype ([Beheren content en configuratie 23](../eisen/beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).'
     type: ja/nee
     kardinaliteit: '1'
     bron: besluit van de redacteur, 2026-12-12 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))
@@ -342,7 +409,7 @@ begrippen:
     uitleg: Het recht om de software te gebruiken, zoals een licentie.
   soort: waarde
   van: overeenkomsttype
-  definitie: Overeenkomst over het recht om software te gebruiken.
+  definitie: 'Overeenkomst over het recht om software te gebruiken. Latere oplevering (besluit van de redacteur, 2026-12-17).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
 - id: overeenkomsttype-abonnement
   naam: Abonnement
@@ -350,15 +417,15 @@ begrippen:
     uitleg: Een doorlopende afname tegen een vast bedrag per periode.
   soort: waarde
   van: overeenkomsttype
-  definitie: Overeenkomst voor een doorlopende afname.
+  definitie: 'Overeenkomst voor een doorlopende afname. Latere oplevering (besluit van de redacteur, 2026-12-17).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
 - id: overeenkomsttype-verwerkersovereenkomst
   naam: Verwerkersovereenkomst
   ui:
-    uitleg: Afspraken over de verwerking van persoonsgegevens door de aanbieder.
+    uitleg: 'Afspraken over de verwerking van persoonsgegevens: je organisatie is de verwerkingsverantwoordelijke, de aanbieder de verwerker.'
   soort: waarde
   van: overeenkomsttype
-  definitie: Verwerkersovereenkomst volgens de AVG.
+  definitie: 'Overeenkomst over de verwerking van persoonsgegevens volgens de AVG: de afnemer is de verwerkingsverantwoordelijke, de aanbieder de verwerker.'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
 - id: overeenkomsttype-dienstverleningsovereenkomst
   naam: Dienstverleningsovereenkomst
@@ -368,3 +435,35 @@ begrippen:
   van: overeenkomsttype
   definitie: Overeenkomst bij het gebruik van een dienst.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#aanbod-view-informatiedomein-aanbod-en-gebruik); besluit van de redacteur, 2026-12-03 (Contract vervalt); besluit van de redacteur, 2026-12-03 (dienstverleningsovereenkomst)'
+- id: overeenkomststatus
+  naam: Overeenkomststatus
+  soort: waardenlijst
+  definitie: 'Stand van een overeenkomst: in voorbereiding, van kracht, beëindigd. De drie waarden zijn een aanname; het besluit vraagt een status zonder waarden te noemen.'
+  bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie))'
+  beheer: vast
+  giv:
+    ontbreekt: true
+- id: overeenkomststatus-in-voorbereiding
+  naam: In voorbereiding
+  ui:
+    uitleg: De overeenkomst is nog niet ondertekend.
+  soort: waarde
+  van: overeenkomststatus
+  definitie: De overeenkomst is nog niet ondertekend.
+  bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)); de waarde is een aanname'
+- id: overeenkomststatus-van-kracht
+  naam: Van kracht
+  ui:
+    uitleg: De overeenkomst is ondertekend en geldt.
+  soort: waarde
+  van: overeenkomststatus
+  definitie: De overeenkomst is ondertekend en niet beëindigd.
+  bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)); de waarde is een aanname'
+- id: overeenkomststatus-beeindigd
+  naam: Beëindigd
+  ui:
+    uitleg: De overeenkomst geldt niet meer.
+  soort: waarde
+  van: overeenkomststatus
+  definitie: De overeenkomst geldt niet meer.
+  bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)); de waarde is een aanname'

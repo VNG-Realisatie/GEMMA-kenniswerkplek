@@ -139,15 +139,23 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests;
 
 ## Gebruik
 
-| Gebruik | Gebruiksstatus | Hostingoptie | Risico | Maatregel | Interne notitie | Betreft (Softwareproduct) | Betreft (Koppeling) | Betreft versie | Wordt gebruikt voor | Is voor deelnemer | Heeft contactpersoon | Is geregistreerd door | Is van |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Gebruik Oost Zaaksysteem | In productie | SaaS | Uitval van de koppeling met het belastingsysteem. | Dagelijkse controle op de berichtenwachtrij. | Contract loopt tot eind volgend jaar. | Zaaksysteem | | Zaaksysteem 2.0 | Generiek zaakafhandelcomponent | | Pieter | Gemeente Oost | Gemeente Oost |
-| Gebruik Oost Belastingsysteem | Gepland | | | | | Belastingsysteem | | Belastingsysteem 1.0 | Belastingencomponent | | Pieter | Gemeente Oost | Gemeente Oost |
-| Gebruik Oost Koppeling 1 | Gepland | | | | | | Koppeling 1 | | | | | Gemeente Oost | Gemeente Oost |
-| Gebruik Oost Koppeling 3 | In productie | | | | | | Koppeling 3 | | | | | Gemeente Oost | Gemeente Oost |
-| Gebruik West Zaaksysteem | Uit te faseren | SaaS | | | | Zaaksysteem | | Zaaksysteem 1.0 | Generiek zaakafhandelcomponent | | Wim | Gemeente West | Gemeente West |
-| Gebruik West Burgerloket | In productie | | | | | Burgerloket | | Burgerloket 1.0 | Mijngemeentecomponent | | Wim | Gemeente West | Gemeente West |
-| Gebruik Ring Belastingsysteem | In productie | | | | | Belastingsysteem | | Belastingsysteem 1.0 | Belastingencomponent | Gemeente West | Wim | Samenwerking Ring | Samenwerking Ring |
+| Gebruik | Gebruiksstatus | Hostingoptie | Risico | Maatregel | Interne notitie | Betreft (Softwareproduct) | Betreft (Koppeling) | Wordt gebruikt voor | Is voor deelnemer | Heeft contactpersoon | Is geregistreerd door | Is van |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gebruik Oost Zaaksysteem | In gebruik | SaaS | Uitval van de koppeling met het belastingsysteem. | Dagelijkse controle op de berichtenwachtrij. | Contract loopt tot eind volgend jaar. | Zaaksysteem | | Generiek zaakafhandelcomponent | | Pieter | Gemeente Oost | Gemeente Oost |
+| Gebruik Oost Belastingsysteem | Gepland | | | | | Belastingsysteem | | Belastingencomponent | | Pieter | Gemeente Oost | Gemeente Oost |
+| Gebruik Oost Koppeling 1 | Gepland | | | | | | Koppeling 1 | | | | Gemeente Oost | Gemeente Oost |
+| Gebruik Oost Koppeling 3 | In gebruik | | | | | | Koppeling 3 | | | | Gemeente Oost | Gemeente Oost |
+| Gebruik West Zaaksysteem | In gebruik | SaaS | | | | Zaaksysteem | | Generiek zaakafhandelcomponent | | Wim | Gemeente West | Gemeente West |
+| Gebruik West Burgerloket | In gebruik | | | | | Burgerloket | | Mijngemeentecomponent | | Wim | Gemeente West | Gemeente West |
+| Gebruik Ring Belastingsysteem | In gebruik | | | | | Belastingsysteem | | Belastingencomponent | Gemeente West | Wim | Samenwerking Ring | Samenwerking Ring |
+
+| Gebruik | Betreft versie | Versiestatus |
+|---|---|---|
+| Gebruik Oost Zaaksysteem | Zaaksysteem 2.0 | In productie |
+| Gebruik Oost Belastingsysteem | Belastingsysteem 1.0 | Gepland |
+| Gebruik West Zaaksysteem | Zaaksysteem 1.0 | Uit te faseren |
+| Gebruik West Burgerloket | Burgerloket 1.0 | In productie |
+| Gebruik Ring Belastingsysteem | Belastingsysteem 1.0 | In productie |
 
 | Gebruik | Draait op | Hostinglocatie | Jurisdictie |
 |---|---|---|---|
@@ -162,9 +170,9 @@ Tenzij de tabel iets anders noemt: Omschrijving: Verzonnen dienst voor de tests;
 | Testrapport Zaaksysteem | Testrapport | 2 maanden geleden | `www.noord.example/testrapport` | | Compliancy van Zaaksysteem met StUF ZKN 3.10 | | |
 | DPIA Oost | DPIA | | | Nee | | Gebruik Oost Zaaksysteem | |
 
-| Overeenkomstnaam | Overeenkomsttype | Ingangsdatum | Gedeeld | Betreft | Is gesloten door (Aanbieder) | Is gesloten door (Afnemer) |
-|---|---|---|---|---|---|---|
-| Abonnement Zaaksysteem | Abonnement | 1 jaar geleden | Nee | Gebruik Oost Zaaksysteem | Leverancier Noord | Gemeente Oost |
+| Overeenkomstnaam | Overeenkomsttype | Ingangsdatum | Kenmerk | Overeenkomststatus | Datum ondertekening | Gedeeld | Betreft | Is gesloten door (Aanbieder) | Is gesloten door (Afnemer) |
+|---|---|---|---|---|---|---|---|---|---|
+| Verwerkersovereenkomst Zaaksysteem | Verwerkersovereenkomst | 1 jaar geleden | VWO-001 | Van kracht | 1 jaar geleden | Nee | Gebruik Oost Zaaksysteem | Leverancier Noord | Gemeente Oost |
 
 ## Referentiearchitectuur
 

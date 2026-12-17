@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Data-migratie
 pve:
 - '30'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-17
 ---
 
 # Data-migratie: omzettingstabellen
@@ -176,8 +176,8 @@ Bron: het applicatieportfolio (*Gemma uses product*).
 | `pakket_id` | Gebruik *betreft* Softwareproduct | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `pakketversie_id` | Gebruik *betreft versie* Softwareversie | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | rij zonder organisatie of zonder applicatie | gaat niet mee; in het migratieverslag | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `gebruik_status` | Gebruiksstatus, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `gebruik_datum_ingang_status` | Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `gebruik_status` | Versiestatus van de versie, en de Gebruiksstatus, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `gebruik_datum_ingang_status` | Datum versiestatus; bij Gepland en Niet meer in gebruik ook Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `gebruik_omschrijving` | Interne notitie; bij samenvoegen die van de rij met de laatste mutatiedatum, de andere in het migratieverslag | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `pakketversie_gebruik_technologie` | Hostingoptie, zelfde waarden als bij [ondersteunde technologie](#waarden-ondersteunde-technologie) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | *Gemma uses reference component* (`referentiecomponenten_id`) | *wordt gebruikt voor*, alle van de samengevoegde regels | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
@@ -187,13 +187,15 @@ Bron: het applicatieportfolio (*Gemma uses product*).
 
 ### Waarden: gebruiksstatus
 
-| Huidig | Naar | Basis |
-|---|---|---|
-| Gepland | gepland | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| In productie | in productie | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| Uit te faseren | uit te faseren | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| Uitgefaseerd | uitgefaseerd | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| leeg | geen waarde; *onvolledig* | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+| Huidig | Versiestatus | Gebruiksstatus | Basis |
+|---|---|---|---|
+| Gepland | gepland | gepland | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md); besluit van de redacteur, 2026-12-17 |
+| In productie | in productie | in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md); besluit van de redacteur, 2026-12-17 |
+| Uit te faseren | uit te faseren | in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md); besluit van de redacteur, 2026-12-17 |
+| Uitgefaseerd | uitgefaseerd | niet meer in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md); besluit van de redacteur, 2026-12-17 |
+| leeg | geen waarde; *onvolledig* | geen waarde; *onvolledig* | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
+
+Zonder versie, en bij een koppeling, is er alleen een gebruiksstatus. De huidige datum bij Uit te faseren gaat ongewijzigd mee, ook al is dat in het nieuwe model de geplande einddatum; de afnemer past haar zo nodig aan.
 
 Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren).
 
@@ -209,7 +211,7 @@ Samenvoegen per afnemer en applicatie, ook de status: [Data-migratie 30](data-mi
 | `connection_protocol` | Protocol van het gebruik van de koppeling door die afnemer, zie hieronder | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `norm_version_id` | Het gebruik van de koppeling door die afnemer *implementeert* de Standaardversie op `field_guid` van de node norm version (besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren)); de koppeling krijgt geen aansluiting | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `connection_state` | Gebruiksstatus van het gebruik van de koppeling, zie [Waarden: gebruiksstatus](#waarden-gebruiksstatus) | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
-| `state_date` | Datum gebruiksstatus | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
+| `state_date` | Datum gebruiksstatus, alleen bij Gepland en Niet meer in gebruik | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `additionial_information` | Interne notitie van het gebruik, niet de Toelichting van de koppeling: het is de tekst van de afnemer | [SQL](../../bronduidingen/documenten/datamigratie-sql-2026-12-03.md) |
 | `organisation_id`, `samenwerking_id` | Gebruik van de Koppeling door die afnemer; registraties met dezelfde kanten, richting en intermediair, ook met A en B omgewisseld en de richting omgekeerd, worden één Koppeling (R10), zonder ondersteuningsniveaus, met als registrator VNG en Registratiebeheerder VNG (R3) | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |
 | type norm, custom, unknown | niet migreren: het is afgeleid uit `norm_version_id` (met standaardversie norm, zonder custom). Maatwerk van het gebruik volgt dezelfde regel: met standaardversie nee, zonder ja | besluit, [30](data-migratie.md#30-gegevens-uit-de-huidige-catalogus-migreren) |

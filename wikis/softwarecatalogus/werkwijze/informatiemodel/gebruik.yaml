@@ -3,7 +3,7 @@ begrippen:
   naam: Gebruik
   soort: entiteit
   archi: id-339668af997f442290e485a73a5c72f2
-  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het betreft een softwareproduct, een dienst of een koppeling (R6), met nul of meer versies van dat softwareproduct, en heeft een gebruiksstatus met datum. Een afnemer heeft één gebruik per applicatie, dienst of koppeling ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)).'
+  definitie: '"Feitelijke afname of inzet van een product". Een afnemer registreert het; het betreft een softwareproduct, een dienst of een koppeling (R6), met nul of meer versies van dat softwareproduct, en heeft een gebruiksstatus; elke versie heeft een eigen status met datum, om een upgrade te plannen. Een afnemer heeft één gebruik per applicatie, dienst of koppeling ([Gebruik 35](../eisen/gebruik.md#35-applicaties-toevoegen-aan-het-applicatieoverzicht)), behalve na een herindeling: dan heeft zij er een per gemeente van herkomst, tot zij de gegevens heeft samengevoegd ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen)).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik (voorzieninggebruik); besluit van de redacteur, 2026-12-03 (nul of meer versies; één gebruik per afnemer)'
   andere_termen: 'PvE: gebruikte pakketten. AMEFF-export: *is afnemer van*, afgeleid uit het gebruik'
   giv:
@@ -14,7 +14,7 @@ begrippen:
     naam: Gebruiksstatus
     ui:
       label: Status van het gebruik
-    definitie: Status van het gebruik volgens de afnemer.
+    definitie: Of de afnemer het softwareproduct, de dienst of de koppeling gebruikt; de status per versie staat bij *betreft versie*.
     type: waardenlijst
     waardenlijst: gebruiksstatus
     kardinaliteit: '1'
@@ -24,9 +24,10 @@ begrippen:
   - id: datum-gebruiksstatus
     naam: Datum gebruiksstatus
     ui:
-      label: Datum waarop de status ingaat
-      toelichting: Mag in het verleden of in de toekomst liggen.
-    definitie: Datum waarop de status inging of ingaat.
+      label: Datum bij de status
+      toelichting: 'Bij Gepland: vanaf wanneer je organisatie het wil gebruiken. Bij Niet meer in gebruik: vanaf wanneer je organisatie stopt of stopte.'
+    definitie: 'Bij Gepland de datum waarop het gebruik naar verwachting begint, bij Niet meer in gebruik de datum waarop het stopt of stopte.'
+    regel: Alleen bij Gepland en Niet meer in gebruik, en niet verplicht; mag in de toekomst liggen. Bij Niet meer in gebruik met een datum in de toekomst is het tot die datum nog in gebruik.
     type: datum
     kardinaliteit: 0..1
     bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik); [Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties); besluit van de redacteur, 2026-12-03 (kardinaliteit)'
@@ -43,6 +44,18 @@ begrippen:
     waardenlijst: bevestigingsstatus
     kardinaliteit: 0..1
     bron: '[PvE 8](../../bronduidingen/documenten/pve-bijlage-1-2.md); besluit van de redacteur, 2026-12-02 ([Aanbod 8](../eisen/aanbod.md#8-afnemers-van-een-applicatie-registreren), [Gebruik 38](../eisen/gebruik.md#38-voorgestelde-gebruiken-bevestigen))'
+    giv:
+      ontbreekt: true
+  - id: gemeente-van-herkomst
+    naam: Gemeente van herkomst
+    ui:
+      uitleg: De gemeente die dit gebruik vóór de herindeling registreerde.
+    definitie: Naam van de oude gemeente waarvan de nieuwe gemeente het gebruik bij een herindeling kreeg.
+    regel: Alleen bij een gebruik dat bij een herindeling is overgegaan; de naam blijft staan als de oude gemeente is verwijderd.
+    afgeleid: uit het kiezen van het gebruik door de oude gemeente.
+    type: tekst
+    kardinaliteit: 0..1
+    bron: 'besluit van de redacteur, 2026-12-17 ([Organisatie 65](../eisen/organisatie.md#65-organisaties-samenvoegen))'
     giv:
       ontbreekt: true
   - id: protocol
@@ -259,11 +272,36 @@ begrippen:
   kardinaliteit_van: 0..*
   kardinaliteit_naar: 0..*
   terugnaam: Heeft gebruik
-  definitie: De versies die de afnemer gebruikt, van het softwareproduct dat het gebruik betreft; nul of meer.
+  relatieklasse: Versiegebruik
+  definitie: De versies die de afnemer gebruikt, van het softwareproduct dat het gebruik betreft; nul of meer, elk met een eigen status.
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruik; besluit van de redacteur, 2026-12-03 (nul of meer versies)'
   giv:
     element: Voorzieninggebruik heeft betrekking op Voorzieningversie
     afwijking: nul of meer versies in plaats van precies één (besluit van de redacteur, 2026-12-03)
+  attributen:
+  - id: versiestatus
+    naam: Versiestatus
+    ui:
+      label: Status van de versie
+    definitie: Waar de afnemer staat met deze versie.
+    regel: 'Is het gebruik Niet meer in gebruik, dan is elke versie Uitgefaseerd; verder staat de versiestatus los van de gebruiksstatus.'
+    type: waardenlijst
+    waardenlijst: versiestatus
+    kardinaliteit: '1'
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+    giv:
+      element: status
+  - id: datum-versiestatus
+    naam: Datum versiestatus
+    ui:
+      label: Datum bij de versie
+      toelichting: Wanneer de status ingaat of inging; bij Uit te faseren de dag waarop je van de versie af wilt zijn.
+    definitie: Datum waarop de versiestatus ingaat of inging; bij Uit te faseren de geplande einddatum.
+    type: datum
+    kardinaliteit: 0..1
+    bron: 'besluit van de redacteur, 2026-12-17 ([Gebruik 37](../eisen/gebruik.md#37-alle-informatie-over-de-eigen-applicaties))'
+    giv:
+      element: datumInwerktreding
 - id: is-voor
   naam: Wordt gebruikt voor
   ui:
@@ -447,9 +485,43 @@ begrippen:
   naam: Gebruiksstatus
   soort: waardenlijst
   archi: id-0d8c327b29234f7ab00b53b30845f761
-  definitie: 'Status van een gebruik volgens de afnemer, met de datum waarop zij inging: gepland, in productie, uit te faseren, uitgefaseerd.'
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
-  andere_termen: 'Archi-model tot 2026-12-03: Status en datum gebruik'
+  definitie: 'Of een afnemer een softwareproduct, dienst of koppeling gebruikt: gepland, in gebruik, niet meer in gebruik. Een andere vraag dan de versiestatus, zoals bij een aanbieder de leverbaarheid naast de ondersteuningsstatus.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17 (drie waarden, los van de versie)'
+  andere_termen: 'Archi-model tot 2026-12-03: Status en datum gebruik. Eerder in de wiki: gepland, in productie, uit te faseren, uitgefaseerd; die waarden gelden nu per versie'
+  beheer: vast
+  giv:
+    element: Gebruikstatuslijst
+    afwijking: 'gepland is toegevoegd; niet meer in gebruik is uitgefaseerd in het GIV'
+- id: gebruik-gepland
+  naam: Gepland
+  ui:
+    uitleg: Nog niet in gebruik.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer is van plan het te gaan gebruiken.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17'
+- id: gebruik-in-gebruik
+  naam: In gebruik
+  ui:
+    uitleg: Je organisatie gebruikt het.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer gebruikt het.
+  bron: 'besluit van de redacteur, 2026-12-17'
+- id: gebruik-niet-meer-in-gebruik
+  naam: Niet meer in gebruik
+  ui:
+    uitleg: Je organisatie gebruikt het niet meer, of stopt op de datum die je invult.
+  soort: waarde
+  van: gebruiksstatus
+  definitie: De afnemer gebruikt het niet meer, of stopt ermee op de ingevulde datum.
+  bron: 'besluit van de redacteur, 2026-12-17'
+- id: versiestatus
+  naam: Versiestatus
+  soort: waardenlijst
+  definitie: 'Waar een afnemer staat met een versie die zij gebruikt of gaat gebruiken: gepland, in productie, uit te faseren, uitgefaseerd.'
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17 (per versie)'
+  andere_termen: 'Huidige catalogus: de status van het gebruik van een pakketversie'
   beheer: vast
   giv:
     element: Gebruikstatuslijst
@@ -457,40 +529,40 @@ begrippen:
 - id: gepland
   naam: Gepland
   ui:
-    uitleg: Nog niet in gebruik.
+    uitleg: Je organisatie stapt over op deze versie.
   soort: waarde
-  van: gebruiksstatus
-  definitie: De afnemer is van plan het te gaan gebruiken.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  van: versiestatus
+  definitie: De afnemer gaat deze versie gebruiken.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17'
 - id: in-productie
   naam: In productie
   ui:
-    uitleg: In gebruik.
+    uitleg: Je organisatie gebruikt deze versie.
   soort: waarde
-  van: gebruiksstatus
-  definitie: De afnemer gebruikt het.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  van: versiestatus
+  definitie: De afnemer gebruikt deze versie.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17'
 - id: uit-te-faseren
   naam: Uit te faseren
   ui:
-    uitleg: Wordt afgebouwd.
+    uitleg: Je organisatie gebruikt deze versie nog, maar stapt ervan af.
   soort: waarde
-  van: gebruiksstatus
-  definitie: De afnemer gebruikt het nog, maar bouwt het af.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  van: versiestatus
+  definitie: De afnemer gebruikt deze versie nog, maar bouwt haar af.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17'
 - id: uitgefaseerd
   naam: Uitgefaseerd
   ui:
-    uitleg: Niet meer in gebruik.
+    uitleg: Je organisatie gebruikt deze versie niet meer.
   soort: waarde
-  van: gebruiksstatus
-  definitie: De afnemer gebruikt het niet meer.
-  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-02 (naam)'
+  van: versiestatus
+  definitie: De afnemer gebruikt deze versie niet meer.
+  bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#gebruik), Gebruiksstatus; besluit van de redacteur, 2026-12-17'
 - id: biv-niveau
   naam: BIV-niveau
   soort: waardenlijst
   beheer: functioneel beheerder
-  definitie: 'Niveau van beschikbaarheid, integriteit en vertrouwelijkheid in een BIV-classificatie: laag, midden, hoog. *Afgeleid:* het GIV heeft vrije tekst, en laag, midden, hoog is een gangbare indeling; de GEMMA geeft de BIV-referentie van een referentiecomponent als 1, 2 of 3; ter bevestiging aan de product owner ([todo](../../todo.md)). Dezelfde lijst voor de BIV-classificatie van een gebruik en de BIV-referentie van een referentiecomponent, zodat de referentie als startpunt dient (besluit van de redacteur, 2026-12-12).'
+  definitie: 'Niveau van beschikbaarheid, integriteit en vertrouwelijkheid in een BIV-classificatie: laag, midden, hoog. De GEMMA geeft de BIV-referentie van een referentiecomponent als 1, 2 of 3: 1 is laag, 2 is midden, 3 is hoog (besluit van de redacteur, 2026-12-17). Het GIV heeft vrije tekst. Dezelfde lijst voor de BIV-classificatie van een gebruik en de BIV-referentie van een referentiecomponent, zodat de referentie als startpunt dient (besluit van de redacteur, 2026-12-12).'
   bron: '[GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md); besluit van de redacteur, 2026-12-03'
   giv:
     element: BIV-classificatiegegevens

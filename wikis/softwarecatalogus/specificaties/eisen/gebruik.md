@@ -19,7 +19,7 @@ pve:
 - '44'
 - '45'
 - '46'
-bijgewerkt: 2026-12-16
+bijgewerkt: 2026-12-17
 ---
 
 # Gebruik
@@ -36,7 +36,7 @@ Swimlane van het proces rond het gebruik, met per taak de PvE-eis. Bron van de p
 
 Wat elke bron hier levert (zie de [Leeswijzer](../leeswijzer.md#bronnen)):
 
-- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik): een gebruik dat een applicatie, dienst of koppeling *betreft*, met de versie als optie, een gebruiksstatus met datum, de referentieconcepten waarvoor het *wordt gebruikt*, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; gebruik dat *is voor deelnemer* van een samenwerking.
+- [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik): een gebruik dat een applicatie, dienst of koppeling *betreft*, met de versies als optie, elk met een eigen status, een gebruiksstatus, de referentieconcepten waarvoor het *wordt gebruikt*, een contactpersoon en overeenkomsten; koppelingen tussen applicaties of met een buitengemeentelijke voorziening; gebruik dat *is voor deelnemer* van een samenwerking.
 - [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md): dat gebruik en koppelingen over een applicatie gaan en niet over een versie, is een *bewuste afwijking* met PvE 40 als reden.
 - [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md): de referentiecomponenten, standaarden en buitengemeentelijke voorzieningen.
 - [Gebruikers en autorisatie](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md): wie het gebruik van anderen ziet (§6) en wie wat mag (§12).
@@ -209,8 +209,8 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 36 | "Als gebruik-beheerder wil ik contractinformatie zoals looptijd, prijs en verlengingsopties kunnen toevoegen, zodat er meer markttransparantie is en gezamenlijke inkooptrajecten makkelijker te organiseren zijn. Deze informatie is alleen zichtbaar voor gemeenten, samenwerkingsverbanden en VNG." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder kan bij een gebruik de overeenkomst met de aanbieder vastleggen, met contractinformatie zoals looptijd, prijs en verlengingsopties, zodat er meer markttransparantie is en gezamenlijke inkoop makkelijker wordt. Hij kiest of hij de overeenkomst deelt met andere afnemers. Alleen gemeenten, samenwerkingen en VNG zien die informatie; aanbieders niet. |
-| Informatiemodel | Overeenkomst met Overeenkomsttype en Gedeeld, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
+| Omschrijving | Een gebruik-beheerder kan bij een gebruik de overeenkomst met de aanbieder vastleggen, met contractinformatie zoals looptijd, prijs en verlengingsopties, zodat er meer markttransparantie is en gezamenlijke inkoop makkelijker wordt. In de eerste oplevering zijn dat de verwerkersovereenkomst en de dienstverleningsovereenkomst, zonder prijs en verlengingsopties. Hij kiest of hij de overeenkomst deelt met andere afnemers, binnen wat de functioneel beheerder per soort instelde. Alleen gemeenten, samenwerkingen en VNG zien die informatie; aanbieders niet. |
+| Informatiemodel | Overeenkomst met Overeenkomsttype, Kenmerk, Overeenkomststatus, Looptijd, Datum ondertekening, Volgende beoordelingsdatum en Gedeeld, die een Gebruik *betreft* en die Aanbieder en Afnemer *sluiten* ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -221,6 +221,7 @@ Geen.
 
 - [C5 Overeenkomst vastleggen](#c5-overeenkomst-vastleggen)
 - [C6 Contractinformatie bekijken](#c6-contractinformatie-bekijken)
+- [C14 Delen per soort instellen](beheren-content-en-configuratie.md#c14-delen-per-soort-instellen)
 
 **Conflicten**
 
@@ -228,17 +229,16 @@ Geen.
 
 **Open vragen**
 
-- **Eis of wens.** Een besluitnemer gaf [#17](../../bronduidingen/issues/17.md) het label `Buiten scope oplevering`, en de opdrachtnemer stelde voor er een wens van te maken. Blijft PvE 36 een eis, en komt de overeenkomst al in de eerste oplevering of later? *Vraag aan de product owner* ([todo](../../todo.md)).
-- **Delen van overeenkomsten en documenten.** Wie bepaalt of een overeenkomst of document gedeeld wordt ([37](#37-alle-informatie-over-de-eigen-applicaties))? Suggestie: de functioneel beheerder stelt per documenttype en overeenkomsttype in of het standaard gedeeld wordt, of dat de gebruik-beheerder het kiest. *Vraag aan de product owner* ([todo](../../todo.md)).
-- **Kosten met of zonder btw.** Zijn de eenmalige en jaarlijkse kosten inclusief of exclusief btw ([C5](#c5-overeenkomst-vastleggen))? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Contracten in een latere oplevering.** De soorten Gebruiksrecht en Abonnement, de prijs en de verlengingsopties, die PvE 36 vraagt, komen niet in de eerste oplevering (besluit van de redacteur, 2026-12-17). De opdrachtgever moet het uitstel nog bevestigen ([todo](../../todo.md)).
+- **Kosten met of zonder btw.** Zijn de eenmalige en jaarlijkse kosten inclusief of exclusief btw? Pas nodig bij de latere oplevering ([todo](../../todo.md)).
 
 ### 37 Alle informatie over de eigen applicaties
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 37 | "Als gebruik-beheerder wil ik alle informatie over mijn applicaties in de softwarecatalogus kunnen invoeren, zodat ik een volledig overzicht heb van mijn applicatielandschap, dat ik kan gebruiken voor marktoriëntatie, architectuur, inkoop en leveranciersvraagstukken." Rol: Gebruik-beheerder; organisatie: Gemeente, Samenwerkingsverband. |
-| Omschrijving | Een gebruik-beheerder legt bij elk gebruik de gegevens van het informatiemodel vast: gebruiksstatus met datum, versie, de referentiecomponenten waarvoor zijn organisatie de applicatie gebruikt, BIV-classificatie, risico's en maatregelen, contactpersoon, overeenkomsten en documenten. Kennis die hij met andere gemeenten en samenwerkingen deelt, schrijft hij in een toelichting; wat intern blijft, in een interne notitie. Andere gemeenten en samenwerkingen zien alles, behalve de interne notitie, de risico's en maatregelen en de documenten die hij intern houdt. |
-| Informatiemodel | Gebruik met Gebruiksstatus, *betreft versie* Softwareversie, *wordt gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse, Toelichting, Interne notitie en *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Overeenkomst en Document bij een Gebruik ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
+| Omschrijving | Een gebruik-beheerder legt bij elk gebruik de gegevens van het informatiemodel vast: gebruiksstatus, versies met hun status en datum, de referentiecomponenten waarvoor zijn organisatie de applicatie gebruikt, BIV-classificatie, risico's en maatregelen, contactpersoon, overeenkomsten en documenten. Kennis die hij met andere gemeenten en samenwerkingen deelt, schrijft hij in een toelichting; wat intern blijft, in een interne notitie. Andere gemeenten en samenwerkingen zien alles, behalve de interne notitie, de risico's en maatregelen en de documenten die hij intern houdt. |
+| Informatiemodel | Gebruik met Gebruiksstatus, *betreft versie* Softwareversie met Versiestatus, *wordt gebruikt voor* Referentieconcept, BIV-classificatie, IBP-risicoanalyse, Toelichting, Interne notitie en *heeft contactpersoon* Gebruikersaccount ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)); Overeenkomst en Document bij een Gebruik ([GIV-Gemeenten, Documentatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#documentatie)). |
 | Type | Functioneel — registratie; niet-functioneel — beveiliging (inzage) |
 | Prioriteit | Eis |
 | Herkomst | aanvullend |
@@ -253,6 +253,7 @@ Geen.
 - [C5 Overeenkomst vastleggen](#c5-overeenkomst-vastleggen)
 - [C10 Gebruik van een samenwerking bekijken](#c10-gebruik-van-een-samenwerking-bekijken)
 - [C32 Toelichting bij het gebruik geven](#c32-toelichting-bij-het-gebruik-geven)
+- [C14 Delen per soort instellen](beheren-content-en-configuratie.md#c14-delen-per-soort-instellen)
 
 **Conflicten**
 
@@ -260,9 +261,7 @@ Geen.
 
 **Open vragen**
 
-- **BIV-niveau.** Het model kent laag, midden en hoog; geen bron bevestigt die indeling ([C3](#c3-biv-classificatie-vastleggen)). *Vraag aan de product owner* ([todo](../../todo.md)).
-- **Delen van documenten.** Wie bepaalt of een document gedeeld wordt: zie [36](#36-contractinformatie). *Vraag aan de product owner* ([todo](../../todo.md)).
-- **BIV-referentie als startpunt.** Een referentiecomponent heeft een BIV-referentie uit de GEMMA, het startpunt voor de eigen BIV-classificatie ([GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md#referentiecomponent)); hoe de gebruik-beheerder haar ziet en gebruikt, zegt geen eis. *Vraag aan de product owner* ([todo](../../todo.md)).
+- **BIV-referentie tonen.** De BIV-waarden uit de GEMMA bij het invullen tonen hoort bij de IBD-wensen ([todo](../../todo.md#doorgeschoven-naar-andere-functiegebieden)).
 
 ### 38 Voorgestelde gebruiken bevestigen
 
@@ -528,7 +527,7 @@ De gebruik-beheerder voegt een applicatie toe aan het applicatieoverzicht van de
 
 - dat begint met één handeling, bij elke applicatie in een zoekresultaat, in een overzicht en op haar eigen pagina; systeemsoftware en een dienst *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))* voegt hij net zo toe;
 - de applicatie en de aanbieder zijn dan ingevuld;
-- heeft zijn organisatie al een gebruik van de applicatie, dan meldt de catalogus dat, en opent hij dat gebruik; een tweede is er niet;
+- heeft zijn organisatie al een gebruik van de applicatie, dan meldt de catalogus dat, en opent hij dat gebruik; een tweede is er niet, behalve na een herindeling ([Organisatie, C39](organisatie.md#c39-gebruik-kiezen-voor-de-nieuwe-gemeente));
 - registreerde een samenwerking het gebruik voor zijn gemeente, dan waarschuwt de catalogus, en kan hij doorgaan;
 - is de applicatie niet meer leverbaar, dan waarschuwt de catalogus, met de aanbieder, de datum en dat hij het gebruik toch kan registreren.
 
@@ -547,7 +546,12 @@ De gebruik-beheerder voegt een applicatie toe aan het applicatieoverzicht van de
 De gebruik-beheerder legt vast hoe zijn organisatie de software gebruikt:
 
 - verplicht zijn de gebruiksstatus en waarvoor zij de software gebruikt: minstens één referentiecomponent bij een applicatie, minstens één technologiecomponent bij systeemsoftware, uit die waarvoor de aanbieder haar geschikt opgaf;
-- als hij wil, kiest hij de versies, de datum waarop de status inging of ingaat, en contactpersonen;
+- de gebruiksstatus zegt of zijn organisatie de software gebruikt: Gepland, In gebruik of Niet meer in gebruik; bij Gepland en Niet meer in gebruik vult hij, als hij wil, een datum in;
+- bij Niet meer in gebruik met een datum in de toekomst geldt de software tot die datum als in gebruik;
+- verstrijkt de datum bij Gepland, dan blijft de gebruiksstatus Gepland, tot de gebruik-beheerder hem wijzigt;
+- als hij wil, kiest hij contactpersonen, en de versies, om een upgrade te plannen: elke versie heeft een eigen status, Gepland, In productie, Uit te faseren of Uitgefaseerd, en als hij wil een datum;
+- is de software niet meer in gebruik, dan worden al haar versies Uitgefaseerd *(automatisch)*; verder vergelijkt de catalogus de twee statussen niet;
+- over een versie die Uitgefaseerd is, krijgt hij geen signalen over de ondersteuning; in de cijfers over de ondersteuning telt een versie mee als zij In productie of Uit te faseren is;
 - kiest hij een versie met einde ondersteuning, dan waarschuwt de catalogus; de gebruiksstatus bepaalt hij altijd zelf;
 - zonder versie hoeft hij bij een upgrade niets te wijzigen.
 
@@ -556,10 +560,11 @@ De titel van het formulier en van de pagina zegt wat het gebruik betreft: een ap
 <dl><dd><small><em>Test</em>
 
 - Pieter: open bij Archiefpakket de keuzelijst van *Gebruikt voor* → Alleen Archiefbeheercomponent.
-- Pieter: kies *Status van het gebruik* In productie en sla op zonder *Gebruikt voor* → Een foutmelding: kies er minstens één.
-- Pieter: kies Archiefbeheercomponent, en bij *Versies in gebruik* 1.0 → Een waarschuwing dat versie 1.0 niet meer wordt ondersteund.
-- Pieter: sla op → Archiefpakket staat in het applicatieoverzicht van Gemeente Oost, met In productie.
-- Pieter: wijzig bij Belastingsysteem *Status van het gebruik* in In productie, met bij *Datum waarop de status ingaat* vandaag → Opgeslagen.
+- Pieter: kies *Status van het gebruik* In gebruik en sla op zonder *Gebruikt voor* → Een foutmelding: kies er minstens één.
+- Pieter: kies Archiefbeheercomponent, en bij *Versies in gebruik* 1.0 met *Status van de versie* In productie → Een waarschuwing dat versie 1.0 niet meer wordt ondersteund.
+- Pieter: sla op → Archiefpakket staat in het applicatieoverzicht van Gemeente Oost, met In gebruik.
+- Pieter: wijzig bij Belastingsysteem *Status van het gebruik* in In gebruik → Opgeslagen; er is geen veld voor een datum.
+- Testrapport: een applicatie met versie 1.0 Uit te faseren en versie 2.0 Gepland, elk met een datum, blijft In gebruik; op Niet meer in gebruik met een datum in de toekomst telt zij tot die datum mee, en daarna zijn beide versies Uitgefaseerd.
 - Systeemsoftware is nog niet te testen: in de GEMMA-release van 2026-10-02 zijn de technologiecomponenten in ontwikkeling, en zulke concepten toont de catalogus niet.
 
 </small>
@@ -583,7 +588,7 @@ De gebruik-beheerder legt bij een gebruik vast wat niet in de andere gegevens pa
 
 - een interne notitie;
 - risico's voor informatiebeveiliging en privacy, en maatregelen;
-- documenten, als link of als bestand; per document kiest hij of het gedeeld wordt met andere gemeenten en samenwerkingen of intern is, en zonder keuze is het intern.
+- documenten, als link of als bestand; per document kiest hij of het gedeeld wordt of intern is. De standaardkeuze, het advies daarbij en met wie delen mag, volgen uit de soort document ([Beheren content en configuratie, C14](beheren-content-en-configuratie.md#c14-delen-per-soort-instellen)).
 
 De notitie, de risico's, de maatregelen en de interne documenten ziet alleen de eigen organisatie. Al het andere van een gebruik zien ook andere gemeenten en samenwerkingen en VNG; voor een overeenkomst geldt Contractinformatie bekijken ([C6](#c6-contractinformatie-bekijken)). Dat geldt ook voor exports en API's.
 
@@ -618,16 +623,20 @@ De gebruik-beheerder geeft bij een gebruik van de eigen organisatie, als hij wil
 
 #### C5 Overeenkomst vastleggen
 
-De gebruik-beheerder legt, als hij wil, een overeenkomst vast voor een of meer gebruiken van de eigen organisatie:
+De gebruik-beheerder legt, als hij wil, een overeenkomst vast voor een of meer gebruiken van software of een dienst van de eigen organisatie:
 
-- verplicht zijn de overeenkomstnaam, de soort overeenkomst, de ingangsdatum, de aanbieder en of hij haar deelt met andere gemeenten en samenwerkingen;
-- als hij wil, vult hij de afloopdatum, de eenmalige en jaarlijkse kosten en de verlengingsopties in;
-- bij een raamovereenkomst voor meer gemeenten legt elke gemeente haar eigen overeenkomst vast.
+- te kiezen zijn de verwerkersovereenkomst en de dienstverleningsovereenkomst; bij een verwerkersovereenkomst is zijn organisatie de verwerkingsverantwoordelijke en de aanbieder de verwerker;
+- verplicht zijn de overeenkomstnaam, het kenmerk, de soort, de status, de ingangsdatum en de aanbieder, en behalve bij In voorbereiding de datum van ondertekening;
+- het kenmerk is uniek binnen zijn organisatie;
+- als hij wil, vult hij de einddatum en de volgende beoordelingsdatum in, en voegt hij de ondertekende overeenkomst toe, als link of als bestand;
+- hij kiest of hij haar deelt; de standaardkeuze, het advies daarbij en met wie delen mag, volgen uit de soort overeenkomst ([Beheren content en configuratie, C14](beheren-content-en-configuratie.md#c14-delen-per-soort-instellen));
+- bij een raamovereenkomst voor meer gemeenten legt elke gemeente haar eigen overeenkomst vast;
+- *latere oplevering:* de soorten Gebruiksrecht en Abonnement, de eenmalige en jaarlijkse kosten en de verlengingsopties.
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: registreer bij het gebruik van Archiefpakket een overeenkomst, met *Overeenkomstnaam* Licentie Archief, *Soort overeenkomst* Gebruiksrecht, *Looptijd: Ingangsdatum* vandaag, *Prijs: Jaarlijkse kosten* 12000 en *Aanbieder* Leverancier Noord, en sla op → Een foutmelding bij *Delen met andere afnemers?*.
-- Pieter: kies Ja en sla op → Licentie Archief staat bij *Overeenkomsten*, met € 12.000,00 per jaar.
+- Pieter: registreer bij het gebruik van Archiefpakket een overeenkomst, met *Overeenkomstnaam* Verwerking Archief, *Soort overeenkomst* Verwerkersovereenkomst, *Status van de overeenkomst* Van kracht, *Looptijd: Ingangsdatum* vandaag, *Aanbieder* Leverancier Noord en bij *Kenmerk* VWO-001, en sla op → Foutmeldingen: *Datum ondertekening* ontbreekt, en het kenmerk is al gebruikt. Bij *Delen met andere afnemers?* staat Nee.
+- Pieter: vul bij *Kenmerk* VWO-002 in, bij *Datum ondertekening* vandaag, kies bij *Delen met andere afnemers?* Ja en sla op → Verwerking Archief staat bij *Overeenkomsten*.
 
 </small>
 </dd></dl>
@@ -636,15 +645,15 @@ De gebruik-beheerder legt, als hij wil, een overeenkomst vast voor een of meer g
 
 Wie een overeenkomst ziet, hangt af van of zij gedeeld is:
 
-- een gedeelde overeenkomst zien gemeenten, samenwerkingen en VNG;
+- een gedeelde overeenkomst zien gemeenten, samenwerkingen en VNG, voor zover de functioneel beheerder delen met hen toestaat voor die soort overeenkomst;
 - een overeenkomst die niet gedeeld is, ziet alleen de organisatie die haar vastlegde;
 - een leverancier of community ziet geen enkele overeenkomst, ook niet een waarbij zij zelf partij is.
 
 <dl><dd><small><em>Test</em>
 
-- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Archiefpakket → Licentie Archief, met looptijd en prijs.
+- Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Archiefpakket → Verwerking Archief, met status en looptijd.
 - Wim: open daar het gebruik van Zaaksysteem → Geen overeenkomst.
-- Vera: open in het applicatieoverzicht van Gemeente Oost beide gebruiken → Alleen Licentie Archief.
+- Vera: open in het applicatieoverzicht van Gemeente Oost beide gebruiken → Alleen Verwerking Archief.
 - Sanne: open Archiefpakket en klik op het aantal afnemers → Gemeente Oost, zonder overeenkomst.
 
 </small>
@@ -652,14 +661,14 @@ Wie een overeenkomst ziet, hangt af van of zij gedeeld is:
 
 #### C7 Gebruik verwijderen
 
-De gebruik-beheerder verwijdert een gebruik van de eigen organisatie, bijvoorbeeld omdat het per vergissing is geregistreerd; gebruikt zijn organisatie de software niet meer, dan kiest hij de gebruiksstatus Uitgefaseerd:
+De gebruik-beheerder verwijdert een gebruik van de eigen organisatie, bijvoorbeeld omdat het per vergissing is geregistreerd; gebruikt zijn organisatie de software niet meer, dan kiest hij de gebruiksstatus Niet meer in gebruik:
 
 - vooraf noemt een waarschuwing wat mee vervalt: de documenten bij het gebruik, en de overeenkomsten en afgenomen diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))* die alleen bij dit gebruik horen;
 - een gebruik dat een samenwerking registreerde, verwijdert alleen de samenwerking.
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: verwijder het gebruik van Archiefpakket → Een waarschuwing dat Licentie Archief vervalt; annuleer.
+- Pieter: verwijder het gebruik van Archiefpakket → Een waarschuwing dat Verwerking Archief vervalt; annuleer.
 - Wim: kies Gemeente West en verwijder in het applicatieoverzicht Belastingsysteem → Dat kan niet: Samenwerking Ring registreerde dit gebruik.
 
 </small>
@@ -701,7 +710,7 @@ De gebruik-beheerder van een samenwerking registreert één gebruik, en kiest vo
 
 <dl><dd><small><em>Test</em>
 
-- Wim: voeg voor Samenwerking Ring Servicebus toe, met *Status van het gebruik* In productie, bij *Gebruikt voor* Gemeentelijke servicebuscomponent en *Interne notitie* Beheer door Ring → Bij *Deelnemende gemeenten* zijn alleen Oost, West en Dal te kiezen.
+- Wim: voeg voor Samenwerking Ring Servicebus toe, met *Status van het gebruik* In gebruik, bij *Gebruikt voor* Gemeentelijke servicebuscomponent en *Interne notitie* Beheer door Ring → Bij *Deelnemende gemeenten* zijn alleen Oost, West en Dal te kiezen.
 - Wim: kies alle deelnemers en haal Gemeente West weer weg → Oost en Dal zijn gekozen.
 - Wim: kies bij *Gebruikt de samenwerking dit zelf ook?* Ja en sla op → Servicebus staat in het applicatieoverzicht van Samenwerking Ring.
 - Wim: wissel naar Gemeente West en open het applicatieoverzicht → Servicebus staat er niet in.
@@ -788,7 +797,7 @@ Hij houdt dit altijd zelf bij, ook als een aanbieder of VNG de gegevens van de k
 
 <dl><dd><small><em>Test</em>
 
-- Wim: kies bij koppeling 1 *Status van het gebruik* In productie en sla op → Een foutmelding: kies een standaard, maatwerk of weet ik niet.
+- Wim: kies bij koppeling 1 *Status van het gebruik* In gebruik en sla op → Een foutmelding: kies een standaard, maatwerk of weet ik niet.
 - Wim: open *Standaarden* → Bovenaan StUF ZKN 3.10.
 - Wim: kies StUF ZKN 3.10 en StUF BG 3.10, bij *Wisselt de koppeling ook gegevens uit die niet in een standaard zijn beschreven?* Ja en bij *Protocol* Webservice, en sla op → Koppeling 1 staat in het applicatieoverzicht van Gemeente West, met deze gegevens.
 - Pieter: open bij je gebruik van koppeling 3 *Standaarden* → Een melding dat er geen standaardversie is die beide kanten ondersteunen.
@@ -811,7 +820,7 @@ Bestaat de koppeling nog niet, dan registreert de gebruik-beheerder haar samen m
 
 - Wim: registreer voor Gemeente West een koppeling, met links Burgerloket en rechts Zaaksysteem → Geen bestaande koppelingen.
 - Wim: kies *Richting van de gegevens* Links en rechts, en open *Intermediair* → Alleen Servicebus.
-- Wim: kies Servicebus, weet ik niet en *Status van het gebruik* In productie, vul bij de *Toelichting* van de koppeling Statusberichten in, en sla op → De koppeling staat in het applicatieoverzicht van West, met *Gegevens bijgehouden door* Afnemer.
+- Wim: kies Servicebus, weet ik niet en *Status van het gebruik* In gebruik, vul bij de *Toelichting* van de koppeling Statusberichten in, en sla op → De koppeling staat in het applicatieoverzicht van West, met *Gegevens bijgehouden door* Afnemer.
 - Pieter: open de koppeling Burgerloket–Zaaksysteem → De *Toelichting* Statusberichten; je kunt haar niet wijzigen.
 - Bedrijfsobjecten zijn nog niet te testen: ze hebben in de GEMMA-release van 2026-10-02 geen status, en zulke concepten toont de catalogus niet.
 
@@ -1006,14 +1015,14 @@ Dekt: [Het eigen applicatieoverzicht filteren (31)](#31-het-eigen-applicatieover
 
 Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12; [#19](../../bronduidingen/issues/19.md) r3, r6; [#20](../../bronduidingen/issues/20.md) r3; [#105](../../bronduidingen/issues/105.md) r5.
 
-Een *afnemer* telt overal hetzelfde: zij heeft een bevestigd gebruik dat In productie of Uit te faseren is, of een samenwerking registreerde dat voor haar. De samenwerking telt zelf alleen mee als zij het ook zelf gebruikt, en een gemeente telt één keer.
+Een *afnemer* telt overal hetzelfde: zij heeft een bevestigd gebruik dat In gebruik is, of Niet meer in gebruik met een datum in de toekomst, of een samenwerking registreerde dat voor haar. De samenwerking telt zelf alleen mee als zij het ook zelf gebruikt, en een gemeente telt één keer.
 
 #### C24 Applicatieoverzicht filteren
 
 Wie een applicatieoverzicht ziet, filtert het tot de lijst die hij nodig heeft, ook om te plotten of te exporteren. Er zijn filters op:
 
 - referentiecomponent waarvoor de software wordt gebruikt, en aanbieder;
-- gebruiksstatus, en ondersteuningsstatus van de gebruikte versie;
+- gebruiksstatus, en per gebruikte versie haar status en ondersteuningsstatus;
 - soort gebruik: applicatie, koppeling of dienst *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*;
 - samenwerking die het gebruik registreerde;
 - hostingoptie en hostinglocatie *(wens: [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait))*;
@@ -1068,7 +1077,7 @@ Een gebruiker van een gemeente, samenwerking of VNG opent het applicatieoverzich
 De gebruiker ziet welke gemeenten en samenwerkingen het meest op de eigen organisatie lijken:
 
 - hij kiest waarop hij vergelijkt: al het gebruik, of alleen software, koppelingen of diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))*; zonder keuze is het al het gebruik;
-- per organisatie staan er een percentage en de aantallen: wat in beide applicatieoverzichten staat, gedeeld door wat in minstens één van beide staat; alleen bevestigd gebruik dat In productie of Uit te faseren is, telt mee;
+- per organisatie staan er een percentage en de aantallen: wat in beide applicatieoverzichten staat, gedeeld door wat in minstens één van beide staat; alleen bevestigd gebruik dat In gebruik is, telt mee;
 - de meest vergelijkbare staat bovenaan, en wie niets deelt, staat er niet bij;
 - hij filtert op samenwerking, en opent vanuit de lijst een applicatieoverzicht.
 
@@ -1076,7 +1085,7 @@ De gebruiker ziet welke gemeenten en samenwerkingen het meest op de eigen organi
 
 - Ria: open de vergelijkbare gemeenten van Gemeente Oost → Gemeente West met 29% (2 van 7) en Samenwerking Ring met 20% (1 van 5).
 - Ria: vergelijk alleen op software → Gemeente West met 50% (2 van 4) en Samenwerking Ring met 25% (1 van 4).
-- Ria: vergelijk alleen op koppelingen → Niemand: Gemeente Oost deelt geen koppeling die in productie is.
+- Ria: vergelijk alleen op koppelingen → Niemand: Gemeente Oost deelt geen koppeling die in gebruik is.
 - Ria: vergelijk weer op al het gebruik en filter op deelnemers van Samenwerking Ring → Alleen Gemeente West.
 
 </small>
@@ -1088,7 +1097,7 @@ Bij een applicatie staat hoeveel afnemers zij heeft. Een gebruiker van een gemee
 
 - hij ziet de namen van de afnemers, met de contactpersoon van hun gebruik;
 - gebruikt een gemeente haar via een samenwerking, dan staat de naam van de samenwerking erbij;
-- apart daarvan ziet hij, zonder dat zij meetellen: wie haar gepland of uitgefaseerd heeft, en de gebruiken die een aanbieder voorstelde en die nog niet zijn bevestigd.
+- apart daarvan ziet hij, zonder dat zij meetellen: wie haar gepland heeft of niet meer gebruikt, en de gebruiken die een aanbieder voorstelde en die nog niet zijn bevestigd.
 
 Een bezoeker ziet alleen het aantal.
 
@@ -1137,7 +1146,7 @@ De gebruiker ziet cijfers over het applicatieoverzicht van de eigen organisatie,
 - het aantal koppelingen met een standaard en het aantal met maatwerk; een koppeling met beide telt bij beide, en een koppeling met *weet ik niet* bij geen van beide;
 - de overgang naar de cloud: het aantal applicaties per hostingoptie, en per hostinglocatie in de Verenigde Staten, in de EU en in een ander land buiten de EU; een hostinglocatie die de functioneel beheerder toevoegt, telt apart; met meer dan één hostinglocatie telt zij als *meerdere*, en on-premises telt apart *(wens: [Aanbod 15](aanbod.md#15-waar-een-gebruikte-applicatie-draait))*.
 
-Een gebruik telt mee als het bevestigd is en In productie of Uit te faseren. Het landelijke gemiddelde is dat van alle gemeenten en samenwerkingen met minstens één zo'n gebruik, het andere dat van de tien meest vergelijkbare, gemeten over al het gebruik *(automatisch)*.
+Een gebruik telt mee als het bevestigd en In gebruik is. Het landelijke gemiddelde is dat van alle gemeenten en samenwerkingen met minstens één zo'n gebruik, het andere dat van de tien meest vergelijkbare, gemeten over al het gebruik *(automatisch)*.
 
 <dl><dd><small><em>Test</em>
 
@@ -1188,9 +1197,16 @@ Voor de rest gaat het uploaden zoals Spreadsheet importeren ([Aanbod vinden C13]
 <dl><dd><small><em>Test</em>
 
 - Pieter: download het applicatieoverzicht van Gemeente Oost als CSV → Een bestand met onder meer Zaaksysteem, Belastingsysteem en koppeling 3.
-- Pieter: maak een CSV-bestand met alleen de kolommen voor de software, de aanbieder en *Status van het gebruik*, met Belastingsysteem van Leverancier Zuid, Uit te faseren, en Applicatie Onbekend van Leverancier Zuid, In productie; upload het → Een foutmelding bij Applicatie Onbekend; er is niets verwerkt.
+- Pieter: maak een CSV-bestand met alleen de kolommen voor de software, de aanbieder en *Status van het gebruik*, met Belastingsysteem van Leverancier Zuid, In gebruik, en Applicatie Onbekend van Leverancier Zuid, In gebruik; upload het → Een foutmelding bij Applicatie Onbekend; er is niets verwerkt.
 - Pieter: vervang in het bestand Applicatie Onbekend door Burgerloket van Leverancier Ver en upload het → Vooraf zie je 1 wijziging, bij Belastingsysteem, en 1 nieuw gebruik, waarbij *Gebruikt voor* ontbreekt.
-- Pieter: bevestig → Belastingsysteem is Uit te faseren, met nog dezelfde versie; Burgerloket staat in het applicatieoverzicht, met de markering onvolledig; Zaaksysteem is niet gewijzigd.
+- Pieter: bevestig → Belastingsysteem is In gebruik, met nog dezelfde versie; Burgerloket staat in het applicatieoverzicht, met de markering onvolledig; Zaaksysteem is niet gewijzigd.
 
 </small>
 </dd></dl>
+
+## Wijzigingen
+
+| Datum | Eis | Wijziging | Reden |
+|---|---|---|---|
+| 2026-12-17 | [31](#31-het-eigen-applicatieoverzicht-filteren)–[37](#37-alle-informatie-over-de-eigen-applicaties), [42](#42-statistieken-over-het-eigen-applicatieoverzicht) | Een gebruik is Gepland, In gebruik of Niet meer in gebruik; elke versie heeft een eigen status met datum, om een upgrade te plannen. Wie In gebruik is, telt als afnemer. | Besluit van de redacteur, 2026-12-17; zoals bij een aanbieder beantwoorden applicatie en versie elk een eigen vraag. |
+| 2026-12-17 | [35](#35-applicaties-toevoegen-aan-het-applicatieoverzicht), [36](#36-contractinformatie), [37](#37-alle-informatie-over-de-eigen-applicaties) | De eerste oplevering kent de verwerkersovereenkomst en de dienstverleningsovereenkomst, met kenmerk, status, ondertekening en beoordelingsdatum; contracten en prijzen volgen later. Delen heeft een standaardkeuze en een advies per soort, die VNG instelt. Na een herindeling mag dezelfde applicatie dubbel in het overzicht staan. | Besluiten van de product owner en de redacteur, 2026-12-17. |

@@ -1,7 +1,7 @@
 ---
 id: afbeelding-op-het-giv
 type: specificaties
-bijgewerkt: 2026-12-16
+bijgewerkt: 2026-12-17
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
@@ -47,6 +47,8 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Bedrijfsfunctie | `Referentieconcepttypelijst: bedrijfsfunctie` |
 | Bedrijfsobject | `Referentieconcepttypelijst: bedrijfsobject` |
 | Beheerstatus | `Statuslijst` — *bewuste afwijking:* de statussen van de GEMMA in plaats van archief, geldend, in behandeling en in ontwikkeling (besluit van de redacteur, 2026-12-03) |
+| Betreft versie: Datum versiestatus | `datumInwerktreding` |
+| Betreft versie: Versiestatus | `status` |
 | Bevestigingsstatus | *ontbreekt in het GIV* |
 | BIV-niveau | `BIV-classificatiegegevens` |
 | Buitengemeentelijke voorziening | *ontbreekt in het GIV* |
@@ -88,6 +90,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Draait op: Hostinglocatie | *ontbreekt in het GIV* |
 | Draait op: Jurisdictie | *ontbreekt in het GIV* |
 | Draait op: Jurisdictie | *ontbreekt in het GIV* |
+| Gaat op in: Ingangsdatum | *ontbreekt in het GIV* |
 | Gebruik | `Voorzieninggebruik` — *bewuste afwijking:* over een softwareproduct, een dienst of een koppeling met nul of meer versies in plaats van over één versie; zonder `beheerder` (de afnemer en de contactpersoon dekken het); `isPrivacygevoeligeVoorziening`, `isBedrijfskritisch` en de BBN-score komen bij de IBD-wensen ([todo](../../todo.md)) (besluit van de redacteur, 2026-12-03) |
 | Gebruik betreft Dienst | *ontbreekt in het GIV* |
 | Gebruik betreft Koppeling | `Voorzieninggebruik heeft betrekking op Voorzieningversie` |
@@ -107,6 +110,7 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruik: Datum gebruiksstatus | `datumInwerktreding` |
 | Gebruik: Eigen gebruik | *ontbreekt in het GIV* |
 | Gebruik: Gebruiksstatus | `status` |
+| Gebruik: Gemeente van herkomst | *ontbreekt in het GIV* |
 | Gebruik: Hostingoptie | *ontbreekt in het GIV* |
 | Gebruik: IBP-risicoanalyse: Maatregel | `maatregelBeschrijving` |
 | Gebruik: IBP-risicoanalyse: Risico | `risicobeschrijving` |
@@ -123,11 +127,12 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Gebruikersaccount: Naam: Voornaam | `voornaam` |
 | Gebruikersaccount: Telefoonnummer | *ontbreekt in het GIV* |
 | Gebruikersrol | `Roltypelijst` — *bewuste afwijking:* vijf gebruikersrollen in plaats van administrator, beheerder en raadpleger (besluiten van de redacteur, 2026-12-02) |
-| Gebruiksstatus | `Gebruikstatuslijst` — *bewuste afwijking:* vier statussen in plaats van inGebruik en uitgefaseerd, zoals het Archi-model |
+| Gebruiksstatus | `Gebruikstatuslijst` — *bewuste afwijking:* gepland is toegevoegd; niet meer in gebruik is uitgefaseerd in het GIV |
 | Geeft ondersteuning aan: Datum bevestiging | *ontbreekt in het GIV* |
 | Geeft ondersteuning aan: Ondersteuningsniveau | *ontbreekt in het GIV* |
 | Geeft ondersteuning aan: Toelichting | *ontbreekt in het GIV* |
 | Gemeente | `Organisatietype` |
+| Gemeente gaat op in Gemeente | *ontbreekt in het GIV* |
 | Gemeente is deelnemer van Samenwerking | `is onderdeel van` |
 | Gemeente is lid van Community | `is onderdeel van` |
 | Gemeente: CBS-nummer | *ontbreekt in het GIV* |
@@ -171,16 +176,23 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Organisatie: Organisatienaam | `organisatienaam` |
 | Organisatie: Reden van Inactief | *ontbreekt in het GIV* |
 | Organisatie: Registratiestatus | *ontbreekt in het GIV* |
-| Overeenkomst | `Contract` — *bewuste afwijking:* zonder `contractnummer`: geen eis gebruikt het (besluit van de redacteur, 2026-12-03) |
+| Overeenkomst | `Contract` |
 | Overeenkomst betreft Gebruik | `Contract betreft Voorzieninggebruik` — *bewuste afwijking:* een of meer gebruiken in plaats van één ([Gebruik 36](../eisen/gebruik.md#36-contractinformatie)) |
+| Overeenkomst: Datum ondertekening | *ontbreekt in het GIV* |
 | Overeenkomst: Gedeeld | *ontbreekt in het GIV* |
+| Overeenkomst: Kenmerk | `contractnummer` |
 | Overeenkomst: Looptijd: Afloopdatum | `afloopdatum` |
 | Overeenkomst: Looptijd: Ingangsdatum | `ingangsdatum` |
+| Overeenkomst: Ondertekende overeenkomst: Bestand | *ontbreekt in het GIV* |
+| Overeenkomst: Ondertekende overeenkomst: Link | *ontbreekt in het GIV* |
 | Overeenkomst: Overeenkomstnaam | `titel` |
+| Overeenkomst: Overeenkomststatus | *ontbreekt in het GIV* |
 | Overeenkomst: Overeenkomsttype | *ontbreekt in het GIV* |
 | Overeenkomst: Prijs: Eenmalige kosten | *ontbreekt in het GIV* |
 | Overeenkomst: Prijs: Jaarlijkse kosten | *ontbreekt in het GIV* |
 | Overeenkomst: Verlengingsopties | *ontbreekt in het GIV* |
+| Overeenkomst: Volgende beoordelingsdatum | *ontbreekt in het GIV* |
+| Overeenkomststatus | *ontbreekt in het GIV* |
 | Overeenkomsttype | *ontbreekt in het GIV* |
 | Protocol | *ontbreekt in het GIV* |
 | Referentiearchitectuur | `Referentiearchitectuur` |
@@ -253,4 +265,5 @@ De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gem
 | Systeemsoftware is geschikt voor Technologiecomponent | `Referentieconcept beschrijft Voorzieningversie` |
 | Technologiecomponent | *ontbreekt in het GIV* |
 | Verbindingsrol | `Grondslaglijst` — *bewuste afwijking:* zonder de waarde *geen* |
+| Versiestatus | `Gebruikstatuslijst` — *bewuste afwijking:* vier statussen in plaats van inGebruik en uitgefaseerd, zoals het Archi-model |
 | Vraagt: Verbindingsrol | `grondslag` — *bewuste afwijking:* bij de relatie met een referentiecomponent in plaats van bij de standaard: dezelfde standaard kan bij de ene verplicht en bij de andere aanbevolen zijn (besluit van de redacteur, 2026-12-03) |

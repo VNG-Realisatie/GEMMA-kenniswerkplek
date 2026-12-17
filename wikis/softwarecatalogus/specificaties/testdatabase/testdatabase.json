@@ -592,7 +592,7 @@
       "id": "Gebruik Oost Zaaksysteem",
       "type": "Gebruik",
       "gegevens": {
-        "Gebruiksstatus": "In productie",
+        "Gebruiksstatus": "In gebruik",
         "Hostingoptie": "SaaS",
         "Risico": [
           "Uitval van de koppeling met het belastingsysteem."
@@ -621,14 +621,14 @@
       "id": "Gebruik Oost Koppeling 3",
       "type": "Gebruik",
       "gegevens": {
-        "Gebruiksstatus": "In productie"
+        "Gebruiksstatus": "In gebruik"
       }
     },
     {
       "id": "Gebruik West Zaaksysteem",
       "type": "Gebruik",
       "gegevens": {
-        "Gebruiksstatus": "Uit te faseren",
+        "Gebruiksstatus": "In gebruik",
         "Hostingoptie": "SaaS"
       }
     },
@@ -636,14 +636,14 @@
       "id": "Gebruik West Burgerloket",
       "type": "Gebruik",
       "gegevens": {
-        "Gebruiksstatus": "In productie"
+        "Gebruiksstatus": "In gebruik"
       }
     },
     {
       "id": "Gebruik Ring Belastingsysteem",
       "type": "Gebruik",
       "gegevens": {
-        "Gebruiksstatus": "In productie"
+        "Gebruiksstatus": "In gebruik"
       }
     },
     {
@@ -674,12 +674,15 @@
       }
     },
     {
-      "id": "Abonnement Zaaksysteem",
+      "id": "Verwerkersovereenkomst Zaaksysteem",
       "type": "Overeenkomst",
       "gegevens": {
-        "Overeenkomsttype": "Abonnement",
+        "Overeenkomsttype": "Verwerkersovereenkomst",
         "Ingangsdatum": "-P1Y",
-        "Overeenkomstnaam": "Abonnement Zaaksysteem",
+        "Overeenkomstnaam": "Verwerkersovereenkomst Zaaksysteem",
+        "Kenmerk": "VWO-001",
+        "Overeenkomststatus": "Van kracht",
+        "Datum ondertekening": "-P1Y",
         "Gedeeld": false
       }
     }
@@ -1408,7 +1411,10 @@
     {
       "relatie": "Gebruik betreft versie Softwareversie",
       "van": "Gebruik Oost Zaaksysteem",
-      "naar": "Zaaksysteem 2.0"
+      "naar": "Zaaksysteem 2.0",
+      "gegevens": {
+        "Versiestatus": "In productie"
+      }
     },
     {
       "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
@@ -1451,7 +1457,10 @@
     {
       "relatie": "Gebruik betreft versie Softwareversie",
       "van": "Gebruik Oost Belastingsysteem",
-      "naar": "Belastingsysteem 1.0"
+      "naar": "Belastingsysteem 1.0",
+      "gegevens": {
+        "Versiestatus": "Gepland"
+      }
     },
     {
       "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
@@ -1511,7 +1520,10 @@
     {
       "relatie": "Gebruik betreft versie Softwareversie",
       "van": "Gebruik West Zaaksysteem",
-      "naar": "Zaaksysteem 1.0"
+      "naar": "Zaaksysteem 1.0",
+      "gegevens": {
+        "Versiestatus": "Uit te faseren"
+      }
     },
     {
       "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
@@ -1554,7 +1566,10 @@
     {
       "relatie": "Gebruik betreft versie Softwareversie",
       "van": "Gebruik West Burgerloket",
-      "naar": "Burgerloket 1.0"
+      "naar": "Burgerloket 1.0",
+      "gegevens": {
+        "Versiestatus": "In productie"
+      }
     },
     {
       "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
@@ -1584,7 +1599,10 @@
     {
       "relatie": "Gebruik betreft versie Softwareversie",
       "van": "Gebruik Ring Belastingsysteem",
-      "naar": "Belastingsysteem 1.0"
+      "naar": "Belastingsysteem 1.0",
+      "gegevens": {
+        "Versiestatus": "In productie"
+      }
     },
     {
       "relatie": "Gebruik wordt gebruikt voor Referentieconcept",
@@ -1619,16 +1637,16 @@
     {
       "relatie": "Aanbieder sluit Overeenkomst",
       "van": "Leverancier Noord",
-      "naar": "Abonnement Zaaksysteem"
+      "naar": "Verwerkersovereenkomst Zaaksysteem"
     },
     {
       "relatie": "Afnemer sluit Overeenkomst",
       "van": "Gemeente Oost",
-      "naar": "Abonnement Zaaksysteem"
+      "naar": "Verwerkersovereenkomst Zaaksysteem"
     },
     {
       "relatie": "Overeenkomst betreft Gebruik",
-      "van": "Abonnement Zaaksysteem",
+      "van": "Verwerkersovereenkomst Zaaksysteem",
       "naar": "Gebruik Oost Zaaksysteem"
     },
     {

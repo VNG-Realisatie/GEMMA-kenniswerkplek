@@ -136,7 +136,7 @@ Geen.
 
 **Open vragen**
 
-- **Welke referentiearchitecturen** naast de GEMMA, en hoe een aanbieder kiest welke sectoren voor hem relevant zijn. *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Welke referentiearchitecturen** naast de GEMMA, en hoe een aanbieder kiest welke sectoren voor hem relevant zijn. *Vraag aan ArchiXL* ([todo](../../todo.md)).
 
 ### 3 Contactpersoon per applicatie
 
@@ -873,7 +873,7 @@ De beheerder bekijkt de gegevens van de eigen organisatie in een tabel en wijzig
 <dl><dd><small><em>Test</em>
 
 - Pieter: open het applicatieoverzicht van Gemeente Oost als tabel → Zaaksysteem, Belastingsysteem, koppeling 1 en koppeling 3, met onder meer *Status van het gebruik*.
-- Pieter: wijzig in de cel bij koppeling 3 *Status van het gebruik* in Uit te faseren → Opgeslagen.
+- Pieter: wijzig in de cel bij koppeling 3 *Status van het gebruik* in Niet meer in gebruik → Opgeslagen.
 - Pieter: maak in de cel bij Zaaksysteem *Gebruikt voor* leeg → Een foutmelding: kies er minstens één.
 - Wim: open het applicatieoverzicht van Gemeente West als tabel en wijzig *Status van het gebruik* van Belastingsysteem → Dat kan niet: Samenwerking Ring registreerde dit gebruik.
 - Ria: open het applicatieoverzicht van Gemeente Oost en wijzig een gegeven → Dat kan niet.
@@ -888,8 +888,8 @@ De beheerder past dezelfde wijziging in één keer toe op meer regels van de tab
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: kies Belastingsysteem en koppeling 1, en zet *Status van het gebruik* in één keer op In productie → Beide zijn In productie.
-- Wim: kies in het applicatieoverzicht van Gemeente West Burgerloket en Belastingsysteem, en zet *Status van het gebruik* op Uitgefaseerd → Een foutmelding bij Belastingsysteem; Burgerloket is nog In productie.
+- Pieter: kies Belastingsysteem en koppeling 1, en zet *Status van het gebruik* in één keer op In gebruik → Beide zijn In gebruik.
+- Wim: kies in het applicatieoverzicht van Gemeente West Burgerloket en Belastingsysteem, en zet *Status van het gebruik* op Niet meer in gebruik → Een foutmelding bij Belastingsysteem; Burgerloket is nog In gebruik.
 
 </small>
 </dd></dl>
@@ -916,7 +916,7 @@ Hij kiest Excel, of CSV als extra formaat. De export bevat wat het overzicht op 
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: filter het applicatieoverzicht op *Status van het gebruik* In productie en exporteer naar Excel → Zaaksysteem, Belastingsysteem en koppeling 1, niet koppeling 3.
+- Pieter: filter het applicatieoverzicht op *Status van het gebruik* In gebruik en exporteer naar Excel → Zaaksysteem, Belastingsysteem en koppeling 1, niet koppeling 3.
 - Pieter: haal het filter weg en exporteer naar Excel en naar CSV → Twee bestanden, ook met koppeling 3.
 - Ria: exporteer het applicatieoverzicht van Gemeente Oost → Een bestand met dezelfde gebruiken.
 - Ria: open het applicatieoverzicht van Gemeente West en zoek de export naar een spreadsheet → Die is er niet.
@@ -1000,7 +1000,7 @@ Dekt: [Statistieken (20, wens)](#20-statistieken).
 
 Bronnen: [Gebruikers en autorisatie (2026-11-26)](../../bronduidingen/documenten/gebruikers-en-autorisatie-2026-11-26.md) §12; [#32](../../bronduidingen/issues/32.md) r3; [#54](../../bronduidingen/issues/54.md) r6.
 
-Statistieken over het eigen applicatieoverzicht van een gemeente staan bij [Gebruik 42](gebruik.md#42-statistieken-over-het-eigen-applicatieoverzicht). Het aantal afnemers telt overal hetzelfde: bevestigd gebruik dat In productie of Uit te faseren is, en elke deelnemer voor wie een samenwerking het registreerde.
+Statistieken over het eigen applicatieoverzicht van een gemeente staan bij [Gebruik 42](gebruik.md#42-statistieken-over-het-eigen-applicatieoverzicht). Het aantal afnemers telt overal hetzelfde: bevestigd gebruik dat In gebruik is ([Gebruik, cluster 6](gebruik.md#6-gebruik-vinden-en-vergelijken-gebruikers-van-gemeenten-samenwerkingen-en-vng-pve-31-32-33-34)), en elke deelnemer voor wie een samenwerking het registreerde.
 
 #### C16 Statistieken over de catalogus bekijken (wens)
 
@@ -1425,7 +1425,7 @@ Een aanbod-beheerder kan dat ook, maar alleen voor een applicatie waarmee hij ee
 - Pieter: registreer Baliesysteem voor Leverancier Zuid, met versie 1.0 en Baliecomponent, zonder *Omschrijving* en *Licentievorm* → Opgeslagen, met *Gegevens bijgehouden door* Derde; er was geen veld voor een contactpersoon.
 - Wim: kies Gemeente West en voeg Baliesysteem toe aan het applicatieoverzicht → Het staat erin, met *Gegevens bijgehouden door* Derde.
 - Wim: wijzig de *Omschrijving* van Baliesysteem → Dat kan niet.
-- Wim: registreer voor Leverancier Noord Zaaksysteem Online, met Generiek zaakafhandelcomponent, en voeg het toe aan het applicatieoverzicht met *Status van het gebruik* In productie → Gemeente West gebruikt Zaaksysteem en Zaaksysteem Online.
+- Wim: registreer voor Leverancier Noord Zaaksysteem Online, met Generiek zaakafhandelcomponent, en voeg het toe aan het applicatieoverzicht met *Status van het gebruik* In gebruik → Gemeente West gebruikt Zaaksysteem en Zaaksysteem Online.
 - Sanne: registreer een koppeling van Zaaksysteem met een applicatie die je niet vindt → Je kunt die applicatie registreren namens een andere aanbieder; annuleer.
 
 </small>
@@ -1562,7 +1562,7 @@ De functioneel beheerder voegt een applicatie samen met een andere:
 
 - Sanne: zoek bij Archiefpakket een manier om het samen te voegen → Die is er niet.
 - Fatima: voeg Zaaksysteem Online samen met Zaaksysteem, en laat Zaaksysteem met zijn gegevens en versies blijven → De catalogus vraagt welke gegevens van het gebruik van Gemeente West blijven.
-- Fatima: kies *Status van het gebruik* In productie van Zaaksysteem Online en *Versies in gebruik* 1.0 van Zaaksysteem → Een waarschuwing: 1 gebruik, geen koppelingen en geen diensten.
+- Fatima: kies *Versies in gebruik* 1.0 van Zaaksysteem → Een waarschuwing: 1 gebruik, geen koppelingen en geen diensten.
 - Fatima: bevestig → Zaaksysteem Online staat niet meer in het overzicht.
 
 </small>
@@ -1582,7 +1582,7 @@ Na het samenvoegen:
 <dl><dd><small><em>Test</em>
 
 - Wim: open de werkvoorraad → Een melding dat Zaaksysteem Online is samengevoegd met Zaaksysteem.
-- Wim: open het applicatieoverzicht van Gemeente West → Zaaksysteem één keer, met In productie en versie 1.0.
+- Wim: open het applicatieoverzicht van Gemeente West → Zaaksysteem één keer, met In gebruik en versie 1.0.
 - Wim: open de link naar Zaaksysteem Online die je vóór het samenvoegen bewaarde → Zaaksysteem opent.
 - Testrapport: twee gelijke koppelingen worden er één; een gebruik van een vervallen versie heeft geen versie; het ID van de vervallen applicatie verwijst naar Zaaksysteem.
 
@@ -1636,7 +1636,7 @@ De gebruik-beheerder van de afnemer bevestigt een voorgesteld gebruik of wijst h
 - Daan: open Servicebus → 0 afnemers.
 - Pieter: open de werkvoorraad → Voorstellen voor Servicebus en koppeling 2, van Gemeente Dal.
 - Pieter: bevestig Servicebus → *Applicatie of systeemsoftware* en *Aanbieder* zijn ingevuld; je vult *Status van het gebruik* en *Gebruikt voor* in.
-- Pieter: kies In productie en Gemeentelijke servicebuscomponent en sla op → Servicebus staat in het applicatieoverzicht van Gemeente Oost.
+- Pieter: kies In gebruik en Gemeentelijke servicebuscomponent en sla op → Servicebus staat in het applicatieoverzicht van Gemeente Oost.
 - Pieter: bevestig koppeling 2 → Eerst een waarschuwing dat Gemeente Dal ziet dat je Zaaksysteem en Belastingsysteem gebruikt; annuleer.
 - Pieter: wijs koppeling 2 af → Zij staat niet meer in je werkvoorraad.
 - Daan: open het overzicht van signalen en voorstellen → Geaccepteerd: Servicebus bij Gemeente Oost; bij Servicebus staat 1 afnemer.
@@ -1789,7 +1789,7 @@ De gebruik-beheerder registreert welke diensten zijn organisatie afneemt:
 <dl><dd><small><em>Test</em>
 
 - Pieter: open het gebruik van Zaaksysteem en zoek bij *Afgenomen diensten* Hosting Noord → Zij is niet te kiezen.
-- Pieter: voeg Implementatie Zuid toe, met *Status van het gebruik* In productie → Zij staat bij *Afgenomen diensten*.
+- Pieter: voeg Implementatie Zuid toe, met *Status van het gebruik* In gebruik → Zij staat bij *Afgenomen diensten*.
 - Pieter: open het gebruik van Implementatie Zuid → Bij *Afgenomen voor* Zaaksysteem.
 - Pieter: haal Zaaksysteem daar weg en sla op → Een foutmelding: kies minstens één applicatie of koppeling.
 - Wim: open het applicatieoverzicht van Gemeente Oost → Implementatie Zuid, bij Zaaksysteem.
@@ -1816,7 +1816,7 @@ De aanbod-beheerder levert de dienst niet meer aan nieuwe afnemers, zoals bij so
 - Joost: vul de datum van vandaag in → Een waarschuwing met het gebruik van Gemeente Oost en met Zaakadvies Dal.
 - Joost: bevestig → Bij Implementatie Zuid Niet meer leverbaar, met de datum.
 - Pieter: open de werkvoorraad → Een signaal dat Leverancier Zuid Implementatie Zuid vanaf vandaag niet meer levert.
-- Pieter: open het applicatieoverzicht van Gemeente Oost → Implementatie Zuid staat er nog, met Niet meer leverbaar; *Status van het gebruik* is In productie.
+- Pieter: open het applicatieoverzicht van Gemeente Oost → Implementatie Zuid staat er nog, met Niet meer leverbaar; *Status van het gebruik* is In gebruik.
 - Daan: open de werkvoorraad → Een signaal over Implementatie Zuid, bij Zaakadvies Dal.
 - Bezoeker: open Zaaksysteem → Bij *Diensten* staat Implementatie Zuid niet, met de melding dat 1 dienst niet is getoond.
 - Sanne: maak Hosting Noord niet meer leverbaar over een maand → Een waarschuwing met onder meer Zaaksysteem en Baliesysteem.

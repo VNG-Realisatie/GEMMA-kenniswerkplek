@@ -12,7 +12,7 @@ pve:
 - '69'
 - '70'
 - '71'
-bijgewerkt: 2026-12-16
+bijgewerkt: 2026-12-17
 ---
 
 # Organisatie
@@ -119,14 +119,13 @@ Geen.
 
 **Open vragen**
 
-- **Een aanmelding samenvoegen met een organisatie die al accounts heeft.** Krijgt de aanmelder toegang tot die organisatie, en met welke rol? *Vraag aan de product owner* ([todo](../../todo.md#organisatie)); raakt [C12](#c12-aanmelding-samenvoegen-met-een-bestaande-organisatie). Voor een organisatie die een derde registreerde, is het besloten.
 
 ### 65 Organisaties samenvoegen
 
 | Kenmerk | Waarde |
 |---|---|
 | PvE 65 | "Als functioneel beheerder wil ik, naar aanleiding van gemeentelijke herindeling of een leveranciersovername, organisaties en al hun relaties (aanbod en/of gebruik) kunnen samenvoegen met een bestaande of nieuwe organisatie, zodat de gemeente of leverancier het bestaande aanbod en gebruik niet opnieuw hoeft in te voeren." |
-| Omschrijving | De functioneel beheerder kan, na een gemeentelijke herindeling of een overname van een leverancier, organisaties met al hun relaties (aanbod en/of gebruik) samenvoegen met een bestaande of een nieuwe organisatie, zodat aanbod en gebruik niet opnieuw hoeven te worden ingevoerd. |
+| Omschrijving | De functioneel beheerder kan, na een gemeentelijke herindeling of een overname van een leverancier, organisaties met al hun relaties (aanbod en/of gebruik) samenvoegen met een bestaande of een nieuwe organisatie, zodat aanbod en gebruik niet opnieuw hoeven te worden ingevoerd. Bij een herindeling kiezen de oude gemeenten zelf welk gebruik overgaat naar de nieuwe gemeente, en controleren zij dat; de functioneel beheerder voert de nieuwe gemeente op en verwijdert de oude. |
 | Informatiemodel | Organisatie, met wat zij aanbiedt (Softwareproduct, Dienst, en het ondersteuningsniveau over een Koppeling: *geeft ondersteuning aan*) en gebruikt (Gebruik) ([GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik)). |
 | Type | Functioneel — beheer |
 | Prioriteit | Eis |
@@ -146,7 +145,11 @@ Geen.
 - [C35 Ondersteuning van een koppeling bekijken](#c35-ondersteuning-van-een-koppeling-bekijken)
 - [C36 Ondersteuningsniveau van een koppeling kiezen](#c36-ondersteuningsniveau-van-een-koppeling-kiezen)
 - [C37 Interne gegevens van een gebruik bekijken](#c37-interne-gegevens-van-een-gebruik-bekijken)
-- **O10** De functioneel beheerder bepaalt de ingangsdatum van een samenvoeging en kan haar vooraf vastleggen, zoals bij een aangekondigde herindeling; tot die datum blijven de organisaties ongewijzigd. Het signaal van een herindeling: zie [66](#66-organisaties-opvoeren).
+- [C38 Herindeling voorbereiden](#c38-herindeling-voorbereiden)
+- [C39 Gebruik kiezen voor de nieuwe gemeente](#c39-gebruik-kiezen-voor-de-nieuwe-gemeente)
+- [C40 Overgang controleren](#c40-overgang-controleren)
+- [C41 Oude gemeente verwijderen](#c41-oude-gemeente-verwijderen)
+- **O10** De functioneel beheerder bepaalt de ingangsdatum van een samenvoeging en kan haar vooraf vastleggen; tot die datum blijven de organisaties ongewijzigd. Het signaal van een herindeling: zie [66](#66-organisaties-opvoeren).
 
 **Conflicten**
 
@@ -154,8 +157,7 @@ Geen.
 
 **Open vragen**
 
-- **Herindeling: vooraf overnemen of samenvoegen.** Nemen de oude gemeenten hun gebruik vooraf over naar de nieuwe gemeente, of voegt de catalogus op de ingangsdatum samen? *Vraag aan de product owner* ([todo](../../todo.md#organisatie); [uitwerking](../../testbevindingen/organisatie-testronde-1-feedback.md#hoe-gaat-het-gebruik-bij-een-herindeling-over-naar-de-nieuwe-gemeente)). Tot de keuze blijven O10 hier en O12 bij [66](#66-organisaties-opvoeren) staan zoals zij zijn, en hebben [C30](#c30-gegevens-kiezen) en [C37](#c37-interne-gegevens-van-een-gebruik-bekijken) nog geen testregels voor een herindeling.
-- **Een vastgelegde samenvoeging (O10).** Kan de functioneel beheerder haar tot de ingangsdatum wijzigen of annuleren, gaat zij vanzelf in, en wat blijft er bij dubbel gebruik dat intussen ontstaat? Volgt na de keuze over de herindeling (besluit van de redacteur, 2026-12-16). Advies: ja, vanzelf; bij nieuw dubbel gebruik blijven de laatst gewijzigde gegevens.
+- **Een vastgelegde samenvoeging (O10).** Kan de functioneel beheerder haar tot de ingangsdatum wijzigen of annuleren, en gaat zij vanzelf in? Advies: ja, vanzelf. Voor een herindeling is O10 niet meer nodig ([C38](#c38-herindeling-voorbereiden)); de vraag is of O10 voor een overname blijft.
 
 ### 66 Organisaties opvoeren
 
@@ -175,6 +177,7 @@ Geen.
 - [C14 Organisatie opvoeren](#c14-organisatie-opvoeren)
 - [C15 Deelname wijzigen](#c15-deelname-wijzigen)
 - [C17 Signaal uit het register bekijken](#c17-signaal-uit-het-register-bekijken)
+- [C38 Herindeling voorbereiden](#c38-herindeling-voorbereiden)
 - **O12** De functioneel beheerder bepaalt de ingangsdatum van een wijziging en kan haar vooraf vastleggen.
 
 **Conflicten**
@@ -183,7 +186,7 @@ Geen.
 
 **Open vragen**
 
-- **Ingangsdatum van een wijziging (O12).** Wacht op de keuze over de herindeling: zie [65](#65-organisaties-samenvoegen).
+- **Ingangsdatum van een wijziging (O12).** Een herindeling heeft een eigen ingangsdatum ([C38](#c38-herindeling-voorbereiden)). Is O12 nog nodig voor andere wijzigingen?
 
 ### 67 Een ontbrekende aanbieder registreren
 
@@ -551,12 +554,18 @@ Is de organisatie van een aanmelding al geregistreerd, dan voegt de functioneel 
 - neemt zij daarmee haar registratie in beheer: de registratiebeheerder wordt Aanbieder;
 - wordt de aanmelder haar eerste beheeraccount en eerste contactpersoon.
 
+Heeft die organisatie al een beheeraccount, dan:
+
+- vervalt de aanmelding, en verandert er niets aan de organisatie en haar accounts;
+- krijgt de aanmelder geen toegang, maar een e-mail dat zijn organisatie al in de catalogus staat, met een link naar het formulier om toegang te vragen ([Toegangsbeveiliging, C8](toegangsbeveiliging.md#c8-toegang-vragen)); een beheerder van die organisatie beslist en bepaalt de rol.
+
 <dl><dd><small><em>Test</em>
 
 - Bezoeker: meld Leverancier Ver aan als Bram Kok, met `www.ver.example`, en bevestig → De aanmelding is Ter beoordeling.
 - Fatima: open de aanmelding → Mogelijke dubbele registratie: Leverancier Ver, *Gegevens bijgehouden door* Derde.
 - Fatima: voeg de aanmelding samen met Leverancier Ver, met een reden voor het afwijkende e-maildomein → Bij Ver staat *Gegevens bijgehouden door* Aanbieder, met Bram Kok bij *Contactpersonen organisatie*.
 - Bezoeker: zoek Leverancier Ver → Gevonden.
+- Testrapport: een aanmelding samengevoegd met een organisatie die al een beheeraccount heeft; de aanmelder krijgt de e-mail met de link en heeft geen account.
 
 </small>
 </dd></dl>
@@ -903,7 +912,7 @@ Dekt: [Organisaties samenvoegen (65)](#65-organisaties-samenvoegen).
 
 Bronnen: het PvE en besluiten van de redacteur en de product owner.
 
-Na een overname van een leverancier of een gemeentelijke herindeling voegt de functioneel beheerder organisaties samen, zodat niemand aanbod en gebruik opnieuw hoeft in te voeren. De *oude organisatie* gaat op in de *resulterende organisatie*. Het geval Herindeling, met de ingangsdatum, wacht op de product owner (zie de open vragen bij [65](#65-organisaties-samenvoegen)).
+Na een overname van een leverancier, of als samenwerkingen samengaan, voegt de functioneel beheerder organisaties samen, zodat niemand aanbod en gebruik opnieuw hoeft in te voeren. De *oude organisatie* gaat op in de *resulterende organisatie*. Een gemeentelijke herindeling gaat anders: zie [cluster 10](#10-herindeling-van-gemeenten-functioneel-beheerder-en-gebruik-beheerder-pve-65-66).
 
 #### C29 Organisaties kiezen
 
@@ -937,7 +946,7 @@ De functioneel beheerder kiest welke gegevens blijven:
 - Fatima: bekijk de gegevens waaruit je kiest → *Website* en *Algemeen e-mailadres* staan er van Noord en van Zuid.
 - Fatima: kies de *Website* van Zuid → `www.zuid.example` is gekozen.
 - Fatima: kies het *Algemeen e-mailadres* van Noord → `info@noord.example` is gekozen.
-- Dubbel gebruik volgt met het geval Herindeling (wacht op de product owner).
+- Testrapport: twee samenwerkingen die dezelfde applicatie gebruiken; de functioneel beheerder kiest van welk gebruik de gegevens blijven.
 
 </small>
 </dd></dl>
@@ -1068,12 +1077,98 @@ De gebruik-beheerder van de resulterende organisatie ziet bij een gebruik de int
 - de interne documenten, de risico's en de maatregelen van alle samengevoegde gebruiken;
 - was het gebruik dubbel, dan staan de interne notities onder elkaar, met tussen twee notities een regel die zegt van welke oude organisatie de volgende komt.
 
-<dl><dd><small><em>Test:</em> volgt met het geval Herindeling (wacht op de product owner).</small></dd></dl>
+<dl><dd><small><em>Test</em>
+
+- Testrapport: twee samengevoegde samenwerkingen met dezelfde applicatie; hun interne notities staan onder elkaar, met de naam van de oude organisatie.
+
+</small>
+</dd></dl>
+
+### 10. Herindeling van gemeenten (functioneel beheerder en gebruik-beheerder; PvE 65, 66)
+
+Dekt: [Organisaties samenvoegen (65)](#65-organisaties-samenvoegen), [Organisaties opvoeren (66)](#66-organisaties-opvoeren).
+
+Bronnen: het PvE en besluiten van de redacteur en de product owner, 2026-12-17.
+
+De oude gemeenten kiezen zelf wat overgaat naar de nieuwe gemeente, en controleren dat. De functioneel beheerder voert alleen de nieuwe gemeente op en verwijdert de oude.
+
+#### C38 Herindeling voorbereiden
+
+De functioneel beheerder bereidt een herindeling voor, ook ruim vóór de ingangsdatum:
+
+- hij voert de nieuwe gemeente op met Organisatie opvoeren ([C14](#c14-organisatie-opvoeren));
+- hij kiest de gemeenten die erin opgaan, en de ingangsdatum; een gemeente kan in meer dan een nieuwe gemeente opgaan;
+- de gebruik-beheerders van de oude gemeenten krijgen een signaal in hun werkvoorraad;
+- tot de ingangsdatum telt de nieuwe gemeente niet mee in aantallen en statistieken; vanaf die datum telt zij mee en de oude niet meer *(automatisch)*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: open Gemeente Meer, kies bij *Ontstaat uit* Gemeente Oost en Gemeente West, met bij *Ingangsdatum van de herindeling* een datum over een maand → Opgeslagen.
+- Pieter: open de werkvoorraad → Een signaal dat Gemeente Oost opgaat in Gemeente Meer, met de datum.
+- Testrapport: de aantallen afnemers vóór en na de ingangsdatum.
+
+</small>
+</dd></dl>
+
+#### C39 Gebruik kiezen voor de nieuwe gemeente
+
+De gebruik-beheerder van een oude gemeente kiest in het eigen applicatieoverzicht welk gebruik van software, koppelingen en diensten *(wens: [Aanbod 17](aanbod.md#17-afgenomen-diensten-registreren))* overgaat:
+
+- alles wat hij kiest, gaat over, met alle gegevens, documenten, overeenkomsten, notities en andere relaties; de nieuwe gemeente krijgt een kopie, en het gebruik van de oude gemeente blijft staan tot zij wordt verwijderd;
+- kiezen twee oude gemeenten dezelfde applicatie, dan staat zij twee keer in het applicatieoverzicht van de nieuwe gemeente, elk met de gemeente van herkomst: de applicatie is dezelfde, de gegevens die ermee worden beheerd nog niet;
+- zijn die gegevens samengevoegd, dan zet de nieuwe gemeente een van de twee op Niet meer in gebruik of verwijdert zij hem;
+- de nieuwe gemeente telt één keer als afnemer van die applicatie *(automatisch)*;
+- in meer keren kiezen kan, tot de oude gemeente de overgang heeft bevestigd ([C40](#c40-overgang-controleren)).
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: kies in het applicatieoverzicht Zaaksysteem voor Gemeente Meer → Zaaksysteem staat ook in het applicatieoverzicht van Gemeente Meer, met bij *Gemeente van herkomst* Gemeente Oost.
+- Wim: kies Gemeente West, en kies in het applicatieoverzicht Zaaksysteem voor Gemeente Meer → Zaaksysteem staat twee keer in het applicatieoverzicht van Gemeente Meer, een van Gemeente Oost en een van Gemeente West.
+- Pieter: open het applicatieoverzicht van Gemeente Oost → Zaaksysteem staat er nog.
+- Testrapport: het overgegane gebruik heeft dezelfde documenten, overeenkomsten en interne notitie, en de nieuwe gemeente telt één keer als afnemer.
+
+</small>
+</dd></dl>
+
+#### C40 Overgang controleren
+
+De gebruik-beheerder van de oude gemeente controleert de overgang:
+
+- hij ziet welk gebruik is overgegaan en welk niet;
+- hij bevestigt dat de rest mag vervallen; de functioneel beheerder krijgt daarvan een signaal in zijn werkvoorraad;
+- na de ingangsdatum krijgt een oude gemeente die nog niet bevestigde, een signaal.
+
+<dl><dd><small><em>Test</em>
+
+- Pieter: open de controle → Zaaksysteem is overgegaan, Belastingsysteem niet.
+- Pieter: bevestig → Bevestigd.
+- Fatima: open de werkvoorraad → Een signaal dat Gemeente Oost de overgang heeft bevestigd.
+
+</small>
+</dd></dl>
+
+#### C41 Oude gemeente verwijderen
+
+De functioneel beheerder verwijdert een oude gemeente zoals elke organisatie ([C28](#c28-organisatie-verwijderen)), met deze verschillen:
+
+- dat kan pas na de ingangsdatum, en nadat de oude gemeente de overgang heeft bevestigd;
+- hij controleert de inhoud niet: dat deed de oude gemeente;
+- haar accounts gaan mee naar de nieuwe gemeente, met dezelfde gebruikersrollen, en werken verder zoals bij Inloggen ([C34](#c34-inloggen)) *(aanname)*.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: verwijder Gemeente Oost vóór de ingangsdatum → Dat kan niet, met de reden.
+- Testrapport: na de ingangsdatum en de bevestiging is de oude gemeente weg, en logt haar gebruik-beheerder in bij de nieuwe gemeente met dezelfde rollen.
+
+</small>
+</dd></dl>
 
 ## Wijzigingen
 
 | Datum | Eis | Wijziging | Reden |
 |---|---|---|---|
+| 2026-12-17 | [64](#64-aanmeldingen-beoordelen-en-activeren) | Wie een organisatie aanmeldt die al een beheeraccount heeft, krijgt geen toegang maar een link om toegang te vragen. | Besluit van de product owner, 2026-12-17. |
+| 2026-12-17 | [65](#65-organisaties-samenvoegen), [66](#66-organisaties-opvoeren) | Een herindeling is geen samenvoeging meer: de oude gemeenten kiezen en controleren wat overgaat, en dezelfde applicatie mag dubbel in het overzicht van de nieuwe gemeente staan. | De functioneel beheerder is zo ontlast, en de gegevens van de oude gemeenten zijn nog niet samengevoegd. Besluiten van de product owner en de redacteur, 2026-12-17; dat de oude gemeente controleert en niet VNG, is een besluit van de redacteur. |
 | 2026-12-16 | 63–71 | De 130 acceptatiecriteria zijn ingedikt tot 37, geordend naar wat een gebruiker doet, met testregels; twee criteria over de ingangsdatum (65-O10, 66-O12) wachten op de product owner. Aangevuld: de deelname haalt de functioneel beheerder alleen weg als er geen gebruik of aanbod meer is; bij het samenvoegen gaan ook het dubbele gebruik van een dienst of koppeling, de documenten en de registraties mee; bij een dienst staan contactpersonen; de organisatiepagina toont ook de communities; en houdt VNG een verwijderde organisatie bij, dan vervallen haar accountkoppelingen. | Korter, zonder dubbelingen en te testen. Waar elk oud criterium bleef: [verantwoording](../../werkwijze/indikken/organisatie.md#van-oud-naar-nieuw). Besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [63](#63-zelf-een-organisatie-aanmelden) | Het publieke formulier laat alleen Leverancier en Community kiezen en vraagt de deelname niet. Kortere teksten, nieuwe teksten voor de stappen, en de uitleg over rechtsvormen achter een knop. Een aanmelding wordt alleen geweigerd bij de naam van een actieve organisatie die haar gegevens zelf bijhoudt. Wie de link heeft, ziet de aanmelding, tot VNG beslist; zonder bevestiging vervalt zij na 7 dagen. De functie van de aanmelder is een veld dat niet verplicht is. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |
 | 2026-12-16 | [64](#64-aanmeldingen-beoordelen-en-activeren) | Eén overzicht van alle organisaties, met filter op status, sorteren en zoeken, en een overzicht van verstuurde uitnodigingen. Een reden is verplicht bij Inactief en staat bij de organisatie. De logging bewaart van een afwijzing de naam, de reden en wie wanneer afwees. Vastgelegd is wie een organisatie ziet die Ter beoordeling of Inactief is. | [Testbevindingen Organisatie, testronde 1](../../testbevindingen/organisatie-testronde-1-feedback.md); besluiten van de redacteur, 2026-12-16. |

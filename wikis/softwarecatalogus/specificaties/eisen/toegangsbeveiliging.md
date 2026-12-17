@@ -11,7 +11,7 @@ pve:
 - '83'
 - '84'
 - '85'
-bijgewerkt: 2026-12-16
+bijgewerkt: 2026-12-17
 ---
 
 # Toegangsbeveiliging
@@ -162,7 +162,6 @@ Geen.
 
 **Open vragen**
 
-- **Toegang voor een externe toepassing.** Wie een externe toepassing toegang geeft tot de besloten API's, namens welke organisatie en met welke gebruikersrol, en hoe zij zich aanmeldt. *Vraag aan de product owner* ([todo](../../todo.md)); zie [API 105](api.md#105-het-gebruik-lezen-via-een-besloten-api).
 
 ### 80 Het eerste beheeraccount
 
@@ -675,7 +674,7 @@ Wat een gebruiker van het gebruik van andere organisaties ziet, volgt de soort v
 
 Een aanbieder ziet bij zijn eigen applicaties en diensten wie ze gebruikt, en niet meer:
 
-- per applicatie en dienst het aantal afnemers, en na een klik hun namen; apart, en niet meegeteld, wie haar gepland of uitgefaseerd heeft;
+- per applicatie en dienst het aantal afnemers, en na een klik hun namen; apart, en niet meegeteld, wie haar gepland heeft of niet meer gebruikt;
 - verder niets van hun applicatielandschap;
 - bij een koppeling met zijn applicatie het aantal afnemers, niet hun namen, behalve van de afnemers aan wie hij het gebruik zelf voorstelde;
 - niet welke organisatie zijn aanbod registreerde, ook niet nadat hij het in beheer nam.

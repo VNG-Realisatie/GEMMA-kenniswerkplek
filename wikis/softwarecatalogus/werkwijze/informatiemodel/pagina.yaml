@@ -1,7 +1,7 @@
 titel: GIV-Gemeenten
-bijgewerkt: '2026-12-16'
+bijgewerkt: '2026-12-17'
 inleiding:
-- 'Het GIV-Gemeenten is het conceptueel informatiemodel (MIM niveau 2) van hoe gemeenten de Softwarecatalogus gebruiken, in de termen van de gebruiker: de labels en teksten van de catalogus. Het legt vast wat de bronnen en de besluiten zeggen en is de bron voor de structuur. Het [Archi-model Softwarecatalogus](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) is alleen nog een bron.'
+- 'Het GIV-Gemeenten is het conceptueel informatiemodel (MIM niveau 2) van hoe gemeenten de Softwarecatalogus gebruiken, in de termen van de gemeenten. Het legt vast wat de bronnen en de besluiten zeggen en is de bron voor de structuur. Het [Archi-model Softwarecatalogus](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md) is alleen nog een bron.'
 - 'De opdrachtnemer maakt het logisch model en zet het GIV-Gemeenten om naar het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), het vastgestelde alliantiemodel ([93](#93-gebaseerd-op-het-informatiemodel)). Wat de vastlegging nodig heeft (formaat, lengte, codes, technische gegevens) staat in de [eisen aan het logisch model](eisen-aan-het-logisch-model.md); de [afbeelding op het GIV](afbeelding-op-het-giv.md) staat op een eigen pagina. Rollen als personen, handelingen, schermen, migratie en API''s staan in [Begrippen](begrippen.md).'
 - |-
   Zo lees je de pagina:
@@ -38,22 +38,21 @@ secties:
   pagina: aanvullingen
 waardenlijsten_tekst:
 - 'Elke waardenlijst noemt haar beheer (besluit van de redacteur, 2026-12-03). *Vast*: de waarden hebben werking in de eisen, en een wijziging is een nieuwe stand van het model. *Functioneel beheerder*: hij beheert de lijst in de catalogus en stelt de beginwaarden vast, uitgaande van de beginlijst in het model; een vaste waarde in zo''n lijst (Testrapport) verwijdert hij niet (besluit van de redacteur, 2026-12-02; [Beheren content en configuratie 23](../eisen/beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)). *GEMMA*: de lijst volgt de GEMMA; dat zijn de lijsten die in het model bij de referentiearchitectuur horen ([Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#referentiearchitectuur-view-informatiedomein-referentiearchitectuur)).'
-- 'Nog open: de bevestiging van BIV-niveau, een vraag aan de product owner ([todo](../../todo.md)).'
 giv_pagina:
   titel: Afbeelding op het GIV
-  bijgewerkt: '2026-12-16'
+  bijgewerkt: '2026-12-17'
   inleiding:
   - 'Per element van het [GIV-Gemeenten](giv-gemeenten.md) het element van het [GIV](../../bronduidingen/modellen/2022-alliantie-giv-cim-swc-0-99.md), *ontbreekt in het GIV*, of een *bewuste afwijking* met de reden. Een verschil in vorm, zoals een specialisatie in het GIV-Gemeenten en een codelijst in het GIV, is een afbeelding en geen afwijking. De opdrachtnemer gebruikt de tabel om het GIV-Gemeenten om te zetten naar het GIV ([93](giv-gemeenten.md#93-gebaseerd-op-het-informatiemodel)) (afspraak met de opdrachtnemer, 2026-12-10).'
   - 'De waardenlijsten van het GIV zijn voorbeelden. Waar een element van het GIV-Gemeenten is afgebeeld op een waarde die het GIV niet definieert, zoals Systeemsoftware op voorzieningstype `infrastructuur` en Verbindingsrol op de `Grondslaglijst`, heeft de afbeelding een wijziging van het GIV tot gevolg; de opdrachtnemer neemt die op in de omzetting (besluit van de redacteur, 2026-12-12).'
 ux_pagina:
   titel: UX-teksten
-  bijgewerkt: '2026-12-16'
+  bijgewerkt: '2026-12-17'
   inleiding:
   - 'De teksten die de catalogus bij elk gegeven toont: het label, de toelichting en de aanvullende uitleg ([UX 88d](ux.md#88d-teksten-en-terminologie); vorm en plaats: [Formulieren en invoer](ux-formulier-richtlijnen.md#teksten)). Op elk formulier en elke pagina staat per gegeven dezelfde tekst. Dit is de beginstand voor de functioneel beheerder, die ze kan wijzigen ([Beheren content en configuratie 23](beheren-content-en-configuratie.md#23-toelichtende-teksten-en-foutmeldingen)).'
   - 'Per onderwerp een tabel met de velden in de volgorde van het [GIV-Gemeenten](../informatiemodel%20en%20begrippen/giv-gemeenten.md): eerst de attributen, dan de relaties, met bij een relatie naar het onderwerp de terugnaam. Een veld is verplicht, tenzij er *(niet verplicht)* achter staat, zoals op het formulier. Staat er *(verplicht bij …)*, dan is het in dat geval verplicht en anders niet; het formulier toont *(niet verplicht)* alleen zolang dat klopt. Verplicht en invoer volgen uit het model. Wijkt een label af van de naam in het model, dan staat die naam erachter. In de kolom *Tekst* staat de toelichting, en na *Uitleg:* de aanvullende uitleg. Het label van een waarde is haar naam; een andere naam vraagt een andere waarde in het model. Een lege cel: geen tekst nodig. Wat nog openstaat (bestandssoorten van een logo, btw bij kosten, wie een gedeeld document ziet), ligt bij de product owner ([todo](../../todo.md)).'
 aanvullingen_pagina:
   titel: Eisen aan het logisch model
-  bijgewerkt: '2026-12-16'
+  bijgewerkt: '2026-12-17'
   inleiding:
   - 'Wat het [GIV-Gemeenten](giv-gemeenten.md) bewust niet bevat, omdat het conceptueel is, maar wat eisen, de data-migratie of de API wel nodig hebben: formaat, lengte, opmaak, de code van een waarde, identificatie, historie en technische gegevens, met een link naar de eis die het vraagt. Wat het GIV al logisch vastlegt, staat hier niet; zie de [afbeelding op het GIV](afbeelding-op-het-giv.md). Geen volledig logisch model; het logisch model maakt de leverancier (besluit van de redacteur, 2026-12-10).'
   - 'Bij een soort referentieconcept staat het paar ArchiMate-type en GEMMA type waaraan de catalogus haar herkent bij inlezen en exporteren; het GIV-Gemeenten zelf noemt alleen de soort.'
@@ -97,6 +96,18 @@ wijzigingen:
   tekst:
   - 'Wijzigingen ten opzichte van het informatiemodel van 2026-12-08 (vrijgave `softwarecatalogus-organisatie-en-toegangsbeveiliging`). Het model werd een zuiver conceptueel model, het GIV-Gemeenten: de termen van de gebruiker, met de vastlegging apart (besluiten van de redacteur, 2026-12-10).'
   rijen:
+  - datum: '2026-12-17'
+    wijziging: 'Een gebruik heeft drie statussen: Gepland, In gebruik en Niet meer in gebruik, met alleen bij de eerste en de laatste een datum, niet verplicht. Elke gebruikte versie heeft een eigen versiestatus met datum: Gepland, In productie, Uit te faseren en Uitgefaseerd.'
+    reden: 'Zoals bij een aanbieder beantwoorden de twee niveaus elk een eigen vraag: gebruik je de applicatie, en waar sta je met een versie. Zo kan een gemeente een upgrade plannen, en gaat de status per versie bij de migratie niet verloren. Besluit van de redacteur, 2026-12-17.'
+  - datum: '2026-12-17'
+    wijziging: 'Een overeenkomst heeft een Kenmerk, Overeenkomststatus, Datum ondertekening, Volgende beoordelingsdatum en de ondertekende overeenkomst als link of bestand. Gebruiksrecht, Abonnement, de prijs en de verlengingsopties horen bij een latere oplevering.'
+    reden: 'Gemeenten houden hun verwerkersovereenkomsten in de catalogus bij; de contracten komen later. Besluit van de redacteur, 2026-12-17.'
+  - datum: '2026-12-17'
+    wijziging: 'Gemeente *gaat op in* Gemeente, met een ingangsdatum, en een gebruik heeft een Gemeente van herkomst. Na een herindeling mag een gemeente dezelfde applicatie meer dan één keer hebben.'
+    reden: 'De oude gemeenten kiezen zelf wat overgaat; de applicatie is dezelfde, maar de gegevens die ermee worden beheerd, zijn dan nog niet samengevoegd. Besluit van de redacteur, 2026-12-17.'
+  - datum: '2026-12-17'
+    wijziging: 'BIV-niveau 1, 2 en 3 uit de GEMMA is laag, midden en hoog. De bedrijfsobjecten komen uit de GEMMA-release.'
+    reden: 'Beide vragen zijn beantwoord. Besluiten van de redacteur en de product owner, 2026-12-17.'
   - datum: '2026-12-16'
     wijziging: 'Een applicatie is geschikt voor minstens één referentiecomponent. Een dienst heeft een Leverbaarheid, met een datum als zij niet meer leverbaar is. Een hostingdienst mag er zijn zonder dat er software op draait (R4).'
     reden: 'Zonder referentiecomponent kan geen gemeente haar gebruik van de applicatie registreren, en een aanbieder kan een hostingdienst pas kiezen als zij er is. Uit het indikken van [Aanbod](../eisen/aanbod.md#acceptatiecriteria-aanbod-vastleggen); over de leverbaarheid een besluit van de redacteur, 2026-12-16.'

@@ -1,6 +1,6 @@
 # Handoff
 
-Overdracht van 2026-12-16; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de release note en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). Vrijgaven op `main`: 2026-12-08 (tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`) en 2026-12-16 (tag `softwarecatalogus-ingedikte-criteria`).
+Overdracht van 2026-12-17; wordt bij elke overdracht overschreven. Wat gedaan is, staat in het [logboek](werkwijze/logboek.md), de wijzigingen in de release note en in de sectie *Wijzigingen* van een pagina, de open vragen in [todo.md](todo.md). Vrijgaven op `main`: 2026-12-08 (tag `softwarecatalogus-organisatie-en-toegangsbeveiliging`) en 2026-12-16 (tag `softwarecatalogus-ingedikte-criteria`).
 
 ## Stand
 
@@ -14,7 +14,7 @@ De controles (`dekking.py`, `llmwiki lint`, de tests) zijn schoon. Het testgeree
 
 ## Volgende stappen
 
-1. De vragen aan de product owner voorleggen ([todo](todo.md)) en de antwoorden verwerken.
+1. De antwoorden van de product owner van 2026-12-17 zijn verwerkt. De gebruiksstatus (drie waarden) en de versiestatus (vier waarden, met datum) staan los van elkaar. De redacteur heeft de aannames daarbij bevestigd (2026-12-17). De rest staat in [todo](todo.md): widgets, wizard, uitstel van de contracten, kerntaken en de vragen aan ArchiXL.
 2. De overgeslagen groepen uitwerken, als wensen: IBD (49–61), Management informatie (62), Common Ground (28–29) en GT inkoop (47–48).
 
 Archi-export: loopt achter op het GIV-Gemeenten. Sinds de laatste export kwamen erbij: Buitengemeentelijke voorziening *realiseert* Standaard, Organisatie *heeft contactpersoon* (was *heeft aanspreekpunt*), de Leverbaarheid van een dienst met haar datum, en de Toelichting van een gebruik. Opnieuw exporteren als de redacteur Archi wil bijwerken; importeren is zijn stap.

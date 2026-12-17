@@ -238,7 +238,7 @@ begrippen:
   - id-340ce2bf49ae49b6a7f2048cf32d2080
   archimate_type: BusinessObject
   gemma_type: Bedrijfsobject
-  definitie: 'Referentieconcept voor een soort gegevens, zoals Zaak, Natuurlijk persoon of AdresseerbaarObject, afgeleid van het GGM; een applicatie *beheert of raadpleegt* het, een koppeling *wisselt* het *uit*. Open: komt de lijst uit de GEMMA-release of uit het GGM ([todo](../../todo.md))?'
+  definitie: 'Referentieconcept voor een soort gegevens, zoals Zaak, Natuurlijk persoon of AdresseerbaarObject, afgeleid van het GGM; een applicatie *beheert of raadpleegt* het, een koppeling *wisselt* het *uit*. De lijst komt uit de GEMMA-release, niet rechtstreeks uit het GGM (besluit van de product owner, 2026-12-17).'
   bron: '[Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#koppelingen), Bedrijfsobject (afgeleid van GGM); [GEMMA-model](../../bronduidingen/modellen/2026-vng-gemma-2026-10-02.md); besluit van de redacteur, 2026-12-03'
   andere_termen: 'Archi-model: Bedrijfsobject (afgeleid van GGM)'
   giv:

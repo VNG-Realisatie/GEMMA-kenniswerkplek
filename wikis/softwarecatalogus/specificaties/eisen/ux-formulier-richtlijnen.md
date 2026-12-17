@@ -4,7 +4,7 @@ type: specificaties
 functiegebied: Gebruikersvriendelijkheid (UX)
 pve:
 - '88'
-bijgewerkt: 2026-12-14
+bijgewerkt: 2026-12-17
 ---
 
 # Formulieren en invoer
@@ -65,8 +65,8 @@ Het invoerveld volgt uit type en kardinaliteit in het informatiemodel. Een veld 
 | E-mailadres | Spaties aan begin en eind weg; op een telefoon verschijnt een toetsenbord voor e-mailadressen. |
 | Telefoonnummer | Cijfers, spaties, `+`, `-` en haakjes toegestaan; op een telefoon verschijnt een numeriek toetsenbord. |
 | Bedrag | € voor het veld; komma en punt zijn beide decimaalteken. |
-| Ja/nee | Keuzerondjes *Ja* en *Nee* zonder voorkeuze als het gegeven verplicht is, anders één vinkje. |
-| Document | Een knop om een bestand te kiezen; de toelichting noemt toegestane bestandssoorten en maximale grootte. |
+| Ja/nee | Keuzerondjes *Ja* en *Nee* zonder voorkeuze als het gegeven verplicht is, anders één vinkje. Bij het delen van een document of overeenkomst staat de standaardkeuze van die soort aan. |
+| Document | Een knop om een bestand te kiezen; de toelichting noemt toegestane bestandssoorten en maximale grootte. Een logo is een PNG-, JPG- of WebP-bestand van maximaal 2 MB, met behoud van transparantie; een ander bestand, ook SVG, weigert de catalogus met een foutmelding die dat noemt (besluit van de product owner, 2026-12-17). |
 | Datum | Eén datumveld met een datumkiezer ([NL DS](../../bronduidingen/richtlijnen/nl-design-system-2026-12-10.md), Date Input). |
 | Waardenlijst | Alleen de waarden uit de waardenlijst, nooit vrije tekst ([testbevindingen](../../bronduidingen/testbevindingen/organisatie-testronde-1-2026-12-09.md) ORG-B016); zie *Waardenlijsten*. |
 | Relatie met een object | Zoekbare keuzelijst op naam, met bij elke optie wat haar herkenbaar maakt en welke soort object het is. |

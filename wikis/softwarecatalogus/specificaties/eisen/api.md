@@ -8,7 +8,7 @@ pve:
 - '105'
 - '106'
 - '107'
-bijgewerkt: 2026-12-15
+bijgewerkt: 2026-12-17
 ---
 
 # API
@@ -72,8 +72,7 @@ Geen.
 
 **Open vragen**
 
-- **Welke toepassingen.** Welke API's een externe toepassing mag gebruiken, en met welke autorisatie, is een vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
-- **Termijn voor een nieuwe versie.** Binnen welke termijn voert de opdrachtnemer een nieuwe versie van de OpenAPI Specification of de REST-API Design Rules door, nadat die op de lijst van het Forum Standaardisatie staat? Voorstel: de termijn staat in het contract, bijvoorbeeld twaalf maanden. *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Termijn voor een nieuwe versie.** Binnen welke termijn voert de opdrachtnemer een nieuwe versie van de OpenAPI Specification of de REST-API Design Rules door, nadat die op de lijst van het Forum Standaardisatie staat? Voorstel: de termijn staat in het contract, bijvoorbeeld twaalf maanden. *Vraag aan ArchiXL* ([todo](../../todo.md)).
 
 ## API's
 
@@ -108,7 +107,7 @@ Geen.
 |---|---|
 | PvE 105 | "Als ontwikkelaar wil ik via een beveiligde, besloten API toegang hebben tot gebruiksinformatie uit de Softwarecatalogus - zoals organisaties die de software gebruiken, gebruikte softwarepakketten, koppelingen en andere relevante eigenschappen - zodat ik deze informatie in mijn eigen toepassingen kan integreren en benutten." Rol: Ontwikkelaar; organisatie: Geïnteresseerde organisatie. Gerelateerde story: 8. |
 | Omschrijving | Een externe toepassing leest via een besloten API het gebruik uit de catalogus: de afnemers, hun gebruik van applicaties, diensten en koppelingen, en de koppelingen tussen applicaties. Alleen met een geldige autorisatie, en met precies de inzage die de organisatie namens welke de toepassing werkt ook in het scherm heeft. Het PvE gaf deze eis als Wens; zij is een eis, omdat de API's de datalaag van de serviceslaag scheiden ([86](#86-api-first-volgens-de-nl-api-strategie)). |
-| Informatiemodel | Afnemer; Gebruik met Gebruiksstatus, BIV-classificatie, IBP-risicoanalyse, *heeft contactpersoon* Gebruikersaccount en *wordt gebruikt voor*; Koppeling ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). Uitzondering: een autorisatie voor een toepassing is nog niet beslist. |
+| Informatiemodel | Afnemer; Gebruik met Gebruiksstatus, *betreft versie* met Versiestatus, BIV-classificatie, IBP-risicoanalyse, *heeft contactpersoon* Gebruikersaccount en *wordt gebruikt voor*; Koppeling ([GIV-Gemeenten, Gebruik](../informatiemodel%20en%20begrippen/giv-gemeenten.md#gebruik); [GIV-Gemeenten, Aanbod](../informatiemodel%20en%20begrippen/giv-gemeenten.md#aanbod); [GIV-Gemeenten, Organisatie](../informatiemodel%20en%20begrippen/giv-gemeenten.md#organisatie); [GIV-Gemeenten, Toegangsbeveiliging](../informatiemodel%20en%20begrippen/giv-gemeenten.md#toegangsbeveiliging)). Uitzondering: het API-account van een toepassing staat niet in het GIV-Gemeenten. |
 | Type | Functioneel — raadplegen; API |
 | Prioriteit | Eis |
 | Herkomst | gewijzigd |
@@ -127,7 +126,7 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie van een toepassing.** Wie geeft een externe toepassing toegang, namens welke organisatie en met welke rechten, en hoe authenticeert een toepassing zich, nu elk account met twee factoren inlogt ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven))? De matrix in [Toegangsbeveiliging 79](toegangsbeveiliging.md#79-gebruikersrollen-en-rechten) geeft een toepassing de rechten van de gebruikersrol waarmee zij toegang kreeg; die toekenning is open. *Vraag aan de product owner* ([todo](../../todo.md)). Dit geldt ook voor [106](#106-aanbod-registreren-via-een-besloten-api) en [107](#107-gebruik-registreren-via-een-besloten-api): zij bepaalt ook wat een externe toepassing mag registreren.
+- **Toepassingen van andere bouwers.** Een bouwer die gegevens van de catalogus wil lezen, of een eigen invoerscherm biedt, krijgt later toegang van de functioneel beheerder, in overleg met de bouwer (besluit van de redacteur, 2026-12-17). Hoe, en met welke rechten, is nog uit te werken.
 
 ### 106 Aanbod registreren via een besloten API
 
@@ -155,7 +154,7 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie.** Vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+Geen.
 
 ### 107 Gebruik registreren via een besloten API
 
@@ -185,7 +184,7 @@ Geen.
 
 **Open vragen**
 
-- **Autorisatie.** Vraag aan de product owner; zie [105](#105-het-gebruik-lezen-via-een-besloten-api).
+Geen.
 
 ## Acceptatiecriteria
 
@@ -271,14 +270,16 @@ Er is een grens aan het aantal verzoeken per afzender, die in de beschrijving st
 
 #### C18 Toepassing toegang geven
 
-De beheerder van een organisatie geeft een toepassing toegang tot de besloten API's:
+De beheerder van een organisatie geeft een toepassing, zoals een CMDB, toegang tot de besloten API's met een API-account. Dat werkt zoals een collega toegang geven op het scherm ([Toegangsbeveiliging 78](toegangsbeveiliging.md#78-collegas-toegang-geven)):
 
-- hij registreert haar met een naam en één gebruikersrol, uit de rollen die bij zijn organisatie passen;
-- zij werkt alleen namens zijn organisatie, en ziet en doet via de API wat een gebruiker met die rol op het scherm mag;
-- hij krijgt haar toegangsgegevens één keer te zien; daarmee meldt zij zich aan volgens OAuth 2.0, met het NL GOV Assurance profile *(aanmelden: automatisch)*;
-- hij trekt de toegang in, en dat werkt direct;
+- hij maakt het API-account aan met een naam en één gebruikersrol, uit de rollen die hij ook aan collega's mag geven;
+- het werkt alleen namens zijn organisatie, en ziet en doet via de API wat een gebruiker met die rol op het scherm mag;
+- hij krijgt de toegangsgegevens één keer te zien; daarmee meldt de toepassing zich aan volgens OAuth 2.0, met het NL GOV Assurance profile, zoals de [NL API-strategie](https://docs.geostandaarden.nl/api/API-Strategie-mod-access-control/) vraagt *(aanmelden: automatisch)*;
+- op het scherm inloggen met een API-account kan niet;
+- de functioneel beheerder krijgt een signaal in zijn werkvoorraad als een API-account is aangemaakt;
+- de beheerder trekt elk API-account apart in, en dat werkt direct;
 - zonder geldige toegang, en namens een organisatie die Inactief is, geeft een besloten API niets;
-- elke aanroep wordt vastgelegd, met de toepassing en de organisatie *(automatisch; wens: [Niet-functioneel 90](niet-functioneel.md#90-logging-van-activiteiten))*.
+- elke aanroep wordt vastgelegd, met het API-account en de organisatie, en is als API-account te herkennen *(automatisch)*.
 
 De functioneel beheerder kan dit voor elke organisatie.
 
@@ -286,6 +287,7 @@ De functioneel beheerder kan dit voor elke organisatie.
 
 - Pieter: registreer voor Gemeente Oost de toepassing CMDB Oost → Te kiezen zijn alleen Gebruik-beheerder en Gebruik-raadpleger.
 - Pieter: kies Gebruik-beheerder en sla op → Je ziet de toegangsgegevens, met de melding dat je ze maar één keer ziet.
+- Fatima: open de werkvoorraad → Een signaal over het API-account CMDB Oost van Gemeente Oost.
 - Ria: zoek een manier om een toepassing te registreren → Die is er niet.
 - Bezoeker: vraag het gebruik van Gemeente Oost op, zonder toegangsgegevens → Geweigerd.
 - Pieter: vraag met CMDB Oost Burgerloket op → Gevonden, met *Gegevens bijgehouden door* Derde: een gemeente ziet dit aanbod ook op het scherm.
@@ -306,8 +308,8 @@ Een toepassing met toegang vraagt via een besloten API het gebruik op: de gemeen
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: vraag met CMDB Oost het gebruik van Gemeente Oost op → Zaaksysteem, Belastingsysteem, en koppelingen 1 en 3; bij Zaaksysteem de *Interne notitie* en Abonnement Zaaksysteem.
-- Wim: registreer CMDB West opnieuw met de rol Gebruik-raadpleger, en vraag het gebruik van Gemeente Oost op → Dezelfde vier; bij Zaaksysteem geen *Interne notitie*, risico, DPIA Oost of Abonnement Zaaksysteem.
+- Pieter: vraag met CMDB Oost het gebruik van Gemeente Oost op → Zaaksysteem, Belastingsysteem, en koppelingen 1 en 3; bij Zaaksysteem de *Interne notitie* en Verwerkersovereenkomst Zaaksysteem.
+- Wim: registreer CMDB West opnieuw met de rol Gebruik-raadpleger, en vraag het gebruik van Gemeente Oost op → Dezelfde vier; bij Zaaksysteem geen *Interne notitie*, risico, DPIA Oost of Verwerkersovereenkomst Zaaksysteem.
 - Sanne: registreer voor Leverancier Noord de toepassing Productcatalogus Noord met de rol Aanbod-beheerder, en vraag de afnemers van Zaaksysteem op → Gemeente Oost en Gemeente West.
 - Sanne: vraag met Productcatalogus Noord het gebruik van Gemeente Oost op → Alleen Zaaksysteem, zonder de andere gebruiken.
 
@@ -323,9 +325,9 @@ Een toepassing vraagt op wat er sinds een tijdstip in de catalogus is gewijzigd,
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: noteer het tijdstip, en kies op het scherm bij het gebruik van Belastingsysteem *Status van het gebruik* In productie → Opgeslagen.
+- Pieter: noteer het tijdstip, en kies op het scherm bij het gebruik van Belastingsysteem *Status van het gebruik* In gebruik → Opgeslagen.
 - Pieter: verwijder op het scherm je gebruik van koppeling 1 → Verwijderd.
-- Pieter: vraag met CMDB Oost op welk gebruik van Gemeente Oost sinds het genoteerde tijdstip is gewijzigd → Alleen Belastingsysteem, met In productie, en het gebruik van koppeling 1, als verwijderd.
+- Pieter: vraag met CMDB Oost op welk gebruik van Gemeente Oost sinds het genoteerde tijdstip is gewijzigd → Alleen Belastingsysteem, met In gebruik, en het gebruik van koppeling 1, als verwijderd.
 
 </small>
 </dd></dl>
@@ -367,7 +369,7 @@ Gebruik dat onvolledig is, wordt gedeeld zoals elk gebruik, met de markering onv
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: lever met CMDB Oost het gebruik van Servicebus, met In productie, zonder te zeggen waarvoor Gemeente Oost het gebruikt → Het antwoord zegt dat het gebruik onvolledig is, en wat er ontbreekt.
+- Pieter: lever met CMDB Oost het gebruik van Servicebus, met In gebruik, zonder te zeggen waarvoor Gemeente Oost het gebruikt → Het antwoord zegt dat het gebruik onvolledig is, en wat er ontbreekt.
 - Wim: open het applicatieoverzicht van Gemeente Oost → Servicebus, met de markering onvolledig.
 - Pieter: lever met CMDB Oost een gebruik voor Gemeente West → Geweigerd.
 - Wim: lever met CMDB West een gebruik van Archiefpakket → Geweigerd: de rol Gebruik-raadpleger registreert niet.
@@ -392,8 +394,8 @@ Een toepassing krijgt op elke levering een antwoord. Dezelfde rechten en control
 - Sanne: lever met Productcatalogus Noord voor Subsidiesysteem de licentievorm Shareware → Geweigerd; het antwoord noemt de licentievorm.
 - Sanne: lever met Productcatalogus Noord een lege omschrijving voor Zaaksysteem → Geweigerd; Zaaksysteem is niet gewijzigd.
 - Pieter: lever met CMDB Oost het gebruik van Applicatie Onbekend → Geweigerd: de catalogus kent haar niet.
-- Pieter: lever met CMDB Oost nog een keer het gebruik van Servicebus, zonder Object ID, met Uit te faseren → Het bestaande gebruik is bijgewerkt; er is geen tweede.
-- Pieter: lever met CMDB Oost het gebruik van Archiefpakket, met In productie en Archiefbeheercomponent → Verwerkt, met de waarschuwing dat Archiefpakket niet meer leverbaar is.
+- Pieter: lever met CMDB Oost nog een keer het gebruik van Servicebus, zonder Object ID, met Niet meer in gebruik → Het bestaande gebruik is bijgewerkt; er is geen tweede.
+- Pieter: lever met CMDB Oost het gebruik van Archiefpakket, met In gebruik en Archiefbeheercomponent → Verwerkt, met de waarschuwing dat Archiefpakket niet meer leverbaar is.
 
 </small>
 </dd></dl>
@@ -430,9 +432,15 @@ Het bronsysteem leidt voor de gegevens die het levert, de catalogus voor de rest
 - Pieter: open het gebruik van Servicebus om te wijzigen → CMDB Oost staat erbij.
 - Pieter: vul een *Interne notitie* in en sla op → Opgeslagen, zonder waarschuwing.
 - Pieter: kies *Status van het gebruik* Gepland → Een waarschuwing dat de volgende levering van CMDB Oost dit overschrijft; sla op.
-- Pieter: lever met CMDB Oost voor Servicebus alleen In productie → Op het scherm staat In productie; *Gebruikt voor* en de *Interne notitie* zijn gebleven.
+- Pieter: lever met CMDB Oost voor Servicebus alleen In gebruik → Op het scherm staat In gebruik; *Gebruikt voor* en de *Interne notitie* zijn gebleven.
 - Wim: open in het applicatieoverzicht van Gemeente Oost het gebruik van Servicebus → CMDB Oost staat er niet bij.
 - Pieter: trek de toegang van CMDB Oost in en open het gebruik van Servicebus om te wijzigen → Het gebruik is er nog, zonder CMDB Oost.
 
 </small>
 </dd></dl>
+
+## Wijzigingen
+
+| Datum | Eis | Wijziging | Reden |
+|---|---|---|---|
+| 2026-12-17 | [105](#105-het-gebruik-lezen-via-een-besloten-api), [106](#106-aanbod-registreren-via-een-besloten-api), [107](#107-gebruik-registreren-via-een-besloten-api) | Een organisatiebeheerder geeft een toepassing toegang met een API-account, met de rollen die hij ook aan collega's mag geven. De functioneel beheerder krijgt een signaal, en elke aanroep wordt vastgelegd; dat is geen wens meer. | Besluiten van de product owner en de redacteur, 2026-12-17. |

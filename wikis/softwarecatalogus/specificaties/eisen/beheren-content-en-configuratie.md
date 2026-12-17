@@ -9,7 +9,7 @@ pve:
 - '25'
 - '26'
 - '27'
-bijgewerkt: 2026-12-10
+bijgewerkt: 2026-12-17
 ---
 
 # Beheren content en configuratie
@@ -92,6 +92,7 @@ Geen.
 - [C8 Tekst wijzigen](#c8-tekst-wijzigen)
 - [C9 Foutmelding wijzigen](#c9-foutmelding-wijzigen)
 - [C10 Waardenlijst beheren](#c10-waardenlijst-beheren)
+- [C14 Delen per soort instellen](#c14-delen-per-soort-instellen)
 
 **Conflicten**
 
@@ -162,7 +163,7 @@ Geen.
 | Kenmerk | Waarde |
 |---|---|
 | PvE 26 | "Als functioneel beheerder wil ik default beginschermen van de verschillende rollen kunnen maken, zodat specifiek voor een bepaalde rol de belangrijkste informatie getoond wordt." Rol: Functioneel beheerder; organisatie: VNGR. |
-| Omschrijving | Voorlopig is er één dashboard voor iedereen, met een tekst die de functioneel beheerder als content beheert. Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie, zoals de werkvoorraad, en alleen wat rol en soort organisatie toestaan. Of de functioneel beheerder beginschermen per rol maakt, zoals PvE 26 vraagt, en welke blokken er zijn, is een vraag aan de product owner. |
+| Omschrijving | Voorlopig is er één dashboard voor iedereen, met een tekst die de functioneel beheerder als content beheert. Het dashboard toont de blokken die horen bij de rollen van het account bij de actieve organisatie, zoals de werkvoorraad, en alleen wat rol en soort organisatie toestaan. Aanbieders en afnemers krijgen elk eigen widgets; welke, is een vraag aan de product owner. Of de functioneel beheerder beginschermen zelf samenstelt, zoals PvE 26 vraagt, is niet besloten. |
 | Informatiemodel | Geen object: buiten het GIV-Gemeenten. Het [Archi-model](../../bronduidingen/modellen/softwarecatalogus-archi-2026-12-03b.md#overige-inhoud) kent de applicatieservice *Startpagina doelgroep* en de gebeurtenissen *Dashboard Applicatie toevoegen*, *Dashboard Dienst toevoegen* en *Dashboard Koppeling toevoegen* van de gebruik-beheerder. |
 | Type | Functioneel — beheer (configuratie); niet-functioneel — bruikbaarheid |
 | Prioriteit | Wens |
@@ -181,7 +182,7 @@ Geen. Dat er voorlopig één dashboard voor iedereen is, wijkt af van PvE 26 (be
 
 **Open vragen**
 
-- **Beginschermen per rol en de blokken.** Komen er beginschermen per rol, en welke blokken zijn er? *Vraag aan de product owner* ([todo](../../todo.md)).
+- **Beginschermen per rol en de blokken.** Aanbieders en afnemers krijgen een dashboard met widgets die passen bij hun taken (besluit van de product owner, 2026-12-17). Welke widgets dat zijn, en of raadplegers ze ook krijgen, is een *vraag aan de product owner* ([todo](../../todo.md)).
 
 ### 27 Zoeken instellen
 
@@ -406,6 +407,27 @@ De functioneel beheerder beheert de waardenlijsten die het GIV-Gemeenten aan hem
 </small>
 </dd></dl>
 
+#### C14 Delen per soort instellen
+
+De functioneel beheerder stelt per soort document en per soort overeenkomst in wat geldt als een gemeente of samenwerking er een bij haar gebruik vastlegt:
+
+- of delen mag, en met wie: gemeenten, samenwerkingen, VNG; aanbieders zijn niet te kiezen;
+- de standaardkeuze, gedeeld of niet; in de beginstand mag elke soort met alle drie gedeeld worden, en is de standaardkeuze Nee;
+- een advies over het delen, dat bij de keuze op het formulier staat;
+- de gebruik-beheerder mag van de standaardkeuze afwijken, niet van wat delen mag;
+- mag delen niet meer, of niet meer met een van de drie, dan geldt dat meteen ook voor wat al gedeeld is; een andere standaardkeuze of een ander advies verandert niets aan wat al vastligt.
+
+<dl><dd><small><em>Test</em>
+
+- Fatima: stel bij de soort document Overig de standaardkeuze Ja in, met het advies Deel geen persoonsgegevens → Opgeslagen.
+- Pieter: voeg bij het gebruik van Zaaksysteem een document toe met *Soort document* Overig → Bij *Delen met andere afnemers?* staat Ja, met het advies; je kunt Nee kiezen.
+- Fatima: stel bij DPIA in dat delen niet mag → Opgeslagen.
+- Pieter: voeg een document toe met *Soort document* DPIA → Je kunt het niet delen, met de uitleg waarom.
+- Testrapport: een gedeeld document is na het verbod niet meer zichtbaar voor een andere gemeente.
+
+</small>
+</dd></dl>
+
 ### 3. Filters en zoeken instellen (functioneel beheerder; PvE 25 (wens), 27 (wens))
 
 Dekt: [Filteropties in overzichten beheren (25, wens)](#25-filteropties-in-overzichten-beheren), [Zoeken instellen (27, wens)](#27-zoeken-instellen).
@@ -482,3 +504,9 @@ Iedereen begint op het dashboard, de startpagina van de catalogus:
 
 </small>
 </dd></dl>
+
+## Wijzigingen
+
+| Datum | Eis | Wijziging | Reden |
+|---|---|---|---|
+| 2026-12-17 | [23](#23-toelichtende-teksten-en-foutmeldingen), [26](#26-beginschermen-per-rol) | De functioneel beheerder stelt per soort document en overeenkomst in of delen mag, met wie, de standaardkeuze en een advies. Aanbieders en afnemers krijgen eigen widgets op het dashboard; welke is nog open. | Besluiten van de product owner en de redacteur, 2026-12-17. |

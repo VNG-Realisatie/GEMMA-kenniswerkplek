@@ -140,7 +140,7 @@ Geen.
 **Open vragen**
 
 - **Concepten zonder of met een voorlopige status.** In de release van 2026-10-02 hebben alle bedrijfsobjecten en enkele andere concepten geen GEMMA status, en zijn alle technologiecomponenten *in ontwikkeling*; volgens [C1 Filteren op concepten](#c1-filteren-op-concepten) toont de catalogus ze niet. De GEMMA moet ze een status geven ([todo](../../todo.md), voor de beheerder van de GEMMA; besluit van de redacteur, 2026-12-13).
-- **Andere referentiearchitecturen.** Welke volgen na de GEMMA ([C25](#c25-tweede-model-inlezen))? *Vraag aan de product owner* ([todo](../../todo.md#referentiearchitectuur)).
+- **Andere referentiearchitecturen.** Welke volgen na de GEMMA ([C25](#c25-tweede-model-inlezen))? *Vraag aan ArchiXL* ([todo](../../todo.md#vragen-aan-archixl)).
 
 ### 75 Uitleg bij GEMMA-concepten
 
@@ -413,7 +413,7 @@ De gebruiker plot software op de gekozen view:
 <dl><dd><small><em>Test</em>
 
 - Pieter: bekijk de geplotte view → Zaaksysteem in Generiek zaakafhandelcomponent, en Belastingsysteem in Belastingencomponent.
-- Pieter: filter het applicatieoverzicht op *Status van het gebruik* In productie en plot het op dezelfde view → Alleen Zaaksysteem.
+- Pieter: filter het applicatieoverzicht op *Status van het gebruik* In gebruik en plot het op dezelfde view → Alleen Zaaksysteem.
 - Ria: plot het applicatieoverzicht van Gemeente West op dezelfde view → Zaaksysteem, Burgerloket in Mijngemeentecomponent, en Belastingsysteem, dat Samenwerking Ring voor West registreerde.
 - Bezoeker: plot het portfolio van Leverancier Zuid op dezelfde view → Belastingsysteem in Belastingencomponent.
 - Bezoeker: zoek een manier om een applicatieoverzicht te plotten → Die is er niet.
@@ -573,7 +573,7 @@ De gebruiker opent het bestand in de architectuurtool Archi, zonder foutmelding:
 
 De gebruiker vindt in het model terug wat de catalogus toont:
 
-- elk softwareproduct is een element met zijn omschrijving, aanbieder en leverbaarheid, en bij een applicatieoverzicht de gebruiksstatus en de gebruikte versies;
+- elk softwareproduct is een element met zijn omschrijving, aanbieder en leverbaarheid, en bij een applicatieoverzicht de gebruiksstatus en de gebruikte versies met hun status;
 - per concept heeft het een specialisatierelatie: *wordt gebruikt voor* bij een applicatieoverzicht, *is geschikt voor* bij een portfolio;
 - elke koppeling is een flow-relatie in de richting van de gegevens, tussen twee applicaties of met een buitengemeentelijke voorziening, en bij twee richtingen twee flow-relaties; met relaties naar de intermediair en naar de standaardversies die de afnemer bij haar gebruik opgaf;
 - bij een applicatieoverzicht gaat elke koppeling mee waarvan de afnemer een gebruik heeft, wie haar gegevens ook bijhoudt; bij een portfolio de aangeboden koppelingen van de eigen organisatie, met de standaardversies van hun aansluitingen;
@@ -595,8 +595,8 @@ Een architect werkt zijn eigen model telkens bij met een nieuwe export: elk obje
 
 <dl><dd><small><em>Test</em>
 
-- Pieter: wijzig bij het gebruik van Belastingsysteem *Status van het gebruik* in In productie en exporteer opnieuw als `.archimate` → Een nieuw bestand.
-- Pieter: importeer dat bestand in Archi in het model van de vorige export → Belastingsysteem staat er één keer in, met In productie.
+- Pieter: wijzig bij het gebruik van Belastingsysteem *Status van het gebruik* in In gebruik en exporteer opnieuw als `.archimate` → Een nieuw bestand.
+- Pieter: importeer dat bestand in Archi in het model van de vorige export → Belastingsysteem staat er één keer in, met In gebruik.
 
 </small>
 </dd></dl>

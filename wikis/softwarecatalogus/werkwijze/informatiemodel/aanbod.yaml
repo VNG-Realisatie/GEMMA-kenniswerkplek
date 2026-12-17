@@ -47,6 +47,8 @@ begrippen:
       element: externeURLProductpagina
   - id: logo
     naam: Logo
+    ui:
+      toelichting: PNG, JPG of WebP, maximaal 2 MB.
     definitie: Logo van de applicatie.
     type: document
     kardinaliteit: 0..1

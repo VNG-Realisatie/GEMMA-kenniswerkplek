@@ -1,7 +1,7 @@
 ---
 id: eisen-aan-het-logisch-model
 type: specificaties
-bijgewerkt: 2026-12-16
+bijgewerkt: 2026-12-17
 ---
 
 <!-- Gegenereerd uit werkwijze/informatiemodel/*.yaml met tools/informatiemodel.py render; niet met de hand bewerken. -->
