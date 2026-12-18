@@ -22,7 +22,7 @@ De gegevens over het bedrijfsobject [Akte van de burgerlijke stand](../../bedrij
 
 ## Afstemming met GGM
 
-Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Het GGM kent geen entiteit voor de akte van de burgerlijke stand (tools/ggm.py kandidaten Akte: geen treffer in Burgerzaken of RSGBPlus); GGM-terugmelding 12 (hiaat).
+Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Het GGM kent geen entiteit voor de akte van de burgerlijke stand (tools/ggm.py kandidaten Akte: geen treffer in Burgerzaken of RSGBPlus); GGM-terugmelding 12 (hiaat).
 
 GGM-terugmeldingen:
 

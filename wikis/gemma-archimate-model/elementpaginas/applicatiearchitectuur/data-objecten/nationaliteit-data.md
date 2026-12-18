@@ -25,6 +25,6 @@ De gegevens over het bedrijfsobject [Ingeschreven persoon](../../bedrijfsarchite
 
 ## Afstemming met GGM
 
-Match **exact** met GGM-entiteit *Nationaliteit* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit Nationaliteit (RSGBPlus), met de reden van verkrijging en verlies: de gegevens van categorie 04 Nationaliteit van de persoonslijst. De Nederlandse nationaliteit heeft een eigen data-object bij Nederlanderschap.
+Match **exact** met GGM-entiteit *Nationaliteit* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit Nationaliteit (RSGBPlus), met de reden van verkrijging en verlies: de gegevens van categorie 04 Nationaliteit van de persoonslijst. De Nederlandse nationaliteit heeft een eigen data-object bij Nederlanderschap.
 
 > De hoedanigheid van tot een bepaalde natie te behoren. Het wettelijk onderdaan zijn van een bepaalde staat (staatsburgerschap). Nationale oorsprong. De rechtsverhouding tussen de betrokkene en de staat.

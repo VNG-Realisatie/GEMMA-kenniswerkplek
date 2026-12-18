@@ -34,7 +34,7 @@ ggm_diagram_ids:
 - EAID_BB52C835_0B2D_4164_AC9D_9D6EDBD7E267
 - EAID_B039478A_DAF7_458f_A7C7_E4744EC08DBF
 - EAID_48B6C3F9_CCF1_4794_8252_FC6543409B78
-ggm_definitie: Een door de overheid opgelegde verplichting tot betaling
+ggm_definitie: Een door de overheid opgelegde verplichting tot betaling. Een berekend bedrag aan leges of andere heffing voor één zaak, op basis van een heffinggrondslag.
 gemma_id: id-68bccce27b314b94a022ddd81d517d82
 gemma_naam: Heffing
 gemma_type: business-object
@@ -153,7 +153,7 @@ De scope is doorlopen (herkenbaar, gemeentelijk, binnen dit model, betekenis in 
 
 Match **exact** met GGM-entiteit *Heffing* (beleidsdomein RGBZPlus, taakveld 99 Kern). Zelfde begrip en definitie.
 
-> Een door de overheid opgelegde verplichting tot betaling
+> Een door de overheid opgelegde verplichting tot betaling. Een berekend bedrag aan leges of andere heffing voor één zaak, op basis van een heffinggrondslag.
 
 ### Afstemming met GEMMA
 

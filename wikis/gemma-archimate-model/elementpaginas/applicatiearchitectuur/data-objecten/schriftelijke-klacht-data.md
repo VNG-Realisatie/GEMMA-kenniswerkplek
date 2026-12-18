@@ -22,7 +22,7 @@ De gegevens over het bedrijfsobject [Schriftelijke klacht](../../bedrijfsarchite
 
 ## Afstemming met GGM
 
-Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Het GGM kent geen algemene klacht; alleen GEMMA heeft het bedrijfsobject Klacht Leerlingenvervoer, een specialisatie voor één domein. Zij ontstaat bij de klager en wordt behandeld in Behandelen klacht (Awb art. 9:4, 9:12a); hiaat, GGM-terugmelding.
+Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Het GGM kent geen algemene klacht; alleen GEMMA heeft het bedrijfsobject Klacht Leerlingenvervoer, een specialisatie voor één domein. Zij ontstaat bij de klager en wordt behandeld in Behandelen klacht (Awb art. 9:4, 9:12a); hiaat, GGM-terugmelding.
 
 GGM-terugmeldingen:
 

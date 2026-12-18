@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Beschikking](../../bedrijfsarchitectuur/bed
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *Beschikking* (beleidsdomein Generiek Jeugd en Wmo, taakveld 6 Sociaal Domein) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Zelfde bestuursrechtelijke begrip; de GGM-definitie omvat ook de civielrechtelijke beschikking. Geen van de twee GUID's is primair; de GUID van Generiek Jeugd en Wmo blijft de koppeling. Terugmeldingen 5 en 8.
+Match **sterk** met GGM-entiteit *Beschikking* (beleidsdomein Generiek Jeugd en Wmo, taakveld 6 Sociaal Domein) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Zelfde bestuursrechtelijke begrip; de GGM-definitie omvat ook de civielrechtelijke beschikking. Geen van de twee GUID's is primair; de GUID van Generiek Jeugd en Wmo blijft de koppeling. Terugmeldingen 5 en 8.
 
 > In het bestuursrecht: Een beslissing van een overheidsorgaan in een concreet geval, bijvoorbeeld het verlenen van een bouwvergunning. In het civiele recht: een rechterlijke uitspraak in een procedure die begint met een verzoekschrift.
 

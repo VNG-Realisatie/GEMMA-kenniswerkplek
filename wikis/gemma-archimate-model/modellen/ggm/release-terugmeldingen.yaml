@@ -1,0 +1,14 @@
+# GGM-releaseterugmeldingen: fouten in een GGM-release zelf, los van de beoordeling van elementen. De AI voegt een melding toe zonder nummer; tools/beslissen.py geeft het volgende nummer.
+# tools/render.py maakt hieruit modellen/ggm/release-terugmeldingen.md.
+terugmeldingen:
+- release: 3.0.0
+  type: tekst
+  domein: Beheer Openbare Ruimte
+  entiteit: Graf
+  guid: EAID_6BFD3FD3_09C7_43c0_A9B0_A2A11DD0764F
+  bevinding:
+  - '**GGM:** de tag Toelichting van Graf luidt: ''Omvat eigen personeel (arbeidsovereenkomst) en externen (inhuurovereenkomst). Specialisatie van Medewerker uit het RGBZ; de identificatie, de geslachtsaanduiding en de data van in- en uitdiensttreding worden daarvan geërfd. De huidige definitie luidt: de contractuele wederpartij van de werkgever bij de arbeidsovereenkomst.'' Dezelfde toelichting staat bij 504 objecttypen in Beheer Openbare Ruimte, alle met herkomst IMBOR 2025 (CROW), zoals Straatmeubilair, Constructie en Geo-object, en bij Werknemer in HR.'
+  - '**Bevinding:** de tekst beschrijft Werknemer (HR, EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7), een persoon die op grond van een aanstellingscontract werkzaamheden verricht voor de organisatie. Bij Graf (''Plaats ten behoeve van lijk- en/of asbezorging'', een specialisatie van Straatmeubilair uit IMBOR 2025) en de andere IMBOR-objecttypen is hij onjuist. Waarschijnlijk is de toelichting van Werknemer bij het inlezen van IMBOR 2025 in alle nieuwe klassen terechtgekomen. In de XMI staat hij als memo-waarde (na #NOTES#) in de tag Toelichting.'
+  - '**Voorstel:** de toelichting bij de 504 IMBOR-objecttypen leegmaken of vervangen door hun eigen toelichting uit IMBOR 2025, en bij Werknemer laten staan.'
+  nummer: 1
+  status: open

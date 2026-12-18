@@ -25,6 +25,6 @@ De gegevens over het bedrijfsobject [Heffingsverordening](../../bedrijfsarchitec
 
 ## Afstemming met GGM
 
-Match **exact** met GGM-entiteit *Heffingsverordening* (beleidsdomein 1 Veiligheid en Vergunningen, taakveld 1 Veiligheid en Vergunningen) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Zelfde begrip; de GGM-definitie noemt ook rechten.
+Match **exact** met GGM-entiteit *Heffingsverordening* (beleidsdomein 1 Veiligheid en Vergunningen, taakveld 1 Veiligheid en Vergunningen) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Zelfde begrip; de GGM-definitie noemt ook rechten.
 
 > Een *heffingsverordening* is een door de gemeenteraad vastgestelde verordening die de **heffing en invordering van gemeentelijke belastingen en rechten** regelt, zoals afvalstoffenheffing, precariobelasting of marktgelden.

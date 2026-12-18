@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Besluit](../../bedrijfsarchitectuur/bedrijf
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *Besluit* (beleidsdomein RGBZPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Zelfde begrip; de GGM-definitie beschrijft een beschikking, niet een besluit in de zin van de Awb (terugmelding 6). Duplicaat in Diensten (terugmelding 7).
+Match **sterk** met GGM-entiteit *Besluit* (beleidsdomein RGBZPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Zelfde begrip; de GGM-definitie beschrijft een beschikking, niet een besluit in de zin van de Awb (terugmelding 6). Duplicaat in Diensten (terugmelding 7).
 
 > Een na overweging of beraadslaging vastgestelde beslissing voor een individueel of concreet geval.
 

@@ -25,6 +25,6 @@ De gegevens over het bedrijfsobject [Heffing](../../bedrijfsarchitectuur/bedrijf
 
 ## Afstemming met GGM
 
-Match **exact** met GGM-entiteit *Heffing* (beleidsdomein RGBZPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Zelfde begrip en definitie.
+Match **exact** met GGM-entiteit *Heffing* (beleidsdomein RGBZPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Zelfde begrip en definitie.
 
-> Een door de overheid opgelegde verplichting tot betaling
+> Een door de overheid opgelegde verplichting tot betaling. Een berekend bedrag aan leges of andere heffing voor één zaak, op basis van een heffinggrondslag.

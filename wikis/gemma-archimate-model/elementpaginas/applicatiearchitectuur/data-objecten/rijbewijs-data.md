@@ -22,7 +22,7 @@ De gegevens over het bedrijfsobject [Rijbewijs](../../bedrijfsarchitectuur/bedri
 
 ## Afstemming met GGM
 
-Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Het GGM kent geen rijbewijs (GGM-terugmelding 18). Ontstaat in Beheren rijbewijzen: de burgemeester geeft het rijbewijs af ([2026-rijk-wegenverkeerswet-1994-bwbr0006622](../../../onderwerpen/burgerzaken/bronduidingen/rijksregelgeving/2026-rijk-wegenverkeerswet-1994-bwbr0006622.md), art. 116).
+Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Het GGM kent geen rijbewijs (GGM-terugmelding 18). Ontstaat in Beheren rijbewijzen: de burgemeester geeft het rijbewijs af ([2026-rijk-wegenverkeerswet-1994-bwbr0006622](../../../onderwerpen/burgerzaken/bronduidingen/rijksregelgeving/2026-rijk-wegenverkeerswet-1994-bwbr0006622.md), art. 116).
 
 GGM-terugmeldingen:
 

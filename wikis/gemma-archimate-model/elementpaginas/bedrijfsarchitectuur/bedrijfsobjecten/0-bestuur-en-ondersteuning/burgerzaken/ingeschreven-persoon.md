@@ -37,12 +37,12 @@ ggm_uml_type: Class
 ggm_beleidsdomein: RSGBPlus
 ggm_taakveld: 99 Kern
 ggm_diagram:
-- Burgerzaken
+- View Burgerzaken
 - 'Onderwijs: Relaties met Kern'
 - Gemeente Begrafenissen
 - 'Sociaal Domein Beschikking en Voorziening: Domain Objects'
 - Schuldhulp Hoofdlijnen
-- Vroegsignalering
+- View Vroegsignalering
 - Relaties Sociaal Domein tot Kern
 - Relaties tot kern details
 - Huishouden en Huwelijk

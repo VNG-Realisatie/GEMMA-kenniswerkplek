@@ -27,7 +27,7 @@ ggm_uml_type: Class
 ggm_beleidsdomein: RSGBPlus
 ggm_taakveld: 99 Kern
 ggm_diagram:
-- Burgerzaken
+- View Burgerzaken
 - Detaillering subjecten op hoofdlijnen
 - Detaillering subjecten met attributen
 - Reidoscumentsoorten referenties

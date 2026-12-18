@@ -25,6 +25,6 @@ De gegevens over het bedrijfsobject [Ingeschreven persoon](../../bedrijfsarchite
 
 ## Afstemming met GGM
 
-Match **exact** met GGM-entiteit *IngeschrevenPersoon* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit IngeschrevenPersoon (RSGBPlus, 99 Kern): een ingezetene of niet-ingezetene; zelfde begrip, met de specialisatie Ingezetene.
+Match **exact** met GGM-entiteit *IngeschrevenPersoon* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit IngeschrevenPersoon (RSGBPlus, 99 Kern): een ingezetene of niet-ingezetene; zelfde begrip, met de specialisatie Ingezetene.
 
 > Een INGEZETENE of NIET-INGEZETENE

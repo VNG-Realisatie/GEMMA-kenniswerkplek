@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Gemeentebegrafenis](../../bedrijfsarchitect
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *Gemeentebegrafenis* (beleidsdomein Gemeentebegrafenissen, taakveld 6 Sociaal Domein) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Zelfde begrip; de GGM-definitie ('teraardebestelling onder verantwoordelijkheid van de gemeente') is te smal, want de burgemeester kan ook voor crematie zorgen (art. 21); terugmeldingen 1 (definitie) en 2 (scope: beleidsdomein).
+Match **sterk** met GGM-entiteit *Gemeentebegrafenis* (beleidsdomein Gemeentebegrafenissen, taakveld 6 Sociaal Domein) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Zelfde begrip; de GGM-definitie ('teraardebestelling onder verantwoordelijkheid van de gemeente') is te smal, want de burgemeester kan ook voor crematie zorgen (art. 21); terugmeldingen 1 (definitie) en 2 (scope: beleidsdomein).
 
 > Teraardebestelling onder verantwoordelijjkheid van de gemeente.
 

@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Verblijfplaats](../../bedrijfsarchitectuur/
 
 ## Afstemming met GGM
 
-Match **exact** met GGM-entiteit *VerblijfadresIngeschrevenPersoon* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit VerblijfadresIngeschrevenPersoon (RSGBPlus): de gegevens over het verblijf en adres van de ingeschreven persoon, gelijk aan categorie 08 van het LO BRP.
+Match **exact** met GGM-entiteit *VerblijfadresIngeschrevenPersoon* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit VerblijfadresIngeschrevenPersoon (RSGBPlus): de gegevens over het verblijf en adres van de ingeschreven persoon, gelijk aan categorie 08 van het LO BRP.
 
 > De gegevens over het verblijf en adres van de INGESCHREVEN PERSOON
 

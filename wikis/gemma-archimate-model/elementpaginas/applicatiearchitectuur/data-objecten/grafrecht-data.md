@@ -22,7 +22,7 @@ De gegevens over de afspraak [Grafrecht](../../bedrijfsarchitectuur/bedrijfsobje
 
 ## Afstemming met GGM
 
-Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Het GGM kent geen entiteit voor het grafrecht; GGM-terugmelding 4 (hiaat).
+Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Het GGM kent geen entiteit voor het grafrecht; GGM-terugmelding 4 (hiaat).
 
 GGM-terugmeldingen:
 

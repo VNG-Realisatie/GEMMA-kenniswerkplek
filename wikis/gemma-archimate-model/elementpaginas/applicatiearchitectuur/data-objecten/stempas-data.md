@@ -22,7 +22,7 @@ De gegevens over het bedrijfsobject [Stempas](../../bedrijfsarchitectuur/bedrijf
 
 ## Afstemming met GGM
 
-Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Het GGM kent geen stempas en geen ander begrip voor de verkiezingen (GGM-terugmelding 17). Ontstaat in Beheren stempassen: de burgemeester verstrekt de stempas aan elke geregistreerde kiezer ([2026-rijk-kieswet-bwbr0004627](../../../onderwerpen/burgerzaken/bronduidingen/rijksregelgeving/2026-rijk-kieswet-bwbr0004627.md), art. J 7).
+Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Het GGM kent geen stempas en geen ander begrip voor de verkiezingen (GGM-terugmelding 17). Ontstaat in Beheren stempassen: de burgemeester verstrekt de stempas aan elke geregistreerde kiezer ([2026-rijk-kieswet-bwbr0004627](../../../onderwerpen/burgerzaken/bronduidingen/rijksregelgeving/2026-rijk-kieswet-bwbr0004627.md), art. J 7).
 
 GGM-terugmeldingen:
 

@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Aanvraag](../../bedrijfsarchitectuur/bedrij
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *Aanvraag* (beleidsdomein Archief, taakveld Erfgoed) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Zelfde begrip; de GGM-definitie (verzoek aan een bevoegde macht) is algemener dan de Awb, die het verzoek aan een besluit koppelt. Diensten is een duplicaat met een smallere definitie; Aanvraag in ICT is een interne aanvraag en een homoniem.
+Match **sterk** met GGM-entiteit *Aanvraag* (beleidsdomein Archief, taakveld Erfgoed) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Zelfde begrip; de GGM-definitie (verzoek aan een bevoegde macht) is algemener dan de Awb, die het verzoek aan een besluit koppelt. Diensten is een duplicaat met een smallere definitie; Aanvraag in ICT is een interne aanvraag en een homoniem.
 
 > (officieel) verzoek, iets (officieel) vragen aan een bevoegde macht.
 

@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Nederlanderschap](../../bedrijfsarchitectuu
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *NederlandseNationaliteitIngeschrevenPersoon* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit NederlandseNationaliteitIngeschrevenPersoon (RSGBPlus), met de reden van verkrijging en verlies van de Nederlandse nationaliteit en de aanduiding bijzonder Nederlanderschap: zelfde begrip, maar de definitie 'Gegevens over de nationaliteit' noemt het Nederlanderschap niet (GGM-terugmelding 15). De bredere entiteit Nationaliteit (EAID_69B41CDD_C3F1_449b_92B4_8F7657840646) blijft de match van het onderdeel Nationaliteit; het GGM legt de nationaliteit in vier entiteiten vast (GGM-terugmelding 16).
+Match **sterk** met GGM-entiteit *NederlandseNationaliteitIngeschrevenPersoon* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit NederlandseNationaliteitIngeschrevenPersoon (RSGBPlus), met de reden van verkrijging en verlies van de Nederlandse nationaliteit en de aanduiding bijzonder Nederlanderschap: zelfde begrip, maar de definitie 'Gegevens over de nationaliteit' noemt het Nederlanderschap niet (GGM-terugmelding 15). De bredere entiteit Nationaliteit (EAID_69B41CDD_C3F1_449b_92B4_8F7657840646) blijft de match van het onderdeel Nationaliteit; het GGM legt de nationaliteit in vier entiteiten vast (GGM-terugmelding 16).
 
 > Gegevens over de nationaliteit.
 

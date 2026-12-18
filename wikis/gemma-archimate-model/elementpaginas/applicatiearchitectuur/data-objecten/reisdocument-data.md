@@ -25,7 +25,7 @@ De gegevens over het bedrijfsobject [Reisdocument](../../bedrijfsarchitectuur/be
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *Reisdocument* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit Reisdocument (RSGBPlus): een document dat vereist is voor reizen naar het buitenland. Zelfde begrip; de attributen volgen categorie 12 van het LO BRP. De GGM-definitie noemt de identificatie en de houder niet en het GGM kent de signalering niet; de wiki volgt de Paspoortwet (art. 1, 2). GGM-terugmelding 14.
+Match **sterk** met GGM-entiteit *Reisdocument* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit Reisdocument (RSGBPlus): een document dat vereist is voor reizen naar het buitenland. Zelfde begrip; de attributen volgen categorie 12 van het LO BRP. De GGM-definitie noemt de identificatie en de houder niet en het GGM kent de signalering niet; de wiki volgt de Paspoortwet (art. 1, 2). GGM-terugmelding 14.
 
 > Een document dat vereist is voor reizen naar het buitenland
 

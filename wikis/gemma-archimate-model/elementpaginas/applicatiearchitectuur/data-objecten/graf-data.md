@@ -22,7 +22,7 @@ De gegevens over het bedrijfsobject [Graf](../../bedrijfsarchitectuur/bedrijfsob
 
 ## Afstemming met GGM
 
-Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). Het GGM kent geen entiteit Graf, terwijl Gemeentebegrafenis er wel naar verwijst (attribuut datumRuimingGraf); GGM-terugmelding 3 (hiaat).
+Geen entiteit in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). Het GGM kent geen entiteit Graf, terwijl Gemeentebegrafenis er wel naar verwijst (attribuut datumRuimingGraf); GGM-terugmelding 3 (hiaat).
 
 GGM-terugmeldingen:
 

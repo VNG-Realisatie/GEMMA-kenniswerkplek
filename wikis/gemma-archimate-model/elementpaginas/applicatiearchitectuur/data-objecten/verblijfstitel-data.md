@@ -25,6 +25,6 @@ De gegevens over het bedrijfsobject [Ingeschreven persoon](../../bedrijfsarchite
 
 ## Afstemming met GGM
 
-Match **sterk** met GGM-entiteit *Verblijfstitel* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit Verblijfstitel (RSGBPlus), met de geldigheid en de code van de verblijfstitel: de gegevens van categorie 10 Verblijfstitel van de persoonslijst, die de IND levert. De GGM-definitie is algemeen; het GGM heeft een tweede entiteit Verblijfstitel (EAID_A660422D_E9ED_47c9_9978_480E57572775) met dezelfde definitie.
+Match **sterk** met GGM-entiteit *Verblijfstitel* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit Verblijfstitel (RSGBPlus), met de geldigheid en de code van de verblijfstitel: de gegevens van categorie 10 Verblijfstitel van de persoonslijst, die de IND levert. De GGM-definitie is algemeen; het GGM heeft een tweede entiteit Verblijfstitel (EAID_A660422D_E9ED_47c9_9978_480E57572775) met dezelfde definitie.
 
 > Rechtsgrond op basis waarvan men bevoegd is in een land te verblijven.

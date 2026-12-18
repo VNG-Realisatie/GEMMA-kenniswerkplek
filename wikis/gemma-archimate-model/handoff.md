@@ -2,6 +2,12 @@
 
 Overdracht naar de volgende Sessie (2026-10-18). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
 
+## GGM 3.0.0 (2026-12-18)
+
+- GGM 3.0.0 is de modelbron, met de releasenotes en het wijzigingslog als bron ([bronduiding](modellen/ggm/bronduidingen/model/2026-ggm-releasenotes-3-0-0.md)). Geen match verdwenen; geen GGM-terugmelding opgelost.
+- Nieuw register voor fouten in een release zelf: [release-terugmeldingen](modellen/ggm/release-terugmeldingen.md), met melding 1 (toelichting van Werknemer bij 504 IMBOR-objecttypen).
+- Volgende klus: de beoordeling van Graf herzien. Het GGM heeft nu *Graf* uit IMBOR 2025, als specialisatie van *Straatmeubilair*; dat raakt het data-object Graf en terugmelding 3. Denkniveau hoog, skill `gemma-archimate-model-update`.
+
 ## Stand van zaken
 
 - De regel "een gebeurtenis triggert geen gebeurtenis" is gecommit en goedgekeurd, en de export is opnieuw gemaakt (commits d34b6e38, 5dd56ffc en 169b22dd).

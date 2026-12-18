@@ -25,6 +25,6 @@ De gegevens over het bedrijfsobject [Briefadres](../../bedrijfsarchitectuur/bedr
 
 ## Afstemming met GGM
 
-Match **exact** met GGM-entiteit *Briefadres* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-2-5-1.md). GGM-entiteit Briefadres (RSGBPlus): een adres waar door de overheid verzonden stukken voor een persoon in ontvangst worden genomen; zelfde begrip.
+Match **exact** met GGM-entiteit *Briefadres* (beleidsdomein RSGBPlus, taakveld 99 Kern) in het [GGM](../../../modellen/ggm/bronduidingen/model/2026-vng-ggm-3-0-0.md). GGM-entiteit Briefadres (RSGBPlus): een adres waar door de overheid verzonden stukken voor een persoon in ontvangst worden genomen; zelfde begrip.
 
 > Een briefadres is een adres waar door de overheid verzonden stukken voor een persoon in ontvangst wordt genomen.
