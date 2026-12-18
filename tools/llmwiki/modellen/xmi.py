@@ -23,9 +23,14 @@ def _kinderen(ouder, tag: str) -> list:
 
 
 def _schoon_tag(waarde: str) -> str:
+    """De waarde van een tagged value. EA zet achter `#NOTES#` de notitie van de tag: bij een gewone tag de beschrijving
+    van de tagdefinitie (weg), bij een memo-tag (`<memo>#NOTES#…`) de waarde zelf."""
     if not waarde:
         return ""
-    waarde = waarde.split("#NOTES#")[0]
+    if waarde.startswith("<memo>"):
+        waarde = waarde.split("#NOTES#", 1)[1] if "#NOTES#" in waarde else ""
+    else:
+        waarde = waarde.split("#NOTES#")[0]
     return waarde.replace("&#xA;", "\n").strip()
 
 

@@ -46,7 +46,7 @@ XMI = """<?xml version="1.0" encoding="UTF-8"?>
     <tags><tag name="Synoniemen" value="Besluit op aanvraag"/><tag name="Toelichting" value="Toelichting#NOTES#notitie"/></tags>
    </element>
    <element xmi:idref="EAID_ONDERDEEL" xmi:type="uml:Class" name="Onderdeel beschikking"><properties documentation="Deel" stereotype="Objecttype"/></element>
-   <element xmi:idref="EAID_BESLUIT" xmi:type="uml:Class" name="Besluit"><properties documentation="Besluit" stereotype="Objecttype"/></element>
+   <element xmi:idref="EAID_BESLUIT" xmi:type="uml:Class" name="Besluit"><properties documentation="Besluit" stereotype="Objecttype"/><tags><tag name="Toelichting" value="&lt;memo&gt;#NOTES#Lange toelichting."/><tag name="Synoniemen" value="&lt;memo&gt;"/></tags></element>
    <element xmi:idref="EAID_BESCHIKKING2" xmi:type="uml:Class" name="Beschikking"><properties documentation="Ander begrip" stereotype="Objecttype"/></element>
   </elements>
   <connectors>
@@ -95,6 +95,9 @@ def test_velden_zijn_letterlijk_en_zonder_lege_waarden(tmp_path):
     assert v["ggm_toelichting"] == "Toelichting"
     assert v["ggm_diagram"] == ["Diagram Vergunningen"]
     assert "ggm_herkomst" not in v
+    # een memo-tag: de waarde staat achter #NOTES#; een lege memo is leeg
+    besluit = data["entities"]["EAID_BESLUIT"]
+    assert besluit["tags"]["Toelichting"] == "Lange toelichting." and besluit["tags"]["Synoniemen"] == ""
 
 
 def test_bevragingen(tmp_path):
@@ -144,7 +147,7 @@ def test_release_zonder_bestand_haalt_op_van_herkomst(tmp_path, archimate_repo, 
     monkeypatch.setattr(fetch, "fetch", nep_fetch)
     ggm.release(None, "2026-vng-ggm-2-5-1", "GGM 2.5.1", wiki_root=wiki)
     assert opgevraagd == ["https://raw.githubusercontent.com/Gemeente-Delft/Gemeentelijk-Gegevensmodel/"
-                          "Voorbereidingen-Release-v2.5.1/v2.5.1/Gemeentelijk%20Gegevensmodel%20XMI2.1.xml"]
+                          "v3.0.0/v3.0.0/Gemeentelijk%20Gegevensmodel%20XMI2.1.xml"]
     index = yaml.safe_load((root / "sources" / "index" / "2026-vng-ggm-2-5-1.md").read_text(encoding="utf-8").split("---")[1])
     assert index["url"] == opgevraagd[0]
     assert index["url_pagina"].startswith("https://github.com/Gemeente-Delft/Gemeentelijk-Gegevensmodel/blob/")

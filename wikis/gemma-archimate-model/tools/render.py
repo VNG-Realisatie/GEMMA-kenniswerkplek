@@ -64,6 +64,8 @@ PA_TERUGMELDINGEN = gam_gemeen.PA_TERUGMELDINGEN
 PA_TERUGMELDLIJST = gam_gemeen.PA_TERUGMELDLIJST
 GEMMA_TERUGMELDINGEN = gam_gemeen.GEMMA_TERUGMELDINGEN
 GEMMA_TERUGMELDLIJST = gam_gemeen.GEMMA_TERUGMELDLIJST
+RELEASE_TERUGMELDINGEN = gam_gemeen.GGM_RELEASE_TERUGMELDINGEN
+RELEASE_TERUGMELDLIJST = gam_gemeen.GGM_RELEASE_TERUGMELDLIJST
 BELEIDSDOMEINEN = gam_gemeen.BELEIDSDOMEINEN
 INDELINGSVELDEN = ("afnemer", "domein", "doelgroep", "regelgever")  # waarden zonder verwijzing: ook in de frontmatter
 
@@ -122,6 +124,8 @@ class Wiki:
         self.pa_terugmeldingen = beoordeling.laad(pa).get("terugmeldingen", []) if pa.exists() else []
         gm = wiki_root / GEMMA_TERUGMELDINGEN
         self.gemma_terugmeldingen = beoordeling.laad(gm).get("terugmeldingen", []) if gm.exists() else []
+        rl = wiki_root / RELEASE_TERUGMELDINGEN
+        self.release_terugmeldingen = beoordeling.laad(rl).get("terugmeldingen", []) if rl.exists() else []
         bd = wiki_root / BELEIDSDOMEINEN
         self.beleidsdomeinen = {b["beleidsdomein"]: b for b in beoordeling.laad(bd).get("beleidsdomeinen", [])} \
             if bd.exists() else {}
@@ -971,6 +975,37 @@ def gemma_terugmeldlijst(w: Wiki) -> str:
     return _pagina(meta, r)
 
 
+RELEASE_TYPEN = {
+    "tekst": "Een definitie, toelichting of andere tekst hoort bij een ander objecttype of is onjuist",
+    "structuur": "Een generalisatie, relatie of pakketindeling is in de release kapotgegaan",
+}
+
+
+def release_terugmeldlijst(w: Wiki) -> str:
+    """De GGM-releaseterugmeldingen, per release (nieuwste eerst) en per type."""
+    van = RELEASE_TERUGMELDLIJST.as_posix()
+    meta = {"id": "ggm-release-terugmeldingen", "type": "lijst", "titel": "GGM-releaseterugmeldingen"}
+    r = ["# GGM-releaseterugmeldingen", "", _gegenereerd(RELEASE_TERUGMELDINGEN.as_posix()), "",
+         "Fouten in een release van het GGM zelf, gevonden bij het inlezen of toetsen van die release, los van de "
+         "beoordeling van elementen. De bevindingen uit de beoordeling staan in de [GGM-terugmeldingen]"
+         f"({w.rel(van, TERUGMELDLIJST)}).", ""]
+    versie = lambda v: tuple(int(d) if d.isdigit() else 0 for d in str(v).split("."))  # noqa: E731
+    per_release = []
+    for release in sorted({str(m["release"]) for m in w.release_terugmeldingen}, key=versie, reverse=True):
+        per_type = []
+        for soort, betekenis in RELEASE_TYPEN.items():
+            rijen = [[f"{m['nummer']} {m.get('status', 'open')}", f"{m['entiteit']} (`{m['guid']}`)",
+                      _bevinding_cel(w, van, m["bevinding"])]
+                     for m in sorted(w.release_terugmeldingen, key=lambda m: m["nummer"])
+                     if str(m["release"]) == release and m["type"] == soort]
+            per_type += _sub(soort.capitalize(), [f"{betekenis}.", "", *_tabel(["#", "Entiteit", "Bevinding"], rijen)], 4) \
+                if rijen else []
+        per_release += _sub(f"Release {release}", per_type)
+    r += _sectie("Terugmeldingen", per_release or ["Nog geen terugmeldingen.", ""])
+    r += _sectie("Status", ["open → gemeld → opgelost of afgewezen (met reden).", ""])
+    return _pagina(meta, r)
+
+
 def _pa_meldingen(w: Wiki, bid: str) -> list[dict]:
     return sorted((m for m in w.pa_terugmeldingen if bid in (m.get("elementen") or []) and m.get("status") != "afgewezen"),
                   key=lambda m: m["nummer"])
@@ -1106,6 +1141,8 @@ def render(wiki_root: Path = WIKI_ROOT) -> dict[str, str]:
     uit[PA_TERUGMELDLIJST.as_posix()] = pa_terugmeldlijst(w)
     if w.gemma_terugmeldingen:
         uit[GEMMA_TERUGMELDLIJST.as_posix()] = gemma_terugmeldlijst(w)
+    if w.release_terugmeldingen:
+        uit[RELEASE_TERUGMELDLIJST.as_posix()] = release_terugmeldlijst(w)
     model = gam_gemeen.model_json(wiki_root, "gemma")
     if model.exists():
         import gemma

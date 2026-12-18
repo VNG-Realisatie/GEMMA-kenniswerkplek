@@ -197,7 +197,7 @@ wikis/gemma-archimate-model/
 │   └── overzicht.md                  de views op de indelingen (gegenereerd door tools/render.py)
 ├── modellen/<model>/                 per model: bronduidingen, overgenomen indelingen en terugmeldingen
 │   ├── gemma/                        bronduidingen/ (GEMMA-model; Over GEMMA, Proceshiërarchie, Impact) · indelingen/beleidsdomeinen.yaml · terugmeldingen/{gemma-team,procesarchitectuur}.yaml (AI) en .md (gegenereerd)
-│   ├── ggm/                          bronduidingen/ (GGM, GGM-website) · terugmeldingen.yaml (AI) en terugmeldingen.md (gegenereerd)
+│   ├── ggm/                          bronduidingen/ (GGM, GGM-website, releasenotes) · terugmeldingen.yaml (AI) en terugmeldingen.md (gegenereerd) · release-terugmeldingen.yaml (AI, fouten in een release zelf) en .md (gegenereerd)
 │   └── upl/                          bronduidingen/ (UPL van Logius, de aangevulde lijsten extern en intern van GEMMA)
 ├── elementpaginas/                   gegenereerd door tools/render.py, volgens de ArchiMate-indeling (bedrijfsarchitectuur/, motivatie/); overig/indelingen/ (de indelingspagina's) en overig/zonder-grondslag.md
 ├── ter-beoordeling.md · voortgang.md gegenereerd door tools/render.py

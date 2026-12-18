@@ -311,6 +311,30 @@ def test_gemma_terugmelding_noemt_wiki_en_gemma_elementen(wiki):
     assert res.fouten == ["GEMMA-terugmelding 1: GEMMA-element 'id-functie' heet 'Uitvoering veiligheid', niet 'Andere naam'"]
 
 
+def test_ggm_releaseterugmelding_per_release(wiki):
+    import gam_gemeen
+
+    modellen.schrijf_json(gam_gemeen.model_json(wiki, "ggm"), "xmi",
+                          {"entities": {"EAID_GRAF": {"id": "EAID_GRAF", "name": "Graf", "tags": {}}},
+                           "relations": {}, "diagrams": {}, "packages": {}})
+    register = {"terugmeldingen": [
+        {"release": "3.0.0", "type": "tekst", "entiteit": "Graf", "guid": "EAID_GRAF",
+         "bevinding": ["**Bevinding:** de toelichting hoort bij Werknemer.", "**Voorstel:** leegmaken."]}]}
+    beoordeling.schrijf(wiki / beslissen.RELEASE_TERUGMELDINGEN, register)
+    _beslissen(wiki)
+    meldingen = beoordeling.laad(wiki / beslissen.RELEASE_TERUGMELDINGEN)["terugmeldingen"]
+    assert [(m["nummer"], m["status"]) for m in meldingen] == [(1, "open")]
+    lijst = (wiki / "modellen/ggm/release-terugmeldingen.md").read_text(encoding="utf-8")
+    assert "### Release 3.0.0" in lijst and "#### Tekst" in lijst and "Graf (`EAID_GRAF`)" in lijst
+    # een entiteit die anders heet, is een fout; zonder release ook
+    register["terugmeldingen"][0] |= {"nummer": 1, "status": "open", "entiteit": "Grafrecht"}
+    del register["terugmeldingen"][0]["release"]
+    beoordeling.schrijf(wiki / beslissen.RELEASE_TERUGMELDINGEN, register)
+    res = beslissen.beslissen(wiki, schrijven=False)
+    assert res.fouten == ["GGM-releaseterugmelding 1: 'release' ontbreekt",
+                          "GGM-releaseterugmelding 1: 'EAID_GRAF' heet 'Graf', niet 'Grafrecht'"]
+
+
 def test_signalen_noemen_de_regel_bij_naam(wiki):
     """Registratietaal is een signaal, behalve bij een bedrijfsobject: daar mag de tekst de registratie noemen."""
     _schrijf(wiki, "beschikking", _bo(beschrijving=["Wordt geregistreerd in het zaaksysteem."]))

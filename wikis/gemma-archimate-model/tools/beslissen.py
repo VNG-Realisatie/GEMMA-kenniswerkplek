@@ -59,6 +59,8 @@ PA_TERUGMELDINGEN = gam_gemeen.PA_TERUGMELDINGEN
 PA_TYPEN = ("indeling", "grondslag", "product", "kennismodel")
 GEMMA_TERUGMELDINGEN = gam_gemeen.GEMMA_TERUGMELDINGEN
 GEMMA_TYPEN = ("element", "indeling", "definitie", "relatie")
+RELEASE_TERUGMELDINGEN = gam_gemeen.GGM_RELEASE_TERUGMELDINGEN
+RELEASE_TYPEN = ("tekst", "structuur")
 BELEIDSDOMEINEN = gam_gemeen.BELEIDSDOMEINEN
 
 
@@ -644,6 +646,26 @@ def _gemma_terugmeldingen(ctx: Context, uitkomsten: dict[str, dict], res: Result
     return register
 
 
+def _release_terugmeldingen(ctx: Context, uitkomsten: dict[str, dict], res: Resultaat) -> dict | None:
+    """GGM-releaseterugmeldingen: fouten in een GGM-release zelf, los van de beoordeling van elementen (een tekst die
+    bij een ander objecttype hoort, een kapotte generalisatie). Een melding noemt de release en de GGM-entiteit
+    (`entiteit` en `guid`); bestaat de entiteit in het actuele GGM, dan moet de naam kloppen."""
+    register = _terugmeldingen(ctx, uitkomsten, res, RELEASE_TERUGMELDINGEN, RELEASE_TYPEN,
+                               ("release", "entiteit", "guid", "bevinding"), "GGM-releaseterugmelding")
+    if register is None or not gam_gemeen.model_json(ctx.wiki_root, "ggm").exists():
+        return register
+    for m in register.get("terugmeldingen", []):
+        gevonden = ctx.ggm()["entities"].get(m.get("guid") or "")
+        if gevonden is None:
+            if m.get("status") == "open":
+                res.waarschuwingen.append(f"GGM-releaseterugmelding {m['nummer']}: GUID '{m.get('guid')}' staat niet "
+                                          "in het actuele GGM")
+        elif gevonden["name"] != m.get("entiteit"):
+            res.fouten.append(f"GGM-releaseterugmelding {m['nummer']}: '{m.get('guid')}' heet '{gevonden['name']}', "
+                              f"niet '{m.get('entiteit')}'")
+    return register
+
+
 def beslissen(wiki_root: Path = WIKI_ROOT, schrijven: bool = True) -> Resultaat:
     ctx = Context(wiki_root)
     res = Resultaat()
@@ -767,6 +789,7 @@ def beslissen(wiki_root: Path = WIKI_ROOT, schrijven: bool = True) -> Resultaat:
 
     pa_register = _pa_terugmeldingen(ctx, uitkomsten, res)
     gemma_register = _gemma_terugmeldingen(ctx, uitkomsten, res)
+    release_register = _release_terugmeldingen(ctx, uitkomsten, res)
     gemeld = [m for m in (pa_register or {}).get("terugmeldingen", []) if m.get("status") != "afgewezen"]
     elementen = {b: u for b, u in uitkomsten.items()   # een vervallen element (besluit afwijzen) telt niet mee
                  if u and u["soort"] == "element" and not bepaal_type.is_afgewezen(alle[b][1])}
@@ -817,7 +840,8 @@ def beslissen(wiki_root: Path = WIKI_ROOT, schrijven: bool = True) -> Resultaat:
             res.gewijzigd.append(bid)
     for pad in beoordeling.schrijf_beslist(definitief, ctx.wiki_yaml):
         res.gewijzigd.append(str(pad.relative_to(wiki_root)))
-    for reg, rel in ((register, TERUGMELDINGEN), (pa_register, PA_TERUGMELDINGEN), (gemma_register, GEMMA_TERUGMELDINGEN)):
+    for reg, rel in ((register, TERUGMELDINGEN), (pa_register, PA_TERUGMELDINGEN), (gemma_register, GEMMA_TERUGMELDINGEN),
+                     (release_register, RELEASE_TERUGMELDINGEN)):
         if reg is None:
             continue
         pad = wiki_root / rel
