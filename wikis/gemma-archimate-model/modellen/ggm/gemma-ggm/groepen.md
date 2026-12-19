@@ -21,7 +21,7 @@ De Iv3-groepen en beleidsdomeinen van het GEMMA-GGM-model zijn de Domein-package
 | 1 Veiligheid en Vergunningen | iv3 |  | 1 Veiligheid en Vergunningen | naam |
 | 10 Dienstverlening | iv3 |  | 10 Dienstverlening | naam |
 | 2 Verkeer, Vervoer en Waterstaat | iv3 |  | 2 Verkeer, Vervoer en Waterstaat | naam |
-| Mobiliteit | beleidsdomein | 2 Verkeer, Vervoer en Waterstaat |  | nieuw |
+| Mobiliteit | beleidsdomein | 2 Verkeer, Vervoer en Waterstaat | Verkeer | oordeel |
 | Parkeren | beleidsdomein | 2 Verkeer, Vervoer en Waterstaat | Parkeren | naam |
 | 3 Economie | iv3 |  | 3 Economie | naam |
 | 4 Onderwijs | iv3 |  | 4 Onderwijs | naam |
@@ -33,21 +33,21 @@ De Iv3-groepen en beleidsdomeinen van het GEMMA-GGM-model zijn de Domein-package
 | Archief | beleidsdomein | Erfgoed | Archief | naam |
 | Generieke Entiteiten Erfgoed | beleidsdomein | Erfgoed | Generieke Entiteiten Erfgoed | naam |
 | Monumenten | beleidsdomein | Erfgoed | Monumenten | naam |
-| Musea | beleidsdomein | 5 Sport, Cultuur en Recreatie |  | nieuw |
+| Musea | beleidsdomein | 5 Sport, Cultuur en Recreatie | Museum | oordeel |
 | Sport | beleidsdomein | 5 Sport, Cultuur en Recreatie | Sport | naam |
 | 6 Sociaal Domein | iv3 |  | 6 Sociaal Domein | naam |
 | Dak- en thuislozen | beleidsdomein | 6 Sociaal Domein |  | nieuw |
 | Gemeentebegrafenissen | beleidsdomein | 6 Sociaal Domein | Gemeentebegrafenissen | naam |
 | Generiek Jeugd en Wmo | beleidsdomein | 6 Sociaal Domein | Generiek Jeugd en Wmo | naam |
-| Inburgering | beleidsdomein | 6 Sociaal Domein |  | nieuw |
-| Inkomen | beleidsdomein | 6 Sociaal Domein |  | nieuw |
+| Inburgering | beleidsdomein | 6 Sociaal Domein | Inburgering (In ontwikkeling) | oordeel |
+| Inkomen | beleidsdomein | 6 Sociaal Domein | Participatie | besluit |
 | Diensten | beleidsdomein | Inkomen |  | nieuw |
 | Model Inkomen | beleidsdomein | Inkomen |  | nieuw |
 | Normafwijking | beleidsdomein | Inkomen |  | nieuw |
 | Reden aanvraag | beleidsdomein | Inkomen |  | nieuw |
 | Terug- en invordering | beleidsdomein | Inkomen |  | nieuw |
 | Jeugd | beleidsdomein | 6 Sociaal Domein |  | nieuw |
-| Jeugdbescherming en reclassering | beleidsdomein | 6 Sociaal Domein |  | nieuw |
+| Jeugdbescherming en reclassering | beleidsdomein | 6 Sociaal Domein | Jeugdbescherming | oordeel |
 | Schulden | beleidsdomein | 6 Sociaal Domein |  | nieuw |
 | Schuldhulpverlening | beleidsdomein | Schulden | Schuldhulpverlening | naam |
 | Vroegsignalering | beleidsdomein | Schulden |  | nieuw |
@@ -67,40 +67,32 @@ De Iv3-groepen en beleidsdomeinen van het GEMMA-GGM-model zijn de Domein-package
 | HR | beleidsdomein | 9 Interne Organisatie | HR | naam |
 | ICT | beleidsdomein | 9 Interne Organisatie | ICT | naam |
 | Inkoop | beleidsdomein | 9 Interne Organisatie | Inkoop | naam |
-| Organisatie-indeling | beleidsdomein | 9 Interne Organisatie |  | nieuw |
+| Organisatie-indeling | beleidsdomein | 9 Interne Organisatie | Organisatie | oordeel |
 | Samenwerkomgeving | beleidsdomein | 9 Interne Organisatie |  | nieuw |
 | Subsidies | beleidsdomein | 9 Interne Organisatie | Subsidies | naam |
 | Vastgoed | beleidsdomein | 9 Interne Organisatie | Vastgoed | naam |
 | 99 Kern | iv3 |  | 99 Kern | naam |
 | BAG | beleidsdomein | 99 Kern | BAG | naam |
-| RGBZPlus | beleidsdomein | 99 Kern |  | nieuw |
-| RSGBPlus | beleidsdomein | 99 Kern |  | nieuw |
+| RGBZPlus | beleidsdomein | 99 Kern | RGBZ Model | oordeel |
+| RSGBPlus | beleidsdomein | 99 Kern | RSGB Model | oordeel |
 
 ## Oude groepen zonder package
 
 | Groep | Map | Uitkomst | Reden |
 |---|---|---|---|
-| Complex datatype | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Datatypes | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Dienstverlening | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Dimensies | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Economie | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Enumeratiesoort | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Generiek | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Groepattribuutsoort | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Inburgering (In ontwikkeling) | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Inkomsten | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Jeugdbescherming | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Metagegevens | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Museum | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Organisatie | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Participatie | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| RGBZ Model | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| RSGB Model | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Referentielijsten | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Relatieklasse | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Tekenwijze | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Union | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Veiligheid en Vergunningen | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Verkeer | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
-| Vermogen | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | open |  |
+| Complex datatype | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Datatypes | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Dienstverlening | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | geen Domein-package meer in GGM 3.0.0: de objecten staan direct in 10 Dienstverlening, dat al aan zijn oude groep is gekoppeld; gaat naar de eenmalige opruiming |
+| Dimensies | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Economie | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | geen Domein-package meer in GGM 3.0.0: de objecten staan direct in 3 Economie, dat al aan zijn oude groep is gekoppeld; gaat naar de eenmalige opruiming |
+| Enumeratiesoort | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Generiek | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | in GGM 3.0.0 een gewone package onder 99 Kern, geen Domein: de objecten (zoals Foto, Locatie) vallen onder de groep 99 Kern; gaat naar de eenmalige opruiming |
+| Groepattribuutsoort | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Inkomsten | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | in GGM 3.0.0 een gewone package binnen Sociaal Domein Generiek, geen Domein: de objecten vallen onder de groep Sociaal Domein Generiek; gaat naar de eenmalige opruiming |
+| Metagegevens | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Referentielijsten | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Relatieklasse | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Tekenwijze | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Union | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming |
+| Veiligheid en Vergunningen | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | geen Domein-package meer in GGM 3.0.0: de objecten staan direct in 1 Veiligheid en Vergunningen, dat al aan zijn oude groep is gekoppeld; gaat naar de eenmalige opruiming |
+| Vermogen | Other / _Sync GEMMA en project / GGM / Beleidsdomeinen | vervalt | in GGM 3.0.0 een gewone package binnen Sociaal Domein Generiek, geen Domein: de objecten vallen onder de groep Sociaal Domein Generiek; gaat naar de eenmalige opruiming |

@@ -8,155 +8,180 @@ titel: Vervangende BO-relaties
 
 <!-- Gegenereerd door tools/gemma_ggm.py uit relatienamen.yaml. Wijzig het register, niet deze pagina. -->
 
-Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (292 relaties). Staat er een ongemarkeerd data-object tussen twee bedrijfsobjecten, dan wordt één van de twee relaties de vervanger; niets of meer dan één vervanger wordt gemeld.
+Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties). Staat er een ongemarkeerd data-object tussen twee bedrijfsobjecten, dan wordt één van de twee relaties de vervanger; niets of meer dan één vervanger wordt gemeld.
 
 ## Te kiezen
 
 | Data-object | Bedrijfsobjecten | Keuze of reden |
 |---|---|---|
-| AanvraagOfMelding | Leerling (betreft) · School (betreft) | open |
+| Aanvraag verlenging Inburgeringstermijn | Inburgeringstermijn (beoordeling Aanvraag) · Inburgeraar (heeft) | open |
+| Activiteit | Reservering (heeft) · Programma (bestaat uit) | open |
 | Activiteit Omgevingswet | Heffinggrondslag (heeft) · VTHzaak (Heeft) | open |
-| Archief | Archiefstuk (is onderdeel van) · Rechthebbende (heeft) | open |
 | Bankrekening | Aflossing (Aflossing is gedaan vanuit Bankrekening) · Client (bezit) | open |
+| Bedrijfsprocestype | Zaaktype (heeft) · Bedrijfsproces (is van) | open |
+| Beheerobject | Melding (betreft) · IMGeo-object (verwijst naar) | open |
 | Belijning | Binnenlocatie (heeft) · Veld (heeft) | open |
-| Buurt | Pand (zonder verblijfsobject ligt in) · OpenbareRuimte (ligt in) | open |
+| CPV-code | Aanbesteding Inhuur (valt onder) · Aanbesteding (valt onder) | open |
+| Categorie | Leverancier (gekwalificeerd) · Aanbesteding Inhuur (valt binnen) | open |
 | Contact | NatuurlijkPersoon (met) · Vestiging (bij) | open |
-| Factuurregel | Heffing (in rekening gebracht op) · Factuur (heeft) | open |
-| Gebruik | Factuur (leidt tot) · Sportlocatie (betreft) | open |
+| Elektriciteitskast | Weginrichtingsobject (heeft deel) · Sensor (is verbonden met) | open |
+| Formuliersoort | Zaaktype (is aanleiding voor) · AanvraagOfMelding (aanvraag met ) | open |
 | Gemeente | Schuldhulptraject (onder verantwoordelijkheid van) · Asielstatushouder (is gekoppeld aan ) | open |
-| Gezagsverhouding | IngeschrevenPersoon (gezaghebbende) · IngeschrevenPersoon (betreft) · NietNatuurlijkPersoon (gezaghebbende) | open |
-| Inburgeraar | InburgeringsAanbod (voor) · Inburgeringsplicht (heeft een) | open |
-| KadastraleMutatie | ZakelijkRecht (heeft betrekking op) · Rechtspersoon (betrokkenen) | open |
-| Klacht Leerlingenvervoer | Leerling (betreft) · Vervoerder (betreft) | open |
+| GenotenOpleiding | Opleiding (soort opleiding) · Werknemer (heeft genoten) | heeft genoten |
+| Informering | Incident (informering) · NatuurlijkPersoon (informering) | open |
 | Kwalificatie | Leverancier (heeft) · Aanbesteding (betreft) | open |
 | Leveringscomponent | Vordering (Leveringscomponent levert Vordering) · Kostenplaats (heeft) | open |
+| Locatie | Route (gaat langs) · Container (heeft) | open |
 | LocatieaanduidingWozObject | Nummeraanduiding (verwijst naar) · WOZ-object (heeft) | open |
-| Nummeraanduiding | Briefadres (–) · Vestiging (heeft als locatie-adres) | open |
+| Locatieonroerendezaak | AdresseerbaarObject (heeft Adresseerbaar object) · KadastraleOnroerendeZaak (heeft adres) | open |
 | Objectrelatie | Vastgoedobject (heeft) · Rechtspersoon (heeft) | open |
-| Offerteaanvraag | Aanbesteding (betreft) · Leverancier (gericht aan) | open |
 | Omgevingswaarderegel | Omgevingsnorm (beschrijft) · Omgevingswaarde (beschrijft) | open |
 | Onderwijsloopbaan | Leerling (heeft) · School (kent) | open |
+| Paalconstructie | Bord (is verbonden met) · Sensor (is verbonden met) | open |
 | Pand | Vastgoedobject (betreft) · Beschermde Status (betreft) | open |
-| Periode | Begroting (valt binnen) · Archiefstuk (stamt uit) | open |
 | Prijsregel | Fractie (betreft) · Prijsafspraak (heeft) | betreft |
-| Proces-verbaal-MOOR-melding | Document (heeft) · Medewerker (verleent) | open |
+| Product | Leverancier (leverancier) · Balieverkoop (betreft) | open |
+| Productie-eenheid | Leverancier (betreft) · Reservering (betreft) | open |
 | Profiel | Client (heeft) · Vermogenscomponent (bevat) | open |
-| Rooster | Sportlocatie (beschrijft gebruik van) · OrganisatorischeEenheid (wordt onderhouden door) | open |
+| Regeltekst | Omgevingsdocument (bevat) · Juridische Regel (is opgenomen in) | open |
 | Schuldhulporganisatie | Contactpersoon (heeft) · Schuldhulptraject (voert traject uit) | open |
-| Subsidieprogramma | OrganisatorischeEenheid (verantwoordelijk voor) · Subsidie (gaat over) | open |
 | Tarief | Contract (bevat) · Voorziening (heeft) | open |
-| Terugvorderingsverzoek | Vordering (leidt tot) · Client (betreft) | open |
-| WOZ-Belang | WOZ-object (heeft) · Rechtspersoon (heeft) | open |
-| Wijk | Binnenlocatie (bedient) · Woonplaats (ligt in) | open |
+| Uithouder | Bord (is verbonden met) · Sensor (is verbonden met) | open |
+| Uitnodiging | Leverancier (gericht aan) · Aanbesteding Inhuur (betreft) | open |
+| Uitvoerende instantie | Verzoek (behandelaar) · Medewerker (werkt bij) | open |
+| Video-opname | Vergadering (betreft) · Erfgoed Object (betreft) | open |
+| Virtuele ruimte | Leiding (heeft deel) · Bouwwerk (heeft deel) | open |
+| Wandarm | Sensor (is verbonden met) · Bord (is verbonden met) | open |
+| Zaal | Tentoonstelling (–) · Reservering (betreft) | open |
+| Zorgelijke Situatie | Zorgmelding (naar aanleiding van) · Incident (berust op) | open |
 
 ## Gemeld
 
 | Data-object | Bedrijfsobjecten | Keuze of reden |
 |---|---|---|
-| Aanbesteding Inhuur | Gunning (mondt uit) · Medewerker (eigenaar) · Document (–) | meer dan twee BO-buren |
 | Aankondiging | Aanbesteding (mondt uit) → Medewerker, Zaak | lang pad via meer ongemarkeerde data-objecten |
 | Aanmelding | Schuldhulptraject (bevat) → Schuldregeling, Contactpersoon | lang pad via meer ongemarkeerde data-objecten |
-| Aanstellingscontract | Werknemer (heeft aanstellingscontract) · Functie (conform functie) · Formatieplaats (toegewezen aan) | meer dan twee BO-buren |
-| Aanvraag | Client (doet aanvraag) → Vordering, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
-| Aanvraag Inkooporder | Document (–) · Zaak (afhandeling) · Leverancier (betreft) · OrganisatorischeEenheid (afgehandeld door) · Medewerker (vraagt aan) · Contract (betreft) · Inkooporder (mondt uit in ) · Medewerker (ingediend bij) | meer dan twee BO-buren |
-| Aanvraag verlenging Inburgeringstermijn | Inburgeringstermijn (beoordeling Aanvraag) → InburgeringsAanbod, Inburgeringsplicht | lang pad via meer ongemarkeerde data-objecten |
-| Aanvraagdata | AanvraagOfMelding (heeft data) → Medewerker, Heffinggrondslag, Zaak, VTHzaak, OrganisatorischeEenheid, Bedrijfsproces | lang pad via meer ongemarkeerde data-objecten |
-| Adresaanduiding | Nummeraanduiding (verwijst naar) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| AdresseerbaarObject | WOZ-deelobject (bestaat uit) · Nummeraanduiding (Heeft als hoofdadres) · Vestiging (heeft nevenlocatie in of op) · Nummeraanduiding (Heeft als Nevenadres) · Vestiging (heeft hoofdlocatie in of op) | meer dan twee BO-buren |
+| AanvraagOfMelding | Leerling (betreft) · Beslissing (leidt tot) · School (betreft) | meer dan twee BO-buren |
+| Aanvraagdata | AanvraagOfMelding (heeft data) → Zaaktype | lang pad via meer ongemarkeerde data-objecten |
+| Aanvraagtype | Aanvraag (beschrijft) → Dienst, Besluit, Vordering, Beschikking, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
+| Adresaanduiding | Nummeraanduiding (verwijst naar) → Pand, KadastraalPerceel, Woonplaats, Vastgoedobject, Briefadres, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
 | Aflossingsafspraak | Aflossing (Aflossingsafspraak bevat Aflossing) · Vordering (Aflossingsafspraak betreft Vordering) · Aflossingsplan (bevat) | meer dan twee BO-buren |
+| Afvalwatersysteem | Rioolstelsel (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Agendapunt | Stemming (hoort bij) · Vergadering (heeft) · Raadsstuk (behandelt) | meer dan twee BO-buren |
-| Artefact | Vondst (bevat) → Document | lang pad via meer ongemarkeerde data-objecten |
-| Bankafschriftregel | Betaling (komt voor op) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Rechthebbende, Applicatie, Inkooporder, Heffing, Begroting, Kostenplaats, Factuur | lang pad via meer ongemarkeerde data-objecten |
-| Bankrekening | Betaling (van) · Betaling (naar) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Rechthebbende, Applicatie, Inkooporder, Heffing, Begroting, Kostenplaats, Factuur | lang pad via meer ongemarkeerde data-objecten |
-| Batch | Applicatie (heeft herkomst) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Rechthebbende, Inkooporder, Heffing, Begroting, Kostenplaats, Factuur, Betaling | lang pad via meer ongemarkeerde data-objecten |
-| Bedrijfsprocestype | Bedrijfsproces (is van) → Medewerker, Heffinggrondslag, Zaak, VTHzaak, AanvraagOfMelding, OrganisatorischeEenheid | lang pad via meer ongemarkeerde data-objecten |
+| Apparaat | Installatie (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Armatuur | Installatie (heeft deel) · Kunstwerk (heeft deel) · Bouwwerk (heeft deel) · Straatmeubilair (heeft deel) | meer dan twee BO-buren |
+| Bankafschriftregel | Bankafschrift (heeft) · Mutatie (leidt tot) · Betaling (komt voor op) | meer dan twee BO-buren |
+| Batch | Applicatie (heeft herkomst) → Mutatie | lang pad via meer ongemarkeerde data-objecten |
+| Batchregel | Mutatie (leidt tot) → Applicatie | lang pad via meer ongemarkeerde data-objecten |
 | Begrotingregel | Doelstelling (betreft) · Product (betreft) · Kostenplaats (betreft) · Begroting (heeft) | meer dan twee BO-buren |
-| Beschikte Voorziening | Voorziening (is voorziening) · Beschikking (heeft voorzieningen) · Toewijzing (Toegewezen Product) · PGB-Toekenning (betreft) | meer dan twee BO-buren |
-| Beslissing | Leerling (betreft) · Leerplichtambtenaar (behandelaar) · School (betreft) | meer dan twee BO-buren |
 | Betrokkene | Zaak (oefent uit) · NatuurlijkPersoon (is) · Klantcontact (heeft klantcontacten) · OrganisatorischeEenheid (is) · NietNatuurlijkPersoon (is) · Medewerker (is) | meer dan twee BO-buren |
+| Bibliotheek | Samenwerkomgeving (heeft bibliotheken) → Medewerker | lang pad via meer ongemarkeerde data-objecten |
+| Boom | Groenobject (is verbonden met) · Weginrichtingsobject (is verbonden met) · Oppervlaktewater (is verbonden met) | meer dan twee BO-buren |
 | Bouwdeelelement | Werkbon (betreft) → Vastgoedobject, MJOP | lang pad via meer ongemarkeerde data-objecten |
-| Bruikleen | Museumobject (betreft) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| CPV-code | Aanbesteding (valt onder) → Medewerker, Gunning, Document, NatuurlijkPersoon, Inkooporder, Kostenplaats, Leverancier | lang pad via meer ongemarkeerde data-objecten |
-| Categorie | Leverancier (gekwalificeerd) → Medewerker, Gunning, Aanbesteding, Document, NatuurlijkPersoon, Inkooporder, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
-| Containertype | Container (soort) → Fractie | lang pad via meer ongemarkeerde data-objecten |
-| Debiteur | Vordering (Debiteur heeft Vordering) · Aflossingsplan (heeft) · Client (verwijst) | meer dan twee BO-buren |
+| Buurt | Pand (zonder verblijfsobject ligt in) · Areaal (ligt in) · OpenbareRuimte (ligt in) | meer dan twee BO-buren |
+| Compartiment | Sensor (bevat) · Sensor (is onderdeel van) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Constructielaag | Drainagestelsel (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Containertype | Container (soort) → Route, Fractie | lang pad via meer ongemarkeerde data-objecten |
 | Declaratieregel | Toewijzing (is op basis van) · Client (betreft) · Beschikking (is voor) · Declaratie (valt binnen) | meer dan twee BO-buren |
-| Deelproces | Bedrijfsproces (is deel van) → Medewerker, Heffinggrondslag, Zaak, VTHzaak, AanvraagOfMelding, OrganisatorischeEenheid | lang pad via meer ongemarkeerde data-objecten |
-| Dienst | Client (neemt dienst af) → Vordering, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
+| Deelproces | Bedrijfsproces (is deel van) → Zaak, Zaaktype, VTHzaak | lang pad via meer ongemarkeerde data-objecten |
+| Deur | Kunstwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Diensttype | Dienst (beschrijft) → Besluit, Vordering, Beschikking, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
+| Domein/Taakveld | Dienst (valt binnen) → Zaaktype | lang pad via meer ongemarkeerde data-objecten |
+| Doos | Artefact (zit in) → Document, Archeologiebesluit, Vindplaats, Vondst | lang pad via meer ongemarkeerde data-objecten |
+| Drain | Drainagestelsel (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Examenonderdeel | Examen (–) · Vrijstelling (vrijstelling voor) · Ontheffing (ontheffing voor) | meer dan twee BO-buren |
-| FormulierInhuur | Document (–) · Kostenplaats (heeft) · Medewerker (aanvrager) | meer dan twee BO-buren |
+| Factuurregel | Heffing (in rekening gebracht op) · Mutatie (leidt tot) · Factuur (heeft) | meer dan twee BO-buren |
+| FormulierInhuur | Document (–) · Kostenplaats (heeft) · Aanbesteding Inhuur (mondt uit in) · Medewerker (aanvrager) | meer dan twee BO-buren |
 | FormulierVerlengingInhuur | Medewerker (aanvrager) · Inkooporder (betreft) · Document (–) · Leverancier (ingehuurd via) · Medewerker (betreft) | meer dan twee BO-buren |
-| Formuliersoort | AanvraagOfMelding (aanvraag met ) → Medewerker, Heffinggrondslag, Zaak, VTHzaak, OrganisatorischeEenheid, Bedrijfsproces | lang pad via meer ongemarkeerde data-objecten |
-| Foto | Beschermde Status (monument fotos) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| GeboorteIngeschrevenNatuurlijkPersoon | Woonplaats (heeft plaatsgevonden in) → Pand, Wijk, Medewerker, KadastraalPerceel, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Gemachtigde | Initiatiefnemer (is gemachtigd door) → Toepasbare Regel, Medewerker, Gebiedsaanwijzing, Document, Zaak, Activiteit, Juridische Regel, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
-| Historisch Persoon | Museumobject (heeft verbinding) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Hoofdrekening | Kostenplaats (heeft) · Activa (heeft) · Inkooporder (wordt geschreven op) · Werkorder (heeft) | meer dan twee BO-buren |
-| Hoofdstuk | Doelstelling (heeft) → Product, Archiefstuk, Werkorder, Activa, Rechthebbende, Applicatie, Inkooporder, Heffing, Begroting, Kostenplaats, Factuur, Betaling | lang pad via meer ongemarkeerde data-objecten |
-| Huishouden | Client (maakt onderdeel uit van) · NatuurlijkPersoon (maakt onderdeel uit van) · Nummeraanduiding (heeft als adres) | meer dan twee BO-buren |
-| Idealisatie | Juridische Regel (heeft idealisatie) → Toepasbare Regel, Medewerker, Gebiedsaanwijzing, Document, Zaak, Activiteit, Initiatiefnemer, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
-| Indeling | Archiefstuk (valt binnen) → Product, Doelstelling, Werkorder, Activa, Rechthebbende, Applicatie, Inkooporder, Heffing, Begroting, Kostenplaats, Factuur, Betaling | lang pad via meer ongemarkeerde data-objecten |
+| Foto | Beschermde Status (monument fotos) · VTH-Melding (heeft) · Erfgoed Object (betreft) | meer dan twee BO-buren |
+| Fundering | Kunstwerk (heeft deel) · Leiding (heeft deel) · Bouwwerk (heeft deel) | meer dan twee BO-buren |
+| GeboorteIngeschrevenNatuurlijkPersoon | Woonplaats (heeft plaatsgevonden in) → Pand, KadastraalPerceel, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
+| Gebouwcomponent | Bouwwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair | lang pad via meer ongemarkeerde data-objecten |
+| Gemaal | Drainagestelsel (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Groeiplaats | Weginrichtingsobject (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Grondwatersysteem | Drainagestelsel (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Historisch Persoon | Museumobject (heeft verbinding) · Erfgoed Object (speelt rol in) · Tentoonstelling (is gewijd aan) | meer dan twee BO-buren |
+| Holle leiding | Functionele zonering (heeft deel) → Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Hoofdrekening | Kostenplaats (heeft) · Mutatie (van) · Activa (heeft) · Mutatie (naar) · Inkooporder (wordt geschreven op) · Werkorder (heeft) | meer dan twee BO-buren |
+| Hoofdstuk | Doelstelling (heeft) → Product, Archiefstuk, Werkorder, Activa, Inkooporder, Heffing, Begroting, Mutatie, Kostenplaats, Archief, Factuur | lang pad via meer ongemarkeerde data-objecten |
+| Idealisatie | Juridische Regel (heeft idealisatie) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Zaak, Activiteit, Verzoek, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
+| Infiltratiereservoir | Drainagestelsel (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | InformatieEnAdvies | Schuldhulptraject (bevat) → Schuldregeling, Contactpersoon | lang pad via meer ongemarkeerde data-objecten |
-| Informering | NatuurlijkPersoon (informering) → Zorgmelding | lang pad via meer ongemarkeerde data-objecten |
-| Inkooppakket | Inkooporder (heeft) → Medewerker, Gunning, Aanbesteding, Document, NatuurlijkPersoon, Kostenplaats, Leverancier | lang pad via meer ongemarkeerde data-objecten |
+| Inkooppakket | Inkooporder (heeft) → Aanbesteding Inhuur, Aanbesteding | lang pad via meer ongemarkeerde data-objecten |
 | Intake | Schuldhulptraject (bevat) → Schuldregeling, Contactpersoon | lang pad via meer ongemarkeerde data-objecten |
 | Interventieverzoek | Interventie (initieert) → Vordering, Aflossing, Aflossingsplan | lang pad via meer ongemarkeerde data-objecten |
-| Invorderingsbasis | Aflossingsplan (is gebaseerd op) → Vordering, Client | lang pad via meer ongemarkeerde data-objecten |
-| Inzet | Functie (inzet voor functie) → Balieafspraak, Formatieplaats, OrganisatorischeEenheid, Klantcontact, Werknemer | lang pad via meer ongemarkeerde data-objecten |
-| KadastraleOnroerendeZaak | Vastgoedobject (betreft) · ZakelijkRecht (rust op) · Zekerheidsrecht (rust op) · Beschermde Status (betreft) · WOZ-object (bevat) | meer dan twee BO-buren |
-| Kandidaat | Gunning (betreft) · Leverancier (biedt aan) · NatuurlijkPersoon (betreft) | meer dan twee BO-buren |
+| Kaartlezer | Installatie (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Kanaal | Samenwerkomgeving (heeft kanalen) → Medewerker | lang pad via meer ongemarkeerde data-objecten |
+| Kandidaat | Gunning (betreft) · Leverancier (biedt aan) · NatuurlijkPersoon (betreft) · Aanbesteding Inhuur (ingediend voor) | meer dan twee BO-buren |
 | Klantbeoordeling | OrganisatorischeEenheid (heeft) · Zaak (heeft) · ProductOfDienst (heeft) | meer dan twee BO-buren |
+| Klimplant | Straatmeubilair (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Kunstwerkdeel | Bouwwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair | lang pad via meer ongemarkeerde data-objecten |
 | Leefsituatie | WSNP-traject (heeft) · Ondernemer (is) · Client (heeft financiele situatie) | meer dan twee BO-buren |
-| Leverancier | Toewijzing (levert voorziening) · Contract (heeft) · Levering (leverde prestatie) · Declaratie (Ingediend door) | meer dan twee BO-buren |
-| Locatie | Activiteit (is verbonden met) · Toepasbare Regel (betreft) · Juridische Regel (werkingsgebied) · Gebiedsaanwijzing (verwijst naar) | meer dan twee BO-buren |
-| Locatie | Container (heeft) → Fractie | lang pad via meer ongemarkeerde data-objecten |
-| Melding | Fractie (betreft) → Container | lang pad via meer ongemarkeerde data-objecten |
-| Melding | Medewerker (melder) · NatuurlijkPersoon (melder) · Leverancier (uitvoerder) · Medewerker (uitvoerder) | meer dan twee BO-buren |
-| Mutatie | Kostenplaats (heeft betrekking op) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Rechthebbende, Applicatie, Inkooporder, Heffing, Begroting, Factuur, Betaling | lang pad via meer ongemarkeerde data-objecten |
+| Leverancier | Toewijzing (levert voorziening) · Contract (heeft) · Verzoek om Toewijzing (leverancier) · Levering (leverde prestatie) · Declaratie (Ingediend door) | meer dan twee BO-buren |
+| Leveringsopdracht | Dienst (in kader van) → Besluit, Vordering, Beschikking, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
+| Locatie | Verzoek (betreft) · Activiteit (is verbonden met) · Toepasbare Regel (betreft) · Juridische Regel (werkingsgebied) · Gebiedsaanwijzing (verwijst naar) | meer dan twee BO-buren |
+| Logboek | Melding (bevat) → IMGeo-object | lang pad via meer ongemarkeerde data-objecten |
+| Magazijnplaatsing | Artefact (vindbaar op) → Document, Archeologiebesluit, Vindplaats, Vondst | lang pad via meer ongemarkeerde data-objecten |
+| Mechanische afsluiter | Kunstwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Meetinrichting | Sensor (heeft deel) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Melding | Fractie (betreft) → Route, Container | lang pad via meer ongemarkeerde data-objecten |
 | Nazorg | Schuldhulptraject (bevat) → Schuldregeling, Contactpersoon | lang pad via meer ongemarkeerde data-objecten |
-| Object | MaatschappelijkeActiviteit (is) · NietNatuurlijkPersoon (is) · Huishouden (is) · Zaak (betreft) · Buurt (is) · KadastraalPerceel (is) · Vaartuig (is) · Ingezetene (Is) · Voertuig (is) · OpenbareRuimte (is) · Besluit (is) · Pand (is) · NatuurlijkPersoon (is) | meer dan twee BO-buren |
-| Omgevingsvergunning | Plan (betrekking op) → Medewerker, Document | lang pad via meer ongemarkeerde data-objecten |
-| Onderzoek | Pand (objectidentificatie) · Nummeraanduiding (objectidentificatie) · OpenbareRuimte (objectidentificatie) · Woonplaats (objectidentificatie) | meer dan twee BO-buren |
-| OntbindingHuwelijk/geregistreerdPartnerschap | Woonplaats (is ontbonden in) → Pand, Wijk, Medewerker, KadastraalPerceel, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| OpenbareRuimte | Beschermde Status (betreft) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Ophaalmoment | Container (gelost) → Fractie | lang pad via meer ongemarkeerde data-objecten |
-| OrganisatorischeEenheidHR | Formatieplaats (onderdeel van) → Balieafspraak, OrganisatorischeEenheid, Klantcontact, Werknemer, Functie | lang pad via meer ongemarkeerde data-objecten |
-| OverlijdenIngeschrevenNatuurlijkPersoon | Woonplaats (heeft plaatsegevonden in) → Pand, Wijk, Medewerker, KadastraalPerceel, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Pas | Milieustraat (geldig voor) → Fractie | lang pad via meer ongemarkeerde data-objecten |
-| Postadres | Woonplaats (heeft als correspondentieadres postadres in) → Pand, Wijk, Medewerker, KadastraalPerceel, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Productie-eenheid | Leverancier (betreft) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Programma | Kostenplaats (heeft) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Project | Zaak (betreft) → Toepasbare Regel, Medewerker, Gebiedsaanwijzing, Document, Activiteit, Juridische Regel, Initiatiefnemer, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
-| Project | Document (vastlegging) → Vondst | lang pad via meer ongemarkeerde data-objecten |
-| Projectactiviteit | Document (heeft betrekking op) → Toepasbare Regel, Medewerker, Gebiedsaanwijzing, Zaak, Activiteit, Juridische Regel, Initiatiefnemer, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
+| Normwaarde | Norm (bevat) → Toepasbare Regel, Gebiedsaanwijzing, Document, Zaak, Activiteit, Verzoek, Juridische Regel, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
+| Nummeraanduiding | Briefadres (–) · Vestiging (heeft als locatie-adres) · Huishouden (heeft als adres) | meer dan twee BO-buren |
+| Object | MaatschappelijkeActiviteit (is) · NietNatuurlijkPersoon (is) · Huishouden (is) · Ligplaats (is) · Zaak (betreft) · Buurt (is) · Standplaats (is) · KadastraalPerceel (is) · Vaartuig (is) · Ingezetene (Is) · KadastraleOnroerendeZaak (is) · Voertuig (is) · OpenbareRuimte (is) · Besluit (is) · Pand (is) · NatuurlijkPersoon (is) · VTH-Melding (betreft) | meer dan twee BO-buren |
+| Onderdeel beschikking | Beschikking (bevat) → Dienst, Besluit, Vordering, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
+| Onderwerp | Dienst (heeft) → Zaaktype | lang pad via meer ongemarkeerde data-objecten |
+| Onderzoek | Standplaats (objectidentificatie) · Pand (objectidentificatie) · Nummeraanduiding (objectidentificatie) · Ligplaats (objectidentificatie) · OpenbareRuimte (objectidentificatie) · Verblijfsobject (objectidentificatie) · Woonplaats (objectidentificatie) | meer dan twee BO-buren |
+| OntbindingHuwelijk/geregistreerdPartnerschap | Woonplaats (is ontbonden in) → Pand, KadastraalPerceel, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
+| OpenbareRuimte | Beschermde Status (betreft) → Pand, KadastraalPerceel, Woonplaats, Vastgoedobject, Briefadres, Nummeraanduiding, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
+| Ophaalmoment | Container (gelost) → Route, Fractie | lang pad via meer ongemarkeerde data-objecten |
+| OverlijdenIngeschrevenNatuurlijkPersoon | Woonplaats (heeft plaatsegevonden in) → Pand, KadastraalPerceel, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
+| Paal | Straatmeubilair (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Periode | Begroting (valt binnen) · Archief (stamt uit) · Archiefstuk (stamt uit) | meer dan twee BO-buren |
+| Permanent water | Oppervlaktewater (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Persleidingstelsel | Installatie (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Postadres | Woonplaats (heeft als correspondentieadres postadres in) → Pand, KadastraalPerceel, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
+| Prijs | Balieverkoop (tegen prijs) → Leverancier | lang pad via meer ongemarkeerde data-objecten |
+| Proces-verbaal-MOOR-melding | MOOR-melding (betreft) · Document (heeft) · Medewerker (verleent) | meer dan twee BO-buren |
+| Producttype | VTHzaak (Heeft) · Zaak (heeft product) · Zaaktype (heeft) | meer dan twee BO-buren |
+| Project | Document (vastlegging) · Archeologiebesluit (heeft) · Vindplaats (hoort bij) | meer dan twee BO-buren |
+| Projectlocatie | Verzoek (betreft) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Zaak, Activiteit, Juridische Regel, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
 | Rapportagemoment | Document (heeft) · Subsidie (heeft) · Rechtspersoon (projectleider) | meer dan twee BO-buren |
+| Recht | Besluit (is grondslag voor) → Dienst, Vordering, Beschikking, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
 | Regel voor Iedereen | Omgevingsnorm (beschrijft norm) · Gebiedsaanwijzing (beschrijft gebiedsaanwijzing) · Activiteit (beschrijft activiteit) | meer dan twee BO-buren |
-| Regeltekst | Juridische Regel (is opgenomen in) → Toepasbare Regel, Medewerker, Gebiedsaanwijzing, Document, Zaak, Activiteit, Initiatiefnemer, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
-| Rol | Werknemer (heeft) → Balieafspraak, Formatieplaats, OrganisatorischeEenheid, Klantcontact, Functie | lang pad via meer ongemarkeerde data-objecten |
-| Route | Fractie (ophalen) → Container | lang pad via meer ongemarkeerde data-objecten |
-| Schouwronde | Medewerker (voert uit) → Pand, Wijk, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| SluitingOfAangaanHuwelijkOfGeregistreerdPartnerschap | Woonplaats (is gesloten/aangegaan in) → Pand, Wijk, Medewerker, KadastraalPerceel, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
+| Regelinrichting | Sensor (heeft deel) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Relatie | Client (heeft relatie) · Huishouden (maakt onderdeel van) · SociaalTeamDossier (heeft betrokkenen) | meer dan twee BO-buren |
+| Rijbaan | Functionele zonering (heeft deel) → Verhardingsobject | lang pad via meer ongemarkeerde data-objecten |
+| Rioleringsgebied | Rioolstelsel (is onderdeel van) → Functionele zonering, Bord, Leiding, Sensor, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Rioolput | Sensor (is onderdeel van) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Rit | Route (volgens) → Container, Fractie | lang pad via meer ongemarkeerde data-objecten |
+| Rol | Werknemer (heeft) → Formatieplaats, Aanstellingscontract, Functie | lang pad via meer ongemarkeerde data-objecten |
+| Rondleiding | Tentoonstelling (voor) → Reservering, Programma | lang pad via meer ongemarkeerde data-objecten |
+| SluitingOfAangaanHuwelijkOfGeregistreerdPartnerschap | Woonplaats (is gesloten/aangegaan in) → Pand, KadastraalPerceel, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
 | Sollicitant | Sollicitatie (solliciteert op functie) → Werknemer | lang pad via meer ongemarkeerde data-objecten |
+| Specificatie | Verzoek (bevat) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Zaak, Activiteit, Juridische Regel, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
 | StartformulierAanbesteden | Zaak (betreft) · Medewerker (dient in) · Aanbesteding (mondt uit) | meer dan twee BO-buren |
-| Status | Zaak (heeft) → Medewerker, Heffinggrondslag, VTHzaak, AanvraagOfMelding, OrganisatorischeEenheid, Bedrijfsproces | lang pad via meer ongemarkeerde data-objecten |
-| SubProducttype | VTHzaak (Heeft) → Medewerker, Heffinggrondslag, Zaak, AanvraagOfMelding, OrganisatorischeEenheid, Bedrijfsproces | lang pad via meer ongemarkeerde data-objecten |
-| Subrekening | Kostenplaats (heeft) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Rechthebbende, Applicatie, Inkooporder, Heffing, Begroting, Factuur, Betaling | lang pad via meer ongemarkeerde data-objecten |
-| Tentoonstelling | Museumobject (onderdeel) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Thema | Juridische Regel (heeft thema) → Toepasbare Regel, Medewerker, Gebiedsaanwijzing, Document, Zaak, Activiteit, Initiatiefnemer, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
-| Uitnodiging | Leverancier (gericht aan) → Medewerker, Gunning, Aanbesteding, Document, NatuurlijkPersoon, Inkooporder, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
-| Uitvoerende instantie | Medewerker (werkt bij) → Toepasbare Regel, Gebiedsaanwijzing, Document, Zaak, Activiteit, Juridische Regel, Initiatiefnemer, Bevoegd Gezag | lang pad via meer ongemarkeerde data-objecten |
-| VTH-Melding | BOA (verbalisant) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
+| Status | Zaak (heeft) → Zaaktype | lang pad via meer ongemarkeerde data-objecten |
+| Statustype | Zaaktype (heeft) → Zaak | lang pad via meer ongemarkeerde data-objecten |
+| Stelsel | Sensor (heeft deel) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Storting | Pas (uitgevoerde storting) · Fractie (fractie) · Milieustraat (bij) | meer dan twee BO-buren |
+| Strook | Functionele zonering (heeft deel) → Verhardingsobject | lang pad via meer ongemarkeerde data-objecten |
+| SubProducttype | VTHzaak (Heeft) → Zaak, Zaaktype, Bedrijfsproces | lang pad via meer ongemarkeerde data-objecten |
+| Subrekening | Kostenplaats (heeft) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Inkooporder, Heffing, Begroting, Mutatie, Archief, Factuur | lang pad via meer ongemarkeerde data-objecten |
+| Team | Samenwerkomgeving (heeft samenwerkomgevingen) → Medewerker | lang pad via meer ongemarkeerde data-objecten |
+| Teamlid | Medewerker (is medewerker) → Samenwerkomgeving | lang pad via meer ongemarkeerde data-objecten |
+| Terugvorderingsverzoek | Dienst (Terugvorderingsverzoek betreft Dienst) · Vordering (leidt tot) · Client (betreft) | meer dan twee BO-buren |
+| Thema | Juridische Regel (heeft thema) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Zaak, Activiteit, Verzoek, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
+| VLogInfo | Sensor (gegenereerd door) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Vastgoedcontractregel | Verhuurbaar Eenheid (betreft) · Vastgoedobject (heeft) · Vastgoed Contract (heeft) | meer dan twee BO-buren |
-| VerblijfadresIngeschrevenNatuurlijkPersoon | Woonplaats (verblijft op) → Pand, Wijk, Medewerker, KadastraalPerceel, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Verblijfsobject | Pand (Maakt deel uit van) · Binnenlocatie (is gevestigd in) · Vastgoedobject (heeft) | meer dan twee BO-buren |
-| Verblijfsobject | Binnenlocatie (is gevestigd in) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vergadering, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Verplichting Wmo Jeugd | Client (heeft) → Toewijzing, Declaratie, Beschikking, PGB-Toekenning, Contract, Voorziening, Levering | lang pad via meer ongemarkeerde data-objecten |
-| Verzoek | Activiteit (betreft) · Zaak (leidt tot) · Bevoegd Gezag (verantwoordelijke) · Document (heeft bijlagen) · Initiatiefnemer (heeft als verantwoordelijke) | meer dan twee BO-buren |
-| Verzoek om Toewijzing | Voorziening (betreft) · Client (betreft) · Beschikking (leidt tot) | meer dan twee BO-buren |
-| VestigingVanZaakbehandelendeOrganisatie | OrganisatorischeEenheid (is gehuisvest in) · Klantcontact (locatie) · Balieafspraak (locatie) | meer dan twee BO-buren |
-| Video-opname | Vergadering (betreft) → Pand, Wijk, Medewerker, KadastraalPerceel, Woonplaats, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Stemming, Zekerheidsrecht, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Raadsstuk, Asielstatushouder, Zaak, Binnenlocatie, Voertuig, Huishouden, Schuldhulptraject, ZakelijkRecht, BOA, Rechtspersoon, NatuurlijkPersoon, SociaalTeamDossier, Besluit, Vestiging, Museumobject, OpenbareRuimte, Ingezetene, WOZ-object, Vaartuig, Kostenplaats, Client, Leverancier, WOZ-deelobject | lang pad via meer ongemarkeerde data-objecten |
-| Vorderingscomponent | Vordering (Vordering bevat Vorderingscomponent) → Kostenplaats, Client | lang pad via meer ongemarkeerde data-objecten |
-| Vulling | Vondst (heeft) → Document | lang pad via meer ongemarkeerde data-objecten |
-| Zaaktype | Zaak (is van) · Heffinggrondslag (heeft) · OrganisatorischeEenheid (is verantwoordelijke voor) · Medewerker (is verantwoordelijke voor) | meer dan twee BO-buren |
+| VerblijfadresIngeschrevenNatuurlijkPersoon | Ligplaats (verblijft op) · AdresseerbaarObject (is ingeschreven op) · Standplaats (verblijft op) · Woonplaats (verblijft op) · Verblijfsobject (verblijft in) | meer dan twee BO-buren |
+| Verblijfsobject | Binnenlocatie (is gevestigd in) → Pand, KadastraalPerceel, Woonplaats, Vastgoedobject, Briefadres, Nummeraanduiding, Beschermde Status, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Asielstatushouder, Zaak, Voertuig, Huishouden, Ligplaats, Schuldhulptraject, Standplaats, AdresseerbaarObject, Areaal, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, Vestiging, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding, Huishouden | lang pad via meer ongemarkeerde data-objecten |
+| Verplichting Wmo Jeugd | AOM_AanvraagWmoJeugd (–) · Client (heeft) · Beschikte Voorziening (–) | meer dan twee BO-buren |
+| VestigingVanZaakbehandelendeOrganisatie | OrganisatorischeEenheid (is gehuisvest in) · Aanstellingscontract (is op vestiging) · Klantcontact (locatie) · Balieafspraak (locatie) | meer dan twee BO-buren |
+| Vorderingscomponent | Vordering (Vordering bevat Vorderingscomponent) → Dienst, Client | lang pad via meer ongemarkeerde data-objecten |
+| Vulling | Vondst (heeft) → Artefact, Document, Archeologiebesluit, Vindplaats | lang pad via meer ongemarkeerde data-objecten |
+| Waterbeheergebied | Leiding (bevat) · Rioolstelsel (heeft deel) · Kunstwerk (bevat) · Kunstwerk (heeft deel) · Bouwwerk (bevat) | meer dan twee BO-buren |
+| Weg | Functionele zonering (heeft deel) → Verhardingsobject | lang pad via meer ongemarkeerde data-objecten |
+| Wegvak | Verhardingsobject (is onderdeel van) → Functionele zonering | lang pad via meer ongemarkeerde data-objecten |
+| Wijk | Binnenlocatie (bedient) · Areaal (valt binnen) · Woonplaats (ligt in) | meer dan twee BO-buren |
 | Zakelijk Recht | Huurder (heeft huurrecht) · Kostenplaats (heeft) · Pachter (pacht) · Eigenaar (heeft eigenaar) · Vastgoedobject (betreft) | meer dan twee BO-buren |
-| Zorgelijke Situatie | Zorgmelding (naar aanleiding van) → NatuurlijkPersoon | lang pad via meer ongemarkeerde data-objecten |

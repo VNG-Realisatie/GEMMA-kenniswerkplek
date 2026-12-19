@@ -282,7 +282,7 @@ def _naam_uniek(ggm: Ggm, naam: str) -> bool:
 
 BA_UITSPRAAK = {"bo": "ja", "ondersteunend": "nee", "nvt": "nee"}  # duplicaat en geen zeggen niets
 OUD_UITSPRAAK = {"bo": "ja", "do": "nee"}
-AI_VELDEN = ("reden", "specialisatie_van", "neemt_over_van", "voorleggen")
+AI_VELDEN = ("reden", "bo_naam", "specialisatie_van", "neemt_over_van", "voorleggen")
 
 
 def uitkomst(regel: str | None, bronnen: dict, vorig: dict) -> dict:
@@ -549,8 +549,9 @@ def werklijst(wiki_root: Path, beleidsdomein: str | None = None, imbor: bool = F
 KOP_MARKERING = (
     "# Register: markering van GGM-entiteiten als GEMMA-bedrijfsobject (plan 2026-12-18-ggm-3-als-gemma-ggm-model).\n"
     "# Het script (tools/gemma_ggm.py markeer) schrijft naam, beleidsdomein, bronnen, en bo/grond/regel bij een vaste\n"
-    "# uitkomst. De AI schrijft bij grond 'oordeel': bo, regel (het criterium dat faalt), reden, specialisatie_van,\n"
-    "# neemt_over_van (de gefilterde kopie, zoals in RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.\n"
+    "# uitkomst. De AI schrijft bij grond 'oordeel': bo, regel (het criterium dat faalt), reden, bo_naam (de naam van het\n"
+    "# BO als de GGM-naam elders iets anders betekent), specialisatie_van, neemt_over_van (de gefilterde kopie, zoals in\n"
+    "# RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.\n"
     "# Een besluit van de redacteur staat in besluit: {datum, bo, toelichting} en gaat voor alles.\n")
 KOP_GROEPEN = (
     "# Register: de groepen van het GEMMA-GGM-model per Domein-package van de release.\n"
@@ -658,7 +659,8 @@ def markering_md(data: dict) -> str:
         r += [f"### {domein}", "", "| Entiteit | BO | Grond | Reden of regel |", "|---|---|---|---|"]
         for _g, x in sorted(per_domein[domein], key=lambda gx: gx[1]["naam"]):
             reden = x.get("reden") or x.get("regel") or ""
-            r.append(f"| {_cel(x['naam'])} | {x['bo']} | {GROND_TEKST[x['grond']]} | {_cel(reden)} |")
+            naam = f"{x['naam']} → {x['bo_naam']}" if x.get("bo_naam") else x["naam"]
+            r.append(f"| {_cel(naam)} | {x['bo']} | {GROND_TEKST[x['grond']]} | {_cel(reden)} |")
         r.append("")
     filter_tel = defaultdict(int)
     for x in ent.values():

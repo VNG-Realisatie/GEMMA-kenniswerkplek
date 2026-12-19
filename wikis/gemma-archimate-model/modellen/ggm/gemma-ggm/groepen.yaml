@@ -46,7 +46,9 @@ packages:
     naam: Mobiliteit
     niveau: beleidsdomein
     ouder: EAPK_C048FE46_1774_4ade_A25D_6DB87794B8A7
-    grond: nieuw
+    oud: id-5496248df03d45f5848ec90b17a09ad3
+    grond: oordeel
+    reden: 'hernoemd in het GGM: alle 15 objecten van de oude groep staan in de package Mobiliteit'
   EAPK_AF9ED49C_3050_4403_98C8_8DC06A705338:
     naam: Parkeren
     niveau: beleidsdomein
@@ -114,7 +116,9 @@ packages:
     naam: Musea
     niveau: beleidsdomein
     ouder: EAPK_40A8E0F6_63CB_4ac6_B378_95CC70E4A840
-    grond: nieuw
+    oud: id-7c9b03752f0f456ab1a79591d44db500
+    grond: oordeel
+    reden: 'hernoemd in het GGM: de 54 objecten van de oude groep die nog bestaan, staan in de package Musea'
   EAPK_02364A0F_CCFA_46ba_BB30_BFCAB446F602:
     naam: Sport
     niveau: beleidsdomein
@@ -147,12 +151,16 @@ packages:
     naam: Inburgering
     niveau: beleidsdomein
     ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
-    grond: nieuw
+    oud: id-c25cf0f387824462859486e91e665d81
+    grond: oordeel
+    reden: 'hernoemd in het GGM: de 25 objecten van de oude groep die nog bestaan, staan in de package Inburgering'
   EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B:
     naam: Inkomen
     niveau: beleidsdomein
     ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
-    grond: nieuw
+    oud: id-8d545d7600714177acb4e213581b4c18
+    grond: besluit
+    reden: 'besluit van de redacteur (2026-12-19): de oude groep Participatie wordt voortgezet als Inkomen; de objecten die nog bestaan, staan in Model Inkomen. De VNG-beschrijving (burgerparticipatie) klopt niet en moet worden herschreven.'
   EAPK_21489181_D319_96D3_FC70_281C3303E934:
     naam: Diensten
     niveau: beleidsdomein
@@ -187,7 +195,9 @@ packages:
     naam: Jeugdbescherming en reclassering
     niveau: beleidsdomein
     ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
-    grond: nieuw
+    oud: id-b20e5907948f4a408c613f87297f0cca
+    grond: oordeel
+    reden: 'hernoemd in het GGM: alle 13 objecten van de oude groep staan in deze package'
   EAPK_58435230_9E6D_406f_BC24_E07C11CD5CA6:
     naam: Schulden
     niveau: beleidsdomein
@@ -299,7 +309,9 @@ packages:
     naam: Organisatie-indeling
     niveau: beleidsdomein
     ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
-    grond: nieuw
+    oud: id-73572bd71d144b2c8b4d60b76afeff4a
+    grond: oordeel
+    reden: 'hernoemd in het GGM: de 4 objecten van de oude groep (Programma, Project) staan in deze package'
   EAPK_959898AE_4EB2_4C60_8A99_F4A14B986672:
     naam: Samenwerkomgeving
     niveau: beleidsdomein
@@ -332,106 +344,94 @@ packages:
     naam: RGBZPlus
     niveau: beleidsdomein
     ouder: EAPK_2EEC0A24_2953_49cb_9CF1_1A19CCE84E97
-    grond: nieuw
+    oud: id-6acf11d3044e4bf09326bf5ace7c0f36
+    grond: oordeel
+    reden: 'hernoemd in het GGM: alle 40 objecten van de oude groep staan in RGBZPlus'
   EAPK_58A5214F_E56C_4707_BE2D_AB36DD6976A3:
     naam: RSGBPlus
     niveau: beleidsdomein
     ouder: EAPK_2EEC0A24_2953_49cb_9CF1_1A19CCE84E97
-    grond: nieuw
+    oud: id-c0aceff20f0d415d92794ef20eb93f50
+    grond: oordeel
+    reden: 'hernoemd in het GGM: alle 97 objecten van de oude groep staan in RSGBPlus'
 oude_groepen:
   id-ef2e54c948564606a8eb96d77e8c7756:
     naam: Complex datatype
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-2a38e3e9783541a1a0d2f8d911b8a550:
     naam: Datatypes
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-adad44b46c0f4b9091e29cf8adfd8001:
     naam: Dienstverlening
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: 'geen Domein-package meer in GGM 3.0.0: de objecten staan direct in 10 Dienstverlening, dat al aan zijn oude groep is gekoppeld; gaat naar de eenmalige opruiming'
   id-02f854fbd2f14fc9807b0e6cbc51dc99:
     naam: Dimensies
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-f999fead8d2b46a9af110a38bc70c71d:
     naam: Economie
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: 'geen Domein-package meer in GGM 3.0.0: de objecten staan direct in 3 Economie, dat al aan zijn oude groep is gekoppeld; gaat naar de eenmalige opruiming'
   id-faa22d87514f415992fffe0717f23742:
     naam: Enumeratiesoort
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-4ff540fe462a4654955711ee815ef895:
     naam: Generiek
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: 'in GGM 3.0.0 een gewone package onder 99 Kern, geen Domein: de objecten (zoals Foto, Locatie) vallen onder de groep 99 Kern; gaat naar de eenmalige opruiming'
   id-6274daff64094ebb8c2c14eec34ee10b:
     naam: Groepattribuutsoort
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-c25cf0f387824462859486e91e665d81:
-    naam: Inburgering (In ontwikkeling)
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-3f7574feb1cf47ff99ac40f78c314ca2:
     naam: Inkomsten
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-b20e5907948f4a408c613f87297f0cca:
-    naam: Jeugdbescherming
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: 'in GGM 3.0.0 een gewone package binnen Sociaal Domein Generiek, geen Domein: de objecten vallen onder de groep Sociaal Domein Generiek; gaat naar de eenmalige opruiming'
   id-24890d6046704090b6cc7e9d24433e52:
     naam: Metagegevens
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-7c9b03752f0f456ab1a79591d44db500:
-    naam: Museum
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-73572bd71d144b2c8b4d60b76afeff4a:
-    naam: Organisatie
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-8d545d7600714177acb4e213581b4c18:
-    naam: Participatie
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-6acf11d3044e4bf09326bf5ace7c0f36:
-    naam: RGBZ Model
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-c0aceff20f0d415d92794ef20eb93f50:
-    naam: RSGB Model
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-311ee91bcd324dee937953c600778fb3:
     naam: Referentielijsten
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-054049831b7d44eaa2c6fc590ed61f85:
     naam: Relatieklasse
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-fdaad5293cfe44c381724c77d440f53b:
     naam: Tekenwijze
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-657f14eafd3e48e4988c079176743e64:
     naam: Union
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: technische groep uit de oude GGM-export (geen Domein-package in GGM 3.0.0); gaat naar de eenmalige opruiming
   id-9922476ff77f47088a468b3b7a0f775e:
     naam: Veiligheid en Vergunningen
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
-  id-5496248df03d45f5848ec90b17a09ad3:
-    naam: Verkeer
-    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: 'geen Domein-package meer in GGM 3.0.0: de objecten staan direct in 1 Veiligheid en Vergunningen, dat al aan zijn oude groep is gekoppeld; gaat naar de eenmalige opruiming'
   id-d2d64c813d54474489c150773af9bfeb:
     naam: Vermogen
     map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
-    uitkomst: open
+    uitkomst: vervalt
+    reden: 'in GGM 3.0.0 een gewone package binnen Sociaal Domein Generiek, geen Domein: de objecten vallen onder de groep Sociaal Domein Generiek; gaat naar de eenmalige opruiming'

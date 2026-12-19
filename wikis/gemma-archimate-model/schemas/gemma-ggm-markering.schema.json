@@ -83,6 +83,11 @@
           "reden": {
             "type": "string"
           },
+          "bo_naam": {
+            "type": "string",
+            "minLength": 1,
+            "description": "De naam van het BO als de GGM-naam elders in het model een ander begrip is (een homoniem); de GGM-naam blijft GGM-naam."
+          },
           "specialisatie_van": {
             "type": "string",
             "pattern": "^EAID_"

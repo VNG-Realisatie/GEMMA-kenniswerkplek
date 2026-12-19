@@ -2,19 +2,18 @@
 
 Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
 
-## GGM 3.0.0 als GEMMA-GGM-model: blok 1 klaar
+## GGM 3.0.0 als GEMMA-GGM-model: blok 2 klaar
 
-- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md). De stand, de aantallen en drie bijstellingen staan in het hoofdstuk *Stand na blok 1*.
-- Nieuwe bronnen met bronduiding: de twee GEMMA Online-pagina's en de specificatie ([bronduiding](modellen/ggm/bronduidingen/model/2026-vng-gemma-online-koppeling-met-ggm.md)), het huidige GEMMA-GGM-model ([bronduiding](modellen/ggm/bronduidingen/model/2026-vng-gemma-ggm-2024-12-13.md)) en de Bedrijfsarchitectuur-wiki ([bronduiding](modellen/ggm/bronduidingen/overig/2026-vng-bedrijfsobjectenwiki-bedrijfsobjecten.md)).
-- De parser kent nu `abstract` en de map van een diagram (`package_id`).
-- `tools/gemma_ggm.py` (`markeer`, `groepen`, `afleiden`, `open`, `check`) vult de registers in `modellen/ggm/gemma-ggm/`. Er staat nog geen oordeel van de AI in.
+- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md). De stand staat in *Stand na blok 2*, het besluit over duplicaten in *Besluiten van de redacteur* (punt 8).
+- `groepen.yaml` en `markering.yaml` in `modellen/ggm/gemma-ggm/` zijn af; `check --export` meldt alleen nog `relatienamen.yaml`.
+- Nieuw veld `bo_naam` in het register, het schema en `tools/gemma_ggm.py`.
 
-## Volgende klus: blok 2
+## Volgende klus: blok 3
 
-1. `groepen.yaml`: de 24 open oude groepen voortzetten (op de package: `oud`, `grond: oordeel`, `reden`) of laten vervallen (`uitkomst: vervalt`, `reden`).
-2. `markering.yaml`: de 526 open objecten beoordelen, per beleidsdomein, met `uv run python tools/gemma_ggm.py open --beleidsdomein "<naam>"` (IMBOR: `--imbor`). De criteria staan in het plan (*Hoe de AI oordeelt*). Schrijf `bo`, `grond: oordeel`, `reden` en bij nee `regel`. Bij twijfel: `bo: open` met `voorleggen`. Archiefkopieën: zet de levende kopie op BO met `neemt_over_van`.
-3. Draai `markeer` opnieuw (het oordeel blijft staan), dan `check`. Leg de twijfelgevallen in één bundel voor, met context en meerkeuzeopties. Schrijf het antwoord van de redacteur in `besluit:`.
-4. AKKOORD van de redacteur op de registers, daarna een commit met prefix `add`.
+1. `uv run python tools/gemma_ggm.py afleiden` (al gedraaid op de nieuwe markering: 40 vervangers te kiezen, 126 meldingen).
+2. Per vervanging (`soort: kies`) de relatie kiezen die vervanger wordt (`keuze`, zo nodig `label`), volgens besluit 1 in het plan.
+3. De meldingen (`soort: melden`) in één bundel voorleggen, met context en meerkeuzeopties; het antwoord in `besluit:`.
+4. `check --export` zonder meldingen, AKKOORD van de redacteur, commit met prefix `add`.
 
 ## Andere open klussen
 
@@ -23,10 +22,10 @@ Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overs
 
 ## Modeladvies
 
-Blok 2 is oordeelswerk over ongeveer 550 objecten en groepen: denkniveau hoog. Begin een nieuwe Sessie, want deze heeft de context gevuld met analyses die nu in het plan en de registers staan.
+Blok 3 is oordeelswerk over relaties in samenhang: denkniveau hoog. Begin een nieuwe Sessie; deze heeft de context gevuld met de beoordeling van 526 objecten.
 
 ## Startprompt
 
 ```text
-Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 2 uit: groepen.yaml en markering.yaml invullen volgens de criteria in het plan, per beleidsdomein met tools/gemma_ggm.py open; de besluiten van de redacteur in het plan gelden en worden niet opnieuw gevraagd. Leg alleen twijfel voor, in één bundel met meerkeuzeopties. Commit na AKKOORD met prefix add en commit-check.
+Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 3 uit: in relatienamen.yaml per vervanging de keuze maken volgens besluit 1 in het plan, en de meldingen in één bundel met meerkeuzeopties voorleggen; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na AKKOORD met prefix add en commit-check.
 ```

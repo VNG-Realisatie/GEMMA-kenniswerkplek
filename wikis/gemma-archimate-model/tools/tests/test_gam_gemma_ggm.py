@@ -97,6 +97,8 @@ def test_oordeel_houdt_zijn_velden():
     vorig = {"bo": "nee", "grond": "oordeel", "regel": "zelfstandig", "reden": "detail van Factuur",
              "specialisatie_van": "EAID_X"}
     assert g.uitkomst(None, {}, vorig) == vorig
+    hernoemd = {"bo": "ja", "grond": "oordeel", "reden": "eigen definitie", "bo_naam": "Invorderingsdebiteur"}
+    assert g.uitkomst(None, {"ba": "duplicaat"}, hernoemd) == hernoemd
 
 
 @pytest.mark.parametrize("dekking, soort", [

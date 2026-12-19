@@ -1,7 +1,8 @@
 # Register: markering van GGM-entiteiten als GEMMA-bedrijfsobject (plan 2026-12-18-ggm-3-als-gemma-ggm-model).
 # Het script (tools/gemma_ggm.py markeer) schrijft naam, beleidsdomein, bronnen, en bo/grond/regel bij een vaste
-# uitkomst. De AI schrijft bij grond 'oordeel': bo, regel (het criterium dat faalt), reden, specialisatie_van,
-# neemt_over_van (de gefilterde kopie, zoals in RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.
+# uitkomst. De AI schrijft bij grond 'oordeel': bo, regel (het criterium dat faalt), reden, bo_naam (de naam van het
+# BO als de GGM-naam elders iets anders betekent), specialisatie_van, neemt_over_van (de gefilterde kopie, zoals in
+# RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.
 # Een besluit van de redacteur staat in besluit: {datum, bo, toelichting} en gaat voor alles.
 release: 2026-vng-ggm-3-0-0
 entiteiten:
@@ -169,8 +170,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: uitkomst van een inspectie die de gemeente bij toezicht vastlegt en opvolgt; de Bedrijfsarchitectuur-wiki ziet het ook als BO
   EAID_43D57BB8_C2E4_4b5a_A41C_C5CEC9D3877D:
     naam: Combibon
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -234,16 +236,18 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: ontheffing die de gemeente verleent, met een eigen looptijd (stickernummer)
   EAID_80F23226_8DD8_4926_B8F1_F2A3C01A29BF:
     naam: MORAanvraagOfMelding
     beleidsdomein: 1 Veiligheid en Vergunningen
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'melding openbare ruimte (MOR): een eigen begrip met een eigen werkwijze, niet alleen een soort aanvraag'
   EAID_B2B423C3_B9C9_4b4f_A47D_85D29417B9B4:
     naam: OpenbareActiviteit
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -258,8 +262,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'levenscyclus: belastingsoort'
+    reden: een soort belasting zonder attributen; het object waarmee de gemeente werkt is de aanslag
   EAID_03B4B3C0_3616_4ea2_A8B1_3D6754325F02:
     naam: Producttype
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -292,16 +298,18 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: aanvraag of melding voor een vergunning of ontheffing (VOM), met dossiernummer en eigen behandeling
   EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6:
     naam: VTH-Melding
     beleidsdomein: 1 Veiligheid en Vergunningen
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: melding over vergunningen, toezicht of handhaving, met eigen afhandeling (sepot) en relaties met object en BOA
   EAID_EAC249B9_13F7_472b_A971_05ED32006F04:
     naam: VTHAanvraagOfMelding
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -348,16 +356,22 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'melding van woonfraude: een soort aanvraag of melding zonder eigen gegevens of relaties'
+    specialisatie_van: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
   EAID_CB5BCFAA_01F3_468d_A5CE_4E08D3E4FFC2:
     naam: WoonoverlastAanvraagOfMelding
     beleidsdomein: 1 Veiligheid en Vergunningen
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'melding over woonoverlast: een soort aanvraag of melding zonder eigen gegevens of relaties'
+    specialisatie_van: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
   EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB:
     naam: AanvraagOfMelding
     beleidsdomein: 10 Dienstverlening
@@ -372,24 +386,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: veldwaarde van een aanvraagformulier (definitie is een tabelnaam)
   EAID_5AA9821A_A88A_480b_9950_70FE017593B3:
     naam: Afspraakstatus
     beleidsdomein: 10 Dienstverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: status'
+    reden: status van een balieafspraak
   EAID_F38E71BC_DDA2_4a9c_A438_C486EC4C4646:
     naam: Artikel
     beleidsdomein: 10 Dienstverlening
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: geen gebruik'
+    reden: geen attributen of relaties; het GGM laat geen gemeentelijk gebruik zien
   EAID_631FEEF1_88D3_4d18_ADB2_BF999068493E:
     naam: Balieafspraak
     beleidsdomein: 10 Dienstverlening
@@ -453,8 +473,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van aanvragen en meldingen naar onderwerp
   EAID_4B871112_CB41_4bfb_BD43_117C63D31BB4:
     naam: ProductOfDienst
     beleidsdomein: 10 Dienstverlening
@@ -469,8 +491,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van telefooncontacten naar onderwerp
   EAID_D8A82A45_03C3_44d5_AF32_3138A55B2E75:
     naam: Telefoonstatus
     beleidsdomein: 10 Dienstverlening
@@ -485,8 +509,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: registratie van het telefoonsysteem; het gesprek mondt uit in een Klantcontact, dat het BO is
   EAID_3BF6985C_06AB_4cfc_9A0E_5CC37C224245:
     naam: Contact
     beleidsdomein: 3 Economie
@@ -509,8 +535,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: statistiek'
+    reden: statistisch gegeven over hotelverblijf, geen object dat de gemeente behandelt
   EAID_5E685C97_7E21_492d_BAA7_AC7F5AE05A6D:
     naam: ProxyConnector
     beleidsdomein: 3 Economie
@@ -529,16 +557,21 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een vestiging waar iets wordt verkocht; alleen het attribuut winkelformule
+    specialisatie_van: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
   EAID_EB35F5B8_9289_49cc_8DF4_8BD20EC662A9:
     naam: Werkgelegenheid
     beleidsdomein: 3 Economie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kengetal van een vestiging (aantallen werkzame personen)
   EAID_0EABA880_434F_41c3_A41D_0002222AAC2A:
     naam: Winkelvloeroppervlak
     beleidsdomein: 3 Economie
@@ -553,8 +586,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: drager'
+    reden: beeldbestand bij andere objecten (VTH-melding, monument, erfgoed); geen eigen begrip in het gemeentelijk werk
   EAID_0303A7A4_EF51_4262_AEE0_642FA5064807:
     naam: Gebied
     beleidsdomein: 99 Kern
@@ -593,16 +628,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: ruimtelijke afbakening van een ander object (regel, activiteit, verzoek); in Onderwijs is Locatie al geen BO
   EAID_137DECB4_F249_4039_B4F3_787852C4CB11:
     naam: Periode
     beleidsdomein: 99 Kern
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: tijdsduur van een ander object
   EAID_20437683_6777_4c7b_B44B_1E3A216239AA:
     naam: Punt
     beleidsdomein: 99 Kern
@@ -625,8 +664,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: drager'
+    reden: beeldbestand bij andere objecten (vergadering, erfgoed); geen eigen begrip in het gemeentelijk werk
   EAID_9EC6B40B_0C87_4453_B567_E0D3572F86AF:
     naam: Categorie
     beleidsdomein: Afval
@@ -667,16 +708,21 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: halteplaats op een inzamelroute
   EAID_8A02DCF5_E568_4d45_96A2_FD4FB53F414C:
     naam: Melding
     beleidsdomein: Afval
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'afvalmelding: een soort aanvraag of melding'
+    specialisatie_van: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
   EAID_1638F2AF_F1E8_4360_BA47_D975F2135168:
     naam: Milieustraat
     beleidsdomein: Afval
@@ -691,16 +737,19 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'levenscyclus: gebeurtenis'
+    reden: een stop tijdens een rit, met alleen tijdstip en gewicht
   EAID_F6D7A83B_30BC_44f4_91E2_74C04DCE87AE:
     naam: Pas
     beleidsdomein: Afval
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: afvalpas die de gemeente aan een huishouden verstrekt en die toegang geeft tot de milieustraat
   EAID_21BBA828_AAE0_4785_9E44_45C1B866C882:
     naam: Prijsafspraak
     beleidsdomein: Afval
@@ -723,16 +772,19 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'levenscyclus: gebeurtenis'
+    reden: uitvoering van een inzamelroute; het BO is de Route
   EAID_55A58838_3877_4e76_B5BF_26C68FAD463D:
     naam: Route
     beleidsdomein: Afval
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: inzamelroute die de gemeente of haar inzamelaar plant en beheert
   EAID_0121B2BE_F262_4433_8AA5_49FC7866EF68:
     naam: Routesoort
     beleidsdomein: Afval
@@ -747,16 +799,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'levenscyclus: gebeurtenis'
+    reden: één keer afval wegbrengen met een pas; een registratie bij de Pas
   EAID_9A422266_783E_4f48_9B12_F442C1B22A45:
     naam: Vuilniswagen
     beleidsdomein: Afval
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: bedrijfsmiddel'
+    reden: materieel van de inzamelaar, geen object van de gemeentelijke taak
   EAID_3650DB98_AC7B_46c0_A607_C54D69E38E42:
     naam: Vulgraadmeting
     beleidsdomein: Afval
@@ -771,16 +827,18 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: besluit over archeologie in een project (zoals een selectiebesluit) dat de gemeente neemt
   EAID_2C230EE7_036D_48be_B82A_FF45598170F7:
     naam: Artefact
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: voorwerp uit een opgraving dat de gemeente in haar archeologisch depot registreert en beheert
   EAID_67CF25EB_EBB0_4185_8171_1F9DD3B5D212:
     naam: Artefactsoort
     beleidsdomein: Archeologie
@@ -796,77 +854,96 @@ entiteiten:
     bronnen:
       oud: do
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: hulpmiddel'
+    reden: opbergmiddel in het depot
   EAID_F28DDE36_7BE4_45f7_A820_FFF0261CAA4E:
     naam: Kaart
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: geen gebruik'
+    reden: geen relaties; het GGM laat geen gemeentelijk gebruik zien
   EAID_4C1543FD_250B_4291_9B23_BC9D3D9C0C4A:
     naam: Magazijnlocatie
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: vak in een stelling van het depot
   EAID_F954FB72_AE88_4a0e_A3D8_555FCF8D9C9F:
     naam: Magazijnplaatsing
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: relatieklasse'
+    reden: plaatsing van een doos of artefact op een magazijnlocatie
   EAID_E42A32F7_262F_4005_9EB9_4674B76E8825:
     naam: Project
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Project in Organisatie-indeling, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_17286CE1_21F2_454b_95A6_3E4C0C6E2453:
     naam: Put
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: put in een opgraving, onderdeel van het project
   EAID_14939C33_2DCE_41bf_A2BE_FF1EDD292FE7:
     naam: Spoor
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: spoor in een vlak van een put, onderdeel van de opgraving
   EAID_382D408F_41A3_49d2_9F66_DFFA6C75590D:
     naam: Stelling
     beleidsdomein: Archeologie
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: hulpmiddel'
+    reden: opbergsysteem in het depot
   EAID_84DED9A9_2D33_4a77_94F2_29657024590F:
     naam: Vindplaats
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: archeologische vindplaats die de gemeente registreert (archeologische waardenkaart)
   EAID_0644BD52_8C2B_462d_94B9_9C99908952F5:
     naam: Vlak
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: vlak in een put, onderdeel van de opgraving
   EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1:
     naam: Vondst
     beleidsdomein: Archeologie
@@ -881,24 +958,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: vulling van een spoor, onderdeel van de opgraving
   EAID_E11FDCA7_7538_4353_83FF_72164D928452:
     naam: boring
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: grondmonster in een project
   EAID_F25EE5A8_2CF4_498b_8DAD_8EEE48FAF3A5:
     naam: locatie
     beleidsdomein: Archeologie
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: plaats van een put of project
   EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155:
     naam: Aanvraag
     beleidsdomein: Archief
@@ -913,8 +996,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: archief(bestand) dat het gemeentearchief beheert, met openbaarheidsbeperking en rechthebbende
   EAID_66DB38CC_932D_462c_9791_C60237EA9B7A:
     naam: Archiefcategorie
     beleidsdomein: Archief
@@ -937,24 +1021,32 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'persoon die een archiefstuk heeft gemaakt: een rol van een (historisch) persoon'
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_066C9C37_0FAF_4239_8D7D_B7EBE42E4918:
     naam: Bezoeker
     beleidsdomein: Archief
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een persoon die het archief bezoekt
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_604A6143_DE7F_4950_B3D4_DFB88C7F4670:
     naam: Depot
     beleidsdomein: Archief
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: bewaarplaats in het archief; de inrichting van het depot
   EAID_FEFE9DBE_921F_4cc4_99C5_972A9C5F4C6E:
     naam: DigitaalBestand
     beleidsdomein: Archief
@@ -984,16 +1076,20 @@ entiteiten:
     beleidsdomein: Archief
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: hulpmiddel'
+    reden: opbergmiddel in het depot
   EAID_7A080605_07C5_4947_9B35_BC6EBE2041FA:
     naam: Nadere Toegang
     beleidsdomein: Archief
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: ontsluiting van archiefstukken, zonder eigen gegevens
   EAID_B61986A2_B8E7_4e69_AD55_E61771FDEEB4:
     naam: Ordeningsschema
     beleidsdomein: Archief
@@ -1023,8 +1119,10 @@ entiteiten:
     beleidsdomein: Archief
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: hulpmiddel'
+    reden: opbergsysteem in het depot
   EAID_59CF7225_3D61_42e2_A399_7EB13450D97D:
     naam: Uitgever
     beleidsdomein: Archief
@@ -1039,23 +1137,28 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: plaats van een archiefstuk in depot, kast of plank; zonder eigen gegevens
   EAID_8A04280B_E0B4_4e36_B448_C99750393D0D:
     naam: AdresseerbaarObject
     beleidsdomein: BAG
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: abstract supertype dat gemeenten als begrip kennen (adresseerbaar object in de BAG)
   EAID_B7ABBC0B_7686_FEF4_AB14_1E9E649A722C:
     naam: BinnenlandsAdres
     beleidsdomein: BAG
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: gegevensgroep'
+    reden: adresgegevens; het BO is Nummeraanduiding
   EAID_E44C5FB6_67AB_4efe_B3F0_C6AFE5B6192F:
     naam: Boolean
     beleidsdomein: BAG
@@ -1086,8 +1189,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: BAG-object dat de gemeente registreert; in het oude model alleen als data-object, de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D:
     naam: Nummeraanduiding
     beleidsdomein: BAG
@@ -1125,8 +1229,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: BAG-object dat de gemeente registreert; in het oude model alleen als data-object, de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_8C51DCF1_E81C_4590_88B2_EE5661B15F9A:
     naam: TypeAdresseerbaarObject
     beleidsdomein: BAG
@@ -1141,8 +1246,10 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: BAG-object dat de gemeente registreert; neemt het oude BO over van de archiefkopie in RSGB
+    neemt_over_van: EAID_A33151CE_37B2_4026_B0AF_B541687B5B7C
   EAID_120EA50B_B9A2_4869_A3BE_46931F631D33:
     naam: Wijk
     beleidsdomein: BAG
@@ -1270,8 +1377,10 @@ entiteiten:
   EAID_79501B8D_B8FA_4aea_AEDA_8C8932C4D5AF:
     naam: Aansluiting
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: huisaansluiting als onderdeel van het rioolstelsel
   EAID_401EC4C0_809B_48F0_9646_0F646A8F1AE0:
     naam: Aansluitput
     beleidsdomein: Beheer Openbare Ruimte
@@ -1299,8 +1408,11 @@ entiteiten:
   EAID_CAC7EA29_6ABB_4ed1_8EDF_F3E9D025FE1C:
     naam: Absoluut rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_A0596626_9E10_4050_B23B_62C63A4EE1B6:
     naam: Accentverlichting
     beleidsdomein: Beheer Openbare Ruimte
@@ -1318,8 +1430,11 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort melding in het beheer openbare ruimte
+    specialisatie_van: EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA
   EAID_37D5C730_FFF9_4e9d_B8CA_5B6BC86A9D78:
     naam: Actieve wegmarkering
     beleidsdomein: Beheer Openbare Ruimte
@@ -1359,13 +1474,18 @@ entiteiten:
   EAID_80A6EB63_A659_4de7_A7ED_BDA567C1AF12:
     naam: Afvalwatersysteem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_A73F1D9F_52B9_4d93_9BC2_D984C13C59B4:
     naam: Afwateringsysteem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_97DD3C3A_0197_4a3f_AF52_BAB1B0D63440:
     naam: Agrarisch grasland
     beleidsdomein: Beheer Openbare Ruimte
@@ -1387,8 +1507,10 @@ entiteiten:
   EAID_C1CFBDBF_7612_4582_B2D2_55A083509047:
     naam: Apparaat
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_96A3D27C_A28F_43b3_A58D_26FA4F267329:
     naam: Aquaduct
     beleidsdomein: Beheer Openbare Ruimte
@@ -1400,8 +1522,9 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: beheergebied in de openbare ruimte, met geometrie, schouwrondes en ligging in wijk en buurt
   EAID_508E57E2_3F9C_4957_9718_C0598E92DE2E:
     naam: Armatuur
     beleidsdomein: Beheer Openbare Ruimte
@@ -1441,8 +1564,10 @@ entiteiten:
   EAID_6B54FE2F_9897_47DA_863C_5A931E89B2D0:
     naam: Bak
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_13FA0072_2F77_486c_942D_2F7E45AC416C:
     naam: Ballenvanger
     beleidsdomein: Beheer Openbare Ruimte
@@ -1470,18 +1595,24 @@ entiteiten:
   EAID_BCC58470_0808_4d31_BCF5_56F26CD11681:
     naam: Bebouwingskern
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_DD9032C3_196D_4ea0_ABAD_C8908027A54B:
     naam: Bedrijfslocatie
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_8F48298A_4773_403c_9031_03A13E1F45F9:
     naam: Begroeiing
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: verzamelbegrip; de beheerobjecten zijn Groenobject en Vegetatieobject
   EAID_E060DC30_E4F2_4794_A16E_7207032E2500:
     naam: Beheerobject
     beleidsdomein: Beheer Openbare Ruimte
@@ -1509,8 +1640,10 @@ entiteiten:
   EAID_C23D8C86_A01B_454d_8E0C_E2908E914CC6:
     naam: Benoemde plaats
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_E9E7068D_86D7_466e_A171_9A7356E81A95:
     naam: Beregeningsinstallatie
     beleidsdomein: Beheer Openbare Ruimte
@@ -1592,8 +1725,10 @@ entiteiten:
   EAID_2DD522C4_7B8A_4b6e_9A7A_430F9F7A8914:
     naam: Bodem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_EB95FA5E_F792_43e5_96D0_5AC9824E3843:
     naam: Bodembedekkers
     beleidsdomein: Beheer Openbare Ruimte
@@ -1639,8 +1774,9 @@ entiteiten:
   EAID_40BD01ED_180A_4644_AB10_4C94C891A450:
     naam: Bord
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: bord in de openbare ruimte dat de gemeente beheert; 16 soorten in GGM-specialisaties'
   EAID_CA73882A_760F_472b_AD6A_5CDC15241FF3:
     naam: Bos
     beleidsdomein: Beheer Openbare Ruimte
@@ -1656,8 +1792,11 @@ entiteiten:
   EAID_D712B827_B37D_4046_954C_E693D2B76DB3:
     naam: Bouwblokdrainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_ABF515CA_86FE_42d8_9B3E_A1FB48135781:
     naam: Bouwlaag
     beleidsdomein: Beheer Openbare Ruimte
@@ -1673,8 +1812,9 @@ entiteiten:
   EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780:
     naam: Bouwwerk
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: bouwwerk in de openbare ruimte (geen pand of kunstwerk) dat de gemeente beheert; 9 soorten'
   EAID_33D50DB2_BC2F_4325_BC87_49D75EE299B1:
     naam: Brievenbus
     beleidsdomein: Beheer Openbare Ruimte
@@ -1730,8 +1870,11 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'melding volgens de CROW-standaard: een soort melding'
+    specialisatie_van: EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA
   EAID_B726EB4F_5B67_48e6_969E_A570F2C6EF63:
     naam: Camera
     beleidsdomein: Beheer Openbare Ruimte
@@ -1789,13 +1932,17 @@ entiteiten:
   EAID_24DB3C92_C019_428b_A5BA_496E8736AE31:
     naam: Constructielaag
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: laag onder begroeiing of verharding
   EAID_20B8515C_1DD8_4749_96D9_5FEC7663526A:
     naam: Constructieonderdeel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een ander beheerobject (volgens de eigen definitie)
   EAID_4664FC5C_AD5D_4fbb_94E1_5B982A696009:
     naam: Contact
     beleidsdomein: Beheer Openbare Ruimte
@@ -1823,8 +1970,11 @@ entiteiten:
   EAID_7BC3BA71_3F39_4681_A787_F6EE67EB2E72:
     naam: Cunetdrainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_1745532E_54C8_40c8_8E2A_8E04D8EEDAB3:
     naam: Damwand
     beleidsdomein: Beheer Openbare Ruimte
@@ -1918,13 +2068,19 @@ entiteiten:
   EAID_2E7B4C8F_772D_4a52_B0DC_57102D6C5C0B:
     naam: Drainage transportstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_85B785E9_F09A_5629_8E67_10009B8EF9BB:
     naam: Drainage/infiltratie transportstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_01343EF1_EF8E_4FB1_9A58_8E885304D550:
     naam: Drainageput
     beleidsdomein: Beheer Openbare Ruimte
@@ -1934,8 +2090,9 @@ entiteiten:
   EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A:
     naam: Drainagestelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: drainage die de gemeente voor haar grondwaterzorgplicht aanlegt en beheert'
   EAID_C462DA44_0B66_4eda_97B9_109D63674B86:
     naam: Drijvend groen
     beleidsdomein: Beheer Openbare Ruimte
@@ -1963,8 +2120,11 @@ entiteiten:
   EAID_95757630_BCF5_407e_81E3_B080631F5FDA:
     naam: Drukriolering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_44E345ED_5AD0_47a3_8343_2771ADEC831D:
     naam: Duikelrek
     beleidsdomein: Beheer Openbare Ruimte
@@ -1980,8 +2140,10 @@ entiteiten:
   EAID_276DF491_384D_4f1f_A865_55DB85252683:
     naam: Duikerstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_177AEDCC_C194_4ab2_AC6B_289EFED6E441:
     naam: Duin
     beleidsdomein: Beheer Openbare Ruimte
@@ -2143,13 +2305,16 @@ entiteiten:
   EAID_43DD67FD_75F0_4FE0_90F0_DB49048F14C0:
     naam: FunctioneelGebied
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: kopie'
+    reden: IMBOR-kopie van FunctioneelGebied, dat in de BGT een soort IMGeo-object is
   EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39:
     naam: Functionele zonering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: zone in de openbare ruimte met een functie die de gemeente aanwijst en beheert; 36 soorten'
   EAID_77E3F9C8_2BE2_443c_B7F4_FDC220864935:
     naam: Fundering
     beleidsdomein: Beheer Openbare Ruimte
@@ -2183,18 +2348,24 @@ entiteiten:
   EAID_A49C4946_C8A1_4046_A1C6_CCE63FADFE9F:
     naam: Gebouw
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: kopie'
+    reden: in de BAG is Pand het BO
   EAID_761D0F0B_555D_49eb_8E39_00A397E1C662:
     naam: Gebouwcomponent
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een gebouw
   EAID_F2CC6F46_8CCB_4159_9967_CB5DBF06A94D:
     naam: Gebouwzone
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: deel van een gebouw
   EAID_25AAE093_0867_4ecf_9A94_ABC7DDC1BFBF:
     naam: Geleideconstructie
     beleidsdomein: Beheer Openbare Ruimte
@@ -2222,8 +2393,10 @@ entiteiten:
   EAID_931EBB66_CDC6_4c0e_AC55_99471C2AE7A8:
     naam: Gemeentegrens
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_D8A5AD4B_9D86_4805_9EED_5AC252F98573:
     naam: Gemengd riool
     beleidsdomein: Beheer Openbare Ruimte
@@ -2233,8 +2406,11 @@ entiteiten:
   EAID_148E58D6_4FDB_4a37_83A2_77FCE249C2C6:
     naam: Gemengd rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_C06D22A9_F1CF_4070_99AE_229FA3F0C079:
     naam: Geo-object
     beleidsdomein: Beheer Openbare Ruimte
@@ -2244,13 +2420,19 @@ entiteiten:
   EAID_46DCD6DD_3400_4235_BF09_D2579B1D5AE5:
     naam: Gescheiden systeem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_E9B85B93_AD67_41e8_A727_6E309F64AD7B:
     naam: Gestuwd rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_646F06B3_4DB0_40b1_8502_4BD01EB620C8:
     naam: Gevaarlijke stoffendetectiesysteem
     beleidsdomein: Beheer Openbare Ruimte
@@ -2326,8 +2508,10 @@ entiteiten:
   EAID_41D36B21_C383_4438_B88F_EFBF777424B2:
     naam: Groeiplaats
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: groeiplaats van een boom
   EAID_07C3E6C1_7032_44d7_A4BB_B625E05FC2E6:
     naam: Groene golfsignaalgever
     beleidsdomein: Beheer Openbare Ruimte
@@ -2337,8 +2521,9 @@ entiteiten:
   EAID_B4935E75_46CA_414D_949D_30A8B801FD50:
     naam: Groenobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: groenobject dat de gemeente beheert; 18 soorten in GGM-specialisaties'
   EAID_C9C5D3D7_3EEF_4c4b_B7CD_F71A2DC84800:
     naam: Groep
     beleidsdomein: Beheer Openbare Ruimte
@@ -2350,8 +2535,11 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een rechtspersoon die grond beheert
+    specialisatie_van: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
   EAID_E379F18C_E193_4e3c_A86B_B7FDB70D0CEC:
     naam: Grondsoort
     beleidsdomein: Beheer Openbare Ruimte
@@ -2367,13 +2555,17 @@ entiteiten:
   EAID_CF9147C0_97AC_41f8_B8F0_EF355994B21C:
     naam: Grondwatermeetnet
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_290CCB2D_EB34_43f8_954D_35388496EA53:
     naam: Grondwatersysteem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_7FCE38C6_2E2F_4567_BEB7_4294EB27D0BA:
     naam: Haag
     beleidsdomein: Beheer Openbare Ruimte
@@ -2425,8 +2617,11 @@ entiteiten:
   EAID_1DAA9661_ECEE_4a1c_A013_DE7E4EDF54B5:
     naam: Hemelwaterstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_45E675FD_BA8E_478d_82BF_513DFF53C57F:
     naam: Hevel
     beleidsdomein: Beheer Openbare Ruimte
@@ -2466,8 +2661,11 @@ entiteiten:
   EAID_CCD0C8F3_5F08_425c_818C_4AA7BB5E9165:
     naam: Horizontale drainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_44F50FF1_507A_4f1b_8C48_077A1B24D694:
     naam: Houtwal
     beleidsdomein: Beheer Openbare Ruimte
@@ -2483,8 +2681,11 @@ entiteiten:
   EAID_CD3EAA6C_3C3D_4a87_B96A_49C896C3800B:
     naam: Hybride drukriolering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_2EEE7891_659B_40cb_8BC8_1444D3C23CFB:
     naam: IJsvogelwand
     beleidsdomein: Beheer Openbare Ruimte
@@ -2496,8 +2697,9 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: object uit de BGT/IMGeo die de gemeente als bronhouder bijhoudt; supertype van 20 objecten
   EAID_F8E7FC20_6D2C_4d1d_BC60_78AC8B03C514:
     naam: Infiltratiebassin
     beleidsdomein: Beheer Openbare Ruimte
@@ -2537,8 +2739,11 @@ entiteiten:
   EAID_F7EA3486_3774_49e8_A29E_398B5845B039:
     naam: Infiltratiestelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_4BB23746_8ABD_4268_B267_584286C887C6:
     naam: Informatiebord
     beleidsdomein: Beheer Openbare Ruimte
@@ -2568,13 +2773,17 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'een soort melding: inspectie van een beheerobject'
+    specialisatie_van: EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA
   EAID_A143A97F_28C5_4B56_90F8_4773481A0340:
     naam: Installatie
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: technische installatie in de openbare ruimte (zoals een gemaal) die de gemeente beheert; 14 soorten'
   EAID_F50DD554_D390_418a_A572_AFE0B445CF87:
     naam: Kaartlezer
     beleidsdomein: Beheer Openbare Ruimte
@@ -2622,8 +2831,9 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: wijziging in de kadastrale registratie die de gemeente ontvangt en verwerkt (onder andere voor de WOZ)
   EAID_22C76A86_D969_464E_87CD_53466BD75FC0:
     naam: Kademuur
     beleidsdomein: Beheer Openbare Ruimte
@@ -2633,8 +2843,10 @@ entiteiten:
   EAID_E89ECEBE_796F_4CB7_9E9F_860EBC21B4B0:
     naam: Kast
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_819CF668_ABAC_47b4_968D_118551415D20:
     naam: Kastombouw
     beleidsdomein: Beheer Openbare Ruimte
@@ -2692,8 +2904,10 @@ entiteiten:
   EAID_F21F743C_B71D_48ed_AF43_87F82DDFD24A:
     naam: Komgrens
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_96645AF9_8B30_4b4f_B50A_CC8EB11CCB76:
     naam: Kruispunt
     beleidsdomein: Beheer Openbare Ruimte
@@ -2715,20 +2929,25 @@ entiteiten:
   EAID_71BCDE9D_88C2_4519_8105_028E40898AB0:
     naam: Kunstwerk
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: kunstwerk (brug, tunnel, duiker, kademuur) dat de gemeente beheert; 19 soorten'
   EAID_24094719_8BE0_48a0_87D0_A6BD85993541:
     naam: Kunstwerkdeel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een kunstwerk
   EAID_2C6C809D_28B0_4037_BBFA_3E438A2DF81D:
     naam: Kwaliteitscatalogus Openbare Ruimte
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke catalogus van CROW die de gemeente alleen raadpleegt
   EAID_AA036B0C_ED1A_437f_817C_A7F2E1A5A1F1:
     naam: Kwaliteitsniveau
     beleidsdomein: Beheer Openbare Ruimte
@@ -2774,8 +2993,10 @@ entiteiten:
   EAID_BB94ABB1_8307_4e9d_9BA7_015B4A6049FA:
     naam: Landschappelijk gebied
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_9DC39658_A648_4c78_96A8_3DFAA35ABF43:
     naam: Lavakoffer
     beleidsdomein: Beheer Openbare Ruimte
@@ -2785,13 +3006,16 @@ entiteiten:
   EAID_4223240C_8786_4D44_889E_9F54BA39A830:
     naam: Leiding
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: leiding (riool, kabel) die de gemeente beheert'
   EAID_4C52CC53_82F2_4B54_AA5F_B75FA00E9FF0:
     naam: Leidingelement
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een leiding
   EAID_82714D8B_25C9_47ca_BFB0_CBC80F9A04D4:
     naam: Leuning
     beleidsdomein: Beheer Openbare Ruimte
@@ -2839,8 +3063,10 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: registratie van gebeurtenissen bij een beheerobject
   EAID_EC5C0447_489C_4943_9EA6_528066196993:
     naam: Loofbos
     beleidsdomein: Beheer Openbare Ruimte
@@ -2856,20 +3082,26 @@ entiteiten:
   EAID_C8081A19_9DD0_41bd_9AE5_57B539C9BA39:
     naam: Luchtpersriolering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_30D5F6E6_DE8D_46b6_AC8A_6CA1391ADFF7:
     naam: MOOR-melding
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: melding van werkzaamheden aan kabels en leidingen (MOOR), met eigen behandeling en goedkeuring
   EAID_719F6185_5342_4760_B894_C87322333D0E:
     naam: Markering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: tekens op het wegdek; beheerd met de verharding
   EAID_738A6B67_1129_4ba3_9EB2_97744E62DD31:
     naam: Markeringspaal
     beleidsdomein: Beheer Openbare Ruimte
@@ -2879,8 +3111,10 @@ entiteiten:
   EAID_CDF116D4_B5B9_4D01_8A5B_4FFB08CEE000:
     naam: Mast
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: draagconstructie, beheerd met wat erop zit (verlichting, installatie)
   EAID_CD1A5B3F_BE56_49ae_9247_83BB119A395B:
     naam: Matrixbord
     beleidsdomein: Beheer Openbare Ruimte
@@ -2890,13 +3124,19 @@ entiteiten:
   EAID_D8C674DD_16C4_44a1_9B6B_1B0FB988FAA9:
     naam: Mechanisch drainagestelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_AF14C485_BE98_4cc2_B93E_1F660A97B2D4:
     naam: Mechanisch rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_E17B4FDE_386B_4db6_83BE_44BF15C41C45:
     naam: Mechanische afsluiter
     beleidsdomein: Beheer Openbare Ruimte
@@ -2912,22 +3152,28 @@ entiteiten:
   EAID_0904F130_2FF6_4efc_8196_8FC646F821C4:
     naam: Meetinrichting
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA:
     naam: Melding
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: melding in het beheer openbare ruimte, met status, advies en uitvoerder; supertype van 5 soorten
   EAID_A888F22C_45E9_4494_BA66_533FB1F6C37E:
     naam: MeldingOngeval
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'een soort melding: aangifte van een ongeval'
+    specialisatie_van: EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA
   EAID_D5498B83_25BE_4c0b_A4E9_07D5E5FDF93D:
     naam: Meldpaal
     beleidsdomein: Beheer Openbare Ruimte
@@ -2937,8 +3183,10 @@ entiteiten:
   EAID_61526934_9D0C_4A07_8C5D_17F60E1A4670:
     naam: Meubilair
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: verzamelbegrip; het BO is Straatmeubilair
   EAID_A2533A90_D0D1_4ce2_9869_FF7BCCF29884:
     naam: Middenspanningskabel
     beleidsdomein: Beheer Openbare Ruimte
@@ -2966,8 +3214,10 @@ entiteiten:
   EAID_2183A117_B626_4525_A700_B559CAEE806E:
     naam: Natuurgebied
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_0F58518F_0EA6_48d9_894E_A101792C0718:
     naam: Natuurlijk grasland
     beleidsdomein: Beheer Openbare Ruimte
@@ -2989,8 +3239,10 @@ entiteiten:
   EAID_6FE60977_FA43_45e2_BE8F_A43813AC4D60:
     naam: Nummeraanduiding
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: kopie'
+    reden: IMBOR-kopie van de BAG-nummeraanduiding, die BO is
   EAID_CE5E5664_DF0F_4435_9708_B75DB63F8F02:
     naam: Nutsaansluiting
     beleidsdomein: Beheer Openbare Ruimte
@@ -3038,13 +3290,16 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: vergunning als bedoeld in de Omgevingswet, die de gemeente verleent
   EAID_EC26D9F6_13A2_4c1b_8BBC_26AA33D7FFAE:
     naam: Onbegroeid terreindeel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: het BO is Terreindeel
   EAID_65F6BE49_AA77_42d1_ABD8_F6FE9F02DEFF:
     naam: Onbepaald terrein
     beleidsdomein: Beheer Openbare Ruimte
@@ -3054,8 +3309,11 @@ entiteiten:
   EAID_6C40721B_05C1_4b75_8373_18CD45C8521B:
     naam: Onderbemaling
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_9C4FD092_5230_4b50_9994_D1379D1FC003:
     naam: Onderdoorgang
     beleidsdomein: Beheer Openbare Ruimte
@@ -3103,8 +3361,9 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: opbreking van de weg, die de gemeente bij een MOOR-melding behandelt
   EAID_A5556D74_0D9C_4fc4_8640_8E3F404C60FA:
     naam: Open bouwwerk
     beleidsdomein: Beheer Openbare Ruimte
@@ -3126,23 +3385,34 @@ entiteiten:
   EAID_87A36BD6_9C63_4f9c_9E43_82815A6766EB:
     naam: Openbaar hemelwaterstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_9CF8A209_4FBD_4b35_AACC_A223D31D4B4F:
     naam: Openbaar ontwateringsstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_FB2920ED_FCBE_4925_9253_3EF4705BC1A0:
     naam: Openbaar vuilwaterstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_78668555_03D9_4192_AE81_742F73E52A4D:
     naam: Openbare ruimtegrens
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_441B1F7F_85C8_430c_AFB0_50B6A4043DC0:
     naam: Oplaadpaal
     beleidsdomein: Beheer Openbare Ruimte
@@ -3160,13 +3430,16 @@ entiteiten:
   EAID_7B587084_9F61_45f1_AD06_335E43013769:
     naam: Oppervlaktewater
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: oppervlaktewater dat de gemeente beheert'
   EAID_8812C280_DC07_4a77_876E_F370A9897F67:
     naam: Oppervlaktewatersysteem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_732FB8E4_3D1E_46ef_98DA_826CCA5C8207:
     naam: Opschuifarmatuur
     beleidsdomein: Beheer Openbare Ruimte
@@ -3236,8 +3509,10 @@ entiteiten:
   EAID_3CBED6DA_8C21_4185_9855_A386AED666CB:
     naam: Paalconstructie
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: draagconstructie, beheerd met wat erop zit (bord, installatie)
   EAID_CB486497_D6BB_4748_92E3_AF96B34EFA9D:
     naam: Paaltoparmatuur
     beleidsdomein: Beheer Openbare Ruimte
@@ -3289,8 +3564,11 @@ entiteiten:
   EAID_01E126EE_EC1E_4195_9C96_1C3BB56F3AD6:
     naam: Persleidingstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_892304D3_7EE1_44a1_8FAB_AA45D2C4CA8C:
     naam: Picknicktafel
     beleidsdomein: Beheer Openbare Ruimte
@@ -3366,20 +3644,26 @@ entiteiten:
   EAID_79BD6FB5_648C_42b0_872B_38EB2CC7EBF2:
     naam: Privédrainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: niet gemeentelijk'
+    reden: drainage op particulier terrein; de gemeente is er volgens de definitie niet verantwoordelijk voor
   EAID_2587938E_CF7F_499b_BB21_9CB8BBCC1DD2:
     naam: Proces-verbaal-MOOR-melding
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: verslag bij een MOOR-melding
   EAID_5B3D2894_0A78_4443_B72E_C233A413CF12:
     naam: Project
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: begrenzing van een project
   EAID_F8DCDE55_B41E_4a6a_BCF7_1E8B373102D3:
     naam: Punaise
     beleidsdomein: Beheer Openbare Ruimte
@@ -3389,8 +3673,10 @@ entiteiten:
   EAID_B7168388_9EB9_4C95_B35E_1BA2660849E0:
     naam: Put
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: put als onderdeel van een riool- of drainagestelsel
   EAID_F111E740_26A6_477B_935D_CA5570D4FC80:
     naam: Putdeksel
     beleidsdomein: Beheer Openbare Ruimte
@@ -3400,8 +3686,10 @@ entiteiten:
   EAID_CC079B54_B380_4475_8934_98CD644712E8:
     naam: RTC-sturing
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_EE1858A7_95FD_460f_885F_400359E4A117:
     naam: RWZI
     beleidsdomein: Beheer Openbare Ruimte
@@ -3435,8 +3723,10 @@ entiteiten:
   EAID_14133AE1_85C8_448e_9F4F_7F5D7A51D9EE:
     naam: Recreatiebedrijf
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_3A5EAF5F_23B0_4955_B8DA_2E70690617E8:
     naam: Reducering
     beleidsdomein: Beheer Openbare Ruimte
@@ -3446,13 +3736,17 @@ entiteiten:
   EAID_816F712B_2DDB_4f6d_9A5A_4D774D0841D3:
     naam: Regelinrichting
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_36FBC664_C342_44ce_ACA1_DFE054CF5882:
     naam: Reliëfzone
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_5877F121_2DBD_4e9f_AE1B_54E6FB83F510:
     naam: Reparatie
     beleidsdomein: Beheer Openbare Ruimte
@@ -3498,8 +3792,11 @@ entiteiten:
   EAID_AEC8CB2F_8D5D_429d_B63E_B598B074E7A1:
     naam: Riooldrainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_74603FA8_F024_41af_91FA_43A368298523:
     naam: Rioolleiding
     beleidsdomein: Beheer Openbare Ruimte
@@ -3521,8 +3818,9 @@ entiteiten:
   EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC:
     naam: Rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: rioolstelsel dat de gemeente voor haar zorgplicht aanlegt en beheert; de soorten rioolstelsel staan in GGM-specialisaties'
   EAID_D426CA93_0651_44f6_A0BA_9D1EF48E5B55:
     naam: Rioolwaterzuiveringsleiding
     beleidsdomein: Beheer Openbare Ruimte
@@ -3568,13 +3866,17 @@ entiteiten:
   EAID_DF8D67E8_DC3E_4d63_B54F_35B4370B5037:
     naam: Ruimte
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: ruimte in een gebouw
   EAID_3A32E6D1_DBEA_4cb9_B0EC_E4C486474CEE:
     naam: RuimtelijkGebied
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstracte tussenlaag van IMBOR
   EAID_466516BA_F11D_4b62_BD99_B6E126EE48EC:
     naam: Scheepvaartbord
     beleidsdomein: Beheer Openbare Ruimte
@@ -3590,8 +3892,10 @@ entiteiten:
   EAID_C538C222_0FA4_43EE_BF06_9512A484A570:
     naam: Scheiding
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: kopie'
+    reden: in de BGT een soort IMGeo-object (Scheiding)
   EAID_8CA988A9_0950_49c5_95D6_FD7DA9D8B9EE:
     naam: Schijnwerper
     beleidsdomein: Beheer Openbare Ruimte
@@ -3621,8 +3925,9 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: schouwronde waarin de gemeente controleert of de opdrachtnemer de afspraken nakomt
   EAID_25005E66_9DE6_4631_A707_D5FA1DF70233:
     naam: Schutkolk
     beleidsdomein: Beheer Openbare Ruimte
@@ -3632,8 +3937,9 @@ entiteiten:
   EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90:
     naam: Sensor
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: sensor in de openbare ruimte die de gemeente beheert; 18 soorten'
   EAID_7C37AFB7_A022_4233_B16C_16C8321BBA34:
     naam: Sifon
     beleidsdomein: Beheer Openbare Ruimte
@@ -3721,8 +4027,10 @@ entiteiten:
   EAID_DD94D987_0B1C_447a_BAA6_596F0182A586:
     naam: Spoorverkeerruimte
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_B722B956_9C90_4222_9A55_C5D4BEE0FE4C:
     naam: Sport- en spelbord
     beleidsdomein: Beheer Openbare Ruimte
@@ -3732,8 +4040,11 @@ entiteiten:
   EAID_D4FD117B_6D82_45c4_974B_F5C2330174F6:
     naam: Sport- en speldrainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_20C1AFAD_027B_4252_96F1_F580B5684F02:
     naam: Sportcombinatietoestel
     beleidsdomein: Beheer Openbare Ruimte
@@ -3815,15 +4126,20 @@ entiteiten:
   EAID_91C61E4A_12AA_4c1a_A0AB_2552EF4F3F10:
     naam: Stelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstract begrip uit IMBOR (netwerk van leidingen)
   EAID_0EF67A8B_AEBE_4a00_B1EF_2EFD0DCC9F5D:
     naam: Storing
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'een soort melding: storing'
+    specialisatie_van: EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA
   EAID_4747C7AF_9584_44b5_9440_124D3EC7D6AE:
     naam: Stormanker
     beleidsdomein: Beheer Openbare Ruimte
@@ -3833,8 +4149,9 @@ entiteiten:
   EAID_C1307B55_1765_487e_B546_A1A34B3877DD:
     naam: Straatmeubilair
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: straatmeubilair dat de gemeente beheert; 51 soorten in GGM-specialisaties'
   EAID_2C48B914_E3AC_4c25_A5B1_8B6EFC4CD1C0:
     naam: Straatnaambord
     beleidsdomein: Beheer Openbare Ruimte
@@ -3856,8 +4173,10 @@ entiteiten:
   EAID_6C5FB837_A5DC_4e66_B319_21C1C0736FDB:
     naam: Streek
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_6C1C2429_4C22_458a_A045_AB6DEBF2AA96:
     naam: Strook
     beleidsdomein: Beheer Openbare Ruimte
@@ -3903,8 +4222,10 @@ entiteiten:
   EAID_C4877159_87E4_4a20_879F_26BA069645F3:
     naam: Systeem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstract begrip uit IMBOR (samenstelling van stelsels)
   EAID_03A8AFA5_2DFE_453d_B793_0A1DD80424DA:
     naam: Tafel
     beleidsdomein: Beheer Openbare Ruimte
@@ -3932,13 +4253,16 @@ entiteiten:
   EAID_E9091F41_09F6_42D6_9295_8FE1CA541980:
     naam: Terreindeel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: terreindeel dat de gemeente beheert'
   EAID_3407F775_4600_4f80_A85F_F5BBA7C71279:
     naam: Terreinriolering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: niet gemeentelijk'
+    reden: riolering op particulier terrein
   EAID_10A6FCCF_3E3D_4622_A558_377DF0CD0F75:
     naam: Thermische pijpleiding
     beleidsdomein: Beheer Openbare Ruimte
@@ -3978,13 +4302,18 @@ entiteiten:
   EAID_A0A464FF_0A8E_4cd4_80E3_49689F8D243D:
     naam: Transportstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_20DD74C4_B06A_4a68_A15E_74F6737D1E4B:
     naam: Transportsysteem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstract begrip uit IMBOR (systemen voor watertransport)
   EAID_8978446D_CABD_437a_8D08_2FAC8E526365:
     naam: Trap
     beleidsdomein: Beheer Openbare Ruimte
@@ -4012,8 +4341,10 @@ entiteiten:
   EAID_55E0FAB8_098E_46fe_ACB8_476DEDB0F7B9:
     naam: Tunneldeel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een tunnel (kunstwerk)
   EAID_3F95A394_8978_486f_86A9_669C4C7FA57B:
     naam: Tunnelgang
     beleidsdomein: Beheer Openbare Ruimte
@@ -4023,8 +4354,10 @@ entiteiten:
   EAID_906C9BA6_762D_4B15_94A3_6D8F2D8B9220:
     naam: Tunnelobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een tunnel (kunstwerk)
   EAID_2604D789_427C_4c56_8D63_9DCCB1152E54:
     naam: Uithouder
     beleidsdomein: Beheer Openbare Ruimte
@@ -4048,8 +4381,11 @@ entiteiten:
     beleidsdomein: Beheer Openbare Ruimte
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een leverancier die graafwerkzaamheden uitvoert
+    specialisatie_van: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
   EAID_068B3BE9_8572_4a59_A410_573B1ACB8DAB:
     naam: Urnengraf
     beleidsdomein: Beheer Openbare Ruimte
@@ -4071,8 +4407,11 @@ entiteiten:
   EAID_4C6081A5_8307_49a0_9F99_63E9404203E3:
     naam: Vacuümriolering
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_0FA6EBE7_E632_413c_83C1_3544C7D4CE7C:
     naam: Vaste brug
     beleidsdomein: Beheer Openbare Ruimte
@@ -4094,8 +4433,9 @@ entiteiten:
   EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0:
     naam: Vegetatieobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: vegetatieobject (zoals een boom of haag) dat de gemeente beheert; 6 soorten'
   EAID_1AE1D5AC_4BA3_4723_A873_EA31B9584926:
     naam: Veiligheidsvoorziening
     beleidsdomein: Beheer Openbare Ruimte
@@ -4123,18 +4463,27 @@ entiteiten:
   EAID_2054447E_506B_4e7b_996F_061803853D9E:
     naam: Verbeterd gemengd rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_B63D1502_B99A_4625_8A9D_8790FC0C396B:
     naam: Verbeterd gescheiden systeem
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_7D65D83E_B33E_4b63_BB08_1DD44EA7DBB7:
     naam: Verbeterd hemelwaterstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_4543547E_14F1_4eba_8D4D_CF775512DCB4:
     naam: Verbindingszone
     beleidsdomein: Beheer Openbare Ruimte
@@ -4144,8 +4493,10 @@ entiteiten:
   EAID_073DBFF2_4C93_4f2d_AC7F_76AA56089C00:
     naam: Verblijfsobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: kopie'
+    reden: IMBOR-kopie van het BAG-verblijfsobject, dat BO is
   EAID_677CE660_1265_4b78_8DC1_C6C9ED84ABD0:
     naam: Verblindingswering
     beleidsdomein: Beheer Openbare Ruimte
@@ -4155,13 +4506,16 @@ entiteiten:
   EAID_9154C6F7_CC2F_4522_8614_EDAB56D7B960:
     naam: Verharding
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: het BO is Verhardingsobject
   EAID_47F12418_C5F8_44E0_8EC6_3D0C59933720:
     naam: Verhardingsobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: verhardingsobject (weg, pad, plein) dat de gemeente beheert'
   EAID_A862458E_677D_43bd_9173_3771226F2C02:
     naam: Verkeersaansluiting
     beleidsdomein: Beheer Openbare Ruimte
@@ -4225,8 +4579,9 @@ entiteiten:
   EAID_8CD4C799_C403_41B6_B409_06D37398E310:
     naam: Verlichtingsobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: object van de openbare verlichting dat de gemeente beheert'
   EAID_8F600BBB_DB64_4d58_8C97_D28A38DBFF81:
     naam: Verloopmast
     beleidsdomein: Beheer Openbare Ruimte
@@ -4236,13 +4591,19 @@ entiteiten:
   EAID_7A05529E_4ACF_4d54_9EB0_8F35B9343470:
     naam: Vertikale drainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_C6D7976E_781A_4eea_BDAF_D89E071FB3E4:
     naam: Verzameldrainage
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_10D220A8_7468_4238_992A_7FBD4385D64C:
     naam: Verzamelplaats
     beleidsdomein: Beheer Openbare Ruimte
@@ -4354,8 +4715,11 @@ entiteiten:
   EAID_CD60DE3B_53B1_4c3e_84EA_11444ACBE8E5:
     naam: Vrijverval drainagestelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage
+    specialisatie_van: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
   EAID_2B26A8CB_6DEA_4131_B172_E4408851CAB8:
     naam: Vrijverval rioolleiding
     beleidsdomein: Beheer Openbare Ruimte
@@ -4365,13 +4729,19 @@ entiteiten:
   EAID_5153DE56_8F66_4e4a_80FF_20C9E80A7067:
     naam: Vrijverval rioolstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_15B805E1_76D9_44ae_A682_E6204E0CE653:
     naam: Vrijverval transportstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_84BF7B1E_FF2E_44f9_A8B1_02D9B562CFDC:
     naam: Vuilvang
     beleidsdomein: Beheer Openbare Ruimte
@@ -4393,8 +4763,11 @@ entiteiten:
   EAID_7445348D_B4EF_4cd4_BF94_899D9DEB1F52:
     naam: Vuilwaterstelsel
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel
+    specialisatie_van: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
   EAID_E102D086_9E07_415f_B528_8469EE954A6F:
     naam: Waarschuwingshek
     beleidsdomein: Beheer Openbare Ruimte
@@ -4452,8 +4825,10 @@ entiteiten:
   EAID_D205670C_D5E4_4d67_B849_E4F0A3E73FA5:
     naam: Warmtewinningsnet
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: niet gemeentelijk'
+    reden: warmtenet; de gemeente beheert het niet zelf
   EAID_BDC60B99_6DC5_4b26_8237_AEA3DB60C297:
     naam: Warmtewisselaar
     beleidsdomein: Beheer Openbare Ruimte
@@ -4475,8 +4850,10 @@ entiteiten:
   EAID_0DCEE6C7_87BC_498C_A02A_25271DB1BC90:
     naam: Waterinrichtingsobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen
   EAID_5BF9EDF6_A066_4bab_A24A_7A074FBFE09A:
     naam: Waterkering
     beleidsdomein: Beheer Openbare Ruimte
@@ -4498,8 +4875,10 @@ entiteiten:
   EAID_81CBE022_0D94_4377_82CA_3AA12937FE80:
     naam: Waterobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: IMBOR-detail'
+    reden: het BO is Oppervlaktewater
   EAID_AFEF2D0D_506A_46ba_A7F2_FFFA0EE74426:
     naam: Waterslagvoorziening
     beleidsdomein: Beheer Openbare Ruimte
@@ -4521,8 +4900,10 @@ entiteiten:
   EAID_44783F65_C03B_4cf1_B2D2_6A1D2964496A:
     naam: Waterverplaatsingsruimte
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_CA0030D8_693F_4f9f_A9D5_27E182FC4906:
     naam: Weg
     beleidsdomein: Beheer Openbare Ruimte
@@ -4538,8 +4919,10 @@ entiteiten:
   EAID_A9153452_DF1D_4746_875F_D294A66E68D4:
     naam: Wegconstructie
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: opbouw van een weg
   EAID_A093C7F2_9975_416a_9551_D2131D041107:
     naam: Wegennet
     beleidsdomein: Beheer Openbare Ruimte
@@ -4549,8 +4932,9 @@ entiteiten:
   EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0:
     naam: Weginrichtingsobject
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'IMBOR-hoofdgroep: object voor de inrichting van de openbare weg (zoals een verkeersdrempel) dat de gemeente beheert; 8 soorten'
   EAID_A1CA5ACB_81F0_47f0_BB5E_4808B450A4D5:
     naam: Wegknoop
     beleidsdomein: Beheer Openbare Ruimte
@@ -4566,8 +4950,10 @@ entiteiten:
   EAID_25BB2CF2_7F69_4423_BAAD_77BBCE43CB7C:
     naam: Wegverkeerruimte
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_6F701060_4747_41c5_95A0_D004A680CE3E:
     naam: Wiel
     beleidsdomein: Beheer Openbare Ruimte
@@ -4613,8 +4999,10 @@ entiteiten:
   EAID_8D47C464_E76B_4c93_BCA3_B5B765A7078B:
     naam: Woonplaatsgrens
     beleidsdomein: Beheer Openbare Ruimte
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert
   EAID_D68EF8A1_EAB9_4337_92FB_5841C48EBD27:
     naam: Wrijfgording
     beleidsdomein: Beheer Openbare Ruimte
@@ -8165,16 +8553,22 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een natuurlijk persoon in een plan
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_6BBB2AE0_6F42_4676_8C6C_E727032F5F47:
     naam: Projectontwikkelaar
     beleidsdomein: Bouwen en Wonen
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een niet-natuurlijk persoon in een plan
+    specialisatie_van: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
   EAID_98C74EAB_3411_4d1a_8321_FF30567B6877:
     naam: Studentenwoningen
     beleidsdomein: Bouwen en Wonen
@@ -8189,13 +8583,15 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: periode van dakloosheid van een cliënt, waarop briefadres en nachtopvang steunen; de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_208D605F_BDE5_700A_13F6_281C3303691F:
     naam: Aanvraag
     beleidsdomein: Diensten
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: aanvraag om dienstverlening onder de Participatiewet, met eigen behandeling tot besluit
   EAID_04035B37_1A5F_CC83_48D3_281C33030BAF:
     naam: Aanvraagtype
     beleidsdomein: Diensten
@@ -8209,13 +8605,15 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'beschikking: het besluit op schrift, met bezwaar- en beroepsmogelijkheden'
   EAID_0CA08ED2_6990_8292_BBC7_281C33037374:
     naam: Besluit
     beleidsdomein: Diensten
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: beslissing in een individueel geval, grondslag voor het recht en de dienst
   EAID_24BA1E4E_CF1D_B8E9_E3C3_281C33039A81:
     naam: Betalingsblokkade
     beleidsdomein: Diensten
@@ -8244,8 +8642,9 @@ entiteiten:
   EAID_022154F4_817D_0DFB_5FFC_281C33037384:
     naam: Dienst
     beleidsdomein: Diensten
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: dienst die een burger afneemt onder de Participatiewet (bijvoorbeeld een uitkering), met looptijd
   EAID_07F494EF_DD9B_36A7_4EE0_281C33030C21:
     naam: Diensttype
     beleidsdomein: Diensten
@@ -8266,8 +8665,10 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: samenstellend deel van een Dienst
   EAID_23F6E69F_CA5F_A12B_BCE4_281C3303F966:
     naam: Leveringscomponenttype
     beleidsdomein: Diensten
@@ -8288,8 +8689,10 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: specificatie van de levering van een Dienst
   EAID_0962936F_7373_4176_296A_281C33036B9B:
     naam: Onderdeel beschikking
     beleidsdomein: Diensten
@@ -8308,8 +8711,10 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: volgens de GGM-definitie zelf redundant met leveringscomponenten
   EAID_1CC0F6E1_888E_945B_4A20_28C0FB594D4C:
     naam: Recht
     beleidsdomein: Diensten
@@ -8333,8 +8738,10 @@ entiteiten:
   EAID_1E5BDB79_81B9_2C6D_472E_2A2CBF9C1656:
     naam: Regeling
     beleidsdomein: Diensten
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: de wet of regeling waaronder een diensttype valt
   EAID_00313AA4_650D_17D6_54C6_27D27D00CE13:
     naam: SoortAanvraag
     beleidsdomein: Diensten
@@ -8352,15 +8759,19 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: soort voorwaarde bij het recht op een dienst
   EAID_1081AC17_59B0_A2F8_A83C_281C3303651D:
     naam: Verstrekkingsvorm
     beleidsdomein: Diensten
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: vorm van verstrekking (gift, lening)
   EAID_1361003F_38E9_A2A7_3128_281C33031270:
     naam: Voorliggende voorziening
     beleidsdomein: Diensten
@@ -8373,8 +8784,10 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: conclusie over een voorwaarde, onderdeel van het recht op een dienst
   EAID_20BA95B7_C12B_F23F_093F_281C3303B58A:
     naam: Voorwaardetype
     beleidsdomein: Diensten
@@ -8406,8 +8819,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: bankafschrift dat de gemeente in haar financiële administratie verwerkt
   EAID_764CE125_55C1_480d_90BA_745484CF3FC0:
     naam: Bankafschriftregel
     beleidsdomein: Financien
@@ -8422,24 +8836,29 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: bankrekening van de gemeente of van een betrokkene, met tenaamstelling
   EAID_A784A0ED_4451_4a92_B7C8_ABE528BA898F:
     naam: Batch
     beleidsdomein: Financien
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: verzameling posten voor automatische verwerking
   EAID_9F935C8B_5B7C_4ce4_9360_04A91F4F70CC:
     naam: Batchregel
     beleidsdomein: Financien
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: regel van een batch
   EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78:
     naam: Begroting
     beleidsdomein: Financien
@@ -8454,8 +8873,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: regel van een begroting
   EAID_E74D0D46_66EB_4deb_A540_7AB08E95F956:
     naam: Debiteur
     beleidsdomein: Financien
@@ -8494,16 +8915,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: 'grootboekrekening: indeling van mutaties naar kostensoort'
   EAID_FFAA30D3_91C2_44aa_B52D_B21C51DB0326:
     naam: Hoofdstuk
     beleidsdomein: Financien
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een begroting
   EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB:
     naam: Inkooporder
     beleidsdomein: Financien
@@ -8515,8 +8940,10 @@ entiteiten:
   EAID_2358E037_2048_4E71_B870_19E061F3519F:
     naam: Inkooporderregel
     beleidsdomein: Financien
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: regel van een inkooporder
   EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941:
     naam: Kostenplaats
     beleidsdomein: Financien
@@ -8531,8 +8958,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: boeking in de financiële administratie van de gemeente
   EAID_C2520FC3_622B_4edf_B911_C661B0D710FE:
     naam: Opdrachtgever
     beleidsdomein: Financien
@@ -8560,8 +8988,10 @@ entiteiten:
   EAID_F068224A_6213_4E44_9987_3A0D1208BC61:
     naam: Referentiegrootboekrekening
     beleidsdomein: Financien
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke standaardindeling (RGS), van buiten
   EAID_1EC60172_CB6B_40c9_9818_C7A708C8540E:
     naam: Subrekening
     beleidsdomein: Financien
@@ -8576,13 +9006,17 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke indeling van de begroting (BBV); classificatie van kostenplaatsen
   EAID_CABD555E_721F_4120_9BED_3B496904C06F:
     naam: Verbijzondering
     beleidsdomein: Financien
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kenmerk van een mutatie
   EAID_42B0535D_DBF0_4732_B060_01ECC0EB41C4:
     naam: Verbijzonderingsoort
     beleidsdomein: Financien
@@ -8592,18 +9026,24 @@ entiteiten:
   EAID_A4EA6CCC_C37D_4B99_8E80_8505597F16CB:
     naam: Verdeelkenmerk
     beleidsdomein: Financien
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: waarde van een verdeelsleutel voor een kostenplaats
   EAID_F18E5088_D6F2_4860_8126_CEF65A7089A8:
     naam: Verdeelregel
     beleidsdomein: Financien
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: regel voor de kostenverdeling tussen kostenplaatsen
   EAID_301D7768_4957_49CC_A020_6479B884FCBA:
     naam: Verdeelsleutel
     beleidsdomein: Financien
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: maatstaf voor de kostenverdeling
   EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530:
     naam: Werkorder
     beleidsdomein: Financien
@@ -8635,8 +9075,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: aanvraag om ondersteuning onder de Wmo of de Jeugdwet, met eigen behandeling (gesprek, plan, beschikking)
   EAID_F110608E_9C6A_4d66_BDCB_F4B2465E3CFD:
     naam: Beperking
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8694,8 +9135,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: voorziening waarover een beschikking is gedaan, met omvang, looptijd en toewijzing
   EAID_679162ED_0B45_4fb2_B16E_421C25A107F5:
     naam: Budgetuitputting
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8758,8 +9200,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van de zelfredzaamheidmatrix
   EAID_F0CE97B6_3004_4424_A0AA_5034BC0144D1:
     naam: Levering
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8782,8 +9226,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: melding voor de eigen bijdrage bij een beschikking, met begin en einde
   EAID_84FE9B56_158D_4b65_BCC1_5FE29D071FCC:
     naam: PGB-Toekenning
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8798,8 +9243,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: score in een zelfredzaamheidmatrix
   EAID_653EA248_1547_4f8b_B026_B44FEEC711B2:
     naam: Scoresoort
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8823,16 +9270,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: bedrag bij een voorziening of contract
   EAID_909A4134_4697_481e_9110_6386D0F6CAAD:
     naam: Team
     beleidsdomein: Generiek Jeugd en Wmo
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van de organisatie, zonder eigen gegevens behalve naam
   EAID_01ECE551_A7B0_4b99_B6E7_F654D6AC15D5:
     naam: Toewijzing
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8847,16 +9298,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'verplichting tegenover een zorgaanbieder: een soort inkooporder'
+    specialisatie_van: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
   EAID_9F392B0B_1654_4b4e_9261_F0A90DA1F7BD:
     naam: Verzoek om Toewijzing
     beleidsdomein: Generiek Jeugd en Wmo
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: verzoek om toewijzing van een zorgaanbieder (iWmo/iJw) dat de gemeente behandelt
   EAID_EAAF2F59_6BC0_4243_B126_A8E604B32C5E:
     naam: Voorziening
     beleidsdomein: Generiek Jeugd en Wmo
@@ -8888,32 +9343,40 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: meetinstrument; de scores zijn het gegeven
   EAID_71A5C565_C2CC_495f_910A_76C199C6AF0E:
     naam: Erfgoed Object
     beleidsdomein: Generieke Entiteiten Erfgoed
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: erfgoedobject dat de gemeente registreert; supertype van monument en museumobject
   EAID_3BBB3264_592A_4d8c_A741_C2A3C38E3932:
     naam: Historisch Persoon
     beleidsdomein: Generieke Entiteiten Erfgoed
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'natuurlijk persoon uit het verleden: een soort natuurlijk persoon'
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_65792171_62FA_4c35_930A_8B9C999ADC14:
     naam: Objectclassificatie
     beleidsdomein: Generieke Entiteiten Erfgoed
     bronnen:
       oud: do
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van erfgoedobjecten
   EAID_F1E55DC7_0F33_40ea_8713_2E1AC3D7EE8D:
     naam: Aanwezige Deelnemer
     beleidsdomein: Griffie
@@ -8928,8 +9391,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderwerp van een vergadering
   EAID_B9B82B25_5D7F_4d2b_84F9_4DF74525EEAD:
     naam: Categorie
     beleidsdomein: Griffie
@@ -8961,8 +9426,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: verzameling stukken bij een raadsstuk, alleen een naam
   EAID_98CB3C6F_588B_479f_9A2B_F5D5362DD17C:
     naam: Indiener
     beleidsdomein: Griffie
@@ -9033,8 +9500,10 @@ entiteiten:
     bronnen:
       oud: do
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke indeling van de begroting (BBV)
   EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B:
     naam: Vergadering
     beleidsdomein: Griffie
@@ -9046,8 +9515,9 @@ entiteiten:
   EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96:
     naam: Aanstellingscontract
     beleidsdomein: HR
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'aanstelling van een werknemer: abstract supertype van arbeids-, inhuur- en overige overeenkomsten dat gemeenten als begrip kennen'
   EAID_3325A598_3C44_4558_8E5B_CC949334D067:
     naam: Aanstellingssoort
     beleidsdomein: HR
@@ -9147,8 +9617,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: verzameling functiebeschrijvingen; het BO is de Functie
   EAID_261363C5_1E00_4b6a_B570_2129DC044010:
     naam: GenotenOpleiding
     beleidsdomein: HR
@@ -9163,21 +9635,26 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: incident met agressie of geweld tegen een werknemer, dat de gemeente registreert
   EAID_B64178F1_7D37_4a77_BEF7_97E8C9DDA4E8:
     naam: Individueel Keuzebudget
     beleidsdomein: HR
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: individueel keuzebudget van een werknemer, met toekenning en besteding
   EAID_B0FCA15E_445A_4F36_AA45_F9EF0347523A:
     naam: Inhuurovereenkomst
     beleidsdomein: HR
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort aanstellingscontract
+    specialisatie_van: EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96
   EAID_532191CA_13CC_4500_93C9_54AB2862F38D:
     naam: Inzet
     beleidsdomein: HR
@@ -9206,8 +9683,10 @@ entiteiten:
   EAID_6103385E_4818_44BE_B6F7_88699F10FC11:
     naam: Looncomponent
     beleidsdomein: HR
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: bestanddeel van de loonsom van een arbeidsovereenkomst
   EAID_764A928B_F907_4D6B_8F05_9F340E0BE894:
     naam: Looncomponentsoort
     beleidsdomein: HR
@@ -9228,21 +9707,27 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort niet-natuurlijk persoon
+    specialisatie_van: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
   EAID_E07D60DE_CD26_4cef_A18B_6F72CC76C1B6:
     naam: Opleiding
     beleidsdomein: HR
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: opleiding die de gemeente aanbiedt of vergoedt, met prijs en instituut
   EAID_0B86F733_0A18_476F_BDEB_DE24D11B5079:
     naam: Opleidingsbudget
     beleidsdomein: HR
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: begroot bedrag van een organisatorische eenheid
   EAID_53B0C49F_1BDE_4fee_BB0B_0D82517177CC:
     naam: OrganisatorischeEenheidHR
     beleidsdomein: HR
@@ -9260,8 +9745,11 @@ entiteiten:
   EAID_B778D8F8_22A7_4209_AD50_829355E9964A:
     naam: OverigeAanstelling
     beleidsdomein: HR
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort aanstellingscontract
+    specialisatie_van: EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96
   EAID_3CCFE370_236C_419B_9E66_D2AD623CFB73:
     naam: RedenEindeArbeidsovereenkomst
     beleidsdomein: HR
@@ -9280,16 +9768,21 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'kind of partner van een werknemer: een rol van een natuurlijk persoon'
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_BF424764_453D_46cc_817C_3A7BDC4134A7:
     naam: Rol
     beleidsdomein: HR
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: relatieklasse'
+    reden: taak van een werknemer in een organisatorische eenheid
   EAID_B47E607E_F2A9_49EB_AA7C_245C92A2B38A:
     naam: Rolsoort
     beleidsdomein: HR
@@ -9302,8 +9795,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een natuurlijk persoon die solliciteert
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_3BD1368C_23F1_4f42_99DB_C81581A646A0:
     naam: Sollicitatie
     beleidsdomein: HR
@@ -9318,8 +9814,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: gesprek in het kader van een sollicitatie
   EAID_B0747DFC_DFC8_4ef2_8E1E_C2E8606036FC:
     naam: SoortDisciplinaireMaatregel
     beleidsdomein: HR
@@ -9396,8 +9894,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: geen gebruik'
+    reden: geen attributen of relaties; zegt te weinig
   EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338:
     naam: Applicatie
     beleidsdomein: ICT
@@ -9437,8 +9937,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: configuratie-item dat de ICT-afdeling beheert; supertype van 8 soorten
   EAID_81F207D0_A071_48c7_8C4C_25F8D25A3DE8:
     naam: Classificatie
     beleidsdomein: ICT
@@ -9470,16 +9971,19 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: dienst uit de dienstencatalogus die een zaaktype start
   EAID_BEFEC56A_EF6C_49f0_9368_7E46F75D9562:
     naam: Domein/Taakveld
     beleidsdomein: ICT
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van diensten en producten
   EAID_262A7A23_0CBB_4991_A1B2_D5D3E509549C:
     naam: EnumGebruikerrol
     beleidsdomein: ICT
@@ -9494,24 +9998,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: bron van gegevens in het gegevensbeheer
   EAID_E846CC36_DF4A_4398_AE4C_122CAFEBAEAA:
     naam: Gegeven
     beleidsdomein: ICT
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: element van een gegevensmodel (stereotype, ea_guid)
   EAID_0CF1C34D_8AD5_4ac5_8538_87252E66A8C8:
     naam: Generalisatie
     beleidsdomein: ICT
     bronnen:
       oud: do
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: element van een gegevensmodel (generalisatie, ea_guid)
   EAID_6C92F0F8_BC92_428c_B729_1A10D515DAEF:
     naam: Hardware
     beleidsdomein: ICT
@@ -9526,16 +10036,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort CMDB-item, zonder eigen gegevens
+    specialisatie_van: EAID_B027D022_41D9_4c63_A63D_8F5111689564
   EAID_AB7CF266_388F_413a_92D0_B2FA67C75633:
     naam: Koppeling
     beleidsdomein: ICT
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: koppeling tussen systemen die de ICT-afdeling als configuratie-item beheert; de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_2E5F9AF9_D1BA_4dc0_9621_4101D24B8ABD:
     naam: Licentie
     beleidsdomein: ICT
@@ -9550,16 +10064,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstracte tussenlaag van CMDB-item zonder eigen gegevens
   EAID_5492ED6D_608E_465e_B975_BCADAAA3EE7F:
     naam: Log
     beleidsdomein: ICT
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: wijzigingslog van een CMDB-item
   EAID_BBDC4FAF_298A_4e72_9A1C_95271E2ADB03:
     naam: MIMDomein
     beleidsdomein: ICT
@@ -9572,8 +10090,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: geen gebruik'
+    reden: geen attributen of relaties in dit beleidsdomein
   EAID_DD277E82_0CA5_4460_918F_9178B5F01886:
     naam: Netwerkcomponent
     beleidsdomein: ICT
@@ -9588,8 +10108,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: aantekening bij een applicatie
   EAID_A2451674_6C19_4bf9_81F9_57CDE2F60144:
     naam: Objecttype
     beleidsdomein: ICT
@@ -9613,8 +10135,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: bestand of map van een applicatie
   EAID_C0031024_173A_47d6_9BF4_F22941AA7807:
     naam: Packagingstatus
     beleidsdomein: ICT
@@ -9637,8 +10161,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Product in Financien, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_DFD2814E_7D36_45e2_B082_2ED574A409E1:
     naam: Relatiesoort
     beleidsdomein: ICT
@@ -9686,32 +10212,42 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: geen gebruik'
+    reden: geen attributen of relaties
   EAID_D67A4AC2_9A17_4cd0_82D7_732A89018FDA:
     naam: Toegangsmiddel
     beleidsdomein: ICT
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort CMDB-item, zonder eigen gegevens
+    specialisatie_van: EAID_B027D022_41D9_4c63_A63D_8F5111689564
   EAID_39445166_1EAB_43f8_9F5C_89EA606605EE:
     naam: Versie
     beleidsdomein: ICT
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: versie van een applicatie
   EAID_E8C75DAB_F9AE_4fe2_9114_870434F2EA80:
     naam: Vervoersmiddel
     beleidsdomein: ICT
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort CMDB-item, zonder eigen gegevens
+    specialisatie_van: EAID_B027D022_41D9_4c63_A63D_8F5111689564
   EAID_EFBF46D1_6A51_44fd_BAEA_47BCDFEEE27A:
     naam: Wijzigingsverzoek
     beleidsdomein: ICT
@@ -9863,8 +10399,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'inburgeringsplichtige die de gemeente begeleidt: een eigen begrip met een eigen werkwijze (brede intake, PIP)'
   EAID_D9FAEFEC_2B8E_48dc_A1E8_E134754E9943:
     naam: InburgeringsAanbod
     beleidsdomein: Inburgering
@@ -9984,8 +10521,10 @@ entiteiten:
     beleidsdomein: Inburgering
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: deel van het persoonlijk plan inburgering
   EAID_3D53D7B8_F991_419d_9970_7CE4C137C695:
     naam: Subdoel Financien
     beleidsdomein: Inburgering
@@ -10003,8 +10542,10 @@ entiteiten:
     beleidsdomein: Inburgering
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: deel van het persoonlijk plan inburgering
   EAID_A4EA988A_3DC7_4b76_9363_7692B4A338F1:
     naam: Subdoel Taal
     beleidsdomein: Inburgering
@@ -10139,8 +10680,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: verblijfsadres in een AZC
   EAID_951AC549_985D_4bdb_BEE0_65AD3C1ED9E2:
     naam: Verlengingsgrond
     beleidsdomein: Inburgering
@@ -10161,8 +10704,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: natuurlijk persoon zonder Nederlandse nationaliteit; de gemeente werkt met de specialisatie Inburgeraar
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_C31D4A7E_1F25_4b85_B49C_AEC45EB3DB54:
     naam: Vrijstelling
     beleidsdomein: Inburgering
@@ -10204,8 +10750,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: aanbesteding voor inhuur, met publicatie, kandidaten en gunning
   EAID_B8B79BCE_8F87_46f7_BB15_288266799E56:
     naam: Aanbestedingsoort
     beleidsdomein: Inkoop
@@ -10220,24 +10767,29 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: publicatie van een aanbesteding
   EAID_33E5EA10_F43A_4966_B9C1_875F0E2C1B52:
     naam: Aanvraag Inkooporder
     beleidsdomein: Inkoop
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: aanvraag voor een inkooporder die als zaak wordt afgehandeld
   EAID_6A4CF470_3B0E_4141_9DB6_C9E8A525CB49:
     naam: CPV-code
     beleidsdomein: Inkoop
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: Europese codelijst
   EAID_6CA060D0_C5AC_4b50_8B64_00DCAEA7EF48:
     naam: Categorie
     beleidsdomein: Inkoop
@@ -10285,8 +10837,10 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van uitgaven in pakketten (met CPV-codes)
   EAID_2C2791CB_EFCA_444f_A95E_F1EF6EE83594:
     naam: Inkooprol
     beleidsdomein: Inkoop
@@ -10309,8 +10863,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: rol'
+    reden: persoon die een leverancier aanbiedt bij een inhuuraanbesteding
   EAID_AB2AED85_D2B0_45cf_9B1F_C6005E894494:
     naam: Kwalificatie
     beleidsdomein: Inkoop
@@ -10341,8 +10897,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: offerteaanvraag aan leveranciers, met eigen sluitingsdatum
   EAID_87322382_E60F_4d0e_93B0_6628D3CC964B:
     naam: Opdrachtcategorie
     beleidsdomein: Inkoop
@@ -10381,8 +10938,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: uitnodiging in een inhuuraanbesteding
   EAID_B0D22469_0013_4e43_BACF_4A55A35A8696:
     naam: Enum Sociale Groep
     beleidsdomein: Jeugdbescherming en reclassering
@@ -10429,24 +10988,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: vastlegging van het informeren bij een incident; definitie ontbreekt
   EAID_B061E420_187A_49dd_B8DA_2AF3FC5D860F:
     naam: Leefgebied
     beleidsdomein: Jeugdbescherming en reclassering
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van zorgen naar leefgebied
   EAID_AEF1825F_C554_4490_975D_93AEA24991A9:
     naam: Zorgelijke Situatie
     beleidsdomein: Jeugdbescherming en reclassering
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: situatieschets bij een zorgmelding
   EAID_B852AF03_A5E0_4148_AFC1_108509FF8BBD:
     naam: Zorgmelding
     beleidsdomein: Jeugdbescherming en reclassering
@@ -10469,8 +11034,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'aanvraag of verzuimmelding in de leerplicht: een soort aanvraag of melding'
+    specialisatie_van: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
   EAID_450F47A7_758F_400c_82EB_05535EBDD426:
     naam: AanvraagVrijstelling
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -10493,32 +11061,40 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: beslissing van de leerplichtambtenaar over een leerling; supertype van 5 soorten
   EAID_90E49701_2A06_4669_9199_6FCFDFCA707A:
     naam: Doorgeleiding OM
     beleidsdomein: Leerplicht en Leerlingenvervoer
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort beslissing in de leerplicht
+    specialisatie_van: EAID_B65280CD_3429_4966_AD2D_CB3EE76EE2E8
   EAID_70E3C6AF_1117_4cfc_B61F_0D168010FFB9:
     naam: HALT-verwijzing
     beleidsdomein: Leerplicht en Leerlingenvervoer
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort beslissing in de leerplicht
+    specialisatie_van: EAID_B65280CD_3429_4966_AD2D_CB3EE76EE2E8
   EAID_07FE66E8_8316_406b_A590_922C2E7B4305:
     naam: Klacht Leerlingenvervoer
     beleidsdomein: Leerplicht en Leerlingenvervoer
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: klacht over het leerlingenvervoer die de gemeente behandelt
   EAID_B369B374_F560_4ea6_9A8B_DBBCB4961EFF:
     naam: Leerplichtambtenaar
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -10597,8 +11173,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: ziekmelding die het leerlingenvervoer van een leerling stopt
   EAID_C00A2866_8F7D_4be3_A676_794C9A477556:
     naam: Aantal Gehinderden
     beleidsdomein: Mobiliteit
@@ -10755,8 +11332,9 @@ entiteiten:
     beleidsdomein: Model Inkomen
     bronnen:
       oud: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: regeling voor inkomensondersteuning die aan een cliënt is toegekend, met looptijd
   EAID_14D3C960_5EF2_433c_8E1C_B493974280E2:
     naam: Regelingsoort
     beleidsdomein: Model Inkomen
@@ -10780,8 +11358,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kenmerk van een monument
   EAID_32C02923_EE3A_4553_B94B_31E0C273A829:
     naam: Beschermde Status
     beleidsdomein: Monumenten
@@ -10796,16 +11376,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kenmerk van een monument (bouwjaar)
   EAID_8C0888C9_7B2E_4fcb_AEFF_E1733875CDCA:
     naam: Bouwstijl
     beleidsdomein: Monumenten
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kenmerk van een monument
   EAID_5E9DAFBB_C9B5_4706_A43D_07AD4979DED4:
     naam: Bouwtype
     beleidsdomein: Monumenten
@@ -10837,8 +11421,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een museumprogramma
   EAID_D77AB8CF_E4B1_49fd_BE78_FE358FF76F13:
     naam: Activiteitsoort
     beleidsdomein: Musea
@@ -10854,16 +11440,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: verkoop aan de balie van een museum, met prijs en kanaal
   EAID_90E24064_EBB7_4ffc_9640_F7C31678899F:
     naam: Balieverkoop Entreekaart
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort balieverkoop
+    specialisatie_van: EAID_EA2D32A2_5ED5_45c8_AC33_57C35981B3BC
   EAID_576642BA_9AF9_42fc_831A_F9D3138F20FC:
     naam: Belanghebbende
     beleidsdomein: Musea
@@ -10878,8 +11468,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: bruikleen van een museumobject, met aanvraag, toestemming en looptijd
   EAID_6DC28A18_DF54_4b92_A592_5F717935CA67:
     naam: Collectie
     beleidsdomein: Musea
@@ -10894,40 +11485,50 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van museumrelaties
   EAID_E46CB962_A2BC_4656_A0C1_D7DBCCA0C528:
     naam: Entreekaart
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: een soort museumproduct; Product in Musea is zelf geen BO (duplicaat)
   EAID_CE85A5E9_AD75_40e7_8EBF_A484E4CBEEDC:
     naam: Incident
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: incident met schade aan een museumobject, dat het museum registreert
   EAID_68C42EEA_6985_483e_99E6_E0F1FB71D622:
     naam: Lener
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een rechtspersoon die iets leent
+    specialisatie_van: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
   EAID_48BCF2C2_609C_4e4c_991E_8BDA80E0C7C7:
     naam: Mailing
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: verzending aan museumrelaties
   EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050:
     naam: Museumobject
     beleidsdomein: Musea
@@ -10942,8 +11543,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een rechtspersoon in relatie tot het museum
+    specialisatie_van: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
   EAID_2A7D73D7_87EA_4b61_88BB_F061DDBF52D9:
     naam: Omzetgroep
     beleidsdomein: Musea
@@ -10958,16 +11562,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: prijs van een product
   EAID_FF566C6B_077B_4914_8AF7_40EB1EDD388A:
     naam: Product
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Product in Financien, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_42EBA101_3E51_46d5_A234_EC7BA991D3AF:
     naam: Productgroep
     beleidsdomein: Musea
@@ -10990,8 +11598,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: programma van een museum in een periode, met activiteiten en kostenplaats
   EAID_43EF5733_B976_4f21_9906_5349FD861BB5:
     naam: Programmasoort
     beleidsdomein: Musea
@@ -11019,56 +11628,69 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: reservering van een zaal, voorziening of activiteit
   EAID_2EE54C3D_0D8B_440e_A4A4_031273313901:
     naam: Rondleiding
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een museumactiviteit
   EAID_E5566AF6_3D43_4b2f_B658_F67F6C1C511D:
     naam: Samensteller
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een medewerker die een tentoonstelling samenstelt
+    specialisatie_van: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
   EAID_98F3132E_F97A_4f49_B4F5_28618BB693F8:
     naam: Standplaats
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: plaats van een museumobject
   EAID_069C9894_5E07_4c95_AC28_EB4A5EBFD165:
     naam: Tentoonstelling
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: tentoonstelling van een museum, met looptijd, bruiklenen en samensteller
   EAID_8D3666E3_F2DA_4cba_BF67_EFED9AAD97CC:
     naam: Voorziening
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: hulpmiddel'
+    reden: reserveerbaar middel van het museum
   EAID_CE76218E_E56C_4c15_A29B_5EB14B7E084F:
     naam: Winkelverkoopgroep
     beleidsdomein: Musea
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: groepering van verkopen, zonder gegevens
   EAID_9D19BC40_5EED_408d_AFA3_7C16F8E7E65F:
     naam: Winkelvoorraaditem
     beleidsdomein: Musea
@@ -11083,8 +11705,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: ruimte in een museumgebouw
   EAID_1BD0DD3A_888E_945B_4A20_276CADAE4D4C:
     naam: Afwijkende maatregel
     beleidsdomein: Normafwijking
@@ -11180,8 +11804,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort toepasbare regel
+    specialisatie_van: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
   EAID_77B7DFE0_3E30_482d_AED9_F08D78E293E5:
     naam: Doel verzoek
     beleidsdomein: Omgevingswet
@@ -11212,24 +11839,32 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een persoon die een initiatiefnemer vertegenwoordigt
+    specialisatie_van: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
   EAID_4942AB0A_804B_4043_BD3C_7F65E2D697E0:
     naam: Idealisatie
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: interpretatie van de begrenzing van een locatie
   EAID_8587D910_7A9C_46d8_BF27_27433E9B6DAD:
     naam: Indieningsvereisten
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort toepasbare regel
+    specialisatie_van: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
   EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9:
     naam: Initiatiefnemer
     beleidsdomein: Omgevingswet
@@ -11244,8 +11879,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort juridische regel
+    specialisatie_van: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
   EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6:
     naam: Juridische Regel
     beleidsdomein: Omgevingswet
@@ -11260,32 +11898,39 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort toepasbare regel
+    specialisatie_van: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
   EAID_081F7413_A4D0_49e7_98E2_E0F3F4299750:
     naam: Norm
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: omgevingswaarde of omgevingsnorm die de gemeente in het omgevingsplan vastlegt
   EAID_58656D46_644B_4779_A473_739C5636BA0A:
     naam: Normwaarde
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: waarde van een norm
   EAID_F5434F00_CC0F_4d7b_91AE_20CBD3C60DFC:
     naam: Omgevingsdocument
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: omgevingsdocument (zoals het omgevingsplan) dat de gemeente vaststelt
   EAID_F90F8E5E_7402_4c44_AC69_91A4175E5D47:
     naam: Omgevingsnorm
     beleidsdomein: Omgevingswet
@@ -11308,16 +11953,21 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort juridische regel
+    specialisatie_van: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
   EAID_E1FAE16A_42AE_4b7d_88FC_F429079D1C4D:
     naam: Project
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Project in Organisatie-indeling, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_B31B867F_061E_42d4_AB8A_DB5589602969:
     naam: Projectactiviteit
     beleidsdomein: Omgevingswet
@@ -11332,16 +11982,21 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: plaats van een project
   EAID_3D9D2E7B_525E_43d9_B08F_EDE47F8A0C94:
     naam: Regel voor Iedereen
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort juridische regel
+    specialisatie_van: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
   EAID_A744FAF8_16B7_4e5d_9C10_203AA8E7C440:
     naam: Regeltekst
     beleidsdomein: Omgevingswet
@@ -11396,24 +12051,29 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van het bevoegd gezag
   EAID_1528D03C_4F22_4d6b_A44F_605802C195C4:
     naam: Uitvoeringsregel
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: uitwerking van een toepasbare regel
   EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012:
     naam: Verzoek
     beleidsdomein: Omgevingswet
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: verzoek aan het bevoegd gezag (aanvraag of melding via het Omgevingsloket), met eigen behandeling
   EAID_0B7DA4A7_C2D9_45c8_B957_94DFFB63FA25:
     naam: Vraag Classificatie
     beleidsdomein: Omgevingswet
@@ -11436,8 +12096,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: codering van het leerjaar
   EAID_266057AF_58BD_42e1_B4D5_16EB266B9B7A:
     naam: Leerling
     beleidsdomein: Onderwijs
@@ -11460,24 +12122,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: stap in een onderwijsloopbaan
   EAID_F47ACE79_C476_479f_A3A3_729E65AF3D32:
     naam: Onderwijsloopbaan
     beleidsdomein: Onderwijs
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: verzameling loopbaanstappen van een leerling
   EAID_96AB51D0_52E5_4515_B21F_98B30C4B9C42:
     naam: Onderwijsniveau
     beleidsdomein: Onderwijs
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: niveau van onderwijs
   EAID_8AF9FAE6_13D8_484d_97F5_2A3839BC8618:
     naam: Onderwijssoort
     beleidsdomein: Onderwijs
@@ -11517,8 +12185,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kenmerk van een leerling (diploma behaald)
   EAID_133AF611_9FA0_4a09_BF12_74C5FA5F6F60:
     naam: Uitschrijving
     beleidsdomein: Onderwijs
@@ -11533,8 +12203,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: programma dat samenhangende projecten coördineert
   EAID_7087D528_7024_4569_876A_C4605A00546D:
     naam: Project
     beleidsdomein: Organisatie-indeling
@@ -11549,8 +12220,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een leverancier van mobiele parkeerdiensten
+    specialisatie_van: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
   EAID_F8ADD9AF_76C0_425c_B059_18BB0AA20D28:
     naam: Doelgroepenplaatsen
     beleidsdomein: Parkeren
@@ -11565,8 +12239,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: administratieve sanctie (Wet Mulder) voor parkeren, die de gemeente oplegt; de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_4957AC99_3F36_4959_A210_9EC6759B87F8:
     naam: Naheffing
     beleidsdomein: Parkeren
@@ -11740,8 +12415,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een persoon of organisatie in een zaak
+    specialisatie_van: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
   EAID_C8CE34A2_362A_4c99_A934_C66A2E6A0793:
     naam: Brondocumenten
     beleidsdomein: RGBZPlus
@@ -11881,16 +12559,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstract verzamelbegrip voor elk object waarop een zaak betrekking kan hebben
   EAID_B259BE5F_AC3A_4e0f_A149_D1F165277CC2:
     naam: Offerte
     beleidsdomein: RGBZPlus
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Offerte in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_8EF0E043_5575_42fe_B2E7_81D8F12ADC77:
     naam: OpschortingZaak
     beleidsdomein: RGBZPlus
@@ -11942,8 +12624,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: status'
+    reden: status van een zaak
   EAID_AA496B7B_913C_40fd_943E_52F1A6E89440:
     naam: Statustype
     beleidsdomein: RGBZPlus
@@ -11992,16 +12676,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursnaam'
+    reden: vestiging van de eigen organisatie; het begrip is Vestiging
   EAID_766265DF_56DD_4560_A55C_FF82E3B9751A:
     naam: ZAAK - Origineel
     beleidsdomein: RGBZPlus
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursnaam'
+    reden: kopie van Zaak uit het RGBZ (naam "Origineel"), zonder relaties
   EAID_649EFD86_ED52_4293_8577_DBE5445845BF:
     naam: Zaak
     beleidsdomein: RGBZPlus
@@ -12016,8 +12704,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: zaaktype uit de zaaktypecatalogus die de gemeente beheert, met eigen versies; de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_47EA6A95_24DD_4ff9_BC2C_1B9BBC08C694:
     naam: ''
     beleidsdomein: RSGBPlus
@@ -12100,9 +12789,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: archiefkopie in RSGB archief; RSGB-supertype met dezelfde definitie als Nummeraanduiding
   EAID_6BA8DD14_1CC9_4669_BDCC_856B5C628D6B:
     naam: AkrKadastraleGemeentecode
     beleidsdomein: RSGBPlus
@@ -12126,8 +12816,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: splitsing van een kadastrale onroerende zaak in appartementsrechten
   EAID_E36F8A4C_C487_40ec_9D4F_4FDF5DCED461:
     naam: AutoriteitAfgifteNederlandsReisdocument
     beleidsdomein: RSGBPlus
@@ -12143,26 +12835,31 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_3E9E08B7_574E_43dc_8D93_251BFA8F8D75:
     naam: BenoemdObject
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: archiefkopie in RSGB archief; abstract RSGB-supertype (gebouwd object of benoemd terrein)
   EAID_73F1C4A1_481E_4052_A372_1A0895ED1295:
     naam: BenoemdTerrein
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: archiefkopie in RSGB archief; abstract RSGB-supertype (standplaats, ligplaats, overig benoemd terrein)
   EAID_9BD0FBCB_1A9E_4cab_9280_0EBC428E38F7:
     naam: Boolean
     beleidsdomein: RSGBPlus
@@ -12186,9 +12883,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_CE58213C_7904_4c04_964C_8CE34C4443DF:
     naam: CorrespondentieadresBuitenland
     beleidsdomein: RSGBPlus
@@ -12246,8 +12944,11 @@ entiteiten:
     bronnen:
       oud: do
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_5835F691_4452_44de_A1E9_07088AC16D69:
     naam: Gebied
     beleidsdomein: RSGBPlus
@@ -12280,25 +12981,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: archiefkopie in RSGB archief; abstract RSGB-supertype (verblijfsobject of overig gebouwd object)
   EAID_6FDC646C_F9E2_4610_8FFE_1ECFA99FFBD7:
     naam: Gebouwinstallatie
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_B0D9792B_46E7_4b88_B267_C72691616733:
     naam: Gemeente
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_8F83BD4F_86BF_459d_89EF_6E7CE6DCA385:
     naam: Gezinsrelatie
     beleidsdomein: RSGBPlus
@@ -12369,8 +13075,11 @@ entiteiten:
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_172AFD36_B400_4660_BFAC_4BBC1077D666:
     naam: KadastraalPerceel
     beleidsdomein: RSGBPlus
@@ -12385,25 +13094,29 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke tabel van het Kadaster
   EAID_9775E778_DBF8_4122_94CE_551466B62F46:
     naam: KadastraleOnroerendeZaak
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'kadastrale onroerende zaak: een begrip dat gemeenten kennen (WOZ, grondzaken); supertype van perceel en appartementsrecht'
   EAID_0BC18F79_3560_4e43_8154_7CCDC7D67A03:
     naam: KadastraleOnroerendeZaakAantekening
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: aantekening bij een kadastrale onroerende zaak
   EAID_B1CB6F3A_A1F5_43f2_B077_02AD7441B1E3:
     naam: KoopsomKadastraleOnroerendeZaak
     beleidsdomein: RSGBPlus
@@ -12419,26 +13132,31 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_4B2CCD18_9004_4253_B72E_9243F3330F02:
     naam: Land
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke tabel (Landentabel)
   EAID_A17A01A9_2A4F_46e8_A55A_2B151F8ED46E:
     naam: LandOfgebied
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke tabel (Landentabel)
   EAID_F4978264_32A5_4e70_97A8_D142B64400A8:
     naam: Ligplaats
     beleidsdomein: RSGBPlus
@@ -12515,17 +13233,19 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: nationaliteit van een natuurlijk persoon in de BRP, met verkrijging en verlies
   EAID_71B3BE0D_2BF9_4740_9597_A0EEC75AFE9B:
     naam: Nationaliteit
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke tabel (Nationaliteitentabel)
   EAID_261B509E_6879_4475_B5F8_77E8428816CE:
     naam: NationaliteitIngeschrevenNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -12550,9 +13270,9 @@ entiteiten:
       oud: do
       wiki: nederlanderschap
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens wiki
+    bo: ja
+    grond: oordeel
+    reden: het goedgekeurde wiki-element Nederlanderschap matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO
   EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8:
     naam: NietNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -12567,90 +13287,116 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_AE553F3F_B8B6_4bd2_A6A1_8051145C823B:
     naam: ObjecttypeA
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_0799B0D1_5067_43e2_8A6F_48FB972225E5:
     naam: ObjecttypeB
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_889A7DC6_B389_4e02_BB53_CC0B2B5B0D91:
     naam: ObjecttypeC
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_DE4D6CAB_7798_46cd_AE1B_328684681323:
     naam: ObjecttypeD
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_EF4E7B58_F178_4a4f_85C5_A5CD93747A36:
     naam: ObjecttypeE
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_23D170D0_917E_4873_A622_43214405AB3D:
     naam: ObjecttypeF
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_97EE5348_F06A_44cb_A792_7371CF5D2E53:
     naam: ObjecttypeG
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: tekenhulp'
+    reden: voorbeeldobject uit de tekenwijze van het RSGB
   EAID_C32F1546_F793_4f13_91A4_2047E6DE6E91:
     naam: OnbegroeidTerreindeel
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_75E93FC5_3EF8_40b6_B170_ED5A2C36B354:
     naam: Onbestemd Adres
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: gegevensgroep'
+    reden: adres zonder vastgesteld adresseerbaar object; een bijzonder geval van een adres
   EAID_7B92809F_CFAE_4be8_BE3A_4E4B94E83F52:
     naam: OndersteunendWaterdeel
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_F55A5977_7E3B_4cf4_B8D1_CFCEECA0DEA1:
     naam: OndersteunendWegdeel
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_10E7F112_407D_4099_9CC7_F6B53DD094BF:
     naam: OntbindingHuwelijk/geregistreerdPartnerschap
     beleidsdomein: RSGBPlus
@@ -12666,41 +13412,54 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_2E45A5F3_A685_48c5_98D4_794BE382891E:
     naam: Overbruggingsdeel
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_CFA3D54E_C8E0_4559_9475_29D31AF2DECD:
     naam: OverigBenoemdTerrein
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'RSGB-object (overig benoemd terrein): een soort adresseerbaar object'
+    specialisatie_van: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
   EAID_1DA7BC25_CF02_4161_B9A2_DE0BE27C5254:
     naam: OverigBouwwerk
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_7CDF37D9_26D7_46a5_9CF3_392601BDCECA:
     naam: OverigGebouwdObject
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'RSGB-object (overig gebouwd object): een soort adresseerbaar object'
+    specialisatie_van: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
   EAID_E34C7512_03C1_443a_8716_E05BBAB8E873:
     naam: OverigImgeo
     beleidsdomein: RSGBPlus
@@ -12713,8 +13472,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'aanduiding van een overig gebouwd object of benoemd terrein: een soort nummeraanduiding'
+    specialisatie_van: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
   EAID_91CCBFAB_A25F_4758_9C19_ACE5E0327CE0:
     naam: OverigeGeoObjecten
     beleidsdomein: RSGBPlus
@@ -12726,8 +13488,11 @@ entiteiten:
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_26BCBA8B_C96C_4fc1_8CC3_40698E0FB71E:
     naam: OverlijdenIngeschrevenNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -12752,18 +13517,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_0F175713_CEAB_4c6e_8A61_27F93C1FC777:
     naam: Partij
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke tabel van de BRP
   EAID_990C2EBD_AB9B_4f3f_AFF0_18BA11A552DA:
     naam: Postadres
     beleidsdomein: RSGBPlus
@@ -12779,9 +13546,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'wordt bewerkt: referentiegegeven'
+    reden: landelijke tabel; geen relaties
   EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835:
     naam: Rechtspersoon
     beleidsdomein: RSGBPlus
@@ -12868,8 +13636,11 @@ entiteiten:
     bronnen:
       oud: do
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_28A0D7C0_DABF_403b_B263_22F424032A28:
     naam: SluitingOfAangaanHuwelijkOfGeregistreerdPartnerschap
     beleidsdomein: RSGBPlus
@@ -12957,8 +13728,11 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_B1C6CA45_49C9_45f0_8B14_A721AD505C50:
     naam: Standplaats
     beleidsdomein: RSGBPlus
@@ -12990,8 +13764,11 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_ABC4F2A1_A1C6_4db4_9227_4D7D63C5F94E:
     naam: Valuta
     beleidsdomein: RSGBPlus
@@ -13015,8 +13792,11 @@ entiteiten:
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_E3567219_5744_4b70_901D_BAEBD8FF4947:
     naam: VerblijfBuitenland
     beleidsdomein: RSGBPlus
@@ -13051,18 +13831,19 @@ entiteiten:
       oud: do
       wiki: verblijfplaats
       ba: ondersteunend
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens wiki
+    bo: ja
+    grond: oordeel
+    reden: het goedgekeurde wiki-element Verblijfplaats matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO
   EAID_A33151CE_37B2_4026_B0AF_B541687B5B7C:
     naam: Verblijfsobject
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie Verblijfsobject in BAG wordt BO en neemt het oude BO over
   EAID_0DC6F150_CF59_4376_A5F0_E0B600BE4C53:
     naam: VerblijfsrechtIngeschrevenNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -13087,8 +13868,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: verblijfstitel van een vreemdeling in de BRP, met ingang en einde
   EAID_8E090A86_8095_458c_B162_B09982158CD5:
     naam: VerstrekkingsbeperkingPartieelIngeschrevenNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -13121,8 +13903,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: WOZ-waarde die de gemeente per peildatum vaststelt en beschikt, met eigen bezwaar; de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3:
     naam: WOZ-deelobject
     beleidsdomein: RSGBPlus
@@ -13145,34 +13928,42 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_9B0F3F8B_B79B_46f7_BF81_96E4C63B9AC2:
     naam: Wegdeel
     beleidsdomein: RSGBPlus
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: 'BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT)'
+    specialisatie_van: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
   EAID_2F759BC4_7E3C_4ce9_94FF_33A4106A6E5A:
     naam: Wijk
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_039AFF88_F5F7_4c1a_B7E4_1BDFC495F67A:
     naam: Woonplaats
     beleidsdomein: RSGBPlus
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
-    regel: gefilterd (technisch-package), maar BO volgens oud
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: archiefkopie'
+    reden: archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO
   EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3:
     naam: ZakelijkRecht
     beleidsdomein: RSGBPlus
@@ -13730,15 +14521,19 @@ entiteiten:
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_1E8815BF_5BAC_6978_BF60_2791C1C96FC3:
     naam: Andere reden verzoek
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_16D70DCB_ADAE_1D4B_065F_2791D2EE5361:
     naam: CdRedenAanvraagANWaangevraagd
     beleidsdomein: Reden aanvraag
@@ -13848,78 +14643,100 @@ entiteiten:
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_0B7F7AD1_661C_8F1C_4F9A_2791C1C74BAB:
     naam: Gestopt of verkocht eigen bedrijf
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_15ABBF00_EC46_89CA_680B_2791C070D8E5:
     naam: Gestopte bijstanduitkering
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_16F72E30_A6E2_CEC4_6AB8_2791C1C8CC09:
     naam: Gestopte detentie
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_1632E282_377B_77CF_BF11_2791C070C097:
     naam: Gestopte of verlaagde alimentatie
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_1F0AACC8_0CDE_849C_C1CC_2791C070CCF8:
     naam: Gestopte studiefinanciering
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_1BDF5AAF_EDC4_87BC_16F2_2791C06DC1FA:
     naam: Gestopte uitkering
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_0572BF37_A778_273A_32B0_2791C2CC601A:
     naam: Ingang bijstandsuitkering
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: gegevens over de ingangsdatum bij een aanvraag om levensonderhoud
   EAID_4B7F5B5B_CCC7_465e_9908_E83620EEAE89:
     naam: Levenssituatie::Levenssituatie
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: abstracte reden zonder gegevens
   EAID_1ac5aa8f_eb60_4683_acb8_ca3308da1c3d:
     naam: Opname instelling
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_201D0432_BDE5_700A_13F6_2791C071691F:
     naam: Overleden partner
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_cac6d8c1_42e6_41cb_9907_3c65c081afba:
     naam: Reden aanvraag
     beleidsdomein: Reden aanvraag
@@ -13952,54 +14769,72 @@ entiteiten:
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_109FA03E_8C65_8EF6_C7F0_2791C1C80AFE:
     naam: Vertrek uit asielzoekerscentrum
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_32633236_e5f5_40eb_a083_fc12c3e8a7f8:
     naam: Wachten DigiD
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_008977a4_1342_42b2_be93_bda49931fa51:
     naam: Wachten beslissing instantie
     beleidsdomein: Reden aanvraag
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: reden bij een aanvraag om levensonderhoud; onderdeel van de aanvraag
   EAID_727748CF_ABD4_459A_81B2_9B9630633D1D:
     naam: AgendaItem
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: afspraak in de mailbox van een team
   EAID_7F2B6EBA_2084_4C69_B200_4BAFE5238BA5:
     naam: Bestand
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: drager'
+    reden: bestand in de samenwerkomgeving
   EAID_17834333_0475_4FE7_93EB_8E2FB5325D79:
     naam: Bibliotheek
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: groepering van bestanden in de samenwerkomgeving
   EAID_8E3ACB9E_F442_4711_A5B0_03DAB974EF10:
     naam: Chatbericht
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: drager'
+    reden: bericht in een kanaal
   EAID_CA404AFE_A4C8_4E9B_B8D3_C3276284338A:
     naam: Emailbericht
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: drager'
+    reden: bericht in de mailbox van een team
   EAID_721965B5_FCBC_4C01_9919_E4C87E8D15AF:
     naam: Inhoudstype
     beleidsdomein: Samenwerkomgeving
@@ -14009,48 +14844,65 @@ entiteiten:
   EAID_2E02B243_5BB3_4774_82DC_05306C18FF1F:
     naam: Kanaal
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: onderdeel van de samenwerkomgeving
   EAID_FF1774A2_CB56_45EC_B847_29DEEE99004E:
     naam: Kolom
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: veld van een lijst
   EAID_C7CA155E_4911_4173_A864_7E3510F2AC19:
     naam: Lijst
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: lijst in de samenwerkomgeving
   EAID_0D7B8E23_6FA4_48E4_B48F_4FA2324983D6:
     naam: Lijstitem
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: waarde in een lijst
   EAID_BE8CB3AF_7A40_4A93_8EA7_16727425E254:
     naam: Mailbox
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: technisch'
+    reden: mailbox van een team
   EAID_9A534549_67DA_4AA6_8F54_C428979FF254:
     naam: Samenwerkomgeving
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: digitale werkomgeving van een team (zoals een Teams- of SharePoint-site) die de gemeente beheert en archiveert
   EAID_974226A0_B4D1_4483_9AD8_B631AE501F11:
     naam: Team
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: groep leden van een samenwerkomgeving
   EAID_D9870EEB_BEB7_4338_8805_3A169C274713:
     naam: Teamlid
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: rol'
+    reden: medewerker of externe persoon als lid van een team
   EAID_569325CE_96C1_407B_BBA9_F30124846FBE:
     naam: Teamlidmaatschap
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: relatieklasse'
+    reden: lidmaatschap van een teamlid
   EAID_2E3B2394_E3B1_4741_BF87_F0FCD83855BE:
     naam: Teamrol
     beleidsdomein: Samenwerkomgeving
@@ -14060,24 +14912,30 @@ entiteiten:
   EAID_2F3575C4_210D_4C4A_9042_4BA7407DB501:
     naam: Teamtaak
     beleidsdomein: Samenwerkomgeving
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: taak in de mailbox van een team
   EAID_1CE06538_3F4A_45ac_AE86_30A4250D3608:
     naam: Aanmelding
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_A1F16832_3F28_4441_8538_74BF04A48562:
     naam: Begeleiding
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_158BE97A_2031_437b_A5CC_637188EB9968:
     naam: Begeleidingssoort
     beleidsdomein: Schuldhulpverlening
@@ -14101,8 +14959,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_D13E7356_94A7_41ed_B9B0_945D7F7975AD:
     naam: EnumBegeleidingssoort
     beleidsdomein: Schuldhulpverlening
@@ -14165,32 +15025,40 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_B2A3D4C2_236C_457f_A2C8_8F889C1427E9:
     naam: Inkomen
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: inkomen in de leefsituatie van een cliënt
   EAID_F20A11B2_0C6F_4a52_95BF_AB73997C3378:
     naam: Intake
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_5CC59215_5A63_4ef8_9D64_C4FAC0619121:
     naam: Leefsituatie
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: financiële en sociale situatie van een cliënt op een moment
   EAID_7DB7BC6B_DEB8_41d4_B5B2_F2DB9ABAFBF7:
     naam: Model Vroegsignalering
     beleidsdomein: Schuldhulpverlening
@@ -14211,8 +15079,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_AA004853_3565_4634_A434_BD7F36ED0B1A:
     naam: Ondernemer
     beleidsdomein: Schuldhulpverlening
@@ -14227,8 +15097,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject (de schuldregeling of kwijtschelding)
   EAID_677992F0_3C05_43b6_82C7_4A7EA57EDFED:
     naam: Oplossingssoort
     beleidsdomein: Schuldhulpverlening
@@ -14244,16 +15116,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een natuurlijk persoon in de leefsituatie van een cliënt
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_7DA4A554_10BF_47d1_ACED_966712B043F4:
     naam: PlanVanAanpak
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: plan van aanpak in de schuldhulpverlening, dat de Wgs voorschrijft en dat de gemeente vaststelt
   EAID_93E12A3E_71E3_431e_9871_BF6075EAAEF1:
     naam: Schuld
     beleidsdomein: Schuldhulpverlening
@@ -14276,8 +15152,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort niet-natuurlijk persoon
+    specialisatie_van: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
   EAID_839017B2_0F95_42d0_AB2B_E873636340DA:
     naam: Schuldhulptraject
     beleidsdomein: Schuldhulpverlening
@@ -14300,24 +15179,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: fase van het schuldhulptraject
   EAID_42D33289_422A_4d94_BE6B_44B34CC230B5:
     naam: Uitstroom
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: gegevens over de beëindiging van een schuldhulptraject
   EAID_5DD63EFE_649F_484e_BB10_A18096B9ABDF:
     naam: VoorlopigeVoorziening
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: tijdelijke regeling binnen een schuldhulptraject
   EAID_751FDB97_1868_4a41_A821_77AFC1406783:
     naam: Vroegsignalering
     beleidsdomein: Schuldhulpverlening
@@ -14338,16 +15223,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: document in een schuldhulptraject, zonder gegevens of relaties
   EAID_DBFDE0B1_FF6D_422f_BDDA_42ED8A172260:
     naam: Woningbezit
     beleidsdomein: Schuldhulpverlening
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: woningbezit in de leefsituatie van een cliënt
   EAID_16F94A03_C376_4314_94AA_4DB14AD00EB9:
     naam: AanvraagStadspas
     beleidsdomein: Sociaal Domein Generiek
@@ -14370,40 +15259,55 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_1A880B88_29D8_FB84_538B_293A707D1452:
     naam: Ander inkomen
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_03EFE25A_4FE5_1447_088D_262C4A161776:
     naam: Bankrekening
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: bankrekening als vermogensbestanddeel van een cliënt
+    specialisatie_van: EAID_08000E15_8AA2_AE9A_89F0_262C7C061238
   EAID_95cf7a63_ea13_4ab8_965b_51cdbb68fc29:
     naam: Beslag op inkomen
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort kostencomponent
+    specialisatie_van: EAID_98746714_07f9_4942_b7d1_096f9631f90f
   EAID_0624AE2E_52A2_7A26_ECA8_293A6E0F09FE:
     naam: Betaald werk
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_189703AD_5462_E8C7_C523_293A5A46936C:
     naam: BrutoNettoInkomsten
     beleidsdomein: Sociaal Domein Generiek
@@ -14490,8 +15394,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_9e03b696_a4f8_4486_a5d3_52483f259ed2:
     naam: Draagkracht
     beleidsdomein: Sociaal Domein Generiek
@@ -14514,8 +15421,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_87acd5ea_3ed9_40d8_96b0_8c29ce9296da:
     naam: Eigen bijdrage
     beleidsdomein: Sociaal Domein Generiek
@@ -14530,64 +15440,80 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: grondslag van een gezagsverhouding, zonder eigen gegevens
   EAID_C18BB25F_536F_4b80_BC7C_7855DF2D7389:
     naam: Gezagsverhouding
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: gezag of curatele over een persoon, met ingang en einde, dat de gemeente registreert
   EAID_1075821F_E399_53E2_3994_293A6EAD14DA:
     naam: Heffingskorting
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_1D176A0D_B1C8_BCD5_8439_293A705AA468:
     naam: Hobby
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E:
     naam: Huishouden
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'eigen definitie: de personen die in een woning samen een huishouden voeren en dezelfde voorzieningen gebruiken, wat het sociaal domein vaststelt; Huishouden in RSGBPlus is de geregistreerde samenlevingsvorm op een adres. Overwogen namen: Feitelijk huishouden, Leefeenheid'
+    bo_naam: Feitelijk huishouden
   EAID_ea276d3a_268a_4fd6_b14e_65ebe5b00fd1:
     naam: Hypotheek
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort vermogenscomponent
+    specialisatie_van: EAID_08000E15_8AA2_AE9A_89F0_262C7C061238
   EAID_418C04F0_F173_4775_9814_D50F5EE79A38:
     naam: Incident
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: incident waarop een zorgelijke situatie berust, met tijd, plaats en informering van betrokkenen
   EAID_2235FE95_D319_96D3_FC70_293A52BBE934:
     naam: Inkomstencomponent
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: inkomsten van een cliënt die de gemeente vastlegt en controleert voor het recht op een dienst; supertype van alle soorten inkomsten
   EAID_e92e0ca6_9e22_40f9_a1af_d8a44889963b:
     naam: Inkomstencomponenttype
     beleidsdomein: Sociaal Domein Generiek
@@ -14634,16 +15560,21 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: groepering van inkomstencomponenten van een cliënt
   EAID_0B6D4C44_7D22_03E3_23BC_293A778017DC:
     naam: Inkomstenvermindering
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_05A0B109_A778_273A_32B0_28DF727D601A:
     naam: JsonRuledGroupType
     beleidsdomein: Sociaal Domein Generiek
@@ -14658,48 +15589,62 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: kosten van een cliënt die het berekende inkomen verlagen en die de gemeente vastlegt; supertype van 4 soorten
   EAID_51A266C7_3BDA_457c_9A32_CD1B166CA5BF:
     naam: Leverancier
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Leverancier in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_08266C73_A8CD_3503_F3FB_293A7989FC40:
     naam: Loonbeslag
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_02F81CCD_E82B_4A54_E9C5_293A778069AE:
     naam: Maaltijdvergoeding
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_22B75B20_9449_DC93_CF41_2775EC76C492:
     naam: Motorvoertuig
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort vermogenscomponent
+    specialisatie_van: EAID_08000E15_8AA2_AE9A_89F0_262C7C061238
   EAID_1DB40092_C231_63A1_27BE_2685FBFA9223:
     naam: Onderhoudsplicht
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: relatieklasse'
+    reden: wettelijke plicht binnen een onderhoudsverhouding
   EAID_b4380c62_69ef_4b52_8585_5cccdc9c5d72:
     naam: Onderhoudsplichttype
     beleidsdomein: Sociaal Domein Generiek
@@ -14714,72 +15659,96 @@ entiteiten:
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: relatieklasse'
+    reden: verhouding tussen onderhoudsplichtige en onderhoudsgerechtigde
   EAID_21A42BF6_C12B_F23F_093F_293A7780B58A:
     naam: Onkostenvergoeding
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_bed1faca_3a71_4ca5_b9f7_85f766a1c118:
     naam: Onroerend goed
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort vermogenscomponent
+    specialisatie_van: EAID_08000E15_8AA2_AE9A_89F0_262C7C061238
   EAID_28CBC627_9980_C06E_492F_293A6E4EE649:
     naam: Pensioen
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_e0a328b0_21ff_469d_912e_63465279b5a1:
     naam: Primair inkomstencomponent
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: tussenlaag van Inkomstencomponent zonder eigen gegevens
   EAID_D8F2EAAD_7C80_4164_8171_C632F18A6742:
     naam: Profiel
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: bundeling van gegevens van een cliënt; definitie ontbreekt
   EAID_4c49fb46_4d05_49d0_8e99_f5d25c625d91:
     naam: Reiskosten naar het werk
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort kostencomponent
+    specialisatie_van: EAID_98746714_07f9_4942_b7d1_096f9631f90f
   EAID_029BA63B_D3DD_B855_6C7A_293A77805B65:
     naam: Reiskostenvergoeding
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_3DF01B79_6712_473e_9878_594CB5AE95A7:
     naam: Relatie
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een natuurlijk persoon tegenover een cliënt
+    specialisatie_van: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
   EAID_F5FAF498_F536_4fb3_9948_73EBCDF61AD5:
     naam: Relatiesoort
     beleidsdomein: Sociaal Domein Generiek
@@ -14795,24 +15764,30 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'herkenbaar: modelleursbegrip'
+    reden: tussenlaag van Inkomstencomponent zonder eigen gegevens
   EAID_A0D437D2_BE13_45a2_8C8D_1AE953B9404C:
     naam: Sociale Groep
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: groep waartoe een persoon behoort
   EAID_CD519902_210F_4355_8B24_EAD513F61966:
     naam: Sociale Relatie
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: relatieklasse'
+    reden: relatie tussen personen
   EAID_0C0AD449_ECBB_8C03_B698_26EBD163CD95:
     naam: SoortContract
     beleidsdomein: Sociaal Domein Generiek
@@ -14827,32 +15802,45 @@ entiteiten:
     bronnen:
       oud: do
       ba: geen
-    bo: open
-    grond: open
+    bo: ja
+    grond: besluit
+    besluit:
+      datum: '2026-12-19'
+      bo: ja
+      toelichting: 'BO: de pas die de gemeente in het minimabeleid verstrekt, met looptijd.'
   EAID_28FCE4B4_AFCD_AFE7_63A5_293A6F895C47:
     naam: Stage
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_23245F44_F332_6237_D733_293A6E6E621D:
     naam: Studiefinanciering
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_86ad0007_f0b8_4cc2_8bec_acc4c9f12dec:
     naam: Te betalen alimentatie
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort kostencomponent
+    specialisatie_van: EAID_98746714_07f9_4942_b7d1_096f9631f90f
   EAID_D48AC65E_964F_47dc_A520_9C84326670A6:
     naam: Uitbreiding Zorgmelding
     beleidsdomein: Sociaal Domein Generiek
@@ -14865,32 +15853,44 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_24B39342_7142_86B3_3DBD_293A7780A28B:
     naam: Vakantiegeld
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_1FCFBA02_5BAC_6978_BF60_293A629C6FC3:
     naam: Vergoeding
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_247066AC_FBF9_A511_B717_293A77808921:
     naam: Vergoeding in natura
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort inkomstencomponent
+    specialisatie_van: EAID_2235FE95_D319_96D3_FC70_293A52BBE934
   EAID_21BB5EF1_DBEF_1C98_AA4A_293A7780C22E:
     naam: Verlaging door boete
     beleidsdomein: Sociaal Domein Generiek
@@ -14921,24 +15921,30 @@ entiteiten:
     bronnen:
       oud: beleidsdomein-niet-af
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: deel van de inkomsten dat bij de berekening buiten beschouwing blijft
   EAID_1C1EF3EA_888E_945B_4A20_27DB5B434D4C:
     naam: Waardepeiling
     beleidsdomein: Sociaal Domein Generiek
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: waarde van een vermogenscomponent op een peilmoment
   EAID_1B8CF61F_3039_4fc5_A57D_B758170FCA0E:
     naam: Behandeling
     beleidsdomein: Sociale Teams
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een sociaal-teamdossier
   EAID_4F518962_5EA3_4f56_8379_3A835FFE84CA:
     naam: Behandelsoort
     beleidsdomein: Sociale Teams
@@ -14954,8 +15960,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een sociaal-teamdossier
   EAID_03BB6341_7C3E_4a4b_9207_6A2EB9D116FE:
     naam: Bijzonderheidsoort
     beleidsdomein: Sociale Teams
@@ -14971,16 +15979,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: nvt
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: aanmelding binnen een sociaal-teamdossier, alleen een datum
   EAID_28C572B5_C147_4b99_B920_00062C843FDE:
     naam: Doelstelling
     beleidsdomein: Sociale Teams
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een sociaal-teamdossier
   EAID_79A14AF2_F1F9_43a3_914B_FD04CB609F44:
     naam: Doelstellingsoort
     beleidsdomein: Sociale Teams
@@ -15010,24 +16022,31 @@ entiteiten:
   EAID_DD90D4E4_CBF6_4a4f_A86A_0C464E5D9C73:
     naam: Afnemer
     beleidsdomein: Sport
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: rol van een persoon die een sportlocatie gebruikt
+    specialisatie_van: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
   EAID_9E01AD8B_D856_4a58_9CE1_06C70F628350:
     naam: Belijning
     beleidsdomein: Sport
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: onderdeel van een sportveld
   EAID_D9F56210_BF72_42e4_A1BC_AD7F683D55A0:
     naam: Bezetting
     beleidsdomein: Sport
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: aantal deelnemers
   EAID_6508657D_7C3F_4261_B647_5D3B077A20F9:
     naam: Binnenlocatie
     beleidsdomein: Sport
@@ -15039,8 +16058,9 @@ entiteiten:
   EAID_C5B5AF34_2388_4c5c_987C_FCA542BDF6C5:
     naam: Gebruik
     beleidsdomein: Sport
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: gebruik van een sportlocatie door een afnemer in een periode, dat tot een factuur leidt
   EAID_29F5D117_2C0D_4eb8_80B1_E38134D32C1F:
     naam: Gebruikstype
     beleidsdomein: Sport
@@ -15053,8 +16073,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: bedrag
   EAID_0C8A7D1C_78AB_4041_B809_4E623B151AF8:
     naam: Proxyconnector
     beleidsdomein: Sport
@@ -15082,13 +16104,16 @@ entiteiten:
   EAID_C545314E_6554_47a0_A26B_10F2E42A61C2:
     naam: Rooster
     beleidsdomein: Sport
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: rooster van een sportlocatie dat een organisatorische eenheid onderhoudt, met status en looptijd
   EAID_86C87DB9_0D96_485f_83D0_43C16AFE9266:
     naam: Roosteractiviteit
     beleidsdomein: Sport
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: activiteit in een rooster
   EAID_BE5E10D0_FD83_4b0a_B5D2_4A7EE6B9C53B:
     naam: Sportlocatie
     beleidsdomein: Sport
@@ -15132,8 +16157,10 @@ entiteiten:
   EAID_397B4ED8_307A_48c9_ADEA_E3D840DA8F28:
     naam: Zwembad
     beleidsdomein: Sport
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: bassin in een zwembadgebouw op een sportlocatie
   EAID_E403A215_A367_4eef_8716_075AF54388D0:
     naam: Betaalmoment
     beleidsdomein: Subsidies
@@ -15148,16 +16175,20 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: moment van verantwoording bij een subsidie
   EAID_DA4F9850_4CA0_4508_9D57_F631BC30B360:
     naam: Sector
     beleidsdomein: Subsidies
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: classificatie'
+    reden: indeling van subsidies naar sector
   EAID_FD701A55_6865_44aa_9A73_C46E02481796:
     naam: Subsidie
     beleidsdomein: Subsidies
@@ -15204,16 +16235,19 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: subsidieprogramma waaruit de gemeente samenhangende subsidies verleent, met looptijd en begroting
   EAID_156C82B1_2641_40c8_9E99_60031643C29A:
     naam: Taak
     beleidsdomein: Subsidies
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: activiteiten in het kader van een subsidie
   EAID_196161F4_8372_6334_AF08_263C236F7A38:
     naam: Aflossing
     beleidsdomein: Terug- en invordering
@@ -15329,8 +16363,10 @@ entiteiten:
     beleidsdomein: Terug- en invordering
     bronnen:
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: 'eigen definitie: een persoon op wie de gemeente vorderingen heeft in de terug- en invordering, met aflossingsplan en leenbijstand; Debiteur in Financien is iemand aan wie de gemeente heeft geleverd. Overwogen namen: Invorderingsdebiteur, Terugvorderingsdebiteur'
+    bo_naam: Invorderingsdebiteur
   EAID_1DD00AE6_E42A_D26A_2D48_279DAD311BD9:
     naam: DefaultEnumeratie
     beleidsdomein: Terug- en invordering
@@ -15405,8 +16441,10 @@ entiteiten:
     beleidsdomein: Terug- en invordering
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: onderdeel'
+    reden: een soort aflossingsafspraak, onderdeel van een aflossingsplan; Aflossingsafspraak is geen BO
   EAID_1BF2BE80_EDC4_87BC_16F2_27AD4756C1FA:
     naam: OnderdeelDienstGevalsrubriek
     beleidsdomein: Terug- en invordering
@@ -15519,8 +16557,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort aanbesteding
+    specialisatie_van: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
   EAID_909E635B_E33D_4ded_8471_900CD175B7D1:
     naam: Adresaanduiding
     beleidsdomein: Vastgoed
@@ -15551,8 +16592,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: soort cultuur van een onroerende zaak
   EAID_5E06339C_13EE_44ca_BC40_0FC4B9DC8349:
     naam: Eigenaar
     beleidsdomein: Vastgoed
@@ -15575,8 +16618,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: gebruiksdoel van een gebouwd object
   EAID_B75EE7EF_DC1F_47da_A95C_B9662075684D:
     naam: Huurder
     beleidsdomein: Vastgoed
@@ -15591,8 +16636,9 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: inspectie van een vastgoedobject die tot een meerjarenonderhoudsplan leidt
   EAID_D46DA88A_F3EB_4c72_85DA_C0C4239289E2:
     naam: KpBetrokkenBij
     beleidsdomein: Vastgoed
@@ -15615,8 +16661,10 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: nadere locatie van een WOZ-object
   EAID_049E7FD0_D515_4057_9C87_A09980C5DE6A:
     naam: Locatieonroerendezaak
     beleidsdomein: Vastgoed
@@ -15687,8 +16735,10 @@ entiteiten:
     bronnen:
       oud: do
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: duplicaat'
+    reden: 'duplicaat: dezelfde definitie als Offerte in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
   EAID_EDC8B01F_4802_4562_BC41_C2CAD76880B6:
     naam: Pachter
     beleidsdomein: Vastgoed
@@ -15751,8 +16801,9 @@ entiteiten:
     bronnen:
       oud: do
       ba: bo
-    bo: open
-    grond: open
+    bo: ja
+    grond: oordeel
+    reden: belang van een persoon bij een WOZ-object (eigenaar of gebruiker), waarop de WOZ-beschikking steunt; de Bedrijfsarchitectuur-wiki ziet het als BO
   EAID_C5AA8835_219D_4bfa_85EF_8BA45F732BCD:
     naam: Werkbon
     beleidsdomein: Vastgoed
@@ -15767,8 +16818,11 @@ entiteiten:
     bronnen:
       oud: bo
       ba: ondersteunend
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: specialisatie'
+    reden: een soort zakelijk recht
+    specialisatie_van: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
   EAID_0B6706E7_4CF8_42d8_90EA_BDD1F5588D3F:
     naam: Zakelijkrecht
     beleidsdomein: Vastgoed
@@ -15789,8 +16843,10 @@ entiteiten:
     beleidsdomein: Vroegsignalering
     bronnen:
       ba: duplicaat
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: contactgegevens van een aanleverende organisatie
   EAID_C7000EFD_826C_4e47_BD80_075A6EF4E558:
     naam: Contactpoging
     beleidsdomein: Vroegsignalering
@@ -16001,8 +17057,10 @@ entiteiten:
   EAID_E7BC941E_A54D_49e1_8F77_1D8D7CE8EBD7:
     naam: Flexibiliteit
     beleidsdomein: Werk
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: kenmerk van een werkzoekende
   EAID_00A0566C_D23C_4139_9CA7_73ACFC055821:
     naam: Hulp aanwezig
     beleidsdomein: Werk
@@ -16072,22 +17130,28 @@ entiteiten:
     beleidsdomein: Werk
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: naam van een opleiding
   EAID_E194EC08_CD47_4429_9598_FDA0AF9E3C2A:
     naam: OpleidingsnaamGecodeerd
     beleidsdomein: Werk
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: codering van een opleidingsnaam
   EAID_5CA681BF_8AC1_4161_921F_F5F78C9DB65F:
     naam: OpleidingsnaamOngecodeerd
     beleidsdomein: Werk
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: typering'
+    reden: naam van een opleiding als tekst
   EAID_FBDF2AE8_AC88_4288_9B40_5B26C450FC20:
     naam: Opleidingsniveau
     beleidsdomein: Werk
@@ -16160,8 +17224,10 @@ entiteiten:
     beleidsdomein: Werk
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: vastgestelde vaardigheid van een werkzoekende
   EAID_CA2AC9CB_D807_42a5_AAEC_FB096C23392B:
     naam: Vervoermiddel
     beleidsdomein: Werk
@@ -16200,8 +17266,10 @@ entiteiten:
     beleidsdomein: Werk
     bronnen:
       ba: geen
-    bo: open
-    grond: open
+    bo: nee
+    grond: oordeel
+    regel: 'zelfstandig: eigenschap'
+    reden: werkzaamheden van een werkzoekende naast arbeid
   EAID_F0C047DA_725B_486b_9FF3_EB60662C1895:
     naam: Werkzaamheden anders dan in arbeidsverhouding
     beleidsdomein: Werk

@@ -55,6 +55,7 @@ De oude methodiek staat op de GEMMA Online-pagina's *Modelleren bedrijfsobjecten
 5. **Views**: geen. Groepen dragen de indeling. Naar GEMMA gaat de BO-kant als tweede export uit de wiki; `createProjectModel` vervalt.
 6. **CSV aan het GGM**: blijft Archi-script 5. De export houdt de mappen en eigenschapsnamen die het script leest.
 7. **Nieuwe objecten**: de export maakt geen `Object ID`. Dat doet de redacteur met `setObjectID.ajs`. Het Archi-id is dat van het object in Archi; zie Id's hieronder.
+8. **Duplicaten** (2026-12-19): een GGM-entiteit met de naam van een BO in een ander beleidsdomein wordt getoetst op definitie en toelichting. Een echt duplicaat wordt geen eigen BO; dat het de hiërarchie van packages doorbreekt, is geen probleem. Is het een ander begrip, dan wordt het een BO met een specifiekere naam (`bo_naam` in het register), en de GGM-guid blijft.
 
 ## Aanpak
 
@@ -246,6 +247,13 @@ Bijstellingen tegenover de aanpak hierboven:
 - **Constructie** hoort bij de IMBOR-bovenlaag van het filter. Zo zijn de subtypen ervan (Kunstwerk, Straatmeubilair en dergelijke) de hoofdgroepen. Dat geeft 114 hoofdgroepen, niet ongeveer 40. De AI kan een hoofdgroep die gemeenten niet als eigen begrip kennen, in blok 2 alsnog op geen BO zetten.
 - **Typering** vangt 48 objecten, niet ongeveer 8. Elk ervan was in het oude model een data-object of is nieuw. De regel slaat een object over als een bron het BO noemt, zoals Zaaktype.
 - **Archiefkopieën**: 18 oude BO's (onder andere Pand, Verblijfsobject, Nummeraanduiding, Gemeente en Partij) wijzen naar de kopie in RSGB `archief` of `Referentielijsten`. De levende kopie staat in 3.0.0 elders (bijvoorbeeld BAG). Een gefilterd object dat een bron BO noemt, gaat daarom naar de AI. Die zet de levende kopie op BO met `neemt_over_van` (de guid van de archiefkopie), zodat het oude BO zijn id en Object ID meeneemt naar de levende kopie. Dat overnemen hoort bij de export in blok 4.
+
+## Stand na blok 2 (2026-12-19)
+
+- **Groepen**: 8 oude groepen worden voortgezet onder hun nieuwe naam (Participatie als Inkomen, op besluit) en 16 vervallen: 10 technische groepen, en 6 die in 3.0.0 geen Domein-package meer zijn (Dienstverlening, Economie, Veiligheid en Vergunningen, Generiek, Inkomsten, Vermogen). Er staat niets meer open.
+- **Markering**: de 526 open objecten zijn beoordeeld: 99 BO en 426 geen BO, waarvan 129 als specialisatie van een BO (`specialisatie_van`), en één BO op besluit (Stadspas). Samen 312 BO's, waarvan 17 IMBOR-hoofdgroepen. Van de oude BO's worden er 214 geen BO, vooral onderdelen, fasen, statussen, referentietabellen, archiefkopieën en duplicaten.
+- **Nieuw veld** `bo_naam`: de naam van het BO als de GGM-naam elders een ander begrip is (Huishouden in Sociaal Domein Generiek → Feitelijk huishouden, Debiteur in Terug- en invordering → Invorderingsdebiteur). De export in blok 4 gebruikt die naam, en zet de GGM-naam in `GGM-naam`.
+- **Relaties** (met de nieuwe markering): 451 overgenomen, 40 vervangers te kiezen (2 al gekozen), 126 meldingen. Dat is het werk van blok 3.
 
 ## Aannames (benoemd)
 
