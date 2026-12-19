@@ -1,28 +1,32 @@
 # Handoff
 
-Overdracht naar de volgende Sessie (2026-10-18). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
+Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
 
-## GGM 3.0.0 (2026-12-18)
+## GGM 3.0.0 als GEMMA-GGM-model: blok 1 klaar
 
-- GGM 3.0.0 is de modelbron, met de releasenotes en het wijzigingslog als bron ([bronduiding](modellen/ggm/bronduidingen/model/2026-ggm-releasenotes-3-0-0.md)). Geen match verdwenen; geen GGM-terugmelding opgelost.
-- Nieuw register voor fouten in een release zelf: [release-terugmeldingen](modellen/ggm/release-terugmeldingen.md), met melding 1 (toelichting van Werknemer bij 504 IMBOR-objecttypen).
-- Volgende klus: de beoordeling van Graf herzien. Het GGM heeft nu *Graf* uit IMBOR 2025, als specialisatie van *Straatmeubilair*; dat raakt het data-object Graf en terugmelding 3. Denkniveau hoog, skill `gemma-archimate-model-update`.
+- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md). De stand, de aantallen en drie bijstellingen staan in het hoofdstuk *Stand na blok 1*.
+- Nieuwe bronnen met bronduiding: de twee GEMMA Online-pagina's en de specificatie ([bronduiding](modellen/ggm/bronduidingen/model/2026-vng-gemma-online-koppeling-met-ggm.md)), het huidige GEMMA-GGM-model ([bronduiding](modellen/ggm/bronduidingen/model/2026-vng-gemma-ggm-2024-12-13.md)) en de Bedrijfsarchitectuur-wiki ([bronduiding](modellen/ggm/bronduidingen/overig/2026-vng-bedrijfsobjectenwiki-bedrijfsobjecten.md)).
+- De parser kent nu `abstract` en de map van een diagram (`package_id`).
+- `tools/gemma_ggm.py` (`markeer`, `groepen`, `afleiden`, `open`, `check`) vult de registers in `modellen/ggm/gemma-ggm/`. Er staat nog geen oordeel van de AI in.
 
-## Stand van zaken
+## Volgende klus: blok 2
 
-- De regel "een gebeurtenis triggert geen gebeurtenis" is gecommit en goedgekeurd, en de export is opnieuw gemaakt (commits d34b6e38, 5dd56ffc en 169b22dd).
-- Nieuw plan: [plannen/2026-10-18-afleidbare-indeling.md](plannen/2026-10-18-afleidbare-indeling.md). De export laat een aggregatie van een groepering weg als het element al via een ander element onder die groepering te vinden is (de grondslagketen: *werkt uit* en *is grondslag voor*), in de Beleidsdomeinindeling en de Grondslagindeling. De besluiten van de redacteur staan in hoofdstuk 3, de voorbeelden in hoofdstuk 4 (97 van de 157 en 5 van de 20 aggregaties vallen weg).
+1. `groepen.yaml`: de 24 open oude groepen voortzetten (op de package: `oud`, `grond: oordeel`, `reden`) of laten vervallen (`uitkomst: vervalt`, `reden`).
+2. `markering.yaml`: de 526 open objecten beoordelen, per beleidsdomein, met `uv run python tools/gemma_ggm.py open --beleidsdomein "<naam>"` (IMBOR: `--imbor`). De criteria staan in het plan (*Hoe de AI oordeelt*). Schrijf `bo`, `grond: oordeel`, `reden` en bij nee `regel`. Bij twijfel: `bo: open` met `voorleggen`. Archiefkopieën: zet de levende kopie op BO met `neemt_over_van`.
+3. Draai `markeer` opnieuw (het oordeel blijft staan), dan `check`. Leg de twijfelgevallen in één bundel voor, met context en meerkeuzeopties. Schrijf het antwoord van de redacteur in `besluit:`.
+4. AKKOORD van de redacteur op de registers, daarna een commit met prefix `add`.
 
-## Volgende klus
+## Andere open klussen
 
-Het plan uitvoeren, hoofdstuk 5, stap 1 tot en met 7. Stap 1 (de vaste naam afdwingen) levert één afwijking op om voor te leggen: *is model voor (algemene plaatselijke verordening)*. Daarna: de open punten in [todo.md](todo.md), "Potentiële relaties, wat open blijft", en de begrippen die nog voor te leggen zijn (`ter-beoordeling.md`).
+- De beoordeling van Graf herzien (GGM 3.0.0 heeft *Graf* uit IMBOR 2025, als specialisatie van *Straatmeubilair*; raakt terugmelding 3). Denkniveau hoog, skill `gemma-archimate-model-update`.
+- [plannen/2026-10-18-afleidbare-indeling.md](plannen/2026-10-18-afleidbare-indeling.md), hoofdstuk 5, stap 1 tot en met 7. Denkniveau middel.
 
 ## Modeladvies
 
-De uitvoering is code in `tools/kennismodel.py` en `tools/archimate_export.py`, met tests, op een plan dat vastligt: denkniveau middel, met hoog voor de ankerbepaling (kringen, andere groepering) in stap 3. Begin een nieuwe Sessie: het interview heeft de context gevuld met analyses die nu in het plan staan.
+Blok 2 is oordeelswerk over ongeveer 550 objecten en groepen: denkniveau hoog. Begin een nieuwe Sessie, want deze heeft de context gevuld met analyses die nu in het plan en de registers staan.
 
 ## Startprompt
 
 ```text
-Lees wikis/gemma-archimate-model/handoff.md en wikis/gemma-archimate-model/plannen/2026-10-18-afleidbare-indeling.md. Voer hoofdstuk 5 van het plan uit, stap voor stap; de besluiten in hoofdstuk 3 gelden en worden niet opnieuw gevraagd. Leg de afwijkende relatienaam uit stap 1 voor zoals voor een architect (references/besluiten.md). Controleer de export na stap 7 tegen de voorbeelden in hoofdstuk 4. Commit per afgerond deel met een prefix (rules, tools, export) en commit-check.
+Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 2 uit: groepen.yaml en markering.yaml invullen volgens de criteria in het plan, per beleidsdomein met tools/gemma_ggm.py open; de besluiten van de redacteur in het plan gelden en worden niet opnieuw gevraagd. Leg alleen twijfel voor, in één bundel met meerkeuzeopties. Commit na AKKOORD met prefix add en commit-check.
 ```

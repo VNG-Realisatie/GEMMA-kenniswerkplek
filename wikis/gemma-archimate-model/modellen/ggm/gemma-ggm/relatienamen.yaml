@@ -1,0 +1,3756 @@
+# Register: vervangende BO-relaties waar een ongemarkeerd data-object tussen bedrijfsobjecten staat.
+# Het script (tools/gemma_ggm.py afleiden) schrijft naam, soort, buren en verder. De AI schrijft bij soort 'kies':
+# keuze (de GGM-guid van de relatie die vervanger wordt) en zo nodig label; bij 'melden' legt zij het voor.
+release: 2026-vng-ggm-3-0-0
+vervangingen:
+  EAID_01D90490_C76A_444a_BFCE_355AFC5FB012:
+    naam: Aanbesteding Inhuur
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_3FB9B466_D147_42d7_99D1_2D14A007D16C
+      naam: Gunning
+      relatie: EAID_27F22979_C7BD_47b1_B397_FB73EE85054D
+      relatienaam: mondt uit
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_BE6176A2_C180_4e8e_8CA5_83E21A1A70CC
+      relatienaam: eigenaar
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_E222FE00_25DF_45a1_9EA0_466D53792702
+      relatienaam: ''
+  EAID_BB135B0E_A2C2_4681_BD91_30863F8B3D70:
+    naam: Aankondiging
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+      relatie: EAID_AD975BE9_A0DA_49e6_A0C4_9569996A120F
+      relatienaam: mondt uit
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+  EAID_1CE06538_3F4A_45ac_AE86_30A4250D3608:
+    naam: Aanmelding
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+      relatie: EAID_DDEE33D2_4A9B_4b3e_9D49_0851DCA3461D
+      relatienaam: bevat
+    verder:
+    - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
+      naam: Schuldregeling
+    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
+      naam: Contactpersoon
+  EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96:
+    naam: Aanstellingscontract
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
+      naam: Werknemer
+      relatie: EAID_8AB912F9_CF51_4288_85FB_DC19C1E92659
+      relatienaam: heeft aanstellingscontract
+    - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
+      naam: Functie
+      relatie: EAID_B3C69ADB_9237_4bde_937C_8A9B873AD176
+      relatienaam: conform functie
+    - bo: EAID_81EFBDCE_E500_4090_A37A_D3F799517866
+      naam: Formatieplaats
+      relatie: EAID_C886E8C0_39ED_477b_A430_B7577E0A3238
+      relatienaam: toegewezen aan
+  EAID_208D605F_BDE5_700A_13F6_281C3303691F:
+    naam: Aanvraag
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_FDC54065_F9E7_4672_A9EB_6F0D15496F69
+      relatienaam: doet aanvraag
+    verder:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+  EAID_33E5EA10_F43A_4966_B9C1_875F0E2C1B52:
+    naam: Aanvraag Inkooporder
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_0EB48345_AE35_4691_B63D_F1814734DCBD
+      relatienaam: ''
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_4ADD200D_6946_4adb_8500_FBB1F6291E81
+      relatienaam: afhandeling
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_58461ED6_0889_4b28_8140_C1C120592AEE
+      relatienaam: betreft
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_6E0A612D_3FC1_4e4e_A882_307582C17A80
+      relatienaam: afgehandeld door
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_7CD3D99F_7481_4f29_A83F_B4BBCA24C6C0
+      relatienaam: vraagt aan
+    - bo: EAID_9FBF9FB8_B28D_4733_8443_607B8498F446
+      naam: Contract
+      relatie: EAID_8A886AB2_1EDA_4982_8EAD_4C7AC3A10631
+      relatienaam: betreft
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+      relatie: EAID_AD817D28_F4F3_47c6_AB94_EE00A505B132
+      relatienaam: 'mondt uit in '
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_EBC91C89_CF15_49bc_A3BF_05673D182F65
+      relatienaam: ingediend bij
+  EAID_63D30089_AD78_4c29_9D17_160FE4A242E8:
+    naam: Aanvraag verlenging Inburgeringstermijn
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_E07490AD_C5DE_4665_8540_92B19656A027
+      naam: Inburgeringstermijn
+      relatie: EAID_4D3479C4_B18A_4a5a_B528_D1A780EC7F4F
+      relatienaam: beoordeling Aanvraag
+    verder:
+    - bo: EAID_D9FAEFEC_2B8E_48dc_A1E8_E134754E9943
+      naam: InburgeringsAanbod
+    - bo: EAID_E2C66E88_930E_460f_93F8_8CD160DCEE15
+      naam: Inburgeringsplicht
+  EAID_66E2B5BA_44A0_4fde_AE33_E211EE4832C2:
+    naam: AanvraagOfMelding
+    soort: kies
+    buren:
+    - bo: EAID_266057AF_58BD_42e1_B4D5_16EB266B9B7A
+      naam: Leerling
+      relatie: EAID_48E22FD5_48A0_4b73_8F26_F9BCC6219B30
+      relatienaam: betreft
+    - bo: EAID_32DFC5DD_79D9_45d5_8F9D_7D5125961817
+      naam: School
+      relatie: EAID_C9573A24_CBB6_4eef_80CA_B9BDB0AE36CE
+      relatienaam: betreft
+  EAID_1F68C981_7E16_4368_8867_CA00AEB08A04:
+    naam: Aanvraagdata
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+      relatie: EAID_33411F61_D155_49df_9D6B_C945FDA65DF7
+      relatienaam: heeft data
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
+      naam: Bedrijfsproces
+  EAID_9547BC67_7488_4d9a_B651_2B69A62D789F:
+    naam: Activiteit Omgevingswet
+    soort: kies
+    buren:
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+      relatie: EAID_54AE48BD_8390_49e1_8C8C_3EEDFF82D0F0
+      relatienaam: heeft
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+      relatie: EAID_7F7FE836_F4D9_4584_BD7B_F8579984F9F7
+      relatienaam: Heeft
+  EAID_C14C1D0E_2EE3_4d79_B7AB_BC0B7686FEF4:
+    naam: Adresaanduiding
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_D0DBDEA3_0F2F_4648_87A6_307E6AED9561
+      relatienaam: verwijst naar
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_8A04280B_E0B4_4e36_B448_C99750393D0D:
+    naam: AdresseerbaarObject
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+      relatie: EAID_6AA6B25C_3D9B_4338_90DB_A098EBC3D7DF
+      relatienaam: bestaat uit
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_99C5ED4C_329B_43db_8A66_590333D7BA35
+      relatienaam: Heeft als hoofdadres
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+      relatie: EAID_BD3DB211_2AAC_4e65_BA58_7F7D92114407
+      relatienaam: heeft nevenlocatie in of op
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_E8F07323_40F0_461d_A545_8C770787F3B2
+      relatienaam: Heeft als Nevenadres
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+      relatie: EAID_FA06B395_BB5E_466e_9989_A5038824E0B0
+      relatienaam: heeft hoofdlocatie in of op
+  EAID_0F06241B_EBEF_4053_33E4_263C236F76FC:
+    naam: Aflossingsafspraak
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_196161F4_8372_6334_AF08_263C236F7A38
+      naam: Aflossing
+      relatie: EAID_07ABABBC_951B_E467_C8E1_263C2773145F
+      relatienaam: Aflossingsafspraak bevat Aflossing
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+      relatie: EAID_0899EA37_BE4E_4523_61AF_263C258628E7
+      relatienaam: Aflossingsafspraak betreft Vordering
+    - bo: EAID_234EB82E_9EC6_5904_2634_263C0A957ADF
+      naam: Aflossingsplan
+      relatie: EAID_19DD45DC_5AA9_FABD_50DC_263C24621B6C
+      relatienaam: bevat
+  EAID_73FB5212_40ED_40dc_B837_36588840445A:
+    naam: Agendapunt
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+      relatie: EAID_1C2E6D7B_B9F0_48a9_9EB6_C68727E25A65
+      relatienaam: hoort bij
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+      relatie: EAID_4A5F49E9_B2F8_4ee3_AFE4_963CAF4FB6F4
+      relatienaam: heeft
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+      relatie: EAID_5A64B46B_96A6_4f1c_B92A_44B925160E61
+      relatienaam: behandelt
+  EAID_E09E5B44_4D39_455a_B0A5_390A63AC0C43:
+    naam: Archief
+    soort: kies
+    buren:
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+      relatie: EAID_2907D6A4_5E68_4260_888D_6A2F4DBED03F
+      relatienaam: is onderdeel van
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+      relatie: EAID_B592184C_6739_49fe_9E13_B8D972C049AA
+      relatienaam: heeft
+  EAID_2C230EE7_036D_48be_B82A_FF45598170F7:
+    naam: Artefact
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
+      naam: Vondst
+      relatie: EAID_F624D2ED_D364_4c68_A21F_606BF07EC1A3
+      relatienaam: bevat
+    verder:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+  EAID_764CE125_55C1_480d_90BA_745484CF3FC0:
+    naam: Bankafschriftregel
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+      relatie: EAID_C80A3916_7A36_4443_B0C8_A936E6C9DAED
+      relatienaam: komt voor op
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+  EAID_03EFE25A_4FE5_1447_088D_262C4A161776:
+    naam: Bankrekening
+    soort: kies
+    buren:
+    - bo: EAID_196161F4_8372_6334_AF08_263C236F7A38
+      naam: Aflossing
+      relatie: EAID_40359756_fbbf_4ee1_ac08_405f1cd42474
+      relatienaam: Aflossing is gedaan vanuit Bankrekening
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_B98AB9C6_7293_45b7_B79C_2393E0237D12
+      relatienaam: bezit
+  EAID_D87012E0_D2EB_4333_AD6C_1E43E6857304:
+    naam: Bankrekening
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+      relatie: EAID_2CBFE5D9_98CF_48c2_B012_8C47E8059937
+      relatienaam: van
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+      relatie: EAID_DBB3CA78_D0F1_42b0_A19B_05524EF200C0
+      relatienaam: naar
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+  EAID_A784A0ED_4451_4a92_B7C8_ABE528BA898F:
+    naam: Batch
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+      relatie: EAID_B90C1086_1ADC_4b38_9B54_A709EBB2DAE3
+      relatienaam: heeft herkomst
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+  EAID_14E4AF23_21E9_412a_B78D_C208EE9F419D:
+    naam: Bedrijfsprocestype
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
+      naam: Bedrijfsproces
+      relatie: EAID_E2A9D50C_A97B_4a16_B459_6AF2C5E70523
+      relatienaam: is van
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+  EAID_87964E36_9FEE_4b8f_A053_C4EDAF000646:
+    naam: Begrotingregel
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+      relatie: EAID_0B0D5623_4072_49bc_857A_F583A1C9B9CA
+      relatienaam: betreft
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+      relatie: EAID_321293B0_DD5B_4fca_8289_FEF35DE4D09C
+      relatienaam: betreft
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_54C3102E_985B_4020_8B24_0F9D111C55DB
+      relatienaam: betreft
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+      relatie: EAID_6D11AF80_239E_4525_8000_2717D074149D
+      relatienaam: heeft
+  EAID_9E01AD8B_D856_4a58_9CE1_06C70F628350:
+    naam: Belijning
+    soort: kies
+    buren:
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+      relatie: EAID_D1CABCB9_BCC0_4288_96F7_C66C76C6D252
+      relatienaam: heeft
+    - bo: EAID_D1889096_CC76_48a8_A9DF_8151FFF1E0AC
+      naam: Veld
+      relatie: EAID_E0398E9C_B2DD_403a_98FC_EBB0A8851598
+      relatienaam: heeft
+  EAID_975C3DA3_930A_49d8_B54F_2A560DC2AD5A:
+    naam: Beschikte Voorziening
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_EAAF2F59_6BC0_4243_B126_A8E604B32C5E
+      naam: Voorziening
+      relatie: EAID_21C88910_836E_4469_B652_8359A6183C8C
+      relatienaam: is voorziening
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
+      naam: Beschikking
+      relatie: EAID_2692726B_3EC8_43f0_A1EF_492B29B6AF55
+      relatienaam: heeft voorzieningen
+    - bo: EAID_01ECE551_A7B0_4b99_B6E7_F654D6AC15D5
+      naam: Toewijzing
+      relatie: EAID_3B93901B_8280_44f1_8D68_F27250F93A89
+      relatienaam: Toegewezen Product
+    - bo: EAID_84FE9B56_158D_4b65_BCC1_5FE29D071FCC
+      naam: PGB-Toekenning
+      relatie: EAID_521168CE_11F7_4535_9176_B3112230C519
+      relatienaam: betreft
+  EAID_B65280CD_3429_4966_AD2D_CB3EE76EE2E8:
+    naam: Beslissing
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_266057AF_58BD_42e1_B4D5_16EB266B9B7A
+      naam: Leerling
+      relatie: EAID_5CD65CEA_FA82_48e6_AE24_33C9638A1BE3
+      relatienaam: betreft
+    - bo: EAID_B369B374_F560_4ea6_9A8B_DBBCB4961EFF
+      naam: Leerplichtambtenaar
+      relatie: EAID_610BCAE9_CF8A_4f13_9BE5_8CA2F4E5A937
+      relatienaam: behandelaar
+    - bo: EAID_32DFC5DD_79D9_45d5_8F9D_7D5125961817
+      naam: School
+      relatie: EAID_EAE2E17D_3BF0_41ec_8ADC_0EED4B925F6D
+      relatienaam: betreft
+  EAID_16FB8171_A9ED_4027_A663_C035509501C8:
+    naam: Betrokkene
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_066348C0_B9D0_49ba_A200_75D0213B2FB4
+      relatienaam: oefent uit
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_19608E86_9614_4a15_A3CE_8FC5D0508750
+      relatienaam: is
+    - bo: EAID_A3DAD553_0E55_4256_824B_CDB5E12CB545
+      naam: Klantcontact
+      relatie: EAID_4F9D5F50_DE94_480e_BE89_958A1FFF824B
+      relatienaam: heeft klantcontacten
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_6B62BEFD_0485_4a41_9C55_A1480F0DF153
+      relatienaam: is
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+      relatie: EAID_90A5DA8A_9CBA_444a_93C8_9665C5DF1A99
+      relatienaam: is
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_F096C1D1_2139_414d_AF41_CDC5AB0453EE
+      relatienaam: is
+  EAID_BE147761_326E_4859_9366_5157CE865EC1:
+    naam: Bouwdeelelement
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_C5AA8835_219D_4bfa_85EF_8BA45F732BCD
+      naam: Werkbon
+      relatie: EAID_171A032E_1B57_4780_A993_4E676DD67B5B
+      relatienaam: betreft
+    verder:
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_A110896B_0CAD_46cf_9226_840DEE3328F0
+      naam: MJOP
+  EAID_452312FD_05FB_4abc_A48B_C605F7E3E193:
+    naam: Bruikleen
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+      relatie: EAID_F84FAC06_CCCA_41b9_A510_916928881915
+      relatienaam: betreft
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_67CC2144_6B88_433c_853D_07379C66D6CF:
+    naam: Buurt
+    soort: kies
+    buren:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_8C85AD33_E957_4c18_AC13_770D41B51F57
+      relatienaam: zonder verblijfsobject ligt in
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+      relatie: EAID_B29149D6_F8A3_4e94_8A7E_4A63AE9530B4
+      relatienaam: ligt in
+  EAID_6A4CF470_3B0E_4141_9DB6_C9E8A525CB49:
+    naam: CPV-code
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+      relatie: EAID_FA4F75BB_DBC5_47b3_90F1_0AC75F94E634
+      relatienaam: valt onder
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3FB9B466_D147_42d7_99D1_2D14A007D16C
+      naam: Gunning
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+  EAID_6CA060D0_C5AC_4b50_8B64_00DCAEA7EF48:
+    naam: Categorie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_82CD954D_A9E0_4405_BE91_C15C3F01E6D6
+      relatienaam: gekwalificeerd
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3FB9B466_D147_42d7_99D1_2D14A007D16C
+      naam: Gunning
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+  EAID_3BF6985C_06AB_4cfc_9A0E_5CC37C224245:
+    naam: Contact
+    soort: kies
+    buren:
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_C836212C_BD57_42b6_B51D_E49EA2853F66
+      relatienaam: met
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+      relatie: EAID_F74AC804_79E6_40a6_992F_C50B4F045C90
+      relatienaam: bij
+  EAID_0A7769C7_FE3E_45eb_A644_22E5CB207B42:
+    naam: Containertype
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
+      naam: Container
+      relatie: EAID_A3FEE3DD_1148_4a7e_A133_1DAA02D2F1EA
+      relatienaam: soort
+    verder:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+  EAID_107E216A_17F2_DFCA_EAFE_263C7FFC912E:
+    naam: Debiteur
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+      relatie: EAID_1408C1CF_F630_64E6_4C2F_263C138FAC11
+      relatienaam: Debiteur heeft Vordering
+    - bo: EAID_234EB82E_9EC6_5904_2634_263C0A957ADF
+      naam: Aflossingsplan
+      relatie: EAID_1624B655_157F_D9F5_640E_263C266D2F4E
+      relatienaam: heeft
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_8E8DA387_26C8_4a71_BC2C_6DC5FA6F6C8B
+      relatienaam: verwijst
+  EAID_F73F6BFE_9CFE_4497_80E3_CADAA344CF69:
+    naam: Declaratieregel
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_01ECE551_A7B0_4b99_B6E7_F654D6AC15D5
+      naam: Toewijzing
+      relatie: EAID_7D705C7A_3508_43e3_B862_6C76A6FC5BA5
+      relatienaam: is op basis van
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_D2A64BBB_CF64_4e28_9FF7_5BB5A5122207
+      relatienaam: betreft
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
+      naam: Beschikking
+      relatie: EAID_E9CC210C_B151_47b6_A5BA_AC4E849EB25E
+      relatienaam: is voor
+    - bo: EAID_5E542F35_E413_49c4_8FB7_335B6BE9667A
+      naam: Declaratie
+      relatie: EAID_F136689A_92FE_4e0d_973C_2636E57C7825
+      relatienaam: valt binnen
+  EAID_1B65D674_DC17_40e8_B663_85DA82FD7E94:
+    naam: Deelproces
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
+      naam: Bedrijfsproces
+      relatie: EAID_E3A29593_7D11_45b6_8760_C93326BC40D1
+      relatienaam: is deel van
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+  EAID_022154F4_817D_0DFB_5FFC_281C33037384:
+    naam: Dienst
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_FEB7633D_30CF_4343_B4B4_3AF3A1CA2956
+      relatienaam: neemt dienst af
+    verder:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+  EAID_D41DCE2D_4AD5_45b8_9527_EC416F4A4CC7:
+    naam: Examenonderdeel
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_DCE46ABA_613D_4204_86F4_35F517FF680F
+      naam: Examen
+      relatie: EAID_07D6B7FF_09FC_4f30_B4CF_85EE247E38B9
+      relatienaam: ''
+    - bo: EAID_C31D4A7E_1F25_4b85_B49C_AEC45EB3DB54
+      naam: Vrijstelling
+      relatie: EAID_4A22D6DF_64B2_464e_9C4D_FED046CC57E0
+      relatienaam: vrijstelling voor
+    - bo: EAID_3F5932BD_C721_402d_8154_74A1CE097825
+      naam: Ontheffing
+      relatie: EAID_5423D12F_B004_4fa9_ABC0_0ABADB27A103
+      relatienaam: ontheffing voor
+  EAID_65E960EA_CC92_4af1_AF2B_B4625FA6AEA0:
+    naam: Factuurregel
+    soort: kies
+    buren:
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+      relatie: EAID_51DC55CF_9A6B_47FF_8093_AA58ACF32052
+      relatienaam: in rekening gebracht op
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+      relatie: EAID_8FF67C2D_BF63_4860_9E51_C4BF24F61872
+      relatienaam: heeft
+  EAID_B598FF22_CDD0_486f_B528_99421D0FA608:
+    naam: FormulierInhuur
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_016A253A_7D21_4e89_88A5_30B317D2DFEF
+      relatienaam: ''
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_1F7EF4DB_E751_47a9_A960_CF2846AF6B3E
+      relatienaam: heeft
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_CD6BDEB3_A2D0_48e6_9AF3_9269C7BAD5AB
+      relatienaam: aanvrager
+  EAID_1D87490A_9F07_424f_BE6F_5E9C11376B05:
+    naam: FormulierVerlengingInhuur
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_020F2F9A_BDA8_40a3_8E83_85752A9D1CE7
+      relatienaam: aanvrager
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+      relatie: EAID_5D27EFEE_7414_4083_B02C_A9F6D5F1D578
+      relatienaam: betreft
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_5EA0C45F_50B0_43bb_9481_B6A2854026FF
+      relatienaam: ''
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_62481646_A5FD_404a_8716_91401BCA31F5
+      relatienaam: ingehuurd via
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_DE937028_151F_4bb6_B28A_4C0F5C7155C4
+      relatienaam: betreft
+  EAID_0567826D_81EE_4bbd_8D62_3073B74CDF11:
+    naam: Formuliersoort
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+      relatie: EAID_B6781FDB_E6F4_4ecb_B251_A072A105B0F2
+      relatienaam: 'aanvraag met '
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
+      naam: Bedrijfsproces
+  EAID_7FE4B466_B051_4068_9ED1_6E60C3B2DBAD:
+    naam: Foto
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+      relatie: EAID_1F08C810_A491_4e07_B859_C3D4EDEBA557
+      relatienaam: monument fotos
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_C9DD308F_7EA7_4c1a_BC7D_68077692C113:
+    naam: GeboorteIngeschrevenNatuurlijkPersoon
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_D21570BA_A563_482c_8387_A04B7B79C393
+      relatienaam: heeft plaatsgevonden in
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_C5B5AF34_2388_4c5c_987C_FCA542BDF6C5:
+    naam: Gebruik
+    soort: kies
+    buren:
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+      relatie: EAID_CF1B59F5_06C4_4051_90F9_464845AAAD61
+      relatienaam: leidt tot
+    - bo: EAID_BE5E10D0_FD83_4b0a_B5D2_4A7EE6B9C53B
+      naam: Sportlocatie
+      relatie: EAID_FEE4F19C_20E9_4d0f_A699_7CE7ADB6D2A0
+      relatienaam: betreft
+  EAID_02BDED5E_9106_4aed_94C2_513689353284:
+    naam: Gemachtigde
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+      relatie: EAID_6F32D49E_6315_4594_9D48_76649170C2FD
+      relatienaam: is gemachtigd door
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_B0D9792B_46E7_4b88_B267_C72691616733:
+    naam: Gemeente
+    soort: kies
+    buren:
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+      relatie: EAID_15A8C8EF_84C3_4ed7_AB51_28EEC9AE9DC6
+      relatienaam: onder verantwoordelijkheid van
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+      relatie: EAID_5F26AFF9_ADDC_4234_AB26_A3E9201A2CAF
+      relatienaam: 'is gekoppeld aan '
+  EAID_C18BB25F_536F_4b80_BC7C_7855DF2D7389:
+    naam: Gezagsverhouding
+    soort: kies
+    buren:
+    - bo: EAID_AF9534B0_7CBD_4061_9276_A7B6698B383A
+      naam: IngeschrevenPersoon
+      relatie: EAID_0D87F27E_E5EB_43a3_878B_AFB68A1EBFF8
+      relatienaam: gezaghebbende
+    - bo: EAID_AF9534B0_7CBD_4061_9276_A7B6698B383A
+      naam: IngeschrevenPersoon
+      relatie: EAID_3C878B83_AE40_4f69_B528_95EBF2BB9FD1
+      relatienaam: betreft
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+      relatie: EAID_D21F5811_E606_4d58_944D_BC16655D3C52
+      relatienaam: gezaghebbende
+  EAID_3BBB3264_592A_4d8c_A741_C2A3C38E3932:
+    naam: Historisch Persoon
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+      relatie: EAID_3E839A6C_553C_4d8f_9E43_AEFAB5959C2C
+      relatienaam: heeft verbinding
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_0EEAF579_3F47_4551_B9F9_7367280EB3EB:
+    naam: Hoofdrekening
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_0D4DE7F7_8FFF_46fb_93EF_75C59A40402E
+      relatienaam: heeft
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+      relatie: EAID_8BE77D7B_E711_4db7_908F_04A150D26AB9
+      relatienaam: heeft
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+      relatie: EAID_BB1A104B_5484_454b_AE35_AA96D5BBAE72
+      relatienaam: wordt geschreven op
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+      relatie: EAID_D83126B9_06B7_4d92_AEB4_0A4E83CD17F8
+      relatienaam: heeft
+  EAID_FFAA30D3_91C2_44aa_B52D_B21C51DB0326:
+    naam: Hoofdstuk
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+      relatie: EAID_A9F63505_885F_4702_8652_2374F2A395FD
+      relatienaam: heeft
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+  EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E:
+    naam: Huishouden
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_84E3BDE3_49ED_4f04_BD2D_F6030EE3EDC5
+      relatienaam: maakt onderdeel uit van
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_989DE1A0_BB83_4b84_9101_66823D7E6945
+      relatienaam: maakt onderdeel uit van
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_D2DD4C21_DB8A_4363_BAE9_8B334918F116
+      relatienaam: heeft als adres
+  EAID_4942AB0A_804B_4043_BD3C_7F65E2D697E0:
+    naam: Idealisatie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+      relatie: EAID_FEF715EB_9E4F_42a4_8BF6_EE782C66738B
+      relatienaam: heeft idealisatie
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_EE5472C2_193E_4432_B175_78D6DF1D357B:
+    naam: Inburgeraar
+    soort: kies
+    buren:
+    - bo: EAID_D9FAEFEC_2B8E_48dc_A1E8_E134754E9943
+      naam: InburgeringsAanbod
+      relatie: EAID_40558423_3CC2_455c_A9DD_AC4F8CAA30D3
+      relatienaam: voor
+    - bo: EAID_E2C66E88_930E_460f_93F8_8CD160DCEE15
+      naam: Inburgeringsplicht
+      relatie: EAID_DD96E8B4_4622_4a34_B2AC_A9C7363709EB
+      relatienaam: heeft een
+  EAID_13119DEC_D451_4bec_BB37_7B1944ACCA9D:
+    naam: Indeling
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+      relatie: EAID_9608D483_4A70_43a3_A08A_94E36A899845
+      relatienaam: valt binnen
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+  EAID_7CC8C026_91CB_422c_84C6_90401889F260:
+    naam: InformatieEnAdvies
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+      relatie: EAID_D8ABD97B_BF36_4e56_840D_8ACB3FF67BD2
+      relatienaam: bevat
+    verder:
+    - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
+      naam: Schuldregeling
+    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
+      naam: Contactpersoon
+  EAID_ACC7A392_9A16_42a8_A58E_1E8E6826B2D0:
+    naam: Informering
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_E23DE89E_E65E_449a_AF92_470FAA5C1FD9
+      relatienaam: informering
+    verder:
+    - bo: EAID_B852AF03_A5E0_4148_AFC1_108509FF8BBD
+      naam: Zorgmelding
+  EAID_170AF8F5_8952_407a_91C4_EAF910DE3304:
+    naam: Inkooppakket
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+      relatie: EAID_2C43B3E5_866D_4e62_9F6B_129BB99B685E
+      relatienaam: heeft
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3FB9B466_D147_42d7_99D1_2D14A007D16C
+      naam: Gunning
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+  EAID_F20A11B2_0C6F_4a52_95BF_AB73997C3378:
+    naam: Intake
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+      relatie: EAID_BF1AD39A_BA6A_450e_AE28_45C902694D2F
+      relatienaam: bevat
+    verder:
+    - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
+      naam: Schuldregeling
+    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
+      naam: Contactpersoon
+  EAID_0897E8F8_77FF_DE35_D40E_28FC069F6910:
+    naam: Interventieverzoek
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_1BCE2533_656D_D59B_6ECD_28FC06D8D601
+      naam: Interventie
+      relatie: EAID_1E3D3616_9089_2A1D_4FBF_28FC089977C5
+      relatienaam: initieert
+    verder:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+    - bo: EAID_196161F4_8372_6334_AF08_263C236F7A38
+      naam: Aflossing
+    - bo: EAID_234EB82E_9EC6_5904_2634_263C0A957ADF
+      naam: Aflossingsplan
+  EAID_0A9D7FDF_4271_2DBE_58D2_28F9CE6C00A4:
+    naam: Invorderingsbasis
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_234EB82E_9EC6_5904_2634_263C0A957ADF
+      naam: Aflossingsplan
+      relatie: EAID_1AADF3B2_BCF5_C7B1_6E79_28FC0756152E
+      relatienaam: is gebaseerd op
+    verder:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+  EAID_532191CA_13CC_4500_93C9_54AB2862F38D:
+    naam: Inzet
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
+      naam: Functie
+      relatie: EAID_BA44BA34_41E8_4faf_8D8E_7693BCC345B3
+      relatienaam: inzet voor functie
+    verder:
+    - bo: EAID_631FEEF1_88D3_4d18_ADB2_BF999068493E
+      naam: Balieafspraak
+    - bo: EAID_81EFBDCE_E500_4090_A37A_D3F799517866
+      naam: Formatieplaats
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_A3DAD553_0E55_4256_824B_CDB5E12CB545
+      naam: Klantcontact
+    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
+      naam: Werknemer
+  EAID_5DC6EA71_272C_4392_BA5E_5C97DC3CA9D9:
+    naam: KadastraleMutatie
+    soort: kies
+    buren:
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+      relatie: EAID_1A349697_B524_49b7_B513_DEC2BA5ACE19
+      relatienaam: heeft betrekking op
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+      relatie: EAID_B09220C0_32E3_49c3_8743_A349EC1DBEEC
+      relatienaam: betrokkenen
+  EAID_9775E778_DBF8_4122_94CE_551466B62F46:
+    naam: KadastraleOnroerendeZaak
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+      relatie: EAID_0B49106E_8E0D_4868_AD7B_FBE77EA922D9
+      relatienaam: betreft
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+      relatie: EAID_2BE9BA3F_23CF_4095_84AC_068C9CE16747
+      relatienaam: rust op
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+      relatie: EAID_3D506CBC_2417_4aee_83A2_EC872CC303C7
+      relatienaam: rust op
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+      relatie: EAID_59A9090E_CF7A_4e6f_91E1_592085B0DA94
+      relatienaam: betreft
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+      relatie: EAID_F439C704_DBE5_4b8e_9E90_EC979F1F360D
+      relatienaam: bevat
+  EAID_75B4E818_5ECD_45c5_98F9_66F57FC6117E:
+    naam: Kandidaat
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_3FB9B466_D147_42d7_99D1_2D14A007D16C
+      naam: Gunning
+      relatie: EAID_2412AD35_118A_4a10_92A6_B4381CC94130
+      relatienaam: betreft
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_6918E1EE_EC2B_45c6_BC35_693CEB3C30F1
+      relatienaam: biedt aan
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_C5DF9BC2_DA59_4e82_942B_E27F2E5E1E3F
+      relatienaam: betreft
+  EAID_07FE66E8_8316_406b_A590_922C2E7B4305:
+    naam: Klacht Leerlingenvervoer
+    soort: kies
+    buren:
+    - bo: EAID_266057AF_58BD_42e1_B4D5_16EB266B9B7A
+      naam: Leerling
+      relatie: EAID_26655188_F699_4467_B728_12C6D42B61DF
+      relatienaam: betreft
+    - bo: EAID_613E192A_D0F2_4e67_BE73_51C09197EE3D
+      naam: Vervoerder
+      relatie: EAID_D6AE47CD_3BE5_492a_A143_A29C3B3F38EA
+      relatienaam: betreft
+  EAID_881F95F7_7096_49ab_B1CA_4D9FA93BB4A9:
+    naam: Klantbeoordeling
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_0684D5EF_2ED0_4667_91FB_BA90F35EE98E
+      relatienaam: heeft
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_38EA370E_4A5A_42fc_9CFC_4D0E53E8A0CC
+      relatienaam: heeft
+    - bo: EAID_4B871112_CB41_4bfb_BD43_117C63D31BB4
+      naam: ProductOfDienst
+      relatie: EAID_75DA4113_4927_43d1_A910_B2ECE6D51B65
+      relatienaam: heeft
+  EAID_AB2AED85_D2B0_45cf_9B1F_C6005E894494:
+    naam: Kwalificatie
+    soort: kies
+    buren:
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_05D2D9C8_7433_4221_9EEF_612ACFFDC656
+      relatienaam: heeft
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+      relatie: EAID_0BBACB1A_E170_478c_9E82_56E273D340A2
+      relatienaam: betreft
+  EAID_5CC59215_5A63_4ef8_9D64_C4FAC0619121:
+    naam: Leefsituatie
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_513A944D_0FEC_4f78_B290_63274D22C58C
+      naam: WSNP-traject
+      relatie: EAID_A68DF820_8014_4a30_8022_CE9F8A9792B9
+      relatienaam: heeft
+    - bo: EAID_AA004853_3565_4634_A434_BD7F36ED0B1A
+      naam: Ondernemer
+      relatie: EAID_C739EA01_6D8B_47ae_8C2B_17166344081F
+      relatienaam: is
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_F561EA37_67B5_48d6_89C7_793BE8C31A4A
+      relatienaam: heeft financiele situatie
+  EAID_51A266C7_3BDA_457c_9A32_CD1B166CA5BF:
+    naam: Leverancier
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_01ECE551_A7B0_4b99_B6E7_F654D6AC15D5
+      naam: Toewijzing
+      relatie: EAID_65B6883C_78DF_48b7_BC4E_C6FDCC1B9E2A
+      relatienaam: levert voorziening
+    - bo: EAID_9FBF9FB8_B28D_4733_8443_607B8498F446
+      naam: Contract
+      relatie: EAID_77CD93A7_63DA_4704_BEFB_E6171E770244
+      relatienaam: heeft
+    - bo: EAID_F0CE97B6_3004_4424_A0AA_5034BC0144D1
+      naam: Levering
+      relatie: EAID_8C14443A_7D04_4c37_B966_C3B55F35C468
+      relatienaam: leverde prestatie
+    - bo: EAID_5E542F35_E413_49c4_8FB7_335B6BE9667A
+      naam: Declaratie
+      relatie: EAID_CC023CF5_CF29_43e1_8F6A_F1B4614306D2
+      relatienaam: Ingediend door
+  EAID_117A52E7_D317_92C3_C4DB_281C33034B40:
+    naam: Leveringscomponent
+    soort: kies
+    buren:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+      relatie: EAID_13C50E34_63F5_1B7C_C8B3_27105BFE75AB
+      relatienaam: Leveringscomponent levert Vordering
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_AE74E4E1_6E71_4998_BBD4_046C3475AB34
+      relatienaam: heeft
+  EAID_79284529_B817_4e3f_BE51_AEAFC60BDE44:
+    naam: Locatie
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+      relatie: EAID_552A06F1_91B6_4510_96FC_82C5E0C72951
+      relatienaam: is verbonden met
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+      relatie: EAID_6DFEF1A2_B0BA_490d_AEC6_A4C777385616
+      relatienaam: betreft
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+      relatie: EAID_A05AFA08_D35E_4e53_A353_272267025927
+      relatienaam: werkingsgebied
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+      relatie: EAID_D87D2273_95F5_41bd_A11A_2EB5E4686B22
+      relatienaam: verwijst naar
+  EAID_7F4E17A3_0EC2_4bee_B4E0_BFA26D653EB9:
+    naam: Locatie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
+      naam: Container
+      relatie: EAID_B6A165E1_F6F2_447a_83F3_8786CC50D691
+      relatienaam: heeft
+    verder:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+  EAID_0B3F8A89_F21E_4bea_9620_8D6713AB632C:
+    naam: LocatieaanduidingWozObject
+    soort: kies
+    buren:
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_42CA7FC6_306E_47b1_9490_3A13CA9CAC3F
+      relatienaam: verwijst naar
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+      relatie: EAID_F2BB0B84_CC53_4d49_8F47_BF8032EF63DB
+      relatienaam: heeft
+  EAID_8A02DCF5_E568_4d45_96A2_FD4FB53F414C:
+    naam: Melding
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+      relatie: EAID_0C4C7705_5F76_417a_B326_E721AFB72ADB
+      relatienaam: betreft
+    verder:
+    - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
+      naam: Container
+  EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA:
+    naam: Melding
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_05380CFB_6F3C_40c5_9160_8D12D5D9E210
+      relatienaam: melder
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_7D663D6E_58EA_4f60_8A11_B5611B740A67
+      relatienaam: melder
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_B951DEE9_57EB_4a05_84CD_B18D4FB633E6
+      relatienaam: uitvoerder
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_D803E782_8DBB_4c45_91DD_56860F16EE69
+      relatienaam: uitvoerder
+  EAID_CB0A6B53_D263_459e_8C28_AD97E5552FFF:
+    naam: Mutatie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_4A07878B_1FE7_48d9_BBF1_C4D18F299E2B
+      relatienaam: heeft betrekking op
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+  EAID_551A527B_A2E2_4409_968B_D1BE4612EB3C:
+    naam: Nazorg
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+      relatie: EAID_F328542A_BE43_4ef0_B79E_97AC441F7BE8
+      relatienaam: bevat
+    verder:
+    - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
+      naam: Schuldregeling
+    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
+      naam: Contactpersoon
+  EAID_31A87864_6CE0_4e93_A493_ECD0FBDD4461:
+    naam: Nummeraanduiding
+    soort: kies
+    buren:
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+      relatie: EAID_A152F8E6_989C_4a51_8D83_A7FBE21305DE
+      relatienaam: ''
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+      relatie: EAID_EC366E53_F18A_4208_AAFD_A255250D2F6A
+      relatienaam: heeft als locatie-adres
+  EAID_91F9D39E_0322_42c6_AE7F_5027B36F3EC3:
+    naam: Object
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+      relatie: EAID_012E0E79_E6CE_4524_8869_650547508733
+      relatienaam: is
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+      relatie: EAID_0830350C_FF0C_43d0_8A9A_842171749C87
+      relatienaam: is
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+      relatie: EAID_2CA9E920_CD4C_432e_9A5E_44F84F706FAE
+      relatienaam: is
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_3891E5AC_DA6D_445c_BC0A_D70AE3450F0E
+      relatienaam: betreft
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+      relatie: EAID_4104376C_1AD6_4103_A360_B0C6C7B11452
+      relatienaam: is
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+      relatie: EAID_9142C2DC_9D2F_41b8_AD21_7C22ADF570E1
+      relatienaam: is
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+      relatie: EAID_92A22D30_408A_441f_81CD_1C5F1024FA59
+      relatienaam: is
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+      relatie: EAID_93320AED_D823_4ac6_BD19_2C55AFE2D453
+      relatienaam: Is
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+      relatie: EAID_B5707E27_09A9_44de_933A_FAF7D8613113
+      relatienaam: is
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+      relatie: EAID_C8CB03FB_9768_4e98_9EFE_8A07021867E7
+      relatienaam: is
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+      relatie: EAID_DACA45FB_FC4C_4e34_AC69_09811CE65CDF
+      relatienaam: is
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_E471E71D_D793_403d_BDE8_69BF54783133
+      relatienaam: is
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_E9AA24B1_EE12_49cc_8CA9_7930E154DD9D
+      relatienaam: is
+  EAID_3EA09322_144A_407d_86C4_FCC8C041C826:
+    naam: Objectrelatie
+    soort: kies
+    buren:
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+      relatie: EAID_B9AF179F_CA5C_4aa9_87C8_DE0731990450
+      relatienaam: heeft
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+      relatie: EAID_DCEBD762_19C5_4cdf_B69F_EF03366FAFF9
+      relatienaam: heeft
+  EAID_1EF1AC66_9563_4cdd_AE78_0878D651907A:
+    naam: Offerteaanvraag
+    soort: kies
+    buren:
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+      relatie: EAID_11E96BA6_1358_47d9_A851_0EDC29AA3E2A
+      relatienaam: betreft
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_6F34B2D2_6257_4faa_87EE_E38F35C9B1A0
+      relatienaam: gericht aan
+  EAID_053B594A_5E45_4413_9339_D2D026ECCE20:
+    naam: Omgevingsvergunning
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_D857E285_1EA3_4ba3_9614_5FACAC8BA133
+      naam: Plan
+      relatie: EAID_707A174E_91B3_4f85_9EAC_E0DC257E60B3
+      relatienaam: betrekking op
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+  EAID_2FC6C6EB_DF35_49e6_9694_1B8BD53537B0:
+    naam: Omgevingswaarderegel
+    soort: kies
+    buren:
+    - bo: EAID_F90F8E5E_7402_4c44_AC69_91A4175E5D47
+      naam: Omgevingsnorm
+      relatie: EAID_4AC0AAC1_7D95_463c_896B_6558A4B2BFB5
+      relatienaam: beschrijft
+    - bo: EAID_6B1F7274_19A7_4349_835E_85CBEFFEE35A
+      naam: Omgevingswaarde
+      relatie: EAID_D3B8659A_948C_4924_ADA3_02D6302838B7
+      relatienaam: beschrijft
+  EAID_F47ACE79_C476_479f_A3A3_729E65AF3D32:
+    naam: Onderwijsloopbaan
+    soort: kies
+    buren:
+    - bo: EAID_266057AF_58BD_42e1_B4D5_16EB266B9B7A
+      naam: Leerling
+      relatie: EAID_32D089B1_51D3_4720_B2BC_E5475EE62FA3
+      relatienaam: heeft
+    - bo: EAID_32DFC5DD_79D9_45d5_8F9D_7D5125961817
+      naam: School
+      relatie: EAID_FA07FA3D_3EC3_450e_8FE0_766875D7CC5F
+      relatienaam: kent
+  EAID_5DB3AE05_D225_403e_B376_F163CD463ECF:
+    naam: Onderzoek
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_1F9E8A7E_8156_4e0a_8DAB_3C10605BFB19
+      relatienaam: objectidentificatie
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_5B3FA5AC_04C1_48ed_8BAD_5C13734EDF0F
+      relatienaam: objectidentificatie
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+      relatie: EAID_7189D7CE_B76E_48ce_966C_9AB15B106A5F
+      relatienaam: objectidentificatie
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_DF16BEEE_FECB_48d9_B4D1_1F9E4CB9B23C
+      relatienaam: objectidentificatie
+  EAID_10E7F112_407D_4099_9CC7_F6B53DD094BF:
+    naam: OntbindingHuwelijk/geregistreerdPartnerschap
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_597C9BB7_1AA0_4e62_BC7C_C8E6379DDD0B
+      relatienaam: is ontbonden in
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_FB13857C_C695_4b53_8060_BACFA0E16950:
+    naam: OpenbareRuimte
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+      relatie: EAID_44E4F035_7E96_48df_B6CF_93C945FF97C3
+      relatienaam: betreft
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_9079F098_1084_4484_ACCC_6C6C07043193:
+    naam: Ophaalmoment
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
+      naam: Container
+      relatie: EAID_99AE0490_31AD_4cde_9104_15B00595495C
+      relatienaam: gelost
+    verder:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+  EAID_53B0C49F_1BDE_4fee_BB0B_0D82517177CC:
+    naam: OrganisatorischeEenheidHR
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_81EFBDCE_E500_4090_A37A_D3F799517866
+      naam: Formatieplaats
+      relatie: EAID_B12C3E92_BEF7_4859_A882_A37444268D3C
+      relatienaam: onderdeel van
+    verder:
+    - bo: EAID_631FEEF1_88D3_4d18_ADB2_BF999068493E
+      naam: Balieafspraak
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_A3DAD553_0E55_4256_824B_CDB5E12CB545
+      naam: Klantcontact
+    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
+      naam: Werknemer
+    - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
+      naam: Functie
+  EAID_26BCBA8B_C96C_4fc1_8CC3_40698E0FB71E:
+    naam: OverlijdenIngeschrevenNatuurlijkPersoon
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_2D794E8F_8411_4837_A299_6D36CA77C9A0
+      relatienaam: heeft plaatsegevonden in
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_26D1113F_F7B3_4bdd_9AAE_EA14CC9F3C3F:
+    naam: Pand
+    soort: kies
+    buren:
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+      relatie: EAID_A65AF23A_C4D8_4679_8800_AD24C940D684
+      relatienaam: betreft
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+      relatie: EAID_F7893BFE_1A66_4760_9124_B62A81F45997
+      relatienaam: betreft
+  EAID_F6D7A83B_30BC_44f4_91E2_74C04DCE87AE:
+    naam: Pas
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_1638F2AF_F1E8_4360_BA47_D975F2135168
+      naam: Milieustraat
+      relatie: EAID_DEE1498F_CA3E_4bd2_9B38_E77E31049F0B
+      relatienaam: geldig voor
+    verder:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+  EAID_137DECB4_F249_4039_B4F3_787852C4CB11:
+    naam: Periode
+    soort: kies
+    buren:
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+      relatie: EAID_9E1D220D_78AE_4d04_86D3_06F8766BA779
+      relatienaam: valt binnen
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+      relatie: EAID_FBD7B308_2CAD_425e_ACCA_ADFE8C30993C
+      relatienaam: stamt uit
+  EAID_990C2EBD_AB9B_4f3f_AFF0_18BA11A552DA:
+    naam: Postadres
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_32FC2297_3704_4d5e_ACEA_29634F47A45F
+      relatienaam: heeft als correspondentieadres postadres in
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_E79C6C20_3D05_49fb_96ED_105B5CD0ABA5:
+    naam: Prijsregel
+    soort: kies
+    buren:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+      relatie: EAID_7E95D3E7_7C41_4873_9BC8_6BE07BD58617
+      relatienaam: betreft
+    - bo: EAID_21BBA828_AAE0_4785_9E44_45C1B866C882
+      naam: Prijsafspraak
+      relatie: EAID_FDDDA9A7_05A7_4fc6_A28F_9A131CAD0BAD
+      relatienaam: heeft
+    keuze: EAID_7E95D3E7_7C41_4873_9BC8_6BE07BD58617
+    label: betreft
+    grond: oud
+  EAID_2587938E_CF7F_499b_BB21_9CB8BBCC1DD2:
+    naam: Proces-verbaal-MOOR-melding
+    soort: kies
+    buren:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_3BA44B64_D37E_474c_9D0E_FCF6EFE4928E
+      relatienaam: heeft
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_9B0E9554_A8CB_482f_9F02_89D4F65902BF
+      relatienaam: verleent
+  EAID_D3EF17C3_8100_4a61_9E67_F20924C15CEA:
+    naam: Productie-eenheid
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_04CEF004_3C07_4fe1_A1D0_41A5C8653C15
+      relatienaam: betreft
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_D8F2EAAD_7C80_4164_8171_C632F18A6742:
+    naam: Profiel
+    soort: kies
+    buren:
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_9586FFAB_ABE1_4160_B444_46F64313A073
+      relatienaam: heeft
+    - bo: EAID_08000E15_8AA2_AE9A_89F0_262C7C061238
+      naam: Vermogenscomponent
+      relatie: EAID_EB2E53E1_4A2E_4df8_83D7_48C51EDF8A7F
+      relatienaam: bevat
+  EAID_3B84D5F0_FCA3_47a5_B90C_F0834DAD6EBD:
+    naam: Programma
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_E4131B79_73B1_4c98_9B5E_3663B17719CC
+      relatienaam: heeft
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_E1FAE16A_42AE_4b7d_88FC_F429079D1C4D:
+    naam: Project
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_8E2A02C8_9992_4342_B3C1_3B34ABAA88D5
+      relatienaam: betreft
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_E42A32F7_262F_4005_9EB9_4674B76E8825:
+    naam: Project
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_4471950A_BB45_415e_8BD3_B6EAB33AA5CC
+      relatienaam: vastlegging
+    verder:
+    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
+      naam: Vondst
+  EAID_B31B867F_061E_42d4_AB8A_DB5589602969:
+    naam: Projectactiviteit
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_9AF385C9_F018_43ac_8D3A_AE960B46F8C0
+      relatienaam: heeft betrekking op
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_20CA8283_CE99_455c_BF4D_EAE3DF41AE5B:
+    naam: Rapportagemoment
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_42130460_011F_4022_A09E_5F4EA114151E
+      relatienaam: heeft
+    - bo: EAID_FD701A55_6865_44aa_9A73_C46E02481796
+      naam: Subsidie
+      relatie: EAID_8FD88F5F_A73E_4e67_A11A_D06E0AE70055
+      relatienaam: heeft
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+      relatie: EAID_BA3AE829_7C81_4f2b_B193_0F231A57B923
+      relatienaam: projectleider
+  EAID_3D9D2E7B_525E_43d9_B08F_EDE47F8A0C94:
+    naam: Regel voor Iedereen
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_F90F8E5E_7402_4c44_AC69_91A4175E5D47
+      naam: Omgevingsnorm
+      relatie: EAID_4059EA35_AB7B_4587_9EFA_CB8469B6A0DD
+      relatienaam: beschrijft norm
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+      relatie: EAID_5F68CFAD_1BDE_4282_B752_C889A486A68A
+      relatienaam: beschrijft gebiedsaanwijzing
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+      relatie: EAID_7ED27452_E047_40e4_91F4_C35FF382C609
+      relatienaam: beschrijft activiteit
+  EAID_A744FAF8_16B7_4e5d_9C10_203AA8E7C440:
+    naam: Regeltekst
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+      relatie: EAID_650100B0_3544_4f97_90AF_1CA621FCD924
+      relatienaam: is opgenomen in
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_BF424764_453D_46cc_817C_3A7BDC4134A7:
+    naam: Rol
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
+      naam: Werknemer
+      relatie: EAID_58514271_87E3_4f5f_A3E4_AF251AA7D9C9
+      relatienaam: heeft
+    verder:
+    - bo: EAID_631FEEF1_88D3_4d18_ADB2_BF999068493E
+      naam: Balieafspraak
+    - bo: EAID_81EFBDCE_E500_4090_A37A_D3F799517866
+      naam: Formatieplaats
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_A3DAD553_0E55_4256_824B_CDB5E12CB545
+      naam: Klantcontact
+    - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
+      naam: Functie
+  EAID_C545314E_6554_47a0_A26B_10F2E42A61C2:
+    naam: Rooster
+    soort: kies
+    buren:
+    - bo: EAID_BE5E10D0_FD83_4b0a_B5D2_4A7EE6B9C53B
+      naam: Sportlocatie
+      relatie: EAID_A1E536C5_8B33_4752_8A1B_DADC674A24CF
+      relatienaam: beschrijft gebruik van
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_DC462817_1B91_430e_B42B_B85D7FEAAA90
+      relatienaam: wordt onderhouden door
+  EAID_55A58838_3877_4e76_B5BF_26C68FAD463D:
+    naam: Route
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
+      naam: Fractie
+      relatie: EAID_C09F3E43_5B6A_460b_AD49_C26FE2DCFF78
+      relatienaam: ophalen
+    verder:
+    - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
+      naam: Container
+  EAID_B011D584_1E66_4a21_A9C4_C922A8763AB2:
+    naam: Schouwronde
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_4C32F102_6FF6_4f9a_A48F_9336CD363A79
+      relatienaam: voert uit
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_A947042E_7CA6_44f8_902A_1C1185A391F6:
+    naam: Schuldhulporganisatie
+    soort: kies
+    buren:
+    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
+      naam: Contactpersoon
+      relatie: EAID_3C31FC7D_C671_4e1b_A8C5_12D4FFF23CDC
+      relatienaam: heeft
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+      relatie: EAID_E36947B7_16A4_4050_9C67_3AAAB2A2D21A
+      relatienaam: voert traject uit
+  EAID_28A0D7C0_DABF_403b_B263_22F424032A28:
+    naam: SluitingOfAangaanHuwelijkOfGeregistreerdPartnerschap
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_63EFE2F5_4FD5_487e_9C3F_23836AC7DC54
+      relatienaam: is gesloten/aangegaan in
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_131BDD67_2A31_43c5_9125_F12DE2D98D2D:
+    naam: Sollicitant
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_3BD1368C_23F1_4f42_99DB_C81581A646A0
+      naam: Sollicitatie
+      relatie: EAID_7ED83E72_5019_47f5_84BF_5A3DC813EF67
+      relatienaam: solliciteert op functie
+    verder:
+    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
+      naam: Werknemer
+  EAID_7694A657_22D8_4b00_AAE2_A78EF014B43A:
+    naam: StartformulierAanbesteden
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_03A7ECAA_181B_496d_A6F8_4C06D3F742F3
+      relatienaam: betreft
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_4FE9452E_CB92_4bce_AC0F_D2555EEE49EA
+      relatienaam: dient in
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+      relatie: EAID_CE4355D8_EE82_4ce4_8B5B_7BD4769AA44E
+      relatienaam: mondt uit
+  EAID_7C975D37_670B_405e_B825_924BCAFA74C7:
+    naam: Status
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_FA90DE4F_C686_4701_A3A0_5A67856C004D
+      relatienaam: heeft
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
+      naam: Bedrijfsproces
+  EAID_0DB447E3_B31B_4f07_8E35_7E77D0AAEF80:
+    naam: SubProducttype
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
+      naam: VTHzaak
+      relatie: EAID_FA102DCE_9AB3_46cb_9715_340B3A43ACDD
+      relatienaam: Heeft
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+    - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
+      naam: Bedrijfsproces
+  EAID_1EC60172_CB6B_40c9_9818_C7A708C8540E:
+    naam: Subrekening
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_5DDB92ED_B5AD_49f8_92B7_76CC4B5C6177
+      relatienaam: heeft
+    verder:
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    - bo: EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3
+      naam: Doelstelling
+    - bo: EAID_369E453B_4C3A_48dc_9619_C36232B339D9
+      naam: Archiefstuk
+    - bo: EAID_4AF7FA48_DFB0_474f_B797_A13D5FD37530
+      naam: Werkorder
+    - bo: EAID_7B8D0A8F_07BF_42bf_90B3_28A72BD4401A
+      naam: Activa
+    - bo: EAID_9AE5BCE3_AD6D_4241_9651_823400E3745F
+      naam: Rechthebbende
+    - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
+      naam: Applicatie
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_B3371695_97AD_49d2_9AF1_15591B422007
+      naam: Heffing
+    - bo: EAID_C95CF400_8487_4ff3_B475_CA1E01EBCA78
+      naam: Begroting
+    - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
+      naam: Factuur
+    - bo: EAID_FC488929_8721_402f_A073_1DFDB76A816E
+      naam: Betaling
+  EAID_8F1A719D_C89A_4194_8FF4_1F3E0F174D3D:
+    naam: Subsidieprogramma
+    soort: kies
+    buren:
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_01CEEBB3_B2BF_464b_9CB6_A92E0F454D7E
+      relatienaam: verantwoordelijk voor
+    - bo: EAID_FD701A55_6865_44aa_9A73_C46E02481796
+      naam: Subsidie
+      relatie: EAID_F25E2F97_F385_4f6f_9D5F_9BE78A352254
+      relatienaam: gaat over
+  EAID_57F01465_EE56_4c33_9BD9_8DB351A2C530:
+    naam: Tarief
+    soort: kies
+    buren:
+    - bo: EAID_9FBF9FB8_B28D_4733_8443_607B8498F446
+      naam: Contract
+      relatie: EAID_530BD4D3_FF9D_47d6_BCA7_06BCD10417D1
+      relatienaam: bevat
+    - bo: EAID_EAAF2F59_6BC0_4243_B126_A8E604B32C5E
+      naam: Voorziening
+      relatie: EAID_A9B9419C_C849_441a_86D8_3AC45CE560D3
+      relatienaam: heeft
+  EAID_069C9894_5E07_4c95_AC28_EB4A5EBFD165:
+    naam: Tentoonstelling
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+      relatie: EAID_DE8C34A9_EA94_4c24_825D_C8C6D33AF4F5
+      relatienaam: onderdeel
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_101157F7_7852_102E_7547_2698B55B6FF8:
+    naam: Terugvorderingsverzoek
+    soort: kies
+    buren:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+      relatie: EAID_82cb1000_a7d4_42b4_92a5_4b61d1936a60
+      relatienaam: leidt tot
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_E757EB41_44FC_498e_B608_E3E2572C514C
+      relatienaam: betreft
+  EAID_55FC829A_906B_4cb7_87D7_5BBAE59E07A8:
+    naam: Thema
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+      relatie: EAID_18882E45_B285_482d_B88C_0A5650BD39DE
+      relatienaam: heeft thema
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_BB182A6F_6935_4702_ABEA_B96E32A40B02:
+    naam: Uitnodiging
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_235922D5_16F9_4ecb_A43A_0E2D7BE8D5DC
+      relatienaam: gericht aan
+    verder:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_3FB9B466_D147_42d7_99D1_2D14A007D16C
+      naam: Gunning
+    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
+      naam: Aanbesteding
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A91E9C27_C4FA_4e1b_A4FF_8AE74ED9B7EB
+      naam: Inkooporder
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+  EAID_1B3A22D3_E2BA_440a_A2FD_B3D322FB1171:
+    naam: Uitvoerende instantie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_DBA162E4_7D2A_4e48_A76A_C23731E1E35E
+      relatienaam: werkt bij
+    verder:
+    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
+      naam: Toepasbare Regel
+    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
+      naam: Gebiedsaanwijzing
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
+      naam: Juridische Regel
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+  EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6:
+    naam: VTH-Melding
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+      relatie: EAID_AA01203B_68F8_49c7_93A0_50AF6F0CA78B
+      relatienaam: verbalisant
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_1C25D70B_AE22_4654_9190_2F55272D9BE6:
+    naam: Vastgoedcontractregel
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_98A7AE65_A061_449a_94CD_6218069CA86A
+      naam: Verhuurbaar Eenheid
+      relatie: EAID_0D3ADE49_1F1E_4765_8CAC_CD50AE50E4AB
+      relatienaam: betreft
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+      relatie: EAID_A6A3C17F_1AF6_498b_B4CE_E7EDACC88D2C
+      relatienaam: heeft
+    - bo: EAID_1C84E4B6_1BB5_4a0d_A945_FFFDFDFB544B
+      naam: Vastgoed Contract
+      relatie: EAID_DC0B2F2C_B864_4290_AEDA_3BA3DF2ED022
+      relatienaam: heeft
+  EAID_E5E010C2_C1F3_4986_AA9A_C71C19263606:
+    naam: VerblijfadresIngeschrevenNatuurlijkPersoon
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_4445E54E_3236_4e43_92CD_37AC15FB124E
+      relatienaam: verblijft op
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4:
+    naam: Verblijfsobject
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_03B513CB_774A_4ecf_899B_C168775FBD1C
+      relatienaam: Maakt deel uit van
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+      relatie: EAID_07B7AA32_6C85_4f64_88FC_B13D20D10B69
+      relatienaam: is gevestigd in
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+      relatie: EAID_73B0C853_9BFA_4759_8F5D_C54422F6BCB9
+      relatienaam: heeft
+  EAID_A33151CE_37B2_4026_B0AF_B541687B5B7C:
+    naam: Verblijfsobject
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+      relatie: EAID_B8A7B3F7_4835_4e90_9EE3_B1A006D7FF55
+      relatienaam: is gevestigd in
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_EC0FB9CB_B407_49b4_8FCF_8837E7A72DA9:
+    naam: Verplichting Wmo Jeugd
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_58333E4E_8EE0_430f_9451_1F2C0086D94A
+      relatienaam: heeft
+    verder:
+    - bo: EAID_01ECE551_A7B0_4b99_B6E7_F654D6AC15D5
+      naam: Toewijzing
+    - bo: EAID_5E542F35_E413_49c4_8FB7_335B6BE9667A
+      naam: Declaratie
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
+      naam: Beschikking
+    - bo: EAID_84FE9B56_158D_4b65_BCC1_5FE29D071FCC
+      naam: PGB-Toekenning
+    - bo: EAID_9FBF9FB8_B28D_4733_8443_607B8498F446
+      naam: Contract
+    - bo: EAID_EAAF2F59_6BC0_4243_B126_A8E604B32C5E
+      naam: Voorziening
+    - bo: EAID_F0CE97B6_3004_4424_A0AA_5034BC0144D1
+      naam: Levering
+  EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012:
+    naam: Verzoek
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
+      naam: Activiteit
+      relatie: EAID_0064520F_0125_42ea_8D01_13183E102F6C
+      relatienaam: betreft
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_2E1D8835_BE1E_475b_8F1C_5815DB6EDFA8
+      relatienaam: leidt tot
+    - bo: EAID_FB771E02_8FE3_496b_B99B_CF4A496A7B80
+      naam: Bevoegd Gezag
+      relatie: EAID_2EE1E49A_814D_4f73_8F1B_D89646B57943
+      relatienaam: verantwoordelijke
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+      relatie: EAID_67DD89C8_BCAE_443e_B026_803BB7928BF6
+      relatienaam: heeft bijlagen
+    - bo: EAID_E38BEAEF_03C4_439b_8A64_663886C1D6F9
+      naam: Initiatiefnemer
+      relatie: EAID_93E13784_D545_4f09_85F0_4E459FBB4EED
+      relatienaam: heeft als verantwoordelijke
+  EAID_9F392B0B_1654_4b4e_9261_F0A90DA1F7BD:
+    naam: Verzoek om Toewijzing
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_EAAF2F59_6BC0_4243_B126_A8E604B32C5E
+      naam: Voorziening
+      relatie: EAID_05C3C815_25CE_4342_A356_FA5E9120A124
+      relatienaam: betreft
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+      relatie: EAID_D2F0539A_1C19_499f_A58B_9EB002936CCB
+      relatienaam: betreft
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
+      naam: Beschikking
+      relatie: EAID_EE14C3D4_EB6B_475f_9445_08C464180657
+      relatienaam: leidt tot
+  EAID_D8142B98_64CB_408e_9941_92423543F08A:
+    naam: VestigingVanZaakbehandelendeOrganisatie
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_689523F1_DB08_428a_B016_53B63C975012
+      relatienaam: is gehuisvest in
+    - bo: EAID_A3DAD553_0E55_4256_824B_CDB5E12CB545
+      naam: Klantcontact
+      relatie: EAID_EA77B4A5_CA76_44c6_9EC8_F01ABEEF768B
+      relatienaam: locatie
+    - bo: EAID_631FEEF1_88D3_4d18_ADB2_BF999068493E
+      naam: Balieafspraak
+      relatie: EAID_EB9B83F5_23DD_4cc8_B65A_EED41272722B
+      relatienaam: locatie
+  EAID_435883D2_C399_4590_B4F5_B07111103484:
+    naam: Video-opname
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_257F4ABF_7CCD_453f_B2E8_5A6434383A9B
+      naam: Vergadering
+      relatie: EAID_74669FE0_D963_4e2d_97C6_FE532ADE734E
+      relatienaam: betreft
+    verder:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+    - bo: EAID_120EA50B_B9A2_4869_A3BE_46931F631D33
+      naam: Wijk
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
+      naam: KadastraalPerceel
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
+      naam: Briefadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
+      naam: Beschermde Status
+    - bo: EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F
+      naam: Stemming
+    - bo: EAID_3397A5B5_E789_46e6_8559_C528EA55F830
+      naam: Zekerheidsrecht
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
+      naam: MaatschappelijkeActiviteit
+    - bo: EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE
+      naam: Raadsstuk
+    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
+      naam: Asielstatushouder
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
+      naam: Voertuig
+    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
+      naam: Huishouden
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    - bo: EAID_8C809341_AC60_4378_8BA0_0843E8C06AF3
+      naam: ZakelijkRecht
+    - bo: EAID_90B2A249_8D88_4a14_979F_672223D98E8C
+      naam: BOA
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
+      naam: SociaalTeamDossier
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+      naam: Besluit
+    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
+      naam: Vestiging
+    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
+      naam: Museumobject
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
+      naam: Ingezetene
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
+      naam: Vaartuig
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+    - bo: EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3
+      naam: WOZ-deelobject
+  EAID_1A979E6B_841E_392B_952F_29311D13BF9F:
+    naam: Vorderingscomponent
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_14116EEA_C461_0DB2_97AB_263C0A4777FC
+      naam: Vordering
+      relatie: EAID_10DEA4C6_7DF4_C4FE_D5BB_263C0B2261F0
+      relatienaam: Vordering bevat Vorderingscomponent
+    verder:
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
+      naam: Client
+  EAID_8417459E_2193_44a2_A1AC_38C39EA93CBF:
+    naam: Vulling
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
+      naam: Vondst
+      relatie: EAID_9E33A846_9576_4387_8887_CF26687CAA07
+      relatienaam: heeft
+    verder:
+    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
+      naam: Document
+  EAID_E71DC5EC_EEEB_4d27_A3C1_B46FD34AD41B:
+    naam: WOZ-Belang
+    soort: kies
+    buren:
+    - bo: EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF
+      naam: WOZ-object
+      relatie: EAID_0A687C58_657E_43da_89AA_E9165EC861EA
+      relatienaam: heeft
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+      relatie: EAID_4911DA73_BAD4_4ab5_BFBD_964A47E22378
+      relatienaam: heeft
+  EAID_2F759BC4_7E3C_4ce9_94FF_33A4106A6E5A:
+    naam: Wijk
+    soort: kies
+    buren:
+    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
+      naam: Binnenlocatie
+      relatie: EAID_C07B0FB7_C253_47a8_8D08_228AFC02EC08
+      relatienaam: bedient
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_CC829D43_4015_4659_A5E0_EE20F563EE88
+      relatienaam: ligt in
+  EAID_7210A379_17EE_4143_A106_ECD9414B2A0D:
+    naam: Zaaktype
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
+      naam: Zaak
+      relatie: EAID_213C1581_1B5D_467e_B825_25738FF800C9
+      relatienaam: is van
+    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
+      naam: Heffinggrondslag
+      relatie: EAID_39319771_8062_415c_B199_3696EE6A91A5
+      relatienaam: heeft
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_B26014D0_A1AF_4738_9D86_FF18128429F5
+      relatienaam: is verantwoordelijke voor
+    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
+      naam: Medewerker
+      relatie: EAID_DE49408A_E6E8_44c9_B127_6365ABD57598
+      relatienaam: is verantwoordelijke voor
+  EAID_8D52E9F1_9CC9_42c6_A347_E68E29718E55:
+    naam: Zakelijk Recht
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_B75EE7EF_DC1F_47da_A95C_B9662075684D
+      naam: Huurder
+      relatie: EAID_02F47C2D_6990_48f3_A445_0A1010D4A818
+      relatienaam: heeft huurrecht
+    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
+      naam: Kostenplaats
+      relatie: EAID_A0BCF57E_3731_49c0_AC99_256F66DD032D
+      relatienaam: heeft
+    - bo: EAID_EDC8B01F_4802_4562_BC41_C2CAD76880B6
+      naam: Pachter
+      relatie: EAID_C15F1759_2467_477e_8A57_60AD1EA11BD5
+      relatienaam: pacht
+    - bo: EAID_5E06339C_13EE_44ca_BC40_0FC4B9DC8349
+      naam: Eigenaar
+      relatie: EAID_CB8AA91B_F488_4c76_A385_6989E086960E
+      relatienaam: heeft eigenaar
+    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
+      naam: Vastgoedobject
+      relatie: EAID_EB8D23E8_02B3_4898_831A_B2BE79831E38
+      relatienaam: betreft
+  EAID_AEF1825F_C554_4490_975D_93AEA24991A9:
+    naam: Zorgelijke Situatie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_B852AF03_A5E0_4148_AFC1_108509FF8BBD
+      naam: Zorgmelding
+      relatie: EAID_6D6EF335_FEA2_4da1_BE3A_40BB6E1B104C
+      relatienaam: naar aanleiding van
+    verder:
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon

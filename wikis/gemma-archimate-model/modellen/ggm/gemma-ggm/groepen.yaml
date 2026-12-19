@@ -1,0 +1,437 @@
+# Register: de groepen van het GEMMA-GGM-model per Domein-package van de release.
+# Het script (tools/gemma_ggm.py groepen) koppelt een oude groep met dezelfde naam (grond: naam). De AI legt een
+# andere koppeling vast met oud, grond: oordeel en reden (de oude groep wordt dan voortgezet); een oude groep die
+# nergens wordt voortgezet krijgt uitkomst: vervalt met reden.
+release: 2026-vng-ggm-3-0-0
+packages:
+  EAPK_47DC5ADA_17D7_49e1_8BC6_F798EE72B111:
+    naam: 0 Bestuur, Politiek en Ondersteuning
+    niveau: iv3
+    oud: id-a4ad49b78a144174a03edbecc8727e3f
+    grond: naam
+  EAPK_C84D590F_615F_4671_B4C2_7610C80F33F4:
+    naam: Burgerzaken
+    niveau: beleidsdomein
+    ouder: EAPK_47DC5ADA_17D7_49e1_8BC6_F798EE72B111
+    oud: id-a3f76d69c59b4907942b24410070b033
+    grond: naam
+  EAPK_462ADAB3_19AB_405b_9BB5_0951DA70BFA0:
+    naam: Griffie
+    niveau: beleidsdomein
+    ouder: EAPK_47DC5ADA_17D7_49e1_8BC6_F798EE72B111
+    oud: id-dee604d79afd445088e36cee27e97841
+    grond: naam
+  EAPK_FA375616_AD70_403d_87B1_659E433E7EC2:
+    naam: Politiek
+    niveau: beleidsdomein
+    ouder: EAPK_47DC5ADA_17D7_49e1_8BC6_F798EE72B111
+    oud: id-d94d2ca83b0c4708ac84dff6105aedeb
+    grond: naam
+  EAPK_0A4C6DE8_608E_4626_A40E_0C432A5B0F9C:
+    naam: 1 Veiligheid en Vergunningen
+    niveau: iv3
+    oud: id-e6a696b09ba846eb894adc42f20e1460
+    grond: naam
+  EAPK_5CA50A0D_7FDC_40ea_B3F3_F85E008D3549:
+    naam: 10 Dienstverlening
+    niveau: iv3
+    oud: id-3116d67f142447da9d531e00852e0ff3
+    grond: naam
+  EAPK_C048FE46_1774_4ade_A25D_6DB87794B8A7:
+    naam: 2 Verkeer, Vervoer en Waterstaat
+    niveau: iv3
+    oud: id-edc03251b6bb4979b8da6fda93332c81
+    grond: naam
+  EAPK_02FD7722_6B39_4e67_A30D_D501E2716B6F:
+    naam: Mobiliteit
+    niveau: beleidsdomein
+    ouder: EAPK_C048FE46_1774_4ade_A25D_6DB87794B8A7
+    grond: nieuw
+  EAPK_AF9ED49C_3050_4403_98C8_8DC06A705338:
+    naam: Parkeren
+    niveau: beleidsdomein
+    ouder: EAPK_C048FE46_1774_4ade_A25D_6DB87794B8A7
+    oud: id-f45097e981a344289c69aacad7c41b7a
+    grond: naam
+  EAPK_97C39FF1_DCAE_4b67_9249_015E2D795AE8:
+    naam: 3 Economie
+    niveau: iv3
+    oud: id-29cbc4af6ff14e06a2ea0b431621c437
+    grond: naam
+  EAPK_604AC59D_D038_4e78_A5FA_80E4748DED5B:
+    naam: 4 Onderwijs
+    niveau: iv3
+    oud: id-2aa6417ae93f48fa93579277d52a286f
+    grond: naam
+  EAPK_F717C1C4_7FF4_4024_BDFE_7F424C8EC0E9:
+    naam: Leerplicht en Leerlingenvervoer
+    niveau: beleidsdomein
+    ouder: EAPK_604AC59D_D038_4e78_A5FA_80E4748DED5B
+    oud: id-0ad9c88197424c848b8a5ebbd06a4b44
+    grond: naam
+  EAPK_914BE44C_2654_456f_A20E_C196DCEB20D9:
+    naam: Onderwijs
+    niveau: beleidsdomein
+    ouder: EAPK_604AC59D_D038_4e78_A5FA_80E4748DED5B
+    oud: id-11bd01f42d7347fca8ca0177601709b9
+    grond: naam
+  EAPK_40A8E0F6_63CB_4ac6_B378_95CC70E4A840:
+    naam: 5 Sport, Cultuur en Recreatie
+    niveau: iv3
+    oud: id-34600674fb884a86add808462de5384c
+    grond: naam
+  EAPK_44E38F87_AE1C_45c6_B0AB_1366F32ADB28:
+    naam: Erfgoed
+    niveau: beleidsdomein
+    ouder: EAPK_40A8E0F6_63CB_4ac6_B378_95CC70E4A840
+    oud: id-dfbc0e6ba96e45eaafd51c6237c140c4
+    grond: naam
+  EAPK_CDBD96D1_44EA_401b_A0EF_9D235D437D17:
+    naam: Archeologie
+    niveau: beleidsdomein
+    ouder: EAPK_44E38F87_AE1C_45c6_B0AB_1366F32ADB28
+    oud: id-930a1d6c89b84095a2f4f2cb1ca32ab6
+    grond: naam
+  EAPK_10EED4F6_744C_40c0_8B37_EFFC7E5EEC21:
+    naam: Archief
+    niveau: beleidsdomein
+    ouder: EAPK_44E38F87_AE1C_45c6_B0AB_1366F32ADB28
+    oud: id-bdbd451f98f248cc9fb59a7c1285f77f
+    grond: naam
+  EAPK_4D0C0DDA_ACE2_4e71_8915_2295B450CE2A:
+    naam: Generieke Entiteiten Erfgoed
+    niveau: beleidsdomein
+    ouder: EAPK_44E38F87_AE1C_45c6_B0AB_1366F32ADB28
+    oud: id-f231eefa54844f6b9fec90920e1e2ccd
+    grond: naam
+  EAPK_45B88627_6F44_4b6d_BE77_3EC51BBE679E:
+    naam: Monumenten
+    niveau: beleidsdomein
+    ouder: EAPK_44E38F87_AE1C_45c6_B0AB_1366F32ADB28
+    oud: id-516001059c4f40778dc045a382a5bf8c
+    grond: naam
+  EAPK_968E06DC_172D_4e4f_9084_1F7B097620CC:
+    naam: Musea
+    niveau: beleidsdomein
+    ouder: EAPK_40A8E0F6_63CB_4ac6_B378_95CC70E4A840
+    grond: nieuw
+  EAPK_02364A0F_CCFA_46ba_BB30_BFCAB446F602:
+    naam: Sport
+    niveau: beleidsdomein
+    ouder: EAPK_40A8E0F6_63CB_4ac6_B378_95CC70E4A840
+    oud: id-2a550c415fe5429f8468d29b59d38b65
+    grond: naam
+  EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F:
+    naam: 6 Sociaal Domein
+    niveau: iv3
+    oud: id-fd9f1a32fa0145f58ffb19bce3f2c9d0
+    grond: naam
+  EAPK_7EBCDBB1_6E9C_4f09_AE96_71822F2CC050:
+    naam: Dak- en thuislozen
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_69713AD3_FECC_4964_8F11_79C8755F710E:
+    naam: Gemeentebegrafenissen
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    oud: id-379ec8d15c3341d18bfb17dbd37c73bf
+    grond: naam
+  EAPK_189DA897_DDC8_4956_B8E3_5E04D3E1AEA3:
+    naam: Generiek Jeugd en Wmo
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    oud: id-ff13137a52524b27a997d66f369516f8
+    grond: naam
+  EAPK_59E49EEB_D8EB_4e49_A5E2_62244987690E:
+    naam: Inburgering
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B:
+    naam: Inkomen
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_21489181_D319_96D3_FC70_281C3303E934:
+    naam: Diensten
+    niveau: beleidsdomein
+    ouder: EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B
+    grond: nieuw
+  EAPK_7A13550B_AC75_4783_BD16_A9ED6E86172A:
+    naam: Model Inkomen
+    niveau: beleidsdomein
+    ouder: EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B
+    grond: nieuw
+  EAPK_1AF36C69_888E_945B_4A20_2632D26A4D4C:
+    naam: Normafwijking
+    niveau: beleidsdomein
+    ouder: EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B
+    grond: nieuw
+  EAPK_1BEB04DF_888E_945B_4A20_2791BFAE4D4C:
+    naam: Reden aanvraag
+    niveau: beleidsdomein
+    ouder: EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B
+    grond: nieuw
+  EAPK_1AF9ED18_888E_945B_4A20_263C09D54D4C:
+    naam: Terug- en invordering
+    niveau: beleidsdomein
+    ouder: EAPK_2AB7A09D_D0B6_4159_A23A_119C7935966B
+    grond: nieuw
+  EAPK_361CB2CF_EE61_4679_A249_0B7B4A013226:
+    naam: Jeugd
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_62D673ED_9400_4c5a_904C_A4DB16775C5B:
+    naam: Jeugdbescherming en reclassering
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_58435230_9E6D_406f_BC24_E07C11CD5CA6:
+    naam: Schulden
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_B9861718_A0E9_4f16_B9CE_F1A09D0AD642:
+    naam: Schuldhulpverlening
+    niveau: beleidsdomein
+    ouder: EAPK_58435230_9E6D_406f_BC24_E07C11CD5CA6
+    oud: id-c9f1f63929a34139851015bb197a2a4f
+    grond: naam
+  EAPK_680EBF5D_22CC_4678_BD03_1026113302CD:
+    naam: Vroegsignalering
+    niveau: beleidsdomein
+    ouder: EAPK_58435230_9E6D_406f_BC24_E07C11CD5CA6
+    grond: nieuw
+  EAPK_4F047F89_F482_48c9_810A_EC0B55B40AEE:
+    naam: Sociaal Domein Generiek
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    oud: id-10877c83892f4da2a3888f236927813d
+    grond: naam
+  EAPK_AD5F9E9A_447A_43a0_A356_9913F19AB555:
+    naam: Sociale Teams
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    oud: id-3cc927dadfd54a9392700822aa25fa13
+    grond: naam
+  EAPK_0CC177F3_B29B_4247_B010_1423D1561952:
+    naam: Werk
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    grond: nieuw
+  EAPK_75F72563_7EBB_494b_B561_A24114C49BC4:
+    naam: Wmo
+    niveau: beleidsdomein
+    ouder: EAPK_B88A8152_6617_4451_B7EF_FBFB5A06159F
+    oud: id-9c44be0dbe8d4c43b468f13375a94722
+    grond: naam
+  EAPK_BA63AB75_03F5_44e6_8A07_377EA0F44E62:
+    naam: 7 Volksgezondheid en Milieu
+    niveau: iv3
+    oud: id-eb54d7c6bdb046428752ffb08938e2ed
+    grond: naam
+  EAPK_639DFBCF_D24B_4b32_A2A4_D6386E0EF744:
+    naam: Afval
+    niveau: beleidsdomein
+    ouder: EAPK_BA63AB75_03F5_44e6_8A07_377EA0F44E62
+    oud: id-3d1310fa3382405a97f9025c273ff225
+    grond: naam
+  EAPK_91A0DA15_8CF6_4dc6_83E4_4A6DBE3A67AA:
+    naam: 8 Volkshuisvesting, Leefomgeving en Stedelijke Vernieuwing
+    niveau: iv3
+    oud: id-9d56b0e64bae4b9193edfe2f51ea3560
+    grond: naam
+  EAPK_C3BA35EC_ABFA_4a7d_BEE9_07FF7563442D:
+    naam: Beheer Openbare Ruimte
+    niveau: beleidsdomein
+    ouder: EAPK_91A0DA15_8CF6_4dc6_83E4_4A6DBE3A67AA
+    oud: id-766348fae89e4590b72c6b04d3a1bb52
+    grond: naam
+  EAPK_993A1256_FC98_487a_BAB2_EE71CAC76F98:
+    naam: Bouwen en Wonen
+    niveau: beleidsdomein
+    ouder: EAPK_91A0DA15_8CF6_4dc6_83E4_4A6DBE3A67AA
+    oud: id-9d3041c0f32149e887db6a8220d37033
+    grond: naam
+  EAPK_F02E1A98_4C66_444a_B20C_D4BA9AB6E121:
+    naam: Meldingen Openbare Ruimte
+    niveau: beleidsdomein
+    ouder: EAPK_91A0DA15_8CF6_4dc6_83E4_4A6DBE3A67AA
+    grond: nieuw
+  EAPK_65922C38_D066_4e06_8EC6_1AB64A23DFA6:
+    naam: Omgevingswet
+    niveau: beleidsdomein
+    ouder: EAPK_91A0DA15_8CF6_4dc6_83E4_4A6DBE3A67AA
+    oud: id-61166081964c412ca17fb866126f50c6
+    grond: naam
+  EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C:
+    naam: 9 Interne Organisatie
+    niveau: iv3
+    oud: id-23b4df5dc47546bb949f8e68c34300f3
+    grond: naam
+  EAPK_4F010A09_D9D0_4bcf_A233_8430F8EFE54A:
+    naam: Financien
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    oud: id-b42b5d1adf334017843d5fb604239370
+    grond: naam
+  EAPK_1825F01E_BA3C_4e53_B3B3_BD1E69F94A10:
+    naam: HR
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    oud: id-4385bc2526564e47bdc1280555e9c0e6
+    grond: naam
+  EAPK_A2C234C7_A5F7_4e4a_9EE3_8C37A4469F01:
+    naam: ICT
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    oud: id-25c8fe5f0fc14d02b9261c5f4271b147
+    grond: naam
+  EAPK_E593FB18_D458_4462_B5F2_0B37FA3AA722:
+    naam: Inkoop
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    oud: id-275d7ce055f94ee490e5116de4d648a4
+    grond: naam
+  EAPK_2883DC11_62ED_42cd_A0D6_855258F32079:
+    naam: Organisatie-indeling
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    grond: nieuw
+  EAPK_959898AE_4EB2_4C60_8A99_F4A14B986672:
+    naam: Samenwerkomgeving
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    grond: nieuw
+  EAPK_F079A58E_FB65_422e_BA86_5E810092E5E5:
+    naam: Subsidies
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    oud: id-fb42d192dd304e31805705e1b1c871f7
+    grond: naam
+  EAPK_64927CCE_C5AB_447e_BB41_C961BE1EA1BD:
+    naam: Vastgoed
+    niveau: beleidsdomein
+    ouder: EAPK_BB0CE95E_98B3_48ec_905F_5512A5AB221C
+    oud: id-1a905266926c4b84b29f0a01125d92c4
+    grond: naam
+  EAPK_2EEC0A24_2953_49cb_9CF1_1A19CCE84E97:
+    naam: 99 Kern
+    niveau: iv3
+    oud: id-8ba59fef547348b5b3bf9198b2696530
+    grond: naam
+  EAPK_FC04420D_2055_4fcf_A2DB_E4C12E2150F1:
+    naam: BAG
+    niveau: beleidsdomein
+    ouder: EAPK_2EEC0A24_2953_49cb_9CF1_1A19CCE84E97
+    oud: id-ab58fccf3a064cf18b525d773ffcb6da
+    grond: naam
+  EAPK_DF1A3AF5_E138_4f54_AAB1_1716247A2F1D:
+    naam: RGBZPlus
+    niveau: beleidsdomein
+    ouder: EAPK_2EEC0A24_2953_49cb_9CF1_1A19CCE84E97
+    grond: nieuw
+  EAPK_58A5214F_E56C_4707_BE2D_AB36DD6976A3:
+    naam: RSGBPlus
+    niveau: beleidsdomein
+    ouder: EAPK_2EEC0A24_2953_49cb_9CF1_1A19CCE84E97
+    grond: nieuw
+oude_groepen:
+  id-ef2e54c948564606a8eb96d77e8c7756:
+    naam: Complex datatype
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-2a38e3e9783541a1a0d2f8d911b8a550:
+    naam: Datatypes
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-adad44b46c0f4b9091e29cf8adfd8001:
+    naam: Dienstverlening
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-02f854fbd2f14fc9807b0e6cbc51dc99:
+    naam: Dimensies
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-f999fead8d2b46a9af110a38bc70c71d:
+    naam: Economie
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-faa22d87514f415992fffe0717f23742:
+    naam: Enumeratiesoort
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-4ff540fe462a4654955711ee815ef895:
+    naam: Generiek
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-6274daff64094ebb8c2c14eec34ee10b:
+    naam: Groepattribuutsoort
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-c25cf0f387824462859486e91e665d81:
+    naam: Inburgering (In ontwikkeling)
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-3f7574feb1cf47ff99ac40f78c314ca2:
+    naam: Inkomsten
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-b20e5907948f4a408c613f87297f0cca:
+    naam: Jeugdbescherming
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-24890d6046704090b6cc7e9d24433e52:
+    naam: Metagegevens
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-7c9b03752f0f456ab1a79591d44db500:
+    naam: Museum
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-73572bd71d144b2c8b4d60b76afeff4a:
+    naam: Organisatie
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-8d545d7600714177acb4e213581b4c18:
+    naam: Participatie
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-6acf11d3044e4bf09326bf5ace7c0f36:
+    naam: RGBZ Model
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-c0aceff20f0d415d92794ef20eb93f50:
+    naam: RSGB Model
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-311ee91bcd324dee937953c600778fb3:
+    naam: Referentielijsten
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-054049831b7d44eaa2c6fc590ed61f85:
+    naam: Relatieklasse
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-fdaad5293cfe44c381724c77d440f53b:
+    naam: Tekenwijze
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-657f14eafd3e48e4988c079176743e64:
+    naam: Union
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-9922476ff77f47088a468b3b7a0f775e:
+    naam: Veiligheid en Vergunningen
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-5496248df03d45f5848ec90b17a09ad3:
+    naam: Verkeer
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
+  id-d2d64c813d54474489c150773af9bfeb:
+    naam: Vermogen
+    map: Other / _Sync GEMMA en project / GGM / Beleidsdomeinen
+    uitkomst: open
