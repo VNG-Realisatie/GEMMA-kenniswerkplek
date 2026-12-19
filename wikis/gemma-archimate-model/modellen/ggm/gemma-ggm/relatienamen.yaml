@@ -113,21 +113,6 @@ vervangingen:
       relatienaam: bestaat uit
     keuze: EAID_228716A3_A8CB_429c_9478_21776C4D879F
     grond: oordeel
-  EAID_9547BC67_7488_4d9a_B651_2B69A62D789F:
-    naam: Activiteit Omgevingswet
-    soort: kies
-    buren:
-    - bo: EAID_3D2D5426_653C_485c_A99C_8AD933E76D78
-      naam: Heffinggrondslag
-      relatie: EAID_54AE48BD_8390_49e1_8C8C_3EEDFF82D0F0
-      relatienaam: heeft
-    - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
-      naam: VTHzaak
-      relatie: EAID_7F7FE836_F4D9_4584_BD7B_F8579984F9F7
-      relatienaam: Heeft
-    keuze: EAID_54AE48BD_8390_49e1_8C8C_3EEDFF82D0F0
-    label: geldt voor
-    grond: oordeel
   EAID_BA35A5E2_5A1D_4328_91CD_D51694ED5FBA:
     naam: AdresseerbaarObjectAanduiding
     soort: melden
@@ -242,6 +227,10 @@ vervangingen:
       naam: Installatie
       relatie: EAID_26DC7202_A0B6_50A1_AC60_948C61425D34
       relatienaam: heeft deel
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_341BB950_8327_489C_92E7_F890BB44D6CF
+      relatienaam: heeft deel
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
       naam: Bord
       relatie: EAID_468CC40A_253A_424D_A95D_539686BBBD34
@@ -305,6 +294,10 @@ vervangingen:
       relatie: EAID_07327A50_B18C_41F4_A3EE_50D5BC946CDE
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -666,6 +659,10 @@ vervangingen:
       relatie: EAID_583E4329_9B16_454F_B538_543F042F83DF
       relatienaam: is verbonden met
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -768,6 +765,10 @@ vervangingen:
       relatie: EAID_068E5B49_3171_4D54_9C7E_0CC3AC8A866A
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -802,39 +803,20 @@ vervangingen:
   EAID_5E6D4E30_CDBC_4f25_8E22_E3979C5AE2A1:
     naam: Deur
     soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    reden: meer dan twee BO-buren
     buren:
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_289AC970_AE6C_47B8_81E7_22183842BFEF
+      relatienaam: heeft deel
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+      relatie: EAID_B443540B_0F30_433A_9031_273B1D715EE1
+      relatienaam: heeft deel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
       relatie: EAID_EACE58B5_2985_41BB_8172_9E7FFCD2041C
       relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
-      naam: Vegetatieobject
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
     voorleggen:
       vraag: Welke relaties blijven over?
       opties:
@@ -909,6 +891,10 @@ vervangingen:
       relatie: EAID_29EAFBFF_8E15_4D4E_BE01_ADF4AE20D32C
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -1148,6 +1134,10 @@ vervangingen:
       naam: Leiding
       relatie: EAID_7F7FEEC7_649C_494B_B11D_A9695BA87DFA
       relatienaam: heeft deel
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_A021DAC9_E8FF_4B72_89B7_2F03113841D8
+      relatienaam: heeft deel
     - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
       naam: Groenobject
       relatie: EAID_CFD896F2_268B_4D20_8BF9_18F89BC5FE75
@@ -1161,124 +1151,18 @@ vervangingen:
       opties:
       - geen relatie (advies)
       - een relatie die de redacteur noemt
-  EAID_A49C4946_C8A1_4046_A1C6_CCE63FADFE9F:
-    naam: Gebouw
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-      relatie: EAID_867EEA18_6E01_4086_8BC6_EE6551C2F854
-      relatienaam: bevat
-    verder:
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
-      naam: Vegetatieobject
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-    voorleggen:
-      vraag: Welke relaties blijven over?
-      opties:
-      - geen relatie (advies)
-      - een relatie die de redacteur noemt
   EAID_761D0F0B_555D_49eb_8E39_00A397E1C662:
     naam: Gebouwcomponent
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    soort: kies
     buren:
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
       relatie: EAID_32C0153B_3718_49D1_BA1A_E2DA4EDFC8F9
       relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
-      naam: Vegetatieobject
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    voorleggen:
-      vraag: Welke relaties blijven over?
-      opties:
-      - geen relatie (advies)
-      - een relatie die de redacteur noemt
-  EAID_DD64F32C_3273_4E23_9A61_FCC8EC939770:
-    naam: Geluidsscherm
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
-      naam: Vegetatieobject
-      relatie: EAID_D9A7D613_EFFB_4DC5_A63F_57367091BD8E
-      relatienaam: is verbonden met
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_CC64D8CF_2813_4E33_83A0_E694C8355145
+      relatienaam: heeft deel
     voorleggen:
       vraag: Welke relaties blijven over?
       opties:
@@ -1504,6 +1388,10 @@ vervangingen:
       relatie: EAID_CE9DC37C_22BF_540D_ADC3_C3AC9515AD94
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -1575,6 +1463,23 @@ vervangingen:
       opties:
       - geen relatie (advies)
       - een relatie die de redacteur noemt
+  EAID_532191CA_13CC_4500_93C9_54AB2862F38D:
+    naam: Inzet
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_30F12B18_84AE_4b2a_A642_F2CD8D1AA505
+      relatienaam: inzet bij
+    - bo: EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96
+      naam: Aanstellingscontract
+      relatie: EAID_B365F23E_A00D_4fef_9EE3_A416614B00C6
+      relatienaam: heeft inzet
+    - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
+      naam: Functie
+      relatie: EAID_BA44BA34_41E8_4faf_8D8E_7693BCC345B3
+      relatienaam: inzet voor functie
   EAID_2E02B243_5BB3_4774_82DC_05306C18FF1F:
     naam: Kanaal
     soort: melden
@@ -1680,7 +1585,8 @@ vervangingen:
       - een relatie die de redacteur noemt
   EAID_24094719_8BE0_48a0_87D0_A6BD85993541:
     naam: Kunstwerkdeel
-    soort: kies
+    soort: melden
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
@@ -1697,6 +1603,10 @@ vervangingen:
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
       relatie: EAID_4A5EA9AD_8B35_46A7_AE49_5A43BAB76F22
+      relatienaam: heeft deel
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_531F212B_238C_469B_A6CA_4472F34954D4
       relatienaam: heeft deel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
@@ -1719,32 +1629,6 @@ vervangingen:
       opties:
       - geen relatie (advies)
       - 'toch een vervanger: Bouwwerk heeft deel Kunstwerk'
-  EAID_5CC59215_5A63_4ef8_9D64_C4FAC0619121:
-    naam: Leefsituatie
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-      relatie: EAID_0654E579_F123_4f1a_8617_C8BBB77D4AE7
-      relatienaam: heeft
-    - bo: EAID_513A944D_0FEC_4f78_B290_63274D22C58C
-      naam: WSNP-traject
-      relatie: EAID_A68DF820_8014_4a30_8022_CE9F8A9792B9
-      relatienaam: heeft
-    - bo: EAID_AA004853_3565_4634_A434_BD7F36ED0B1A
-      naam: Ondernemer
-      relatie: EAID_C739EA01_6D8B_47ae_8C2B_17166344081F
-      relatienaam: is
-    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
-      naam: Client
-      relatie: EAID_F561EA37_67B5_48d6_89C7_793BE8C31A4A
-      relatienaam: heeft financiele situatie
-    voorleggen:
-      vraag: Welke relaties blijven over?
-      opties:
-      - geen relatie (advies)
-      - een relatie die de redacteur noemt
   EAID_117A52E7_D317_92C3_C4DB_281C33034B40:
     naam: Leveringscomponent
     soort: kies
@@ -1794,6 +1678,10 @@ vervangingen:
       relatie: EAID_A687EADF_9649_4C88_985E_4F005170DD64
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
@@ -1948,6 +1836,10 @@ vervangingen:
       relatie: EAID_F2776A61_0294_4598_AF2E_D64ECF1E0806
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -1989,6 +1881,10 @@ vervangingen:
       relatie: EAID_C9A37396_F466_4482_832F_736B5BF27EE8
       relatienaam: bevat
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
       naam: Bord
     - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
@@ -2318,6 +2214,10 @@ vervangingen:
       relatie: EAID_ADD9913B_A225_5590_AD7A_7BA7A056D30A
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -2363,6 +2263,10 @@ vervangingen:
       relatie: EAID_D5729C40_75A8_56EE_BD66_37AEE5F2D396
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -2468,6 +2372,10 @@ vervangingen:
       relatie: EAID_4F5783C4_E3F4_4211_8DED_DA7F43A2CE8E
       relatienaam: is verbonden met
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -2702,6 +2610,10 @@ vervangingen:
       relatie: EAID_98B3B3B2_DAED_40E0_83AC_D0A90A2F89F2
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -2890,20 +2802,16 @@ vervangingen:
       - een relatie die de redacteur noemt
   EAID_BF424764_453D_46cc_817C_3A7BDC4134A7:
     naam: Rol
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    soort: kies
     buren:
     - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
       naam: Werknemer
       relatie: EAID_58514271_87E3_4f5f_A3E4_AF251AA7D9C9
       relatienaam: heeft
-    verder:
-    - bo: EAID_81EFBDCE_E500_4090_A37A_D3F799517866
-      naam: Formatieplaats
-    - bo: EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96
-      naam: Aanstellingscontract
-    - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
-      naam: Functie
+    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
+      naam: OrganisatorischeEenheid
+      relatie: EAID_F1F6FACA_0A8D_4904_BA95_CF4984524E7C
+      relatienaam: hoort bij
     voorleggen:
       vraag: Welke relaties blijven over?
       opties:
@@ -2938,6 +2846,10 @@ vervangingen:
       relatie: EAID_5D3EAD86_269E_4CCA_82F0_C9CE43153B56
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -3088,6 +3000,10 @@ vervangingen:
       relatie: EAID_71BBE0D4_5494_4EFB_A250_BC0A1FC7933D
       relatienaam: heeft deel
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -3364,6 +3280,10 @@ vervangingen:
       relatie: EAID_0FDD5ACC_8DFF_4160_B713_ADBE554DAD6B
       relatienaam: gegenereerd door
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
@@ -3558,11 +3478,16 @@ vervangingen:
       - een relatie die de redacteur noemt
   EAID_211F3540_F14B_46ed_ACFB_15592BD40071:
     naam: Wandarm
-    soort: kies
+    soort: melden
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
       naam: Sensor
       relatie: EAID_B0FD59AC_703E_41CB_A6E8_9B0F8B0D0FB0
+      relatienaam: is verbonden met
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_B27AE89D_3C63_4A66_A7DC_1527BD02C101
       relatienaam: is verbonden met
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
       naam: Bord

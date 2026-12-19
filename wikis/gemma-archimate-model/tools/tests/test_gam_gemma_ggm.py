@@ -11,6 +11,7 @@ PK = {
     "BD": {"id": "BD", "name": "Vergunningen", "parent_id": "IV3", "stereotype": "Domein"},
     "M": {"id": "M", "name": "Model Vergunningen", "parent_id": "BD", "stereotype": ""},
     "GA": {"id": "GA", "name": "Groepattribuutsoort", "parent_id": "M", "stereotype": ""},
+    "AR": {"id": "AR", "name": "archief", "parent_id": "M", "stereotype": ""},
     "BOR": {"id": "BOR", "name": "Beheer Openbare Ruimte", "parent_id": "IV3", "stereotype": "Domein"},
     "IMB": {"id": "IMB", "name": "Model IMBOR", "parent_id": "BOR", "stereotype": ""},
 }
@@ -41,27 +42,25 @@ def test_guid_heen_en_terug():
     assert g.guid_naar_archi("EAID_81EFBDCE_E500_4A1B") == "{81EFBDCE-E500-4A1B}"
 
 
-@pytest.mark.parametrize("entiteit, zegt_bo, regel", [
-    (_e("EAID_1", "Soort besluit", uml="Enumeration", stereotype=""), False, "enumeratie"),
-    (_e("EAID_1", "GM_Point", stereotype="Interface"), False, "geen-objecttype"),
-    (_e("EAID_1", "Adresgegevens", "GA"), False, "technisch-package"),
-    (_e("EAID_1", "Vergunningtype"), False, "typering"),
-    (_e("EAID_1", "Soort activiteit"), False, "typering"),
-    (_e("EAID_1", "Zaaktype"), True, None),
-    (_e("EAID_1", "Prototype"), False, "typering"),
-    (_e("EAID_1", "Vergunning"), False, None),
+@pytest.mark.parametrize("entiteit, soort", [
+    (_e("EAID_1", "Soort besluit", uml="Enumeration", stereotype=""), "Waardelijst"),
+    (_e("EAID_1", "GM_Point", stereotype="Interface"), "Techniek"),
+    (_e("EAID_1", "Adresgegevens", "GA"), "Techniek"),
+    (_e("EAID_1", "Pand", "AR"), "Archiefkopie"),
+    (_e("EAID_1", "Vergunningtype"), None),  # een typering valideert de AI
+    (_e("EAID_1", "Vergunning"), None),
 ])
-def test_filterregel(entiteit, zegt_bo, regel):
-    assert g.filterregel(_ggm([entiteit]), "EAID_1", zegt_bo) == regel
+def test_filtertype(entiteit, soort):
+    assert g.filtertype(_ggm([entiteit]), "EAID_1") == soort
 
 
 def test_filter_imbor_alleen_hoofdgroep():
     ggm = _ggm(IMBOR, IMBOR_REL)
-    assert g.filterregel(ggm, "EAID_GEO") == "imbor-bovenlaag"
-    assert g.filterregel(ggm, "EAID_CON") == "imbor-bovenlaag"
-    assert g.filterregel(ggm, "EAID_KW") is None  # subtype van Constructie: hoofdgroep
-    assert g.filterregel(ggm, "EAID_GROEN") is None  # subtype van Geo-object: hoofdgroep
-    assert g.filterregel(ggm, "EAID_BRUG") == "imbor-subtype"
+    assert g.filtertype(ggm, "EAID_GEO") == "IMBOR-bovenlaag"
+    assert g.filtertype(ggm, "EAID_CON") == "IMBOR-bovenlaag"
+    assert g.filtertype(ggm, "EAID_KW") is None  # subtype van Constructie: hoofdgroep
+    assert g.filtertype(ggm, "EAID_GROEN") is None  # subtype van Geo-object: hoofdgroep
+    assert g.filtertype(ggm, "EAID_BRUG") == "IMBOR-subtype"
     assert ggm.imbor_hoofdgroepen_boven("EAID_BRUG") == ["EAID_KW"]
 
 
@@ -72,30 +71,37 @@ def test_beleidsdomein_is_het_diepste_domein():
     assert [p["name"] for p in ggm.domeinen("M")] == ["1 Veiligheid", "Vergunningen"]
 
 
-@pytest.mark.parametrize("regel, bronnen, vorig, verwacht", [
+@pytest.mark.parametrize("filter_, bronnen, vorig, verwacht", [
     (None, {}, {"besluit": {"datum": "2026-12-19", "bo": "nee"}, "bo": "nee", "grond": "besluit"}, ("nee", "besluit")),
-    ("typering", {"oud": "bo", "ba": "bo"}, {"besluit": {"datum": "2026-12-19", "bo": "ja"}}, ("ja", "besluit")),
-    ("enumeratie", {}, {}, ("nee", "filter")),
-    ("technisch-package", {"oud": "bo"}, {}, ("open", "open")),
-    ("technisch-package", {"wiki": "vergunning"}, {}, ("open", "open")),
+    ("Techniek", {"oud": "bo", "ba": "bo"}, {"besluit": {"datum": "2026-12-19", "bo": "ja"}}, ("ja", "besluit")),
+    ("Waardelijst", {}, {}, ("nee", "filter")),
+    ("Archiefkopie", {"oud": "bo"}, {}, ("open", "open")),
+    ("Techniek", {"wiki": "vergunning"}, {}, ("open", "open")),
     (None, {"wiki": "vergunning", "oud": "do"}, {}, ("ja", "wiki")),
-    (None, {"oud": "bo", "ba": "bo"}, {}, ("ja", "bevestigd")),
-    (None, {"oud": "do", "ba": "ondersteunend"}, {}, ("nee", "bevestigd")),
-    (None, {"oud": "bo", "ba": "ondersteunend"}, {}, ("open", "open")),
-    (None, {"oud": "bo", "ba": "duplicaat"}, {}, ("open", "open")),
-    (None, {"oud": "te-bepalen", "ba": "nvt"}, {}, ("nee", "bedrijfsarchitectuur")),
-    (None, {"ba": "bo"}, {}, ("ja", "bedrijfsarchitectuur")),
-    (None, {"oud": "bo"}, {"bo": "nee", "grond": "oordeel", "regel": "zelfstandig: typering", "reden": "x"}, ("nee", "oordeel")),
+    # Besluit 2: de oude markering en de Bedrijfsarchitectuur-wiki beslissen niet meer; de AI valideert.
+    (None, {"oud": "bo", "ba": "bo"}, {}, ("open", "open")),
+    (None, {"oud": "do", "ba": "ondersteunend"}, {}, ("open", "open")),
+    (None, {"ba": "bo"}, {}, ("open", "open")),
+    (None, {"oud": "bo"}, {"bo": "nee", "grond": "oordeel", "type": "Indeling", "reden": "x"}, ("nee", "oordeel")),
     (None, {}, {}, ("open", "open")),
 ])
-def test_markeervolgorde(regel, bronnen, vorig, verwacht):
-    u = g.uitkomst(regel, bronnen, vorig)
+def test_markeervolgorde(filter_, bronnen, vorig, verwacht):
+    u = g.uitkomst(filter_, bronnen, vorig)
     assert (u["bo"], u["grond"]) == verwacht
 
 
+def test_filter_geeft_type():
+    assert g.uitkomst("Waardelijst", {}, {}) == {"bo": "nee", "grond": "filter", "type": "Waardelijst"}
+
+
+def test_besluit_houdt_type_en_laat_de_vraag_vallen():
+    vorig = {"bo": "open", "grond": "open", "type": "Variant", "variant_van": "EAID_P", "voorleggen": {"vraag": "?", "opties": ["a", "b"]},
+             "besluit": {"datum": "2026-12-19", "bo": "nee"}}
+    assert g.uitkomst(None, {}, vorig) == {"bo": "nee", "grond": "besluit", "type": "Variant", "variant_van": "EAID_P"}
+
+
 def test_oordeel_houdt_zijn_velden():
-    vorig = {"bo": "nee", "grond": "oordeel", "regel": "zelfstandig", "reden": "detail van Factuur",
-             "specialisatie_van": "EAID_X"}
+    vorig = {"bo": "nee", "grond": "oordeel", "type": "Variant", "variant_van": "EAID_X", "reden": "soort Factuur"}
     assert g.uitkomst(None, {}, vorig) == vorig
     hernoemd = {"bo": "ja", "grond": "oordeel", "reden": "eigen definitie", "bo_naam": "Invorderingsdebiteur"}
     assert g.uitkomst(None, {"ba": "duplicaat"}, hernoemd) == hernoemd
@@ -163,7 +169,7 @@ def test_schemas_en_check_export(tmp_path):
         (wiki / "schemas" / f"{naam}.schema.json").write_text(
             (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
     g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
-        "EAID_A": {"naam": "A", "beleidsdomein": "Vergunningen", "bo": "ja", "grond": "bevestigd"},
+        "EAID_A": {"naam": "A", "beleidsdomein": "Vergunningen", "bo": "ja", "grond": "oordeel", "reden": "x"},
         "EAID_B": {"naam": "B", "beleidsdomein": "Vergunningen", "bo": "open", "grond": "open",
                    "voorleggen": {"vraag": "BO?", "opties": ["BO", "geen BO"]}}}}, "")
     g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {"BD": {"naam": "Vergunningen", "niveau": "beleidsdomein",
@@ -175,11 +181,31 @@ def test_schemas_en_check_export(tmp_path):
     assert len(meldingen) == 2 and "EAID_B (B) is nog open" in meldingen[0] and "EAID_X (X)" in meldingen[1]
 
 
-def test_schema_oordeel_vraagt_reden():
+@pytest.mark.parametrize("item", [
+    {"bo": "nee", "grond": "oordeel", "type": "Deel"},  # zonder reden
+    {"bo": "nee", "grond": "oordeel", "reden": "x"},  # geen BO zonder type
+    {"bo": "nee", "grond": "oordeel", "reden": "x", "type": "Variant"},  # Variant zonder variant_van
+    {"bo": "nee", "grond": "oordeel", "reden": "x", "type": "Deel", "variant_van": "EAID_B"},  # variant_van zonder Variant
+    {"bo": "ja", "grond": "oordeel", "reden": "x", "type": "Deel"},  # BO met een type
+    {"bo": "nee", "grond": "filter", "type": "Deel"},  # het filter geeft alleen filtertypen
+])
+def test_schema_markering_weigert(item):
     s = g.schema("gemma-ggm-markering", WIKI)
-    fout = {"release": "r", "entiteiten": {"EAID_A": {"naam": "A", "beleidsdomein": "", "bo": "nee", "grond": "oordeel"}}}
     with pytest.raises(jsonschema.ValidationError):
-        jsonschema.validate(fout, s)
+        jsonschema.validate({"release": "r", "entiteiten": {"EAID_A": {"naam": "A", "beleidsdomein": "", **item}}}, s)
+
+
+def test_variant_moet_naar_een_bo_leiden(tmp_path):
+    wiki = tmp_path / "wiki"
+    (wiki / "schemas").mkdir(parents=True)
+    for naam in g.SCHEMA.values():
+        (wiki / "schemas" / f"{naam}.schema.json").write_text(
+            (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
+    g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
+        "EAID_A": {"naam": "A", "beleidsdomein": "", "bo": "nee", "grond": "oordeel", "type": "Variant", "variant_van": "EAID_B", "reden": "x"},
+        "EAID_B": {"naam": "B", "beleidsdomein": "", "bo": "nee", "grond": "oordeel", "type": "Deel", "reden": "x"}}}, "")
+    meldingen = g.check(wiki)
+    assert any("EAID_A (A) is een Variant van EAID_B" in m for m in meldingen)
 
 
 def test_vertegenwoordigd_en_doorgegeven():
@@ -191,8 +217,8 @@ def test_vertegenwoordigd_en_doorgegeven():
     markering = {"entiteiten": {
         "EAID_P": {"naam": "P", "bo": "ja"}, "EAID_A": {"naam": "A", "bo": "ja"}, "EAID_B": {"naam": "B", "bo": "ja"},
         "EAID_Q": {"naam": "Gemeente", "bo": "ja"},
-        "EAID_S": {"naam": "S", "bo": "nee", "regel": "zelfstandig: specialisatie", "specialisatie_van": "EAID_P"},
-        "EAID_K": {"naam": "Gemeente", "bo": "nee", "regel": "zelfstandig: archiefkopie"}}}
+        "EAID_S": {"naam": "S", "bo": "nee", "type": "Variant", "variant_van": "EAID_P"},
+        "EAID_K": {"naam": "Gemeente", "bo": "nee", "type": "Variant", "variant_van": "EAID_Q"}}}
     bos = g.bo_set(markering)
     rep = g.vertegenwoordigd(ggm, markering)
     assert rep == {"EAID_S": "EAID_P", "EAID_K": "EAID_Q"}
@@ -215,3 +241,11 @@ def test_check_export_vervanging_met_besluit(tmp_path):
         "EAID_Y": {"naam": "Y", "soort": "melden", "buren": buren, "besluit": {"datum": "2026-12-19", "relaties": [
             {"keuze": "EAID_R1", "naar": "EAID_B", "label": "heeft"}]}}}}, "")
     assert g.check(wiki, export=True) == []
+
+
+def test_variant_via_een_keten():
+    ent = {"EAID_P": {"bo": "ja"}, "EAID_S": {"bo": "nee", "type": "Variant", "variant_van": "EAID_P"},
+           "EAID_T": {"bo": "nee", "type": "Variant", "variant_van": "EAID_S"},
+           "EAID_D": {"bo": "nee", "type": "Deel"}, "EAID_U": {"bo": "nee", "type": "Variant", "variant_van": "EAID_D"}}
+    assert g.variant_doel(ent, "EAID_T", {"EAID_P"}) == "EAID_P"
+    assert g.variant_doel(ent, "EAID_U", {"EAID_P"}) is None

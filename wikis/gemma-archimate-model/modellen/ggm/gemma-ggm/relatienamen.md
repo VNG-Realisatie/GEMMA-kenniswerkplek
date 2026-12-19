@@ -8,7 +8,7 @@ titel: Vervangende BO-relaties
 
 <!-- Gegenereerd door tools/gemma_ggm.py uit relatienamen.yaml. Wijzig het register, niet deze pagina. -->
 
-Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties). Een data-object dat een specialisatie, duplicaat of archiefkopie van een bedrijfsobject is, geeft zijn relaties door aan dat bedrijfsobject (90 relaties). Staat er een ander data-object tussen twee bedrijfsobjecten, dan wordt één van de twee relaties de vervanger; niets of meer dan één vervanger wordt gemeld.
+Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (455 relaties). Een data-object dat een Variant (specialisatie, duplicaat, archiefkopie of kopie) van een bedrijfsobject is, geeft zijn relaties door aan dat bedrijfsobject (101 relaties). Staat er een ander data-object tussen twee bedrijfsobjecten, dan wordt één van de twee relaties de vervanger; niets of meer dan één vervanger wordt gemeld.
 
 ## Voorgelegd
 
@@ -51,9 +51,7 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | FormulierVerlengingInhuur | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Foto | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Fundering | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
-| Gebouw | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Gebouwcomponent | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
-| Geluidsscherm | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Groeiplaats | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Hoofdrekening | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Hoofdstuk | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
@@ -68,7 +66,6 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Kast | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Klantbeoordeling | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Kunstwerkdeel | Geen vervanger? Bouwwerk en Kunstwerk hebben elk zulke delen; dat verbindt ze niet. | geen relatie (advies) · toch een vervanger: Bouwwerk heeft deel Kunstwerk |
-| Leefsituatie | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Leveringsopdracht | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Lichtbron | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
 | Locatie | Welke relaties blijven over? | geen relatie (advies) · een relatie die de redacteur noemt |
@@ -138,7 +135,6 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 |---|---|---|
 | Aanvraag verlenging Inburgeringstermijn | Inburgeringstermijn (beoordeling Aanvraag) · Inburgeraar (heeft) | heeft |
 | Activiteit | Reservering (heeft) · Programma (bestaat uit) | heeft |
-| Activiteit Omgevingswet | Heffinggrondslag (heeft) · VTHzaak (Heeft) | geldt voor |
 | Bedrijfsprocestype | Zaaktype (heeft) · Bedrijfsproces (is van) | heeft |
 | Beheerobject | Melding (betreft) · IMGeo-object (verwijst naar) | betreft |
 | Belijning | Binnenlocatie (heeft) · Veld (heeft) | open |
@@ -150,10 +146,10 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Drainageput | Functionele zonering (bevat) · Drainagestelsel (heeft deel) | open |
 | Filterput | Functionele zonering (bevat) · Drainagestelsel (heeft deel) · Drainagestelsel (heeft deel) | open |
 | Formuliersoort | Zaaktype (is aanleiding voor) · AanvraagOfMelding (aanvraag met ) | is aanleiding voor |
+| Gebouwcomponent | Bouwwerk (heeft deel) · Pand (heeft deel) | open |
 | GenotenOpleiding | Opleiding (soort opleiding) · Werknemer (heeft genoten) | heeft genoten |
 | Grondwatersysteem | Functionele zonering (heeft deel) · Drainagestelsel (heeft deel) | heeft deel |
 | Informering | Incident (informering) · NatuurlijkPersoon (informering) | is gemeld aan |
-| Kunstwerkdeel | Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Bouwwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) | open |
 | Leveringscomponent | Vordering (Leveringscomponent levert Vordering) · Kostenplaats (heeft) | heeft |
 | LocatieaanduidingWozObject | Nummeraanduiding (verwijst naar) · WOZ-object (heeft) | is adres van |
 | Locatieonroerendezaak | AdresseerbaarObject (heeft Adresseerbaar object) · KadastraleOnroerendeZaak (heeft adres) | heeft |
@@ -164,11 +160,11 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Prijsregel | Fractie (betreft) · Prijsafspraak (heeft) | betreft |
 | Productie-eenheid | Leverancier (betreft) · Reservering (betreft) | betreft |
 | Regeltekst | Omgevingsdocument (bevat) · Juridische Regel (is opgenomen in) | bevat |
+| Rol | Werknemer (heeft) · OrganisatorischeEenheid (hoort bij) | open |
 | Uithouder | Bord (is verbonden met) · Sensor (is verbonden met) | open |
 | Uitnodiging | Leverancier (gericht aan) · Aanbesteding Inhuur (betreft) | gericht aan |
 | Uitvoerende instantie | Verzoek (behandelaar) · Medewerker (werkt bij) | wordt behandeld door |
 | Video-opname | Vergadering (betreft) · Erfgoed Object (betreft) | open |
-| Wandarm | Sensor (is verbonden met) · Bord (is verbonden met) | open |
 | Zaal | Tentoonstelling (–) · Reservering (betreft) | open |
 | Zorgelijke Situatie | Zorgmelding (naar aanleiding van) · Incident (berust op) | berust op |
 
@@ -183,8 +179,8 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | AdresseerbaarObjectAanduiding | Nummeraanduiding (heeft als hoofdadres) · Nummeraanduiding (heeft als nevenadres) → IMGeo-object, Pand, KadastraalPerceel, Woonplaats, Buurt, NietNatuurlijkPersoon, MaatschappelijkeActiviteit, Verblijfsobject, Zaak, Voertuig, Huishouden, Ligplaats, Standplaats, AdresseerbaarObject, KadastraleOnroerendeZaak, NatuurlijkPersoon, Besluit, OpenbareRuimte, Ingezetene, Vaartuig, VTH-Melding | lang pad via meer ongemarkeerde data-objecten |
 | Aflossingsafspraak | Aflossing (Aflossingsafspraak bevat Aflossing) · Vordering (Aflossingsafspraak betreft Vordering) · Aflossingsplan (bevat) | meer dan twee BO-buren |
 | Agendapunt | Stemming (hoort bij) · Vergadering (heeft) · Raadsstuk (behandelt) | meer dan twee BO-buren |
-| Armatuur | Installatie (heeft deel) · Bord (heeft deel) · Kunstwerk (heeft deel) · Bord (heeft deel) · Bouwwerk (heeft deel) · Vegetatieobject (is verbonden met) · Bord (heeft deel) · Bord (heeft deel) · Leiding (is verbonden met) · Bord (heeft deel) · Straatmeubilair (heeft deel) · Bord (heeft deel) · Bord (heeft deel) | meer dan twee BO-buren |
-| Asfaltverharding | Weginrichtingsobject (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Armatuur | Installatie (heeft deel) · Pand (heeft deel) · Bord (heeft deel) · Kunstwerk (heeft deel) · Bord (heeft deel) · Bouwwerk (heeft deel) · Vegetatieobject (is verbonden met) · Bord (heeft deel) · Bord (heeft deel) · Leiding (is verbonden met) · Bord (heeft deel) · Straatmeubilair (heeft deel) · Bord (heeft deel) · Bord (heeft deel) | meer dan twee BO-buren |
+| Asfaltverharding | Weginrichtingsobject (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Bankafschriftregel | Bankafschrift (heeft) · Mutatie (leidt tot) · Betaling (komt voor op) | meer dan twee BO-buren |
 | Batch | Applicatie (heeft herkomst) → Mutatie | lang pad via meer ongemarkeerde data-objecten |
 | Batchregel | Mutatie (leidt tot) → Applicatie | lang pad via meer ongemarkeerde data-objecten |
@@ -193,45 +189,43 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Bibliotheek | Samenwerkomgeving (heeft bibliotheken) → Medewerker | lang pad via meer ongemarkeerde data-objecten |
 | Bouwdeelelement | Werkbon (betreft) → Vastgoedobject, MJOP | lang pad via meer ongemarkeerde data-objecten |
 | Constructieonderdeel | Bouwwerk (heeft deel) · Leiding (heeft deel) · Leiding (heeft deel) · Bouwwerk (heeft deel) · Leiding (heeft deel) · Bouwwerk (heeft deel) · Bouwwerk (heeft deel) · Groenobject (heeft deel) · Bouwwerk (heeft deel) · Leiding (heeft deel) · Bouwwerk (heeft deel) · Leiding (heeft deel) · Leiding (heeft deel) · Oppervlaktewater (heeft deel) · Installatie (heeft deel) · Bouwwerk (heeft deel) | meer dan twee BO-buren |
-| Container | Sensor (is verbonden met) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Container | Sensor (is verbonden met) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Declaratieregel | Toewijzing (is op basis van) · Client (betreft) · Beschikking (is voor) · Declaratie (valt binnen) | meer dan twee BO-buren |
 | Deelproces | Bedrijfsproces (is deel van) → Zaak, Zaaktype, VTHzaak | lang pad via meer ongemarkeerde data-objecten |
-| Deksel | Sensor (heeft deel) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
-| Deur | Kunstwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Deksel | Sensor (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Deur | Pand (heeft deel) · IMGeo-object (heeft deel) · Kunstwerk (heeft deel) | meer dan twee BO-buren |
 | Diensttype | Dienst (beschrijft) → Besluit, Vordering, Beschikking, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
 | Doos | Artefact (zit in) → Project | lang pad via meer ongemarkeerde data-objecten |
-| Duikerstelsel | Leiding (heeft deel) → Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Duikerstelsel | Leiding (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Elektriciteitskast | Weginrichtingsobject (heeft deel) · Leiding (is verbonden met) · Leiding (is verbonden met) · Sensor (is verbonden met) · Leiding (is verbonden met) | meer dan twee BO-buren |
 | Examenonderdeel | Examen (–) · Vrijstelling (vrijstelling voor) · Ontheffing (ontheffing voor) | meer dan twee BO-buren |
 | Factuurregel | Heffing (in rekening gebracht op) · Mutatie (leidt tot) · Factuur (heeft) | meer dan twee BO-buren |
 | FormulierInhuur | Document (–) · Kostenplaats (heeft) · Aanbesteding Inhuur (mondt uit in) · Medewerker (aanvrager) | meer dan twee BO-buren |
 | FormulierVerlengingInhuur | Medewerker (aanvrager) · Inkooporder (betreft) · Document (–) · Leverancier (ingehuurd via) · Medewerker (betreft) | meer dan twee BO-buren |
 | Foto | Beschermde Status (monument fotos) · VTH-Melding (heeft) · Erfgoed Object (betreft) | meer dan twee BO-buren |
-| Fundering | Oppervlaktewater (heeft deel) · Kunstwerk (heeft deel) · Functionele zonering (heeft deel) · Leiding (heeft deel) · Groenobject (heeft deel) · Bouwwerk (heeft deel) | meer dan twee BO-buren |
-| Gebouw | Functionele zonering (bevat) → Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
-| Gebouwcomponent | Bouwwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair | lang pad via meer ongemarkeerde data-objecten |
-| Geluidsscherm | Vegetatieobject (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Fundering | Oppervlaktewater (heeft deel) · Kunstwerk (heeft deel) · Functionele zonering (heeft deel) · Leiding (heeft deel) · Pand (heeft deel) · Groenobject (heeft deel) · Bouwwerk (heeft deel) | meer dan twee BO-buren |
 | Groeiplaats | Weginrichtingsobject (is verbonden met) · Vegetatieobject (is verbonden met) · Straatmeubilair (is verbonden met) | meer dan twee BO-buren |
 | Hoofdrekening | Kostenplaats (heeft) · Mutatie (van) · Activa (heeft) · Mutatie (naar) · Inkooporder (wordt geschreven op) · Werkorder (heeft) | meer dan twee BO-buren |
 | Hoofdstuk | Doelstelling (heeft) → Product, Archiefstuk, Werkorder, Activa, Inkooporder, Heffing, Begroting, Mutatie, Kostenplaats, Archief, Factuur | lang pad via meer ongemarkeerde data-objecten |
 | Idealisatie | Juridische Regel (heeft idealisatie) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Project, Activiteit, Verzoek, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
 | InformatieEnAdvies | Schuldhulptraject (bevat) → NietNatuurlijkPersoon, Schuldregeling | lang pad via meer ongemarkeerde data-objecten |
 | Inkooppakket | Inkooporder (heeft) → Aanbesteding Inhuur, Aanbesteding | lang pad via meer ongemarkeerde data-objecten |
-| Inlaat | Leiding (heeft deel) · Leiding (heeft deel) → Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Inlaat | Leiding (heeft deel) · Leiding (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Intake | Schuldhulptraject (bevat) → NietNatuurlijkPersoon, Schuldregeling | lang pad via meer ongemarkeerde data-objecten |
 | Interventieverzoek | Interventie (initieert) → Vordering, Aflossing, Aflossingsplan | lang pad via meer ongemarkeerde data-objecten |
+| Inzet | OrganisatorischeEenheid (inzet bij) · Aanstellingscontract (heeft inzet) · Functie (inzet voor functie) | meer dan twee BO-buren |
 | Kanaal | Samenwerkomgeving (heeft kanalen) → Medewerker | lang pad via meer ongemarkeerde data-objecten |
 | Kandidaat | Gunning (betreft) · Leverancier (biedt aan) · NatuurlijkPersoon (betreft) · Aanbesteding Inhuur (ingediend voor) | meer dan twee BO-buren |
 | Kast | Rioolstelsel (heeft deel) · Installatie (is verbonden met) · Rioolstelsel (heeft deel) · Leiding (is verbonden met) · Rioolstelsel (heeft deel) · Rioolstelsel (heeft deel) | meer dan twee BO-buren |
 | Klantbeoordeling | OrganisatorischeEenheid (heeft) · Zaak (heeft) · ProductOfDienst (heeft) · Rechtspersoon (doet) | meer dan twee BO-buren |
-| Leefsituatie | NatuurlijkPersoon (heeft) · WSNP-traject (heeft) · Ondernemer (is) · Client (heeft financiele situatie) | meer dan twee BO-buren |
+| Kunstwerkdeel | Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Bouwwerk (heeft deel) · Pand (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) · Kunstwerk (heeft deel) | meer dan twee BO-buren |
 | Leveringsopdracht | Dienst (in kader van) → Besluit, Vordering, Beschikking, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
-| Lichtbron | Bord (heeft deel) → Functionele zonering, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Lichtbron | Bord (heeft deel) → IMGeo-object, Pand, Functionele zonering, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Locatie | Verzoek (betreft) · Activiteit (is verbonden met) · Toepasbare Regel (betreft) · Juridische Regel (werkingsgebied) · Gebiedsaanwijzing (verwijst naar) | meer dan twee BO-buren |
 | Locatie | Route (gaat langs) · AanvraagOfMelding (betreft) · Container (heeft) | meer dan twee BO-buren |
 | Logboek | Melding (bevat) → IMGeo-object | lang pad via meer ongemarkeerde data-objecten |
-| Markering | Weginrichtingsobject (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
-| Mast | Functionele zonering (bevat) → Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Markering | Weginrichtingsobject (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Mast | Functionele zonering (bevat) → IMGeo-object, Pand, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Mechanische afsluiter | Leiding (is verbonden met) · Kunstwerk (heeft deel) · Bouwwerk (is onderdeel van) | meer dan twee BO-buren |
 | Nazorg | Schuldhulptraject (bevat) → NietNatuurlijkPersoon, Schuldregeling | lang pad via meer ongemarkeerde data-objecten |
 | Normwaarde | Norm (bevat) → Toepasbare Regel, Gebiedsaanwijzing, Document, Project, Activiteit, Verzoek, Juridische Regel, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
@@ -239,33 +233,32 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Onderdeel beschikking | Beschikking (bevat) → Dienst, Besluit, Vordering, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
 | Onderwerp | Dienst (heeft) → Product | lang pad via meer ongemarkeerde data-objecten |
 | Onderzoek | Standplaats (objectidentificatie) · Pand (objectidentificatie) · Nummeraanduiding (objectidentificatie) · Ligplaats (objectidentificatie) · OpenbareRuimte (objectidentificatie) · Verblijfsobject (objectidentificatie) · Woonplaats (objectidentificatie) | meer dan twee BO-buren |
-| Ontluchter | Leiding (heeft deel) · Leiding (heeft deel) → Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
-| Ontspanningsventiel | Leiding (heeft deel) · Leiding (heeft deel) → Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Ontluchter | Leiding (heeft deel) · Leiding (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Ontspanningsventiel | Leiding (heeft deel) · Leiding (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Ophaalmoment | Container (gelost) → Route, AanvraagOfMelding | lang pad via meer ongemarkeerde data-objecten |
 | Oplossingssoort | NietNatuurlijkPersoon (dienstverlening) → Schuldregeling, Schuldhulptraject | lang pad via meer ongemarkeerde data-objecten |
 | Oppervlaktewatersysteem | Oppervlaktewater (heeft deel) · Leiding (heeft deel) · Functionele zonering (heeft deel) · Leiding (heeft deel) | meer dan twee BO-buren |
-| Paal | Straatmeubilair (is verbonden met) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Paal | Straatmeubilair (is verbonden met) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Periode | Begroting (valt binnen) · Archief (stamt uit) · Archiefstuk (stamt uit) | meer dan twee BO-buren |
 | Proces-verbaal-MOOR-melding | MOOR-melding (betreft) · Document (heeft) · Medewerker (verleent) | meer dan twee BO-buren |
 | Producttype | VTHzaak (Heeft) · Zaak (heeft product) · Zaaktype (heeft) | meer dan twee BO-buren |
 | Projectactiviteit | Project (heeft) · Document (heeft betrekking op) · Verzoek (betreft) | meer dan twee BO-buren |
 | Put | Project (heeft) → Vondst | lang pad via meer ongemarkeerde data-objecten |
 | Put | Installatie (is verbonden met) · Sensor (is onderdeel van) · Leiding (is verbonden met) · Sensor (is onderdeel van) · Bouwwerk (heeft deel) · Functionele zonering (bevat) · Sensor (is onderdeel van) · Rioolstelsel (heeft deel) | meer dan twee BO-buren |
-| Putdeksel | Bouwwerk (heeft deel) → Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair | lang pad via meer ongemarkeerde data-objecten |
+| Putdeksel | Bouwwerk (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair | lang pad via meer ongemarkeerde data-objecten |
 | RTC-sturing | Rioolstelsel (is verbonden met) → Functionele zonering | lang pad via meer ongemarkeerde data-objecten |
 | Rapportagemoment | Document (heeft) · Subsidie (heeft) · Rechtspersoon (projectleider) | meer dan twee BO-buren |
 | Recht | Besluit (is grondslag voor) → Dienst, Vordering, Beschikking, Aanvraag, Kostenplaats | lang pad via meer ongemarkeerde data-objecten |
 | Rioolput | Drainagestelsel (heeft deel) · Rioolstelsel (heeft deel) · Rioolstelsel (heeft deel) · Leiding (is verbonden met) · Drainagestelsel (heeft deel) · Installatie (heeft deel) · Rioolstelsel (heeft deel) · Sensor (is onderdeel van) · Functionele zonering (heeft deel) · Rioolstelsel (heeft deel) · Functionele zonering (bevat) · Rioolstelsel (heeft deel) | meer dan twee BO-buren |
 | Rit | Route (volgens) → Container, AanvraagOfMelding | lang pad via meer ongemarkeerde data-objecten |
-| Rol | Werknemer (heeft) → Formatieplaats, Aanstellingscontract, Functie | lang pad via meer ongemarkeerde data-objecten |
 | Rondleiding | Tentoonstelling (voor) → Reservering, Programma | lang pad via meer ongemarkeerde data-objecten |
-| Rooster | Leiding (heeft deel) → Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Rooster | Leiding (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Sensor, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Sollicitatiegesprek | Sollicitatie (in kader van) · Werknemer (doet sollicitatiegesprek) · NatuurlijkPersoon (kandidaat) | meer dan twee BO-buren |
 | Specificatie | Verzoek (bevat) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Project, Activiteit, Juridische Regel, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
 | StartformulierAanbesteden | Zaak (betreft) · Medewerker (dient in) · Aanbesteding (mondt uit) | meer dan twee BO-buren |
 | Status | Zaak (heeft) → Zaaktype | lang pad via meer ongemarkeerde data-objecten |
 | Statustype | Zaaktype (heeft) → Zaak | lang pad via meer ongemarkeerde data-objecten |
-| Stelsel | Sensor (heeft deel) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| Stelsel | Sensor (heeft deel) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Storting | Pas (uitgevoerde storting) · Fractie (fractie) · Milieustraat (bij) | meer dan twee BO-buren |
 | SubProducttype | VTHzaak (Heeft) → Zaak, Zaaktype, Bedrijfsproces | lang pad via meer ongemarkeerde data-objecten |
 | Subrekening | Kostenplaats (heeft) → Product, Doelstelling, Archiefstuk, Werkorder, Activa, Inkooporder, Heffing, Begroting, Mutatie, Archief, Factuur | lang pad via meer ongemarkeerde data-objecten |
@@ -274,13 +267,14 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Teamlid | Medewerker (is medewerker) → Samenwerkomgeving | lang pad via meer ongemarkeerde data-objecten |
 | Terugvorderingsverzoek | Dienst (Terugvorderingsverzoek betreft Dienst) · Vordering (leidt tot) · Client (betreft) | meer dan twee BO-buren |
 | Thema | Juridische Regel (heeft thema) → Norm, Toepasbare Regel, Gebiedsaanwijzing, Document, Project, Activiteit, Verzoek, Omgevingsdocument | lang pad via meer ongemarkeerde data-objecten |
-| VLogInfo | Sensor (gegenereerd door) → Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
+| VLogInfo | Sensor (gegenereerd door) → IMGeo-object, Pand, Functionele zonering, Bord, Leiding, Rioolstelsel, Drainagestelsel, Kunstwerk, Vegetatieobject, Oppervlaktewater, Weginrichtingsobject, Installatie, Groenobject, Straatmeubilair, Bouwwerk | lang pad via meer ongemarkeerde data-objecten |
 | Vastgoedcontractregel | Verhuurbaar Eenheid (betreft) · Vastgoedobject (heeft) · Vastgoed Contract (heeft) | meer dan twee BO-buren |
 | VerblijfadresIngeschrevenNatuurlijkPersoon | Ligplaats (verblijft op) · AdresseerbaarObject (is ingeschreven op) · Verblijfsobject (verblijft in) · Standplaats (verblijft op) · Woonplaats (verblijft op) · Woonplaats (verblijft op locatie in) · Verblijfsobject (verblijft in) | meer dan twee BO-buren |
 | VestigingVanZaakbehandelendeOrganisatie | OrganisatorischeEenheid (is gehuisvest in) · Aanstellingscontract (is op vestiging) · Klantcontact (locatie) · Balieafspraak (locatie) | meer dan twee BO-buren |
 | Virtuele ruimte | Leiding (heeft deel) · Bouwwerk (heeft deel) · Functionele zonering (heeft deel) | meer dan twee BO-buren |
 | Vorderingscomponent | Vordering (Vordering bevat Vorderingscomponent) → Dienst, Client | lang pad via meer ongemarkeerde data-objecten |
 | Vulling | Vondst (heeft) → Project | lang pad via meer ongemarkeerde data-objecten |
+| Wandarm | Sensor (is verbonden met) · Pand (is verbonden met) · Bord (is verbonden met) | meer dan twee BO-buren |
 | locatie | Project (wordt begrensd door) → Vondst | lang pad via meer ongemarkeerde data-objecten |
 
 ## Doorgegeven
@@ -290,14 +284,18 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Aanbesteding | uitvoering van | Werkbon | Aanbesteding Vastgoed (Vastgoed) |
 | Aanstellingscontract | vastgelegd in | Contract | Inhuurovereenkomst (HR) |
 | Aanstellingscontract | geleverd via | Leverancier | Inhuurovereenkomst (HR) |
+| Aanstellingscontract | onderdeel van | OrganisatorischeEenheid | OrganisatorischeEenheidHR (HR) |
 | AanvraagOfMelding | leidt tot | Beslissing | AanvraagOfMelding (Leerplicht en Leerlingenvervoer) |
+| AanvraagOfMelding | heeft | Client | AOMMeldingWmoJeugd (Generiek Jeugd en Wmo) |
 | AanvraagOfMelding | betreft | Fractie | Melding (Afval) |
 | AanvraagOfMelding | betreft | Leerling | AanvraagOfMelding (Leerplicht en Leerlingenvervoer) |
 | AanvraagOfMelding | betreft | School | AanvraagOfMelding (Leerplicht en Leerlingenvervoer) |
+| Activiteit | Heeft | VTHzaak | Activiteit Omgevingswet (1 Veiligheid en Vergunningen) |
 | AdresseerbaarObject | heeft als equivalent | IMGeo-object | OverigGebouwdObject (RSGBPlus) |
 | Aflossing | Aflossing is gedaan vanuit Bankrekening | Vermogenscomponent | Bankrekening (Sociaal Domein Generiek) |
 | Balieverkoop | betreft | Product | Product (Musea) |
 | Beschermde Status | betreft | Pand | Pand (RSGBPlus) |
+| Beschikking | betreft | AanvraagOfMelding | AOMMeldingWmoJeugd (Generiek Jeugd en Wmo) |
 | Beslissing | verantwoordelijk ouder | Ouder Of Verzorger | Doorgeleiding OM (Leerplicht en Leerlingenvervoer) |
 | Bouwwerk | heeft deel | Installatie | Gemaal (Beheer Openbare Ruimte) |
 | Client | heeft relatie | NatuurlijkPersoon | Relatie (Sociaal Domein Generiek) |
@@ -306,15 +304,18 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Dienst | betreft | Product | Product (ICT) |
 | Drainagestelsel | heeft deel | Bouwwerk | Infiltratiereservoir (Beheer Openbare Ruimte) |
 | Drainagestelsel | heeft deel | Leiding | Drain (Beheer Openbare Ruimte) |
+| Formatieplaats | onderdeel van | OrganisatorischeEenheid | OrganisatorischeEenheidHR (HR) |
 | Functionele zonering | bevat | Bouwwerk | Waterbeheergebied (Beheer Openbare Ruimte) |
 | Functionele zonering | bevat | Groenobject | Waterbeheergebied (Beheer Openbare Ruimte) |
 | Functionele zonering | heeft deel | Installatie | Compartiment (Beheer Openbare Ruimte) |
 | Functionele zonering | bevat | Kunstwerk | Waterbeheergebied (Beheer Openbare Ruimte) |
 | Functionele zonering | heeft deel | Leiding | Holle leiding (Beheer Openbare Ruimte) |
+| Functionele zonering | bevat | Pand | Waterbeheergebied (Beheer Openbare Ruimte) |
 | Functionele zonering | heeft deel | Rioolstelsel | Waterbeheergebied (Beheer Openbare Ruimte) |
 | Functionele zonering | bevat | Sensor | Compartiment (Beheer Openbare Ruimte) |
 | Functionele zonering | is verbonden met | Straatmeubilair | Speeltoestel (Beheer Openbare Ruimte) |
 | Gebruik | wordt afgenomen door | Rechtspersoon | Afnemer (Sport) |
+| Heffinggrondslag | heeft | Activiteit | Activiteit Omgevingswet (1 Veiligheid en Vergunningen) |
 | Huurder | heeft huurrecht | ZakelijkRecht | Zakelijk Recht (Vastgoed) |
 | Inkooporder | – | AOM_AanvraagWmoJeugd | Verplichting Wmo Jeugd (Generiek Jeugd en Wmo) |
 | Inkooporder | – | Beschikte Voorziening | Verplichting Wmo Jeugd (Generiek Jeugd en Wmo) |
@@ -323,6 +324,7 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Juridische Regel | beschrijft norm | Omgevingsnorm | Regel voor Iedereen (Omgevingswet) |
 | Juridische Regel | beschrijft | Omgevingswaarde | Omgevingswaarderegel (Omgevingswet) |
 | Klantcontact | heeft klantcontacten | Rechtspersoon | Betrokkene (RGBZPlus) |
+| Leefsituatie | heeft | NatuurlijkPersoon | Partner (Schuldhulpverlening) |
 | Leiding | heeft deel | Bouwwerk | Vrijverval rioolleiding (Beheer Openbare Ruimte) |
 | Leverancier | heeft gekwalificeerd | Aanbesteding | Aanbesteding Vastgoed (Vastgoed) |
 | Leverancier | leverde prestatie | Levering | Leverancier (Sociaal Domein Generiek) |
@@ -339,6 +341,7 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | NietNatuurlijkPersoon | voert traject uit | Schuldhulptraject | Schuldhulporganisatie (Schuldhulpverlening) |
 | Opleiding | wordt gegeven door | NietNatuurlijkPersoon | Onderwijsinstituut (HR) |
 | Oppervlaktewater | heeft deel | Functionele zonering | Permanent water (Beheer Openbare Ruimte) |
+| Pand | ligt op | Sportlocatie | Zwembadgebouw (Beheer Openbare Ruimte) |
 | Parkeerrecht | leverancier | Leverancier | Belprovider (Parkeren) |
 | Product | leverancier | Leverancier | Product (Musea) |
 | Product | betreft | Zaaktype | Product (ICT) |
@@ -354,6 +357,7 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Rioolstelsel | heeft deel | Installatie | Persleidingstelsel (Beheer Openbare Ruimte) |
 | Rioolstelsel | heeft deel | Leiding | Vacuümriolering (Beheer Openbare Ruimte) |
 | Rioolstelsel | heeft deel | Oppervlaktewater | Verbeterd hemelwaterstelsel (Beheer Openbare Ruimte) |
+| School | school heeft | Vastgoedobject | Locatie (Onderwijs) |
 | Sensor | is onderdeel van | Leiding | Debietmeter (Beheer Openbare Ruimte) |
 | Sensor | is verbonden met | Straatmeubilair | Kaartlezer (Beheer Openbare Ruimte) |
 | SociaalTeamDossier | heeft betrokkenen | NatuurlijkPersoon | Relatie (Sociaal Domein Generiek) |
@@ -363,6 +367,7 @@ Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee (451 relaties)
 | Toewijzing | levert voorziening | Leverancier | Leverancier (Sociaal Domein Generiek) |
 | Vastgoedobject | betreft | ZakelijkRecht | Zakelijk Recht (Vastgoed) |
 | Vegetatieobject | is verbonden met | Groenobject | Boom (Beheer Openbare Ruimte) |
+| Vegetatieobject | is verbonden met | IMGeo-object | Klimplant (Beheer Openbare Ruimte) |
 | Vegetatieobject | is verbonden met | Oppervlaktewater | Boom (Beheer Openbare Ruimte) |
 | Vegetatieobject | is verbonden met | Straatmeubilair | Klimplant (Beheer Openbare Ruimte) |
 | Vegetatieobject | is verbonden met | Weginrichtingsobject | Boom (Beheer Openbare Ruimte) |

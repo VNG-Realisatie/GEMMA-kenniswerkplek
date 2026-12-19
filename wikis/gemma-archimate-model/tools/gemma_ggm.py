@@ -3,10 +3,11 @@
 De werkwijze staat in het plan `plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md`. Drie registers in
 `modellen/ggm/gemma-ggm/`, elk met een gegenereerde pagina ernaast:
 
-- `markering.yaml`: per GGM-entiteit of zij een GEMMA-bedrijfsobject wordt. Het script legt de drie bronnen naast elkaar
-  (de oude markering in het GEMMA-GGM-model, de match vanuit deze wiki, de Bedrijfsarchitectuur-wiki), past het filter en
-  de vaste uitkomsten toe en laat de rest open voor het oordeel van de AI (`grond: oordeel`). Een besluit van de redacteur
-  (`besluit:`) gaat voor alles.
+- `markering.yaml`: per GGM-entiteit of zij een GEMMA-bedrijfsobject wordt (besluit 2 van het plan). Het script legt de
+  drie bronnen naast elkaar (de oude markering in het GEMMA-GGM-model, de match vanuit deze wiki, de
+  Bedrijfsarchitectuur-wiki), past het filter en de wiki-match toe en laat de rest open voor de validatie door de AI
+  (`grond: oordeel`, met `type` bij geen BO); de oude markering en de Bedrijfsarchitectuur-wiki wegen daarin mee. Een
+  besluit van de redacteur (`besluit:`) gaat voor alles.
 - `groepen.yaml`: per Domein-package van de release de groep in GEMMA-GGM; een oude groep met dezelfde naam wordt
   voortgezet (`oud:`), een andere koppeling legt de AI vast (`grond: oordeel`).
 - `relatienamen.yaml`: per ongemarkeerd data-object tussen bedrijfsobjecten de vervangende relatie die de AI kiest, of een
@@ -44,18 +45,29 @@ SCHEMA = {MARKERING: "gemma-ggm-markering", GROEPEN: "gemma-ggm-groepen", RELATI
 
 # --- Het filter: GGM-entiteiten die nooit bedrijfsobject worden (plan, Filter) ---
 
-TECHNISCHE_PACKAGES = {"Groepattribuutsoort", "Referentielijsten", "archief"}
+TECHNISCHE_PACKAGES = {"Groepattribuutsoort", "Referentielijsten"}
 IMBOR_PACKAGE = "Model IMBOR"
 # De abstracte bovenlaag van IMBOR, met Constructie: diens subtypen zijn de hoofdgroepen.
 IMBOR_BOVENLAAG = {"Object", "FysiekObject", "Geo-object", "ReëelObject", "Virtuele ruimte", "Constructie"}
-TYPERING_RE = re.compile(r"(type|soort)$|^(soort|type|categorie)\b", re.IGNORECASE)
-FILTERREGELS = {
-    "enumeratie": "waardelijst, geen object",
-    "geen-objecttype": "class zonder stereotype Objecttype: techniek of tekenhulp",
-    "technisch-package": "attribuutgroep, codetabel, verouderd of extern",
-    "imbor-bovenlaag": "abstracte indeling van IMBOR, geen beheerobject",
-    "imbor-subtype": "IMBOR onder het hoofdgroepniveau: staat in GGM-specialisaties van zijn hoofdgroep",
-    "typering": "naam van een typering (-type, -soort, Soort, Type, Categorie)",
+ARCHIEF_PACKAGE = "archief"
+FILTERTYPEN = {  # besluit 2, stap 2
+    "Waardelijst": "enumeratie, geen object",
+    "Techniek": "class zonder stereotype Objecttype, attribuutgroep, codetabel of extern",
+    "Archiefkopie": "verouderde kopie in een package archief",
+    "IMBOR-bovenlaag": "abstracte indeling van IMBOR, geen beheerobject",
+    "IMBOR-subtype": "IMBOR onder het hoofdgroepniveau: staat in GGM-specialisaties van zijn hoofdgroep",
+}
+# Besluit 2: de typen voor geen BO, met het relatietype dat ze in besluit 1 als startpunt krijgen.
+GEEN_BO_TYPEN = {
+    "Variant": ("specialisatie, duplicaat, archiefkopie of kopie van één BO (`variant_van`)", "Variant"),
+    "Deel": ("onderdeel, fase of regel van één BO", "Opgaan"),
+    "Eigenschap": ("eigenschap, status of gegevensgroep", "Opgaan"),
+    "Koppeling": ("relatieklasse of rol", "Schakel"),
+    "Gebeurtenis": ("gebeurtenis", "Opgaan of Schakel"),
+    "Indeling": ("classificatie of typering", "Gedeeld"),
+    "Referentie": ("referentiegegeven, statistiek, geen gebruik", "Gedeeld of Uiteinde"),
+    "Verzamelbegrip": ("modelleursbegrip, IMBOR-detail", "Overerving of Gedeeld"),
+    "Hulpmiddel": ("drager, hulpmiddel, bedrijfsmiddel, technisch, modelleursnaam", "Gedeeld of Uiteinde"),
 }
 
 # --- Gelezen bronnen ---
@@ -233,23 +245,23 @@ def wiki_matches(wiki_root: Path = WIKI_ROOT) -> dict[str, list[dict]]:
 # --- Markeren ---
 
 
-def filterregel(ggm: Ggm, guid: str, zegt_bo: bool = False) -> str | None:
-    """De naam van de filterregel die geldt, of None. `zegt_bo`: een bron noemt de entiteit BO (telt alleen bij typering)."""
+def filtertype(ggm: Ggm, guid: str) -> str | None:
+    """Het type uit het filter (besluit 2, stap 2), of None. Een typering valt niet onder het filter: die valideert de AI."""
     e = ggm.entities[guid]
     if e["uml_type"] == "Enumeration":
-        return "enumeratie"
+        return "Waardelijst"
     if e.get("stereotype") != "Objecttype":
-        return "geen-objecttype"
+        return "Techniek"
     keten = ggm.keten(e.get("package_id"))
+    if any(p["name"] == ARCHIEF_PACKAGE for p in keten):
+        return "Archiefkopie"
     if any(p["name"] in TECHNISCHE_PACKAGES or p.get("stereotype") == "Extern" for p in keten):
-        return "technisch-package"
+        return "Techniek"
     if ggm.in_imbor(e):
         if e["name"] in IMBOR_BOVENLAAG:
-            return "imbor-bovenlaag"
+            return "IMBOR-bovenlaag"
         if not ggm.imbor_hoofdgroep(guid):
-            return "imbor-subtype"
-    if TYPERING_RE.search(e["name"]) and not zegt_bo:
-        return "typering"
+            return "IMBOR-subtype"
     return None
 
 
@@ -280,33 +292,32 @@ def _naam_uniek(ggm: Ggm, naam: str) -> bool:
     return sum(1 for x in ggm.entities.values() if x["name"] == naam and x["uml_type"] == "Class") == 1
 
 
-BA_UITSPRAAK = {"bo": "ja", "ondersteunend": "nee", "nvt": "nee"}  # duplicaat en geen zeggen niets
-OUD_UITSPRAAK = {"bo": "ja", "do": "nee"}
-AI_VELDEN = ("reden", "bo_naam", "specialisatie_van", "neemt_over_van", "voorleggen")
+AI_VELDEN = ("type", "variant_van", "reden", "bo_naam", "neemt_over_van", "voorleggen")
 
 
-def uitkomst(regel: str | None, bronnen: dict, vorig: dict) -> dict:
-    """bo, grond en regel van één entiteit, met behoud van het oordeel van de AI en het besluit van de redacteur."""
+def _behoud(vorig: dict, *extra: str) -> dict:
+    return {k: vorig[k] for k in (*extra, *AI_VELDEN) if k in vorig}
+
+
+def uitkomst(filter_: str | None, bronnen: dict, vorig: dict) -> dict:
+    """bo, grond en type van één entiteit volgens besluit 2: besluit, filter, wiki-match, anders het oordeel van de AI
+    (de oude markering en de Bedrijfsarchitectuur-wiki wegen daarin mee), anders open."""
     if vorig.get("besluit"):
-        return {"bo": vorig["besluit"]["bo"], "grond": "besluit"}
-    if regel:
+        return {"bo": vorig["besluit"]["bo"], "grond": "besluit",
+                **{k: v for k, v in _behoud(vorig).items() if k != "voorleggen"}}
+    if filter_:
         # Een gefilterde entiteit die een bron BO noemt, gaat naar de AI: vaak een archiefkopie (RSGB archief) waarvan
         # de levende kopie elders in de release staat en het oude BO (id, Object ID) overneemt.
         noemer = "wiki" if bronnen.get("wiki") else "oud" if bronnen.get("oud") == "bo" else None
         if noemer and vorig.get("grond") == "oordeel":
-            return {k: vorig[k] for k in ("bo", "grond", "regel", *AI_VELDEN) if k in vorig}
+            return _behoud(vorig, "bo", "grond")
         if noemer:
-            return {"bo": "open", "grond": "open", "regel": f"gefilterd ({regel}), maar BO volgens {noemer}"}
-        return {"bo": "nee", "grond": "filter", "regel": regel}
+            return {"bo": "open", "grond": "open", "reden": f"gefilterd ({filter_}), maar BO volgens {noemer}"}
+        return {"bo": "nee", "grond": "filter", "type": filter_}
     if bronnen.get("wiki"):
         return {"bo": "ja", "grond": "wiki"}
-    oud, ba = OUD_UITSPRAAK.get(bronnen.get("oud", "")), BA_UITSPRAAK.get(bronnen.get("ba", ""))
-    if oud and oud == ba:
-        return {"bo": oud, "grond": "bevestigd"}
-    if not oud and ba:
-        return {"bo": ba, "grond": "bedrijfsarchitectuur"}
     if vorig.get("grond") == "oordeel":
-        return {k: vorig[k] for k in ("bo", "grond", "regel", *AI_VELDEN) if k in vorig}
+        return _behoud(vorig, "bo", "grond")
     return {"bo": "open", "grond": "open"}
 
 
@@ -327,14 +338,13 @@ def markeer(wiki_root: Path = WIKI_ROOT) -> dict:
     for guid in sorted(ggm.entities, key=lambda g: (ggm.beleidsdomein(ggm.entities[g]), ggm.entities[g]["name"], g)):
         e = ggm.entities[guid]
         bronnen = bronnen_van(ggm, guid, oud, wiki, ba_bo, ba_dup, dekking, dekking_namen)
-        regel = filterregel(ggm, guid, bronnen.get("oud") == "bo" or bronnen.get("ba") == "bo" or bool(bronnen.get("wiki")))
         vorig = vorige.get(guid) or {}
         item = {"naam": e["name"], "beleidsdomein": ggm.beleidsdomein(e)}
         if bronnen:
             item["bronnen"] = bronnen
-        item.update(uitkomst(regel, bronnen, vorig))
+        item.update(uitkomst(filtertype(ggm, guid), bronnen, vorig))
         if item["grond"] == "open":  # een twijfelvraag van de AI blijft staan tot het besluit
-            item.update({k: vorig[k] for k in AI_VELDEN if k in vorig})
+            item.update(_behoud(vorig))
         if vorig.get("besluit"):
             item["besluit"] = vorig["besluit"]
         entiteiten[guid] = item
@@ -418,29 +428,26 @@ def buren(ggm: Ggm) -> dict[str, list[dict]]:
     return uit
 
 
+def variant_doel(ent: dict, guid: str, bos: set[str]) -> str | None:
+    """Het BO waarvan een Variant een variant is: `variant_van`, zo nodig via een keten van Varianten."""
+    gezien, x = set(), ent.get(guid, {}).get("variant_van")
+    while x and x not in bos and x not in gezien:
+        gezien.add(x)
+        x = ent.get(x, {}).get("variant_van") if ent.get(x, {}).get("type") == "Variant" else None
+    return x if x in bos else None
+
+
 def vertegenwoordigd(ggm: Ggm, markering: dict) -> dict[str, str]:
-    """Per data-object dat geen BO is maar voor een BO staat, dat BO: een specialisatie (`specialisatie_van`), een
-    duplicaat of archiefkopie (het BO dat haar overneemt via `neemt_over_van`, anders het enige BO met dezelfde naam), of
-    een IMBOR-subtype onder precies één hoofdgroep die (of wier vertegenwoordiger) BO is."""
+    """Per data-object dat geen BO is maar voor een BO staat, dat BO: een Variant (`variant_van`, zo nodig via een keten
+    van Varianten), of een IMBOR-subtype onder precies één hoofdgroep die (of wier vertegenwoordiger) BO is."""
     ent = markering.get("entiteiten") or {}
     bos = bo_set(markering)
-    neemt = {x["neemt_over_van"]: g for g, x in ent.items() if x.get("neemt_over_van") and g in bos}
-    op_naam = defaultdict(list)
-    for b in bos & ggm.entities.keys():
-        op_naam[ggm.entities[b]["name"].lower()].append(b)
     uit = {}
     for g, x in ent.items():
-        if x.get("bo") != "nee":
-            continue
-        regel = x.get("regel", "")
-        if x.get("specialisatie_van") in bos:
-            uit[g] = x["specialisatie_van"]
-        elif regel in ("zelfstandig: duplicaat", "zelfstandig: archiefkopie"):
-            doel = [neemt[g]] if g in neemt else [b for b in op_naam.get(x["naam"].lower(), []) if b != g]
-            if len(doel) == 1:
-                uit[g] = doel[0]
+        if x.get("bo") == "nee" and x.get("type") == "Variant" and variant_doel(ent, g, bos):
+            uit[g] = variant_doel(ent, g, bos)
     for g, x in ent.items():
-        if x.get("bo") == "nee" and x.get("regel") == "imbor-subtype" and g in ggm.entities:
+        if x.get("bo") == "nee" and x.get("type") == "IMBOR-subtype" and g in ggm.entities:
             doel = {uit.get(h, h) for h in ggm.imbor_hoofdgroepen_boven(g)} & bos
             if len(doel) == 1:
                 uit[g] = doel.pop()
@@ -612,11 +619,11 @@ def werklijst(wiki_root: Path, beleidsdomein: str | None = None, imbor: bool = F
 # --- Lezen, schrijven, controleren ---
 
 KOP_MARKERING = (
-    "# Register: markering van GGM-entiteiten als GEMMA-bedrijfsobject (plan 2026-12-18-ggm-3-als-gemma-ggm-model).\n"
-    "# Het script (tools/gemma_ggm.py markeer) schrijft naam, beleidsdomein, bronnen, en bo/grond/regel bij een vaste\n"
-    "# uitkomst. De AI schrijft bij grond 'oordeel': bo, regel (het criterium dat faalt), reden, bo_naam (de naam van het\n"
-    "# BO als de GGM-naam elders iets anders betekent), specialisatie_van, neemt_over_van (de gefilterde kopie, zoals in\n"
-    "# RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.\n"
+    "# Register: markering van GGM-entiteiten als GEMMA-bedrijfsobject (plan 2026-12-18-ggm-3-als-gemma-ggm-model, besluit 2).\n"
+    "# Het script (tools/gemma_ggm.py markeer) schrijft naam, beleidsdomein, bronnen, en bo/grond/type bij het filter en de\n"
+    "# wiki-match. De AI schrijft bij grond 'oordeel': bo, type (bij geen BO, de typen van besluit 2), variant_van (bij een\n"
+    "# Variant: het BO), reden, bo_naam (de naam van het BO als de GGM-naam elders iets anders betekent), neemt_over_van (de\n"
+    "# gefilterde kopie, zoals in RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.\n"
     "# Een besluit van de redacteur staat in besluit: {datum, bo, toelichting} en gaat voor alles.\n")
 KOP_GROEPEN = (
     "# Register: de groepen van het GEMMA-GGM-model per Domein-package van de release.\n"
@@ -657,8 +664,11 @@ def check(wiki_root: Path = WIKI_ROOT, export: bool = False) -> list[str]:
             continue
         for fout in jsonschema.Draft202012Validator(schema(naam, wiki_root)).iter_errors(data):
             meldingen.append(f"{pad}: {'/'.join(map(str, fout.absolute_path))}: {fout.message}")
+    m = lees(wiki_root / MARKERING).get("entiteiten") or {}
+    bos = {g for g, x in m.items() if x.get("bo") == "ja"}
+    meldingen += [f"{MARKERING}: {g} ({x['naam']}) is een Variant van {x['variant_van']}, dat geen BO is en geen Variant van een BO"
+                  for g, x in m.items() if x.get("type") == "Variant" and x.get("variant_van") and not variant_doel(m, g, bos)]
     if export:
-        m = lees(wiki_root / MARKERING).get("entiteiten") or {}
         meldingen += [f"{MARKERING}: {g} ({x['naam']}) is nog open" for g, x in m.items() if x["bo"] == "open"]
         r = lees(wiki_root / RELATIES).get("vervangingen") or {}
         meldingen += [f"{RELATIES}: {g} ({x['naam']}) heeft nog geen keuze" for g, x in r.items()
@@ -673,8 +683,7 @@ def check(wiki_root: Path = WIKI_ROOT, export: bool = False) -> list[str]:
 # --- Pagina's ---
 
 GROND_TEKST = {"besluit": "besluit van de redacteur", "filter": "filter", "wiki": "match vanuit deze wiki",
-               "bevestigd": "oude markering, bevestigd door de Bedrijfsarchitectuur-wiki",
-               "bedrijfsarchitectuur": "Bedrijfsarchitectuur-wiki", "oordeel": "oordeel van de AI", "open": "open"}
+               "oordeel": "oordeel van de AI", "open": "open"}
 
 
 def _cel(tekst) -> str:
@@ -706,8 +715,9 @@ def markering_md(data: dict) -> str:
          f"Per entiteit van het GGM ({data['release']}) of zij een GEMMA-bedrijfsobject wordt, volgens het plan "
          "[GGM 3.0.0 als GEMMA-GGM-model](../../../plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md). De bronnen: de oude "
          "markering in het [GEMMA-GGM-model](../bronduidingen/model/2026-vng-gemma-ggm-2024-12-13.md), de match vanuit deze "
-         "wiki en de [Bedrijfsarchitectuur-wiki](../bronduidingen/overig/2026-vng-bedrijfsobjectenwiki-bedrijfsobjecten.md).",
-         "", "## Stand", "", "| Grond | BO | Geen BO | Open |", "|---|---|---|---|"]
+         "wiki en de [Bedrijfsarchitectuur-wiki](../bronduidingen/overig/2026-vng-bedrijfsobjectenwiki-bedrijfsobjecten.md). "
+         "Na het filter en de wiki-match valideert de AI elk object; de oude markering en de Bedrijfsarchitectuur-wiki wegen "
+         "daarin mee.", "", "## Stand", "", "| Grond | BO | Geen BO | Open |", "|---|---|---|---|"]
     for g in GROND_TEKST:
         if g in per_grond:
             t = per_grond[g]
@@ -717,24 +727,33 @@ def markering_md(data: dict) -> str:
         r += ["", "## Voor te leggen", "", "| Entiteit | Beleidsdomein | Vraag | Opties |", "|---|---|---|---|"]
         r += [f"| {_cel(x['naam'])} | {_cel(x['beleidsdomein'])} | {_cel(x['voorleggen'].get('vraag'))} | "
               f"{_cel(' · '.join(x['voorleggen'].get('opties', [])))} |" for _g, x in voor]
+    per_type = defaultdict(int)
+    for x in ent.values():
+        if x["bo"] == "nee" and x["grond"] != "filter":
+            per_type[x.get("type", "")] += 1
+    r += ["", "## Geen BO per type", "", "| Type | Wat | Relaties (besluit 1) | Aantal |", "|---|---|---|---|"]
+    r += [f"| {t} | {_cel(wat)} | {rel} | {per_type[t]} |" for t, (wat, rel) in GEEN_BO_TYPEN.items() if per_type[t]]
     r += ["", "## Bedrijfsobjecten per beleidsdomein", ""]
     per_domein = defaultdict(list)
     for g, x in ent.items():
         if x["bo"] in ("ja", "open") or x["grond"] in ("oordeel", "besluit"):
             per_domein[x["beleidsdomein"] or "(geen)"].append((g, x))
     for domein in sorted(per_domein):
-        r += [f"### {domein}", "", "| Entiteit | BO | Grond | Reden of regel |", "|---|---|---|---|"]
+        r += [f"### {domein}", "", "| Entiteit | BO | Grond | Type | Reden |", "|---|---|---|---|---|"]
         for _g, x in sorted(per_domein[domein], key=lambda gx: gx[1]["naam"]):
-            reden = x.get("reden") or x.get("regel") or ""
             naam = f"{x['naam']} → {x['bo_naam']}" if x.get("bo_naam") else x["naam"]
-            r.append(f"| {_cel(naam)} | {x['bo']} | {GROND_TEKST[x['grond']]} | {_cel(reden)} |")
+            soort = x.get("type", "")
+            if x.get("variant_van"):
+                doel = ent.get(x["variant_van"], {})
+                soort += f" van {doel.get('naam', x['variant_van'])} ({doel.get('beleidsdomein', '')})"
+            r.append(f"| {_cel(naam)} | {x['bo']} | {GROND_TEKST[x['grond']]} | {_cel(soort)} | {_cel(x.get('reden', ''))} |")
         r.append("")
     filter_tel = defaultdict(int)
     for x in ent.values():
         if x["grond"] == "filter":
-            filter_tel[x["regel"]] += 1
-    r += ["## Gefilterd", "", "| Regel | Betekenis | Aantal |", "|---|---|---|"]
-    r += [f"| {k} | {FILTERREGELS[k]} | {filter_tel[k]} |" for k in FILTERREGELS if filter_tel[k]]
+            filter_tel[x["type"]] += 1
+    r += ["## Gefilterd", "", "| Type | Betekenis | Aantal |", "|---|---|---|"]
+    r += [f"| {k} | {FILTERTYPEN[k]} | {filter_tel[k]} |" for k in FILTERTYPEN if filter_tel[k]]
     return _pagina({"id": "gemma-ggm-markering", "type": "lijst", "titel": "Markering GGM-entiteiten"}, r)
 
 
@@ -773,7 +792,7 @@ def relaties_md(data: dict, ggm: Ggm, bos: set[str], door: list[dict] = ()) -> s
     naam = lambda g: ggm.entities.get(g, {}).get("name", g)  # noqa: E731
     r = ["# Vervangende BO-relaties", "", _gegenereerd(RELATIES), "",
          f"Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee ({overgenomen} relaties). Een data-object "
-         "dat een specialisatie, duplicaat of archiefkopie van een bedrijfsobject is, geeft zijn relaties door aan dat "
+         "dat een Variant (specialisatie, duplicaat, archiefkopie of kopie) van een bedrijfsobject is, geeft zijn relaties door aan dat "
          f"bedrijfsobject ({len(door)} relaties). Staat er een ander data-object tussen twee bedrijfsobjecten, dan wordt "
          "één van de twee relaties de vervanger; niets of meer dan één vervanger wordt gemeld.", ""]
     voor = [x for x in v.values() if x.get("voorleggen") and not x.get("besluit")]

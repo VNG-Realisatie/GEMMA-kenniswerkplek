@@ -300,3 +300,11 @@ Bijstellingen tegenover de aanpak hierboven:
 - **Register** `relatienamen.yaml`: de keuzes en voorleggen zijn nog volgens de oude regels; blok 3b doet ze opnieuw. De relatie in een vervanging kan aan de andere kant een Variant hebben; de export in blok 4 zet beide uiteinden om.
 - **Teksten**: 247 BO's hebben een GEMMA-tekst; 4 namen (waaronder de tikfouten Nertwerkcomponent en Perkeerzone) en 33 definities wijken af van het GGM.
 
+## Stand na blok 3a (2026-12-19)
+
+- **Markering volgens besluit 2 (herzien)**: 1389 gefilterd (typering valt er niet meer onder; Archiefkopie is een eigen filtertype), 9 BO door een wiki-match, 11 besluiten van de redacteur, 951 oordelen van de AI (302 BO, 649 geen BO). Niets open. Samen 317 BO's.
+- **Register**: het veld `regel` is vervallen; `type` (filtertypen en de typen van besluit 2) en `variant_van` (verplicht bij een Variant, schema en `check` controleren dat het bij een BO uitkomt) zijn nieuw. De grondwaarden `bevestigd` en `bedrijfsarchitectuur` bestaan niet meer.
+- **Validatie**: de 388 vroeger overgenomen objecten zijn licht getoetst (alle 203 BO's houden stand; de 185 geen-BO's hebben een type). De 48 typeringen zijn Indeling, op vier metamodelbegrippen in ICT na (Hulpmiddel). Van de 54 oude BO's die in blok 2 afvielen, falen er 44 duidelijk op een criterium; 10 zijn voorgelegd.
+- **Besluiten van de redacteur (2026-12-19)**: geen BO: Artikel (Referentie), Mailing (Gebeurtenis), Zaal (Hulpmiddel), Onbestemd Adres (Eigenschap), Uitkering in Sociaal Domein Generiek (Variant van Inkomstencomponent), Doelstelling in Sociale Teams (Deel). BO: Kaart, HALT-verwijzing, Leefsituatie, WSNP-verklaring. Stadspas bleef BO.
+- **Relaties** (met de nieuwe markering, blok 3b): 455 overgenomen, 101 doorgegeven via een Variant, 34 vervangers te kiezen, 104 meldingen.
+- **Voor blok 3c**: Indiener (VTH en Griffie) en Declaratie (Jeugd/Wmo en HR) zijn verschillende begrippen met dezelfde GGM-definitie; beide BO, namen via `bo_naam`.

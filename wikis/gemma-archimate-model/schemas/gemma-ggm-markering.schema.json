@@ -71,14 +71,33 @@
               "besluit",
               "filter",
               "wiki",
-              "bevestigd",
-              "bedrijfsarchitectuur",
               "oordeel",
               "open"
             ]
           },
-          "regel": {
-            "type": "string"
+          "type": {
+            "enum": [
+              "Waardelijst",
+              "Techniek",
+              "Archiefkopie",
+              "IMBOR-bovenlaag",
+              "IMBOR-subtype",
+              "Variant",
+              "Deel",
+              "Eigenschap",
+              "Koppeling",
+              "Gebeurtenis",
+              "Indeling",
+              "Referentie",
+              "Verzamelbegrip",
+              "Hulpmiddel"
+            ],
+            "description": "Bij geen BO: het type uit het filter (Waardelijst tot en met IMBOR-subtype) of uit de validatie door de AI (besluit 2 van het plan)."
+          },
+          "variant_van": {
+            "type": "string",
+            "pattern": "^EAID_",
+            "description": "Bij een Variant: het BO (of de Variant van een BO) waarvan dit object een specialisatie, duplicaat, archiefkopie of kopie is."
           },
           "reden": {
             "type": "string"
@@ -87,10 +106,6 @@
             "type": "string",
             "minLength": 1,
             "description": "De naam van het BO als de GGM-naam elders in het model een ander begrip is (een homoniem); de GGM-naam blijft GGM-naam."
-          },
-          "specialisatie_van": {
-            "type": "string",
-            "pattern": "^EAID_"
           },
           "neemt_over_van": {
             "type": "string",
@@ -189,8 +204,93 @@
             },
             "then": {
               "required": [
-                "regel"
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Waardelijst",
+                    "Techniek",
+                    "Archiefkopie",
+                    "IMBOR-bovenlaag",
+                    "IMBOR-subtype"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bo": {
+                  "const": "nee"
+                }
+              },
+              "required": [
+                "bo"
               ]
+            },
+            "then": {
+              "required": [
+                "type"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bo": {
+                  "const": "ja"
+                }
+              },
+              "required": [
+                "bo"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Variant"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "variant_van"
+              ]
+            }
+          },
+          {
+            "if": {
+              "not": {
+                "properties": {
+                  "type": {
+                    "const": "Variant"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "variant_van"
+                ]
+              }
             }
           }
         ]
