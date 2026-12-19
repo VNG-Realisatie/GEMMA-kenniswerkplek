@@ -101,6 +101,12 @@ gemma:
     ref: master
     pad: export/GEMMA release.xml
 
+# Het GEMMA-GGM-model (plan 2026-12-18-ggm-3-als-gemma-ggm-model): de bron-id's die tools/gemma_ggm.py leest.
+gemma_ggm:
+  model: 2026-vng-gemma-ggm-2024-12-13                 # het huidige GEMMA-GGM-model (oude markeringen, groepen, afgeleide relaties)
+  bedrijfsobjecten: 2026-vng-bedrijfsobjectenwiki-bedrijfsobjecten   # Bedrijfsarchitectuur-wiki: BO-pagina's met ggm_guid
+  entiteitendekking: 2026-vng-bedrijfsobjectenwiki-entiteitendekking # Bedrijfsarchitectuur-wiki: dekking per GGM-entiteit
+
 # Het kennismodel dat de export meeneemt: de elementen en relaties van deze views in de bron (Over GEMMA, AMEFF).
 kennismodel:
   bron: 2026-vng-over-gemma

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gemma-ggm-groepen",
+  "description": "Register modellen/ggm/gemma-ggm/groepen.yaml: de groepen van het GEMMA-GGM-model per Domein-package (tools/gemma_ggm.py groepen).",
+  "type": "object",
+  "required": [
+    "release",
+    "packages",
+    "oude_groepen"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "release": {
+      "type": "string"
+    },
+    "packages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "naam",
+          "niveau",
+          "grond"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "naam": {
+            "type": "string"
+          },
+          "niveau": {
+            "enum": [
+              "iv3",
+              "beleidsdomein"
+            ]
+          },
+          "ouder": {
+            "type": "string"
+          },
+          "oud": {
+            "type": "string",
+            "pattern": "^id-"
+          },
+          "grond": {
+            "enum": [
+              "naam",
+              "nieuw",
+              "oordeel",
+              "besluit"
+            ]
+          },
+          "reden": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "enum": [
+                    "oordeel",
+                    "besluit"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reden"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "oude_groepen": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "naam",
+          "map",
+          "uitkomst"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "naam": {
+            "type": "string"
+          },
+          "map": {
+            "type": "string"
+          },
+          "uitkomst": {
+            "enum": [
+              "open",
+              "vervalt"
+            ]
+          },
+          "reden": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "uitkomst": {
+                  "const": "vervalt"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reden"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

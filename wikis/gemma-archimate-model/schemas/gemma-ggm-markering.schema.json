@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gemma-ggm-markering",
+  "description": "Register modellen/ggm/gemma-ggm/markering.yaml: per GGM-entiteit of zij een GEMMA-bedrijfsobject wordt (tools/gemma_ggm.py markeer).",
+  "type": "object",
+  "required": [
+    "release",
+    "entiteiten"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "release": {
+      "type": "string"
+    },
+    "entiteiten": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^EAID_"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "naam",
+          "beleidsdomein",
+          "bo",
+          "grond"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "naam": {
+            "type": "string"
+          },
+          "beleidsdomein": {
+            "type": "string"
+          },
+          "bronnen": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "oud": {
+                "enum": [
+                  "bo",
+                  "do",
+                  "te-bepalen",
+                  "beleidsdomein-niet-af"
+                ]
+              },
+              "wiki": {
+                "type": "string"
+              },
+              "ba": {
+                "enum": [
+                  "bo",
+                  "duplicaat",
+                  "ondersteunend",
+                  "nvt",
+                  "geen"
+                ]
+              }
+            }
+          },
+          "bo": {
+            "enum": [
+              "ja",
+              "nee",
+              "open"
+            ]
+          },
+          "grond": {
+            "enum": [
+              "besluit",
+              "filter",
+              "wiki",
+              "bevestigd",
+              "bedrijfsarchitectuur",
+              "oordeel",
+              "open"
+            ]
+          },
+          "regel": {
+            "type": "string"
+          },
+          "reden": {
+            "type": "string"
+          },
+          "specialisatie_van": {
+            "type": "string",
+            "pattern": "^EAID_"
+          },
+          "neemt_over_van": {
+            "type": "string",
+            "pattern": "^EAID_",
+            "description": "De gefilterde kopie (RSGB archief, Referentielijsten) met de oude BO-markering; dit BO neemt haar id en Object ID over."
+          },
+          "voorleggen": {
+            "type": "object",
+            "required": [
+              "vraag",
+              "opties"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "vraag": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opties": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "besluit": {
+            "type": "object",
+            "required": [
+              "datum",
+              "bo"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "datum": {
+                "type": "string",
+                "format": "date"
+              },
+              "bo": {
+                "enum": [
+                  "ja",
+                  "nee"
+                ]
+              },
+              "toelichting": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "const": "oordeel"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reden"
+              ],
+              "properties": {
+                "bo": {
+                  "enum": [
+                    "ja",
+                    "nee"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "const": "besluit"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "besluit"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "const": "filter"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "regel"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

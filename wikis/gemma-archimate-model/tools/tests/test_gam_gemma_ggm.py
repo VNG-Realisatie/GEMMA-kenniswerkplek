@@ -1,0 +1,180 @@
+"""tools/gemma_ggm.py: filter, markeervolgorde, guids, Bedrijfsarchitectuur-wiki, vervangende relaties en de registers."""
+import jsonschema
+import pytest
+from gam_hulp import WIKI
+
+import gemma_ggm as g
+
+PK = {
+    "ROOT": {"id": "ROOT", "name": "GGM", "parent_id": None, "stereotype": "Basismodel"},
+    "IV3": {"id": "IV3", "name": "1 Veiligheid", "parent_id": "ROOT", "stereotype": "Domein"},
+    "BD": {"id": "BD", "name": "Vergunningen", "parent_id": "IV3", "stereotype": "Domein"},
+    "M": {"id": "M", "name": "Model Vergunningen", "parent_id": "BD", "stereotype": ""},
+    "GA": {"id": "GA", "name": "Groepattribuutsoort", "parent_id": "M", "stereotype": ""},
+    "BOR": {"id": "BOR", "name": "Beheer Openbare Ruimte", "parent_id": "IV3", "stereotype": "Domein"},
+    "IMB": {"id": "IMB", "name": "Model IMBOR", "parent_id": "BOR", "stereotype": ""},
+}
+
+
+def _e(guid, naam, pakket="M", uml="Class", stereotype="Objecttype"):
+    return {"id": guid, "name": naam, "package_id": pakket, "uml_type": uml, "stereotype": stereotype}
+
+
+def _r(rid, bron, doel, uml="Association", naam=""):
+    return {"id": rid, "name": naam, "uml_type": uml, "source_id": bron, "target_id": doel}
+
+
+def _ggm(entiteiten, relaties=()):
+    return g.Ggm({"entities": {e["id"]: e for e in entiteiten}, "relations": {r["id"]: r for r in relaties},
+                  "packages": PK, "diagrams": {}})
+
+
+IMBOR = [_e("EAID_OBJ", "Object", "IMB"), _e("EAID_GEO", "Geo-object", "IMB"), _e("EAID_CON", "Constructie", "IMB"),
+         _e("EAID_KW", "Kunstwerk", "IMB"), _e("EAID_BRUG", "Brug", "IMB"), _e("EAID_GROEN", "Groenobject", "IMB")]
+IMBOR_REL = [_r("G1", "EAID_GEO", "EAID_OBJ", "Generalization"), _r("G2", "EAID_CON", "EAID_GEO", "Generalization"),
+             _r("G3", "EAID_KW", "EAID_CON", "Generalization"), _r("G4", "EAID_BRUG", "EAID_KW", "Generalization"),
+             _r("G5", "EAID_GROEN", "EAID_GEO", "Generalization")]
+
+
+def test_guid_heen_en_terug():
+    assert g.guid_uit_archi("{81efbdce-E500-4a1b-9c2d-0123456789AB}") == "EAID_81EFBDCE_E500_4A1B_9C2D_0123456789AB"
+    assert g.guid_naar_archi("EAID_81EFBDCE_E500_4A1B") == "{81EFBDCE-E500-4A1B}"
+
+
+@pytest.mark.parametrize("entiteit, zegt_bo, regel", [
+    (_e("EAID_1", "Soort besluit", uml="Enumeration", stereotype=""), False, "enumeratie"),
+    (_e("EAID_1", "GM_Point", stereotype="Interface"), False, "geen-objecttype"),
+    (_e("EAID_1", "Adresgegevens", "GA"), False, "technisch-package"),
+    (_e("EAID_1", "Vergunningtype"), False, "typering"),
+    (_e("EAID_1", "Soort activiteit"), False, "typering"),
+    (_e("EAID_1", "Zaaktype"), True, None),
+    (_e("EAID_1", "Prototype"), False, "typering"),
+    (_e("EAID_1", "Vergunning"), False, None),
+])
+def test_filterregel(entiteit, zegt_bo, regel):
+    assert g.filterregel(_ggm([entiteit]), "EAID_1", zegt_bo) == regel
+
+
+def test_filter_imbor_alleen_hoofdgroep():
+    ggm = _ggm(IMBOR, IMBOR_REL)
+    assert g.filterregel(ggm, "EAID_GEO") == "imbor-bovenlaag"
+    assert g.filterregel(ggm, "EAID_CON") == "imbor-bovenlaag"
+    assert g.filterregel(ggm, "EAID_KW") is None  # subtype van Constructie: hoofdgroep
+    assert g.filterregel(ggm, "EAID_GROEN") is None  # subtype van Geo-object: hoofdgroep
+    assert g.filterregel(ggm, "EAID_BRUG") == "imbor-subtype"
+    assert ggm.imbor_hoofdgroepen_boven("EAID_BRUG") == ["EAID_KW"]
+
+
+def test_beleidsdomein_is_het_diepste_domein():
+    ggm = _ggm([_e("EAID_1", "Vergunning"), _e("EAID_2", "Brug", "IMB")])
+    assert ggm.beleidsdomein(ggm.entities["EAID_1"]) == "Vergunningen"
+    assert ggm.beleidsdomein(ggm.entities["EAID_2"]) == "Beheer Openbare Ruimte"
+    assert [p["name"] for p in ggm.domeinen("M")] == ["1 Veiligheid", "Vergunningen"]
+
+
+@pytest.mark.parametrize("regel, bronnen, vorig, verwacht", [
+    (None, {}, {"besluit": {"datum": "2026-12-19", "bo": "nee"}, "bo": "nee", "grond": "besluit"}, ("nee", "besluit")),
+    ("typering", {"oud": "bo", "ba": "bo"}, {"besluit": {"datum": "2026-12-19", "bo": "ja"}}, ("ja", "besluit")),
+    ("enumeratie", {}, {}, ("nee", "filter")),
+    ("technisch-package", {"oud": "bo"}, {}, ("open", "open")),
+    ("technisch-package", {"wiki": "vergunning"}, {}, ("open", "open")),
+    (None, {"wiki": "vergunning", "oud": "do"}, {}, ("ja", "wiki")),
+    (None, {"oud": "bo", "ba": "bo"}, {}, ("ja", "bevestigd")),
+    (None, {"oud": "do", "ba": "ondersteunend"}, {}, ("nee", "bevestigd")),
+    (None, {"oud": "bo", "ba": "ondersteunend"}, {}, ("open", "open")),
+    (None, {"oud": "bo", "ba": "duplicaat"}, {}, ("open", "open")),
+    (None, {"oud": "te-bepalen", "ba": "nvt"}, {}, ("nee", "bedrijfsarchitectuur")),
+    (None, {"ba": "bo"}, {}, ("ja", "bedrijfsarchitectuur")),
+    (None, {"oud": "bo"}, {"bo": "nee", "grond": "oordeel", "regel": "zelfstandig: typering", "reden": "x"}, ("nee", "oordeel")),
+    (None, {}, {}, ("open", "open")),
+])
+def test_markeervolgorde(regel, bronnen, vorig, verwacht):
+    u = g.uitkomst(regel, bronnen, vorig)
+    assert (u["bo"], u["grond"]) == verwacht
+
+
+def test_oordeel_houdt_zijn_velden():
+    vorig = {"bo": "nee", "grond": "oordeel", "regel": "zelfstandig", "reden": "detail van Factuur",
+             "specialisatie_van": "EAID_X"}
+    assert g.uitkomst(None, {}, vorig) == vorig
+
+
+@pytest.mark.parametrize("dekking, soort", [
+    ("[[Wiki/Bedrijfsobjecten/x\\|Aanwezige Deelnemer]] ✅", "bo"),
+    ("beschrijft [[Wiki/Bedrijfsobjecten/x\\|Vergadering]]", "ondersteunend"),
+    ("via Zaak → [[Wiki/Bedrijfsobjecten/x\\|Zaak]]", "ondersteunend"),
+    ("specialisatie van [[Wiki/Bedrijfsobjecten/x\\|Zaak]]", "ondersteunend"),
+    ("n.v.t. (technisch)", "nvt"),
+    ("⚠️ geen BO bereikbaar", "geen"),
+    ("⚠️ ter discussie tussen A en B", "geen"),
+])
+def test_ba_dekking_soort(dekking, soort):
+    assert g.ba_dekking_soort(dekking) == soort
+
+
+def test_ba_bronnen_lezen():
+    bo_tekst = (
+        "<!-- bestand: Wiki/Bedrijfsobjecten/a/vergunning.md -->\n---\nnaam: Vergunning\nggm_guid: EAID_abc\n"
+        "ggm_duplicaat_entiteiten:\n  - guid: EAID_def\n    naam: Vergunning\n---\n# Vergunning\n"
+        "<!-- bestand: Wiki/Bedrijfsobjecten/a/index.md -->\n# Index zonder frontmatter\n")
+    assert g.ba_bedrijfsobjecten(bo_tekst) == ({"EAID_ABC": "Vergunning"}, {"EAID_DEF": "Vergunning"})
+    dekking_tekst = (
+        "## Vergunningen\n\n| GGM-entiteit | BO / Dekking | x |\n|---|---|---|\n"
+        "| [[Wiki/GGM/a\\|Vergunning]] | [[Wiki/Bedrijfsobjecten/a\\|Vergunning]] ✅ | — |\n"
+        "| [[Wiki/GGM/a\\|Voorschrift]] | onderdeel van [[Wiki/Bedrijfsobjecten/a\\|Vergunning]] | detail |\n")
+    assert g.ba_dekking(dekking_tekst) == {("Vergunning", "Vergunningen"): "bo", ("Voorschrift", "Vergunningen"): "ondersteunend"}
+
+
+def _keten():
+    """A – X – B (kies), A – Y – Z – C (lang pad), D – W (doodlopend), E – V – F, G (meer dan twee BO-buren)."""
+    namen = "A B C D E F G H X Y Z W V".split()
+    ents = [_e(f"EAID_{n}", n) for n in namen]
+    rel = [_r("R1", "EAID_A", "EAID_X", naam="heeft"), _r("R2", "EAID_X", "EAID_B", naam="betreft"),
+           _r("R3", "EAID_A", "EAID_Y"), _r("R4", "EAID_Y", "EAID_Z"), _r("R5", "EAID_Z", "EAID_C"),
+           _r("R6", "EAID_D", "EAID_W"),
+           _r("R7", "EAID_E", "EAID_V"), _r("R8", "EAID_V", "EAID_F"), _r("R9", "EAID_V", "EAID_G"),
+           _r("R10", "EAID_H", "EAID_V", "Generalization")]
+    return _ggm(ents, rel), {f"EAID_{n}" for n in "ABCDEFGH"}
+
+
+def test_vervangingen():
+    ggm, bos = _keten()
+    v = g.vervangingen(ggm, bos)
+    assert v["EAID_X"]["soort"] == "kies"
+    assert {n["relatie"] for n in v["EAID_X"]["buren"]} == {"R1", "R2"}
+    assert v["EAID_V"]["soort"] == "melden" and v["EAID_V"]["reden"] == "meer dan twee BO-buren"
+    assert v["EAID_Y"]["soort"] == "melden" and v["EAID_Y"]["verder"] == ["EAID_C"]
+    assert v["EAID_Z"]["verder"] == ["EAID_A"]
+    assert "EAID_W" not in v  # doodlopende tak vervalt zonder melding
+
+
+def test_geen_vervanger_als_de_bos_al_verbonden_zijn():
+    ggm, bos = _keten()
+    ggm.relations["R11"] = _r("R11", "EAID_B", "EAID_A")
+    assert "EAID_X" not in g.vervangingen(ggm, bos)
+
+
+def test_schemas_en_check_export(tmp_path):
+    wiki = tmp_path / "wiki"
+    (wiki / "schemas").mkdir(parents=True)
+    for naam in g.SCHEMA.values():
+        (wiki / "schemas" / f"{naam}.schema.json").write_text(
+            (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
+    g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
+        "EAID_A": {"naam": "A", "beleidsdomein": "Vergunningen", "bo": "ja", "grond": "bevestigd"},
+        "EAID_B": {"naam": "B", "beleidsdomein": "Vergunningen", "bo": "open", "grond": "open",
+                   "voorleggen": {"vraag": "BO?", "opties": ["BO", "geen BO"]}}}}, "")
+    g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {"BD": {"naam": "Vergunningen", "niveau": "beleidsdomein",
+                                 "ouder": "IV3", "oud": "id-1", "grond": "naam"}}, "oude_groepen": {}}, "")
+    g.schrijf(wiki / g.RELATIES, {"release": "r", "vervangingen": {"EAID_X": {"naam": "X", "soort": "kies", "buren": [
+        {"bo": "EAID_A", "naam": "A", "relatie": "R1"}]}}}, "")
+    assert g.check(wiki) == []
+    meldingen = g.check(wiki, export=True)
+    assert len(meldingen) == 2 and "EAID_B (B) is nog open" in meldingen[0] and "EAID_X (X)" in meldingen[1]
+
+
+def test_schema_oordeel_vraagt_reden():
+    s = g.schema("gemma-ggm-markering", WIKI)
+    fout = {"release": "r", "entiteiten": {"EAID_A": {"naam": "A", "beleidsdomein": "", "bo": "nee", "grond": "oordeel"}}}
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(fout, s)

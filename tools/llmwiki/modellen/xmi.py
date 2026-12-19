@@ -72,6 +72,8 @@ def parse_xmi(pad: Path) -> dict:
             elif soort in ("uml:Class", "uml:Enumeration"):
                 e = {"id": xid, "name": naam, "uml_type": soort.split(":")[1], "package_id": parent_id,
                      "attributes": [], "literals": [], "tags": {}}
+                if kind.get("isAbstract") == "true":
+                    e["abstract"] = True
                 for attr in kind.findall("ownedAttribute"):
                     if not attr.get("association") and attr.get("name"):
                         # Bij een enumeratie exporteert EA de waarden als ownedAttribute.
@@ -154,10 +156,11 @@ def parse_xmi(pad: Path) -> dict:
                 rel["documentation"] = docs.get("value")
 
         for diag in _kinderen(extensie, "diagrams"):
-            props, elems = diag.find("properties"), diag.find("elements")
+            props, elems, mdl = diag.find("properties"), diag.find("elements"), diag.find("model")
             diagrams[diag.get(XMI_ID, "")] = {
                 "id": diag.get(XMI_ID, ""),
                 "name": props.get("name", "") if props is not None else "",
+                "package_id": mdl.get("package", "") if mdl is not None else "",
                 "subjects": [e.get("subject") for e in (elems if elems is not None else []) if e.get("subject")],
             }
 

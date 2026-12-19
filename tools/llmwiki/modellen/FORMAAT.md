@@ -17,9 +17,9 @@ Een Archi-bronbestand (`.archimate`, ook het opslagformaat van coArchi 2) of een
 
 Een XMI 2.1-export uit Enterprise Architect, zoals het Gemeentelijk Gegevensmodel (GGM).
 
-- `entities`: GUID → `{id, name, documentation, uml_type, stereotype, attributes, literals, tags, package_id, taakveld, beleidsdomein}`. `taakveld` en `beleidsdomein` komen uit de pakketstructuur (stereotype `Domein` en daarboven).
+- `entities`: GUID → `{id, name, documentation, uml_type, stereotype, attributes, literals, tags, package_id, taakveld, beleidsdomein}`, en `abstract: true` bij een abstracte class. `taakveld` en `beleidsdomein` komen uit de pakketstructuur (stereotype `Domein` en daarboven).
 - `relations`: GUID → `{id, name, uml_type, stereotype, source_id, source_name, target_id, target_name, source_card, target_card, aggregatie, geheel, documentation, tags}`.
-- `diagrams`: GUID → `{id, name, subjects}` (de GUID's van de entiteiten in het diagram).
+- `diagrams`: GUID → `{id, name, package_id, subjects}`: het package waarin het diagram staat, en de GUID's van de entiteiten in het diagram.
 - `packages`: GUID → `{id, name, parent_id, stereotype}`.
 
 ## Vorm `mim` (`mim.py`)

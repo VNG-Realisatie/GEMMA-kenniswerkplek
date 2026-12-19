@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gemma-ggm-relatienamen",
+  "description": "Register modellen/ggm/gemma-ggm/relatienamen.yaml: vervangende BO-relaties bij een ongemarkeerd data-object tussen bedrijfsobjecten (tools/gemma_ggm.py afleiden).",
+  "type": "object",
+  "required": [
+    "release",
+    "vervangingen"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "release": {
+      "type": "string"
+    },
+    "vervangingen": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^EAID_"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "naam",
+          "soort",
+          "buren"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "naam": {
+            "type": "string"
+          },
+          "soort": {
+            "enum": [
+              "kies",
+              "melden"
+            ]
+          },
+          "reden": {
+            "type": "string"
+          },
+          "buren": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "bo",
+                "naam",
+                "relatie"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "bo": {
+                  "type": "string",
+                  "pattern": "^EAID_"
+                },
+                "naam": {
+                  "type": "string"
+                },
+                "relatie": {
+                  "type": "string"
+                },
+                "relatienaam": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "verder": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "bo",
+                "naam"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "bo": {
+                  "type": "string",
+                  "pattern": "^EAID_"
+                },
+                "naam": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "keuze": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "grond": {
+            "enum": [
+              "oud",
+              "oordeel",
+              "besluit"
+            ]
+          },
+          "oud_id": {
+            "type": "string",
+            "pattern": "^id-"
+          },
+          "voorleggen": {
+            "type": "object",
+            "required": [
+              "vraag",
+              "opties"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "vraag": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opties": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "besluit": {
+            "type": "object",
+            "required": [
+              "datum"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "datum": {
+                "type": "string",
+                "format": "date"
+              },
+              "keuze": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "geen": {
+                "type": "boolean"
+              },
+              "toelichting": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "keuze"
+              ]
+            },
+            "then": {
+              "required": [
+                "grond"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

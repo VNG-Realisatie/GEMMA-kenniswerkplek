@@ -16,7 +16,7 @@ XMI = """<?xml version="1.0" encoding="UTF-8"?>
     <packagedElement xmi:type="uml:Class" xmi:id="EAID_BESCHIKKING" name="Beschikking">
      <ownedAttribute xmi:id="A1" name="datumBesluit"/>
     </packagedElement>
-    <packagedElement xmi:type="uml:Class" xmi:id="EAID_ONDERDEEL" name="Onderdeel beschikking"/>
+    <packagedElement xmi:type="uml:Class" xmi:id="EAID_ONDERDEEL" name="Onderdeel beschikking" isAbstract="true"/>
     <packagedElement xmi:type="uml:Class" xmi:id="EAID_BESLUIT" name="Besluit">
      <generalization xmi:type="uml:Generalization" xmi:id="EAID_GEN1" general="EAID_BESCHIKKING"/>
     </packagedElement>
@@ -63,7 +63,7 @@ XMI = """<?xml version="1.0" encoding="UTF-8"?>
    </connector>
   </connectors>
   <diagrams>
-   <diagram xmi:id="D1"><properties name="Diagram Vergunningen"/><elements><element subject="EAID_BESCHIKKING"/></elements></diagram>
+   <diagram xmi:id="D1"><model package="P_BD" owner="P_BD"/><properties name="Diagram Vergunningen"/><elements><element subject="EAID_BESCHIKKING"/></elements></diagram>
   </diagrams>
  </xmi:Extension>
 </xmi:XMI>
@@ -74,6 +74,13 @@ def _xmi(tmp_path):
     pad = tmp_path / "ggm.xml"
     pad.write_text(XMI, encoding="utf-8")
     return pad
+
+
+def test_parser_abstract_en_map_van_diagram(tmp_path):
+    data = ggm.parse_xmi(_xmi(tmp_path))
+    assert data["entities"]["EAID_ONDERDEEL"]["abstract"] is True
+    assert "abstract" not in data["entities"]["EAID_BESCHIKKING"]
+    assert data["diagrams"]["D1"]["package_id"] == "P_BD"
 
 
 def test_parser_domein_relaties_en_deel_geheel(tmp_path):
