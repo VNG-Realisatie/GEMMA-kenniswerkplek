@@ -1,4 +1,4 @@
-"""tools/gemma_ggm.py: filter, markeervolgorde, guids, Bedrijfsarchitectuur-wiki, vervangende relaties en de registers."""
+"""tools/gemma_ggm.py: filter, markeervolgorde, guids, Bedrijfsarchitectuur-wiki, de afleiding van BO-relaties en de registers."""
 import jsonschema
 import pytest
 from gam_hulp import WIKI
@@ -133,52 +133,130 @@ def test_ba_bronnen_lezen():
     assert g.ba_dekking(dekking_tekst) == {("Vergunning", "Vergunningen"): "bo", ("Voorschrift", "Vergunningen"): "ondersteunend"}
 
 
-def _keten():
-    """A – X – B (kies), A – Y – Z – C (lang pad), D – W (doodlopend), E – V – F, G (meer dan twee BO-buren)."""
-    namen = "A B C D E F G H X Y Z W V".split()
-    ents = [_e(f"EAID_{n}", n) for n in namen]
-    rel = [_r("R1", "EAID_A", "EAID_X", naam="heeft"), _r("R2", "EAID_X", "EAID_B", naam="betreft"),
-           _r("R3", "EAID_A", "EAID_Y"), _r("R4", "EAID_Y", "EAID_Z"), _r("R5", "EAID_Z", "EAID_C"),
-           _r("R6", "EAID_D", "EAID_W"),
-           _r("R7", "EAID_E", "EAID_V"), _r("R8", "EAID_V", "EAID_F"), _r("R9", "EAID_V", "EAID_G"),
-           _r("R10", "EAID_H", "EAID_V", "Generalization")]
-    return _ggm(ents, rel), {f"EAID_{n}" for n in "ABCDEFGH"}
+def _bos(*namen):
+    return {"entiteiten": {f"EAID_{n}": {"naam": n, "bo": "ja"} for n in namen}}
 
 
-def test_vervangingen():
-    ggm, bos = _keten()
-    v = g.vervangingen(ggm, bos)
-    assert v["EAID_X"]["soort"] == "kies"
-    assert {n["relatie"] for n in v["EAID_X"]["buren"]} == {"R1", "R2"}
-    assert v["EAID_V"]["soort"] == "melden" and v["EAID_V"]["reden"] == "meer dan twee BO-buren"
-    assert v["EAID_Y"]["soort"] == "melden" and v["EAID_Y"]["verder"] == ["EAID_C"]
-    assert v["EAID_Z"]["verder"] == ["EAID_A"]
-    assert "EAID_W" not in v  # doodlopende tak vervalt zonder melding
+def test_afleiding_volgens_besluit_1():
+    """A, B, C, P, Q zijn BO's. S is een Variant van P, T een supertype met BO-subtypen A en B, D gaat op in A (via E),
+    X is een Schakel tussen B en C."""
+    ents = [_e(f"EAID_{n}", n) for n in "A B C P Q S T D E X".split()]
+    rel = [_r("R0", "EAID_A", "EAID_B", naam="heeft"), _r("R0b", "EAID_A", "EAID_B", naam="heeft"),  # echt dubbel
+           _r("G1", "EAID_S", "EAID_P", "Generalization"), _r("RS1", "EAID_S", "EAID_Q", "Aggregation", "bevat"),
+           _r("RS2", "EAID_S", "EAID_S", naam="volgt op"), _r("RS3", "EAID_S", "EAID_P", naam="hoort bij"),
+           _r("G2", "EAID_A", "EAID_T", "Generalization"), _r("G3", "EAID_B", "EAID_T", "Generalization"),
+           _r("RT1", "EAID_Q", "EAID_T", naam="betreft"),
+           _r("RD1", "EAID_E", "EAID_D", naam="bevat"), _r("RD2", "EAID_D", "EAID_Q", "Aggregation", "leidt tot"),
+           _r("RD3", "EAID_E", "EAID_A", naam="hoort bij"), _r("RD4", "EAID_D", "EAID_D"),
+           _r("RX1", "EAID_B", "EAID_X", naam="heeft"), _r("RX2", "EAID_X", "EAID_C", naam="betreft")]
+    ggm = _ggm(ents, rel)
+    markering = _bos("A", "B", "C", "P", "Q")
+    markering["entiteiten"].update({"EAID_S": {"bo": "nee", "type": "Variant", "variant_van": "EAID_P"},
+                                    "EAID_T": {"bo": "nee", "type": "Verzamelbegrip"}})
+    register = {"dataobjecten": {
+        "EAID_E": {"type": "Opgaan", "grond": "oordeel", "in": "EAID_A"},
+        "EAID_D": {"type": "Opgaan", "grond": "oordeel", "in": "EAID_E"},
+        "EAID_X": {"type": "Schakel", "grond": "oordeel", "relaties": [{"keuze": "RX1", "naar": "EAID_C", "label": "levert"}]}},
+        "labels": {"RD2": "leidt tot"}}
+    af = g.Afleiding(ggm, markering, register)
+    assert af.overerving == {"EAID_T": {"EAID_A", "EAID_B"}} and af.opgaan == {"EAID_E": "EAID_A", "EAID_D": "EAID_A"}
+    rels = {(d["bron"][5:], d["naam"], d["doel"][5:], d["uml_type"], d["herkomst"]) for d in af.relaties()}
+    assert rels == {
+        ("A", "heeft", "B", "Association", "rechtstreeks"),  # R0b is echt dubbel
+        ("P", "bevat", "Q", "Aggregation", "variant"),  # het type blijft
+        ("P", "volgt op", "P", "Association", "variant"),  # self loop wordt self loop op het BO; RS3 en G1 vallen weg
+        ("Q", "betreft", "A", "Association", "overerving"), ("Q", "betreft", "B", "Association", "overerving"),
+        ("A", "leidt tot", "Q", "Association", "opgaan"),  # Aggregation wordt associatie; RD1, RD3 en de self loop vallen weg
+        ("B", "levert", "C", "Association", "schakel"),
+    }
 
 
-def test_geen_vervanger_als_de_bos_al_verbonden_zijn():
-    ggm, bos = _keten()
-    ggm.relations["R11"] = _r("R11", "EAID_B", "EAID_A")
-    assert "EAID_X" not in g.vervangingen(ggm, bos)
+def test_overerving_kan_door_een_oordeel_wijken():
+    ents = [_e(f"EAID_{n}", n) for n in "A B T Q".split()]
+    rel = [_r("G1", "EAID_A", "EAID_T", "Generalization"), _r("G2", "EAID_B", "EAID_T", "Generalization"),
+           _r("R1", "EAID_Q", "EAID_T", naam="betreft")]
+    register = {"dataobjecten": {"EAID_T": {"type": "Gedeeld", "grond": "oordeel", "reden": "abstract"}}}
+    af = g.Afleiding(_ggm(ents, rel), _bos("A", "B", "Q"), register)
+    assert af.overerving == {} and af.supertypen == {"EAID_T": {"EAID_A", "EAID_B"}}
+    assert af.relaties() == []
 
 
-def test_schemas_en_check_export(tmp_path):
+def test_register_item_uiteinde_open_en_oordeel():
+    ents = [_e(f"EAID_{n}", n) for n in "A B X Y W".split()]
+    rel = [_r("R1", "EAID_A", "EAID_X"), _r("R2", "EAID_X", "EAID_B"), _r("R3", "EAID_A", "EAID_Y"),
+           _r("R4", "EAID_Y", "EAID_W"), _r("R5", "EAID_W", "EAID_B")]
+    ggm, markering = _ggm(ents, rel), _bos("A", "B")
+    af = g.Afleiding(ggm, markering, {})
+    assert g.register_item(af, "EAID_X", markering, {}, {})["type"] == "open"
+    y = g.register_item(af, "EAID_Y", markering, {}, {})
+    assert (y["type"], y["grond"], [v["bo"] for v in y["verder"]]) == ("Uiteinde", "script", ["EAID_B"])
+    oordeel = {"type": "Gedeeld", "grond": "oordeel", "reden": "x"}
+    assert g.register_item(af, "EAID_X", markering, oordeel, {})["type"] == "Gedeeld"
+    besluit = {**oordeel, "besluit": {"datum": "2026-12-19", "type": "Opgaan", "in": "EAID_A"}}
+    x = g.register_item(af, "EAID_X", markering, besluit, {})
+    assert (x["type"], x["grond"]) == ("Opgaan", "besluit")
+    assert g.Afleiding(ggm, markering, {"dataobjecten": {"EAID_X": x}}).opgaan == {"EAID_X": "EAID_A"}
+
+
+def _wiki(tmp_path):
     wiki = tmp_path / "wiki"
     (wiki / "schemas").mkdir(parents=True)
     for naam in g.SCHEMA.values():
         (wiki / "schemas" / f"{naam}.schema.json").write_text(
             (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
+    return wiki
+
+
+BUREN = [{"bo": "EAID_A", "naam": "A", "relatie": "EAID_R1"}, {"bo": "EAID_B", "naam": "B", "relatie": "EAID_R2"}]
+
+
+def test_schemas_en_check_export(tmp_path):
+    wiki = _wiki(tmp_path)
     g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
         "EAID_A": {"naam": "A", "beleidsdomein": "Vergunningen", "bo": "ja", "grond": "oordeel", "reden": "x"},
         "EAID_B": {"naam": "B", "beleidsdomein": "Vergunningen", "bo": "open", "grond": "open",
                    "voorleggen": {"vraag": "BO?", "opties": ["BO", "geen BO"]}}}}, "")
     g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {"BD": {"naam": "Vergunningen", "niveau": "beleidsdomein",
                                  "ouder": "IV3", "oud": "id-1", "grond": "naam"}}, "oude_groepen": {}}, "")
-    g.schrijf(wiki / g.RELATIES, {"release": "r", "vervangingen": {"EAID_X": {"naam": "X", "soort": "kies", "buren": [
-        {"bo": "EAID_A", "naam": "A", "relatie": "R1"}]}}}, "")
+    g.schrijf(wiki / g.RELATIES, {"release": "r", "dataobjecten": {
+        "EAID_X": {"naam": "X", "beleidsdomein": "", "buren": BUREN, "type": "open", "grond": "open"},
+        "EAID_Y": {"naam": "Y", "beleidsdomein": "", "buren": BUREN, "type": "Twijfel", "grond": "oordeel", "reden": "x",
+                   "voorleggen": {"vraag": "?", "opties": ["a", "b"]}},
+        "EAID_Z": {"naam": "Z", "beleidsdomein": "", "buren": BUREN, "type": "Gedeeld", "grond": "besluit", "reden": "x",
+                   "besluit": {"datum": "2026-12-19", "type": "Gedeeld"}}}}, "")
     assert g.check(wiki) == []
     meldingen = g.check(wiki, export=True)
-    assert len(meldingen) == 2 and "EAID_B (B) is nog open" in meldingen[0] and "EAID_X (X)" in meldingen[1]
+    assert len(meldingen) == 3 and "EAID_B (B) is nog open" in meldingen[0]
+    assert "EAID_X (X) is nog open" in meldingen[1] and "EAID_Y (Y) is voorgelegd" in meldingen[2]
+
+
+@pytest.mark.parametrize("item, fout", [
+    ({"type": "Schakel", "relaties": [{"keuze": "EAID_R9", "naar": "EAID_A"}]}, "keuze EAID_R9"),
+    ({"type": "Schakel", "relaties": [{"keuze": "EAID_R1", "naar": "EAID_C"}]}, "naar EAID_C"),
+    ({"type": "Opgaan", "in": "EAID_C"}, "in EAID_C"),
+])
+def test_check_keuzes_passen_bij_de_buren(tmp_path, item, fout):
+    wiki = _wiki(tmp_path)
+    g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
+        n: {"naam": n[5:], "beleidsdomein": "", "bo": "ja", "grond": "oordeel", "reden": "x"} for n in ("EAID_A", "EAID_B")}}, "")
+    g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {}, "oude_groepen": {}}, "")
+    g.schrijf(wiki / g.RELATIES, {"release": "r", "dataobjecten": {
+        "EAID_X": {"naam": "X", "beleidsdomein": "", "buren": BUREN, "grond": "oordeel", "reden": "x", **item}}}, "")
+    assert any(fout in m for m in g.check(wiki))
+
+
+@pytest.mark.parametrize("item", [
+    {"type": "Uiteinde", "grond": "oordeel", "reden": "x"},  # Uiteinde beslist het script
+    {"type": "Gedeeld", "grond": "script"},  # het script geeft alleen Overerving en Uiteinde
+    {"type": "Opgaan", "grond": "oordeel", "reden": "x"},  # Opgaan zonder in
+    {"type": "Schakel", "grond": "oordeel", "reden": "x"},  # Schakel zonder relaties
+    {"type": "Twijfel", "grond": "oordeel", "reden": "x"},  # Twijfel zonder voorleggen
+    {"type": "Gedeeld", "grond": "oordeel"},  # zonder reden
+])
+def test_schema_relaties_weigert(item):
+    s = g.schema("gemma-ggm-relatienamen", WIKI)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({"release": "r", "dataobjecten": {"EAID_X": {"naam": "X", "beleidsdomein": "", **item}}}, s)
 
 
 @pytest.mark.parametrize("item", [
@@ -196,11 +274,7 @@ def test_schema_markering_weigert(item):
 
 
 def test_variant_moet_naar_een_bo_leiden(tmp_path):
-    wiki = tmp_path / "wiki"
-    (wiki / "schemas").mkdir(parents=True)
-    for naam in g.SCHEMA.values():
-        (wiki / "schemas" / f"{naam}.schema.json").write_text(
-            (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
+    wiki = _wiki(tmp_path)
     g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
         "EAID_A": {"naam": "A", "beleidsdomein": "", "bo": "nee", "grond": "oordeel", "type": "Variant", "variant_van": "EAID_B", "reden": "x"},
         "EAID_B": {"naam": "B", "beleidsdomein": "", "bo": "nee", "grond": "oordeel", "type": "Deel", "reden": "x"}}}, "")
@@ -208,39 +282,14 @@ def test_variant_moet_naar_een_bo_leiden(tmp_path):
     assert any("EAID_A (A) is een Variant van EAID_B" in m for m in meldingen)
 
 
-def test_vertegenwoordigd_en_doorgegeven():
-    """S is een specialisatie van BO P, K een archiefkopie van BO Q: hun relaties gaan naar P en Q."""
-    ents = [_e(f"EAID_{n}", n) for n in "P S A B".split()] + [_e("EAID_Q", "Gemeente"), _e("EAID_K", "Gemeente", "GA")]
-    rel = [_r("G1", "EAID_S", "EAID_P", "Generalization"), _r("R1", "EAID_A", "EAID_S", naam="heeft"),
-           _r("R2", "EAID_S", "EAID_P"), _r("R3", "EAID_B", "EAID_K", naam="valt onder"), _r("R4", "EAID_A", "EAID_K")]
-    ggm = _ggm(ents, rel)
+def test_vertegenwoordigd():
+    """S is een specialisatie van BO P, K een archiefkopie van BO Q."""
+    ents = [_e(f"EAID_{n}", n) for n in "P S".split()] + [_e("EAID_Q", "Gemeente"), _e("EAID_K", "Gemeente", "GA")]
     markering = {"entiteiten": {
-        "EAID_P": {"naam": "P", "bo": "ja"}, "EAID_A": {"naam": "A", "bo": "ja"}, "EAID_B": {"naam": "B", "bo": "ja"},
-        "EAID_Q": {"naam": "Gemeente", "bo": "ja"},
+        "EAID_P": {"naam": "P", "bo": "ja"}, "EAID_Q": {"naam": "Gemeente", "bo": "ja"},
         "EAID_S": {"naam": "S", "bo": "nee", "type": "Variant", "variant_van": "EAID_P"},
         "EAID_K": {"naam": "Gemeente", "bo": "nee", "type": "Variant", "variant_van": "EAID_Q"}}}
-    bos = g.bo_set(markering)
-    rep = g.vertegenwoordigd(ggm, markering)
-    assert rep == {"EAID_S": "EAID_P", "EAID_K": "EAID_Q"}
-    door = {(d["bron"], d["doel"]): d["relatie"] for d in g.doorgegeven(ggm, bos, rep)}
-    assert door == {("EAID_A", "EAID_P"): "R1", ("EAID_B", "EAID_Q"): "R3", ("EAID_A", "EAID_Q"): "R4"}  # R2 is met P zelf
-    assert g.vervangingen(ggm, bos, rep) == {}  # zonder rep was K een tussenobject tussen A en B
-
-
-def test_check_export_vervanging_met_besluit(tmp_path):
-    wiki = tmp_path / "wiki"
-    (wiki / "schemas").mkdir(parents=True)
-    for naam in g.SCHEMA.values():
-        (wiki / "schemas" / f"{naam}.schema.json").write_text(
-            (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
-    g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {}}, "")
-    g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {}, "oude_groepen": {}}, "")
-    buren = [{"bo": "EAID_A", "naam": "A", "relatie": "R1"}, {"bo": "EAID_B", "naam": "B", "relatie": "R2"}]
-    g.schrijf(wiki / g.RELATIES, {"release": "r", "vervangingen": {
-        "EAID_X": {"naam": "X", "soort": "kies", "buren": buren, "besluit": {"datum": "2026-12-19", "geen": True}},
-        "EAID_Y": {"naam": "Y", "soort": "melden", "buren": buren, "besluit": {"datum": "2026-12-19", "relaties": [
-            {"keuze": "EAID_R1", "naar": "EAID_B", "label": "heeft"}]}}}}, "")
-    assert g.check(wiki, export=True) == []
+    assert g.vertegenwoordigd(_ggm(ents), markering) == {"EAID_S": "EAID_P", "EAID_K": "EAID_Q"}
 
 
 def test_variant_via_een_keten():

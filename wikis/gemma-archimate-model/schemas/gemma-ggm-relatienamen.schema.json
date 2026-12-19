@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "gemma-ggm-relatienamen",
-  "description": "Register modellen/ggm/gemma-ggm/relatienamen.yaml: vervangende BO-relaties bij een ongemarkeerd data-object tussen bedrijfsobjecten (tools/gemma_ggm.py afleiden).",
+  "description": "Register modellen/ggm/gemma-ggm/relatienamen.yaml: per data-object dat geen BO is en een BO-buur heeft, het type uit besluit 1 dat zegt wat er met zijn relaties gebeurt (tools/gemma_ggm.py afleiden).",
   "type": "object",
   "required": [
     "release",
-    "vervangingen"
+    "dataobjecten"
   ],
   "additionalProperties": false,
   "properties": {
     "release": {
       "type": "string"
     },
-    "vervangingen": {
+    "dataobjecten": {
       "type": "object",
       "propertyNames": {
         "pattern": "^EAID_"
@@ -21,26 +21,24 @@
         "type": "object",
         "required": [
           "naam",
-          "soort",
-          "buren"
+          "beleidsdomein",
+          "type",
+          "grond"
         ],
         "additionalProperties": false,
         "properties": {
           "naam": {
             "type": "string"
           },
-          "soort": {
-            "enum": [
-              "kies",
-              "melden"
-            ]
-          },
-          "reden": {
+          "beleidsdomein": {
             "type": "string"
+          },
+          "markering": {
+            "type": "string",
+            "description": "Het type uit markering.yaml (besluit 2), het startpunt voor het type hier."
           },
           "buren": {
             "type": "array",
-            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -86,22 +84,88 @@
               }
             }
           },
-          "keuze": {
-            "type": "string"
+          "naar": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Overerving: de dichtstbijzijnde BO-subtypen.",
+            "items": {
+              "type": "object",
+              "required": [
+                "bo",
+                "naam"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "bo": {
+                  "type": "string",
+                  "pattern": "^EAID_"
+                },
+                "naam": {
+                  "type": "string"
+                }
+              }
+            }
           },
-          "label": {
-            "type": "string"
+          "oud_afgeleid": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "De naam van een met de hand afgeleide relatie in het oude GEMMA-GGM-model tussen twee BO-buren."
+          },
+          "type": {
+            "enum": [
+              "Overerving",
+              "Uiteinde",
+              "Opgaan",
+              "Schakel",
+              "Gedeeld",
+              "Twijfel",
+              "open"
+            ]
           },
           "grond": {
             "enum": [
-              "oud",
+              "script",
               "oordeel",
-              "besluit"
+              "besluit",
+              "open"
             ]
           },
-          "oud_id": {
+          "in": {
             "type": "string",
-            "pattern": "^id-"
+            "pattern": "^EAID_"
+          },
+          "relaties": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Schakel: per paar BO-buren dat de toets doorstaat de relatie die blijft (keuze, de GGM-guid), het BO dat het data-object daarin vervangt (naar) en zo nodig een label.",
+            "items": {
+              "type": "object",
+              "required": [
+                "keuze",
+                "naar"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "keuze": {
+                  "type": "string",
+                  "pattern": "^EAID_"
+                },
+                "naar": {
+                  "type": "string",
+                  "pattern": "^EAID_"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "reden": {
+            "type": "string",
+            "minLength": 1
           },
           "voorleggen": {
             "type": "object",
@@ -127,7 +191,8 @@
           "besluit": {
             "type": "object",
             "required": [
-              "datum"
+              "datum",
+              "type"
             ],
             "additionalProperties": false,
             "properties": {
@@ -135,22 +200,22 @@
                 "type": "string",
                 "format": "date"
               },
-              "keuze": {
-                "type": "string"
+              "type": {
+                "enum": [
+                  "Opgaan",
+                  "Schakel",
+                  "Gedeeld",
+                  "Uiteinde"
+                ]
               },
-              "label": {
-                "type": "string"
-              },
-              "geen": {
-                "type": "boolean"
-              },
-              "toelichting": {
-                "type": "string"
+              "in": {
+                "type": "string",
+                "pattern": "^EAID_"
               },
               "relaties": {
                 "type": "array",
                 "minItems": 1,
-                "description": "De relaties die blijven: keuze is de GGM-guid van een relatie van het data-object, naar het BO dat het data-object in die relatie vervangt, label zo nodig een andere naam.",
+                "description": "Schakel: per paar BO-buren dat de toets doorstaat de relatie die blijft (keuze, de GGM-guid), het BO dat het data-object daarin vervangt (naar) en zo nodig een label.",
                 "items": {
                   "type": "object",
                   "required": [
@@ -168,28 +233,202 @@
                       "pattern": "^EAID_"
                     },
                     "label": {
-                      "type": "string"
+                      "type": "string",
+                      "minLength": 1
                     }
                   }
                 }
+              },
+              "toelichting": {
+                "type": "string"
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "Opgaan"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "in"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "Schakel"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "relaties"
+                  ]
+                }
+              }
+            ]
           }
         },
         "allOf": [
           {
             "if": {
-              "required": [
-                "keuze"
-              ]
+              "properties": {
+                "grond": {
+                  "const": "script"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Overerving",
+                    "Uiteinde"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "const": "open"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "open"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "const": "oordeel"
+                }
+              }
             },
             "then": {
               "required": [
-                "grond"
+                "reden"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Opgaan",
+                    "Schakel",
+                    "Gedeeld",
+                    "Twijfel"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "grond": {
+                  "const": "besluit"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "besluit"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Twijfel"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "voorleggen"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Overerving"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "naar"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Opgaan"
+                },
+                "grond": {
+                  "const": "oordeel"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "in"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Schakel"
+                },
+                "grond": {
+                  "const": "oordeel"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "relaties"
               ]
             }
           }
         ]
+      }
+    },
+    "labels": {
+      "type": "object",
+      "description": "Een andere naam voor een afgeleide relatie: GGM-guid van de relatie → label.",
+      "propertyNames": {
+        "pattern": "^EAID_"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
       }
     }
   }

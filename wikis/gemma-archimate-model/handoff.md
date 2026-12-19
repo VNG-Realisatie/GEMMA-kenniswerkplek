@@ -2,17 +2,17 @@
 
 Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
 
-## GGM 3.0.0 als GEMMA-GGM-model: blok 3a klaar, volgende blok 3b
+## GGM 3.0.0 als GEMMA-GGM-model: blok 3b klaar, volgende blok 3c
 
-- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md), sectie *Stand na blok 3a*.
-- Blok 3a is af: de markering volgt besluit 2 (herzien) met `type` en `variant_van`, niets open, 317 BO's. Script, schema en tests zijn aangepast.
-- De relaties en `relatienamen.yaml` volgen nog de oude regels van besluit 1.
+- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md), sectie *Stand na blok 3b*.
+- Blok 3b is af: `afleiden` volgt besluit 1 (herzien), `relatienamen.yaml` heeft per data-object een type, niets open, `check --export` is schoon. `Afleiding.relaties()` geeft alle BO-relaties voor de export in blok 4.
 
-## Volgende klus: blok 3b, de relaties herzien
+## Volgende klus: blok 3c, de teksten
 
-1. `tools/gemma_ggm.py afleiden` volgens besluit 1 (herzien): Overerving, Opgaan via een keten, het type van de relatie, geen beperking per paar, self loops, en het relatietype per data-object uit het `type` van de markering.
-2. De AI beoordeelt per data-object Opgaan, Schakel of Gedeeld in het register; twijfel in één bundel met meerkeuzeopties.
-3. `check`, tests en `llmwiki lint`, AKKOORD, commit met prefix `add`. Daarna blok 3c (teksten) in een nieuwe Sessie.
+1. `bo_definitie` (en zo nodig `bo_naam`) in `markering.yaml` volgens besluit 3 (herzien): wiki-element, dan GEMMA-tekst, dan een verbetering van de GGM-tekst door de AI, dan de GGM-tekst. Schema, `check` en de pagina aanpassen.
+2. De 4 afwijkende namen (waaronder de tikfouten Nertwerkcomponent en Perkeerzone) en 33 afwijkende definities uit *Stand in blok 3* beoordelen; een inhoudelijk afwijkende, foute GEMMA-tekst wordt een GEMMA-terugmelding.
+3. Indiener (VTH en Griffie) en Declaratie (Jeugd/Wmo en HR): verschillende begrippen met dezelfde GGM-definitie, elk een eigen definitie.
+4. Twijfel in één bundel, `check`, tests en `llmwiki lint`, AKKOORD, commit met prefix `add`.
 
 ## Andere open klussen
 
@@ -21,10 +21,10 @@ Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overs
 
 ## Modeladvies
 
-Blok 3b is oordeelswerk over ongeveer 140 data-objecten: denkniveau hoog. Begin een nieuwe Sessie.
+Blok 3c is tekst- en oordeelswerk over ongeveer 320 BO's, waarvan het meeste licht: denkniveau hoog. Begin een nieuwe Sessie.
 
 ## Startprompt
 
 ```text
-Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 3b uit: de relaties herzien volgens het herziene besluit 1, met het type uit de markering, en twijfel in één bundel met meerkeuzeopties voorleggen; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na AKKOORD met prefix add en commit-check.
+Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 3c uit: naam en definitie van elk BO volgens het herziene besluit 3, met bo_definitie in het register, GEMMA-terugmeldingen bij een afwijkende foute GEMMA-tekst, en twijfel in één bundel met meerkeuzeopties; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na AKKOORD met prefix add en commit-check.
 ```

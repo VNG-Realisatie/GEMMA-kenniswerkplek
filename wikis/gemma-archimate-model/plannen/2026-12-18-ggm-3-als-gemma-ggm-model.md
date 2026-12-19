@@ -173,12 +173,7 @@ De opties zijn meestal: *BO*, *geen BO*, *specialisatie van X*, of *BO, samen me
 
 ### Relaties (script)
 
-`tools/gemma_ggm.py afleiden`:
-
-1. **Overnemen**: elke GGM-relatie tussen twee BO's wordt dezelfde BO-relatie, met dezelfde naam en GGM-guid. Bij de oude markeringen zijn dat er ongeveer 777. De typen worden zo omgezet: Generalization → specialization, Aggregation → aggregation, en Association, Usage en Abstraction → association. Het UML-type staat in `GGM-uml-type`.
-2. **Vervangen**: heeft een ongemarkeerd data-object X precies twee BO-buren A en B, dan kiest de AI welke van de twee relaties A–X en X–B de vervanger A–B wordt. De naam gaat mee, of de AI kiest een betere herkenbare term als de naam in de richting A–B niet klopt. Bij de oude markeringen gaat het om ongeveer 41 gevallen.
-3. **Melden**: drie BO-buren of meer (ongeveer 21), of een pad dat via meer ongemarkeerde data-objecten verder loopt naar een BO (ongeveer 40). Die gaan naar `voorleggen:` in `relatienamen.yaml`. Een doodlopende tak (één BO-buur, ongeveer 82) vervalt zonder melding.
-4. De 15 relaties die met de hand zijn afgeleid, houden hun id als het paar terugkomt.
+`tools/gemma_ggm.py afleiden` volgt besluit 1 (herzien). Het register `relatienamen.yaml` heeft per data-object dat geen BO is en een BO-buur heeft één item met het type. Het script zet Overerving en Uiteinde; de AI zet Opgaan (met `in`), Schakel (met `relaties`: per paar de relatie die blijft en het BO dat het data-object vervangt), Gedeeld of Twijfel, met een reden. `labels` geeft een afgeleide relatie een andere naam. De klasse `Afleiding` maakt daaruit alle BO-relaties, met de GGM-guid van de relatie en de herkomst (rechtstreeks, variant, overerving, opgaan, schakel). De export in blok 4 gebruikt die lijst. De met de hand afgeleide relaties uit het oude model staan als `oud_afgeleid` bij het data-object; de export herkent een bestaande relatie aan bron, doel en type.
 
 ### Export (adapter op de gedeelde skill)
 
@@ -308,3 +303,11 @@ Bijstellingen tegenover de aanpak hierboven:
 - **Besluiten van de redacteur (2026-12-19)**: geen BO: Artikel (Referentie), Mailing (Gebeurtenis), Zaal (Hulpmiddel), Onbestemd Adres (Eigenschap), Uitkering in Sociaal Domein Generiek (Variant van Inkomstencomponent), Doelstelling in Sociale Teams (Deel). BO: Kaart, HALT-verwijzing, Leefsituatie, WSNP-verklaring. Stadspas bleef BO.
 - **Relaties** (met de nieuwe markering, blok 3b): 455 overgenomen, 101 doorgegeven via een Variant, 34 vervangers te kiezen, 104 meldingen.
 - **Voor blok 3c**: Indiener (VTH en Griffie) en Declaratie (Jeugd/Wmo en HR) zijn verschillende begrippen met dezelfde GGM-definitie; beide BO, namen via `bo_naam`.
+
+## Stand na blok 3b (2026-12-19)
+
+- **Script**: `afleiden` volgt besluit 1 (herzien). Variant geeft ook generalisaties en self loops door; Overerving zet de relaties van een supertype op de dichtstbijzijnde BO-subtypen; Opgaan volgt een keten; er is geen beperking per paar meer, alleen echt dubbele relaties vallen weg. Het register heeft per data-object een item (`dataobjecten`) in plaats van per vervanging; schema, `check` en tests zijn aangepast.
+- **Overerving door een oordeel overschreven**: een supertype is Overerving, tenzij de AI of de redacteur een ander type geeft (besluit 2: een Verzamelbegrip is Overerving of Gedeeld). Gedeeld zijn de abstracte IMBOR-bovenlaag (Virtuele ruimte, FysiekObject, ReëelObject, Geo-object) en RuimtelijkGebied: hun algemene ruimtelijke relaties zouden alle hoofdgroepen met elkaar verbinden. RGBZ Object (het zaakobject) is op besluit van de redacteur (2026-12-19) een Schakel: Zaak en VTH-Melding betreffen elk objecttype uit de relaties *is*.
+- **Oordelen van de AI** in drie rondes, tot er niets meer open stond: 63 Opgaan (onder andere regels, fasen van het schuldhulptraject en de archeologische keten Put › Vlak › Spoor › Vulling naar Project), 16 Schakel, 73 Gedeeld en 17 labels. Het script gaf 10 Overerving en 209 Uiteinde.
+- **Relaties**: 454 rechtstreeks, 141 via een Variant, 60 via Overerving (vooral Melding betreft en IMGeo-object verwijst naar de IMBOR-hoofdgroepen, via Beheerobject), 57 via Opgaan en 50 via Schakel (32 via het zaakobject). `check --export` meldt niets meer open.
+
