@@ -196,14 +196,14 @@ dataobjecten:
     beleidsdomein: Diensten
     markering: Indeling
     buren:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
       relatie: EAID_04952153_0608_65D9_A7E3_281C3303AD51
       relatienaam: beschrijft
     verder:
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     - bo: EAID_022154F4_817D_0DFB_5FFC_281C33037384
       naam: Dienst
@@ -1645,11 +1645,11 @@ dataobjecten:
       relatie: EAID_26FFAF5D_2C56_E717_E7B0_281C3303C351
       relatienaam: beschrijft
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     type: Uiteinde
     grond: script
@@ -3369,11 +3369,11 @@ dataobjecten:
       relatie: EAID_AE74E4E1_6E71_4998_BBD4_046C3475AB34
       relatienaam: heeft
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     - bo: EAID_022154F4_817D_0DFB_5FFC_281C33037384
       naam: Dienst
@@ -3391,11 +3391,11 @@ dataobjecten:
       relatie: EAID_0017BA2E_AB98_E661_B2A2_281C3303480B
       relatienaam: beschrijft
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     type: Uiteinde
     grond: script
@@ -3409,11 +3409,11 @@ dataobjecten:
       relatie: EAID_1dfe04bd_a10f_4e6e_a645_314e26f7d87e
       relatienaam: in kader van
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     type: Uiteinde
     grond: script
@@ -3427,11 +3427,11 @@ dataobjecten:
       relatie: EAID_0D19E60B_CB9F_2CA5_4CCE_2912DA78129E
       relatienaam: bestaat uit
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     type: Uiteinde
     grond: script
@@ -4512,14 +4512,14 @@ dataobjecten:
     beleidsdomein: Diensten
     markering: Deel
     buren:
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
       relatie: EAID_241D8254_FDA4_04E5_B91E_281C33032E7E
       relatienaam: bevat
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
     - bo: EAID_022154F4_817D_0DFB_5FFC_281C33037384
       naam: Dienst
@@ -5501,14 +5501,14 @@ dataobjecten:
     beleidsdomein: Diensten
     markering: Deel
     buren:
-    - bo: EAID_0CA08ED2_6990_8292_BBC7_281C33037374
+    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
       relatie: EAID_21354175_DFBE_1F46_E7EC_281C3303E844
       relatienaam: is grondslag voor
     verder:
-    - bo: EAID_208D605F_BDE5_700A_13F6_281C3303691F
+    - bo: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
       naam: Aanvraag
-    - bo: EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2
+    - bo: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
       naam: Beschikking
     - bo: EAID_022154F4_817D_0DFB_5FFC_281C33037384
       naam: Dienst

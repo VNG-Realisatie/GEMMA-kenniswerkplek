@@ -105,7 +105,65 @@
           "bo_naam": {
             "type": "string",
             "minLength": 1,
-            "description": "De naam van het BO als de GGM-naam elders in het model een ander begrip is (een homoniem); de GGM-naam blijft GGM-naam."
+            "description": "De naam van het BO als die afwijkt van de GGM-naam (besluit 3 van het plan): de naam van het wiki-element, de GEMMA-naam, of een verbetering door de AI (een modelleursnaam of een homoniem); de GGM-naam blijft GGM-naam."
+          },
+          "bo_definitie": {
+            "type": "string",
+            "minLength": 1,
+            "description": "De definitie van het BO als die afwijkt van de GGM-definitie (besluit 3): die van het wiki-element, de GEMMA-definitie, of een verbetering door de AI; de GGM-definitie blijft GGM-definitie."
+          },
+          "tekst_uit": {
+            "enum": [
+              "wiki",
+              "gemma",
+              "ai",
+              "ggm"
+            ],
+            "description": "Waar naam en definitie van het BO vandaan komen (besluit 3): een goedgekeurd wiki-element (het script), de GEMMA-tekst uit het GEMMA-GGM-model, een verbetering door de AI van de GGM-tekst, of de GGM-tekst."
+          },
+          "tekst_reden": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Waarom de AI de GGM-tekst verbetert of de GEMMA-tekst houdt."
+          },
+          "tekst_voorleggen": {
+            "type": "object",
+            "required": [
+              "vraag",
+              "opties"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "vraag": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opties": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Twijfel over naam of definitie, voor de redacteur."
+          },
+          "tekst_besluit": {
+            "type": "object",
+            "required": [
+              "datum"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "datum": {
+                "type": "string",
+                "format": "date"
+              },
+              "toelichting": {
+                "type": "string"
+              }
+            },
+            "description": "Besluit van de redacteur over naam en definitie; bo_naam, bo_definitie en tekst_uit geven de gekozen tekst."
           },
           "neemt_over_van": {
             "type": "string",
@@ -291,6 +349,123 @@
                   "variant_van"
                 ]
               }
+            }
+          },
+          {
+            "if": {
+              "not": {
+                "properties": {
+                  "bo": {
+                    "const": "ja"
+                  }
+                },
+                "required": [
+                  "bo"
+                ]
+              }
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "tekst_uit"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "bo_definitie"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tekst_voorleggen"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tekst_besluit"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tekst_uit": {
+                  "const": "ggm"
+                }
+              },
+              "required": [
+                "tekst_uit"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "bo_naam"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "bo_definitie"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tekst_uit": {
+                  "enum": [
+                    "ai",
+                    "gemma"
+                  ]
+                }
+              },
+              "required": [
+                "tekst_uit"
+              ]
+            },
+            "then": {
+              "required": [
+                "tekst_reden"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "bo_naam"
+                  ]
+                },
+                {
+                  "required": [
+                    "bo_definitie"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tekst_uit": {
+                  "const": "wiki"
+                }
+              },
+              "required": [
+                "tekst_uit"
+              ]
+            },
+            "then": {
+              "required": [
+                "bo_definitie"
+              ]
             }
           }
         ]

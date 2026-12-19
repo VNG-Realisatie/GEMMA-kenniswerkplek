@@ -80,8 +80,11 @@ De oude methodiek staat op de GEMMA Online-pagina's *Modelleren bedrijfsobjecten
    - Naam en definitie van een BO: (1) een goedgekeurd element in deze wiki, (2) de GEMMA-tekst uit het GEMMA-GGM-model, (3) een verbetering door de AI van de GGM-tekst, (4) de GGM-tekst.
    - De AI verbetert alleen als de naam niet klopt (een modelleursnaam of een homoniem) of de definitie ontbreekt, onvolledig is of tekstuele fouten heeft, en blijft bij de geest van het GGM. Bij twijfel, en als het GGM inhoudelijk fout is, legt zij het voor.
    - Een GEMMA-tekst die gelijk is aan de GGM-tekst, of alleen een spelfout heeft, verbetert de AI zoals een GGM-tekst. Een GEMMA-tekst die inhoudelijk afwijkt, blijft; is hij fout of onvolledig, dan wordt dat een GEMMA-terugmelding.
+   - Een GEMMA-tekst die gelijk is aan de GGM-tekst van een eerdere release, telt als GGM-tekst: de tekst van de nieuwe release (of de verbetering door de AI) gaat voor, zonder GEMMA-terugmelding (besluit 2026-12-19). Alle GEMMA-teksten in het GEMMA-GGM-model van december 2024 zijn zo'n eerdere GGM-tekst.
+   - Is een GGM-definitie inhoudelijk fout, dan wordt het voorstel van de AI de tekst van het BO, met een GGM-releaseterugmelding van type tekst (besluit 2026-12-19).
    - De verbetering staat in de GEMMA-velden (naam, definitie) en in het register (`bo_naam`, `bo_definitie`, met een reden). `GGM-naam` en `GGM-definitie` houden de GGM-tekst als die afwijkt.
    - Duplicaten: een GGM-entiteit met de naam van een BO in een ander beleidsdomein wordt getoetst op definitie en toelichting. Een echt duplicaat is een Variant (besluit 1). Een ander begrip wordt een BO met een specifiekere naam (`bo_naam`); de GGM-guid blijft.
+   - Welke entiteit van een groep echte duplicaten het BO draagt (besluit 2026-12-19), in deze volgorde: het package van de basisregistratie die eigenaar is van het begrip (zoals BAG), een kern-package (RGBZPlus, RSGBPlus), een domein Generiek dat het hele begrip dekt, anders het package van de wiki-match. Het beleidsdomein van het BO volgt uit die entiteit. Heeft een algemeen begrip geen entiteit in een kern-package, dan komt er een GGM-releaseterugmelding van type structuur. Een oud BO dat zo een Variant wordt, geeft zijn id met `neemt_over_van` door, tenzij het nieuwe BO zelf een oud BO is.
 4. **Volledige GGM-kopie**: de export bevat een volledige kopie van het GGM als data-objecten, met hun relaties en een realisatie van data-object naar BO.
 5. **Export zonder views**: groepen dragen de indeling. Naar GEMMA gaat de BO-kant als tweede export uit de wiki; `createProjectModel` vervalt.
 6. **CSV via script 5**: de CSV aan het GGM blijft Archi-script 5. De export houdt de mappen en eigenschapsnamen die het script leest.
@@ -284,6 +287,7 @@ Bijstellingen tegenover de aanpak hierboven:
 
 ## Aannames (benoemd)
 
+- Een naam in CamelCase of met hoofdletters midden in de naam (OpenbareRuimte, Beschikte Voorziening) is een modelleursnaam in de zin van besluit 3: het BO krijgt de naam in gewone spelling (Openbare ruimte, Beschikte voorziening). Afkortingen die gemeenten kennen (BOA, PIP, MJOP) blijven.
 - IMBOR alleen op het niveau van de hoofdgroep. Een dieper subtype is geen BO: zo krijgt GEMMA ongeveer 40 IMBOR-BO's in plaats van 560.
 - De technische diagrammen gaan niet mee als groep (zie Indeling).
 - De oude views in GEMMA blijven staan tot het GEMMA-team besluit (GEMMA Online toont ze). Het rapport noemt ze.
@@ -311,3 +315,10 @@ Bijstellingen tegenover de aanpak hierboven:
 - **Oordelen van de AI** in drie rondes, tot er niets meer open stond: 63 Opgaan (onder andere regels, fasen van het schuldhulptraject en de archeologische keten Put › Vlak › Spoor › Vulling naar Project), 16 Schakel, 73 Gedeeld en 17 labels. Het script gaf 10 Overerving en 209 Uiteinde.
 - **Relaties**: 454 rechtstreeks, 141 via een Variant, 60 via Overerving (vooral Melding betreft en IMGeo-object verwijst naar de IMBOR-hoofdgroepen, via Beheerobject), 57 via Opgaan en 50 via Schakel (32 via het zaakobject). `check --export` meldt niets meer open.
 
+## Stand na blok 3c (2026-12-19)
+
+- **Register**: per BO `tekst_uit` (wiki, gemma, ai, ggm), met `bo_naam` en `bo_definitie` als ze afwijken van het GGM, `tekst_reden`, `tekst_voorleggen` en `tekst_besluit`. Het script zet de tekst van een goedgekeurd wiki-element; schema, `check --export` (elk BO beoordeeld, niets voorgelegd zonder besluit), de sectie *Naam en definitie* op de pagina en de tests zijn aangepast.
+- **Teksten** van de 313 BO's: 11 uit een wiki-element, 144 verbeterd door de AI, 158 de GGM-tekst, 0 de GEMMA-tekst. De verbeteringen: modelleursnamen en hoofdletters in namen, homoniemen (onder andere Vastgoedinspectie, Museumprogramma, Museumincident, Zorgdeclaratie en Onkostendeclaratie, Indiener raadsstuk, Aanbestedingsinschrijving en Onderwijsinschrijving, Dienst Participatiewet en ICT-dienst, Inkomensregeling), Markdown-opmaak uit GGM 3.0.0, tikfouten, en definities die een technische verwijzing, modelleursnotitie of woordenboekbetekenis waren.
+- **Besluiten van de redacteur (2026-12-19)**: een GEMMA-tekst gelijk aan een eerdere GGM-tekst telt als GGM-tekst (besluit 3), dus geen GEMMA-terugmeldingen. Aanvraag, Beschikking en Besluit in Diensten zijn een Variant van het wiki-element met dezelfde naam; het BO blijft in één beleidsdomein en het data-object in Diensten. Bij 11 inhoudelijk foute GGM-definities is het voorstel van de AI overgenomen, met GGM-releaseterugmeldingen 2 tot en met 12.
+- **Duplicaten (besluit 2026-12-19)**: Aanvraag in ICT is een Variant van Aanvraag (Archief). Offerte draagt het BO in RGBZPlus; Offerte in Inkoop en Vastgoed zijn er een Variant van. De volgorde voor duplicaten laat de BAG-objecten in BAG en Leverancier in Inkoop. GGM-releaseterugmeldingen 13 en 14: Aanvraag en Beschikking zouden één entiteit in RGBZPlus moeten hebben.
+- **Relaties** na de Varianten en de verplaatsing van Offerte: 447 rechtstreeks, 148 via een Variant, 60 via Overerving, 57 via Opgaan en 50 via Schakel. `check --export` is schoon.

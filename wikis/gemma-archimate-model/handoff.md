@@ -2,17 +2,14 @@
 
 Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
 
-## GGM 3.0.0 als GEMMA-GGM-model: blok 3b klaar, volgende blok 3c
+## GGM 3.0.0 als GEMMA-GGM-model: blok 3c klaar, volgende blok 4
 
-- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md), sectie *Stand na blok 3b*.
-- Blok 3b is af: `afleiden` volgt besluit 1 (herzien), `relatienamen.yaml` heeft per data-object een type, niets open, `check --export` is schoon. `Afleiding.relaties()` geeft alle BO-relaties voor de export in blok 4.
+- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md), sectie *Stand na blok 3c*.
+- Blok 3c is af: elk BO heeft `tekst_uit` in `markering.yaml`, met `bo_naam` en `bo_definitie` als ze afwijken van het GGM. Niets staat open en `check --export` is schoon. De drie registers zijn klaar voor de export.
 
-## Volgende klus: blok 3c, de teksten
+## Volgende klus: blok 4, de export
 
-1. `bo_definitie` (en zo nodig `bo_naam`) in `markering.yaml` volgens besluit 3 (herzien): wiki-element, dan GEMMA-tekst, dan een verbetering van de GGM-tekst door de AI, dan de GGM-tekst. Schema, `check` en de pagina aanpassen.
-2. De 4 afwijkende namen (waaronder de tikfouten Nertwerkcomponent en Perkeerzone) en 33 afwijkende definities uit *Stand in blok 3* beoordelen; een inhoudelijk afwijkende, foute GEMMA-tekst wordt een GEMMA-terugmelding.
-3. Indiener (VTH en Griffie) en Declaratie (Jeugd/Wmo en HR): verschillende begrippen met dezelfde GGM-definitie, elk een eigen definitie.
-4. Twijfel in één bundel, `check`, tests en `llmwiki lint`, AKKOORD, commit met prefix `add`.
+Zie de tabel *Blokken en werkwijze* in het plan: conventie versie 2 in de gedeelde skill (eerst `SPEC.md`), `tools/gemma_ggm_export.py` op de gedeelde export-skill (naam en definitie uit `bo_naam`/`bo_definitie`, de GGM-tekst in `GGM-naam`/`GGM-definitie` als die afwijkt, `wiki-gemma-ggm tekst uit` uit `tekst_uit`), de referentieregel in `archimate_export.py`, skill `gemma-archimate-model-ggm-release` uitbreiden, ARCHITECTURE.md §6.5. Akkoord van de redacteur op de export; commits `rules`/`tools`/`export`.
 
 ## Andere open klussen
 
@@ -21,10 +18,10 @@ Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overs
 
 ## Modeladvies
 
-Blok 3c is tekst- en oordeelswerk over ongeveer 320 BO's, waarvan het meeste licht: denkniveau hoog. Begin een nieuwe Sessie.
+Blok 4 is vooral codewerk met tests en een roundtrip in Archi: denkniveau middel. Begin een nieuwe Sessie.
 
 ## Startprompt
 
 ```text
-Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 3c uit: naam en definitie van elk BO volgens het herziene besluit 3, met bo_definitie in het register, GEMMA-terugmeldingen bij een afwijkende foute GEMMA-tekst, en twijfel in één bundel met meerkeuzeopties; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na AKKOORD met prefix add en commit-check.
+Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 4 uit: conventie versie 2 in de gedeelde export-skill, tools/gemma_ggm_export.py met naam en definitie uit markering.yaml (besluit 3), de referentieregel, de skill gemma-archimate-model-ggm-release en ARCHITECTURE.md §6.5; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na akkoord op de export, met de prefixen uit AGENTS.md en commit-check.
 ```

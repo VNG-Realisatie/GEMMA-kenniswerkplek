@@ -7,7 +7,8 @@ De werkwijze staat in het plan `plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md`
   drie bronnen naast elkaar (de oude markering in het GEMMA-GGM-model, de match vanuit deze wiki, de
   Bedrijfsarchitectuur-wiki), past het filter en de wiki-match toe en laat de rest open voor de validatie door de AI
   (`grond: oordeel`, met `type` bij geen BO); de oude markering en de Bedrijfsarchitectuur-wiki wegen daarin mee. Een
-  besluit van de redacteur (`besluit:`) gaat voor alles.
+  besluit van de redacteur (`besluit:`) gaat voor alles. Per BO staan er ook naam en definitie (besluit 3): `tekst_uit`,
+  met `bo_naam` en `bo_definitie` als ze afwijken van het GGM; de tekst van een wiki-element zet het script.
 - `groepen.yaml`: per Domein-package van de release de groep in GEMMA-GGM; een oude groep met dezelfde naam wordt
   voortgezet (`oud:`), een andere koppeling legt de AI vast (`grond: oordeel`).
 - `relatienamen.yaml`: per data-object dat geen BO is en een BO-buur heeft, het type uit besluit 1 dat zegt wat er met
@@ -229,7 +230,7 @@ def ba_dekking(tekst: str) -> dict[tuple[str, str], str]:
 
 
 def wiki_matches(wiki_root: Path = WIKI_ROOT) -> dict[str, list[dict]]:
-    """GGM-guid (hoofdletters) → de goedgekeurde wiki-elementen met een match daarop: {id, type, sterkte}."""
+    """GGM-guid (hoofdletters) → de goedgekeurde wiki-elementen met een match daarop: {id, type, sterkte, naam, definitie}."""
     uit = defaultdict(list)
     for beslist_pad in wiki_root.glob("onderwerpen/*/beslist.yaml"):
         beslist = yaml.safe_load(beslist_pad.read_text(encoding="utf-8")) or {}
@@ -239,7 +240,8 @@ def wiki_matches(wiki_root: Path = WIKI_ROOT) -> dict[str, list[dict]]:
             if b.get("status") != "goedgekeurd" or not ggm.get("guid"):
                 continue
             soort = ((beslist.get(pad.stem) or {}).get("uitkomst") or {}).get("archimate_type", "")
-            uit[str(ggm["guid"]).upper()].append({"id": pad.stem, "type": soort, "sterkte": ggm.get("sterkte", "")})
+            uit[str(ggm["guid"]).upper()].append({"id": pad.stem, "type": soort, "sterkte": ggm.get("sterkte", ""),
+                                                  "naam": b.get("begrip", ""), "definitie": b.get("definitie", "")})
     return uit
 
 
@@ -294,10 +296,25 @@ def _naam_uniek(ggm: Ggm, naam: str) -> bool:
 
 
 AI_VELDEN = ("type", "variant_van", "reden", "bo_naam", "neemt_over_van", "voorleggen")
+TEKST_VELDEN = ("tekst_uit", "bo_naam", "bo_definitie", "tekst_reden", "tekst_voorleggen", "tekst_besluit")
 
 
 def _behoud(vorig: dict, *extra: str) -> dict:
     return {k: vorig[k] for k in (*extra, *AI_VELDEN) if k in vorig}
+
+
+def tekst(item: dict, ggm_naam: str, wiki: dict | None, vorig: dict) -> dict:
+    """Naam en definitie van een BO volgens besluit 3: een goedgekeurd wiki-element (het script zet zijn tekst), anders
+    wat de AI of de redacteur vastlegde (de GEMMA-tekst, een verbetering van de GGM-tekst, of de GGM-tekst). Een object
+    dat geen BO is, heeft geen tekst; `bo_naam` blijft alleen bij een BO."""
+    uit = {k: v for k, v in item.items() if k not in TEKST_VELDEN}
+    if item["bo"] != "ja":
+        return uit
+    if wiki and not vorig.get("tekst_besluit"):
+        naam = wiki.get("naam") or ggm_naam
+        return {**uit, "tekst_uit": "wiki", **({"bo_naam": naam} if naam != ggm_naam else {}),
+                "bo_definitie": " ".join(str(wiki.get("definitie", "")).split())}
+    return {**uit, **{k: vorig[k] for k in TEKST_VELDEN if k in vorig}}
 
 
 def uitkomst(filter_: str | None, bronnen: dict, vorig: dict) -> dict:
@@ -348,7 +365,8 @@ def markeer(wiki_root: Path = WIKI_ROOT) -> dict:
             item.update(_behoud(vorig))
         if vorig.get("besluit"):
             item["besluit"] = vorig["besluit"]
-        entiteiten[guid] = item
+        w = next((x for x in wiki.get(guid.upper(), []) if x["id"] == bronnen.get("wiki")), None)
+        entiteiten[guid] = tekst(item, e["name"], w, vorig)
 
     data = {"release": gam_gemeen.wiki_yaml(wiki_root)["ggm"]["bron"], "entiteiten": entiteiten}
     schrijf(wiki_root / MARKERING, data, KOP_MARKERING)
@@ -733,6 +751,9 @@ KOP_MARKERING = (
     "# wiki-match. De AI schrijft bij grond 'oordeel': bo, type (bij geen BO, de typen van besluit 2), variant_van (bij een\n"
     "# Variant: het BO), reden, bo_naam (de naam van het BO als de GGM-naam elders iets anders betekent), neemt_over_van (de\n"
     "# gefilterde kopie, zoals in RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.\n"
+    "# Tekst van een BO (besluit 3): tekst_uit (wiki, gemma, ai, ggm), bo_naam en bo_definitie als ze afwijken van het GGM,\n"
+    "# tekst_reden en tekst_voorleggen. Bij een wiki-element zet het script de tekst; de rest schrijft de AI, en een besluit\n"
+    "# van de redacteur staat in tekst_besluit: {datum, toelichting}.\n"
     "# Een besluit van de redacteur staat in besluit: {datum, bo, toelichting} en gaat voor alles.\n")
 KOP_GROEPEN = (
     "# Register: de groepen van het GEMMA-GGM-model per Domein-package van de release.\n"
@@ -784,6 +805,10 @@ def check(wiki_root: Path = WIKI_ROOT, export: bool = False) -> list[str]:
     meldingen += relatiecheck(r, m, bos)
     if export:
         meldingen += [f"{MARKERING}: {g} ({x['naam']}) is nog open" for g, x in m.items() if x["bo"] == "open"]
+        meldingen += [f"{MARKERING}: {g} ({x['naam']}): naam en definitie zijn nog niet beoordeeld" for g, x in m.items()
+                      if x["bo"] == "ja" and not x.get("tekst_uit")]
+        meldingen += [f"{MARKERING}: {g} ({x['naam']}): de tekst is voorgelegd en nog niet besloten" for g, x in m.items()
+                      if x.get("tekst_voorleggen") and not x.get("tekst_besluit")]
         meldingen += [f"{RELATIES}: {g} ({x['naam']}) is nog open" for g, x in r.items() if x["type"] == "open"]
         meldingen += [f"{RELATIES}: {g} ({x['naam']}) is voorgelegd en nog niet besloten" for g, x in r.items()
                       if x["type"] == "Twijfel"]
@@ -859,6 +884,7 @@ def markering_md(data: dict) -> str:
         r += ["", "## Voor te leggen", "", "| Entiteit | Beleidsdomein | Vraag | Opties |", "|---|---|---|---|"]
         r += [f"| {_cel(x['naam'])} | {_cel(x['beleidsdomein'])} | {_cel(x['voorleggen'].get('vraag'))} | "
               f"{_cel(' · '.join(x['voorleggen'].get('opties', [])))} |" for _g, x in voor]
+    r += tekst_md(ent)
     per_type = defaultdict(int)
     for x in ent.values():
         if x["bo"] == "nee" and x["grond"] != "filter":
@@ -887,6 +913,36 @@ def markering_md(data: dict) -> str:
     r += ["## Gefilterd", "", "| Type | Betekenis | Aantal |", "|---|---|---|"]
     r += [f"| {k} | {FILTERTYPEN[k]} | {filter_tel[k]} |" for k in FILTERTYPEN if filter_tel[k]]
     return _pagina({"id": "gemma-ggm-markering", "type": "lijst", "titel": "Markering GGM-entiteiten"}, r)
+
+
+TEKST_UIT = {"wiki": "wiki-element", "gemma": "GEMMA-tekst", "ai": "verbetering door de AI", "ggm": "GGM-tekst"}
+
+
+def tekst_md(ent: dict) -> list[str]:
+    """De sectie Naam en definitie (besluit 3): de herkomst per BO, wat is voorgelegd, en elke tekst die afwijkt van het GGM."""
+    bos = [x for x in ent.values() if x["bo"] == "ja"]
+    tel = defaultdict(int)
+    for x in bos:
+        tel[x.get("tekst_uit", "open")] += 1
+    r = ["", "## Naam en definitie", "",
+         "Naam en definitie van elk BO komen uit een goedgekeurd wiki-element, de GEMMA-tekst, een verbetering door de AI "
+         "van de GGM-tekst, of de GGM-tekst (besluit 3). Een tekst die afwijkt van het GGM staat hieronder; de GGM-tekst "
+         "blijft in GGM-naam en GGM-definitie.", "", "| Tekst uit | BO's |", "|---|---|"]
+    r += [f"| {TEKST_UIT.get(k, 'nog te beoordelen')} | {tel[k]} |" for k in (*TEKST_UIT, "open") if tel[k]]
+    voor = [x for x in bos if x.get("tekst_voorleggen") and not x.get("tekst_besluit")]
+    if voor:
+        r += ["", "### Teksten voor te leggen", "", "| Entiteit | Beleidsdomein | Vraag | Opties |", "|---|---|---|---|"]
+        r += [f"| {_cel(x['naam'])} | {_cel(x['beleidsdomein'])} | {_cel(x['tekst_voorleggen']['vraag'])} | "
+              f"{_cel(' · '.join(x['tekst_voorleggen']['opties']))} |" for x in sorted(voor, key=lambda x: x["naam"])]
+    afwijkend = sorted((x for x in bos if x.get("bo_naam") or x.get("bo_definitie")), key=lambda x: (x["beleidsdomein"], x["naam"]))
+    if afwijkend:
+        r += ["", "### Afwijkend van het GGM", "", "| Entiteit | Beleidsdomein | Uit | Naam | Definitie | Reden |",
+              "|---|---|---|---|---|---|"]
+        r += [f"| {_cel(x['naam'])} | {_cel(x['beleidsdomein'])} | {TEKST_UIT.get(x.get('tekst_uit'), 'open')} | "
+              f"{_cel(x.get('bo_naam', ''))} | {_cel(x.get('bo_definitie', ''))} | "
+              f"{_cel(x.get('tekst_reden', '') or ('wiki-element ' + x.get('bronnen', {}).get('wiki', '') if x.get('tekst_uit') == 'wiki' else ''))} |"
+              for x in afwijkend]
+    return r
 
 
 def groepen_md(data: dict, oud: dict) -> str:

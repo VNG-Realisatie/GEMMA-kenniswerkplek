@@ -107,6 +107,19 @@ def test_oordeel_houdt_zijn_velden():
     assert g.uitkomst(None, {"ba": "duplicaat"}, hernoemd) == hernoemd
 
 
+def test_tekst_volgens_besluit_3():
+    bo = {"naam": "IngeschrevenPersoon", "bo": "ja", "grond": "wiki"}
+    wiki = {"id": "ingeschreven-persoon", "naam": "Ingeschreven persoon", "definitie": "Persoon  in de BRP."}
+    assert g.tekst(bo, "IngeschrevenPersoon", wiki, {"tekst_uit": "ggm"}) == {
+        **bo, "tekst_uit": "wiki", "bo_naam": "Ingeschreven persoon", "bo_definitie": "Persoon in de BRP."}
+    assert "bo_naam" not in g.tekst(bo, "Ingeschreven persoon", {**wiki}, {})  # dezelfde naam: geen bo_naam
+    vorig = {"tekst_uit": "ai", "bo_naam": "Afvalpas", "tekst_reden": "te algemeen"}
+    assert g.tekst({"bo": "ja", "grond": "oordeel"}, "Pas", None, vorig) == {"bo": "ja", "grond": "oordeel", **vorig}
+    besloten = {**vorig, "tekst_besluit": {"datum": "2026-12-19"}}
+    assert g.tekst(bo, "Pas", wiki, besloten)["bo_naam"] == "Afvalpas"  # een besluit gaat voor het wiki-element
+    assert g.tekst({"bo": "nee", "grond": "oordeel", "bo_naam": "X"}, "Pas", None, vorig) == {"bo": "nee", "grond": "oordeel"}
+
+
 @pytest.mark.parametrize("dekking, soort", [
     ("[[Wiki/Bedrijfsobjecten/x\\|Aanwezige Deelnemer]] ✅", "bo"),
     ("beschrijft [[Wiki/Bedrijfsobjecten/x\\|Vergadering]]", "ondersteunend"),
@@ -215,7 +228,10 @@ def test_schemas_en_check_export(tmp_path):
     g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {
         "EAID_A": {"naam": "A", "beleidsdomein": "Vergunningen", "bo": "ja", "grond": "oordeel", "reden": "x"},
         "EAID_B": {"naam": "B", "beleidsdomein": "Vergunningen", "bo": "open", "grond": "open",
-                   "voorleggen": {"vraag": "BO?", "opties": ["BO", "geen BO"]}}}}, "")
+                   "voorleggen": {"vraag": "BO?", "opties": ["BO", "geen BO"]}},
+        "EAID_C": {"naam": "C", "beleidsdomein": "Vergunningen", "bo": "ja", "grond": "oordeel", "reden": "x",
+                   "tekst_uit": "ai", "bo_definitie": "D", "tekst_reden": "x",
+                   "tekst_voorleggen": {"vraag": "?", "opties": ["a", "b"]}}}}, "")
     g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {"BD": {"naam": "Vergunningen", "niveau": "beleidsdomein",
                                  "ouder": "IV3", "oud": "id-1", "grond": "naam"}}, "oude_groepen": {}}, "")
     g.schrijf(wiki / g.RELATIES, {"release": "r", "dataobjecten": {
@@ -226,8 +242,10 @@ def test_schemas_en_check_export(tmp_path):
                    "besluit": {"datum": "2026-12-19", "type": "Gedeeld"}}}}, "")
     assert g.check(wiki) == []
     meldingen = g.check(wiki, export=True)
-    assert len(meldingen) == 3 and "EAID_B (B) is nog open" in meldingen[0]
-    assert "EAID_X (X) is nog open" in meldingen[1] and "EAID_Y (Y) is voorgelegd" in meldingen[2]
+    assert len(meldingen) == 5 and "EAID_B (B) is nog open" in meldingen[0]
+    assert "EAID_A (A): naam en definitie zijn nog niet beoordeeld" in meldingen[1]
+    assert "EAID_C (C): de tekst is voorgelegd" in meldingen[2]
+    assert "EAID_X (X) is nog open" in meldingen[3] and "EAID_Y (Y) is voorgelegd" in meldingen[4]
 
 
 @pytest.mark.parametrize("item, fout", [
@@ -266,6 +284,11 @@ def test_schema_relaties_weigert(item):
     {"bo": "nee", "grond": "oordeel", "reden": "x", "type": "Deel", "variant_van": "EAID_B"},  # variant_van zonder Variant
     {"bo": "ja", "grond": "oordeel", "reden": "x", "type": "Deel"},  # BO met een type
     {"bo": "nee", "grond": "filter", "type": "Deel"},  # het filter geeft alleen filtertypen
+    {"bo": "nee", "grond": "filter", "type": "Techniek", "tekst_uit": "ggm"},  # tekst alleen bij een BO
+    {"bo": "ja", "grond": "wiki", "tekst_uit": "ggm", "bo_definitie": "D"},  # GGM-tekst zonder afwijking
+    {"bo": "ja", "grond": "wiki", "tekst_uit": "ai", "bo_definitie": "D"},  # verbetering zonder reden
+    {"bo": "ja", "grond": "wiki", "tekst_uit": "ai", "tekst_reden": "x"},  # verbetering zonder tekst
+    {"bo": "ja", "grond": "wiki", "tekst_uit": "wiki"},  # wiki-element zonder definitie
 ])
 def test_schema_markering_weigert(item):
     s = g.schema("gemma-ggm-markering", WIKI)

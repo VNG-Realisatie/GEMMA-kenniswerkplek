@@ -23,8 +23,8 @@ De relaties tussen de bedrijfsobjecten van het GGM (2026-vng-ggm-3-0-0), afgelei
 
 | Herkomst van de relatie | Aantal |
 |---|---|
-| rechtstreeks | 454 |
-| variant | 141 |
+| rechtstreeks | 447 |
+| variant | 148 |
 | overerving | 60 |
 | opgaan | 57 |
 | schakel | 50 |
@@ -601,6 +601,7 @@ De relaties tussen de bedrijfsobjecten van het GGM (2026-vng-ggm-3-0-0), afgelei
 | Aanstellingscontract | vastgelegd in | Contract | Association | variant | Inhuurovereenkomst |
 | Aanstellingscontract | geleverd via | Leverancier | Association | variant | Inhuurovereenkomst |
 | Aanstellingscontract | onderdeel van | OrganisatorischeEenheid | Association | variant | OrganisatorischeEenheidHR |
+| Aanvraag | leidt tot | Besluit | Aggregation | variant | Aanvraag, Besluit |
 | AanvraagOfMelding | leidt tot | Beslissing | Association | variant | AanvraagOfMelding |
 | AanvraagOfMelding | heeft | Client | Association | variant | AOMMeldingWmoJeugd |
 | AanvraagOfMelding | betreft | Fractie | Association | variant | Melding |
@@ -616,11 +617,14 @@ De relaties tussen de bedrijfsobjecten van het GGM (2026-vng-ggm-3-0-0), afgelei
 | Beschermde Status | betreft | Pand | Association | variant | Pand |
 | Beschikking | betreft | AanvraagOfMelding | Association | variant | AOMMeldingWmoJeugd |
 | Beslissing | verantwoordelijk ouder | Ouder Of Verzorger | Association | variant | Doorgeleiding OM |
+| Besluit | leidt tot | Beschikking | Aggregation | variant | Besluit, Beschikking |
+| Besluit | initieert | Dienst | Aggregation | variant | Besluit |
 | Bouwwerk | heeft deel | Functionele zonering | Association | variant | Gemaal, Compartiment |
 | Bouwwerk | heeft deel | Installatie | Association | variant | Gemaal, Pomp |
 | Bouwwerk | heeft deel | Leiding | Association | variant | Zandkoffer, Drain |
 | Bouwwerk | is verbonden met | Leiding | Association | variant | Gemaal, Transportleiding |
 | Bouwwerk | is onderdeel van | Rioolstelsel | Association | variant | Gemaal, Transportstelsel |
+| Client | doet aanvraag | Aanvraag | Association | variant | Aanvraag |
 | Client | heeft relatie | NatuurlijkPersoon | Association | variant | Relatie |
 | Client | bezit | Vermogenscomponent | Association | variant | Bankrekening |
 | Declaratie | Ingediend door | Leverancier | Association | variant | Leverancier |
@@ -644,6 +648,7 @@ De relaties tussen de bedrijfsobjecten van het GGM (2026-vng-ggm-3-0-0), afgelei
 | Functionele zonering | is verbonden met | Straatmeubilair | Association | variant | Speeltoestel |
 | Gebruik | wordt afgenomen door | Rechtspersoon | Association | variant | Afnemer |
 | Groenobject | heeft deel | Functionele zonering | Association | variant | Gras- en kruidachtigen, Compartiment |
+| Gunning | betreft | Offerte | Association | variant | Offerte |
 | Heffinggrondslag | heeft | Activiteit | Association | variant | Activiteit Omgevingswet |
 | Huurder | heeft huurrecht | ZakelijkRecht | Association | variant | Zakelijk Recht |
 | Inburgeraar | – | NatuurlijkPersoon | Generalization | variant | Vreemdeling |
@@ -682,6 +687,8 @@ De relaties tussen de bedrijfsobjecten van het GGM (2026-vng-ggm-3-0-0), afgelei
 | Nummeraanduiding | ligt in | Buurt | Association | variant | Nummeraanduiding, Buurt |
 | Nummeraanduiding | ligt aan | OpenbareRuimte | Association | variant | Nummeraanduiding, OpenbareRuimte |
 | Nummeraanduiding | ligt in | Woonplaats | Association | variant | Nummeraanduiding, Woonplaats |
+| Offerte | betreft | Aanbesteding | Association | variant | Offerte |
+| Offerte | ingediend door | Leverancier | Association | variant | Offerte |
 | OpenbareRuimte | ligt in | Buurt | Association | variant | Buurt |
 | OpenbareRuimte | ligt in | Woonplaats | Association | variant | OpenbareRuimte, Woonplaats |
 | Opleiding | wordt gegeven door | NietNatuurlijkPersoon | Association | variant | Onderwijsinstituut |

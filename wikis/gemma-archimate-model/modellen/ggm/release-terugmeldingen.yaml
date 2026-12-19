@@ -12,3 +12,146 @@ terugmeldingen:
   - '**Voorstel:** de toelichting bij de 504 IMBOR-objecttypen leegmaken of vervangen door hun eigen toelichting uit IMBOR 2025, en bij Werknemer laten staan.'
   nummer: 1
   status: open
+- release: 3.0.0
+  type: tekst
+  domein: Afval
+  entiteit: Prijsafspraak
+  guid: EAID_21BBA828_AAE0_4785_9E44_45C1B866C882
+  bevinding:
+  - '**GGM:** de definitie van Prijsafspraak (Afval) luidt: ''Overeenkomst tussen concurrenten met betrekking tot de prijs van goederen of diensten.'''
+  - '**Bevinding:** in Afval heeft een prijsafspraak prijsregels per fractie en een begin- en einddatum. Het gaat om de tarieven van de gemeente, niet om een afspraak tussen concurrenten (een kartel).'
+  - '**Voorstel:** de definitie ''Afspraak over de prijzen die in een periode gelden voor het storten of laten ophalen van afval, vastgelegd in prijsregels.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 2
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Beheer Openbare Ruimte
+  entiteit: Areaal
+  guid: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
+  bevinding:
+  - '**GGM:** de definitie van Areaal (Beheer Openbare Ruimte) luidt: ''Het verspreidingsgebied van een een soort, een levensgemeenschap of een biotooptype.'''
+  - '**Bevinding:** de definitie is de biologische betekenis van areaal. In Beheer Openbare Ruimte ligt een areaal in een buurt en wijk en wordt het in schouwrondes gecontroleerd: een gebied dat als eenheid wordt beheerd.'
+  - '**Voorstel:** de definitie ''Afgebakend gebied in de openbare ruimte dat als eenheid wordt beheerd en geschouwd.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 3
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Beheer Openbare Ruimte
+  entiteit: Melding
+  guid: EAID_C6094F79_D8EA_4763_90DF_4E30EFABA1FA
+  bevinding:
+  - '**GGM:** de definitie van Melding (Beheer Openbare Ruimte) luidt: ''De betekenisvolle formulering van een waargenomen feit, waaraan een waarde kan worden toegekend'''
+  - '**Bevinding:** de definitie is die van een waarneming of meting. Deze melding betreft een beheerobject en heeft een constatering, een advies, een uitvoerder en een melder (inwoner of medewerker). De naam Melding is bovendien te algemeen naast andere meldingen.'
+  - '**Voorstel:** de naam Beheermelding en de definitie ''Melding van een gebrek of probleem aan een object in de openbare ruimte, door een inwoner of medewerker, met advies en uitvoering van het herstel.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 4
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Bouwen en Wonen
+  entiteit: Gebouw
+  guid: EAID_681DB26F_D779_4796_B467_576E5A25F581
+  bevinding:
+  - '**GGM:** de definitie van Gebouw (Bouwen en Wonen) luidt: ''Een complex van ruimten uitsluitend bedoeld voor de huisvesting van een afzonderlijk huishouden'''
+  - '**Bevinding:** de definitie is die van een woning. Het object heeft een aantal woningen, adressen en kamers, en hoort bij een plan. De naam Gebouw botst met Pand uit de BAG.'
+  - '**Voorstel:** de naam Woningbouwgebouw en de definitie ''Gebouw in een woningbouwplan, met het aantal woningen, kamers en adressen en de duurzaamheidskenmerken.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 5
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Financien
+  entiteit: Product
+  guid: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+  bevinding:
+  - '**GGM:** de definitie van Product (Financien) luidt: ''Het resultaat van een proces dat in het economisch verkeer een waarde bezit.'''
+  - '**Bevinding:** de definitie is die van een economisch product. Dit object hoort bij een doelstelling, een begrotingsregel en een kostenplaats. Het is een onderdeel van de begroting, en de naam botst met de producten en diensten van de gemeente.'
+  - '**Voorstel:** de naam Begrotingsproduct en de definitie ''Onderdeel van de begroting waarin de gemeente activiteiten en middelen bundelt om een doelstelling te bereiken.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 6
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: HR
+  entiteit: Beoordeling
+  guid: EAID_2A0CC803_9017_4fad_99B5_9347623090F5
+  bevinding:
+  - '**GGM:** de definitie van Beoordeling (HR) luidt: ''Beoordeling is het oordeel van de professional over het functioneren van een leerling'''
+  - '**Bevinding:** de definitie spreekt over een leerling, terwijl de relaties Werknemer noemen (beoordeling van, beoordeeld door). De tekst hoort waarschijnlijk bij een object uit Onderwijs.'
+  - '**Voorstel:** de definitie ''Het oordeel van een leidinggevende over het functioneren van een werknemer.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 7
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Leerplicht en Leerlingenvervoer
+  entiteit: Beslissing
+  guid: EAID_B65280CD_3429_4966_AD2D_CB3EE76EE2E8
+  bevinding:
+  - '**GGM:** de definitie van Beslissing (Leerplicht en Leerlingenvervoer) luidt: ''Selectie van een voorstelbare werkelijkheid (voorkeursvariant) uit een aantal mogelijke werkelijkheden (varianten) op basis van een verzameling van criteria.'''
+  - '**Bevinding:** de definitie is een algemene beslistheoretische omschrijving. Dit object hoort bij de leerplichtambtenaar, een leerling, een school en een aanvraag of melding. De naam Beslissing is te algemeen.'
+  - '**Voorstel:** de naam Beslissing leerplicht en de definitie ''Beslissing van de leerplichtambtenaar over een leerling, bijvoorbeeld op een aanvraag om verlof.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 8
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Musea
+  entiteit: Belanghebbende
+  guid: EAID_576642BA_9AF9_42fc_831A_F9D3138F20FC
+  bevinding:
+  - '**GGM:** de definitie van Belanghebbende (Musea) luidt: ''Een persoon wiens belang rechtstreeks bij een besluit is betrokken.'''
+  - '**Bevinding:** de definitie is die van een belanghebbende bij een besluit (Algemene wet bestuursrecht). Dit object heeft een museumobject, met een begin- en einddatum: iemand met een belang in dat object, zoals de eigenaar of bruikleengever.'
+  - '**Voorstel:** de naam Belanghebbende museumobject en de definitie ''Persoon of organisatie met een belang in een museumobject, zoals de eigenaar of de bruikleengever, in een periode.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 9
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Onderwijs
+  entiteit: School
+  guid: EAID_32DFC5DD_79D9_45d5_8F9D_7D5125961817
+  bevinding:
+  - '**GGM:** de definitie van School (Onderwijs) luidt: ''Gebouw in gebruik voor basis, middelbaar of hoger onderwijs.'''
+  - '**Bevinding:** de definitie noemt een gebouw. Een school heeft hier inschrijvingen, uitschrijvingen, verzuimmeldingen en een onderwijssoort, en is dus de onderwijsinstelling of een vestiging daarvan.'
+  - '**Voorstel:** de definitie ''Onderwijsinstelling of een vestiging daarvan waar leerlingen onderwijs volgen.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 10
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: RSGBPlus
+  entiteit: Rechtspersoon
+  guid: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+  bevinding:
+  - '**GGM:** de definitie van Rechtspersoon (RSGBPlus) luidt: ''Een NATUURLIJK PERSOON of een NIET-NATUURLIJK PERSOON'''
+  - '**Bevinding:** de definitie omvat natuurlijke en niet-natuurlijke personen. In het recht is een rechtspersoon een niet-natuurlijk persoon (Burgerlijk Wetboek, boek 2), dus de naam is misleidend. Het RSGB noemt dit object Subject.'
+  - '**Voorstel:** de naam Persoon en de definitie ''Een natuurlijk persoon of een niet-natuurlijk persoon.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 11
+  status: open
+- release: 3.0.0
+  type: tekst
+  domein: Werk
+  entiteit: Werkzoekende
+  guid: EAID_24A45AF2_13FF_491d_9E3D_F8D8113F28E1
+  bevinding:
+  - '**GGM:** de definitie van Werkzoekende (Werk) luidt: ''Een generiek werkprofiel van een persoon waarin diens arbeidspositie, bemiddelbaarheid en begeleidingsbehoefte worden vastgelegd, als basis voor begeleiding naar arbeid.'''
+  - '**Bevinding:** de definitie noemt een werkprofiel, terwijl de naam een persoon noemt.'
+  - '**Voorstel:** de definitie ''Persoon die werk zoekt en door de gemeente naar arbeid wordt begeleid, met diens arbeidspositie, bemiddelbaarheid en begeleidingsbehoefte.'' Zo staat het BO in het GEMMA-GGM-model.'
+  nummer: 12
+  status: open
+- release: 3.0.0
+  type: structuur
+  domein: Archief
+  entiteit: Aanvraag
+  guid: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
+  bevinding:
+  - '**GGM:** Aanvraag staat drie keer in het GGM: in Archief en in ICT met dezelfde definitie (''(officieel) verzoek, iets (officieel) vragen aan een bevoegde macht''), en in Diensten als aanvraag om dienstverlening onder de Participatiewet (EAID_208D605F_BDE5_700A_13F6_281C3303691F). RGBZPlus heeft geen Aanvraag.'
+  - '**Bevinding:** de aanvraag is een algemeen begrip uit de Algemene wet bestuursrecht (art. 1:3 lid 3): een verzoek van een belanghebbende om een besluit te nemen. Het hoort niet bij één beleidsdomein. Het GEMMA-GGM-model neemt nu de entiteit in Archief als bedrijfsobject en de andere twee als duplicaat; dat het bedrijfsobject in Archief staat, is toeval.'
+  - '**Voorstel:** één entiteit Aanvraag in RGBZPlus, naast Zaak en Besluit, en de entiteiten in Archief, ICT en Diensten daarnaar laten verwijzen of laten vervallen.'
+  nummer: 13
+  status: open
+- release: 3.0.0
+  type: structuur
+  domein: Generiek Jeugd en Wmo
+  entiteit: Beschikking
+  guid: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
+  bevinding:
+  - '**GGM:** Beschikking staat in Generiek Jeugd en Wmo en in Diensten (EAID_16ABCFF8_4817_6A73_59BA_281C3303F8D2), beide met een algemene definitie van een beschikking. RGBZPlus heeft wel Besluit, maar geen Beschikking.'
+  - '**Bevinding:** de beschikking is een algemeen begrip uit de Algemene wet bestuursrecht (art. 1:3 lid 2): een besluit dat niet van algemene strekking is. Het hoort niet bij één beleidsdomein. Het GEMMA-GGM-model neemt nu de entiteit in Generiek Jeugd en Wmo als bedrijfsobject en die in Diensten als duplicaat; dat het bedrijfsobject in Generiek Jeugd en Wmo staat, is toeval.'
+  - '**Voorstel:** één entiteit Beschikking in RGBZPlus, als specialisatie van Besluit, en de entiteiten in Generiek Jeugd en Wmo en Diensten daarnaar laten verwijzen of laten vervallen.'
+  nummer: 14
+  status: open

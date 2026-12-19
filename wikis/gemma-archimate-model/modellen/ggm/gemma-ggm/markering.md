@@ -14,22 +14,192 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Grond | BO | Geen BO | Open |
 |---|---|---|---|
-| besluit van de redacteur | 5 | 6 | 0 |
+| besluit van de redacteur | 6 | 11 | 0 |
 | filter | 0 | 1389 | 0 |
 | match vanuit deze wiki | 9 | 0 | 0 |
-| oordeel van de AI | 302 | 649 | 0 |
+| oordeel van de AI | 298 | 647 | 0 |
+
+## Naam en definitie
+
+Naam en definitie van elk BO komen uit een goedgekeurd wiki-element, de GEMMA-tekst, een verbetering door de AI van de GGM-tekst, of de GGM-tekst (besluit 3). Een tekst die afwijkt van het GGM staat hieronder; de GGM-tekst blijft in GGM-naam en GGM-definitie.
+
+| Tekst uit | BO's |
+|---|---|
+| wiki-element | 11 |
+| verbetering door de AI | 144 |
+| GGM-tekst | 158 |
+
+### Afwijkend van het GGM
+
+| Entiteit | Beleidsdomein | Uit | Naam | Definitie | Reden |
+|---|---|---|---|---|---|
+| Bevinding | 1 Veiligheid en Vergunningen | verbetering door de AI |  | De uitkomst van een waarneming of onderzoek die aangeeft wat is geconstateerd bij beoordeling of inspectie. | opmaak (Markdown) verwijderd |
+| Heffingsverordening | 1 Veiligheid en Vergunningen | wiki-element |  | Door de gemeenteraad vastgestelde verordening over de heffing en invordering van gemeentelijke belastingen of rechten. | wiki-element heffingsverordening |
+| Indiener | 1 Veiligheid en Vergunningen | verbetering door de AI |  | Persoon of organisatie die bij de gemeente een aanvraag of melding indient. | tikfout (meldiing); de GGM-definitie is gelijk aan die van Indiener in Griffie, een ander begrip: deze indiener dient een aanvraag of melding in (relatie met AanvraagOfMelding) |
+| MORAanvraagOfMelding | 1 Veiligheid en Vergunningen | verbetering door de AI | MOR-aanvraag of -melding | Een aanvraag of melding die een inwoner of organisatie bij de gemeente doet om een situatie in de openbare ruimte te melden of te laten beoordelen, zoals schade, overlast, een gevaarlijke situatie of een onderhoudsprobleem. | modelleursnaam; opmaak (Markdown) verwijderd. Overwogen namen: Melding openbare ruimte (gangbaar, maar dit object omvat ook aanvragen) |
+| OpenbareActiviteit | 1 Veiligheid en Vergunningen | verbetering door de AI | Openbare activiteit | Activiteit in het publieke domein, zoals een evenement, met een begin, een einde en een locatie. | modelleursnaam; de definitie was onvolledig: de attributen (evenementnaam, datumStart, datumEinde, locatieOmschrijving) tonen wat het is |
+| VOMAanvraagOfMelding | 1 Veiligheid en Vergunningen | verbetering door de AI | VOM-aanvraag of -melding | Een aanvraag voor een vergunning of een ontheffing, of een melding (VOM staat voor vergunning, ontheffing of melding). | modelleursnaam; de definitie herschreven als één zin met dezelfde inhoud |
+| VTH-Melding | 1 Veiligheid en Vergunningen | verbetering door de AI | VTH-melding | Melding over vergunningverlening, toezicht en handhaving, zoals een geconstateerde overtreding. | hoofdletters in naam en definitie; de definitie was onvolledig: de attributen (overtredingscode, verbalisant) tonen wat een VTH-melding is |
+| VTHzaak | 1 Veiligheid en Vergunningen | verbetering door de AI | VTH-zaak | Een zaak of dossier binnen de gemeentelijke administratie die betrekking heeft op vergunningverlening, toezicht en handhaving (VTH) van regels en voorschriften in de fysieke leefomgeving. | modelleursnaam; opmaak (Markdown) verwijderd |
+| AanvraagOfMelding | 10 Dienstverlening | verbetering door de AI | Aanvraag of melding | Een aanvraag of melding die een inwoner, bedrijf of instelling bij de gemeente indient en die de gemeente behandelt, eventueel als zaak. | modelleursnaam; de GGM-definitie is een technische verwijzing (VJV, REQ_ID), geen definitie; geschreven uit de attributen en relaties (ingediend door Indiener, kan leiden tot Zaak) |
+| Balieafspraak | 10 Dienstverlening | verbetering door de AI |  | Een afspraak voor een klantcontact, ongeacht of dat contact al heeft plaatsgevonden. | meervoud en uitweiding; de uitweiding staat ook in de GGM-toelichting |
+| ProductOfDienst | 10 Dienstverlening | verbetering door de AI | Product of dienst | Een product of dienst van de gemeente waarvoor een klant een afspraak maakt of contact heeft, met een verwachte afhandeltijd. | modelleursnaam; de GGM-definitie is een technische bronverwijzing (QP_CALENDAR), geen definitie; geschreven uit de attributen en relaties |
+| Fractie | Afval | verbetering door de AI |  | Soort afval dat gescheiden wordt ingezameld, zoals gft, papier of glas. | de GGM-definitie (onderdeel, deeltje) is een woordenboekbetekenis zonder de betekenis in de afvalinzameling (relaties met Container, Route en Milieustraat) |
+| Pas | Afval | verbetering door de AI | Afvalpas | Pas waarmee een inwoner toegang krijgt tot de milieustraat om afval te storten. | de naam Pas is te algemeen (ook Stadspas is een pas) en de definitie een woordenboekbetekenis; relaties geldig voor Milieustraat en Storting. Overwogen namen: Milieupas |
+| Prijsafspraak | Afval | verbetering door de AI |  | Afspraak over de prijzen die in een periode gelden voor het storten of laten ophalen van afval, vastgelegd in prijsregels. | de GGM-definitie (afspraak tussen concurrenten) is inhoudelijk fout: in Afval heeft een prijsafspraak prijsregels per fractie, met een begin- en einddatum |
+| Route | Afval | verbetering door de AI |  | Route die wordt gereden om bepaalde afvalfracties op te halen, langs adressen, containers of andere locaties. | uitweiding en tikfout (containters); de opsomming per routesoort hoort in een toelichting |
+| Vindplaats | Archeologie | verbetering door de AI |  | Plek waar archeologische resten zijn gevonden. | onvolledig: zonder de archeologische betekenis (Vindplaats hoort bij een archeologisch project) |
+| Aanvraag | Archief | wiki-element |  | Verzoek van een belanghebbende aan een bestuursorgaan om een besluit te nemen. | wiki-element aanvraag |
+| Uitgever | Archief | verbetering door de AI |  | Persoon of organisatie die een archiefstuk heeft uitgegeven. | woordenboekbetekenis met twee omschrijvingen; relatie heeft Archiefstuk |
+| AdresseerbaarObject | BAG | verbetering door de AI | Adresseerbaar object |  | modelleursnaam |
+| Ligplaats | BAG | verbetering door de AI |  | Een ligplaats is een door het bevoegde gemeentelijke orgaan als zodanig aangewezen plaats in het water al dan niet aangevuld met een op de oever aanwezig terrein of een gedeelte daarvan, die bestemd is voor het permanent afmeren van een voor woon-, bedrijfsmatige of recreatieve doeleinden geschikt drijvend object. Beschrijving: Een plaats in het water met soms ook een (deel van een) terrein op de oever. Deze plaats moet kunnen worden gebruikt door een drijvend object dat langere tijd daar wordt vastgemaakt. Het drijvende object moet geschikt zijn om in te wonen, om een bedrijf in te hebben of om voor plezier in te verblijven. Bijvoorbeeld een woonboot. De gemeente mag zeggen of er voor de BAG ergens een ligplaats komt. | opmaak: het kopje Definitie aan het begin weg, punt en dubbele punt gezet zoals bij de andere BAG-objecten |
+| OpenbareRuimte | BAG | verbetering door de AI | Openbare ruimte |  | modelleursnaam |
+| Woonplaats | BAG | verbetering door de AI |  | Een woonplaats is een door het bevoegde gemeentelijke orgaan als zodanig aangewezen en van een naam voorzien gedeelte van het grondgebied van de gemeente. Beschrijving: Een stuk grond binnen de gemeente dat als woonplaats is aangewezen en waaraan de gemeente ook een naam heeft gegeven. | leesteken: punt voor Beschrijving |
+| Areaal | Beheer Openbare Ruimte | verbetering door de AI |  | Afgebakend gebied in de openbare ruimte dat als eenheid wordt beheerd en geschouwd. | de GGM-definitie (het verspreidingsgebied van een soort) is een biologische betekenis; in Beheer Openbare Ruimte ligt een areaal in een buurt en wijk en wordt het in schouwrondes gecontroleerd |
+| Bouwwerk | Beheer Openbare Ruimte | verbetering door de AI |  | Met de aarde verbonden duurzame constructie die niet valt onder de definities van een pand of kunstwerk. | de GGM-definitie beschrijft gegevens in plaats van het object, met een taalfout (een duurzaam constructie) |
+| Drainagestelsel | Beheer Openbare Ruimte | verbetering door de AI |  | Stelsel van drains en bijbehorende voorzieningen om het grondwater op peil te houden. | de GGM-definitie beschrijft een activiteit (het op peil houden) in plaats van het stelsel; delen Drain, Gemaal, Infiltratiereservoir |
+| KadastraleMutatie | Beheer Openbare Ruimte | verbetering door de AI | Kadastrale mutatie | Wijziging in de kadastrale registratie. | modelleursnaam; tikfout (kadatrale) |
+| MOOR-melding | Beheer Openbare Ruimte | verbetering door de AI |  | Melding aan de wegbeheerder van graafwerkzaamheden aan kabels en leidingen in de openbare ruimte, die de wegbeheerder goedkeurt. | de GGM-definitie beschrijft een proces in plaats van de melding; attributen wegbeheerder, datumGoedkeuring, herstelwerkzaamhedenVereist |
+| Melding | Beheer Openbare Ruimte | verbetering door de AI | Beheermelding | Melding van een gebrek of probleem aan een object in de openbare ruimte, door een inwoner of medewerker, met advies en uitvoering van het herstel. | de GGM-definitie (de formulering van een waargenomen feit waaraan een waarde kan worden toegekend) is die van een waarneming; deze melding betreft een beheerobject, met constatering, advies en uitvoerder. De naam Melding is te algemeen naast andere meldingen. Overwogen namen: Melding openbare ruimte (bezet door MOR-aanvraag of -melding), Melding beheerobject |
+| Opbreking | Beheer Openbare Ruimte | verbetering door de AI |  | Het openbreken van de weg of de bodem in de openbare ruimte voor werkzaamheden aan kabels en leidingen. | onvolledig (vorm van wegwerkzaamheid); relatie betreft MOOR-melding |
+| Gebouw | Bouwen en Wonen | verbetering door de AI | Woningbouwgebouw | Gebouw in een woningbouwplan, met het aantal woningen, kamers en adressen en de duurzaamheidskenmerken. | de GGM-definitie (complex van ruimten voor één huishouden) is die van een woning, terwijl het object een aantal woningen, adressen en kamers heeft en deel is van een plan; de naam Gebouw botst met Pand. Overwogen namen: Gebouw (GGM) |
+| Plan | Bouwen en Wonen | verbetering door de AI | Woningbouwplan |  | de naam Plan is te algemeen (Plan van aanpak, omgevingsplan); de definitie past |
+| Dienst | Diensten | verbetering door de AI | Dienst Participatiewet | Een dienst uit het aanbod van de gemeente op grond van de Participatiewet die een burger of bedrijf na een aanvraag afneemt, zoals een uitkering. | homoniem: Dienst in ICT is een ander begrip; de GGM-definitie bevat een notitie (Let wel!) |
+| Product | Financien | verbetering door de AI | Begrotingsproduct | Onderdeel van de begroting waarin de gemeente activiteiten en middelen bundelt om een doelstelling te bereiken. | de GGM-definitie (resultaat van een proces met een economische waarde) past niet bij dit object, dat bij een doelstelling, begrotingsregel en kostenplaats hoort; de naam Product botst met de producten en diensten van de gemeente |
+| Gemeentebegrafenis | Gemeentebegrafenissen | wiki-element |  | Lijkbezorging waarvoor de gemeente zorgt en betaalt omdat niemand anders daarin voorziet. | wiki-element gemeentebegrafenis |
+| AOM_AanvraagWmoJeugd | Generiek Jeugd en Wmo | verbetering door de AI | Aanvraag Wmo of Jeugdwet | Aanvraag van een cliënt om ondersteuning op grond van de Wmo of de Jeugdwet, van de start tot de beschikking of de afsluiting. | modelleursnaam; opmaak (Markdown) verwijderd en de definitie gezegd vanuit wat het is, niet als objecttype |
+| Beperking | Generiek Jeugd en Wmo | verbetering door de AI |  | Een stoornis of conditie (lichamelijk, zintuiglijk en/of geestelijk) die een normaal maatschappelijk functioneren belemmert en nadelige sociale gevolgen met zich meebrengt. | verkeerde tekens (‚ in plaats van haakjes) |
+| Beschikking | Generiek Jeugd en Wmo | wiki-element |  | Besluit van een bestuursorgaan in een concreet geval, zoals het verlenen van een vergunning. | wiki-element beschikking |
+| Beschikte Voorziening | Generiek Jeugd en Wmo | verbetering door de AI | Beschikte voorziening |  | hoofdletter in de naam |
+| Declaratie | Generiek Jeugd en Wmo | verbetering door de AI | Zorgdeclaratie | Opgave van een zorgaanbieder aan de gemeente van de kosten van geleverde zorg of ondersteuning. | homoniem: dezelfde GGM-definitie als Declaratie in HR, een ander begrip; deze declaratie dient een leverancier in (relatie Ingediend door Leverancier). Overwogen namen: Declaratie zorgaanbieder |
+| Levering | Generiek Jeugd en Wmo | verbetering door de AI |  | Levering van zorg of ondersteuning door een zorgaanbieder aan een cliënt, uitgedrukt in eenheden maal tarief. | onvolledige zin en technische notitie (PxQ) |
+| Melding Eigen bijdrage | Generiek Jeugd en Wmo | verbetering door de AI | Melding eigen bijdrage | Aangifte van de eventuele eigen bijdrage. | hoofdletter in de naam; tikfout (evetuele) |
+| PGB-Toekenning | Generiek Jeugd en Wmo | verbetering door de AI | PGB-toekenning | Toekenning van een voorziening met als leveringsvorm een persoonsgebonden budget (pgb), zoals de gemeente die aan de SVB doorgeeft. | hoofdletter in de naam; de GGM-definitie is een technische notitie met een tikfout (Toekenninsgbericht) en een link |
+| Toewijzing | Generiek Jeugd en Wmo | verbetering door de AI |  | Opdracht van de gemeente aan een zorgaanbieder om een toegekende voorziening aan een cliënt te leveren. | de GGM-definitie omschrijft toewijzing met toewijzing en verwijst naar een link |
+| Verzoek om Toewijzing | Generiek Jeugd en Wmo | verbetering door de AI | Verzoek om toewijzing | Verzoek van een zorgaanbieder aan de gemeente om een voorziening voor een cliënt toe te wijzen. | hoofdletter in de naam; link en portaalnaam uit de definitie |
+| Voorziening | Generiek Jeugd en Wmo | verbetering door de AI |  | Vorm van zorg of ondersteuning die de gemeente op grond van de Wmo of de Jeugdwet kan toekennen. | onvolledig (middel om services in te vullen); attributen wet, productcode, relatie met Beschikte voorziening |
+| Erfgoed Object | Generieke Entiteiten Erfgoed | verbetering door de AI | Erfgoedobject |  | modelleursnaam |
+| Aanwezige Deelnemer | Griffie | verbetering door de AI | Aanwezige deelnemer | Iemand die meedoet aan een college- of raadsvergadering. | hoofdletter in de naam; tikfout (eencollege) |
+| Collegelid | Griffie | verbetering door de AI |  | Iemand die behoort tot het college van burgemeester en wethouders. | taalfout (behoort het college) |
+| Indiener | Griffie | verbetering door de AI | Indiener raadsstuk | Raadslid, collegelid of andere persoon die een raadsstuk indient, zoals een motie, amendement of raadsvoorstel. | homoniem: dezelfde GGM-definitie als Indiener in 1 Veiligheid en Vergunningen, een ander begrip; deze indiener heeft een raadsstuk en is raadslid, collegelid of een ander persoon. Overwogen namen: Indiener (Griffie) |
+| Raadslid | Griffie | verbetering door de AI |  | Iemand die behoort tot de gemeenteraad. | taalfout (behoort de gemeenteraad) |
+| Stemming | Griffie | verbetering door de AI |  | Het uitbrengen van stemmen over een raadsstuk of agendapunt in een vergadering, met de uitslag. | de GGM-definitie is een woordenboekomschrijving; relaties met Raadsstuk en Agendapunt, attribuut resultaat |
+| Beoordeling | HR | verbetering door de AI |  | Het oordeel van een leidinggevende over het functioneren van een werknemer. | de GGM-definitie spreekt over een leerling, terwijl de relaties Werknemer noemen (beoordeling van, beoordeeld door) |
+| Declaratie | HR | verbetering door de AI | Onkostendeclaratie | Opgave van een werknemer van gemaakte kosten die de werkgever vergoedt. | homoniem: dezelfde GGM-definitie als Declaratie in Generiek Jeugd en Wmo, een ander begrip; deze declaratie dient een werknemer in. Overwogen namen: Declaratie werknemer |
+| Disciplinaire Maatregel | HR | verbetering door de AI | Disciplinaire maatregel |  | hoofdletter in de naam |
+| Individueel Keuzebudget | HR | verbetering door de AI | Individueel keuzebudget |  | hoofdletter in de naam |
+| Dienst | ICT | verbetering door de AI | ICT-dienst |  | homoniem: Dienst in Diensten is een ander begrip; de GGM-definitie past |
+| Netwerkcomponent | ICT | verbetering door de AI |  | Een hardware- of softwareonderdeel dat een specifieke functie vervult binnen een netwerk om communicatie, gegevensuitwisseling of het beheer van netwerkverkeer mogelijk te maken. | opmaak (Markdown) verwijderd |
+| Asielstatushouder | Inburgering | verbetering door de AI |  | Inburgeringsplichtige die als asielzoeker een verblijfsvergunning heeft gekregen. | onvolledig: rechtmatig verblijf heeft elke inburgeringsplichtige; het onderscheid is de asielstatus. Hoofdletter verwijderd |
+| Brede Intake | Inburgering | verbetering door de AI | Brede intake |  | hoofdletter in de naam |
+| Gezinsmigrant en Overige migrant | Inburgering | verbetering door de AI | Gezinsmigrant of overige migrant | Inburgeringsplichtige die als gezinsmigrant of overige migrant naar Nederland is gekomen, en geen asielstatushouder is. | modelleursnaam; de GGM-definitie is een modelleursnotitie (Object Inburgeraar is gespecialiseerd in …), geen definitie |
+| Inburgeraar | Inburgering | verbetering door de AI |  | Nieuwkomer die inburgeringsplichtig is en door de gemeente bij de inburgering wordt begeleid. | de GGM-definitie beschrijft wat de gemeente doet, niet wie de inburgeraar is |
+| InburgeringsAanbod | Inburgering | verbetering door de AI | Inburgeringsaanbod |  | modelleursnaam |
+| Ontheffing | Inburgering | verbetering door de AI | Ontheffing inburgeringsplicht |  | homoniem: Ontheffing in Werk is een ander begrip |
+| Voorbereiding op Inburgering | Inburgering | verbetering door de AI | Voorbereiding op inburgering |  | hoofdletter in de naam |
+| Vrijstelling | Inburgering | verbetering door de AI | Vrijstelling inburgeringsplicht |  | homoniem: Vrijstelling in Leerplicht en Leerlingenvervoer is een ander begrip |
+| Aanbesteding | Inkoop | verbetering door de AI |  | Procedure waarmee de gemeente een opdracht in de markt zet en een leverancier kiest: onderhands, nationaal of Europees. | onvolledige zin (Kan een … aanbesteding) |
+| Aanbesteding Inhuur | Inkoop | verbetering door de AI | Aanbesteding inhuur |  | hoofdletter in de naam |
+| Aanvraag Inkooporder | Inkoop | verbetering door de AI | Aanvraag inkooporder | Intern verzoek om een inkooporder te plaatsen voor goederen of diensten. | hoofdletter in de naam; de GGM-definitie noemt alleen het formulier |
+| Gunning | Inkoop | verbetering door de AI |  | Besluit waarmee de gemeente een opdracht na een aanbesteding, of voor de levering van personeel, aan een leverancier toekent. | onvolledige zin; omschrijft gunning met gunning |
+| Inschrijving | Inkoop | verbetering door de AI | Aanbestedingsinschrijving |  | homoniem: Inschrijving in Onderwijs is een ander begrip |
+| Offerteaanvraag | Inkoop | verbetering door de AI |  | Verzoek van de gemeente aan een of meer leveranciers om een offerte uit te brengen. | onvolledig (aanbesteding bij inschrijving); attributen datumAanvraag, datumSluiting, relatie gericht aan Leverancier |
+| Aanvraag Leerlingenvervoer | Leerplicht en Leerlingenvervoer | verbetering door de AI | Aanvraag leerlingenvervoer |  | hoofdletter in de naam |
+| Beschikking Leerlingenvervoer | Leerplicht en Leerlingenvervoer | verbetering door de AI | Beschikking leerlingenvervoer |  | hoofdletter in de naam |
+| Beslissing | Leerplicht en Leerlingenvervoer | verbetering door de AI | Beslissing leerplicht | Beslissing van de leerplichtambtenaar over een leerling, bijvoorbeeld op een aanvraag om verlof. | de GGM-definitie is een algemene beslistheoretische omschrijving; dit object hoort bij de leerplichtambtenaar, een leerling, een school en een aanvraag of melding. De naam Beslissing is te algemeen. Overwogen namen: Leerplichtbeslissing |
+| HALT-verwijzing | Leerplicht en Leerlingenvervoer | verbetering door de AI | Halt-verwijzing | Verwijzing van een jongere van 12 tot 18 jaar die een licht strafbaar feit heeft gepleegd naar Halt. | schrijfwijze Halt; de GGM-definitie beschrijft de jongeren, niet de verwijzing |
+| Klacht Leerlingenvervoer | Leerplicht en Leerlingenvervoer | verbetering door de AI | Klacht leerlingenvervoer |  | hoofdletter in de naam |
+| Procesverbaal Onderwijs | Leerplicht en Leerlingenvervoer | verbetering door de AI | Proces-verbaal onderwijs | Een officieel document dat een overtreding van de Leerplichtwet vastlegt. | spelling (proces-verbaal, Leerplichtwet) |
+| Vrijstelling | Leerplicht en Leerlingenvervoer | verbetering door de AI | Vrijstelling leerplicht |  | homoniem: Vrijstelling in Inburgering is een ander begrip |
+| Ziekmelding Leerlingenvervoer | Leerplicht en Leerlingenvervoer | verbetering door de AI | Ziekmelding leerlingenvervoer |  | hoofdletter in de naam |
+| Regeling | Model Inkomen | verbetering door de AI | Inkomensregeling |  | homoniem: Regeling is in deze wiki de wet of verordening (de GGM-entiteit Regeling in Inkomen is daar als homoniem benoemd) |
+| Beschermde Status | Monumenten | verbetering door de AI | Beschermde status | Status van de bescherming van een monument. Een monument of erfgoed is een overblijfsel van kunst, cultuur, architectuur of nijverheid dat van algemeen belang wordt geacht vanwege de historische, volkskundige, artistieke, wetenschappelijke, industrieel-archeologische of andere sociaal-culturele waarde. Een rijks-, provinciaal of gemeentelijk monument is beschermd op grond van een besluit van respectievelijk het Ministerie van OCW, de provincie of de gemeente. | hoofdletter in de naam; de laatste zin was onaf (eindigde op een komma) |
+| Balieverkoop | Musea | verbetering door de AI |  | Verkoop van een product, zoals een toegangskaartje, aan de balie van een museum. | onvolledig (verkoop aan de balie) |
+| Belanghebbende | Musea | verbetering door de AI | Belanghebbende museumobject | Persoon of organisatie met een belang in een museumobject, zoals de eigenaar of de bruikleengever, in een periode. | de GGM-definitie is die van een belanghebbende bij een besluit (Awb); dit object heeft een museumobject, met een begin- en einddatum. De naam botst met de belanghebbende uit de Awb |
+| Incident | Musea | verbetering door de AI | Museumincident |  | homoniem: Incident in Sociaal Domein Generiek is een ander begrip |
+| Museumobject | Musea | verbetering door de AI |  | Beschrijving van een fenomeen in de werkelijkheid met een zekere cultuurhistorische waarde die deel uitmaakt van de cultuurhistorische objectindex. Een museumobject kan gedefinieerd worden als een object met betrekking tot gebouwd, archeologisch, roerend of cultuurlandschappelijk erfgoed. Denk hierbij bijvoorbeeld aan een gebouwd of archeologisch rijksmonument, een schilderij of een beschermd stads- of dorpsgezicht. | tikfouten (culthuurhistorisch, gedifiniëerd) |
+| Programma | Musea | verbetering door de AI | Museumprogramma |  | homoniem: Programma in Organisatie-indeling is een ander begrip |
+| Boete | Normafwijking | verbetering door de AI |  | Een boete is de uitkomst van een onderzoek naar rechtmatigheid. Dit leidt in principe tot een terug te vorderen bedrag. | de GGM-definitie bevat na deze twee zinnen een modelleursverantwoording met tikfouten (ondekte, geschifte) |
+| Maatregel | Normafwijking | verbetering door de AI |  | Een besluit of handeling waarmee een bestuursorgaan of rechter ingrijpt om een doel te bereiken, een probleem op te lossen of een regel te handhaven. | opmaak (Markdown) verwijderd |
+| Normafwijking | Normafwijking | verbetering door de AI |  | Het constateren dat een bijstandsgerechtigde afwijkt van de verplichtingen die verbonden zijn aan het recht op bijstand (bijvoorbeeld de arbeids- of inlichtingenplicht), wat aanleiding kan geven tot een maatregel op de uitkering. | opmaak (Markdown) verwijderd |
+| Bevoegd Gezag | Omgevingswet | verbetering door de AI | Bevoegd gezag |  | hoofdletter in de naam |
+| Juridische Regel | Omgevingswet | verbetering door de AI | Juridische regel |  | hoofdletter in de naam |
+| Toepasbare Regel | Omgevingswet | verbetering door de AI | Toepasbare regel | Regel, afgeleid uit juridische regels, waarmee een vragenboom bepaalt of een vergunning of melding nodig is en welke gegevens en documenten moeten worden aangeleverd. | hoofdletter in de naam; de GGM-definitie is een modelleursnotitie met voorbeelden |
+| Verzoek | Omgevingswet | verbetering door de AI |  | Een vraag aan het bevoegd gezag om een specifiek product of een specifieke dienst te leveren. | tikfout (speficieke) |
+| Inschrijving | Onderwijs | verbetering door de AI | Onderwijsinschrijving |  | homoniem: Inschrijving in Inkoop is een ander begrip |
+| Ouder Of Verzorger | Onderwijs | verbetering door de AI | Ouder of verzorger |  | hoofdletters in de naam |
+| School | Onderwijs | verbetering door de AI |  | Onderwijsinstelling of een vestiging daarvan waar leerlingen onderwijs volgen. | de GGM-definitie (een gebouw) past niet bij de relaties: een school heeft inschrijvingen, uitschrijvingen, verzuimmeldingen en een onderwijssoort |
+| Uitschrijving | Onderwijs | verbetering door de AI |  | Beëindiging van een inschrijving van een leerling bij een school. | spelling (Beeindiging) |
+| Programma | Organisatie-indeling | verbetering door de AI |  | Een tijdelijke, flexibele organisatiestructuur, die is opgezet om de implementatie van een verzameling met elkaar samenhangende projecten en activiteiten te coördineren, te sturen en te controleren teneinde te zorgen voor de realisatie van de eindresultaten en benefits die zijn gerelateerd aan de strategische doelstellingen van de organisatie. | verkeerde tekens (co√∂rdineren) |
+| MulderFeit | Parkeren | verbetering door de AI | Mulderfeit |  | modelleursnaam |
+| Parkeervergunning | Parkeren | verbetering door de AI |  | Officiële toestemming om op een bepaalde plek te parkeren. | spelling (Officiele) en spreektaal |
+| Bedrijfsproces | RGBZPlus | verbetering door de AI |  | Reeks opeenvolgend uit te voeren activiteiten die bijdraagt aan een specifiek resultaat, zoals de levering van een product of dienst. | tikfout (product of product of dienst) |
+| Besluit | RGBZPlus | wiki-element |  | Schriftelijke beslissing van een bestuursorgaan met rechtsgevolg, voor een concreet geval of van algemene strekking. | wiki-element besluit |
+| Betaling | RGBZPlus | verbetering door de AI |  | Het overhandigen of overboeken van geld in ruil voor een goed of dienst. | tikfout (onderhandigen) |
+| Heffing | RGBZPlus | wiki-element |  | Een door de overheid opgelegde verplichting tot betaling. | wiki-element heffing |
+| Klantcontact | RGBZPlus | verbetering door de AI |  | Contactmoment tussen een klant en de gemeente dat werkelijk heeft plaatsgevonden, bijvoorbeeld aan de balie of aan de telefoon. | de GGM-definitie is een uitweiding over balieafspraken en telefoontjes |
+| OrganisatorischeEenheid | RGBZPlus | verbetering door de AI | Organisatorische eenheid |  | modelleursnaam |
+| Briefadres | RSGBPlus | wiki-element |  | Adres waar post voor een ingeschreven persoon zonder woonadres in ontvangst wordt genomen door een briefadresgever. | wiki-element briefadres |
+| IngeschrevenPersoon | RSGBPlus | wiki-element | Ingeschreven persoon | Persoon die in de basisregistratie personen is ingeschreven, als ingezetene of als niet-ingezetene. | wiki-element ingeschreven-persoon |
+| KadastraalPerceel | RSGBPlus | verbetering door de AI | Kadastraal perceel |  | modelleursnaam |
+| KadastraleOnroerendeZaak | RSGBPlus | verbetering door de AI | Kadastrale onroerende zaak |  | modelleursnaam |
+| MaatschappelijkeActiviteit | RSGBPlus | verbetering door de AI | Maatschappelijke activiteit |  | modelleursnaam |
+| NatuurlijkPersoon | RSGBPlus | verbetering door de AI | Natuurlijk persoon | Een mens als drager van rechten en plichten, ingeschreven in de basisregistratie personen of niet. | modelleursnaam; de GGM-definitie noemt alleen de subtypen |
+| NederlandseNationaliteitIngeschrevenPersoon | RSGBPlus | wiki-element | Nederlanderschap | De Nederlandse nationaliteit van een persoon, verkregen van rechtswege, door optie of door naturalisatie, tot het verlies ervan. | wiki-element nederlanderschap |
+| NietNatuurlijkPersoon | RSGBPlus | verbetering door de AI | Niet-natuurlijk persoon | Een rechtspersoon, samenwerkingsverband of andere organisatie die rechten en plichten kan hebben, ingeschreven in het Handelsregister of buitenlands. | modelleursnaam; de GGM-definitie noemt alleen de subtypen |
+| Rechtspersoon | RSGBPlus | verbetering door de AI | Persoon | Een natuurlijk persoon of een niet-natuurlijk persoon. | de GGM-naam Rechtspersoon is in het recht een niet-natuurlijk persoon (BW boek 2), terwijl dit object ook natuurlijke personen omvat; het RSGB noemt het Subject. Overwogen namen: Subject (RSGB), Rechtssubject |
+| Reisdocument | RSGBPlus | wiki-element |  | Document van het Koninkrijk op naam van een persoon waarmee hij kan reizen en zich kan identificeren, zoals een paspoort of identiteitskaart. | wiki-element reisdocument |
+| VerblijfadresIngeschrevenPersoon | RSGBPlus | wiki-element | Verblijfplaats | Het adres waar een ingeschreven persoon woont of, zonder woonadres, zijn post ontvangt, met de periode waarin dat adres geldt. | wiki-element verblijfplaats |
+| Verblijfstitel | RSGBPlus | verbetering door de AI |  | Rechtsgrond op basis waarvan iemand bevoegd is in een land te verblijven. | de GGM-definitie bevat een modelleursopmerking (Key2Burgerzaken, RSGB 3.0) |
+| WOZ-Waarde | RSGBPlus | verbetering door de AI | WOZ-waarde |  | hoofdletter in de naam |
+| Contactpersoon | Schuldhulpverlening | verbetering door de AI |  | Persoon bij een organisatie, zoals een schuldhulporganisatie, die het aanspreekpunt is voor de gemeente. | de GGM-definitie omschrijft contactpersoon met contactpersoon |
+| Leefsituatie | Schuldhulpverlening | verbetering door de AI |  | De combinatie van factoren zoals schulden, ondernemerschap, een partner en inkomen, die samen de sociale en economische omstandigheden van een persoon bepalen. | de tweede zin van de GGM-definitie is een modelleursopmerking |
+| Moratorium | Schuldhulpverlening | verbetering door de AI |  | Afkoelingsperiode van hoogstens zes maanden, op verzoek uitgesproken door de rechter, waarin een schuldeiser zijn inningsmogelijkheden niet mag gebruiken, zodat het minnelijk traject kan doorgaan. | de GGM-definitie begint met de datum van het verzoek en is een uitleg in meer zinnen |
+| Ondernemer | Schuldhulpverlening | verbetering door de AI |  | Een individu dat goederen of diensten levert aan anderen om winst te maken. | tikfout (die die) |
+| PlanVanAanpak | Schuldhulpverlening | verbetering door de AI | Plan van aanpak | Document met de hulpvraag van de persoon, de voorgestelde ondersteuning, eventuele doorverwijzingen en de voorwaarden voor schuldhulpverlening. | modelleursnaam; de GGM-definitie is een opsomming met opmaaktekens en spreektaal |
+| Schuld | Schuldhulpverlening | verbetering door de AI |  | Een schuld is een financiële verplichting waarbij een persoon nu of in de toekomst een bedrag moet betalen aan een derde. In het kader van schuldhulpverlening wordt over een schuld gesproken als de persoon niet aan deze verplichting kan voldoen. | leesteken (dubbele punt aan het eind) |
+| Schuldhulptraject | Schuldhulpverlening | verbetering door de AI |  | Het geheel van stappen in de schuldhulpverlening aan een persoon, van aanmelding en stabilisatie tot schuldregeling en nazorg. | de GGM-definitie is een algemene omschrijving van een traject; relaties bevat Aanmelding, Stabilisatie, Schuldregeling, Nazorg |
+| WSNP-traject | Schuldhulpverlening | verbetering door de AI |  | Traject onder de Wet schuldsanering natuurlijke personen (Wsnp) waarin iemand met problematische schulden onder toezicht van een bewindvoerder zo veel mogelijk aflost en daarna een schone lei kan krijgen. | de GGM-definitie omschrijft de wet, niet het traject, met een taalfout (een wettelijk regeling) |
+| Client | Sociaal Domein Generiek | verbetering door de AI | Cliënt |  | spelling (Client) |
+| Clientbegeleider | Sociaal Domein Generiek | verbetering door de AI | Cliëntbegeleider | De persoon die verantwoordelijk is voor het opstellen en uitvoeren van het ondersteuningsplan in samenwerking met de cliënt en personen uit zijn of haar omgeving. | spelling (Client, samenwering) |
+| Draagkracht | Sociaal Domein Generiek | verbetering door de AI |  | Het deel van het inkomen of vermogen van een persoon dat hij zelf kan bijdragen in de kosten, bijvoorbeeld van bijzondere bijstand, vastgesteld voor een jaar. | de GGM-definitie bevat vraagtekens, spreektaal en een modelleursopmerking |
+| Eigen bijdrage | Sociaal Domein Generiek | verbetering door de AI |  | Bedrag dat een persoon zelf betaalt in de kosten van een voorziening, bijvoorbeeld via het CAK of voor kinderopvang. | de GGM-definitie omschrijft eigen bijdrage met eigen bijdrage |
+| Huishouden | Sociaal Domein Generiek | verbetering door de AI | Feitelijk huishouden |  | homoniem: de naam komt uit de markering (zie de reden daar); de GGM-definitie past |
+| Incident | Sociaal Domein Generiek | verbetering door de AI |  | Een afzonderlijke gebeurtenis of voorval dat afwijkt van de normale gang van zaken, vaak onverwacht of onvoorzien. | opmaak (Markdown) verwijderd |
+| Inkomstencomponent | Sociaal Domein Generiek | verbetering door de AI |  | Een deel van de totale inkomsten van een persoon uit één bron, zoals loon, alimentatie, een uitkering of een vergoeding, met het bedrag, de periode en de boekingsdatum. | de GGM-definitie is een lange uitleg over loon-in en loon-over |
+| Stadspas | Sociaal Domein Generiek | verbetering door de AI |  | Pas waarmee inwoners met een laag inkomen korting of gratis toegang krijgen tot voorzieningen en activiteiten in de gemeente. | de GGM-definitie is een opmerking (Te specifiek, voorstel gemeentepas?), geen definitie |
+| Vermogenscomponent | Sociaal Domein Generiek | verbetering door de AI |  | Een onderdeel van het totale vermogen van een persoon of huishouden dat afzonderlijk wordt weergegeven, zoals spaargeld, beleggingen, eigen woning of pensioenvermogen. | opmaak (Markdown) verwijderd |
+| SociaalTeamDossier | Sociale Teams | verbetering door de AI | Sociaalteamdossier | Dossier van een sociaal team over een inwoner of gezin, met de gegevens over ondersteuning, gesprekken, interventies en de ontwikkeling van de casus. | modelleursnaam; opmaak (Markdown) en modelleurstaal (dossier-entiteit binnen het Model Sociale Teams) verwijderd |
+| Binnenlocatie | Sport | verbetering door de AI |  | Sportaccommodatie binnen een gebouw, zoals een sporthal of gymzaal. | onvolledig (locatie binnen een gebouw); attributen sporthal, gymzaal |
+| Subsidie | Subsidies | verbetering door de AI |  | Aan derden toegekende financiële middelen, bestemd voor het uitvoeren van bepaalde activiteiten. | spelling (financiele) |
+| Aflossing | Terug- en invordering | verbetering door de AI |  | De betaling van een afgesproken of opgelegd bedrag op een vordering, in het kader van een aflossingsafspraak of eenzijdig opgelegd, zoals verrekening of beslag op loon. | tikfout (aflos-sing) en modelleursopmerking |
+| Aflossingsplan | Terug- en invordering | verbetering door de AI |  | Een aflossingsplan bevat alle afspraken tussen de gemeente en de debiteur over op welke vordering hij of zij wanneer welk bedrag aflost. | tikfouten (per wanneer, ontbrekende spatie); het voorbeeld over het dwangbevel hoort in een toelichting |
+| Afschrijving | Terug- en invordering | verbetering door de AI |  | Het afschrijven van een oninbare vordering waarvoor geen perspectief op invordering is, met de reden. | de GGM-definitie is een uitleg in losse zinnen, geen definitie |
+| Debiteur | Terug- en invordering | verbetering door de AI | Invorderingsdebiteur |  | homoniem: de naam komt uit de markering (zie de reden daar); de GGM-definitie past |
+| Kwijtschelding | Terug- en invordering | verbetering door de AI |  | Het kwijtschelden van het restant van een vordering, bijvoorbeeld als de debiteur zich 36 maanden aan de betaalafspraken heeft gehouden. | de GGM-definitie loopt over in tussenkopjes en notities zonder spaties |
+| Vordering | Terug- en invordering | verbetering door de AI |  | Een eis op een persoon die een bedrag (terug) moet betalen aan de gemeente in het kader van de bijstand of een bijstandsgerelateerde uitkering. | de GGM-definitie loopt over in modelleursopmerkingen zonder spaties |
+| Eigenaar | Vastgoed | verbetering door de AI |  | Persoon die het eigendom heeft van een gebouw of stuk grond, met alle rechten daarvan. | de GGM-definitie omschrijft eigenaar met eigenaar |
+| Inspectie | Vastgoed | verbetering door de AI | Vastgoedinspectie |  | homoniem: Inspectie in 1 Veiligheid en Vergunningen is een ander begrip |
+| Vastgoed Contract | Vastgoed | verbetering door de AI | Vastgoedcontract | Overeenkomst tussen de gemeente en een andere partij over de huur, pacht of het gebruik van vastgoed, met looptijd, bedrag en opzegtermijn. | modelleursnaam; de GGM-definitie is een algemene uitleg van een contract in spreektaal |
+| Vastgoedobject | Vastgoed | verbetering door de AI |  | Perceel of vastgoed waarop de gemeente een zakelijk recht heeft, en dat eventueel is verhuurd, verpacht of anderszins in gebruik gegeven aan een derde partij. | tikfout (anderzinds) en een onaffe zin |
+| Verhuurbaar Eenheid | Vastgoed | verbetering door de AI | Verhuurbare eenheid |  | taalfout in de naam |
+| WOZ-Belang | Vastgoed | verbetering door de AI | WOZ-belang | De aanwijzing van een persoon door de gemeente als belanghebbende eigenaar, gebruiker of medebelanghebbende van een WOZ-object. | hoofdletter in de naam; de eerste zin van de GGM-definitie is een woordenboekbetekenis van belang |
+| Vroegsignaalzaak | Vroegsignalering | verbetering door de AI |  | Een vroegsignaalzaak is een procesmatige eenheid binnen de gemeentelijke organisatie waarin de behandeling van één of meer vroegsignalen is ondergebracht. De vroegsignaalzaak omvat alle handelingen die de gemeente verricht naar aanleiding van het ontvangen vroegsignaal, zoals het vastleggen van het signaal, het uitvoeren van een eerste beoordeling, het leggen van contact met de inwoner, het registreren van contactpogingen en -resultaten, en het eventueel toeleiden naar schuldhulpverlening of andere passende ondersteuning. | taalfouten (is procesmatige eenheid, vroegsigna(a)len is/zijn) |
+| Ontheffing | Werk | verbetering door de AI | Ontheffing arbeidsverplichtingen |  | homoniem: Ontheffing in Inburgering is een ander begrip |
+| Reintegratievoorziening | Werk | verbetering door de AI | Re-integratievoorziening |  | spelling |
+| Werkzoekende | Werk | verbetering door de AI |  | Persoon die werk zoekt en door de gemeente naar arbeid wordt begeleid, met diens arbeidspositie, bemiddelbaarheid en begeleidingsbehoefte. | de GGM-definitie noemt een werkprofiel, terwijl de naam een persoon noemt |
 
 ## Geen BO per type
 
 | Type | Wat | Relaties (besluit 1) | Aantal |
 |---|---|---|---|
-| Variant | specialisatie, duplicaat, archiefkopie of kopie van één BO (`variant_van`) | Variant | 181 |
+| Variant | specialisatie, duplicaat, archiefkopie of kopie van één BO (`variant_van`) | Variant | 185 |
 | Deel | onderdeel, fase of regel van één BO | Opgaan | 142 |
 | Eigenschap | eigenschap, status of gegevensgroep | Opgaan | 99 |
 | Koppeling | relatieklasse of rol | Schakel | 14 |
 | Gebeurtenis | gebeurtenis | Opgaan of Schakel | 10 |
 | Indeling | classificatie of typering | Gedeeld | 93 |
-| Referentie | referentiegegeven, statistiek, geen gebruik | Gedeeld of Uiteinde | 25 |
+| Referentie | referentiegegeven, statistiek, geen gebruik | Gedeeld of Uiteinde | 24 |
 | Verzamelbegrip | modelleursbegrip, IMBOR-detail | Overerving of Gedeeld | 33 |
 | Hulpmiddel | drager, hulpmiddel, bedrijfsmiddel, technisch, modelleursnaam | Gedeeld of Uiteinde | 58 |
 
@@ -50,15 +220,15 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Indiener | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Inspectie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Ligplaatsontheffing | ja | oordeel van de AI |  | ontheffing die de gemeente verleent, met een eigen looptijd (stickernummer) |
-| MORAanvraagOfMelding | ja | oordeel van de AI |  | melding openbare ruimte (MOR): een eigen begrip met een eigen werkwijze, niet alleen een soort aanvraag |
-| OpenbareActiviteit | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| MORAanvraagOfMelding → MOR-aanvraag of -melding | ja | oordeel van de AI |  | melding openbare ruimte (MOR): een eigen begrip met een eigen werkwijze, niet alleen een soort aanvraag |
+| OpenbareActiviteit → Openbare activiteit | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Precario | nee | oordeel van de AI | Indeling | oud BO, valt af want het criterium faalt duidelijk: een soort belasting zonder attributen; het object waarmee de gemeente werkt is de aanslag |
 | Producttype | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | SubProducttype | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
-| VOMAanvraagOfMelding | ja | oordeel van de AI |  | aanvraag of melding voor een vergunning of ontheffing (VOM), met dossiernummer en eigen behandeling |
-| VTH-Melding | ja | oordeel van de AI |  | melding over vergunningen, toezicht of handhaving, met eigen afhandeling (sepot) en relaties met object en BOA |
+| VOMAanvraagOfMelding → VOM-aanvraag of -melding | ja | oordeel van de AI |  | aanvraag of melding voor een vergunning of ontheffing (VOM), met dossiernummer en eigen behandeling |
+| VTH-Melding → VTH-melding | ja | oordeel van de AI |  | melding over vergunningen, toezicht of handhaving, met eigen afhandeling (sepot) en relaties met object en BOA |
 | VTHAanvraagOfMelding | nee | oordeel van de AI | Variant van VOMAanvraagOfMelding (1 Veiligheid en Vergunningen) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| VTHzaak | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| VTHzaak → VTH-zaak | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Vaartuig | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | WABOAanvraagOfMelding | nee | oordeel van de AI | Variant van VOMAanvraagOfMelding (1 Veiligheid en Vergunningen) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Waarneming | nee | oordeel van de AI | Variant van VTH-Melding (1 Veiligheid en Vergunningen) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
@@ -69,7 +239,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| AanvraagOfMelding | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| AanvraagOfMelding → Aanvraag of melding | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Aanvraagdata | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: veldwaarde van een aanvraagformulier (definitie is een tabelnaam) |
 | Afspraakstatus | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: status van een balieafspraak |
 | Artikel | nee | besluit van de redacteur | Referentie | Oud BO zonder attributen of relaties in het GGM; de Bedrijfsarchitectuur-wiki zegt niets. Een gemeente publiceert wel artikelen (nieuws, gemeentepagina), maar het GGM laat geen gebruik zien. Advies: geen BO. |
@@ -81,7 +251,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Klantbeoordelingreden | nee | oordeel van de AI | Indeling | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | MOR-AanvraagOfMelding | nee | oordeel van de AI | Variant van AanvraagOfMelding (10 Dienstverlening) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Onderwerp | nee | oordeel van de AI | Indeling | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: indeling van aanvragen en meldingen naar onderwerp |
-| ProductOfDienst | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| ProductOfDienst → Product of dienst | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Telefoononderwerp | nee | oordeel van de AI | Indeling | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: indeling van telefooncontacten naar onderwerp |
 | Telefoonstatus | nee | oordeel van de AI | Eigenschap | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Telefoontje | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: registratie van het telefoonsysteem; het gesprek mondt uit in een Klantcontact, dat het BO is |
@@ -124,7 +294,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Melding | nee | oordeel van de AI | Variant van AanvraagOfMelding (10 Dienstverlening) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: afvalmelding: een soort aanvraag of melding |
 | Milieustraat | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Ophaalmoment | nee | oordeel van de AI | Gebeurtenis | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een stop tijdens een rit, met alleen tijdstip en gewicht |
-| Pas | ja | oordeel van de AI |  | afvalpas die de gemeente aan een huishouden verstrekt en die toegang geeft tot de milieustraat |
+| Pas → Afvalpas | ja | oordeel van de AI |  | afvalpas die de gemeente aan een huishouden verstrekt en die toegang geeft tot de milieustraat |
 | Prijsafspraak | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Prijsregel | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Rit | nee | oordeel van de AI | Gebeurtenis | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: uitvoering van een inzamelroute; het BO is de Route |
@@ -182,14 +352,14 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| AdresseerbaarObject | ja | oordeel van de AI |  | abstract supertype dat gemeenten als begrip kennen (adresseerbaar object in de BAG) |
+| AdresseerbaarObject → Adresseerbaar object | ja | oordeel van de AI |  | abstract supertype dat gemeenten als begrip kennen (adresseerbaar object in de BAG) |
 | BinnenlandsAdres | nee | oordeel van de AI | Eigenschap | adresgegevens; het BO is Nummeraanduiding |
 | Buurt | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Gemeente | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Ligplaats | ja | oordeel van de AI |  | BAG-object dat de gemeente registreert; in het oude model alleen als data-object, de Bedrijfsarchitectuur-wiki ziet het als BO |
 | Nummeraanduiding | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Onderzoek | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| OpenbareRuimte | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| OpenbareRuimte → Openbare ruimte | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Pand | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Standplaats | ja | oordeel van de AI |  | BAG-object dat de gemeente registreert; in het oude model alleen als data-object, de Bedrijfsarchitectuur-wiki ziet het als BO |
 | Verblijfsobject | ja | oordeel van de AI |  | BAG-object dat de gemeente registreert; neemt het oude BO over van de archiefkopie in RSGB |
@@ -247,7 +417,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Infiltratiestelsel | nee | oordeel van de AI | Variant van Rioolstelsel (Beheer Openbare Ruimte) | een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel |
 | Inspectie | nee | oordeel van de AI | Variant van Melding (Beheer Openbare Ruimte) | een soort melding: inspectie van een beheerobject |
 | Installatie | ja | oordeel van de AI |  | IMBOR-hoofdgroep: technische installatie in de openbare ruimte (zoals een gemaal) die de gemeente beheert; 14 soorten |
-| KadastraleMutatie | ja | oordeel van de AI |  | wijziging in de kadastrale registratie die de gemeente ontvangt en verwerkt (onder andere voor de WOZ) |
+| KadastraleMutatie → Kadastrale mutatie | ja | oordeel van de AI |  | wijziging in de kadastrale registratie die de gemeente ontvangt en verwerkt (onder andere voor de WOZ) |
 | Kast | nee | oordeel van de AI | Verzamelbegrip | systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen |
 | Komgrens | nee | oordeel van de AI | Eigenschap | gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert |
 | Kunstwerk | ja | oordeel van de AI |  | IMBOR-hoofdgroep: kunstwerk (brug, tunnel, duiker, kademuur) dat de gemeente beheert; 19 soorten |
@@ -264,7 +434,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Mechanisch drainagestelsel | nee | oordeel van de AI | Variant van Drainagestelsel (Beheer Openbare Ruimte) | een soort drainagestelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort drainage |
 | Mechanisch rioolstelsel | nee | oordeel van de AI | Variant van Rioolstelsel (Beheer Openbare Ruimte) | een soort rioolstelsel; in IMBOR een eigen subtype van Geo-object, maar gemeenten kennen het als soort rioolstelsel |
 | Meetinrichting | nee | oordeel van de AI | Verzamelbegrip | systeem- of verzamelbegrip uit IMBOR zonder eigen beheergegevens; gemeenten beheren de onderdelen |
-| Melding | ja | oordeel van de AI |  | melding in het beheer openbare ruimte, met status, advies en uitvoerder; supertype van 5 soorten |
+| Melding → Beheermelding | ja | oordeel van de AI |  | melding in het beheer openbare ruimte, met status, advies en uitvoerder; supertype van 5 soorten |
 | MeldingOngeval | nee | oordeel van de AI | Variant van Melding (Beheer Openbare Ruimte) | een soort melding: aangifte van een ongeval |
 | Meubilair | nee | oordeel van de AI | Verzamelbegrip | verzamelbegrip; het BO is Straatmeubilair |
 | Natuurgebied | nee | oordeel van de AI | Eigenschap | gebiedsaanduiding of grens uit IMBOR; geen object dat de gemeente beheert |
@@ -338,10 +508,10 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Gebouw | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Gebouw → Woningbouwgebouw | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Huurwoningen | nee | oordeel van de AI | Variant van Gebouw (Bouwen en Wonen) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Koopwoningen | nee | oordeel van de AI | Variant van Gebouw (Bouwen en Wonen) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Plan | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Plan → Woningbouwplan | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Projectleider | nee | oordeel van de AI | Variant van NatuurlijkPersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: rol van een natuurlijk persoon in een plan |
 | Projectontwikkelaar | nee | oordeel van de AI | Variant van NietNatuurlijkPersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: rol van een niet-natuurlijk persoon in een plan |
 | Studentenwoningen | nee | oordeel van de AI | Variant van Gebouw (Bouwen en Wonen) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
@@ -356,12 +526,12 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Aanvraag | ja | oordeel van de AI |  | aanvraag om dienstverlening onder de Participatiewet, met eigen behandeling tot besluit |
+| Aanvraag | nee | besluit van de redacteur | Variant van Aanvraag (Archief) | duplicaat: hetzelfde begrip als het goedgekeurde wiki-element Aanvraag, toegepast op de Participatiewet (besluit 3, Duplicaten) |
 | Aanvraagtype | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
-| Beschikking | ja | oordeel van de AI |  | beschikking: het besluit op schrift, met bezwaar- en beroepsmogelijkheden |
-| Besluit | ja | oordeel van de AI |  | beslissing in een individueel geval, grondslag voor het recht en de dienst |
+| Beschikking | nee | besluit van de redacteur | Variant van Beschikking (Generiek Jeugd en Wmo) | duplicaat: hetzelfde begrip als het goedgekeurde wiki-element Beschikking, toegepast op de Participatiewet (besluit 3, Duplicaten) |
+| Besluit | nee | besluit van de redacteur | Variant van Besluit (RGBZPlus) | duplicaat: hetzelfde begrip als het goedgekeurde wiki-element Besluit, toegepast op de Participatiewet (besluit 3, Duplicaten) |
 | Betalingsblokkade | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Dienst | ja | oordeel van de AI |  | dienst die een burger afneemt onder de Participatiewet (bijvoorbeeld een uitkering), met looptijd |
+| Dienst → Dienst Participatiewet | ja | oordeel van de AI |  | dienst die een burger afneemt onder de Participatiewet (bijvoorbeeld een uitkering), met looptijd |
 | Diensttype | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Individuele plicht | nee | oordeel van de AI | Deel | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Leveringscomponent | nee | oordeel van de AI | Deel | samenstellend deel van een Dienst |
@@ -404,7 +574,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Mutatie | ja | oordeel van de AI |  | boeking in de financiële administratie van de gemeente |
 | Opdrachtgever | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Opdrachtnemer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Product | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Product → Begrotingsproduct | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Referentiegrootboekrekening | nee | oordeel van de AI | Referentie | landelijke standaardindeling (RGS), van buiten |
 | Subrekening | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Taakveld | nee | oordeel van de AI | Referentie | landelijke indeling van de begroting (BBV); classificatie van kostenplaatsen |
@@ -426,29 +596,29 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
 | AOMMeldingWmoJeugd | nee | oordeel van de AI | Variant van AanvraagOfMelding (10 Dienstverlening) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| AOM_AanvraagWmoJeugd | ja | oordeel van de AI |  | aanvraag om ondersteuning onder de Wmo of de Jeugdwet, met eigen behandeling (gesprek, plan, beschikking) |
+| AOM_AanvraagWmoJeugd → Aanvraag Wmo of Jeugdwet | ja | oordeel van de AI |  | aanvraag om ondersteuning onder de Wmo of de Jeugdwet, met eigen behandeling (gesprek, plan, beschikking) |
 | Beperking | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Beperkingscategorie | nee | oordeel van de AI | Indeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Beperkingscore | nee | oordeel van de AI | Eigenschap | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Beperkingscoresoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Beschikking | ja | match vanuit deze wiki |  |  |
 | Beschikkingsoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
-| Beschikte Voorziening | ja | oordeel van de AI |  | voorziening waarover een beschikking is gedaan, met omvang, looptijd en toewijzing |
+| Beschikte Voorziening → Beschikte voorziening | ja | oordeel van de AI |  | voorziening waarover een beschikking is gedaan, met omvang, looptijd en toewijzing |
 | Budgetuitputting | nee | oordeel van de AI | Eigenschap | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Declaratie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Declaratie → Zorgdeclaratie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Declaratieregel | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Leefgebied | nee | oordeel van de AI | Indeling | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: indeling van de zelfredzaamheidmatrix |
 | Levering | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Leveringsvorm | nee | oordeel van de AI | Indeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Melding Eigen bijdrage | ja | oordeel van de AI |  | melding voor de eigen bijdrage bij een beschikking, met begin en einde |
-| PGB-Toekenning | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Melding Eigen bijdrage → Melding eigen bijdrage | ja | oordeel van de AI |  | melding voor de eigen bijdrage bij een beschikking, met begin en einde |
+| PGB-Toekenning → PGB-toekenning | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Score | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: score in een zelfredzaamheidmatrix |
 | Scoresoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Tarief | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: bedrag bij een voorziening of contract |
 | Team | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: onderdeel van de organisatie, zonder eigen gegevens behalve naam |
 | Toewijzing | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Verplichting Wmo Jeugd | nee | oordeel van de AI | Variant van Inkooporder (Financien) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: verplichting tegenover een zorgaanbieder: een soort inkooporder |
-| Verzoek om Toewijzing | ja | oordeel van de AI |  | verzoek om toewijzing van een zorgaanbieder (iWmo/iJw) dat de gemeente behandelt |
+| Verzoek om Toewijzing → Verzoek om toewijzing | ja | oordeel van de AI |  | verzoek om toewijzing van een zorgaanbieder (iWmo/iJw) dat de gemeente behandelt |
 | Voorziening | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Voorzieningsoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Zelfredzaamheidmatrix | nee | oordeel van de AI | Indeling | oud BO, valt af want het criterium faalt duidelijk: meetinstrument; de scores zijn het gegeven |
@@ -457,7 +627,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Erfgoed Object | ja | oordeel van de AI |  | erfgoedobject dat de gemeente registreert; supertype van monument en museumobject |
+| Erfgoed Object → Erfgoedobject | ja | oordeel van de AI |  | erfgoedobject dat de gemeente registreert; supertype van monument en museumobject |
 | Historisch Persoon | nee | oordeel van de AI | Variant van NatuurlijkPersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: natuurlijk persoon uit het verleden: een soort natuurlijk persoon |
 | Objectclassificatie | nee | oordeel van de AI | Indeling | indeling van erfgoedobjecten |
 
@@ -465,12 +635,12 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Aanwezige Deelnemer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Aanwezige Deelnemer → Aanwezige deelnemer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Agendapunt | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: onderwerp van een vergadering |
 | Categorie | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Collegelid | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Dossier | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: verzameling stukken bij een raadsstuk, alleen een naam |
-| Indiener | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Indiener → Indiener raadsstuk | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Programma | nee | oordeel van de AI | Indeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Raadscommissie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Raadslid | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -486,15 +656,15 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Aanstellingscontract | ja | oordeel van de AI |  | aanstelling van een werknemer: abstract supertype van arbeids-, inhuur- en overige overeenkomsten dat gemeenten als begrip kennen |
 | Arbeidsovereenkomst | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Beoordeling | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Declaratie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Declaratie → Onkostendeclaratie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Declaratiesoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
-| Disciplinaire Maatregel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Disciplinaire Maatregel → Disciplinaire maatregel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Formatieplaats | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Functie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Functiehuis | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: verzameling functiebeschrijvingen; het BO is de Functie |
 | GenotenOpleiding | nee | oordeel van de AI | Eigenschap | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Geweldsincident | ja | oordeel van de AI |  | incident met agressie of geweld tegen een werknemer, dat de gemeente registreert |
-| Individueel Keuzebudget | ja | oordeel van de AI |  | individueel keuzebudget van een werknemer, met toekenning en besteding |
+| Individueel Keuzebudget → Individueel keuzebudget | ja | oordeel van de AI |  | individueel keuzebudget van een werknemer, met toekenning en besteding |
 | Inhuurovereenkomst | nee | oordeel van de AI | Variant van Aanstellingscontract (HR) | een soort aanstellingscontract |
 | Inzet | nee | oordeel van de AI | Koppeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | KeuzebudgetBesteding | nee | oordeel van de AI | Gebeurtenis | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
@@ -522,14 +692,14 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Aanvraag | nee | oordeel van de AI | Referentie | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: geen attributen of relaties; zegt te weinig |
+| Aanvraag | nee | besluit van de redacteur | Variant van Aanvraag (Archief) | duplicaat: dezelfde GGM-definitie als Aanvraag in Archief (besluit 3, Duplicaten) |
 | Applicatie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Attribuutsoort | nee | oordeel van de AI | Hulpmiddel | metamodelbegrip van de gegevenscatalogus, geen object van gemeentelijk werk |
 | CMDB-item | ja | oordeel van de AI |  | configuratie-item dat de ICT-afdeling beheert; supertype van 8 soorten |
 | Classificatie | nee | oordeel van de AI | Indeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Database | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Datatype | nee | oordeel van de AI | Hulpmiddel | metamodelbegrip van de gegevenscatalogus, geen object van gemeentelijk werk |
-| Dienst | ja | oordeel van de AI |  | dienst uit de dienstencatalogus die een zaaktype start |
+| Dienst → ICT-dienst | ja | oordeel van de AI |  | dienst uit de dienstencatalogus die een zaaktype start |
 | Domein/Taakveld | nee | oordeel van de AI | Indeling | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: indeling van diensten en producten |
 | Externe Bron | nee | oordeel van de AI | Hulpmiddel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: bron van gegevens in het gegevensbeheer |
 | Gegeven | nee | oordeel van de AI | Verzamelbegrip | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: element van een gegevensmodel (stereotype, ea_guid) |
@@ -566,23 +736,23 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Aanvraag verlenging Inburgeringstermijn | nee | oordeel van de AI | Deel | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Asielstatushouder | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | B1-route | nee | oordeel van de AI | Variant van Leerroute (Inburgering) | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Brede Intake | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Brede Intake → Brede intake | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Diplomawaardering | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Educatie | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Examen | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Examenonderdeel | nee | oordeel van de AI | Deel | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Gezinsmigrant en Overige migrant | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Gezinsmigrant en Overige migrant → Gezinsmigrant of overige migrant | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Hoofddoel | nee | oordeel van de AI | Deel | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | ICT-Vaardigheid | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Inburgeraar | ja | oordeel van de AI |  | inburgeringsplichtige die de gemeente begeleidt: een eigen begrip met een eigen werkwijze (brede intake, PIP) |
-| InburgeringsAanbod | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| InburgeringsAanbod → Inburgeringsaanbod | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Inburgeringsplicht | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Inburgeringstermijn | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Inburgeringstraject | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Introductiemodule | nee | oordeel van de AI | Deel | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Leerroute | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | MAP | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Ontheffing | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Ontheffing → Ontheffing inburgeringsplicht | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Ontwikkelwens | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | PIP | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | PVT | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -592,9 +762,9 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Training | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Verblijfplaats AZC | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: verblijfsadres in een AZC |
 | Verlengingsgrond | nee | oordeel van de AI | Indeling | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Voorbereiding op Inburgering | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Voorbereiding op Inburgering → Voorbereiding op inburgering | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Vreemdeling | nee | oordeel van de AI | Variant van NatuurlijkPersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: natuurlijk persoon zonder Nederlandse nationaliteit; de gemeente werkt met de specialisatie Inburgeraar |
-| Vrijstelling | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Vrijstelling → Vrijstelling inburgeringsplicht | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Werk | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Z-route | nee | oordeel van de AI | Variant van Leerroute (Inburgering) | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 
@@ -603,9 +773,9 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
 | Aanbesteding | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Aanbesteding Inhuur | ja | oordeel van de AI |  | aanbesteding voor inhuur, met publicatie, kandidaten en gunning |
+| Aanbesteding Inhuur → Aanbesteding inhuur | ja | oordeel van de AI |  | aanbesteding voor inhuur, met publicatie, kandidaten en gunning |
 | Aankondiging | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: publicatie van een aanbesteding |
-| Aanvraag Inkooporder | ja | oordeel van de AI |  | aanvraag voor een inkooporder die als zaak wordt afgehandeld |
+| Aanvraag Inkooporder → Aanvraag inkooporder | ja | oordeel van de AI |  | aanvraag voor een inkooporder die als zaak wordt afgehandeld |
 | CPV-code | nee | oordeel van de AI | Referentie | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: Europese codelijst |
 | Categorie | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Contract | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -613,11 +783,11 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | FormulierVerlengingInhuur | nee | oordeel van de AI | Hulpmiddel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Gunning | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Inkooppakket | nee | oordeel van de AI | Indeling | indeling van uitgaven in pakketten (met CPV-codes) |
-| Inschrijving | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Inschrijving → Aanbestedingsinschrijving | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Kandidaat | nee | oordeel van de AI | Koppeling | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: persoon die een leverancier aanbiedt bij een inhuuraanbesteding |
 | Kwalificatie | nee | oordeel van de AI | Eigenschap | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Leverancier | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Offerte | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Offerte | nee | besluit van de redacteur | Variant van Offerte (RGBZPlus) | duplicaat: dezelfde definitie als Offerte in RGBZPlus, dat het BO draagt (besluit 3, Duplicaten) |
 | Offerteaanvraag | ja | oordeel van de AI |  | offerteaanvraag aan leveranciers, met eigen sluitingsdatum |
 | SelectietabelAanbesteding | nee | oordeel van de AI | Referentie | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | StartformulierAanbesteden | nee | oordeel van de AI | Hulpmiddel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
@@ -636,21 +806,21 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Aanvraag Leerlingenvervoer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Aanvraag Leerlingenvervoer → Aanvraag leerlingenvervoer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | AanvraagOfMelding | nee | oordeel van de AI | Variant van AanvraagOfMelding (10 Dienstverlening) | oud BO, valt af want het criterium faalt duidelijk: aanvraag of verzuimmelding in de leerplicht: een soort aanvraag of melding |
 | AanvraagVrijstelling | nee | oordeel van de AI | Variant van AanvraagOfMelding (10 Dienstverlening) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Beschikking Leerlingenvervoer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Beslissing | ja | oordeel van de AI |  | beslissing van de leerplichtambtenaar over een leerling; supertype van 5 soorten |
+| Beschikking Leerlingenvervoer → Beschikking leerlingenvervoer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Beslissing → Beslissing leerplicht | ja | oordeel van de AI |  | beslissing van de leerplichtambtenaar over een leerling; supertype van 5 soorten |
 | Doorgeleiding OM | nee | oordeel van de AI | Variant van Beslissing (Leerplicht en Leerlingenvervoer) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort beslissing in de leerplicht |
-| HALT-verwijzing | ja | besluit van de redacteur |  | Oud BO, subtype van Beslissing met eigen gegevens (afdoening, datum retour). Besluit 2: een subtype is alleen een eigen BO als gemeenten het als eigen begrip met een eigen werkwijze kennen; de verwijzing naar Halt door de leerplichtambtenaar is zo'n werkwijze. Advies: BO. |
-| Klacht Leerlingenvervoer | ja | oordeel van de AI |  | klacht over het leerlingenvervoer die de gemeente behandelt |
+| HALT-verwijzing → Halt-verwijzing | ja | besluit van de redacteur |  | Oud BO, subtype van Beslissing met eigen gegevens (afdoening, datum retour). Besluit 2: een subtype is alleen een eigen BO als gemeenten het als eigen begrip met een eigen werkwijze kennen; de verwijzing naar Halt door de leerplichtambtenaar is zo'n werkwijze. Advies: BO. |
+| Klacht Leerlingenvervoer → Klacht leerlingenvervoer | ja | oordeel van de AI |  | klacht over het leerlingenvervoer die de gemeente behandelt |
 | Leerplichtambtenaar | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Procesverbaal Onderwijs | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Procesverbaal Onderwijs → Proces-verbaal onderwijs | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Verlofaanvraag | nee | oordeel van de AI | Variant van AanvraagOfMelding (10 Dienstverlening) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Vervoerder | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Verzuimmelding | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Vrijstelling | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Ziekmelding Leerlingenvervoer | ja | oordeel van de AI |  | ziekmelding die het leerlingenvervoer van een leerling stopt |
+| Vrijstelling → Vrijstelling leerplicht | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Ziekmelding Leerlingenvervoer → Ziekmelding leerlingenvervoer | ja | oordeel van de AI |  | ziekmelding die het leerlingenvervoer van een leerling stopt |
 
 ### Mobiliteit
 
@@ -676,7 +846,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | RedenBlokkering | nee | oordeel van de AI | Indeling | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | RedenInstroom | nee | oordeel van de AI | Indeling | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | RedenUitstroom | nee | oordeel van de AI | Indeling | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Regeling | ja | oordeel van de AI |  | regeling voor inkomensondersteuning die aan een cliënt is toegekend, met looptijd |
+| Regeling → Inkomensregeling | ja | oordeel van de AI |  | regeling voor inkomensondersteuning die aan een cliënt is toegekend, met looptijd |
 | Regelingsoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | UitkeringsRun | nee | oordeel van de AI | Hulpmiddel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 
@@ -685,7 +855,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
 | Ambacht | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: kenmerk van een monument |
-| Beschermde Status | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Beschermde Status → Beschermde status | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Bouwactiviteit | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: kenmerk van een monument (bouwjaar) |
 | Bouwstijl | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: kenmerk van een monument |
 | Bouwtype | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
@@ -699,12 +869,12 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Activiteitsoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Balieverkoop | ja | oordeel van de AI |  | verkoop aan de balie van een museum, met prijs en kanaal |
 | Balieverkoop Entreekaart | nee | oordeel van de AI | Variant van Balieverkoop (Musea) | oud BO, valt af want het criterium faalt duidelijk: een soort balieverkoop |
-| Belanghebbende | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Belanghebbende → Belanghebbende museumobject | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Bruikleen | ja | oordeel van de AI |  | bruikleen van een museumobject, met aanvraag, toestemming en looptijd |
 | Collectie | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Doelgroep | nee | oordeel van de AI | Indeling | oud BO, valt af want het criterium faalt duidelijk: indeling van museumrelaties |
 | Entreekaart | nee | oordeel van de AI | Indeling | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort museumproduct; Product in Musea is zelf geen BO (duplicaat) |
-| Incident | ja | oordeel van de AI |  | incident met schade aan een museumobject, dat het museum registreert |
+| Incident → Museumincident | ja | oordeel van de AI |  | incident met schade aan een museumobject, dat het museum registreert |
 | Lener | nee | oordeel van de AI | Variant van Rechtspersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: rol van een rechtspersoon die iets leent |
 | Mailing | nee | besluit van de redacteur | Gebeurtenis | Oud BO: per post verstuurde inhoud aan museumrelaties (naam, omschrijving, datum). Er is een exemplaar met datum, maar het is vooral een verzending van één museum aan zijn relaties. Advies: geen BO. |
 | Museumobject | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -714,7 +884,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Product | nee | oordeel van de AI | Variant van Product (Financien) | duplicaat: dezelfde definitie als Product in Financien, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO |
 | Productgroep | nee | oordeel van de AI | Indeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Productie-eenheid | nee | oordeel van de AI | Hulpmiddel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Programma | ja | oordeel van de AI |  | programma van een museum in een periode, met activiteiten en kostenplaats |
+| Programma → Museumprogramma | ja | oordeel van de AI |  | programma van een museum in een periode, met activiteiten en kostenplaats |
 | Programmasoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Reservering | ja | oordeel van de AI |  | reservering van een zaal, voorziening of activiteit |
 | Rondleiding | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: onderdeel van een museumactiviteit |
@@ -742,7 +912,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 |---|---|---|---|---|
 | Activiteit | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Beperkingsgebied | nee | oordeel van de AI | Variant van Gebiedsaanwijzing (Omgevingswet) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Bevoegd Gezag | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Bevoegd Gezag → Bevoegd gezag | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Conclusie | nee | oordeel van de AI | Variant van Toepasbare Regel (Omgevingswet) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort toepasbare regel |
 | Functie | nee | oordeel van de AI | Variant van Gebiedsaanwijzing (Omgevingswet) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Gebiedsaanwijzing | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -751,7 +921,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Indieningsvereisten | nee | oordeel van de AI | Variant van Toepasbare Regel (Omgevingswet) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort toepasbare regel |
 | Initiatiefnemer | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Instructieregel | nee | oordeel van de AI | Variant van Juridische Regel (Omgevingswet) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort juridische regel |
-| Juridische Regel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Juridische Regel → Juridische regel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Maatregelen | nee | oordeel van de AI | Variant van Toepasbare Regel (Omgevingswet) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort toepasbare regel |
 | Norm | ja | oordeel van de AI |  | omgevingswaarde of omgevingsnorm die de gemeente in het omgevingsplan vastlegt |
 | Normwaarde | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: waarde van een norm |
@@ -766,7 +936,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Regeltekst | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Specificatie | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Thema | nee | oordeel van de AI | Indeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Toepasbare Regel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Toepasbare Regel → Toepasbare regel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | ToepasbareRegelBestand | nee | oordeel van de AI | Hulpmiddel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Uitvoerende instantie | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: onderdeel van het bevoegd gezag |
 | Uitvoeringsregel | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: uitwerking van een toepasbare regel |
@@ -776,7 +946,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
-| Inschrijving | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Inschrijving → Onderwijsinschrijving | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Leerjaar | nee | oordeel van de AI | Indeling | oud BO, valt af want het criterium faalt duidelijk: codering van het leerjaar |
 | Leerling | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Locatie | nee | oordeel van de AI | Variant van Vastgoedobject (Vastgoed) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
@@ -784,7 +954,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Onderwijsloopbaan | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: verzameling loopbaanstappen van een leerling |
 | Onderwijsniveau | nee | oordeel van de AI | Indeling | oud BO, valt af want het criterium faalt duidelijk: niveau van onderwijs |
 | Onderwijssoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
-| Ouder Of Verzorger | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Ouder Of Verzorger → Ouder of verzorger | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | School | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Startkwalificatie | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: kenmerk van een leerling (diploma behaald) |
 | Uitschrijving | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -801,7 +971,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Entiteit | BO | Grond | Type | Reden |
 |---|---|---|---|---|
 | Belprovider | nee | oordeel van de AI | Variant van Leverancier (Inkoop) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: rol van een leverancier van mobiele parkeerdiensten |
-| MulderFeit | ja | oordeel van de AI |  | administratieve sanctie (Wet Mulder) voor parkeren, die de gemeente oplegt; de Bedrijfsarchitectuur-wiki ziet het als BO |
+| MulderFeit → Mulderfeit | ja | oordeel van de AI |  | administratieve sanctie (Wet Mulder) voor parkeren, die de gemeente oplegt; de Bedrijfsarchitectuur-wiki ziet het als BO |
 | Naheffing | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Parkeergarage | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Parkeerrecht | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
@@ -838,8 +1008,8 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | MaterieleHistorie | nee | oordeel van de AI | Hulpmiddel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Medewerker | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Object | nee | oordeel van de AI | Verzamelbegrip | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: abstract verzamelbegrip voor elk object waarop een zaak betrekking kan hebben |
-| Offerte | nee | oordeel van de AI | Variant van Offerte (Inkoop) | duplicaat: dezelfde definitie als Offerte in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO |
-| OrganisatorischeEenheid | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Offerte | ja | besluit van de redacteur |  | Offerte is een algemeen begrip; van de duplicaten draagt de entiteit in een kern-package het BO (besluit 3, Duplicaten) |
+| OrganisatorischeEenheid → Organisatorische eenheid | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | SamengesteldDocument | nee | oordeel van de AI | Variant van Document (RGBZPlus) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Status | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: status van een zaak |
 | Statustype | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
@@ -869,23 +1039,23 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Gebouwinstallatie | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
 | Gemeente | nee | oordeel van de AI | Variant van Gemeente (BAG) | archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO |
 | Huishouden | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| IngeschrevenPersoon | ja | match vanuit deze wiki |  |  |
+| IngeschrevenPersoon → Ingeschreven persoon | ja | match vanuit deze wiki |  |  |
 | Ingezetene | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Inrichtingselement | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
-| KadastraalPerceel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| KadastraalPerceel → Kadastraal perceel | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | KadastraleGemeente | nee | oordeel van de AI | Referentie | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: landelijke tabel van het Kadaster |
-| KadastraleOnroerendeZaak | ja | oordeel van de AI |  | kadastrale onroerende zaak: een begrip dat gemeenten kennen (WOZ, grondzaken); supertype van perceel en appartementsrecht |
+| KadastraleOnroerendeZaak → Kadastrale onroerende zaak | ja | oordeel van de AI |  | kadastrale onroerende zaak: een begrip dat gemeenten kennen (WOZ, grondzaken); supertype van perceel en appartementsrecht |
 | KadastraleOnroerendeZaakAantekening | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: aantekening bij een kadastrale onroerende zaak |
 | Kunstwerkdeel | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
 | Land | nee | oordeel van de AI | Referentie | oud BO, valt af want het criterium faalt duidelijk: landelijke tabel (Landentabel) |
 | LandOfgebied | nee | oordeel van de AI | Referentie | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: landelijke tabel (Landentabel) |
 | LocatieaanduidingAdresWOZObject | nee | oordeel van de AI | Eigenschap | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| MaatschappelijkeActiviteit | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| MaatschappelijkeActiviteit → Maatschappelijke activiteit | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Nationaliteit | ja | oordeel van de AI |  | nationaliteit van een natuurlijk persoon in de BRP, met verkrijging en verlies |
 | Nationaliteit | nee | oordeel van de AI | Referentie | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: landelijke tabel (Nationaliteitentabel) |
-| NatuurlijkPersoon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| NederlandseNationaliteitIngeschrevenPersoon | ja | oordeel van de AI |  | het goedgekeurde wiki-element Nederlanderschap matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO |
-| NietNatuurlijkPersoon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| NatuurlijkPersoon → Natuurlijk persoon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| NederlandseNationaliteitIngeschrevenPersoon → Nederlanderschap | ja | oordeel van de AI |  | het goedgekeurde wiki-element Nederlanderschap matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO |
+| NietNatuurlijkPersoon → Niet-natuurlijk persoon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Nummeraanduiding | nee | oordeel van de AI | Variant van Nummeraanduiding (BAG) | archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO |
 | ObjecttypeA | nee | oordeel van de AI | Hulpmiddel | voorbeeldobject uit de tekenwijze van het RSGB |
 | ObjecttypeB | nee | oordeel van de AI | Hulpmiddel | voorbeeldobject uit de tekenwijze van het RSGB |
@@ -908,18 +1078,18 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Pand | nee | oordeel van de AI | Variant van Pand (BAG) | archiefkopie in RSGB archief; de levende kopie in BAG is BO en houdt haar eigen oude BO |
 | Partij | nee | oordeel van de AI | Referentie | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: landelijke tabel van de BRP |
 | Provincie | nee | oordeel van de AI | Referentie | oud BO, valt af want het criterium faalt duidelijk: landelijke tabel; geen relaties |
-| Rechtspersoon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Rechtspersoon → Persoon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Reisdocument | ja | match vanuit deze wiki |  |  |
 | Scheiding | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
 | Spoor | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
 | Tenaamstelling | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Tunneldeel | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
 | Vegetatieobject | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
-| VerblijfadresIngeschrevenPersoon | ja | oordeel van de AI |  | het goedgekeurde wiki-element Verblijfplaats matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO |
+| VerblijfadresIngeschrevenPersoon → Verblijfplaats | ja | oordeel van de AI |  | het goedgekeurde wiki-element Verblijfplaats matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO |
 | Verblijfsobject | nee | oordeel van de AI | Variant van Verblijfsobject (BAG) | archiefkopie in RSGB archief; de levende kopie Verblijfsobject in BAG wordt BO en neemt het oude BO over |
 | Verblijfstitel | ja | oordeel van de AI |  | verblijfstitel van een vreemdeling in de BRP, met ingang en einde |
 | Vestiging | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| WOZ-Waarde | ja | oordeel van de AI |  | WOZ-waarde die de gemeente per peildatum vaststelt en beschikt, met eigen bezwaar; de Bedrijfsarchitectuur-wiki ziet het als BO |
+| WOZ-Waarde → WOZ-waarde | ja | oordeel van de AI |  | WOZ-waarde die de gemeente per peildatum vaststelt en beschikt, met eigen bezwaar; de Bedrijfsarchitectuur-wiki ziet het als BO |
 | WOZ-deelobject | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | WOZ-object | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Waterdeel | nee | oordeel van de AI | Variant van IMGeo-object (Beheer Openbare Ruimte) | BGT-object: een soort IMGeo-object, met dezelfde werkwijze (bijhouding van de BGT) |
@@ -996,7 +1166,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Oplossing | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: fase van het schuldhulptraject (de schuldregeling of kwijtschelding) |
 | Oplossingssoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 | Partner | nee | oordeel van de AI | Variant van NatuurlijkPersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: rol van een natuurlijk persoon in de leefsituatie van een cliënt |
-| PlanVanAanpak | ja | oordeel van de AI |  | plan van aanpak in de schuldhulpverlening, dat de Wgs voorschrijft en dat de gemeente vaststelt |
+| PlanVanAanpak → Plan van aanpak | ja | oordeel van de AI |  | plan van aanpak in de schuldhulpverlening, dat de Wgs voorschrijft en dat de gemeente vaststelt |
 | Schuld | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Schuldeiser | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Schuldhulporganisatie | nee | oordeel van de AI | Variant van NietNatuurlijkPersoon (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort niet-natuurlijk persoon |
@@ -1019,8 +1189,8 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Bankrekening | nee | oordeel van de AI | Variant van Vermogenscomponent (Sociaal Domein Generiek) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: bankrekening als vermogensbestanddeel van een cliënt |
 | Beslag op inkomen | nee | oordeel van de AI | Variant van Kostencomponent (Sociaal Domein Generiek) | een soort kostencomponent |
 | Betaald werk | nee | oordeel van de AI | Variant van Inkomstencomponent (Sociaal Domein Generiek) | oud BO, valt af want het criterium faalt duidelijk: een soort inkomstencomponent |
-| Client | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Clientbegeleider | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Client → Cliënt | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Clientbegeleider → Cliëntbegeleider | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Dertiende maand - eindejaarsuitkering | nee | oordeel van de AI | Variant van Inkomstencomponent (Sociaal Domein Generiek) | oud BO, valt af want het criterium faalt duidelijk: een soort inkomstencomponent |
 | Draagkracht | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Draagkrachtregime | nee | oordeel van de AI | Deel | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
@@ -1080,7 +1250,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Caseaanmelding | nee | oordeel van de AI | Deel | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: aanmelding binnen een sociaal-teamdossier, alleen een datum |
 | Doelstelling | nee | besluit van de redacteur | Deel | Oud BO; dezelfde GGM-definitie als Doelstelling in Financien (BO), maar hier het doel in een sociaal-teamdossier, met een eigen typering (Doelstellingsoort). Volgens besluit 3 is een ander begrip een BO met een specifiekere naam. Advies: geen BO, deel van het dossier. |
 | Doelstellingsoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
-| SociaalTeamDossier | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| SociaalTeamDossier → Sociaalteamdossier | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | SociaalteamDossiersoort | nee | oordeel van de AI | Indeling | typering (naam op -soort, -type of Categorie): een indeling zonder eigen exemplaren met levenscyclus |
 
 ### Sport
@@ -1163,7 +1333,7 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Eigenaar | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Gebruiksdoel | nee | oordeel van de AI | Indeling | oud BO, valt af want het criterium faalt duidelijk: gebruiksdoel van een gebouwd object |
 | Huurder | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Inspectie | ja | oordeel van de AI |  | inspectie van een vastgoedobject die tot een meerjarenonderhoudsplan leidt |
+| Inspectie → Vastgoedinspectie | ja | oordeel van de AI |  | inspectie van een vastgoedobject die tot een meerjarenonderhoudsplan leidt |
 | KpBetrokkenBij | nee | oordeel van de AI | Koppeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | KpOnstaanUit | nee | oordeel van de AI | Koppeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | LocatieaanduidingWozObject | nee | oordeel van de AI | Eigenschap | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: nadere locatie van een WOZ-object |
@@ -1172,14 +1342,14 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | MJOP-Item | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | NADAanvullingBRP | nee | oordeel van de AI | Variant van Nummeraanduiding (BAG) | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Objectrelatie | nee | oordeel van de AI | Koppeling | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Offerte | nee | oordeel van de AI | Variant van Offerte (Inkoop) | duplicaat: dezelfde definitie als Offerte in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO |
+| Offerte | nee | oordeel van de AI | Variant van Offerte (RGBZPlus) | duplicaat: dezelfde definitie als Offerte in RGBZPlus, dat het BO draagt, en geen eigen toelichting (besluit 3, Duplicaten) |
 | Pachter | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Prijzenboekitem | nee | oordeel van de AI | Referentie | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Vastgoed Contract | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Vastgoed Contract → Vastgoedcontract | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Vastgoedcontractregel | nee | oordeel van de AI | Deel | oude markering en Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Vastgoedobject | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| Verhuurbaar Eenheid | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
-| WOZ-Belang | ja | oordeel van de AI |  | belang van een persoon bij een WOZ-object (eigenaar of gebruiker), waarop de WOZ-beschikking steunt; de Bedrijfsarchitectuur-wiki ziet het als BO |
+| Verhuurbaar Eenheid → Verhuurbare eenheid | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| WOZ-Belang → WOZ-belang | ja | oordeel van de AI |  | belang van een persoon bij een WOZ-object (eigenaar of gebruiker), waarop de WOZ-beschikking steunt; de Bedrijfsarchitectuur-wiki ziet het als BO |
 | Werkbon | ja | oordeel van de AI |  | oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Zakelijk Recht | nee | oordeel van de AI | Variant van ZakelijkRecht (RSGBPlus) | oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: een soort zakelijk recht |
 
@@ -1212,13 +1382,13 @@ Per entiteit van het GGM (2026-vng-ggm-3-0-0) of zij een GEMMA-bedrijfsobject wo
 | Flexibiliteit | nee | oordeel van de AI | Eigenschap | kenmerk van een werkzoekende |
 | Loonkostensubsidie | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Mobiliteit | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Ontheffing | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Ontheffing → Ontheffing arbeidsverplichtingen | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Opleiding | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Opleidingsnaam | nee | oordeel van de AI | Indeling | naam van een opleiding |
 | OpleidingsnaamGecodeerd | nee | oordeel van de AI | Indeling | codering van een opleidingsnaam |
 | OpleidingsnaamOngecodeerd | nee | oordeel van de AI | Indeling | naam van een opleiding als tekst |
 | Opleidingsniveau | nee | oordeel van de AI | Indeling | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
-| Reintegratievoorziening | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
+| Reintegratievoorziening → Re-integratievoorziening | ja | oordeel van de AI |  | Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand |
 | Rijbewijs /Certificaat | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | Taalbeheersing | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |
 | TaalbeheersingNederlands | nee | oordeel van de AI | Eigenschap | Bedrijfsarchitectuur-wiki: geen BO; licht getoetst |

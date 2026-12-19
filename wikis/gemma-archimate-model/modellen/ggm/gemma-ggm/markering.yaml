@@ -3,6 +3,9 @@
 # wiki-match. De AI schrijft bij grond 'oordeel': bo, type (bij geen BO, de typen van besluit 2), variant_van (bij een
 # Variant: het BO), reden, bo_naam (de naam van het BO als de GGM-naam elders iets anders betekent), neemt_over_van (de
 # gefilterde kopie, zoals in RSGB archief, waarvan dit BO het oude id overneemt) en voorleggen.
+# Tekst van een BO (besluit 3): tekst_uit (wiki, gemma, ai, ggm), bo_naam en bo_definitie als ze afwijken van het GGM,
+# tekst_reden en tekst_voorleggen. Bij een wiki-element zet het script de tekst; de rest schrijft de AI, en een besluit
+# van de redacteur staat in tekst_besluit: {datum, toelichting}.
 # Een besluit van de redacteur staat in besluit: {datum, bo, toelichting} en gaat voor alles.
 release: 2026-vng-ggm-3-0-0
 entiteiten:
@@ -162,6 +165,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_3B4D2D66_B801_42a8_A3FB_CC4A29FF8320:
     naam: Beoordelingsoort
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -179,6 +183,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: uitkomst van een inspectie die de gemeente bij toezicht vastlegt en opvolgt; de Bedrijfsarchitectuur-wiki ziet het ook als BO
+    tekst_uit: ai
+    bo_definitie: De uitkomst van een waarneming of onderzoek die aangeeft wat is geconstateerd bij beoordeling of inspectie.
+    tekst_reden: opmaak (Markdown) verwijderd
   EAID_43D57BB8_C2E4_4b5a_A41C_C5CEC9D3877D:
     naam: Combibon
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -210,6 +217,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_356C8F59_3721_46d0_BCD0_C17B0130035C:
     naam: Heffingsoort
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -227,6 +235,8 @@ entiteiten:
       ba: bo
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Door de gemeenteraad vastgestelde verordening over de heffing en invordering van gemeentelijke belastingen of rechten.
   EAID_E9AD325A_49CF_48a6_AA9E_7FB57E03E414:
     naam: Indiener
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -236,6 +246,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Persoon of organisatie die bij de gemeente een aanvraag of melding indient.
+    tekst_reden: 'tikfout (meldiing); de GGM-definitie is gelijk aan die van Indiener in Griffie, een ander begrip: deze indiener dient een aanvraag of melding in (relatie met AanvraagOfMelding)'
   EAID_F73901FC_A78E_486f_B6C6_74CFCBE26CAB:
     naam: Inspectie
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -245,6 +258,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_872A0342_EA75_418e_9455_E51875BFD771:
     naam: Ligplaatsontheffing
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -254,6 +268,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: ontheffing die de gemeente verleent, met een eigen looptijd (stickernummer)
+    tekst_uit: ggm
   EAID_80F23226_8DD8_4926_B8F1_F2A3C01A29BF:
     naam: MORAanvraagOfMelding
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -263,6 +278,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'melding openbare ruimte (MOR): een eigen begrip met een eigen werkwijze, niet alleen een soort aanvraag'
+    tekst_uit: ai
+    bo_naam: MOR-aanvraag of -melding
+    bo_definitie: Een aanvraag of melding die een inwoner of organisatie bij de gemeente doet om een situatie in de openbare ruimte te melden of te laten beoordelen, zoals schade, overlast, een gevaarlijke situatie of een onderhoudsprobleem.
+    tekst_reden: 'modelleursnaam; opmaak (Markdown) verwijderd. Overwogen namen: Melding openbare ruimte (gangbaar, maar dit object omvat ook aanvragen)'
   EAID_B2B423C3_B9C9_4b4f_A47D_85D29417B9B4:
     naam: OpenbareActiviteit
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -272,6 +291,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Openbare activiteit
+    bo_definitie: Activiteit in het publieke domein, zoals een evenement, met een begin, een einde en een locatie.
+    tekst_reden: 'modelleursnaam; de definitie was onvolledig: de attributen (evenementnaam, datumStart, datumEinde, locatieOmschrijving) tonen wat het is'
   EAID_13BB343D_A595_43c9_8208_9BC5B05B618C:
     naam: Precario
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -319,6 +342,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: aanvraag of melding voor een vergunning of ontheffing (VOM), met dossiernummer en eigen behandeling
+    tekst_uit: ai
+    bo_naam: VOM-aanvraag of -melding
+    bo_definitie: Een aanvraag voor een vergunning of een ontheffing, of een melding (VOM staat voor vergunning, ontheffing of melding).
+    tekst_reden: modelleursnaam; de definitie herschreven als één zin met dezelfde inhoud
   EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6:
     naam: VTH-Melding
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -328,6 +355,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: melding over vergunningen, toezicht of handhaving, met eigen afhandeling (sepot) en relaties met object en BOA
+    tekst_uit: ai
+    bo_naam: VTH-melding
+    bo_definitie: Melding over vergunningverlening, toezicht en handhaving, zoals een geconstateerde overtreding.
+    tekst_reden: 'hoofdletters in naam en definitie; de definitie was onvolledig: de attributen (overtredingscode, verbalisant) tonen wat een VTH-melding is'
   EAID_EAC249B9_13F7_472b_A971_05ED32006F04:
     naam: VTHAanvraagOfMelding
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -348,6 +379,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: VTH-zaak
+    bo_definitie: Een zaak of dossier binnen de gemeentelijke administratie die betrekking heeft op vergunningverlening, toezicht en handhaving (VTH) van regels en voorschriften in de fysieke leefomgeving.
+    tekst_reden: modelleursnaam; opmaak (Markdown) verwijderd
   EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A:
     naam: Vaartuig
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -357,6 +392,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_192EA281_414F_4d8d_85D1_5C1B75224942:
     naam: WABOAanvraagOfMelding
     beleidsdomein: 1 Veiligheid en Vergunningen
@@ -410,6 +446,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Aanvraag of melding
+    bo_definitie: Een aanvraag of melding die een inwoner, bedrijf of instelling bij de gemeente indient en die de gemeente behandelt, eventueel als zaak.
+    tekst_reden: modelleursnaam; de GGM-definitie is een technische verwijzing (VJV, REQ_ID), geen definitie; geschreven uit de attributen en relaties (ingediend door Indiener, kan leiden tot Zaak)
   EAID_1F68C981_7E16_4368_8867_CA00AEB08A04:
     naam: Aanvraagdata
     beleidsdomein: 10 Dienstverlening
@@ -453,6 +493,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een afspraak voor een klantcontact, ongeacht of dat contact al heeft plaatsgevonden.
+    tekst_reden: meervoud en uitweiding; de uitweiding staat ook in de GGM-toelichting
   EAID_841FC453_80B3_4389_A91F_9498FDC629CF:
     naam: ExterneBron
     beleidsdomein: 10 Dienstverlening
@@ -533,6 +576,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Product of dienst
+    bo_definitie: Een product of dienst van de gemeente waarvoor een klant een afspraak maakt of contact heeft, met een verwachte afhandeltijd.
+    tekst_reden: modelleursnaam; de GGM-definitie is een technische bronverwijzing (QP_CALENDAR), geen definitie; geschreven uit de attributen en relaties
   EAID_48FE13A9_2204_4631_BAEE_E2D3B10E9A2D:
     naam: Telefoononderwerp
     beleidsdomein: 10 Dienstverlening
@@ -582,6 +629,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_669000E9_25D6_4346_B718_516CDB8B88B7:
     naam: Hotelbezoek
     beleidsdomein: 3 Economie
@@ -754,6 +802,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_0A7769C7_FE3E_45eb_A644_22E5CB207B42:
     naam: Containertype
     beleidsdomein: Afval
@@ -773,6 +822,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Soort afval dat gescheiden wordt ingezameld, zoals gft, papier of glas.
+    tekst_reden: de GGM-definitie (onderdeel, deeltje) is een woordenboekbetekenis zonder de betekenis in de afvalinzameling (relaties met Container, Route en Milieustraat)
   EAID_7F4E17A3_0EC2_4bee_B4E0_BFA26D653EB9:
     naam: Locatie
     beleidsdomein: Afval
@@ -803,6 +855,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_9079F098_1084_4484_ACCC_6C6C07043193:
     naam: Ophaalmoment
     beleidsdomein: Afval
@@ -822,6 +875,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: afvalpas die de gemeente aan een huishouden verstrekt en die toegang geeft tot de milieustraat
+    tekst_uit: ai
+    bo_naam: Afvalpas
+    bo_definitie: Pas waarmee een inwoner toegang krijgt tot de milieustraat om afval te storten.
+    tekst_reden: 'de naam Pas is te algemeen (ook Stadspas is een pas) en de definitie een woordenboekbetekenis; relaties geldig voor Milieustraat en Storting. Overwogen namen: Milieupas'
   EAID_21BBA828_AAE0_4785_9E44_45C1B866C882:
     naam: Prijsafspraak
     beleidsdomein: Afval
@@ -831,6 +888,12 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Afspraak over de prijzen die in een periode gelden voor het storten of laten ophalen van afval, vastgelegd in prijsregels.
+    tekst_reden: 'de GGM-definitie (afspraak tussen concurrenten) is inhoudelijk fout: in Afval heeft een prijsafspraak prijsregels per fractie, met een begin- en einddatum'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_E79C6C20_3D05_49fb_96ED_105B5CD0ABA5:
     naam: Prijsregel
     beleidsdomein: Afval
@@ -860,6 +923,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: inzamelroute die de gemeente of haar inzamelaar plant en beheert
+    tekst_uit: ai
+    bo_definitie: Route die wordt gereden om bepaalde afvalfracties op te halen, langs adressen, containers of andere locaties.
+    tekst_reden: uitweiding en tikfout (containters); de opsomming per routesoort hoort in een toelichting
   EAID_0121B2BE_F262_4433_8AA5_49FC7866EF68:
     naam: Routesoort
     beleidsdomein: Afval
@@ -907,6 +973,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: besluit over archeologie in een project (zoals een selectiebesluit) dat de gemeente neemt
+    tekst_uit: ggm
   EAID_2C230EE7_036D_48be_B82A_FF45598170F7:
     naam: Artefact
     beleidsdomein: Archeologie
@@ -916,6 +983,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: voorwerp uit een opgraving dat de gemeente in haar archeologisch depot registreert en beheert
+    tekst_uit: ggm
   EAID_67CF25EB_EBB0_4185_8171_1F9DD3B5D212:
     naam: Artefactsoort
     beleidsdomein: Archeologie
@@ -949,6 +1017,7 @@ entiteiten:
       datum: '2026-12-19'
       bo: ja
       toelichting: gemeenten stellen archeologische kaarten vast; blijft BO
+    tekst_uit: ggm
   EAID_4C1543FD_250B_4291_9B23_BC9D3D9C0C4A:
     naam: Magazijnlocatie
     beleidsdomein: Archeologie
@@ -1016,6 +1085,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: archeologische vindplaats die de gemeente registreert (archeologische waardenkaart)
+    tekst_uit: ai
+    bo_definitie: Plek waar archeologische resten zijn gevonden.
+    tekst_reden: 'onvolledig: zonder de archeologische betekenis (Vindplaats hoort bij een archeologisch project)'
   EAID_0644BD52_8C2B_462d_94B9_9C99908952F5:
     naam: Vlak
     beleidsdomein: Archeologie
@@ -1035,6 +1107,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_8417459E_2193_44a2_A1AC_38C39EA93CBF:
     naam: Vulling
     beleidsdomein: Archeologie
@@ -1073,6 +1146,8 @@ entiteiten:
       wiki: aanvraag
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Verzoek van een belanghebbende aan een bestuursorgaan om een besluit te nemen.
   EAID_E09E5B44_4D39_455a_B0A5_390A63AC0C43:
     naam: Archief
     beleidsdomein: Archief
@@ -1082,6 +1157,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: archief(bestand) dat het gemeentearchief beheert, met openbaarheidsbeperking en rechthebbende
+    tekst_uit: ggm
   EAID_66DB38CC_932D_462c_9791_C60237EA9B7A:
     naam: Archiefcategorie
     beleidsdomein: Archief
@@ -1101,6 +1177,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_BCAFBBCD_851E_4235_9D85_88EC71F2245B:
     naam: Auteur
     beleidsdomein: Archief
@@ -1211,6 +1288,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_78DA1B42_4AF8_4650_81A0_7F2C3A450B3D:
     naam: Stelling
     beleidsdomein: Archief
@@ -1229,6 +1307,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Persoon of organisatie die een archiefstuk heeft uitgegeven.
+    tekst_reden: woordenboekbetekenis met twee omschrijvingen; relatie heeft Archiefstuk
   EAID_D7947186_4317_407b_A456_41DF5187E810:
     naam: Vindplaats
     beleidsdomein: Archief
@@ -1248,6 +1329,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: abstract supertype dat gemeenten als begrip kennen (adresseerbaar object in de BAG)
+    tekst_uit: ai
+    bo_naam: Adresseerbaar object
+    tekst_reden: modelleursnaam
   EAID_B7ABBC0B_7686_FEF4_AB14_1E9E649A722C:
     naam: BinnenlandsAdres
     beleidsdomein: BAG
@@ -1274,6 +1358,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_EA6F820F_C458_4b24_8055_5C2CC76F5904:
     naam: Gemeente
     beleidsdomein: BAG
@@ -1283,6 +1368,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_785E3B69_19DA_4952_84A8_592965B9229A:
     naam: Ligplaats
     beleidsdomein: BAG
@@ -1292,6 +1378,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: BAG-object dat de gemeente registreert; in het oude model alleen als data-object, de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ai
+    bo_definitie: 'Een ligplaats is een door het bevoegde gemeentelijke orgaan als zodanig aangewezen plaats in het water al dan niet aangevuld met een op de oever aanwezig terrein of een gedeelte daarvan, die bestemd is voor het permanent afmeren van een voor woon-, bedrijfsmatige of recreatieve doeleinden geschikt drijvend object. Beschrijving: Een plaats in het water met soms ook een (deel van een) terrein op de oever. Deze plaats moet kunnen worden gebruikt door een drijvend object dat langere tijd daar wordt vastgemaakt. Het drijvende object moet geschikt zijn om in te wonen, om een bedrijf in te hebben of om voor plezier in te verblijven. Bijvoorbeeld een woonboot. De gemeente mag zeggen of er voor de BAG ergens een ligplaats komt.'
+    tekst_reden: 'opmaak: het kopje Definitie aan het begin weg, punt en dubbele punt gezet zoals bij de andere BAG-objecten'
   EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D:
     naam: Nummeraanduiding
     beleidsdomein: BAG
@@ -1301,6 +1390,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_5DB3AE05_D225_403e_B376_F163CD463ECF:
     naam: Onderzoek
     beleidsdomein: BAG
@@ -1319,6 +1409,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Openbare ruimte
+    tekst_reden: modelleursnaam
   EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED:
     naam: Pand
     beleidsdomein: BAG
@@ -1328,6 +1421,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B:
     naam: Standplaats
     beleidsdomein: BAG
@@ -1337,6 +1431,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: BAG-object dat de gemeente registreert; in het oude model alleen als data-object, de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ggm
   EAID_8C51DCF1_E81C_4590_88B2_EE5661B15F9A:
     naam: TypeAdresseerbaarObject
     beleidsdomein: BAG
@@ -1355,6 +1450,7 @@ entiteiten:
     grond: oordeel
     reden: BAG-object dat de gemeente registreert; neemt het oude BO over van de archiefkopie in RSGB
     neemt_over_van: EAID_A33151CE_37B2_4026_B0AF_B541687B5B7C
+    tekst_uit: ggm
   EAID_120EA50B_B9A2_4869_A3BE_46931F631D33:
     naam: Wijk
     beleidsdomein: BAG
@@ -1364,6 +1460,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502:
     naam: Woonplaats
     beleidsdomein: BAG
@@ -1373,6 +1470,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: 'Een woonplaats is een door het bevoegde gemeentelijke orgaan als zodanig aangewezen en van een naam voorzien gedeelte van het grondgebied van de gemeente. Beschrijving: Een stuk grond binnen de gemeente dat als woonplaats is aangewezen en waaraan de gemeente ook een naam heeft gegeven.'
+    tekst_reden: 'leesteken: punt voor Beschrijving'
   EAID_9DBACB9E_CE04_4fd6_AB16_2010C4C61B0A:
     naam: gebruiksdoel
     beleidsdomein: BAG
@@ -1632,6 +1732,12 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: beheergebied in de openbare ruimte, met geometrie, schouwrondes en ligging in wijk en buurt
+    tekst_uit: ai
+    bo_definitie: Afgebakend gebied in de openbare ruimte dat als eenheid wordt beheerd en geschouwd.
+    tekst_reden: de GGM-definitie (het verspreidingsgebied van een soort) is een biologische betekenis; in Beheer Openbare Ruimte ligt een areaal in een buurt en wijk en wordt het in schouwrondes gecontroleerd
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_508E57E2_3F9C_4957_9718_C0598E92DE2E:
     naam: Armatuur
     beleidsdomein: Beheer Openbare Ruimte
@@ -1884,6 +1990,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: bord in de openbare ruimte dat de gemeente beheert; 16 soorten in GGM-specialisaties'
+    tekst_uit: ggm
   EAID_CA73882A_760F_472b_AD6A_5CDC15241FF3:
     naam: Bos
     beleidsdomein: Beheer Openbare Ruimte
@@ -1922,6 +2029,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: bouwwerk in de openbare ruimte (geen pand of kunstwerk) dat de gemeente beheert; 9 soorten'
+    tekst_uit: ai
+    bo_definitie: Met de aarde verbonden duurzame constructie die niet valt onder de definities van een pand of kunstwerk.
+    tekst_reden: de GGM-definitie beschrijft gegevens in plaats van het object, met een taalfout (een duurzaam constructie)
   EAID_33D50DB2_BC2F_4325_BC87_49D75EE299B1:
     naam: Brievenbus
     beleidsdomein: Beheer Openbare Ruimte
@@ -2200,6 +2310,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: drainage die de gemeente voor haar grondwaterzorgplicht aanlegt en beheert'
+    tekst_uit: ai
+    bo_definitie: Stelsel van drains en bijbehorende voorzieningen om het grondwater op peil te houden.
+    tekst_reden: de GGM-definitie beschrijft een activiteit (het op peil houden) in plaats van het stelsel; delen Drain, Gemaal, Infiltratiereservoir
   EAID_C462DA44_0B66_4eda_97B9_109D63674B86:
     naam: Drijvend groen
     beleidsdomein: Beheer Openbare Ruimte
@@ -2423,6 +2536,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: zone in de openbare ruimte met een functie die de gemeente aanwijst en beheert; 36 soorten'
+    tekst_uit: ggm
   EAID_77E3F9C8_2BE2_443c_B7F4_FDC220864935:
     naam: Fundering
     beleidsdomein: Beheer Openbare Ruimte
@@ -2633,6 +2747,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: groenobject dat de gemeente beheert; 18 soorten in GGM-specialisaties'
+    tekst_uit: ggm
   EAID_C9C5D3D7_3EEF_4c4b_B7CD_F71A2DC84800:
     naam: Groep
     beleidsdomein: Beheer Openbare Ruimte
@@ -2810,6 +2925,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: object uit de BGT/IMGeo die de gemeente als bronhouder bijhoudt; supertype van 20 objecten
+    tekst_uit: ggm
   EAID_F8E7FC20_6D2C_4d1d_BC60_78AC8B03C514:
     naam: Infiltratiebassin
     beleidsdomein: Beheer Openbare Ruimte
@@ -2894,6 +3010,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: technische installatie in de openbare ruimte (zoals een gemaal) die de gemeente beheert; 14 soorten'
+    tekst_uit: ggm
   EAID_F50DD554_D390_418a_A572_AFE0B445CF87:
     naam: Kaartlezer
     beleidsdomein: Beheer Openbare Ruimte
@@ -2944,6 +3061,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: wijziging in de kadastrale registratie die de gemeente ontvangt en verwerkt (onder andere voor de WOZ)
+    tekst_uit: ai
+    bo_naam: Kadastrale mutatie
+    bo_definitie: Wijziging in de kadastrale registratie.
+    tekst_reden: modelleursnaam; tikfout (kadatrale)
   EAID_22C76A86_D969_464E_87CD_53466BD75FC0:
     naam: Kademuur
     beleidsdomein: Beheer Openbare Ruimte
@@ -3042,6 +3163,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: kunstwerk (brug, tunnel, duiker, kademuur) dat de gemeente beheert; 19 soorten'
+    tekst_uit: ggm
   EAID_24094719_8BE0_48a0_87D0_A6BD85993541:
     naam: Kunstwerkdeel
     beleidsdomein: Beheer Openbare Ruimte
@@ -3119,6 +3241,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: leiding (riool, kabel) die de gemeente beheert'
+    tekst_uit: ggm
   EAID_4C52CC53_82F2_4B54_AA5F_B75FA00E9FF0:
     naam: Leidingelement
     beleidsdomein: Beheer Openbare Ruimte
@@ -3205,6 +3328,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: melding van werkzaamheden aan kabels en leidingen (MOOR), met eigen behandeling en goedkeuring
+    tekst_uit: ai
+    bo_definitie: Melding aan de wegbeheerder van graafwerkzaamheden aan kabels en leidingen in de openbare ruimte, die de wegbeheerder goedkeurt.
+    tekst_reden: de GGM-definitie beschrijft een proces in plaats van de melding; attributen wegbeheerder, datumGoedkeuring, herstelwerkzaamhedenVereist
   EAID_719F6185_5342_4760_B894_C87322333D0E:
     naam: Markering
     beleidsdomein: Beheer Openbare Ruimte
@@ -3274,6 +3400,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: melding in het beheer openbare ruimte, met status, advies en uitvoerder; supertype van 5 soorten
+    tekst_uit: ai
+    bo_naam: Beheermelding
+    bo_definitie: Melding van een gebrek of probleem aan een object in de openbare ruimte, door een inwoner of medewerker, met advies en uitvoering van het herstel.
+    tekst_reden: 'de GGM-definitie (de formulering van een waargenomen feit waaraan een waarde kan worden toegekend) is die van een waarneming; deze melding betreft een beheerobject, met constatering, advies en uitvoerder. De naam Melding is te algemeen naast andere meldingen. Overwogen namen: Melding openbare ruimte (bezet door MOR-aanvraag of -melding), Melding beheerobject'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_A888F22C_45E9_4494_BA66_533FB1F6C37E:
     naam: MeldingOngeval
     beleidsdomein: Beheer Openbare Ruimte
@@ -3404,6 +3537,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: vergunning als bedoeld in de Omgevingswet, die de gemeente verleent
+    tekst_uit: ggm
   EAID_EC26D9F6_13A2_4c1b_8BBC_26AA33D7FFAE:
     naam: Onbegroeid terreindeel
     beleidsdomein: Beheer Openbare Ruimte
@@ -3475,6 +3609,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: opbreking van de weg, die de gemeente bij een MOOR-melding behandelt
+    tekst_uit: ai
+    bo_definitie: Het openbreken van de weg of de bodem in de openbare ruimte voor werkzaamheden aan kabels en leidingen.
+    tekst_reden: onvolledig (vorm van wegwerkzaamheid); relatie betreft MOOR-melding
   EAID_A5556D74_0D9C_4fc4_8640_8E3F404C60FA:
     naam: Open bouwwerk
     beleidsdomein: Beheer Openbare Ruimte
@@ -3544,6 +3681,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: oppervlaktewater dat de gemeente beheert'
+    tekst_uit: ggm
   EAID_8812C280_DC07_4a77_876E_F370A9897F67:
     naam: Oppervlaktewatersysteem
     beleidsdomein: Beheer Openbare Ruimte
@@ -3932,6 +4070,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: rioolstelsel dat de gemeente voor haar zorgplicht aanlegt en beheert; de soorten rioolstelsel staan in GGM-specialisaties'
+    tekst_uit: ggm
   EAID_D426CA93_0651_44f6_A0BA_9D1EF48E5B55:
     naam: Rioolwaterzuiveringsleiding
     beleidsdomein: Beheer Openbare Ruimte
@@ -4040,6 +4179,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: schouwronde waarin de gemeente controleert of de opdrachtnemer de afspraken nakomt
+    tekst_uit: ggm
   EAID_25005E66_9DE6_4631_A707_D5FA1DF70233:
     naam: Schutkolk
     beleidsdomein: Beheer Openbare Ruimte
@@ -4052,6 +4192,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: sensor in de openbare ruimte die de gemeente beheert; 18 soorten'
+    tekst_uit: ggm
   EAID_7C37AFB7_A022_4233_B16C_16C8321BBA34:
     naam: Sifon
     beleidsdomein: Beheer Openbare Ruimte
@@ -4264,6 +4405,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: straatmeubilair dat de gemeente beheert; 51 soorten in GGM-specialisaties'
+    tekst_uit: ggm
   EAID_2C48B914_E3AC_4c25_A5B1_8B6EFC4CD1C0:
     naam: Straatnaambord
     beleidsdomein: Beheer Openbare Ruimte
@@ -4368,6 +4510,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: terreindeel dat de gemeente beheert'
+    tekst_uit: ggm
   EAID_3407F775_4600_4f80_A85F_F5BBA7C71279:
     naam: Terreinriolering
     beleidsdomein: Beheer Openbare Ruimte
@@ -4548,6 +4691,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: vegetatieobject (zoals een boom of haag) dat de gemeente beheert; 6 soorten'
+    tekst_uit: ggm
   EAID_1AE1D5AC_4BA3_4723_A873_EA31B9584926:
     naam: Veiligheidsvoorziening
     beleidsdomein: Beheer Openbare Ruimte
@@ -4629,6 +4773,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: verhardingsobject (weg, pad, plein) dat de gemeente beheert'
+    tekst_uit: ggm
   EAID_A862458E_677D_43bd_9173_3771226F2C02:
     naam: Verkeersaansluiting
     beleidsdomein: Beheer Openbare Ruimte
@@ -4695,6 +4840,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: object van de openbare verlichting dat de gemeente beheert'
+    tekst_uit: ggm
   EAID_8F600BBB_DB64_4d58_8C97_D28A38DBFF81:
     naam: Verloopmast
     beleidsdomein: Beheer Openbare Ruimte
@@ -5048,6 +5194,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'IMBOR-hoofdgroep: object voor de inrichting van de openbare weg (zoals een verkeersdrempel) dat de gemeente beheert; 8 soorten'
+    tekst_uit: ggm
   EAID_A1CA5ACB_81F0_47f0_BB5E_4808B450A4D5:
     naam: Wegknoop
     beleidsdomein: Beheer Openbare Ruimte
@@ -8637,6 +8784,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Woningbouwgebouw
+    bo_definitie: Gebouw in een woningbouwplan, met het aantal woningen, kamers en adressen en de duurzaamheidskenmerken.
+    tekst_reden: 'de GGM-definitie (complex van ruimten voor één huishouden) is die van een woning, terwijl het object een aantal woningen, adressen en kamers heeft en deel is van een plan; de naam Gebouw botst met Pand. Overwogen namen: Gebouw (GGM)'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_E0F7D3A0_46C8_4e70_AA10_3888B60D14C0:
     naam: Huurwoningen
     beleidsdomein: Bouwen en Wonen
@@ -8668,6 +8822,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Woningbouwplan
+    tekst_reden: de naam Plan is te algemeen (Plan van aanpak, omgevingsplan); de definitie past
   EAID_888BBB4F_BEBA_4b9a_BB2E_0E1F2A3606DF:
     naam: Projectleider
     beleidsdomein: Bouwen en Wonen
@@ -8710,12 +8867,19 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: periode van dakloosheid van een cliënt, waarop briefadres en nachtopvang steunen; de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ggm
   EAID_208D605F_BDE5_700A_13F6_281C3303691F:
     naam: Aanvraag
     beleidsdomein: Diensten
-    bo: ja
-    grond: oordeel
-    reden: aanvraag om dienstverlening onder de Participatiewet, met eigen behandeling tot besluit
+    bo: nee
+    grond: besluit
+    type: Variant
+    variant_van: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
+    reden: 'duplicaat: hetzelfde begrip als het goedgekeurde wiki-element Aanvraag, toegepast op de Participatiewet (besluit 3, Duplicaten)'
+    besluit:
+      datum: '2026-12-19'
+      bo: nee
+      toelichting: Variant van Aanvraag (wiki-element); de relaties gaan naar dat BO. Het BO blijft in één beleidsdomein; het data-object blijft in Diensten.
   EAID_04035B37_1A5F_CC83_48D3_281C33030BAF:
     naam: Aanvraagtype
     beleidsdomein: Diensten
@@ -8730,15 +8894,27 @@ entiteiten:
     beleidsdomein: Diensten
     bronnen:
       ba: duplicaat
-    bo: ja
-    grond: oordeel
-    reden: 'beschikking: het besluit op schrift, met bezwaar- en beroepsmogelijkheden'
+    bo: nee
+    grond: besluit
+    type: Variant
+    variant_van: EAID_71D7E96D_641A_4b6a_A325_DED07C3B5836
+    reden: 'duplicaat: hetzelfde begrip als het goedgekeurde wiki-element Beschikking, toegepast op de Participatiewet (besluit 3, Duplicaten)'
+    besluit:
+      datum: '2026-12-19'
+      bo: nee
+      toelichting: Variant van Beschikking (wiki-element); de relaties gaan naar dat BO. Het BO blijft in één beleidsdomein; het data-object blijft in Diensten.
   EAID_0CA08ED2_6990_8292_BBC7_281C33037374:
     naam: Besluit
     beleidsdomein: Diensten
-    bo: ja
-    grond: oordeel
-    reden: beslissing in een individueel geval, grondslag voor het recht en de dienst
+    bo: nee
+    grond: besluit
+    type: Variant
+    variant_van: EAID_AFB100D2_8C68_4488_8949_13E945D15920
+    reden: 'duplicaat: hetzelfde begrip als het goedgekeurde wiki-element Besluit, toegepast op de Participatiewet (besluit 3, Duplicaten)'
+    besluit:
+      datum: '2026-12-19'
+      bo: nee
+      toelichting: Variant van Besluit (wiki-element); de relaties gaan naar dat BO. Het BO blijft in één beleidsdomein; het data-object blijft in Diensten.
   EAID_24BA1E4E_CF1D_B8E9_E3C3_281C33039A81:
     naam: Betalingsblokkade
     beleidsdomein: Diensten
@@ -8772,6 +8948,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: dienst die een burger afneemt onder de Participatiewet (bijvoorbeeld een uitkering), met looptijd
+    tekst_uit: ai
+    bo_naam: Dienst Participatiewet
+    bo_definitie: Een dienst uit het aanbod van de gemeente op grond van de Participatiewet die een burger of bedrijf na een aanvraag afneemt, zoals een uitkering.
+    tekst_reden: 'homoniem: Dienst in ICT is een ander begrip; de GGM-definitie bevat een notitie (Let wel!)'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: namen Dienst Participatiewet en ICT-dienst
   EAID_07F494EF_DD9B_36A7_4EE0_281C33030C21:
     naam: Diensttype
     beleidsdomein: Diensten
@@ -8947,6 +9130,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_2483BD14_7FA7_4514_A565_C7F7967E226D:
     naam: Activasoort
     beleidsdomein: Financien
@@ -8966,6 +9150,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: bankafschrift dat de gemeente in haar financiële administratie verwerkt
+    tekst_uit: ggm
   EAID_764CE125_55C1_480d_90BA_745484CF3FC0:
     naam: Bankafschriftregel
     beleidsdomein: Financien
@@ -8985,6 +9170,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: bankrekening van de gemeente of van een betrokkene, met tenaamstelling
+    tekst_uit: ggm
   EAID_A784A0ED_4451_4a92_B7C8_ABE528BA898F:
     naam: Batch
     beleidsdomein: Financien
@@ -9014,6 +9200,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_87964E36_9FEE_4b8f_A053_C4EDAF000646:
     naam: Begrotingregel
     beleidsdomein: Financien
@@ -9033,6 +9220,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_2FFE3BAD_CB0E_43ea_A435_FD693B9255C3:
     naam: Doelstelling
     beleidsdomein: Financien
@@ -9042,6 +9230,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102:
     naam: Factuur
     beleidsdomein: Financien
@@ -9051,6 +9240,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_65E960EA_CC92_4af1_AF2B_B4625FA6AEA0:
     naam: Factuurregel
     beleidsdomein: Financien
@@ -9090,6 +9280,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_2358E037_2048_4E71_B870_19E061F3519F:
     naam: Inkooporderregel
     beleidsdomein: Financien
@@ -9106,6 +9297,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_CB0A6B53_D263_459e_8C28_AD97E5552FFF:
     naam: Mutatie
     beleidsdomein: Financien
@@ -9115,6 +9307,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: boeking in de financiële administratie van de gemeente
+    tekst_uit: ggm
   EAID_C2520FC3_622B_4edf_B911_C661B0D710FE:
     naam: Opdrachtgever
     beleidsdomein: Financien
@@ -9124,6 +9317,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_9ABE303F_1E8D_407c_BBB8_E7DAC383E0C3:
     naam: Opdrachtnemer
     beleidsdomein: Financien
@@ -9133,6 +9327,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_04439F81_75DB_45cf_BE7A_352A54A95D73:
     naam: Product
     beleidsdomein: Financien
@@ -9142,6 +9337,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Begrotingsproduct
+    bo_definitie: Onderdeel van de begroting waarin de gemeente activiteiten en middelen bundelt om een doelstelling te bereiken.
+    tekst_reden: de GGM-definitie (resultaat van een proces met een economische waarde) past niet bij dit object, dat bij een doelstelling, begrotingsregel en kostenplaats hoort; de naam Product botst met de producten en diensten van de gemeente
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_F068224A_6213_4E44_9987_3A0D1208BC61:
     naam: Referentiegrootboekrekening
     beleidsdomein: Financien
@@ -9213,6 +9415,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_F2DBE01F_7535_4f26_9DF2_081EF8632F36:
     naam: Gemeentebegrafenis
     beleidsdomein: Gemeentebegrafenissen
@@ -9222,6 +9425,8 @@ entiteiten:
       ba: bo
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Lijkbezorging waarvoor de gemeente zorgt en betaalt omdat niemand anders daarin voorziet.
   EAID_0FA25A4F_DF7F_4feb_9460_19D054E874F8:
     naam: AOMMeldingWmoJeugd
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9242,6 +9447,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: aanvraag om ondersteuning onder de Wmo of de Jeugdwet, met eigen behandeling (gesprek, plan, beschikking)
+    tekst_uit: ai
+    bo_naam: Aanvraag Wmo of Jeugdwet
+    bo_definitie: Aanvraag van een cliënt om ondersteuning op grond van de Wmo of de Jeugdwet, van de start tot de beschikking of de afsluiting.
+    tekst_reden: modelleursnaam; opmaak (Markdown) verwijderd en de definitie gezegd vanuit wat het is, niet als objecttype
   EAID_F110608E_9C6A_4d66_BDCB_F4B2465E3CFD:
     naam: Beperking
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9251,6 +9460,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een stoornis of conditie (lichamelijk, zintuiglijk en/of geestelijk) die een normaal maatschappelijk functioneren belemmert en nadelige sociale gevolgen met zich meebrengt.
+    tekst_reden: verkeerde tekens (‚ in plaats van haakjes)
   EAID_4E835898_6623_457f_99B4_C688D465F720:
     naam: Beperkingscategorie
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9290,6 +9502,8 @@ entiteiten:
       ba: bo
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Besluit van een bestuursorgaan in een concreet geval, zoals het verlenen van een vergunning.
   EAID_FD14E04F_26A1_42ba_8E47_5F43AF539877:
     naam: Beschikkingsoort
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9309,6 +9523,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: voorziening waarover een beschikking is gedaan, met omvang, looptijd en toewijzing
+    tekst_uit: ai
+    bo_naam: Beschikte voorziening
+    tekst_reden: hoofdletter in de naam
   EAID_679162ED_0B45_4fb2_B16E_421C25A107F5:
     naam: Budgetuitputting
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9328,6 +9545,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Zorgdeclaratie
+    bo_definitie: Opgave van een zorgaanbieder aan de gemeente van de kosten van geleverde zorg of ondersteuning.
+    tekst_reden: 'homoniem: dezelfde GGM-definitie als Declaratie in HR, een ander begrip; deze declaratie dient een leverancier in (relatie Ingediend door Leverancier). Overwogen namen: Declaratie zorgaanbieder'
   EAID_F73F6BFE_9CFE_4497_80E3_CADAA344CF69:
     naam: Declaratieregel
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9389,6 +9610,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Levering van zorg of ondersteuning door een zorgaanbieder aan een cliënt, uitgedrukt in eenheden maal tarief.
+    tekst_reden: onvolledige zin en technische notitie (PxQ)
   EAID_F35DA519_FA0C_48ae_9EFC_C4EBEC4BF144:
     naam: Leveringsvorm
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9408,6 +9632,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: melding voor de eigen bijdrage bij een beschikking, met begin en einde
+    tekst_uit: ai
+    bo_naam: Melding eigen bijdrage
+    bo_definitie: Aangifte van de eventuele eigen bijdrage.
+    tekst_reden: hoofdletter in de naam; tikfout (evetuele)
   EAID_84FE9B56_158D_4b65_BCC1_5FE29D071FCC:
     naam: PGB-Toekenning
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9417,6 +9645,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: PGB-toekenning
+    bo_definitie: Toekenning van een voorziening met als leveringsvorm een persoonsgebonden budget (pgb), zoals de gemeente die aan de SVB doorgeeft.
+    tekst_reden: hoofdletter in de naam; de GGM-definitie is een technische notitie met een tikfout (Toekenninsgbericht) en een link
   EAID_5A367DA9_DE05_4b3b_954D_24271FD4FB76:
     naam: Score
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9474,6 +9706,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Opdracht van de gemeente aan een zorgaanbieder om een toegekende voorziening aan een cliënt te leveren.
+    tekst_reden: de GGM-definitie omschrijft toewijzing met toewijzing en verwijst naar een link
   EAID_EC0FB9CB_B407_49b4_8FCF_8837E7A72DA9:
     naam: Verplichting Wmo Jeugd
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9494,6 +9729,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: verzoek om toewijzing van een zorgaanbieder (iWmo/iJw) dat de gemeente behandelt
+    tekst_uit: ai
+    bo_naam: Verzoek om toewijzing
+    bo_definitie: Verzoek van een zorgaanbieder aan de gemeente om een voorziening voor een cliënt toe te wijzen.
+    tekst_reden: hoofdletter in de naam; link en portaalnaam uit de definitie
   EAID_EAAF2F59_6BC0_4243_B126_A8E604B32C5E:
     naam: Voorziening
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9503,6 +9742,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Vorm van zorg of ondersteuning die de gemeente op grond van de Wmo of de Jeugdwet kan toekennen.
+    tekst_reden: onvolledig (middel om services in te vullen); attributen wet, productcode, relatie met Beschikte voorziening
   EAID_462E3982_56C3_4442_BE2F_2C23A7ED6015:
     naam: Voorzieningsoort
     beleidsdomein: Generiek Jeugd en Wmo
@@ -9540,6 +9782,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: erfgoedobject dat de gemeente registreert; supertype van monument en museumobject
+    tekst_uit: ai
+    bo_naam: Erfgoedobject
+    tekst_reden: modelleursnaam
   EAID_3BBB3264_592A_4d8c_A741_C2A3C38E3932:
     naam: Historisch Persoon
     beleidsdomein: Generieke Entiteiten Erfgoed
@@ -9570,6 +9815,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Aanwezige deelnemer
+    bo_definitie: Iemand die meedoet aan een college- of raadsvergadering.
+    tekst_reden: hoofdletter in de naam; tikfout (eencollege)
   EAID_73FB5212_40ED_40dc_B837_36588840445A:
     naam: Agendapunt
     beleidsdomein: Griffie
@@ -9599,6 +9848,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Iemand die behoort tot het college van burgemeester en wethouders.
+    tekst_reden: taalfout (behoort het college)
   EAID_E2EDC770_08EB_4298_A2BA_F7943ACD695F:
     naam: Deelnemersrol
     beleidsdomein: Griffie
@@ -9626,6 +9878,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Indiener raadsstuk
+    bo_definitie: Raadslid, collegelid of andere persoon die een raadsstuk indient, zoals een motie, amendement of raadsvoorstel.
+    tekst_reden: 'homoniem: dezelfde GGM-definitie als Indiener in 1 Veiligheid en Vergunningen, een ander begrip; deze indiener heeft een raadsstuk en is raadslid, collegelid of een ander persoon. Overwogen namen: Indiener (Griffie)'
   EAID_CA56A59A_F855_4c19_89BE_578B12481EA0:
     naam: Programma
     beleidsdomein: Griffie
@@ -9645,6 +9901,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_5772BEBB_97FA_42a9_B70D_DB55EAD6D1EE:
     naam: Raadslid
     beleidsdomein: Griffie
@@ -9654,6 +9911,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Iemand die behoort tot de gemeenteraad.
+    tekst_reden: taalfout (behoort de gemeenteraad)
   EAID_440219A4_C64B_4eac_ADE5_E79ED6AA9BFE:
     naam: Raadsstuk
     beleidsdomein: Griffie
@@ -9663,6 +9923,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_331C4A0B_1505_4945_A0B0_DCD8703AB50F:
     naam: Stemming
     beleidsdomein: Griffie
@@ -9672,6 +9933,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het uitbrengen van stemmen over een raadsstuk of agendapunt in een vergadering, met de uitslag.
+    tekst_reden: de GGM-definitie is een woordenboekomschrijving; relaties met Raadsstuk en Agendapunt, attribuut resultaat
   EAID_0A3A2E20_2A67_4e16_B11E_36C09F94331D:
     naam: Stemmingsresultaattype
     beleidsdomein: Griffie
@@ -9707,12 +9971,14 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_E422FBF3_9C76_4A00_8A47_8A2C97DCEE96:
     naam: Aanstellingscontract
     beleidsdomein: HR
     bo: ja
     grond: oordeel
     reden: 'aanstelling van een werknemer: abstract supertype van arbeids-, inhuur- en overige overeenkomsten dat gemeenten als begrip kennen'
+    tekst_uit: ggm
   EAID_3325A598_3C44_4558_8E5B_CC949334D067:
     naam: Aanstellingssoort
     beleidsdomein: HR
@@ -9740,6 +10006,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_2A0CC803_9017_4fad_99B5_9347623090F5:
     naam: Beoordeling
     beleidsdomein: HR
@@ -9749,6 +10016,12 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het oordeel van een leidinggevende over het functioneren van een werknemer.
+    tekst_reden: de GGM-definitie spreekt over een leerling, terwijl de relaties Werknemer noemen (beoordeling van, beoordeeld door)
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_C2D19A08_E322_4CD0_81CC_AC267D1002F5:
     naam: BestemmingInzet
     beleidsdomein: HR
@@ -9776,6 +10049,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Onkostendeclaratie
+    bo_definitie: Opgave van een werknemer van gemaakte kosten die de werkgever vergoedt.
+    tekst_reden: 'homoniem: dezelfde GGM-definitie als Declaratie in Generiek Jeugd en Wmo, een ander begrip; deze declaratie dient een werknemer in. Overwogen namen: Declaratie werknemer'
   EAID_9D4FB9DF_D68A_4503_96C0_272B6777A4FC:
     naam: Declaratiesoort
     beleidsdomein: HR
@@ -9795,6 +10072,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Disciplinaire maatregel
+    tekst_reden: hoofdletter in de naam
   EAID_81EFBDCE_E500_4090_A37A_D3F799517866:
     naam: Formatieplaats
     beleidsdomein: HR
@@ -9804,6 +10084,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_F29C11C1_477C_4b90_985C_43F94D08230A:
     naam: Functie
     beleidsdomein: HR
@@ -9813,6 +10094,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_D69EE16A_390C_4d6f_BC01_2B13FB3B22F1:
     naam: Functiehuis
     beleidsdomein: HR
@@ -9842,6 +10124,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: incident met agressie of geweld tegen een werknemer, dat de gemeente registreert
+    tekst_uit: ggm
   EAID_B64178F1_7D37_4a77_BEF7_97E8C9DDA4E8:
     naam: Individueel Keuzebudget
     beleidsdomein: HR
@@ -9851,6 +10134,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: individueel keuzebudget van een werknemer, met toekenning en besteding
+    tekst_uit: ai
+    bo_naam: Individueel keuzebudget
+    tekst_reden: hoofdletter in de naam
   EAID_B0FCA15E_445A_4F36_AA45_F9EF0347523A:
     naam: Inhuurovereenkomst
     beleidsdomein: HR
@@ -9932,6 +10218,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: opleiding die de gemeente aanbiedt of vergoedt, met prijs en instituut
+    tekst_uit: ggm
   EAID_0B86F733_0A18_476F_BDEB_DE24D11B5079:
     naam: Opleidingsbudget
     beleidsdomein: HR
@@ -10023,6 +10310,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_1D4DA0E6_DA20_4ff7_A415_B937712C6F6D:
     naam: Sollicitatiegesprek
     beleidsdomein: HR
@@ -10062,6 +10350,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_D04135BF_C2F0_46dd_B332_F1BE36C358EF:
     naam: Verlof
     beleidsdomein: HR
@@ -10071,6 +10360,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_4E1D6260_E298_436B_9F23_81E5CA46667C:
     naam: Verlofsoort
     beleidsdomein: HR
@@ -10088,6 +10378,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_83232315_C1B1_4E23_B245_9E8D5310DD6D:
     naam: Verzuimsoort
     beleidsdomein: HR
@@ -10105,6 +10396,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_4AEA89AA_0671_417C_BD16_697EF13A9D8F:
     naam: Werkomgeving
     beleidsdomein: HR
@@ -10118,9 +10410,14 @@ entiteiten:
       oud: bo
       ba: nvt
     bo: nee
-    grond: oordeel
-    type: Referentie
-    reden: 'oud BO, valt af; de Bedrijfsarchitectuur-wiki noemt het ook geen BO: geen attributen of relaties; zegt te weinig'
+    grond: besluit
+    type: Variant
+    variant_van: EAID_2F2A3590_9B34_4ec5_B0AE_B487ED241155
+    reden: 'duplicaat: dezelfde GGM-definitie als Aanvraag in Archief (besluit 3, Duplicaten)'
+    besluit:
+      datum: '2026-12-19'
+      bo: nee
+      toelichting: Variant van Aanvraag (Archief); de relaties gaan naar dat BO.
   EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338:
     naam: Applicatie
     beleidsdomein: ICT
@@ -10130,6 +10427,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_A030D866_E2E7_4854_ACFD_C62DB3ABDA38:
     naam: Applicatiecategorie
     beleidsdomein: ICT
@@ -10165,6 +10463,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: configuratie-item dat de ICT-afdeling beheert; supertype van 8 soorten
+    tekst_uit: ggm
   EAID_81F207D0_A071_48c7_8C4C_25F8D25A3DE8:
     naam: Classificatie
     beleidsdomein: ICT
@@ -10184,6 +10483,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_7EFBF1CA_EC6E_4b8a_B97F_453CA32AB9A5:
     naam: Datatype
     beleidsdomein: ICT
@@ -10203,6 +10503,12 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: dienst uit de dienstencatalogus die een zaaktype start
+    tekst_uit: ai
+    bo_naam: ICT-dienst
+    tekst_reden: 'homoniem: Dienst in Diensten is een ander begrip; de GGM-definitie past'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: namen Dienst Participatiewet en ICT-dienst
   EAID_BEFEC56A_EF6C_49f0_9368_7E46F75D9562:
     naam: Domein/Taakveld
     beleidsdomein: ICT
@@ -10260,6 +10566,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_D0AB8CF6_F6CC_4337_BE07_DFE6B3CEFBB3:
     naam: Inventaris
     beleidsdomein: ICT
@@ -10280,6 +10587,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: koppeling tussen systemen die de ICT-afdeling als configuratie-item beheert; de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ggm
   EAID_2E5F9AF9_D1BA_4dc0_9621_4101D24B8ABD:
     naam: Licentie
     beleidsdomein: ICT
@@ -10289,6 +10597,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_C0F1A08E_C6CD_4524_A2E0_0E5CA483DCFD:
     naam: Linkbaar CMDB-item
     beleidsdomein: ICT
@@ -10334,6 +10643,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een hardware- of softwareonderdeel dat een specifieke functie vervult binnen een netwerk om communicatie, gegevensuitwisseling of het beheer van netwerkverkeer mogelijk te maken.
+    tekst_reden: opmaak (Markdown) verwijderd
   EAID_354E5545_D067_4b81_9D1D_C5F5FFB532C7:
     naam: Notitie
     beleidsdomein: ICT
@@ -10422,6 +10734,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_BA2C3918_278E_49c7_A8C5_423F2D659450:
     naam: Servertypes
     beleidsdomein: ICT
@@ -10439,6 +10752,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_4E5F272E_00CA_481c_A51B_7D08B5E6B0A9:
     naam: Storing
     beleidsdomein: ICT
@@ -10448,6 +10762,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_DDD2167F_4A0F_468b_894E_6BB9ED9DA5E0:
     naam: Telefoniegegevens
     beleidsdomein: ICT
@@ -10499,6 +10814,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_F188F63C_0033_4164_9F73_413AE6943497:
     naam: Aandachtspunt
     beleidsdomein: Inburgering
@@ -10526,6 +10842,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Inburgeringsplichtige die als asielzoeker een verblijfsvergunning heeft gekregen.
+    tekst_reden: 'onvolledig: rechtmatig verblijf heeft elke inburgeringsplichtige; het onderscheid is de asielstatus. Hoofdletter verwijderd'
   EAID_09D462A9_94C8_4803_A0A0_B7DB4363B45D:
     naam: B1-route
     beleidsdomein: Inburgering
@@ -10551,6 +10870,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Brede intake
+    tekst_reden: hoofdletter in de naam
   EAID_AC2F4B40_AD01_0B7D_B713_7CBB564649D0:
     naam: ClassificatieArmTotUitstekend
     beleidsdomein: Inburgering
@@ -10620,6 +10942,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_D41DCE2D_4AD5_45b8_9527_EC416F4A4CC7:
     naam: Examenonderdeel
     beleidsdomein: Inburgering
@@ -10639,6 +10962,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Gezinsmigrant of overige migrant
+    bo_definitie: Inburgeringsplichtige die als gezinsmigrant of overige migrant naar Nederland is gekomen, en geen asielstatushouder is.
+    tekst_reden: modelleursnaam; de GGM-definitie is een modelleursnotitie (Object Inburgeraar is gespecialiseerd in …), geen definitie
   EAID_CEAAEBFB_9CB8_4c5e_98F7_11791C0A21D2:
     naam: Hoofddoel
     beleidsdomein: Inburgering
@@ -10666,6 +10993,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'inburgeringsplichtige die de gemeente begeleidt: een eigen begrip met een eigen werkwijze (brede intake, PIP)'
+    tekst_uit: ai
+    bo_definitie: Nieuwkomer die inburgeringsplichtig is en door de gemeente bij de inburgering wordt begeleid.
+    tekst_reden: de GGM-definitie beschrijft wat de gemeente doet, niet wie de inburgeraar is
   EAID_D9FAEFEC_2B8E_48dc_A1E8_E134754E9943:
     naam: InburgeringsAanbod
     beleidsdomein: Inburgering
@@ -10674,6 +11004,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Inburgeringsaanbod
+    tekst_reden: modelleursnaam
   EAID_E2C66E88_930E_460f_93F8_8CD160DCEE15:
     naam: Inburgeringsplicht
     beleidsdomein: Inburgering
@@ -10682,6 +11015,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_E07490AD_C5DE_4665_8540_92B19656A027:
     naam: Inburgeringstermijn
     beleidsdomein: Inburgering
@@ -10690,6 +11024,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_F9B2A863_63C8_4229_906A_D0891BB4F021:
     naam: Inburgeringstraject
     beleidsdomein: Inburgering
@@ -10699,6 +11034,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_7328FC95_FA03_405d_8EC4_5C4B3D5CF042:
     naam: Introductiemodule
     beleidsdomein: Inburgering
@@ -10717,6 +11053,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_2177E7F0_0F76_41b7_B5CA_5FE182355E94:
     naam: MAP
     beleidsdomein: Inburgering
@@ -10726,6 +11063,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_3F5932BD_C721_402d_8154_74A1CE097825:
     naam: Ontheffing
     beleidsdomein: Inburgering
@@ -10734,6 +11072,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Ontheffing inburgeringsplicht
+    tekst_reden: 'homoniem: Ontheffing in Werk is een ander begrip'
   EAID_AE33D54A_A105_4fac_B378_D5651B66F0F0:
     naam: Ontwikkelwens
     beleidsdomein: Inburgering
@@ -10760,6 +11101,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_783B026E_E993_467c_85E0_E90E9E01BAA0:
     naam: PVT
     beleidsdomein: Inburgering
@@ -10769,6 +11111,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_34632CBF_89DE_496f_9679_6EE3D724EC7F:
     naam: ParticipatieDeelname
     beleidsdomein: Inburgering
@@ -10982,6 +11325,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Voorbereiding op inburgering
+    tekst_reden: hoofdletter in de naam
   EAID_3BBDD95F_6586_4591_BBD0_D04D1CF2801E:
     naam: Vreemdeling
     beleidsdomein: Inburgering
@@ -11001,6 +11347,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Vrijstelling inburgeringsplicht
+    tekst_reden: 'homoniem: Vrijstelling in Leerplicht en Leerlingenvervoer is een ander begrip'
   EAID_45BB12F8_C796_43aa_A4D0_FDC724601EB9:
     naam: Werk
     beleidsdomein: Inburgering
@@ -11035,6 +11384,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: 'Procedure waarmee de gemeente een opdracht in de markt zet en een leverancier kiest: onderhands, nationaal of Europees.'
+    tekst_reden: onvolledige zin (Kan een … aanbesteding)
   EAID_01D90490_C76A_444a_BFCE_355AFC5FB012:
     naam: Aanbesteding Inhuur
     beleidsdomein: Inkoop
@@ -11044,6 +11396,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: aanbesteding voor inhuur, met publicatie, kandidaten en gunning
+    tekst_uit: ai
+    bo_naam: Aanbesteding inhuur
+    tekst_reden: hoofdletter in de naam
   EAID_B8B79BCE_8F87_46f7_BB15_288266799E56:
     naam: Aanbestedingsoort
     beleidsdomein: Inkoop
@@ -11071,6 +11426,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: aanvraag voor een inkooporder die als zaak wordt afgehandeld
+    tekst_uit: ai
+    bo_naam: Aanvraag inkooporder
+    bo_definitie: Intern verzoek om een inkooporder te plaatsen voor goederen of diensten.
+    tekst_reden: hoofdletter in de naam; de GGM-definitie noemt alleen het formulier
   EAID_6A4CF470_3B0E_4141_9DB6_C9E8A525CB49:
     naam: CPV-code
     beleidsdomein: Inkoop
@@ -11100,6 +11459,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_B598FF22_CDD0_486f_B528_99421D0FA608:
     naam: FormulierInhuur
     beleidsdomein: Inkoop
@@ -11129,6 +11489,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Besluit waarmee de gemeente een opdracht na een aanbesteding, of voor de levering van personeel, aan een leverancier toekent.
+    tekst_reden: onvolledige zin; omschrijft gunning met gunning
   EAID_170AF8F5_8952_407a_91C4_EAF910DE3304:
     naam: Inkooppakket
     beleidsdomein: Inkoop
@@ -11156,6 +11519,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Aanbestedingsinschrijving
+    tekst_reden: 'homoniem: Inschrijving in Onderwijs is een ander begrip'
   EAID_75B4E818_5ECD_45c5_98F9_66F57FC6117E:
     naam: Kandidaat
     beleidsdomein: Inkoop
@@ -11185,15 +11551,22 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_BF21FFA3_3EA6_410a_BC65_7BE5547646B6:
     naam: Offerte
     beleidsdomein: Inkoop
     bronnen:
       oud: bo
       ba: bo
-    bo: ja
-    grond: oordeel
-    reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    bo: nee
+    grond: besluit
+    type: Variant
+    variant_van: EAID_B259BE5F_AC3A_4e0f_A149_D1F165277CC2
+    reden: 'duplicaat: dezelfde definitie als Offerte in RGBZPlus, dat het BO draagt (besluit 3, Duplicaten)'
+    besluit:
+      datum: '2026-12-19'
+      bo: nee
+      toelichting: Variant van Offerte (RGBZPlus); het oude BO in GEMMA gaat naar de eenmalige opruiming.
   EAID_1EF1AC66_9563_4cdd_AE78_0878D651907A:
     naam: Offerteaanvraag
     beleidsdomein: Inkoop
@@ -11203,6 +11576,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: offerteaanvraag aan leveranciers, met eigen sluitingsdatum
+    tekst_uit: ai
+    bo_definitie: Verzoek van de gemeente aan een of meer leveranciers om een offerte uit te brengen.
+    tekst_reden: onvolledig (aanbesteding bij inschrijving); attributen datumAanvraag, datumSluiting, relatie gericht aan Leverancier
   EAID_87322382_E60F_4d0e_93B0_6628D3CC964B:
     naam: Opdrachtcategorie
     beleidsdomein: Inkoop
@@ -11328,6 +11704,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_07F40D10_74AC_4f56_8B71_A236A63C2122:
     naam: Aanvraag Leerlingenvervoer
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11337,6 +11714,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Aanvraag leerlingenvervoer
+    tekst_reden: hoofdletter in de naam
   EAID_66E2B5BA_44A0_4fde_AE33_E211EE4832C2:
     naam: AanvraagOfMelding
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11368,6 +11748,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Beschikking leerlingenvervoer
+    tekst_reden: hoofdletter in de naam
   EAID_B65280CD_3429_4966_AD2D_CB3EE76EE2E8:
     naam: Beslissing
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11377,6 +11760,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: beslissing van de leerplichtambtenaar over een leerling; supertype van 5 soorten
+    tekst_uit: ai
+    bo_naam: Beslissing leerplicht
+    bo_definitie: Beslissing van de leerplichtambtenaar over een leerling, bijvoorbeeld op een aanvraag om verlof.
+    tekst_reden: 'de GGM-definitie is een algemene beslistheoretische omschrijving; dit object hoort bij de leerplichtambtenaar, een leerling, een school en een aanvraag of melding. De naam Beslissing is te algemeen. Overwogen namen: Leerplichtbeslissing'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_90E49701_2A06_4669_9199_6FCFDFCA707A:
     naam: Doorgeleiding OM
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11401,6 +11791,10 @@ entiteiten:
       datum: '2026-12-19'
       bo: ja
       toelichting: eigen begrip met eigen werkwijze en afdoening
+    tekst_uit: ai
+    bo_naam: Halt-verwijzing
+    bo_definitie: Verwijzing van een jongere van 12 tot 18 jaar die een licht strafbaar feit heeft gepleegd naar Halt.
+    tekst_reden: schrijfwijze Halt; de GGM-definitie beschrijft de jongeren, niet de verwijzing
   EAID_07FE66E8_8316_406b_A590_922C2E7B4305:
     naam: Klacht Leerlingenvervoer
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11410,6 +11804,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: klacht over het leerlingenvervoer die de gemeente behandelt
+    tekst_uit: ai
+    bo_naam: Klacht leerlingenvervoer
+    tekst_reden: hoofdletter in de naam
   EAID_B369B374_F560_4ea6_9A8B_DBBCB4961EFF:
     naam: Leerplichtambtenaar
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11419,6 +11816,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_697F1730_B439_4b35_8799_1B2E9AB04548:
     naam: Procesverbaal Onderwijs
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11428,6 +11826,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Proces-verbaal onderwijs
+    bo_definitie: Een officieel document dat een overtreding van de Leerplichtwet vastlegt.
+    tekst_reden: spelling (proces-verbaal, Leerplichtwet)
   EAID_BA10C3E6_8F44_4f8d_B532_DED61E368F5E:
     naam: Sanctiesoort
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11456,6 +11858,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_252C70B1_4E02_4033_B2B5_86F65496D7AB:
     naam: Verzuimmelding
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11465,6 +11868,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_0060D931_6BBA_480d_ADCA_0A74908C39A4:
     naam: Verzuimsoort
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11482,6 +11886,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Vrijstelling leerplicht
+    tekst_reden: 'homoniem: Vrijstelling in Inburgering is een ander begrip'
   EAID_BAB0BE8C_4084_4618_BAC0_50B383B94D79:
     naam: Vrijstellingsoort
     beleidsdomein: Leerplicht en Leerlingenvervoer
@@ -11499,6 +11906,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: ziekmelding die het leerlingenvervoer van een leerling stopt
+    tekst_uit: ai
+    bo_naam: Ziekmelding leerlingenvervoer
+    tekst_reden: hoofdletter in de naam
   EAID_C00A2866_8F7D_4be3_A676_794C9A477556:
     naam: Aantal Gehinderden
     beleidsdomein: Mobiliteit
@@ -11532,6 +11942,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_94230A7B_8876_4a0b_B660_424E397045B2:
     naam: Stremmingstatus
     beleidsdomein: Mobiliteit
@@ -11559,6 +11970,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_B825D33A_6DCE_4263_A031_E6E92C4EE86B:
     naam: StrooirouteUitvoering
     beleidsdomein: Mobiliteit
@@ -11588,6 +12000,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_DBE739FD_EBC4_4650_8A2B_714294A63A73:
     naam: Verkeerstelling
     beleidsdomein: Mobiliteit
@@ -11597,6 +12010,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_F4FD02F2_9FFA_4a35_BA32_B4CDE4002E7A:
     naam: Component
     beleidsdomein: Model Inkomen
@@ -11635,6 +12049,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_AF18E7D3_279D_4323_B785_6C75B4701430:
     naam: Inkomensvoorzieningsoort
     beleidsdomein: Model Inkomen
@@ -11680,6 +12095,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: regeling voor inkomensondersteuning die aan een cliënt is toegekend, met looptijd
+    tekst_uit: ai
+    bo_naam: Inkomensregeling
+    tekst_reden: 'homoniem: Regeling is in deze wiki de wet of verordening (de GGM-entiteit Regeling in Inkomen is daar als homoniem benoemd)'
   EAID_14D3C960_5EF2_433c_8E1C_B493974280E2:
     naam: Regelingsoort
     beleidsdomein: Model Inkomen
@@ -11719,6 +12137,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Beschermde status
+    bo_definitie: Status van de bescherming van een monument. Een monument of erfgoed is een overblijfsel van kunst, cultuur, architectuur of nijverheid dat van algemeen belang wordt geacht vanwege de historische, volkskundige, artistieke, wetenschappelijke, industrieel-archeologische of andere sociaal-culturele waarde. Een rijks-, provinciaal of gemeentelijk monument is beschermd op grond van een besluit van respectievelijk het Ministerie van OCW, de provincie of de gemeente.
+    tekst_reden: hoofdletter in de naam; de laatste zin was onaf (eindigde op een komma)
   EAID_4AD539EC_A308_43da_B025_17A1647303F3:
     naam: Bouwactiviteit
     beleidsdomein: Monumenten
@@ -11796,6 +12218,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: verkoop aan de balie van een museum, met prijs en kanaal
+    tekst_uit: ai
+    bo_definitie: Verkoop van een product, zoals een toegangskaartje, aan de balie van een museum.
+    tekst_reden: onvolledig (verkoop aan de balie)
   EAID_90E24064_EBB7_4ffc_9640_F7C31678899F:
     naam: Balieverkoop Entreekaart
     beleidsdomein: Musea
@@ -11816,6 +12241,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Belanghebbende museumobject
+    bo_definitie: Persoon of organisatie met een belang in een museumobject, zoals de eigenaar of de bruikleengever, in een periode.
+    tekst_reden: de GGM-definitie is die van een belanghebbende bij een besluit (Awb); dit object heeft een museumobject, met een begin- en einddatum. De naam botst met de belanghebbende uit de Awb
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_452312FD_05FB_4abc_A48B_C605F7E3E193:
     naam: Bruikleen
     beleidsdomein: Musea
@@ -11825,6 +12257,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: bruikleen van een museumobject, met aanvraag, toestemming en looptijd
+    tekst_uit: ggm
   EAID_6DC28A18_DF54_4b92_A592_5F717935CA67:
     naam: Collectie
     beleidsdomein: Musea
@@ -11834,6 +12267,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_0598561F_667E_4926_9BF5_66A928358E9F:
     naam: Doelgroep
     beleidsdomein: Musea
@@ -11863,6 +12297,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: incident met schade aan een museumobject, dat het museum registreert
+    tekst_uit: ai
+    bo_naam: Museumincident
+    tekst_reden: 'homoniem: Incident in Sociaal Domein Generiek is een ander begrip'
   EAID_68C42EEA_6985_483e_99E6_E0F1FB71D622:
     naam: Lener
     beleidsdomein: Musea
@@ -11897,6 +12334,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Beschrijving van een fenomeen in de werkelijkheid met een zekere cultuurhistorische waarde die deel uitmaakt van de cultuurhistorische objectindex. Een museumobject kan gedefinieerd worden als een object met betrekking tot gebouwd, archeologisch, roerend of cultuurlandschappelijk erfgoed. Denk hierbij bijvoorbeeld aan een gebouwd of archeologisch rijksmonument, een schilderij of een beschermd stads- of dorpsgezicht.
+    tekst_reden: tikfouten (culthuurhistorisch, gedifiniëerd)
   EAID_C73389B7_7BCD_4496_888B_6ABEE9DE01FB:
     naam: Museumrelatie
     beleidsdomein: Musea
@@ -11968,6 +12408,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: programma van een museum in een periode, met activiteiten en kostenplaats
+    tekst_uit: ai
+    bo_naam: Museumprogramma
+    tekst_reden: 'homoniem: Programma in Organisatie-indeling is een ander begrip'
   EAID_43EF5733_B976_4f21_9906_5349FD861BB5:
     naam: Programmasoort
     beleidsdomein: Musea
@@ -11999,6 +12442,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: reservering van een zaal, voorziening of activiteit
+    tekst_uit: ggm
   EAID_2EE54C3D_0D8B_440e_A4A4_031273313901:
     naam: Rondleiding
     beleidsdomein: Musea
@@ -12039,6 +12483,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: tentoonstelling van een museum, met looptijd, bruiklenen en samensteller
+    tekst_uit: ggm
   EAID_8D3666E3_F2DA_4cba_BF67_EFED9AAD97CC:
     naam: Voorziening
     beleidsdomein: Musea
@@ -12101,6 +12546,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een boete is de uitkomst van een onderzoek naar rechtmatigheid. Dit leidt in principe tot een terug te vorderen bedrag.
+    tekst_reden: de GGM-definitie bevat na deze twee zinnen een modelleursverantwoording met tikfouten (ondekte, geschifte)
   EAID_1D94B6F9_A6B8_61DD_699A_26EBD16356DE:
     naam: CodeRedenMaatregel
     beleidsdomein: Normafwijking
@@ -12115,6 +12563,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een besluit of handeling waarmee een bestuursorgaan of rechter ingrijpt om een doel te bereiken, een probleem op te lossen of een regel te handhaven.
+    tekst_reden: opmaak (Markdown) verwijderd
   EAID_032C6459_3922_4AEF_0D73_262C4A138E25:
     naam: Maatregel op uitkering
     beleidsdomein: Normafwijking
@@ -12133,6 +12584,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het constateren dat een bijstandsgerechtigde afwijkt van de verplichtingen die verbonden zijn aan het recht op bijstand (bijvoorbeeld de arbeids- of inlichtingenplicht), wat aanleiding kan geven tot een maatregel op de uitkering.
+    tekst_reden: opmaak (Markdown) verwijderd
   EAID_231CC1D3_9912_6C4E_A5C8_26EBD1638FD6:
     naam: Predicaat
     beleidsdomein: Normafwijking
@@ -12166,6 +12620,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_E93E03EF_259F_4bda_A875_A0E60CB18E89:
     naam: Beperkingsgebied
     beleidsdomein: Omgevingswet
@@ -12186,6 +12641,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Bevoegd gezag
+    tekst_reden: hoofdletter in de naam
   EAID_C2A7756C_87E9_44f0_85A9_673F3956BB48:
     naam: Conclusie
     beleidsdomein: Omgevingswet
@@ -12225,6 +12683,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_02BDED5E_9106_4aed_94C2_513689353284:
     naam: Gemachtigde
     beleidsdomein: Omgevingswet
@@ -12266,6 +12725,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_A6C71E4C_CB46_41ae_8A61_C8080BB92A55:
     naam: Instructieregel
     beleidsdomein: Omgevingswet
@@ -12286,6 +12746,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Juridische regel
+    tekst_reden: hoofdletter in de naam
   EAID_45591365_C55F_4735_9533_D3BBB0AB6571:
     naam: Maatregelen
     beleidsdomein: Omgevingswet
@@ -12306,6 +12769,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: omgevingswaarde of omgevingsnorm die de gemeente in het omgevingsplan vastlegt
+    tekst_uit: ggm
   EAID_58656D46_644B_4779_A473_739C5636BA0A:
     naam: Normwaarde
     beleidsdomein: Omgevingswet
@@ -12325,6 +12789,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: omgevingsdocument (zoals het omgevingsplan) dat de gemeente vaststelt
+    tekst_uit: ggm
   EAID_F90F8E5E_7402_4c44_AC69_91A4175E5D47:
     naam: Omgevingsnorm
     beleidsdomein: Omgevingswet
@@ -12334,6 +12799,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_6B1F7274_19A7_4349_835E_85CBEFFEE35A:
     naam: Omgevingswaarde
     beleidsdomein: Omgevingswet
@@ -12343,6 +12809,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_2FC6C6EB_DF35_49e6_9694_1B8BD53537B0:
     naam: Omgevingswaarderegel
     beleidsdomein: Omgevingswet
@@ -12435,6 +12902,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Toepasbare regel
+    bo_definitie: Regel, afgeleid uit juridische regels, waarmee een vragenboom bepaalt of een vergunning of melding nodig is en welke gegevens en documenten moeten worden aangeleverd.
+    tekst_reden: hoofdletter in de naam; de GGM-definitie is een modelleursnotitie met voorbeelden
   EAID_3120D398_95C1_42fe_B10F_4F3B6BF15D1A:
     naam: ToepasbareRegelBestand
     beleidsdomein: Omgevingswet
@@ -12482,6 +12953,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: verzoek aan het bevoegd gezag (aanvraag of melding via het Omgevingsloket), met eigen behandeling
+    tekst_uit: ai
+    bo_definitie: Een vraag aan het bevoegd gezag om een specifiek product of een specifieke dienst te leveren.
+    tekst_reden: tikfout (speficieke)
   EAID_0B7DA4A7_C2D9_45c8_B957_94DFFB63FA25:
     naam: Vraag Classificatie
     beleidsdomein: Omgevingswet
@@ -12499,6 +12973,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Onderwijsinschrijving
+    tekst_reden: 'homoniem: Inschrijving in Inkoop is een ander begrip'
   EAID_D7ECEB92_BE50_4e30_9F27_54A008BC75DF:
     naam: Leerjaar
     beleidsdomein: Onderwijs
@@ -12518,6 +12995,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_3119A4DB_BB23_4adc_98BD_82F2D7996C6B:
     naam: Locatie
     beleidsdomein: Onderwijs
@@ -12586,6 +13064,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Ouder of verzorger
+    tekst_reden: hoofdletters in de naam
   EAID_32DFC5DD_79D9_45d5_8F9D_7D5125961817:
     naam: School
     beleidsdomein: Onderwijs
@@ -12595,6 +13076,12 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Onderwijsinstelling of een vestiging daarvan waar leerlingen onderwijs volgen.
+    tekst_reden: 'de GGM-definitie (een gebouw) past niet bij de relaties: een school heeft inschrijvingen, uitschrijvingen, verzuimmeldingen en een onderwijssoort'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_E8301577_1A49_43cf_A2CA_0F042584EBB3:
     naam: Startkwalificatie
     beleidsdomein: Onderwijs
@@ -12614,6 +13101,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Beëindiging van een inschrijving van een leerling bij een school.
+    tekst_reden: spelling (Beeindiging)
   EAID_0E19C86B_9088_41bd_9DD0_15094426570E:
     naam: Programma
     beleidsdomein: Organisatie-indeling
@@ -12623,6 +13113,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: programma dat samenhangende projecten coördineert
+    tekst_uit: ai
+    bo_definitie: Een tijdelijke, flexibele organisatiestructuur, die is opgezet om de implementatie van een verzameling met elkaar samenhangende projecten en activiteiten te coördineren, te sturen en te controleren teneinde te zorgen voor de realisatie van de eindresultaten en benefits die zijn gerelateerd aan de strategische doelstellingen van de organisatie.
+    tekst_reden: verkeerde tekens (co√∂rdineren)
   EAID_7087D528_7024_4569_876A_C4605A00546D:
     naam: Project
     beleidsdomein: Organisatie-indeling
@@ -12632,6 +13125,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_6C283ABA_C1A3_465b_B267_39E75D06E41F:
     naam: Belprovider
     beleidsdomein: Parkeren
@@ -12660,6 +13154,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: administratieve sanctie (Wet Mulder) voor parkeren, die de gemeente oplegt; de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ai
+    bo_naam: Mulderfeit
+    tekst_reden: modelleursnaam
   EAID_4957AC99_3F36_4959_A210_9EC6759B87F8:
     naam: Naheffing
     beleidsdomein: Parkeren
@@ -12669,6 +13166,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_8F492648_6EF2_4f8a_87C9_2440230D4137:
     naam: Parkeergarage
     beleidsdomein: Parkeren
@@ -12678,6 +13176,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_9E0936E5_6B50_4205_BA5D_FEB80486D6F1:
     naam: Parkeerrecht
     beleidsdomein: Parkeren
@@ -12687,6 +13186,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_653EEEA7_ED82_427d_BD72_86C847793AD6:
     naam: Parkeerscan
     beleidsdomein: Parkeren
@@ -12696,6 +13196,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_FF448272_AB9D_4ec9_B4BE_E60E2552817A:
     naam: Parkeervergunning
     beleidsdomein: Parkeren
@@ -12705,6 +13206,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Officiële toestemming om op een bepaalde plek te parkeren.
+    tekst_reden: spelling (Officiele) en spreektaal
   EAID_5E5C58AD_1634_4656_A183_EBA00F18F30E:
     naam: Parkeervlak
     beleidsdomein: Parkeren
@@ -12714,6 +13218,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_27219A32_3B52_4f54_AA67_A972F4B7D9D0:
     naam: Parkeerzone
     beleidsdomein: Parkeren
@@ -12723,6 +13228,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_209ACADD_34C7_4dc8_90AD_C6B3E092FBFD:
     naam: Productgroep
     beleidsdomein: Parkeren
@@ -12762,6 +13268,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_5DD4AE03_667C_45b9_A46A_320077AC2926:
     naam: Zonesoort
     beleidsdomein: Parkeren
@@ -12806,6 +13313,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Reeks opeenvolgend uit te voeren activiteiten die bijdraagt aan een specifiek resultaat, zoals de levering van een product of dienst.
+    tekst_reden: tikfout (product of product of dienst)
   EAID_14E4AF23_21E9_412a_B78D_C208EE9F419D:
     naam: Bedrijfsprocestype
     beleidsdomein: RGBZPlus
@@ -12825,6 +13335,8 @@ entiteiten:
       ba: bo
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Schriftelijke beslissing van een bestuursorgaan met rechtsgevolg, voor een concreet geval of van algemene strekking.
   EAID_922D3938_A0EA_42bf_9EFC_23A6A236AF9B:
     naam: Besluittype
     beleidsdomein: RGBZPlus
@@ -12844,6 +13356,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het overhandigen of overboeken van geld in ruil voor een goed of dienst.
+    tekst_reden: tikfout (onderhandigen)
   EAID_16FB8171_A9ED_4027_A663_C035509501C8:
     naam: Betrokkene
     beleidsdomein: RGBZPlus
@@ -12903,6 +13418,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_77C7D6B6_44DE_44c0_A662_8E1A0A226EA8:
     naam: Documenttype
     beleidsdomein: RGBZPlus
@@ -12951,6 +13467,8 @@ entiteiten:
       ba: bo
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Een door de overheid opgelegde verplichting tot betaling.
   EAID_D73AFAEC_3BF1_4309_93FE_5354EF26DA51:
     naam: Identificatiekenmerk
     beleidsdomein: RGBZPlus
@@ -12989,6 +13507,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Contactmoment tussen een klant en de gemeente dat werkelijk heeft plaatsgevonden, bijvoorbeeld aan de balie of aan de telefoon.
+    tekst_reden: de GGM-definitie is een uitweiding over balieafspraken en telefoontjes
   EAID_3D63DBCE_3FD5_4988_81D5_93A2D01A9D99:
     naam: MaterieleHistorie
     beleidsdomein: RGBZPlus
@@ -13008,6 +13529,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_91F9D39E_0322_42c6_AE7F_5027B36F3EC3:
     naam: Object
     beleidsdomein: RGBZPlus
@@ -13024,11 +13546,14 @@ entiteiten:
     bronnen:
       oud: bo
       ba: duplicaat
-    bo: nee
-    grond: oordeel
-    type: Variant
-    variant_van: EAID_BF21FFA3_3EA6_410a_BC65_7BE5547646B6
-    reden: 'duplicaat: dezelfde definitie als Offerte in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
+    bo: ja
+    grond: besluit
+    reden: Offerte is een algemeen begrip; van de duplicaten draagt de entiteit in een kern-package het BO (besluit 3, Duplicaten)
+    besluit:
+      datum: '2026-12-19'
+      bo: ja
+      toelichting: BO in RGBZPlus volgens de volgorde voor duplicaten in besluit 3; Offerte in Inkoop en Vastgoed zijn er een Variant van.
+    tekst_uit: ggm
   EAID_8EF0E043_5575_42fe_B2E7_81D8F12ADC77:
     naam: OpschortingZaak
     beleidsdomein: RGBZPlus
@@ -13047,6 +13572,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Organisatorische eenheid
+    tekst_reden: modelleursnaam
   EAID_1C092D44_571B_4903_BE7C_274931EB1A80:
     naam: RSGB
     beleidsdomein: RGBZPlus
@@ -13162,6 +13690,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_7210A379_17EE_4143_A106_ECD9414B2A0D:
     naam: Zaaktype
     beleidsdomein: RGBZPlus
@@ -13171,6 +13700,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: zaaktype uit de zaaktypecatalogus die de gemeente beheert, met eigen versies; de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ggm
   EAID_47EA6A95_24DD_4ff9_BC2C_1B9BBC08C694:
     naam: ''
     beleidsdomein: RSGBPlus
@@ -13279,6 +13809,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_C1542AC8_2F3C_4e62_ADFA_A9FB3358DAB1:
     naam: Appartementsrechtsplitsing
     beleidsdomein: RSGBPlus
@@ -13346,6 +13877,8 @@ entiteiten:
       ba: ondersteunend
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Adres waar post voor een ingeschreven persoon zonder woonadres in ontvangst wordt genomen door een briefadresgever.
   EAID_67CC2144_6B88_433c_853D_07379C66D6CF:
     naam: Buurt
     beleidsdomein: RSGBPlus
@@ -13513,6 +14046,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_593847E0_1DB5_4db9_89D0_BDBAA608A143:
     naam: Huishoudensoort
     beleidsdomein: RSGBPlus
@@ -13536,6 +14070,9 @@ entiteiten:
       ba: nvt
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_naam: Ingeschreven persoon
+    bo_definitie: Persoon die in de basisregistratie personen is ingeschreven, als ingezetene of als niet-ingezetene.
   EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E:
     naam: Ingezetene
     beleidsdomein: RSGBPlus
@@ -13545,6 +14082,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_4DA0EB59_963C_4558_B763_44F542BC8D89:
     naam: Inrichtingselement
     beleidsdomein: RSGBPlus
@@ -13564,6 +14102,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Kadastraal perceel
+    tekst_reden: modelleursnaam
   EAID_51BA37A4_2E1D_4704_9153_02759084D5E2:
     naam: KadastraleGemeente
     beleidsdomein: RSGBPlus
@@ -13583,6 +14124,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'kadastrale onroerende zaak: een begrip dat gemeenten kennen (WOZ, grondzaken); supertype van perceel en appartementsrecht'
+    tekst_uit: ai
+    bo_naam: Kadastrale onroerende zaak
+    tekst_reden: modelleursnaam
   EAID_0BC18F79_3560_4e43_8154_7CCDC7D67A03:
     naam: KadastraleOnroerendeZaakAantekening
     beleidsdomein: RSGBPlus
@@ -13670,6 +14214,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Maatschappelijke activiteit
+    tekst_reden: modelleursnaam
   EAID_21BC7953_0237_44c7_ACA5_8A8BC7AE96AD:
     naam: MigratieIngeschrevenNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -13715,6 +14262,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: nationaliteit van een natuurlijk persoon in de BRP, met verkrijging en verlies
+    tekst_uit: ggm
   EAID_71B3BE0D_2BF9_4740_9597_A0EEC75AFE9B:
     naam: Nationaliteit
     beleidsdomein: RSGBPlus
@@ -13743,6 +14291,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Natuurlijk persoon
+    bo_definitie: Een mens als drager van rechten en plichten, ingeschreven in de basisregistratie personen of niet.
+    tekst_reden: modelleursnaam; de GGM-definitie noemt alleen de subtypen
   EAID_BA5F2281_466D_4c69_9EB8_D10614C5CD8E:
     naam: NederlandseNationaliteitIngeschrevenPersoon
     beleidsdomein: RSGBPlus
@@ -13753,6 +14305,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: het goedgekeurde wiki-element Nederlanderschap matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO
+    tekst_uit: wiki
+    bo_naam: Nederlanderschap
+    bo_definitie: De Nederlandse nationaliteit van een persoon, verkregen van rechtswege, door optie of door naturalisatie, tot het verlies ervan.
   EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8:
     naam: NietNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -13762,6 +14317,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Niet-natuurlijk persoon
+    bo_definitie: Een rechtspersoon, samenwerkingsverband of andere organisatie die rechten en plichten kan hebben, ingeschreven in het Handelsregister of buitenlands.
+    tekst_reden: modelleursnaam; de GGM-definitie noemt alleen de subtypen
   EAID_31A87864_6CE0_4e93_A493_ECD0FBDD4461:
     naam: Nummeraanduiding
     beleidsdomein: RSGBPlus
@@ -14047,6 +14606,13 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Persoon
+    bo_definitie: Een natuurlijk persoon of een niet-natuurlijk persoon.
+    tekst_reden: 'de GGM-naam Rechtspersoon is in het recht een niet-natuurlijk persoon (BW boek 2), terwijl dit object ook natuurlijke personen omvat; het RSGB noemt het Subject. Overwogen namen: Subject (RSGB), Rechtssubject'
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_61D1E99C_DF5E_48ee_8BAB_4ACA1745BC7C:
     naam: RedenVerkrijgingNationaliteit
     beleidsdomein: RSGBPlus
@@ -14074,6 +14640,8 @@ entiteiten:
       ba: bo
     bo: ja
     grond: wiki
+    tekst_uit: wiki
+    bo_definitie: Document van het Koninkrijk op naam van een persoon waarmee hij kan reizen en zich kan identificeren, zoals een paspoort of identiteitskaart.
   EAID_6B9EC881_1112_44bc_B114_203A793A54B1:
     naam: Reisdocumentsoort
     beleidsdomein: RSGBPlus
@@ -14248,6 +14816,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_EE07AE43_1825_4377_9984_9636AB015C11:
     naam: Tunneldeel
     beleidsdomein: RSGBPlus
@@ -14324,6 +14893,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: het goedgekeurde wiki-element Verblijfplaats matcht hierop; het GGM heeft het als groepattribuutsoort, maar de wiki ziet het als BO
+    tekst_uit: wiki
+    bo_naam: Verblijfplaats
+    bo_definitie: Het adres waar een ingeschreven persoon woont of, zonder woonadres, zijn post ontvangt, met de periode waarin dat adres geldt.
   EAID_A33151CE_37B2_4026_B0AF_B541687B5B7C:
     naam: Verblijfsobject
     beleidsdomein: RSGBPlus
@@ -14362,6 +14934,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: verblijfstitel van een vreemdeling in de BRP, met ingang en einde
+    tekst_uit: ai
+    bo_definitie: Rechtsgrond op basis waarvan iemand bevoegd is in een land te verblijven.
+    tekst_reden: de GGM-definitie bevat een modelleursopmerking (Key2Burgerzaken, RSGB 3.0)
   EAID_8E090A86_8095_458c_B162_B09982158CD5:
     naam: VerstrekkingsbeperkingPartieelIngeschrevenNatuurlijkPersoon
     beleidsdomein: RSGBPlus
@@ -14380,6 +14955,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_D8154D91_27A5_4cc1_9B52_639BF24CAC29:
     naam: WOZ-Deelobjectcode
     beleidsdomein: RSGBPlus
@@ -14398,6 +14974,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: WOZ-waarde die de gemeente per peildatum vaststelt en beschikt, met eigen bezwaar; de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ai
+    bo_naam: WOZ-waarde
+    tekst_reden: hoofdletter in de naam
   EAID_EEC30588_0E12_41c9_977E_C885A0A7EDC3:
     naam: WOZ-deelobject
     beleidsdomein: RSGBPlus
@@ -14407,6 +14986,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_CB7BA76D_0793_4d5a_9596_533C5BC56BBF:
     naam: WOZ-object
     beleidsdomein: RSGBPlus
@@ -14416,6 +14996,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_FD0B5F4D_AE9B_47bd_8C60_031D21AC24B1:
     naam: Waterdeel
     beleidsdomein: RSGBPlus
@@ -14469,6 +15050,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_3397A5B5_E789_46e6_8559_C528EA55F830:
     naam: Zekerheidsrecht
     beleidsdomein: RSGBPlus
@@ -14478,6 +15060,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_E5990F7B_3BD5_4e8f_9595_1F50FD952BD5:
     naam: aanduidingEigenaarGebruiker
     beleidsdomein: RSGBPlus
@@ -15391,6 +15974,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: digitale werkomgeving van een team (zoals een Teams- of SharePoint-site) die de gemeente beheert en archiveert
+    tekst_uit: ggm
   EAID_974226A0_B4D1_4483_9AD8_B631AE501F11:
     naam: Team
     beleidsdomein: Samenwerkomgeving
@@ -15464,6 +16048,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Persoon bij een organisatie, zoals een schuldhulporganisatie, die het aanspreekpunt is voor de gemeente.
+    tekst_reden: de GGM-definitie omschrijft contactpersoon met contactpersoon
   EAID_0E3205DA_BC88_425b_AF68_882BFB316812:
     naam: Crisisinterventie
     beleidsdomein: Schuldhulpverlening
@@ -15573,6 +16160,9 @@ entiteiten:
       datum: '2026-12-19'
       bo: ja
       toelichting: momentopname met geldigheid die de cliëntgegevens bundelt; blijft BO
+    tekst_uit: ai
+    bo_definitie: De combinatie van factoren zoals schulden, ondernemerschap, een partner en inkomen, die samen de sociale en economische omstandigheden van een persoon bepalen.
+    tekst_reden: de tweede zin van de GGM-definitie is een modelleursopmerking
   EAID_7DB7BC6B_DEB8_41d4_B5B2_F2DB9ABAFBF7:
     naam: Model Vroegsignalering
     beleidsdomein: Schuldhulpverlening
@@ -15588,6 +16178,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Afkoelingsperiode van hoogstens zes maanden, op verzoek uitgesproken door de rechter, waarin een schuldeiser zijn inningsmogelijkheden niet mag gebruiken, zodat het minnelijk traject kan doorgaan.
+    tekst_reden: de GGM-definitie begint met de datum van het verzoek en is een uitleg in meer zinnen
   EAID_551A527B_A2E2_4409_968B_D1BE4612EB3C:
     naam: Nazorg
     beleidsdomein: Schuldhulpverlening
@@ -15607,6 +16200,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een individu dat goederen of diensten levert aan anderen om winst te maken.
+    tekst_reden: tikfout (die die)
   EAID_7E274EE0_FB77_43ef_ABCB_91ACF0ACD469:
     naam: Oplossing
     beleidsdomein: Schuldhulpverlening
@@ -15647,6 +16243,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: plan van aanpak in de schuldhulpverlening, dat de Wgs voorschrijft en dat de gemeente vaststelt
+    tekst_uit: ai
+    bo_naam: Plan van aanpak
+    bo_definitie: Document met de hulpvraag van de persoon, de voorgestelde ondersteuning, eventuele doorverwijzingen en de voorwaarden voor schuldhulpverlening.
+    tekst_reden: modelleursnaam; de GGM-definitie is een opsomming met opmaaktekens en spreektaal
   EAID_93E12A3E_71E3_431e_9871_BF6075EAAEF1:
     naam: Schuld
     beleidsdomein: Schuldhulpverlening
@@ -15656,6 +16256,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een schuld is een financiële verplichting waarbij een persoon nu of in de toekomst een bedrag moet betalen aan een derde. In het kader van schuldhulpverlening wordt over een schuld gesproken als de persoon niet aan deze verplichting kan voldoen.
+    tekst_reden: leesteken (dubbele punt aan het eind)
   EAID_DCDAD212_479E_4fc3_B886_585AE57D8C21:
     naam: Schuldeiser
     beleidsdomein: Schuldhulpverlening
@@ -15665,6 +16268,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_A947042E_7CA6_44f8_902A_1C1185A391F6:
     naam: Schuldhulporganisatie
     beleidsdomein: Schuldhulpverlening
@@ -15685,6 +16289,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het geheel van stappen in de schuldhulpverlening aan een persoon, van aanmelding en stabilisatie tot schuldregeling en nazorg.
+    tekst_reden: de GGM-definitie is een algemene omschrijving van een traject; relaties bevat Aanmelding, Stabilisatie, Schuldregeling, Nazorg
   EAID_652A68C3_618E_4050_AD4C_E43469A7558C:
     naam: Schuldregeling
     beleidsdomein: Schuldhulpverlening
@@ -15694,6 +16301,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_B0384246_6784_4724_B538_CE18197061CD:
     naam: Stabilisatie
     beleidsdomein: Schuldhulpverlening
@@ -15739,6 +16347,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Traject onder de Wet schuldsanering natuurlijke personen (Wsnp) waarin iemand met problematische schulden onder toezicht van een bewindvoerder zo veel mogelijk aflost en daarna een schone lei kan krijgen.
+    tekst_reden: de GGM-definitie omschrijft de wet, niet het traject, met een taalfout (een wettelijk regeling)
   EAID_64E76A72_8E62_45fb_A144_149EFDB5EB46:
     naam: WSNP-verklaring
     beleidsdomein: Schuldhulpverlening
@@ -15752,6 +16363,7 @@ entiteiten:
       datum: '2026-12-19'
       bo: ja
       toelichting: eigen document met eigen levenscyclus
+    tekst_uit: ggm
   EAID_DBFDE0B1_FF6D_422f_BDDA_42ED8A172260:
     naam: Woningbezit
     beleidsdomein: Schuldhulpverlening
@@ -15900,6 +16512,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Cliënt
+    tekst_reden: spelling (Client)
   EAID_276E1BF9_E902_4303_A9E7_048627E0DC84:
     naam: Clientbegeleider
     beleidsdomein: Sociaal Domein Generiek
@@ -15909,6 +16524,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Cliëntbegeleider
+    bo_definitie: De persoon die verantwoordelijk is voor het opstellen en uitvoeren van het ondersteuningsplan in samenwerking met de cliënt en personen uit zijn of haar omgeving.
+    tekst_reden: spelling (Client, samenwering)
   EAID_0B35B810_5B49_6EF7_F1E9_2871B3C11F1D:
     naam: CodeSoortVrijlating
     beleidsdomein: Sociaal Domein Generiek
@@ -15937,6 +16556,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het deel van het inkomen of vermogen van een persoon dat hij zelf kan bijdragen in de kosten, bijvoorbeeld van bijzondere bijstand, vastgesteld voor een jaar.
+    tekst_reden: de GGM-definitie bevat vraagtekens, spreektaal en een modelleursopmerking
   EAID_0de9912b_3c6f_4d8a_b2b1_67de0c81ae16:
     naam: Draagkrachtregime
     beleidsdomein: Sociaal Domein Generiek
@@ -15967,6 +16589,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Bedrag dat een persoon zelf betaalt in de kosten van een voorziening, bijvoorbeeld via het CAK of voor kinderopvang.
+    tekst_reden: de GGM-definitie omschrijft eigen bijdrage met eigen bijdrage
   EAID_28BCD751_DDE7_42b6_9E6B_579B382BC84A:
     naam: Gerechtelijke uitspraak
     beleidsdomein: Sociaal Domein Generiek
@@ -15986,6 +16611,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: gezag of curatele over een persoon, met ingang en einde, dat de gemeente registreert
+    tekst_uit: ggm
   EAID_1075821F_E399_53E2_3994_293A6EAD14DA:
     naam: Heffingskorting
     beleidsdomein: Sociaal Domein Generiek
@@ -16017,7 +16643,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'eigen definitie: de personen die in een woning samen een huishouden voeren en dezelfde voorzieningen gebruiken, wat het sociaal domein vaststelt; Huishouden in RSGBPlus is de geregistreerde samenlevingsvorm op een adres. Overwogen namen: Feitelijk huishouden, Leefeenheid'
+    tekst_uit: ai
     bo_naam: Feitelijk huishouden
+    tekst_reden: 'homoniem: de naam komt uit de markering (zie de reden daar); de GGM-definitie past'
   EAID_ea276d3a_268a_4fd6_b14e_65ebe5b00fd1:
     naam: Hypotheek
     beleidsdomein: Sociaal Domein Generiek
@@ -16038,6 +16666,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: incident waarop een zorgelijke situatie berust, met tijd, plaats en informering van betrokkenen
+    tekst_uit: ai
+    bo_definitie: Een afzonderlijke gebeurtenis of voorval dat afwijkt van de normale gang van zaken, vaak onverwacht of onvoorzien.
+    tekst_reden: opmaak (Markdown) verwijderd
   EAID_2235FE95_D319_96D3_FC70_293A52BBE934:
     naam: Inkomstencomponent
     beleidsdomein: Sociaal Domein Generiek
@@ -16047,6 +16678,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: inkomsten van een cliënt die de gemeente vastlegt en controleert voor het recht op een dienst; supertype van alle soorten inkomsten
+    tekst_uit: ai
+    bo_definitie: Een deel van de totale inkomsten van een persoon uit één bron, zoals loon, alimentatie, een uitkering of een vergoeding, met het bedrag, de periode en de boekingsdatum.
+    tekst_reden: de GGM-definitie is een lange uitleg over loon-in en loon-over
   EAID_e92e0ca6_9e22_40f9_a1af_d8a44889963b:
     naam: Inkomstencomponenttype
     beleidsdomein: Sociaal Domein Generiek
@@ -16125,6 +16759,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: kosten van een cliënt die het berekende inkomen verlagen en die de gemeente vastlegt; supertype van 4 soorten
+    tekst_uit: ggm
   EAID_51A266C7_3BDA_457c_9A32_CD1B166CA5BF:
     naam: Leverancier
     beleidsdomein: Sociaal Domein Generiek
@@ -16343,6 +16978,9 @@ entiteiten:
       datum: '2026-12-19'
       bo: ja
       toelichting: 'BO: de pas die de gemeente in het minimabeleid verstrekt, met looptijd.'
+    tekst_uit: ai
+    bo_definitie: Pas waarmee inwoners met een laag inkomen korting of gratis toegang krijgen tot voorzieningen en activiteiten in de gemeente.
+    tekst_reden: de GGM-definitie is een opmerking (Te specifiek, voorstel gemeentepas?), geen definitie
   EAID_28FCE4B4_AFCD_AFE7_63A5_293A6F895C47:
     naam: Stage
     beleidsdomein: Sociaal Domein Generiek
@@ -16461,6 +17099,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een onderdeel van het totale vermogen van een persoon of huishouden dat afzonderlijk wordt weergegeven, zoals spaargeld, beleggingen, eigen woning of pensioenvermogen.
+    tekst_reden: opmaak (Markdown) verwijderd
   EAID_1DC195DD_888E_945B_4A20_2A2CB3694D4C:
     naam: Vrijlating inkomsten
     beleidsdomein: Sociaal Domein Generiek
@@ -16564,6 +17205,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Sociaalteamdossier
+    bo_definitie: Dossier van een sociaal team over een inwoner of gezin, met de gegevens over ondersteuning, gesprekken, interventies en de ontwikkeling van de casus.
+    tekst_reden: modelleursnaam; opmaak (Markdown) en modelleurstaal (dossier-entiteit binnen het Model Sociale Teams) verwijderd
   EAID_E81990BA_1B6E_4e2a_9910_1E02CDDD53A6:
     naam: SociaalteamDossiersoort
     beleidsdomein: Sociale Teams
@@ -16611,12 +17256,16 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Sportaccommodatie binnen een gebouw, zoals een sporthal of gymzaal.
+    tekst_reden: onvolledig (locatie binnen een gebouw); attributen sporthal, gymzaal
   EAID_C5B5AF34_2388_4c5c_987C_FCA542BDF6C5:
     naam: Gebruik
     beleidsdomein: Sport
     bo: ja
     grond: oordeel
     reden: gebruik van een sportlocatie door een afnemer in een periode, dat tot een factuur leidt
+    tekst_uit: ggm
   EAID_29F5D117_2C0D_4eb8_80B1_E38134D32C1F:
     naam: Gebruikstype
     beleidsdomein: Sport
@@ -16664,6 +17313,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: rooster van een sportlocatie dat een organisatorische eenheid onderhoudt, met status en looptijd
+    tekst_uit: ggm
   EAID_86C87DB9_0D96_485f_83D0_43C16AFE9266:
     naam: Roosteractiviteit
     beleidsdomein: Sport
@@ -16680,6 +17330,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_5B64A5F8_64B5_4d1b_BEDD_486ED2C2C493:
     naam: Sportmateriaal
     beleidsdomein: Sport
@@ -16689,6 +17340,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_FE1A2EF2_44FA_46fa_A583_7BAB858E17FD:
     naam: Sportpark
     beleidsdomein: Sport
@@ -16698,6 +17350,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_852AD372_B353_49c2_A4E7_F87D8AA96AD7:
     naam: Sportvereniging
     beleidsdomein: Sport
@@ -16707,6 +17360,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_D1889096_CC76_48a8_A9DF_8151FFF1E0AC:
     naam: Veld
     beleidsdomein: Sport
@@ -16716,6 +17370,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_397B4ED8_307A_48c9_ADEA_E3D840DA8F28:
     naam: Zwembad
     beleidsdomein: Sport
@@ -16762,6 +17417,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Aan derden toegekende financiële middelen, bestemd voor het uitvoeren van bepaalde activiteiten.
+    tekst_reden: spelling (financiele)
   EAID_26C0D33A_B15A_4256_A5BF_5382A4E03539:
     naam: Subsidieaanvraag
     beleidsdomein: Subsidies
@@ -16771,6 +17429,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_F8BD6D83_D3F8_4dd3_B12E_22A991D1A0A2:
     naam: Subsidiebeschikking
     beleidsdomein: Subsidies
@@ -16780,6 +17439,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_DB093A73_BE89_462b_8FBA_19B2629072ED:
     naam: Subsidiecomponent
     beleidsdomein: Subsidies
@@ -16807,6 +17467,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: subsidieprogramma waaruit de gemeente samenhangende subsidies verleent, met looptijd en begroting
+    tekst_uit: ggm
   EAID_156C82B1_2641_40c8_9E99_60031643C29A:
     naam: Taak
     beleidsdomein: Subsidies
@@ -16825,6 +17486,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: De betaling van een afgesproken of opgelegd bedrag op een vordering, in het kader van een aflossingsafspraak of eenzijdig opgelegd, zoals verrekening of beslag op loon.
+    tekst_reden: tikfout (aflos-sing) en modelleursopmerking
   EAID_0F06241B_EBEF_4053_33E4_263C236F76FC:
     naam: Aflossingsafspraak
     beleidsdomein: Terug- en invordering
@@ -16842,6 +17506,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een aflossingsplan bevat alle afspraken tussen de gemeente en de debiteur over op welke vordering hij of zij wanneer welk bedrag aflost.
+    tekst_reden: tikfouten (per wanneer, ontbrekende spatie); het voorbeeld over het dwangbevel hoort in een toelichting
   EAID_c0026057_03ab_4e5b_a021_aa9175c4078c:
     naam: Afschrijving
     beleidsdomein: Terug- en invordering
@@ -16850,6 +17517,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het afschrijven van een oninbare vordering waarvoor geen perspectief op invordering is, met de reden.
+    tekst_reden: de GGM-definitie is een uitleg in losse zinnen, geen definitie
   EAID_1D10018E_888E_945B_4A20_293102BE4D4C:
     naam: Betaalcomponent
     beleidsdomein: Terug- en invordering
@@ -16949,7 +17619,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'eigen definitie: een persoon op wie de gemeente vorderingen heeft in de terug- en invordering, met aflossingsplan en leenbijstand; Debiteur in Financien is iemand aan wie de gemeente heeft geleverd. Overwogen namen: Invorderingsdebiteur, Terugvorderingsdebiteur'
+    tekst_uit: ai
     bo_naam: Invorderingsdebiteur
+    tekst_reden: 'homoniem: de naam komt uit de markering (zie de reden daar); de GGM-definitie past'
   EAID_1DD00AE6_E42A_D26A_2D48_279DAD311BD9:
     naam: DefaultEnumeratie
     beleidsdomein: Terug- en invordering
@@ -16974,6 +17646,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_0897E8F8_77FF_DE35_D40E_28FC069F6910:
     naam: Interventieverzoek
     beleidsdomein: Terug- en invordering
@@ -17019,6 +17692,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Het kwijtschelden van het restant van een vordering, bijvoorbeeld als de debiteur zich 36 maanden aan de betaalafspraken heeft gehouden.
+    tekst_reden: de GGM-definitie loopt over in tussenkopjes en notities zonder spaties
   EAID_18090A2C_CED1_0A51_0DFD_294370D99076:
     naam: Leenbijstand
     beleidsdomein: Terug- en invordering
@@ -17098,6 +17774,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_1285F5E6_5076_C254_EF25_275D3054916D:
     naam: SubCategorieVordering
     beleidsdomein: Terug- en invordering
@@ -17165,6 +17842,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een eis op een persoon die een bedrag (terug) moet betalen aan de gemeente in het kader van de bijstand of een bijstandsgerelateerde uitkering.
+    tekst_reden: de GGM-definitie loopt over in modelleursopmerkingen zonder spaties
   EAID_1A979E6B_841E_392B_952F_29311D13BF9F:
     naam: Vorderingscomponent
     beleidsdomein: Terug- en invordering
@@ -17234,6 +17914,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Persoon die het eigendom heeft van een gebouw of stuk grond, met alle rechten daarvan.
+    tekst_reden: de GGM-definitie omschrijft eigenaar met eigenaar
   EAID_808592B6_401F_48c7_BD2A_2A3D77E846A4:
     naam: Energielabel Gebouwen
     beleidsdomein: Vastgoed
@@ -17261,6 +17944,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_A31C3B5D_EAC5_482d_8816_8B858EC4BE01:
     naam: Inspectie
     beleidsdomein: Vastgoed
@@ -17270,6 +17954,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: inspectie van een vastgoedobject die tot een meerjarenonderhoudsplan leidt
+    tekst_uit: ai
+    bo_naam: Vastgoedinspectie
+    tekst_reden: 'homoniem: Inspectie in 1 Veiligheid en Vergunningen is een ander begrip'
   EAID_D46DA88A_F3EB_4c72_85DA_C0C4239289E2:
     naam: KpBetrokkenBij
     beleidsdomein: Vastgoed
@@ -17319,6 +18006,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_54697170_4C4D_40f6_9E08_35DF1970B8C6:
     naam: MJOP-Item
     beleidsdomein: Vastgoed
@@ -17383,8 +18071,8 @@ entiteiten:
     bo: nee
     grond: oordeel
     type: Variant
-    variant_van: EAID_BF21FFA3_3EA6_410a_BC65_7BE5547646B6
-    reden: 'duplicaat: dezelfde definitie als Offerte in Inkoop, dat BO is, en geen eigen toelichting; besluit van de redacteur (2026-12-19): een echt duplicaat wordt geen eigen BO'
+    variant_van: EAID_B259BE5F_AC3A_4e0f_A149_D1F165277CC2
+    reden: 'duplicaat: dezelfde definitie als Offerte in RGBZPlus, dat het BO draagt, en geen eigen toelichting (besluit 3, Duplicaten)'
   EAID_EDC8B01F_4802_4562_BC41_C2CAD76880B6:
     naam: Pachter
     beleidsdomein: Vastgoed
@@ -17394,6 +18082,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_697512E4_0C8E_4be8_8E95_9E2E4BD50F85:
     naam: Prijzenboekitem
     beleidsdomein: Vastgoed
@@ -17421,6 +18110,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Vastgoedcontract
+    bo_definitie: Overeenkomst tussen de gemeente en een andere partij over de huur, pacht of het gebruik van vastgoed, met looptijd, bedrag en opzegtermijn.
+    tekst_reden: modelleursnaam; de GGM-definitie is een algemene uitleg van een contract in spreektaal
   EAID_1C25D70B_AE22_4654_9190_2F55272D9BE6:
     naam: Vastgoedcontractregel
     beleidsdomein: Vastgoed
@@ -17440,6 +18133,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Perceel of vastgoed waarop de gemeente een zakelijk recht heeft, en dat eventueel is verhuurd, verpacht of anderszins in gebruik gegeven aan een derde partij.
+    tekst_reden: tikfout (anderzinds) en een onaffe zin
   EAID_98A7AE65_A061_449a_94CD_6218069CA86A:
     naam: Verhuurbaar Eenheid
     beleidsdomein: Vastgoed
@@ -17449,6 +18145,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Verhuurbare eenheid
+    tekst_reden: taalfout in de naam
   EAID_E71DC5EC_EEEB_4d27_A3C1_B46FD34AD41B:
     naam: WOZ-Belang
     beleidsdomein: Vastgoed
@@ -17458,6 +18157,10 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: belang van een persoon bij een WOZ-object (eigenaar of gebruiker), waarop de WOZ-beschikking steunt; de Bedrijfsarchitectuur-wiki ziet het als BO
+    tekst_uit: ai
+    bo_naam: WOZ-belang
+    bo_definitie: De aanwijzing van een persoon door de gemeente als belanghebbende eigenaar, gebruiker of medebelanghebbende van een WOZ-object.
+    tekst_reden: hoofdletter in de naam; de eerste zin van de GGM-definitie is een woordenboekbetekenis van belang
   EAID_C5AA8835_219D_4bfa_85EF_8BA45F732BCD:
     naam: Werkbon
     beleidsdomein: Vastgoed
@@ -17467,6 +18170,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'oude markering en Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_8D52E9F1_9CC9_42c6_A347_E68E29718E55:
     naam: Zakelijk Recht
     beleidsdomein: Vastgoed
@@ -17512,6 +18216,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_7BA37694_65C5_4cfb_8804_D7EB6CE344FB:
     naam: EnumContactsoort
     beleidsdomein: Vroegsignalering
@@ -17556,6 +18261,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_C6DA2586_C0E3_4868_93E8_64AF6D118092:
     naam: Vroegsignaal
     beleidsdomein: Vroegsignalering
@@ -17564,6 +18270,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_1AA67F0D_3B94_48a3_A037_A2ACC6D61CF0:
     naam: Vroegsignaalzaak
     beleidsdomein: Vroegsignalering
@@ -17572,6 +18279,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Een vroegsignaalzaak is een procesmatige eenheid binnen de gemeentelijke organisatie waarin de behandeling van één of meer vroegsignalen is ondergebracht. De vroegsignaalzaak omvat alle handelingen die de gemeente verricht naar aanleiding van het ontvangen vroegsignaal, zoals het vastleggen van het signaal, het uitvoeren van een eerste beoordeling, het leggen van contact met de inwoner, het registreren van contactpogingen en -resultaten, en het eventueel toeleiden naar schuldhulpverlening of andere passende ondersteuning.
+    tekst_reden: taalfouten (is procesmatige eenheid, vroegsigna(a)len is/zijn)
   EAID_E771BA5B_93D4_48a0_A6FC_BEBDD18C8975:
     naam: Arbeidsmarktkwalificaties
     beleidsdomein: Werk
@@ -17782,6 +18492,7 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ggm
   EAID_8C8FAE2D_5F4D_4e3b_8EA3_43FF544775F2:
     naam: Mobiliteit
     beleidsdomein: Werk
@@ -17799,6 +18510,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Ontheffing arbeidsverplichtingen
+    tekst_reden: 'homoniem: Ontheffing in Inburgering is een ander begrip'
   EAID_4198974E_B813_4707_9C29_2AAAAF86F9DA:
     naam: Ontheffingsverplichting
     beleidsdomein: Werk
@@ -17864,6 +18578,9 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_naam: Re-integratievoorziening
+    tekst_reden: spelling
   EAID_40C7DD8D_7F0A_4019_860A_EB59841D1DAF:
     naam: Rijbewijs /Certificaat
     beleidsdomein: Werk
@@ -17991,6 +18708,12 @@ entiteiten:
     bo: ja
     grond: oordeel
     reden: 'Bedrijfsarchitectuur-wiki: BO; licht getoetst, de vier criteria houden stand'
+    tekst_uit: ai
+    bo_definitie: Persoon die werk zoekt en door de gemeente naar arbeid wordt begeleid, met diens arbeidspositie, bemiddelbaarheid en begeleidingsbehoefte.
+    tekst_reden: de GGM-definitie noemt een werkprofiel, terwijl de naam een persoon noemt
+    tekst_besluit:
+      datum: '2026-12-19'
+      toelichting: voorstel van de AI overnemen, met een GGM-releaseterugmelding
   EAID_DA737608_8BA7_40db_ACD0_00F90B8084C0:
     naam: ZRM-score
     beleidsdomein: Werk
