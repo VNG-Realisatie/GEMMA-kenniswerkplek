@@ -2,18 +2,18 @@
 
 Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overschreven. De regels staan in AGENTS.md en de skills; dit bestand verwijst naar de commits, het plan en de todo.
 
-## GGM 3.0.0 als GEMMA-GGM-model: blok 2 klaar
+## GGM 3.0.0 als GEMMA-GGM-model: besluiten herzien, blok 3 gesplitst
 
-- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md). De stand staat in *Stand na blok 2*, het besluit over duplicaten in *Besluiten van de redacteur* (punt 8).
-- `groepen.yaml` en `markering.yaml` in `modellen/ggm/gemma-ggm/` zijn af; `check --export` meldt alleen nog `relatienamen.yaml`.
-- Nieuw veld `bo_naam` in het register, het schema en `tools/gemma_ggm.py`.
+- Plan: [plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md](plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md). De herziene besluiten 1 (BO-relaties afleiden), 2 (Markeren) en 3 (Label- en definitievoorrang) staan in *Besluiten van de redacteur*; de stand in *Stand in blok 3*; blok 3 is gesplitst in 3a, 3b en 3c (*Blokken en werkwijze*).
+- Het script geeft relaties door bij een Variant (90 relaties), met een besluit dat meer relaties kan hebben; schema, tests en `check --export` zijn mee aangepast.
+- De keuzes en voorleggen in `relatienamen.yaml` volgen nog de oude regels; blok 3b doet ze opnieuw.
 
-## Volgende klus: blok 3
+## Volgende klus: blok 3a, de markering herzien
 
-1. `uv run python tools/gemma_ggm.py afleiden` (al gedraaid op de nieuwe markering: 40 vervangers te kiezen, 126 meldingen).
-2. Per vervanging (`soort: kies`) de relatie kiezen die vervanger wordt (`keuze`, zo nodig `label`), volgens besluit 1 in het plan.
-3. De meldingen (`soort: melden`) in één bundel voorleggen, met context en meerkeuzeopties; het antwoord in `besluit:`.
-4. `check --export` zonder meldingen, AKKOORD van de redacteur, commit met prefix `add`.
+1. `tools/gemma_ggm.py markeer` volgens besluit 2 (herzien): typering uit het filter, stap 4 (validatie door de AI) voor alles na filter en wiki-match, het veld `type` met de typen van besluit 2 in plaats van de codes in `regel`, en `variant_van` verplicht bij een Variant (ook Gebouw → Pand; `vertegenwoordigd` leest het veld in plaats van op naam te zoeken). Schema en tests mee.
+2. De AI valideert: eerst de 54 oude BO's die in blok 2 zonder tweede bron afvielen (weging: valt alleen af als een criterium duidelijk faalt), dan de 388 die zonder validatie waren overgenomen (licht), en de typeringen. De 146 waar de Bedrijfsarchitectuur-wiki ook geen BO zegt, blijven.
+3. Twijfel in één bundel met meerkeuzeopties voorleggen; het antwoord in `besluit:`.
+4. `check`, tests en `llmwiki lint`, AKKOORD van de redacteur, commit met prefix `add`. Daarna blok 3b en 3c, elk in een nieuwe Sessie.
 
 ## Andere open klussen
 
@@ -22,10 +22,10 @@ Overdracht naar de volgende Sessie (2026-12-19). Wordt bij elke overdracht overs
 
 ## Modeladvies
 
-Blok 3 is oordeelswerk over relaties in samenhang: denkniveau hoog. Begin een nieuwe Sessie; deze heeft de context gevuld met de beoordeling van 526 objecten.
+Blok 3a is oordeelswerk over ongeveer 490 objecten: denkniveau hoog. Begin een nieuwe Sessie; deze heeft de context gevuld met het herzien van de besluiten.
 
 ## Startprompt
 
 ```text
-Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 3 uit: in relatienamen.yaml per vervanging de keuze maken volgens besluit 1 in het plan, en de meldingen in één bundel met meerkeuzeopties voorleggen; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na AKKOORD met prefix add en commit-check.
+Lees wikis/gemma-archimate-model/handoff.md en het plan plannen/2026-12-18-ggm-3-als-gemma-ggm-model.md. Voer blok 3a uit: de markering herzien volgens het herziene besluit 2, met de typen en de weging van de oude markering, en twijfel in één bundel met meerkeuzeopties voorleggen; de besluiten van de redacteur in het plan en de registers gelden en worden niet opnieuw gevraagd. Commit na AKKOORD met prefix add en commit-check.
 ```

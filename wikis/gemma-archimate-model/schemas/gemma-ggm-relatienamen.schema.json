@@ -146,6 +146,32 @@
               },
               "toelichting": {
                 "type": "string"
+              },
+              "relaties": {
+                "type": "array",
+                "minItems": 1,
+                "description": "De relaties die blijven: keuze is de GGM-guid van een relatie van het data-object, naar het BO dat het data-object in die relatie vervangt, label zo nodig een andere naam.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "keuze",
+                    "naar"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "keuze": {
+                      "type": "string",
+                      "pattern": "^EAID_"
+                    },
+                    "naar": {
+                      "type": "string",
+                      "pattern": "^EAID_"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           }

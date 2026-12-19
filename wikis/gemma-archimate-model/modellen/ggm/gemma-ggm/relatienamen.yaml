@@ -1,6 +1,8 @@
 # Register: vervangende BO-relaties waar een ongemarkeerd data-object tussen bedrijfsobjecten staat.
 # Het script (tools/gemma_ggm.py afleiden) schrijft naam, soort, buren en verder. De AI schrijft bij soort 'kies':
-# keuze (de GGM-guid van de relatie die vervanger wordt) en zo nodig label; bij 'melden' legt zij het voor.
+# keuze (de GGM-guid van de relatie die vervanger wordt) en zo nodig label; bij 'melden' en bij twijfel legt zij het voor.
+# Het besluit van de redacteur staat in besluit: {datum, geen} of {datum, relaties: [{keuze, naar, label}]}, waarin naar het
+# BO is dat het data-object in die relatie vervangt.
 release: 2026-vng-ggm-3-0-0
 vervangingen:
   EAID_BB135B0E_A2C2_4681_BD91_30863F8B3D70:
@@ -17,6 +19,11 @@ vervangingen:
       naam: Medewerker
     - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
       naam: Zaak
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_1CE06538_3F4A_45ac_AE86_30A4250D3608:
     naam: Aanmelding
     soort: melden
@@ -27,10 +34,15 @@ vervangingen:
       relatie: EAID_DDEE33D2_4A9B_4b3e_9D49_0851DCA3461D
       relatienaam: bevat
     verder:
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
     - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
       naam: Schuldregeling
-    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
-      naam: Contactpersoon
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_63D30089_AD78_4c29_9D17_160FE4A242E8:
     naam: Aanvraag verlenging Inburgeringstermijn
     soort: kies
@@ -43,23 +55,8 @@ vervangingen:
       naam: Inburgeraar
       relatie: EAID_97F5FC70_3EF7_4e2d_ABB6_6FEDD3E67843
       relatienaam: heeft
-  EAID_66E2B5BA_44A0_4fde_AE33_E211EE4832C2:
-    naam: AanvraagOfMelding
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_266057AF_58BD_42e1_B4D5_16EB266B9B7A
-      naam: Leerling
-      relatie: EAID_48E22FD5_48A0_4b73_8F26_F9BCC6219B30
-      relatienaam: betreft
-    - bo: EAID_B65280CD_3429_4966_AD2D_CB3EE76EE2E8
-      naam: Beslissing
-      relatie: EAID_4D75AD5B_9FC4_4e2d_9C3B_A3ED4EDFB067
-      relatienaam: leidt tot
-    - bo: EAID_32DFC5DD_79D9_45d5_8F9D_7D5125961817
-      naam: School
-      relatie: EAID_C9573A24_CBB6_4eef_80CA_B9BDB0AE36CE
-      relatienaam: betreft
+    keuze: EAID_97F5FC70_3EF7_4e2d_ABB6_6FEDD3E67843
+    grond: oordeel
   EAID_1F68C981_7E16_4368_8867_CA00AEB08A04:
     naam: Aanvraagdata
     soort: melden
@@ -72,6 +69,11 @@ vervangingen:
     verder:
     - bo: EAID_7210A379_17EE_4143_A106_ECD9414B2A0D
       naam: Zaaktype
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_04035B37_1A5F_CC83_48D3_281C33030BAF:
     naam: Aanvraagtype
     soort: melden
@@ -92,6 +94,11 @@ vervangingen:
       naam: Beschikking
     - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
       naam: Kostenplaats
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_A1C60F39_3074_4d1c_A37D_5F431F54DF92:
     naam: Activiteit
     soort: kies
@@ -104,6 +111,8 @@ vervangingen:
       naam: Programma
       relatie: EAID_5B1D060B_642D_4cef_9F62_6A1C89037F10
       relatienaam: bestaat uit
+    keuze: EAID_228716A3_A8CB_429c_9478_21776C4D879F
+    grond: oordeel
   EAID_9547BC67_7488_4d9a_B651_2B69A62D789F:
     naam: Activiteit Omgevingswet
     soort: kies
@@ -116,28 +125,31 @@ vervangingen:
       naam: VTHzaak
       relatie: EAID_7F7FE836_F4D9_4584_BD7B_F8579984F9F7
       relatienaam: Heeft
-  EAID_C14C1D0E_2EE3_4d79_B7AB_BC0B7686FEF4:
-    naam: Adresaanduiding
+    keuze: EAID_54AE48BD_8390_49e1_8C8C_3EEDFF82D0F0
+    label: geldt voor
+    grond: oordeel
+  EAID_BA35A5E2_5A1D_4328_91CD_D51694ED5FBA:
+    naam: AdresseerbaarObjectAanduiding
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
     - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
       naam: Nummeraanduiding
-      relatie: EAID_D0DBDEA3_0F2F_4648_87A6_307E6AED9561
-      relatienaam: verwijst naar
+      relatie: EAID_293514AA_9A4B_445c_8F4C_7F85C924AFB8
+      relatienaam: heeft als hoofdadres
+    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
+      naam: Nummeraanduiding
+      relatie: EAID_D23F2649_1EAC_4e38_AE5D_ADA51D334AC9
+      relatienaam: heeft als nevenadres
     verder:
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
     - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
       naam: Pand
     - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
       naam: KadastraalPerceel
     - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
       naam: Woonplaats
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
     - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
       naam: Buurt
     - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
@@ -146,34 +158,24 @@ vervangingen:
       naam: MaatschappelijkeActiviteit
     - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
       naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
     - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
       naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
     - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
       naam: Voertuig
     - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
       naam: Huishouden
     - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
       naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
     - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
       naam: Standplaats
     - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
       naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
     - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
       naam: KadastraleOnroerendeZaak
     - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
       naam: NatuurlijkPersoon
     - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
       naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
     - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
       naam: OpenbareRuimte
     - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
@@ -182,8 +184,11 @@ vervangingen:
       naam: Vaartuig
     - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
       naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_0F06241B_EBEF_4053_33E4_263C236F76FC:
     naam: Aflossingsafspraak
     soort: melden
@@ -201,40 +206,11 @@ vervangingen:
       naam: Aflossingsplan
       relatie: EAID_19DD45DC_5AA9_FABD_50DC_263C24621B6C
       relatienaam: bevat
-  EAID_80A6EB63_A659_4de7_A7ED_BDA567C1AF12:
-    naam: Afvalwatersysteem
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-      relatie: EAID_DF7A82A0_E7B0_40CF_90A6_A76801622D3A
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Aflossingsplan betreft Vordering; Aflossingsplan bevat Aflossing (advies)
+      - geen relatie
   EAID_73FB5212_40ED_40dc_B837_36588840445A:
     naam: Agendapunt
     soort: melden
@@ -252,15 +228,82 @@ vervangingen:
       naam: Raadsstuk
       relatie: EAID_5A64B46B_96A6_4f1c_B92A_44B925160E61
       relatienaam: behandelt
-  EAID_C1CFBDBF_7612_4582_B2D2_55A083509047:
-    naam: Apparaat
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Stemming hoort bij Vergadering (advies)
+      - geen relatie
+  EAID_508E57E2_3F9C_4957_9718_C0598E92DE2E:
+    naam: Armatuur
     soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
       naam: Installatie
-      relatie: EAID_CB88E741_74AA_5745_8C56_07CB3698E944
+      relatie: EAID_26DC7202_A0B6_50A1_AC60_948C61425D34
+      relatienaam: heeft deel
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_468CC40A_253A_424D_A95D_539686BBBD34
+      relatienaam: heeft deel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_4B601966_FAD3_5215_A35F_50022569A5FA
+      relatienaam: heeft deel
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_6E1F7B1D_78EC_47FB_B17B_CDB08783CFE7
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_8A2540BA_B716_5BE6_A31F_497E5F566AD2
+      relatienaam: heeft deel
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+      relatie: EAID_9CFF2111_AF19_418B_9DF5_C3081BB5F7C3
       relatienaam: is verbonden met
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_9F16AB0C_E0BC_472D_93FC_550E2E603328
+      relatienaam: heeft deel
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_C04F40A5_62B5_471F_80D8_6A90C3A835DA
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_C397A2A3_D423_494A_B722_648F343830A0
+      relatienaam: is verbonden met
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_CBFE1D82_1208_40B7_A372_440FB88597A3
+      relatienaam: heeft deel
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+      relatie: EAID_DF40AFD5_1A45_5140_8792_8E2527516E00
+      relatienaam: heeft deel
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_E6284B32_6414_44BD_9A08_3DC1F86189BF
+      relatienaam: heeft deel
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_FC103628_7E2A_4FD9_A66C_DF0C585F51EC
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_8C02D57A_6538_42a5_AB1E_9599EEE29D93:
+    naam: Asfaltverharding
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+      relatie: EAID_07327A50_B18C_41F4_A3EE_50D5BC946CDE
+      relatienaam: heeft deel
     verder:
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
@@ -276,37 +319,23 @@ vervangingen:
       naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
     - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
       naam: Groenobject
     - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
       naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
-  EAID_508E57E2_3F9C_4957_9718_C0598E92DE2E:
-    naam: Armatuur
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-      relatie: EAID_26DC7202_A0B6_50A1_AC60_948C61425D34
-      relatienaam: heeft deel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-      relatie: EAID_4B601966_FAD3_5215_A35F_50022569A5FA
-      relatienaam: heeft deel
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-      relatie: EAID_8A2540BA_B716_5BE6_A31F_497E5F566AD2
-      relatienaam: heeft deel
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-      relatie: EAID_DF40AFD5_1A45_5140_8792_8E2527516E00
-      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_764CE125_55C1_480d_90BA_745484CF3FC0:
     naam: Bankafschriftregel
     soort: melden
@@ -324,18 +353,11 @@ vervangingen:
       naam: Betaling
       relatie: EAID_C80A3916_7A36_4443_B0C8_A936E6C9DAED
       relatienaam: komt voor op
-  EAID_03EFE25A_4FE5_1447_088D_262C4A161776:
-    naam: Bankrekening
-    soort: kies
-    buren:
-    - bo: EAID_196161F4_8372_6334_AF08_263C236F7A38
-      naam: Aflossing
-      relatie: EAID_40359756_fbbf_4ee1_ac08_405f1cd42474
-      relatienaam: Aflossing is gedaan vanuit Bankrekening
-    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
-      naam: Client
-      relatie: EAID_B98AB9C6_7293_45b7_B79C_2393E0237D12
-      relatienaam: bezit
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Bankafschrift leidt tot Mutatie; Betaling komt voor op Bankafschrift (advies)
+      - geen relatie
   EAID_A784A0ED_4451_4a92_B7C8_ABE528BA898F:
     naam: Batch
     soort: melden
@@ -348,6 +370,11 @@ vervangingen:
     verder:
     - bo: EAID_CB0A6B53_D263_459e_8C28_AD97E5552FFF
       naam: Mutatie
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_9F935C8B_5B7C_4ce4_9360_04A91F4F70CC:
     naam: Batchregel
     soort: melden
@@ -360,6 +387,11 @@ vervangingen:
     verder:
     - bo: EAID_A8945FD7_EA20_418e_8E7F_18F13F16E338
       naam: Applicatie
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_14E4AF23_21E9_412a_B78D_C208EE9F419D:
     naam: Bedrijfsprocestype
     soort: kies
@@ -372,6 +404,27 @@ vervangingen:
       naam: Bedrijfsproces
       relatie: EAID_E2A9D50C_A97B_4a16_B459_6AF2C5E70523
       relatienaam: is van
+    keuze: EAID_9807C834_5480_4fa2_A27B_C379E2437C85
+    grond: oordeel
+  EAID_158BE97A_2031_437b_A5CC_637188EB9968:
+    naam: Begeleidingssoort
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
+      relatie: EAID_2D9F50D9_C6AD_4c1d_9770_F60EA4DE9AB0
+      relatienaam: dienstverlening
+    verder:
+    - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
+      naam: Schuldregeling
+    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
+      naam: Schuldhulptraject
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_87964E36_9FEE_4b8f_A053_C4EDAF000646:
     naam: Begrotingregel
     soort: melden
@@ -393,6 +446,11 @@ vervangingen:
       naam: Begroting
       relatie: EAID_6D11AF80_239E_4525_8000_2717D074149D
       relatienaam: heeft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Begroting betreft Doelstelling; Begroting betreft Product; Begroting betreft Kostenplaats (advies)
+      - geen relatie
   EAID_E060DC30_E4F2_4794_A16E_7207032E2500:
     naam: Beheerobject
     soort: kies
@@ -405,6 +463,8 @@ vervangingen:
       naam: IMGeo-object
       relatie: EAID_ECEFCF19_B735_4e84_A480_F63B7890E038
       relatienaam: verwijst naar
+    keuze: EAID_1EBFDA74_909D_436c_88D3_D982343148E6
+    grond: oordeel
   EAID_9E01AD8B_D856_4a58_9CE1_06C70F628350:
     naam: Belijning
     soort: kies
@@ -417,35 +477,11 @@ vervangingen:
       naam: Veld
       relatie: EAID_E0398E9C_B2DD_403a_98FC_EBB0A8851598
       relatienaam: heeft
-  EAID_16FB8171_A9ED_4027_A663_C035509501C8:
-    naam: Betrokkene
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-      relatie: EAID_066348C0_B9D0_49ba_A200_75D0213B2FB4
-      relatienaam: oefent uit
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-      relatie: EAID_19608E86_9614_4a15_A3CE_8FC5D0508750
-      relatienaam: is
-    - bo: EAID_A3DAD553_0E55_4256_824B_CDB5E12CB545
-      naam: Klantcontact
-      relatie: EAID_4F9D5F50_DE94_480e_BE89_958A1FFF824B
-      relatienaam: heeft klantcontacten
-    - bo: EAID_936A4E8B_3E5A_44b6_8A5D_EFB39F83FB6D
-      naam: OrganisatorischeEenheid
-      relatie: EAID_6B62BEFD_0485_4a41_9C55_A1480F0DF153
-      relatienaam: is
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-      relatie: EAID_90A5DA8A_9CBA_444a_93C8_9665C5DF1A99
-      relatienaam: is
-    - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
-      naam: Medewerker
-      relatie: EAID_F096C1D1_2139_414d_AF41_CDC5AB0453EE
-      relatienaam: is
+    voorleggen:
+      vraag: Geen vervanger? Binnenlocatie en Veld hebben elk belijning, maar staan niet in verband met elkaar.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Binnenlocatie heeft Veld'
   EAID_17834333_0475_4FE7_93EB_8E2FB5325D79:
     naam: Bibliotheek
     soort: melden
@@ -458,23 +494,11 @@ vervangingen:
     verder:
     - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
       naam: Medewerker
-  EAID_83A942F7_5291_42F0_AFB1_9A57D0FB2F10:
-    naam: Boom
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-      relatie: EAID_0B4D105D_9F13_4AF1_BAFF_ED210C4BCA31
-      relatienaam: is verbonden met
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-      relatie: EAID_7C683F0E_84F5_4453_BB40_F604F5CCC1EA
-      relatienaam: is verbonden met
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-      relatie: EAID_C451C73D_0B63_4DF9_B051_C7089D215D3E
-      relatienaam: is verbonden met
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_BE147761_326E_4859_9366_5157CE865EC1:
     naam: Bouwdeelelement
     soort: melden
@@ -489,23 +513,11 @@ vervangingen:
       naam: Vastgoedobject
     - bo: EAID_A110896B_0CAD_46cf_9226_840DEE3328F0
       naam: MJOP
-  EAID_67CC2144_6B88_433c_853D_07379C66D6CF:
-    naam: Buurt
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-      relatie: EAID_8C85AD33_E957_4c18_AC13_770D41B51F57
-      relatienaam: zonder verblijfsobject ligt in
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-      relatie: EAID_8E0F4A33_65E9_4970_80DF_67A24D781DAE
-      relatienaam: ligt in
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-      relatie: EAID_B29149D6_F8A3_4e94_8A7E_4A63AE9530B4
-      relatienaam: ligt in
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_6A4CF470_3B0E_4141_9DB6_C9E8A525CB49:
     naam: CPV-code
     soort: kies
@@ -518,6 +530,11 @@ vervangingen:
       naam: Aanbesteding
       relatie: EAID_FA4F75BB_DBC5_47b3_90F1_0AC75F94E634
       relatienaam: valt onder
+    voorleggen:
+      vraag: Geen vervanger? Beide aanbestedingen vallen onder een CPV-code; dat verbindt ze niet.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Aanbesteding Inhuur valt onder Aanbesteding'
   EAID_6CA060D0_C5AC_4b50_8B64_00DCAEA7EF48:
     naam: Categorie
     soort: kies
@@ -530,78 +547,100 @@ vervangingen:
       naam: Aanbesteding Inhuur
       relatie: EAID_FC1D9123_E562_4fe4_9DE1_20ABD602CF8F
       relatienaam: valt binnen
-  EAID_A139BCC2_9C8C_4f90_96AE_2673E0AE3875:
-    naam: Compartiment
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-      relatie: EAID_6DC31E35_5E2C_552C_8C60_DAE5D0AC2257
-      relatienaam: bevat
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-      relatie: EAID_A14AF723_335E_4B36_8CAB_61DE3408504B
-      relatienaam: is onderdeel van
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    keuze: EAID_82CD954D_A9E0_4405_BE91_C15C3F01E6D6
+    label: is gekwalificeerd voor
+    grond: oordeel
   EAID_24DB3C92_C019_428b_A5BA_496E8736AE31:
     naam: Constructielaag
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    soort: kies
     buren:
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+      relatie: EAID_018BD162_4535_47D1_A300_46E77823E90F
+      relatienaam: heeft deel
     - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
       naam: Drainagestelsel
       relatie: EAID_42034811_A89A_4569_8263_E332CD40AFED
       relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
+    voorleggen:
+      vraag: Geen vervanger? Drainagestelsel en Groenobject hebben elk een constructielaag; dat verbindt ze niet.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Groenobject heeft deel Drainagestelsel'
+  EAID_20B8515C_1DD8_4749_96D9_5FEC7663526A:
+    naam: Constructieonderdeel
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+      relatie: EAID_0470193A_7FB1_5BCF_AE62_8499EA0FA999
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_127AFD5A_C47A_4DCF_B4D4_F3F0340A05B1
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_1FDDAC27_117B_5298_85ED_A6386B38F9F9
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_1FE4AFC3_A13B_456E_938B_68E15273F974
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_4DB72647_25DC_497A_9871_06E5255F4372
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_4E1BB93B_1079_5111_8F7D_DA740AB200B9
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_8AF2C369_CEA8_4CAC_8556_0D634366C8AF
+      relatienaam: heeft deel
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+      relatie: EAID_8E97ED0E_27AB_4B10_96DC_FFA1243F9548
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_96301BA0_7364_52E2_8DF8_B65FF49FA2E2
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_A048C2B8_A172_586A_8907_B6838523DF65
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_A188B86D_43B2_414A_9762_DE59E38A1C1F
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_A3170751_210F_46A0_9910_5732557D57C3
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_B681D390_69D0_57E4_86D0_27083E77EADF
+      relatienaam: heeft deel
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+      relatie: EAID_BB6D1C20_3E98_4D65_86B2_7CA0C5462F22
+      relatienaam: heeft deel
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+      relatie: EAID_C308363E_6CF8_575E_A258_D4F817FB59CB
+      relatienaam: heeft deel
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_FD0ADF46_CFE8_5994_A1D1_16E406896D07
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_3BF6985C_06AB_4cfc_9A0E_5CC37C224245:
     naam: Contact
     soort: kies
@@ -614,20 +653,64 @@ vervangingen:
       naam: Vestiging
       relatie: EAID_F74AC804_79E6_40a6_992F_C50B4F045C90
       relatienaam: bij
-  EAID_0A7769C7_FE3E_45eb_A644_22E5CB207B42:
-    naam: Containertype
+    keuze: EAID_F74AC804_79E6_40a6_992F_C50B4F045C90
+    label: is contactpersoon bij
+    grond: oordeel
+  EAID_7AB161F1_CA4E_4822_A8E3_9C196160782C:
+    naam: Container
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+      relatie: EAID_583E4329_9B16_454F_B538_543F042F83DF
+      relatienaam: is verbonden met
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_0A7769C7_FE3E_45eb_A644_22E5CB207B42:
+    naam: Containertype
+    soort: kies
     buren:
     - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
       naam: Container
       relatie: EAID_A3FEE3DD_1148_4a7e_A133_1DAA02D2F1EA
       relatienaam: soort
-    verder:
-    - bo: EAID_55A58838_3877_4e76_B5BF_26C68FAD463D
-      naam: Route
-    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
-      naam: Fractie
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+      relatie: EAID_FFAAF721_5ED0_4e5b_B5F7_D041D8517D00
+      relatienaam: betreft
+    keuze: EAID_FFAAF721_5ED0_4e5b_B5F7_D041D8517D00
+    grond: oordeel
   EAID_F73F6BFE_9CFE_4497_80E3_CADAA344CF69:
     naam: Declaratieregel
     soort: melden
@@ -649,6 +732,11 @@ vervangingen:
       naam: Declaratie
       relatie: EAID_F136689A_92FE_4e0d_973C_2636E57C7825
       relatienaam: valt binnen
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Declaratie betreft Client; Declaratie is voor Beschikking; Toewijzing is gedeclareerd in Declaratie (advies)
+      - geen relatie
   EAID_1B65D674_DC17_40e8_B663_85DA82FD7E94:
     naam: Deelproces
     soort: melden
@@ -665,6 +753,52 @@ vervangingen:
       naam: Zaaktype
     - bo: EAID_88AF7A2E_C508_464a_AD22_DD9B156D570D
       naam: VTHzaak
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_CD8794A0_D074_4028_8AD8_1F928ED9280A:
+    naam: Deksel
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+      relatie: EAID_068E5B49_3171_4D54_9C7E_0CC3AC8A866A
+      relatienaam: heeft deel
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_5E6D4E30_CDBC_4f25_8E22_E3979C5AE2A1:
     naam: Deur
     soort: melden
@@ -687,6 +821,8 @@ vervangingen:
       naam: Rioolstelsel
     - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
       naam: Drainagestelsel
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
@@ -699,6 +835,11 @@ vervangingen:
       naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_07F494EF_DD9B_36A7_4EE0_281C33030C21:
     naam: Diensttype
     soort: melden
@@ -719,18 +860,11 @@ vervangingen:
       naam: Aanvraag
     - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
       naam: Kostenplaats
-  EAID_BEFEC56A_EF6C_49f0_9368_7E46F75D9562:
-    naam: Domein/Taakveld
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_45AFD4E2_9909_4c33_93CE_F2466B85CA0F
-      naam: Dienst
-      relatie: EAID_14C5A9DD_7317_48cc_BDD1_1C2E91A58702
-      relatienaam: valt binnen
-    verder:
-    - bo: EAID_7210A379_17EE_4143_A106_ECD9414B2A0D
-      naam: Zaaktype
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_703CAFCF_FDC0_4861_AA76_1692303DE7BE:
     naam: Doos
     soort: melden
@@ -741,36 +875,54 @@ vervangingen:
       relatie: EAID_919B5B41_AEC2_4f84_B1E9_65741BF8C493
       relatienaam: zit in
     verder:
-    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
-      naam: Document
-    - bo: EAID_836E51BF_65E9_4482_B555_C9AB737D264D
-      naam: Archeologiebesluit
-    - bo: EAID_84DED9A9_2D33_4a77_94F2_29657024590F
-      naam: Vindplaats
-    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
-      naam: Vondst
-  EAID_850EA41B_DA82_43d3_9062_0A3D2C028AD1:
-    naam: Drain
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_01343EF1_EF8E_4FB1_9A58_8E885304D550:
+    naam: Drainageput
+    soort: kies
+    buren:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_0D9B1383_75E6_40EA_B3C8_A19B3FA703C9
+      relatienaam: bevat
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+      relatie: EAID_C7EBAB8D_905E_4247_9DB3_5D00093760FF
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Geen vervanger? Hetzelfde paar krijgt al een relatie via Grondwatersysteem.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Functionele zonering bevat Drainagestelsel'
+  EAID_276DF491_384D_4f1f_A865_55DB85252683:
+    naam: Duikerstelsel
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-      relatie: EAID_0F23CD2C_01F6_4FB8_A767_B188D8E0C63B
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_29EAFBFF_8E15_4D4E_BE01_ADF4AE20D32C
       relatienaam: heeft deel
     verder:
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
     - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
       naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
     - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
       naam: Sensor
     - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
       naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
@@ -783,18 +935,41 @@ vervangingen:
       naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_72FEB06D_C1D7_4be0_A47D_6FFCFE9900B6:
     naam: Elektriciteitskast
-    soort: kies
+    soort: melden
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
       naam: Weginrichtingsobject
       relatie: EAID_079DE56C_A69C_40C0_9C90_1803EE2D556E
       relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_3F2464F0_6589_4D56_90CC_9AE591D75577
+      relatienaam: is verbonden met
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_8D345CDA_79D3_419E_A21A_8A21CA9B4875
+      relatienaam: is verbonden met
     - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
       naam: Sensor
       relatie: EAID_91E1CC44_6A2F_4EAE_899B_30D8F809FAB4
       relatienaam: is verbonden met
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_9D84A7D2_4206_416D_BC8E_AD77B97B4235
+      relatienaam: is verbonden met
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_D41DCE2D_4AD5_45b8_9527_EC416F4A4CC7:
     naam: Examenonderdeel
     soort: melden
@@ -812,6 +987,11 @@ vervangingen:
       naam: Ontheffing
       relatie: EAID_5423D12F_B004_4fa9_ABC0_0ABADB27A103
       relatienaam: ontheffing voor
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Vrijstelling geldt voor Examen; Ontheffing geldt voor Examen (advies)
+      - geen relatie
   EAID_65E960EA_CC92_4af1_AF2B_B4625FA6AEA0:
     naam: Factuurregel
     soort: melden
@@ -829,6 +1009,32 @@ vervangingen:
       naam: Factuur
       relatie: EAID_8FF67C2D_BF63_4860_9E51_C4BF24F61872
       relatienaam: heeft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Heffing in rekening gebracht op Factuur; Factuur leidt tot Mutatie (advies)
+      - geen relatie
+  EAID_6E949D6F_0A40_4BB7_B655_5EF4B8BBA4D0:
+    naam: Filterput
+    soort: kies
+    buren:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_49FCFDBE_819A_4657_AF99_652BA7395CA4
+      relatienaam: bevat
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+      relatie: EAID_6A04AB23_E71B_497C_9B8D_CFF3BAEFCF30
+      relatienaam: heeft deel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+      relatie: EAID_7907C5EF_15F3_4527_9609_DE18C2647191
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Geen vervanger? Hetzelfde paar krijgt al een relatie via Grondwatersysteem.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Functionele zonering bevat Drainagestelsel'
   EAID_B598FF22_CDD0_486f_B528_99421D0FA608:
     naam: FormulierInhuur
     soort: melden
@@ -850,6 +1056,11 @@ vervangingen:
       naam: Medewerker
       relatie: EAID_CD6BDEB3_A2D0_48e6_9AF3_9269C7BAD5AB
       relatienaam: aanvrager
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_1D87490A_9F07_424f_BE6F_5E9C11376B05:
     naam: FormulierVerlengingInhuur
     soort: melden
@@ -875,6 +1086,11 @@ vervangingen:
       naam: Medewerker
       relatie: EAID_DE937028_151F_4bb6_B28A_4C0F5C7155C4
       relatienaam: betreft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_0567826D_81EE_4bbd_8D62_3073B74CDF11:
     naam: Formuliersoort
     soort: kies
@@ -887,6 +1103,8 @@ vervangingen:
       naam: AanvraagOfMelding
       relatie: EAID_B6781FDB_E6F4_4ecb_B251_A072A105B0F2
       relatienaam: 'aanvraag met '
+    keuze: EAID_0A5CA34A_9326_497e_ADC3_38787D073F36
+    grond: oordeel
   EAID_7FE4B466_B051_4068_9ED1_6E60C3B2DBAD:
     naam: Foto
     soort: melden
@@ -904,91 +1122,86 @@ vervangingen:
       naam: Erfgoed Object
       relatie: EAID_C48B4158_EAEB_4853_A5B2_0B8228A162C6
       relatienaam: betreft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_77E3F9C8_2BE2_443c_B7F4_FDC220864935:
     naam: Fundering
     soort: melden
     reden: meer dan twee BO-buren
     buren:
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+      relatie: EAID_0F5DBFD2_C399_43D1_B339_3622F2A0DC17
+      relatienaam: heeft deel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
       relatie: EAID_3FCD0D31_523E_5BED_9ADC_C1441E962612
+      relatienaam: heeft deel
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_5A8AF1C0_7E62_41A7_BBA3_E54852376CD8
       relatienaam: heeft deel
     - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
       naam: Leiding
       relatie: EAID_7F7FEEC7_649C_494B_B11D_A9695BA87DFA
       relatienaam: heeft deel
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+      relatie: EAID_CFD896F2_268B_4D20_8BF9_18F89BC5FE75
+      relatienaam: heeft deel
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
       relatie: EAID_ECABE2B5_646F_5198_AE9F_EFFB7166F740
       relatienaam: heeft deel
-  EAID_C9DD308F_7EA7_4c1a_BC7D_68077692C113:
-    naam: GeboorteIngeschrevenNatuurlijkPersoon
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_A49C4946_C8A1_4046_A1C6_CCE63FADFE9F:
+    naam: Gebouw
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-      relatie: EAID_D21570BA_A563_482c_8387_A04B7B79C393
-      relatienaam: heeft plaatsgevonden in
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_867EEA18_6E01_4086_8BC6_EE6551C2F854
+      relatienaam: bevat
     verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_761D0F0B_555D_49eb_8E39_00A397E1C662:
     naam: Gebouwcomponent
     soort: melden
@@ -1013,6 +1226,8 @@ vervangingen:
       naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
@@ -1023,76 +1238,19 @@ vervangingen:
       naam: Groenobject
     - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
       naam: Straatmeubilair
-  EAID_5D70E69A_2A35_4088_886E_32C0B07275C0:
-    naam: Gemaal
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_DD64F32C_3273_4E23_9A61_FCC8EC939770:
+    naam: Geluidsscherm
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-      relatie: EAID_8CC959A6_5FF4_40EA_80E3_6DA4DD62CE01
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-  EAID_B0D9792B_46E7_4b88_B267_C72691616733:
-    naam: Gemeente
-    soort: kies
-    buren:
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-      relatie: EAID_15A8C8EF_84C3_4ed7_AB51_28EEC9AE9DC6
-      relatienaam: onder verantwoordelijkheid van
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-      relatie: EAID_5F26AFF9_ADDC_4234_AB26_A3E9201A2CAF
-      relatienaam: 'is gekoppeld aan '
-  EAID_261363C5_1E00_4b6a_B570_2129DC044010:
-    naam: GenotenOpleiding
-    soort: kies
-    buren:
-    - bo: EAID_E07D60DE_CD26_4cef_A18B_6F72CC76C1B6
-      naam: Opleiding
-      relatie: EAID_B56E335E_B0BB_4876_939E_FD93B18E9768
-      relatienaam: soort opleiding
-    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
-      naam: Werknemer
-      relatie: EAID_C14E8E75_F958_4d73_972F_E0E1FA74400A
-      relatienaam: heeft genoten
-    keuze: EAID_B56E335E_B0BB_4876_939E_FD93B18E9768
-    label: heeft genoten
-    grond: oud
-    oud_id: id-0014335b118a49df9c0ba9973b79a48f
-  EAID_41D36B21_C383_4438_B88F_EFBF777424B2:
-    naam: Groeiplaats
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-      relatie: EAID_4952C0C5_CCF4_43FA_8258_07DC9E790B03
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+      relatie: EAID_D9A7D613_EFFB_4DC5_A63F_57367091BD8E
       relatienaam: is verbonden met
     verder:
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
@@ -1111,6 +1269,8 @@ vervangingen:
       naam: Kunstwerk
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
     - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
       naam: Installatie
     - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
@@ -1119,91 +1279,62 @@ vervangingen:
       naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_261363C5_1E00_4b6a_B570_2129DC044010:
+    naam: GenotenOpleiding
+    soort: kies
+    buren:
+    - bo: EAID_E07D60DE_CD26_4cef_A18B_6F72CC76C1B6
+      naam: Opleiding
+      relatie: EAID_B56E335E_B0BB_4876_939E_FD93B18E9768
+      relatienaam: soort opleiding
+    - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
+      naam: Werknemer
+      relatie: EAID_C14E8E75_F958_4d73_972F_E0E1FA74400A
+      relatienaam: heeft genoten
+    keuze: EAID_B56E335E_B0BB_4876_939E_FD93B18E9768
+    label: heeft genoten
+    grond: oud
+  EAID_41D36B21_C383_4438_B88F_EFBF777424B2:
+    naam: Groeiplaats
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+      relatie: EAID_4952C0C5_CCF4_43FA_8258_07DC9E790B03
+      relatienaam: is verbonden met
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+      relatie: EAID_49A0F375_AB4A_4CF4_82EB_C73C77B52490
+      relatienaam: is verbonden met
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+      relatie: EAID_A2274E89_A70B_4E84_913B_351494133E29
+      relatienaam: is verbonden met
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_290CCB2D_EB34_43f8_954D_35388496EA53:
     naam: Grondwatersysteem
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    soort: kies
     buren:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_3CFD4AFA_E750_4475_99EC_D82726D811DE
+      relatienaam: heeft deel
     - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
       naam: Drainagestelsel
       relatie: EAID_C0287192_E5AA_47BC_8722_5EE5F2BB8ED2
       relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-  EAID_3BBB3264_592A_4d8c_A741_C2A3C38E3932:
-    naam: Historisch Persoon
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_BBCF9DBE_70AD_431c_B698_7F0D69D07050
-      naam: Museumobject
-      relatie: EAID_3E839A6C_553C_4d8f_9E43_AEFAB5959C2C
-      relatienaam: heeft verbinding
-    - bo: EAID_71A5C565_C2CC_495f_910A_76C199C6AF0E
-      naam: Erfgoed Object
-      relatie: EAID_6D8C062B_73D8_40c4_8C1B_497F39295AF0
-      relatienaam: speelt rol in
-    - bo: EAID_069C9894_5E07_4c95_AC28_EB4A5EBFD165
-      naam: Tentoonstelling
-      relatie: EAID_71A3BEE0_D763_4683_8CC0_EBD7E32B5FB4
-      relatienaam: is gewijd aan
-  EAID_E1A9A4AD_327D_4e20_B7C9_59B647109C7E:
-    naam: Holle leiding
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-      relatie: EAID_062FA406_8E7A_49E6_8823_FE2381D61863
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    keuze: EAID_C0287192_E5AA_47BC_8722_5EE5F2BB8ED2
+    grond: oordeel
   EAID_0EEAF579_3F47_4551_B9F9_7367280EB3EB:
     naam: Hoofdrekening
     soort: melden
@@ -1233,6 +1364,11 @@ vervangingen:
       naam: Werkorder
       relatie: EAID_D83126B9_06B7_4d92_AEB4_0A4E83CD17F8
       relatienaam: heeft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_FFAA30D3_91C2_44aa_B52D_B21C51DB0326:
     naam: Hoofdstuk
     soort: melden
@@ -1265,6 +1401,11 @@ vervangingen:
       naam: Archief
     - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
       naam: Factuur
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_4942AB0A_804B_4043_BD3C_7F65E2D697E0:
     naam: Idealisatie
     soort: melden
@@ -1283,48 +1424,19 @@ vervangingen:
       naam: Gebiedsaanwijzing
     - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
       naam: Document
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
     - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
       naam: Activiteit
     - bo: EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012
       naam: Verzoek
     - bo: EAID_F5434F00_CC0F_4d7b_91AE_20CBD3C60DFC
       naam: Omgevingsdocument
-  EAID_1E52BDA9_79D9_42df_8E3C_1BD8EB6F36BF:
-    naam: Infiltratiereservoir
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-      relatie: EAID_52637439_12C7_4C9B_BB0C_AFBB630FD867
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_7CC8C026_91CB_422c_84C6_90401889F260:
     naam: InformatieEnAdvies
     soort: melden
@@ -1335,10 +1447,15 @@ vervangingen:
       relatie: EAID_D8ABD97B_BF36_4e56_840D_8ACB3FF67BD2
       relatienaam: bevat
     verder:
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
     - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
       naam: Schuldregeling
-    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
-      naam: Contactpersoon
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_ACC7A392_9A16_42a8_A58E_1E8E6826B2D0:
     naam: Informering
     soort: kies
@@ -1351,6 +1468,9 @@ vervangingen:
       naam: NatuurlijkPersoon
       relatie: EAID_E23DE89E_E65E_449a_AF92_470FAA5C1FD9
       relatienaam: informering
+    keuze: EAID_291AA6CC_C44B_4c13_834F_E9F77ADF8B8B
+    label: is gemeld aan
+    grond: oordeel
   EAID_170AF8F5_8952_407a_91C4_EAF910DE3304:
     naam: Inkooppakket
     soort: melden
@@ -1365,6 +1485,56 @@ vervangingen:
       naam: Aanbesteding Inhuur
     - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
       naam: Aanbesteding
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_0E241FB4_5E55_499f_88F7_4DCC360BB257:
+    naam: Inlaat
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_603483AA_B1F4_4174_821B_E07F1A1FAEB3
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_CE9DC37C_22BF_540D_ADC3_C3AC9515AD94
+      relatienaam: heeft deel
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_F20A11B2_0C6F_4a52_95BF_AB73997C3378:
     naam: Intake
     soort: melden
@@ -1375,10 +1545,15 @@ vervangingen:
       relatie: EAID_BF1AD39A_BA6A_450e_AE28_45C902694D2F
       relatienaam: bevat
     verder:
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
     - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
       naam: Schuldregeling
-    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
-      naam: Contactpersoon
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_0897E8F8_77FF_DE35_D40E_28FC069F6910:
     naam: Interventieverzoek
     soort: melden
@@ -1395,40 +1570,11 @@ vervangingen:
       naam: Aflossing
     - bo: EAID_234EB82E_9EC6_5904_2634_263C0A957ADF
       naam: Aflossingsplan
-  EAID_F50DD554_D390_418a_A572_AFE0B445CF87:
-    naam: Kaartlezer
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-      relatie: EAID_437944B0_8AE9_4D1E_A303_6D4DA49C041F
-      relatienaam: is verbonden met
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_2E02B243_5BB3_4774_82DC_05306C18FF1F:
     naam: Kanaal
     soort: melden
@@ -1441,6 +1587,11 @@ vervangingen:
     verder:
     - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
       naam: Medewerker
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_75B4E818_5ECD_45c5_98F9_66F57FC6117E:
     naam: Kandidaat
     soort: melden
@@ -1462,6 +1613,45 @@ vervangingen:
       naam: Aanbesteding Inhuur
       relatie: EAID_D92FDD25_BBD8_463d_B918_B7340DF94F75
       relatienaam: ingediend voor
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_E89ECEBE_796F_4CB7_9E9F_860EBC21B4B0:
+    naam: Kast
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_22D5B6E8_C5C8_428B_9E30_79DFF6916E9A
+      relatienaam: heeft deel
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+      relatie: EAID_3420E21E_9044_5742_A0E1_A2EEA39A9722
+      relatienaam: is verbonden met
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_856CAD20_7D30_4550_B999_9BA914998338
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_D45211FA_7A5B_4A03_8872_FB2FA28C7A03
+      relatienaam: is verbonden met
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_F082F6C1_5CA0_4804_B1E2_3D11D04EE788
+      relatienaam: heeft deel
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_F7BA285A_0717_4438_94BE_679498BEF351
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_881F95F7_7096_49ab_B1CA_4D9FA93BB4A9:
     naam: Klantbeoordeling
     soort: melden
@@ -1479,91 +1669,65 @@ vervangingen:
       naam: ProductOfDienst
       relatie: EAID_75DA4113_4927_43d1_A910_B2ECE6D51B65
       relatienaam: heeft
-  EAID_ABB1E33A_C934_4123_98B0_2D52349E4560:
-    naam: Klimplant
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-      relatie: EAID_8531EBC6_81EB_4036_9AA7_F4026F469111
-      relatienaam: is verbonden met
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    - bo: EAID_9DF5AC43_3673_4b9a_BB5E_6DCA7BE28835
+      naam: Rechtspersoon
+      relatie: EAID_8B6E4D35_622B_47e1_B648_7960E48898CC
+      relatienaam: doet
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_24094719_8BE0_48a0_87D0_A6BD85993541:
     naam: Kunstwerkdeel
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    soort: kies
     buren:
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_3429E1E4_86F5_5BA3_8502_4319DAD4C771
+      relatienaam: heeft deel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_37E5AE85_2E4B_58C0_8771_76278698090D
+      relatienaam: heeft deel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_42D67217_C399_5694_9DB1_AEDDFEFF875A
+      relatienaam: heeft deel
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
       relatie: EAID_4A5EA9AD_8B35_46A7_AE49_5A43BAB76F22
       relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-  EAID_AB2AED85_D2B0_45cf_9B1F_C6005E894494:
-    naam: Kwalificatie
-    soort: kies
-    buren:
-    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
-      naam: Leverancier
-      relatie: EAID_05D2D9C8_7433_4221_9EEF_612ACFFDC656
-      relatienaam: heeft
-    - bo: EAID_44EC6082_2682_43c7_A52E_0AD05B06A046
-      naam: Aanbesteding
-      relatie: EAID_0BBACB1A_E170_478c_9E82_56E273D340A2
-      relatienaam: betreft
+      relatie: EAID_707D9344_FF48_577A_8BE7_D17DFCCE3404
+      relatienaam: heeft deel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_B4395721_9B2B_5908_9C1F_036883FF8840
+      relatienaam: heeft deel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_CD84C5F6_4583_5A93_AF44_2CFB107B11C7
+      relatienaam: heeft deel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+      relatie: EAID_FAEFA1DC_933A_5D8C_A7BB_E867202278F2
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Geen vervanger? Bouwwerk en Kunstwerk hebben elk zulke delen; dat verbindt ze niet.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Bouwwerk heeft deel Kunstwerk'
   EAID_5CC59215_5A63_4ef8_9D64_C4FAC0619121:
     naam: Leefsituatie
     soort: melden
     reden: meer dan twee BO-buren
     buren:
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_0654E579_F123_4f1a_8617_C8BBB77D4AE7
+      relatienaam: heeft
     - bo: EAID_513A944D_0FEC_4f78_B290_63274D22C58C
       naam: WSNP-traject
       relatie: EAID_A68DF820_8014_4a30_8022_CE9F8A9792B9
@@ -1576,31 +1740,11 @@ vervangingen:
       naam: Client
       relatie: EAID_F561EA37_67B5_48d6_89C7_793BE8C31A4A
       relatienaam: heeft financiele situatie
-  EAID_51A266C7_3BDA_457c_9A32_CD1B166CA5BF:
-    naam: Leverancier
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_01ECE551_A7B0_4b99_B6E7_F654D6AC15D5
-      naam: Toewijzing
-      relatie: EAID_65B6883C_78DF_48b7_BC4E_C6FDCC1B9E2A
-      relatienaam: levert voorziening
-    - bo: EAID_9FBF9FB8_B28D_4733_8443_607B8498F446
-      naam: Contract
-      relatie: EAID_77CD93A7_63DA_4704_BEFB_E6171E770244
-      relatienaam: heeft
-    - bo: EAID_9F392B0B_1654_4b4e_9261_F0A90DA1F7BD
-      naam: Verzoek om Toewijzing
-      relatie: EAID_7A1CE4C1_6A3D_4ddd_88EA_F9FE9398E13F
-      relatienaam: leverancier
-    - bo: EAID_F0CE97B6_3004_4424_A0AA_5034BC0144D1
-      naam: Levering
-      relatie: EAID_8C14443A_7D04_4c37_B966_C3B55F35C468
-      relatienaam: leverde prestatie
-    - bo: EAID_5E542F35_E413_49c4_8FB7_335B6BE9667A
-      naam: Declaratie
-      relatie: EAID_CC023CF5_CF29_43e1_8F6A_F1B4614306D2
-      relatienaam: Ingediend door
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_117A52E7_D317_92C3_C4DB_281C33034B40:
     naam: Leveringscomponent
     soort: kies
@@ -1613,6 +1757,8 @@ vervangingen:
       naam: Kostenplaats
       relatie: EAID_AE74E4E1_6E71_4998_BBD4_046C3475AB34
       relatienaam: heeft
+    keuze: EAID_AE74E4E1_6E71_4998_BBD4_046C3475AB34
+    grond: oordeel
   EAID_1CDDED16_888E_945B_4A20_28EA07CB4D4C:
     naam: Leveringsopdracht
     soort: melden
@@ -1633,6 +1779,52 @@ vervangingen:
       naam: Aanvraag
     - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
       naam: Kostenplaats
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_906586EE_61FB_41ad_9591_23A86729038E:
+    naam: Lichtbron
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+      relatie: EAID_A687EADF_9649_4C88_985E_4F005170DD64
+      relatienaam: heeft deel
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_79284529_B817_4e3f_BE51_AEAFC60BDE44:
     naam: Locatie
     soort: melden
@@ -1658,18 +1850,33 @@ vervangingen:
       naam: Gebiedsaanwijzing
       relatie: EAID_D87D2273_95F5_41bd_A11A_2EB5E4686B22
       relatienaam: verwijst naar
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_7F4E17A3_0EC2_4bee_B4E0_BFA26D653EB9:
     naam: Locatie
-    soort: kies
+    soort: melden
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_55A58838_3877_4e76_B5BF_26C68FAD463D
       naam: Route
       relatie: EAID_33F2F523_1BA7_4b83_A62D_19A8622465F5
       relatienaam: gaat langs
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+      relatie: EAID_7F1E6990_018A_436c_9813_1F75AB62D3C7
+      relatienaam: betreft
     - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
       naam: Container
       relatie: EAID_B6A165E1_F6F2_447a_83F3_8786CC50D691
       relatienaam: heeft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Route gaat langs Container (advies)
+      - geen relatie
   EAID_0B3F8A89_F21E_4bea_9620_8D6713AB632C:
     naam: LocatieaanduidingWozObject
     soort: kies
@@ -1682,6 +1889,9 @@ vervangingen:
       naam: WOZ-object
       relatie: EAID_F2BB0B84_CC53_4d49_8F47_BF8032EF63DB
       relatienaam: heeft
+    keuze: EAID_42CA7FC6_306E_47b1_9490_3A13CA9CAC3F
+    label: is adres van
+    grond: oordeel
   EAID_049E7FD0_D515_4057_9C87_A09980C5DE6A:
     naam: Locatieonroerendezaak
     soort: kies
@@ -1694,6 +1904,9 @@ vervangingen:
       naam: KadastraleOnroerendeZaak
       relatie: EAID_A32B511F_6DE7_4c10_8F83_466FFB1BDCD6
       relatienaam: heeft adres
+    keuze: EAID_0D455136_E7F3_45b9_856F_99BD1C12F7EF
+    label: heeft
+    grond: oordeel
   EAID_B1D48EFB_81E7_420d_A080_5B4C01798FFB:
     naam: Logboek
     soort: melden
@@ -1706,106 +1919,129 @@ vervangingen:
     verder:
     - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
       naam: IMGeo-object
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_F954FB72_AE88_4a0e_A3D8_555FCF8D9C9F:
     naam: Magazijnplaatsing
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    soort: kies
     buren:
     - bo: EAID_2C230EE7_036D_48be_B82A_FF45598170F7
       naam: Artefact
       relatie: EAID_44E14266_7033_40f1_AC08_6F9BF5ED5C00
       relatienaam: vindbaar op
-    verder:
-    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
-      naam: Document
-    - bo: EAID_836E51BF_65E9_4482_B555_C9AB737D264D
-      naam: Archeologiebesluit
-    - bo: EAID_84DED9A9_2D33_4a77_94F2_29657024590F
-      naam: Vindplaats
-    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
-      naam: Vondst
-  EAID_E17B4FDE_386B_4db6_83BE_44BF15C41C45:
-    naam: Mechanische afsluiter
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
+      relatie: EAID_CAEF36F1_E915_4dc3_BFA4_53FD9C8F5E33
+      relatienaam: hoort bij
+    keuze: EAID_CAEF36F1_E915_4dc3_BFA4_53FD9C8F5E33
+    grond: oordeel
+  EAID_719F6185_5342_4760_B894_C87322333D0E:
+    naam: Markering
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+      relatie: EAID_F2776A61_0294_4598_AF2E_D64ECF1E0806
+      relatienaam: heeft deel
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_CDF116D4_B5B9_4D01_8A5B_4FFB08CEE000:
+    naam: Mast
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_C9A37396_F466_4482_832F_736B5BF27EE8
+      relatienaam: bevat
+    verder:
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_E17B4FDE_386B_4db6_83BE_44BF15C41C45:
+    naam: Mechanische afsluiter
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_1585228D_5A62_4731_911B_30FF9034FBA0
+      relatienaam: is verbonden met
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
       relatie: EAID_274765F7_36BC_4DDD_9280_AC80EF337FF4
       relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
-  EAID_0904F130_2FF6_4efc_8196_8FC646F821C4:
-    naam: Meetinrichting
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-      relatie: EAID_E0949056_D6F9_418A_A7CF_2FBCC13542E0
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-  EAID_8A02DCF5_E568_4d45_96A2_FD4FB53F414C:
-    naam: Melding
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
-      naam: Fractie
-      relatie: EAID_0C4C7705_5F76_417a_B326_E721AFB72ADB
-      relatienaam: betreft
-    verder:
-    - bo: EAID_55A58838_3877_4e76_B5BF_26C68FAD463D
-      naam: Route
-    - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
-      naam: Container
+      relatie: EAID_3D0569FC_6877_484F_883F_F3C7D5BB7A78
+      relatienaam: is onderdeel van
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_551A527B_A2E2_4409_968B_D1BE4612EB3C:
     naam: Nazorg
     soort: melden
@@ -1816,10 +2052,15 @@ vervangingen:
       relatie: EAID_F328542A_BE43_4ef0_B79E_97AC441F7BE8
       relatienaam: bevat
     verder:
+    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
+      naam: NietNatuurlijkPersoon
     - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
       naam: Schuldregeling
-    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
-      naam: Contactpersoon
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_58656D46_644B_4779_A473_739C5636BA0A:
     naam: Normwaarde
     soort: melden
@@ -1836,8 +2077,8 @@ vervangingen:
       naam: Gebiedsaanwijzing
     - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
       naam: Document
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
     - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
       naam: Activiteit
     - bo: EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012
@@ -1846,23 +2087,11 @@ vervangingen:
       naam: Juridische Regel
     - bo: EAID_F5434F00_CC0F_4d7b_91AE_20CBD3C60DFC
       naam: Omgevingsdocument
-  EAID_31A87864_6CE0_4e93_A493_ECD0FBDD4461:
-    naam: Nummeraanduiding
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-      relatie: EAID_A152F8E6_989C_4a51_8D83_A7FBE21305DE
-      relatienaam: ''
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-      relatie: EAID_EC366E53_F18A_4208_AAFD_A255250D2F6A
-      relatienaam: heeft als locatie-adres
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
-      relatie: EAID_F02B0A9C_3C5F_454c_A18B_ADBD6872BED2
-      relatienaam: heeft als adres
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_91F9D39E_0322_42c6_AE7F_5027B36F3EC3:
     naam: Object
     soort: melden
@@ -1875,6 +2104,10 @@ vervangingen:
     - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
       naam: NietNatuurlijkPersoon
       relatie: EAID_0830350C_FF0C_43d0_8A9A_842171749C87
+      relatienaam: is
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+      relatie: EAID_139BE972_6A22_49c6_898D_188BA2505570
       relatienaam: is
     - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
       naam: Huishouden
@@ -1891,6 +2124,14 @@ vervangingen:
     - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
       naam: Buurt
       relatie: EAID_4104376C_1AD6_4103_A360_B0C6C7B11452
+      relatienaam: is
+    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
+      naam: Pand
+      relatie: EAID_425C5C44_916C_47bd_ACE2_73CB085EC80D
+      relatienaam: is
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+      relatie: EAID_4F678BE2_85AA_4354_A4AF_24D9D5F779C3
       relatienaam: is
     - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
       naam: Standplaats
@@ -1916,6 +2157,14 @@ vervangingen:
       naam: Voertuig
       relatie: EAID_B5707E27_09A9_44de_933A_FAF7D8613113
       relatienaam: is
+    - bo: EAID_05B355EF_39EA_4bfb_B1F3_AB31841C986E
+      naam: IMGeo-object
+      relatie: EAID_B905E456_B624_4d2d_B5F3_413FC8BF08D6
+      relatienaam: is
+    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
+      naam: OpenbareRuimte
+      relatie: EAID_BC791907_D562_40fe_9F9E_81FEF5482049
+      relatienaam: is
     - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
       naam: OpenbareRuimte
       relatie: EAID_C8CB03FB_9768_4e98_9EFE_8A07021867E7
@@ -1928,6 +2177,10 @@ vervangingen:
       naam: Pand
       relatie: EAID_E471E71D_D793_403d_BDE8_69BF54783133
       relatienaam: is
+    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
+      naam: Buurt
+      relatie: EAID_E5B87DF0_8E09_4275_A6F3_BCE04E6877B4
+      relatienaam: is
     - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
       naam: NatuurlijkPersoon
       relatie: EAID_E9AA24B1_EE12_49cc_8CA9_7930E154DD9D
@@ -1936,6 +2189,11 @@ vervangingen:
       naam: VTH-Melding
       relatie: EAID_E9EAACB4_682A_43eb_8CAA_E7536337D9AE
       relatienaam: betreft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_3EA09322_144A_407d_86C4_FCC8C041C826:
     naam: Objectrelatie
     soort: kies
@@ -1948,18 +2206,9 @@ vervangingen:
       naam: Rechtspersoon
       relatie: EAID_DCEBD762_19C5_4cdf_B69F_EF03366FAFF9
       relatienaam: heeft
-  EAID_2FC6C6EB_DF35_49e6_9694_1B8BD53537B0:
-    naam: Omgevingswaarderegel
-    soort: kies
-    buren:
-    - bo: EAID_F90F8E5E_7402_4c44_AC69_91A4175E5D47
-      naam: Omgevingsnorm
-      relatie: EAID_4AC0AAC1_7D95_463c_896B_6558A4B2BFB5
-      relatienaam: beschrijft
-    - bo: EAID_6B1F7274_19A7_4349_835E_85CBEFFEE35A
-      naam: Omgevingswaarde
-      relatie: EAID_D3B8659A_948C_4924_ADA3_02D6302838B7
-      relatienaam: beschrijft
+    keuze: EAID_DCEBD762_19C5_4cdf_B69F_EF03366FAFF9
+    label: heeft een relatie met
+    grond: oordeel
   EAID_0962936F_7373_4176_296A_281C33036B9B:
     naam: Onderdeel beschikking
     soort: melden
@@ -1980,6 +2229,11 @@ vervangingen:
       naam: Aanvraag
     - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
       naam: Kostenplaats
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_2AA9DB3B_D79C_490d_8776_DA1CB25E9B09:
     naam: Onderwerp
     soort: melden
@@ -1990,8 +2244,13 @@ vervangingen:
       relatie: EAID_D3BFC0FC_375B_4acf_B588_D0C21597C84A
       relatienaam: heeft
     verder:
-    - bo: EAID_7210A379_17EE_4143_A106_ECD9414B2A0D
-      naam: Zaaktype
+    - bo: EAID_04439F81_75DB_45cf_BE7A_352A54A95D73
+      naam: Product
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_F47ACE79_C476_479f_A3A3_729E65AF3D32:
     naam: Onderwijsloopbaan
     soort: kies
@@ -2004,6 +2263,9 @@ vervangingen:
       naam: School
       relatie: EAID_FA07FA3D_3EC3_450e_8FE0_766875D7CC5F
       relatienaam: kent
+    keuze: EAID_32D089B1_51D3_4720_B2BC_E5475EE62FA3
+    label: volgt onderwijs op
+    grond: oordeel
   EAID_5DB3AE05_D225_403e_B376_F163CD463ECF:
     naam: Onderzoek
     soort: melden
@@ -2037,142 +2299,101 @@ vervangingen:
       naam: Woonplaats
       relatie: EAID_DF16BEEE_FECB_48d9_B4D1_1F9E4CB9B23C
       relatienaam: objectidentificatie
-  EAID_10E7F112_407D_4099_9CC7_F6B53DD094BF:
-    naam: OntbindingHuwelijk/geregistreerdPartnerschap
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_9E5A2C3E_434C_4c77_9450_830BD7E6E29F:
+    naam: Ontluchter
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-      relatie: EAID_597C9BB7_1AA0_4e62_BC7C_C8E6379DDD0B
-      relatienaam: is ontbonden in
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_5F042E80_CFF6_5895_80A4_8438FA16B764
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_ADD9913B_A225_5590_AD7A_7BA7A056D30A
+      relatienaam: heeft deel
     verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
-  EAID_FB13857C_C695_4b53_8060_BACFA0E16950:
-    naam: OpenbareRuimte
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_0C1FB419_E0AA_45e4_9CF7_6319F6A73033:
+    naam: Ontspanningsventiel
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-      relatie: EAID_44E4F035_7E96_48df_B6CF_93C945FF97C3
-      relatienaam: betreft
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_964C5B0A_72FE_568A_9D93_1B54DD0A5930
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_D5729C40_75A8_56EE_BD66_37AEE5F2D396
+      relatienaam: heeft deel
     verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_9079F098_1084_4484_ACCC_6C6C07043193:
     naam: Ophaalmoment
     soort: melden
@@ -2185,76 +2406,58 @@ vervangingen:
     verder:
     - bo: EAID_55A58838_3877_4e76_B5BF_26C68FAD463D
       naam: Route
-    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
-      naam: Fractie
-  EAID_26BCBA8B_C96C_4fc1_8CC3_40698E0FB71E:
-    naam: OverlijdenIngeschrevenNatuurlijkPersoon
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_677992F0_3C05_43b6_82C7_4A7EA57EDFED:
+    naam: Oplossingssoort
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-      relatie: EAID_2D794E8F_8411_4837_A299_6D36CA77C9A0
-      relatienaam: heeft plaatsegevonden in
-    verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
     - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
       naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
+      relatie: EAID_E8028461_42B8_4cd3_A3FA_B244697452FA
+      relatienaam: dienstverlening
+    verder:
+    - bo: EAID_652A68C3_618E_4050_AD4C_E43469A7558C
+      naam: Schuldregeling
     - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
       naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_8812C280_DC07_4a77_876E_F370A9897F67:
+    naam: Oppervlaktewatersysteem
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+      relatie: EAID_36C21B11_E59B_41C0_ACAC_4F62D17C623D
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_E764BC7E_5581_41D4_8B72_482B2101A412
+      relatienaam: heeft deel
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_EA015737_B7CB_5FF6_AB91_3F5E31839ACC
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_F26DF3DF_7562_45D5_8860_3638AFF6A076
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_6B8DBBFB_03D7_4FD7_BBAB_3E7FBE60D970:
     naam: Paal
     soort: melden
@@ -2279,6 +2482,8 @@ vervangingen:
       naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
@@ -2289,6 +2494,11 @@ vervangingen:
       naam: Groenobject
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_3CBED6DA_8C21_4185_9855_A386AED666CB:
     naam: Paalconstructie
     soort: kies
@@ -2301,18 +2511,11 @@ vervangingen:
       naam: Sensor
       relatie: EAID_E400B696_C809_442C_885E_C761A70B521F
       relatienaam: is verbonden met
-  EAID_26D1113F_F7B3_4bdd_9AAE_EA14CC9F3C3F:
-    naam: Pand
-    soort: kies
-    buren:
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-      relatie: EAID_A65AF23A_C4D8_4679_8800_AD24C940D684
-      relatienaam: betreft
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-      relatie: EAID_F7893BFE_1A66_4760_9124_B62A81F45997
-      relatienaam: betreft
+    voorleggen:
+      vraag: Geen vervanger? Bord en Sensor hangen aan dezelfde paal, maar staan niet in verband met elkaar.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Sensor is verbonden met Bord'
   EAID_137DECB4_F249_4039_B4F3_787852C4CB11:
     naam: Periode
     soort: melden
@@ -2330,154 +2533,11 @@ vervangingen:
       naam: Archiefstuk
       relatie: EAID_FBD7B308_2CAD_425e_ACCA_ADFE8C30993C
       relatienaam: stamt uit
-  EAID_5D4C4E90_0F80_494c_88F0_23C46F75F2BB:
-    naam: Permanent water
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-      relatie: EAID_98B50D83_78D4_46C9_B0EB_1A884239DD84
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-  EAID_01E126EE_EC1E_4195_9C96_1C3BB56F3AD6:
-    naam: Persleidingstelsel
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-      relatie: EAID_8446E337_06E6_488F_965A_29BCCF4F5785
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-  EAID_990C2EBD_AB9B_4f3f_AFF0_18BA11A552DA:
-    naam: Postadres
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-      relatie: EAID_32FC2297_3704_4d5e_ACEA_29634F47A45F
-      relatienaam: heeft als correspondentieadres postadres in
-    verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
-  EAID_BF7BAB5F_7025_4792_8288_47F5B1C53E95:
-    naam: Prijs
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_EA2D32A2_5ED5_45c8_AC33_57C35981B3BC
-      naam: Balieverkoop
-      relatie: EAID_D8CF5F7C_897F_4af8_B199_A0F5127C1236
-      relatienaam: tegen prijs
-    verder:
-    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
-      naam: Leverancier
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_E79C6C20_3D05_49fb_96ED_105B5CD0ABA5:
     naam: Prijsregel
     soort: kies
@@ -2510,18 +2570,11 @@ vervangingen:
       naam: Medewerker
       relatie: EAID_9B0E9554_A8CB_482f_9F02_89D4F65902BF
       relatienaam: verleent
-  EAID_FF566C6B_077B_4914_8AF7_40EB1EDD388A:
-    naam: Product
-    soort: kies
-    buren:
-    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
-      naam: Leverancier
-      relatie: EAID_D68DAC72_0E04_4516_86B4_F3287714B891
-      relatienaam: leverancier
-    - bo: EAID_EA2D32A2_5ED5_45c8_AC33_57C35981B3BC
-      naam: Balieverkoop
-      relatie: EAID_F611E8C6_E0AB_4e4d_8CAD_C5E73A0F99C6
-      relatienaam: betreft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_D3EF17C3_8100_4a61_9E67_F20924C15CEA:
     naam: Productie-eenheid
     soort: kies
@@ -2534,6 +2587,8 @@ vervangingen:
       naam: Reservering
       relatie: EAID_70909C72_21BC_44a6_A6C3_CC828D1E3045
       relatienaam: betreft
+    keuze: EAID_70909C72_21BC_44a6_A6C3_CC828D1E3045
+    grond: oordeel
   EAID_03B4B3C0_3616_4ea2_A8B1_3D6754325F02:
     naam: Producttype
     soort: melden
@@ -2551,61 +2606,150 @@ vervangingen:
       naam: Zaaktype
       relatie: EAID_86265665_697C_4a7e_B3D4_EA2DCDD7E379
       relatienaam: heeft
-  EAID_D8F2EAAD_7C80_4164_8171_C632F18A6742:
-    naam: Profiel
-    soort: kies
-    buren:
-    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
-      naam: Client
-      relatie: EAID_9586FFAB_ABE1_4160_B444_46F64313A073
-      relatienaam: heeft
-    - bo: EAID_08000E15_8AA2_AE9A_89F0_262C7C061238
-      naam: Vermogenscomponent
-      relatie: EAID_EB2E53E1_4A2E_4df8_83D7_48C51EDF8A7F
-      relatienaam: bevat
-  EAID_E42A32F7_262F_4005_9EB9_4674B76E8825:
-    naam: Project
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_B31B867F_061E_42d4_AB8A_DB5589602969:
+    naam: Projectactiviteit
     soort: melden
     reden: meer dan twee BO-buren
     buren:
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
+      relatie: EAID_0F845181_E24A_470c_977D_39ED7375D456
+      relatienaam: heeft
     - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
       naam: Document
-      relatie: EAID_4471950A_BB45_415e_8BD3_B6EAB33AA5CC
-      relatienaam: vastlegging
-    - bo: EAID_836E51BF_65E9_4482_B555_C9AB737D264D
-      naam: Archeologiebesluit
-      relatie: EAID_4610B0AB_0D86_42ab_9619_8B78B5EAB332
-      relatienaam: heeft
-    - bo: EAID_84DED9A9_2D33_4a77_94F2_29657024590F
-      naam: Vindplaats
-      relatie: EAID_C0088790_7E28_4d9e_AEA3_ED3243330D49
-      relatienaam: hoort bij
-  EAID_D60910E1_6E36_4ebb_9687_2D2B1CE66E0B:
-    naam: Projectlocatie
+      relatie: EAID_9AF385C9_F018_43ac_8D3A_AE960B46F8C0
+      relatienaam: heeft betrekking op
+    - bo: EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012
+      naam: Verzoek
+      relatie: EAID_C0346725_D796_49c8_AF5D_0DB661B16BD1
+      relatienaam: betreft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_17286CE1_21F2_454b_95A6_3E4C0C6E2453:
+    naam: Put
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012
-      naam: Verzoek
-      relatie: EAID_DA6ACB79_B034_4d35_AB64_20499899A5C6
-      relatienaam: betreft
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
+      relatie: EAID_7356FAC0_F183_494b_948D_5DFC47CC5522
+      relatienaam: heeft
     verder:
-    - bo: EAID_081F7413_A4D0_49e7_98E2_E0F3F4299750
-      naam: Norm
-    - bo: EAID_10C06EB3_F94A_4005_9C66_0DAE61B96192
-      naam: Toepasbare Regel
-    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
-      naam: Gebiedsaanwijzing
-    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
-      naam: Document
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
-      naam: Activiteit
-    - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
-      naam: Juridische Regel
-    - bo: EAID_F5434F00_CC0F_4d7b_91AE_20CBD3C60DFC
-      naam: Omgevingsdocument
+    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
+      naam: Vondst
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Project heeft Vondst (advies)
+      - geen relatie
+  EAID_B7168388_9EB9_4C95_B35E_1BA2660849E0:
+    naam: Put
+    soort: melden
+    reden: meer dan twee BO-buren
+    buren:
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+      relatie: EAID_359C80D3_2D89_43FE_8BAE_C6D51E139347
+      relatienaam: is verbonden met
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+      relatie: EAID_437A8AE9_88E3_4F6E_BD72_739995F1C58C
+      relatienaam: is onderdeel van
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_48A9947F_E7D7_4464_AD99_2C4F37339C92
+      relatienaam: is verbonden met
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+      relatie: EAID_5F070D83_1E49_4F0C_B818_610C405D0EC4
+      relatienaam: is onderdeel van
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_874ACE08_3D9A_4765_8711_C6A3C551D78F
+      relatienaam: heeft deel
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_E35E60ED_12A8_5940_9492_1EF4FD98DBDB
+      relatienaam: bevat
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+      relatie: EAID_F39FCCAC_1DB5_495B_A88D_36DABD74D50C
+      relatienaam: is onderdeel van
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_F58CBD04_C4FB_4DDC_8DDF_7185F5840636
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_F111E740_26A6_477B_935D_CA5570D4FC80:
+    naam: Putdeksel
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+      relatie: EAID_98B3B3B2_DAED_40E0_83AC_D0A90A2F89F2
+      relatienaam: heeft deel
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_CC079B54_B380_4475_8934_98CD644712E8:
+    naam: RTC-sturing
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_B89E9219_8BC7_494C_B7E9_DD663A0E7341
+      relatienaam: is verbonden met
+    verder:
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_20CA8283_CE99_455c_BF4D_EAE3DF41AE5B:
     naam: Rapportagemoment
     soort: melden
@@ -2623,6 +2767,11 @@ vervangingen:
       naam: Rechtspersoon
       relatie: EAID_BA3AE829_7C81_4f2b_B193_0F231A57B923
       relatienaam: projectleider
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_1CC0F6E1_888E_945B_4A20_28C0FB594D4C:
     naam: Recht
     soort: melden
@@ -2643,57 +2792,11 @@ vervangingen:
       naam: Aanvraag
     - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
       naam: Kostenplaats
-  EAID_3D9D2E7B_525E_43d9_B08F_EDE47F8A0C94:
-    naam: Regel voor Iedereen
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_F90F8E5E_7402_4c44_AC69_91A4175E5D47
-      naam: Omgevingsnorm
-      relatie: EAID_4059EA35_AB7B_4587_9EFA_CB8469B6A0DD
-      relatienaam: beschrijft norm
-    - bo: EAID_503BD06E_E063_46f2_8B43_BF75A143D6C4
-      naam: Gebiedsaanwijzing
-      relatie: EAID_5F68CFAD_1BDE_4282_B752_C889A486A68A
-      relatienaam: beschrijft gebiedsaanwijzing
-    - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
-      naam: Activiteit
-      relatie: EAID_7ED27452_E047_40e4_91F4_C35FF382C609
-      relatienaam: beschrijft activiteit
-  EAID_816F712B_2DDB_4f6d_9A5A_4D774D0841D3:
-    naam: Regelinrichting
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-      relatie: EAID_237AE11B_3DA9_4945_B725_79289C07693B
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_A744FAF8_16B7_4e5d_9C10_203AA8E7C440:
     naam: Regeltekst
     soort: kies
@@ -2706,103 +2809,66 @@ vervangingen:
       naam: Juridische Regel
       relatie: EAID_650100B0_3544_4f97_90AF_1CA621FCD924
       relatienaam: is opgenomen in
-  EAID_3DF01B79_6712_473e_9878_594CB5AE95A7:
-    naam: Relatie
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
-      naam: Client
-      relatie: EAID_377AB2D0_5B41_4ef2_98F6_B482621C54A3
-      relatienaam: heeft relatie
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
-      relatie: EAID_7183497F_E505_4dc0_A153_04A52CE79C5E
-      relatienaam: maakt onderdeel van
-    - bo: EAID_A22B8038_3C04_44a7_8E75_90A3A5E2615B
-      naam: SociaalTeamDossier
-      relatie: EAID_A72380B2_780A_4384_95FA_753AB757EF02
-      relatienaam: heeft betrokkenen
-  EAID_DD7B5985_8A7F_4e71_9C66_07B12E1D5668:
-    naam: Rijbaan
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-      relatie: EAID_1699BF41_3F29_48AB_9088_7795CBCC27DC
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_47F12418_C5F8_44E0_8EC6_3D0C59933720
-      naam: Verhardingsobject
-  EAID_3252585C_4FAB_4EC1_9BA6_F51EAFF271D0:
-    naam: Rioleringsgebied
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-      relatie: EAID_C780AAD4_5F76_4842_9AF8_EF0445477814
-      relatienaam: is onderdeel van
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
-      naam: Sensor
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+    keuze: EAID_177A8717_5D9F_42cf_8A0A_C7F570684B01
+    grond: oordeel
   EAID_095ECF95_3717_43EC_BC36_8E23E692DEF0:
     naam: Rioolput
     soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    reden: meer dan twee BO-buren
     buren:
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+      relatie: EAID_1E8029BB_B4F6_4E30_BEF0_B3F4444A02D9
+      relatienaam: heeft deel
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_225543D8_D2EA_5688_8BE2_246C7E588188
+      relatienaam: heeft deel
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_2426D10C_5427_4BA1_AE35_89076F2D3390
+      relatienaam: heeft deel
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_4FF1B8D7_163C_4397_A76B_E267855DCC9A
+      relatienaam: is verbonden met
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+      relatie: EAID_6B5A980D_BC43_4881_9993_330C2D56F478
+      relatienaam: heeft deel
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+      relatie: EAID_70B574F2_2E63_54DD_A431_9AEEAECCDD24
+      relatienaam: heeft deel
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_C836023D_B56A_4DB3_89CC_97050D20ED4E
+      relatienaam: heeft deel
     - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
       naam: Sensor
       relatie: EAID_CF8311AF_9048_4171_969E_0EFB675AA6F0
       relatienaam: is onderdeel van
-    verder:
     - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
       naam: Functionele zonering
-    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
-      naam: Bord
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
+      relatie: EAID_D04B0E65_D414_54E4_AF87_95DD05EE4904
+      relatienaam: heeft deel
     - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
       naam: Rioolstelsel
-    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
-      naam: Drainagestelsel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
-      naam: Oppervlaktewater
-    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
-      naam: Weginrichtingsobject
-    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
-      naam: Installatie
-    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
-      naam: Groenobject
-    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
-      naam: Straatmeubilair
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
+      relatie: EAID_D79AF692_DEF1_4CB5_BF17_57AC680A01AB
+      relatienaam: heeft deel
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_F1563DC5_384D_4583_BE5B_8E87583E9F2D
+      relatienaam: bevat
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+      relatie: EAID_FCC59E86_6AD9_4427_A325_F9A0098E6524
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_832DA9A0_0E64_4d41_8266_38418B095919:
     naam: Rit
     soort: melden
@@ -2815,8 +2881,13 @@ vervangingen:
     verder:
     - bo: EAID_7D3D98F0_664C_4605_9D95_F68C88ECBA9A
       naam: Container
-    - bo: EAID_80A7D18F_7C7E_4ee6_9F07_055559BCEF9F
-      naam: Fractie
+    - bo: EAID_8E6BAEF8_1878_400f_9244_23575BD41EAB
+      naam: AanvraagOfMelding
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_BF424764_453D_46cc_817C_3A7BDC4134A7:
     naam: Rol
     soort: melden
@@ -2833,6 +2904,11 @@ vervangingen:
       naam: Aanstellingscontract
     - bo: EAID_F29C11C1_477C_4b90_985C_43F94D08230A
       naam: Functie
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_2EE54C3D_0D8B_440e_A4A4_031273313901:
     naam: Rondleiding
     soort: melden
@@ -2847,98 +2923,74 @@ vervangingen:
       naam: Reservering
     - bo: EAID_3B84D5F0_FCA3_47a5_B90C_F0834DAD6EBD
       naam: Programma
-  EAID_A947042E_7CA6_44f8_902A_1C1185A391F6:
-    naam: Schuldhulporganisatie
-    soort: kies
-    buren:
-    - bo: EAID_B9287881_AD66_4396_A629_ED5FE9196316
-      naam: Contactpersoon
-      relatie: EAID_3C31FC7D_C671_4e1b_A8C5_12D4FFF23CDC
-      relatienaam: heeft
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-      relatie: EAID_E36947B7_16A4_4050_9C67_3AAAB2A2D21A
-      relatienaam: voert traject uit
-  EAID_28A0D7C0_DABF_403b_B263_22F424032A28:
-    naam: SluitingOfAangaanHuwelijkOfGeregistreerdPartnerschap
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_EF3F6A99_92FE_4ff2_89DF_891EB11645EA:
+    naam: Rooster
     soort: melden
     reden: lang pad via meer ongemarkeerde data-objecten
     buren:
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-      relatie: EAID_63EFE2F5_4FD5_487e_9C3F_23836AC7DC54
-      relatienaam: is gesloten/aangegaan in
+    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
+      naam: Leiding
+      relatie: EAID_5D3EAD86_269E_4CCA_82F0_C9CE43153B56
+      relatienaam: heeft deel
     verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
-  EAID_131BDD67_2A31_43c5_9125_F12DE2D98D2D:
-    naam: Sollicitant
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+    - bo: EAID_40BD01ED_180A_4644_AB10_4C94C891A450
+      naam: Bord
+    - bo: EAID_4B32C511_77E9_4ABD_8C02_6F9F336A7A90
+      naam: Sensor
+    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
+      naam: Rioolstelsel
+    - bo: EAID_7107B17A_1479_4c6f_9B4D_B5D2D785242A
+      naam: Drainagestelsel
+    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
+      naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
+    - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
+      naam: Oppervlaktewater
+    - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
+      naam: Weginrichtingsobject
+    - bo: EAID_A143A97F_28C5_4B56_90F8_4773481A0340
+      naam: Installatie
+    - bo: EAID_B4935E75_46CA_414D_949D_30A8B801FD50
+      naam: Groenobject
+    - bo: EAID_C1307B55_1765_487e_B546_A1A34B3877DD
+      naam: Straatmeubilair
+    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
+      naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
+  EAID_1D4DA0E6_DA20_4ff7_A415_B937712C6F6D:
+    naam: Sollicitatiegesprek
     soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_3BD1368C_23F1_4f42_99DB_C81581A646A0
       naam: Sollicitatie
-      relatie: EAID_7ED83E72_5019_47f5_84BF_5A3DC813EF67
-      relatienaam: solliciteert op functie
-    verder:
+      relatie: EAID_34310019_D4F3_4952_97C7_EE9936584868
+      relatienaam: in kader van
     - bo: EAID_BBBB63AC_B546_409b_B6D4_53DB561253B7
       naam: Werknemer
+      relatie: EAID_5E83AD01_AAD7_4d8b_9F09_4180F84BF53B
+      relatienaam: doet sollicitatiegesprek
+    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
+      naam: NatuurlijkPersoon
+      relatie: EAID_BED7E9A7_0ECA_4b8b_8EF8_117D8668B970
+      relatienaam: kandidaat
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_DF63FBD0_DCA2_45bd_81E8_EE5E72D38EDE:
     naam: Specificatie
     soort: melden
@@ -2957,14 +3009,19 @@ vervangingen:
       naam: Gebiedsaanwijzing
     - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
       naam: Document
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
     - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
       naam: Activiteit
     - bo: EAID_DDFF98D8_99FF_47b5_82D1_7FF2376750D6
       naam: Juridische Regel
     - bo: EAID_F5434F00_CC0F_4d7b_91AE_20CBD3C60DFC
       naam: Omgevingsdocument
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_7694A657_22D8_4b00_AAE2_A78EF014B43A:
     naam: StartformulierAanbesteden
     soort: melden
@@ -2982,6 +3039,11 @@ vervangingen:
       naam: Aanbesteding
       relatie: EAID_CE4355D8_EE82_4ce4_8B5B_7BD4769AA44E
       relatienaam: mondt uit
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_7C975D37_670B_405e_B825_924BCAFA74C7:
     naam: Status
     soort: melden
@@ -2994,6 +3056,11 @@ vervangingen:
     verder:
     - bo: EAID_7210A379_17EE_4143_A106_ECD9414B2A0D
       naam: Zaaktype
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_AA496B7B_913C_40fd_943E_52F1A6E89440:
     naam: Statustype
     soort: melden
@@ -3006,6 +3073,11 @@ vervangingen:
     verder:
     - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
       naam: Zaak
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_91C61E4A_12AA_4c1a_A0AB_2552EF4F3F10:
     naam: Stelsel
     soort: melden
@@ -3028,6 +3100,8 @@ vervangingen:
       naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
@@ -3040,6 +3114,11 @@ vervangingen:
       naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_15910FE7_D323_45ff_AA7F_CE3C636CE953:
     naam: Storting
     soort: melden
@@ -3057,18 +3136,11 @@ vervangingen:
       naam: Milieustraat
       relatie: EAID_C3B463D6_BCFB_414c_9FDF_C5BFCDC7BC1B
       relatienaam: bij
-  EAID_6C1C2429_4C22_458a_A045_AB6DEBF2AA96:
-    naam: Strook
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-      relatie: EAID_A51DD5CE_D599_48DA_B0D1_0168EBFE99A8
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_47F12418_C5F8_44E0_8EC6_3D0C59933720
-      naam: Verhardingsobject
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_0DB447E3_B31B_4f07_8E35_7E77D0AAEF80:
     naam: SubProducttype
     soort: melden
@@ -3085,6 +3157,11 @@ vervangingen:
       naam: Zaaktype
     - bo: EAID_EDB5D3CD_CE4D_4317_81C6_C01CC7325148
       naam: Bedrijfsproces
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_1EC60172_CB6B_40c9_9818_C7A708C8540E:
     naam: Subrekening
     soort: melden
@@ -3117,9 +3194,15 @@ vervangingen:
       naam: Archief
     - bo: EAID_E1DA56C3_6ECA_4ec9_8CF4_FC57E1C43102
       naam: Factuur
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_57F01465_EE56_4c33_9BD9_8DB351A2C530:
     naam: Tarief
-    soort: kies
+    soort: melden
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_9FBF9FB8_B28D_4733_8443_607B8498F446
       naam: Contract
@@ -3129,6 +3212,15 @@ vervangingen:
       naam: Voorziening
       relatie: EAID_A9B9419C_C849_441a_86D8_3AC45CE560D3
       relatienaam: heeft
+    - bo: EAID_EA7FE08E_34F7_45d2_BE2E_E4E3B8333BF3
+      naam: Leverancier
+      relatie: EAID_FA64AD6E_C1D7_467a_8DCA_B830A678F036
+      relatienaam: heeft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Contract bevat Voorziening (advies)
+      - geen relatie
   EAID_974226A0_B4D1_4483_9AD8_B631AE501F11:
     naam: Team
     soort: melden
@@ -3141,6 +3233,11 @@ vervangingen:
     verder:
     - bo: EAID_16EB3936_03CB_4854_9CD8_9F0911EEA51B
       naam: Medewerker
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Medewerker werkt samen in Samenwerkomgeving (advies)
+      - geen relatie
   EAID_D9870EEB_BEB7_4338_8805_3A169C274713:
     naam: Teamlid
     soort: melden
@@ -3153,6 +3250,11 @@ vervangingen:
     verder:
     - bo: EAID_9A534549_67DA_4AA6_8F54_C428979FF254
       naam: Samenwerkomgeving
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_101157F7_7852_102E_7547_2698B55B6FF8:
     naam: Terugvorderingsverzoek
     soort: melden
@@ -3170,6 +3272,11 @@ vervangingen:
       naam: Client
       relatie: EAID_E757EB41_44FC_498e_B608_E3E2572C514C
       relatienaam: betreft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Vordering betreft Client; Vordering betreft Dienst (advies)
+      - geen relatie
   EAID_55FC829A_906B_4cb7_87D7_5BBAE59E07A8:
     naam: Thema
     soort: melden
@@ -3188,14 +3295,19 @@ vervangingen:
       naam: Gebiedsaanwijzing
     - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
       naam: Document
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
     - bo: EAID_8BE600D0_EBF4_475b_8801_F387A5D39009
       naam: Activiteit
     - bo: EAID_B18119D9_5BF8_498f_B9D3_ECCE7A770012
       naam: Verzoek
     - bo: EAID_F5434F00_CC0F_4d7b_91AE_20CBD3C60DFC
       naam: Omgevingsdocument
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_2604D789_427C_4c56_8D63_9DCCB1152E54:
     naam: Uithouder
     soort: kies
@@ -3208,6 +3320,11 @@ vervangingen:
       naam: Sensor
       relatie: EAID_15056FA8_1FB1_4D03_BA1C_AF05303B5013
       relatienaam: is verbonden met
+    voorleggen:
+      vraag: Geen vervanger? Bord en Sensor hangen aan dezelfde uithouder, maar staan niet in verband met elkaar.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Sensor is verbonden met Bord'
   EAID_BB182A6F_6935_4702_ABEA_B96E32A40B02:
     naam: Uitnodiging
     soort: kies
@@ -3220,6 +3337,8 @@ vervangingen:
       naam: Aanbesteding Inhuur
       relatie: EAID_263D659A_945D_42b7_97BB_2B96E51903C1
       relatienaam: betreft
+    keuze: EAID_235922D5_16F9_4ecb_A43A_0E2D7BE8D5DC
+    grond: oordeel
   EAID_1B3A22D3_E2BA_440a_A2FD_B3D322FB1171:
     naam: Uitvoerende instantie
     soort: kies
@@ -3232,6 +3351,9 @@ vervangingen:
       naam: Medewerker
       relatie: EAID_DBA162E4_7D2A_4e48_A76A_C23731E1E35E
       relatienaam: werkt bij
+    keuze: EAID_B9B2B6A4_7021_4658_BAD1_E75645522CDC
+    label: wordt behandeld door
+    grond: oordeel
   EAID_E4EEBD4D_A41E_4c9d_8099_CDA45BFF0056:
     naam: VLogInfo
     soort: melden
@@ -3254,6 +3376,8 @@ vervangingen:
       naam: Drainagestelsel
     - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
       naam: Kunstwerk
+    - bo: EAID_761406D1_87BC_4DC1_B1B7_BD3BB7AB54A0
+      naam: Vegetatieobject
     - bo: EAID_7B587084_9F61_45f1_AD06_335E43013769
       naam: Oppervlaktewater
     - bo: EAID_7F3202B1_9A3B_4E02_B4F4_31EBCE6B8DE0
@@ -3266,6 +3390,11 @@ vervangingen:
       naam: Straatmeubilair
     - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
       naam: Bouwwerk
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_1C25D70B_AE22_4654_9190_2F55272D9BE6:
     naam: Vastgoedcontractregel
     soort: melden
@@ -3283,6 +3412,11 @@ vervangingen:
       naam: Vastgoed Contract
       relatie: EAID_DC0B2F2C_B864_4290_AEDA_3BA3DF2ED022
       relatienaam: heeft
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - Verhuurbaar Eenheid betreft Vastgoed Contract; Vastgoedobject heeft Vastgoed Contract (advies)
+      - geen relatie
   EAID_E5E010C2_C1F3_4986_AA9A_C71C19263606:
     naam: VerblijfadresIngeschrevenNatuurlijkPersoon
     soort: melden
@@ -3296,6 +3430,10 @@ vervangingen:
       naam: AdresseerbaarObject
       relatie: EAID_251A6D64_B5B4_4a38_A168_0061F912CCEE
       relatienaam: is ingeschreven op
+    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
+      naam: Verblijfsobject
+      relatie: EAID_2F24AEED_4335_4b62_A0CD_9543D77552F9
+      relatienaam: verblijft in
     - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
       naam: Standplaats
       relatie: EAID_31B0C577_141F_42d2_BBBC_F65B2262AC11
@@ -3304,95 +3442,19 @@ vervangingen:
       naam: Woonplaats
       relatie: EAID_4445E54E_3236_4e43_92CD_37AC15FB124E
       relatienaam: verblijft op
+    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
+      naam: Woonplaats
+      relatie: EAID_6D6C36DB_48B6_474e_B234_25D02A6F8D33
+      relatienaam: verblijft op locatie in
     - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
       naam: Verblijfsobject
       relatie: EAID_80A0C7E6_77B0_4254_8A97_BF3AD8E19B78
       relatienaam: verblijft in
-  EAID_A33151CE_37B2_4026_B0AF_B541687B5B7C:
-    naam: Verblijfsobject
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-      relatie: EAID_B8A7B3F7_4835_4e90_9EE3_B1A006D7FF55
-      relatienaam: is gevestigd in
-    verder:
-    - bo: EAID_11595AD8_CE67_40dd_BDA9_489DC7D244ED
-      naam: Pand
-    - bo: EAID_172AFD36_B400_4660_BFAC_4BBC1077D666
-      naam: KadastraalPerceel
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-    - bo: EAID_3015DCE3_7C05_4160_A717_533553258C15
-      naam: Briefadres
-    - bo: EAID_32A22BC6_89EC_44af_8D7D_79B12311AE2D
-      naam: Nummeraanduiding
-    - bo: EAID_32C02923_EE3A_4553_B94B_31E0C273A829
-      naam: Beschermde Status
-    - bo: EAID_38649FF6_88C6_437d_AF8E_A9023D55E16C
-      naam: Buurt
-    - bo: EAID_3D5CCB29_91E4_458e_8BCD_6741198E45B8
-      naam: NietNatuurlijkPersoon
-    - bo: EAID_3DC85114_5C3F_4930_B98B_6EB6ED71FC2E
-      naam: MaatschappelijkeActiviteit
-    - bo: EAID_461EFCF0_E65E_4c7c_B44D_8F36C36FDCE4
-      naam: Verblijfsobject
-    - bo: EAID_598F7015_C6B5_4eed_80A6_139B62324678
-      naam: Asielstatushouder
-    - bo: EAID_649EFD86_ED52_4293_8577_DBE5445845BF
-      naam: Zaak
-    - bo: EAID_6AD98160_FFE6_4105_A724_5D5733C87CD8
-      naam: Voertuig
-    - bo: EAID_6FB0A5B7_7B5F_437f_A462_4B1EADB964E4
-      naam: Huishouden
-    - bo: EAID_785E3B69_19DA_4952_84A8_592965B9229A
-      naam: Ligplaats
-    - bo: EAID_839017B2_0F95_42d0_AB2B_E873636340DA
-      naam: Schuldhulptraject
-    - bo: EAID_86952BDA_ADF6_4ff0_B8C7_BA3AA889A40B
-      naam: Standplaats
-    - bo: EAID_8A04280B_E0B4_4e36_B448_C99750393D0D
-      naam: AdresseerbaarObject
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-    - bo: EAID_9775E778_DBF8_4122_94CE_551466B62F46
-      naam: KadastraleOnroerendeZaak
-    - bo: EAID_9F4E12E4_B228_4931_AC83_1B1F60958A89
-      naam: NatuurlijkPersoon
-    - bo: EAID_AFB100D2_8C68_4488_8949_13E945D15920
-      naam: Besluit
-    - bo: EAID_B60B8EF9_D1C0_4e36_BF9B_1C16F92518DD
-      naam: Vestiging
-    - bo: EAID_BFE30E32_8CB9_4272_A559_9FB3FD74DACC
-      naam: OpenbareRuimte
-    - bo: EAID_CA19D17F_3EB7_459d_9883_16F0C0B5D35E
-      naam: Ingezetene
-    - bo: EAID_D12123D3_D62D_4978_B7D4_8405F00A0D6A
-      naam: Vaartuig
-    - bo: EAID_E9AEF0A9_11BC_4d2a_BC48_FB77F04EF9A6
-      naam: VTH-Melding
-    - bo: EAID_F0467610_553B_47cd_A9F7_3B1D20CC425E
-      naam: Huishouden
-  EAID_EC0FB9CB_B407_49b4_8FCF_8837E7A72DA9:
-    naam: Verplichting Wmo Jeugd
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_BE7C28C6_0922_4c6a_A953_3D598D991AB5
-      naam: AOM_AanvraagWmoJeugd
-      relatie: EAID_486398C8_20C1_48d7_8475_A5BE1C06DB0D
-      relatienaam: ''
-    - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
-      naam: Client
-      relatie: EAID_58333E4E_8EE0_430f_9451_1F2C0086D94A
-      relatienaam: heeft
-    - bo: EAID_975C3DA3_930A_49d8_B54F_2A560DC2AD5A
-      naam: Beschikte Voorziening
-      relatie: EAID_624544D9_080C_43d0_8CE8_2FF792248E35
-      relatienaam: ''
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_D8142B98_64CB_408e_9941_92423543F08A:
     naam: VestigingVanZaakbehandelendeOrganisatie
     soort: melden
@@ -3414,6 +3476,11 @@ vervangingen:
       naam: Balieafspraak
       relatie: EAID_EB9B83F5_23DD_4cc8_B65A_EED41272722B
       relatienaam: locatie
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - OrganisatorischeEenheid is gehuisvest in Vestiging; Aanstellingscontract is voor Vestiging; Klantcontact vindt plaats in Vestiging; Balieafspraak vindt plaats in Vestiging (advies)
+      - geen relatie
   EAID_435883D2_C399_4590_B4F5_B07111103484:
     naam: Video-opname
     soort: kies
@@ -3426,9 +3493,15 @@ vervangingen:
       naam: Erfgoed Object
       relatie: EAID_7F694517_2C91_4a32_84DC_5DC94540E4D3
       relatienaam: betreft
+    voorleggen:
+      vraag: Geen vervanger? Een opname van een vergadering en een van erfgoed is niet dezelfde opname.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Vergadering betreft Erfgoed Object'
   EAID_6DBC1E0E_EA91_402b_BEBD_9870D9523F86:
     naam: Virtuele ruimte
-    soort: kies
+    soort: melden
+    reden: meer dan twee BO-buren
     buren:
     - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
       naam: Leiding
@@ -3438,6 +3511,15 @@ vervangingen:
       naam: Bouwwerk
       relatie: EAID_1B6F8672_6E31_4E83_9A54_4E5896D82C02
       relatienaam: heeft deel
+    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
+      naam: Functionele zonering
+      relatie: EAID_26714822_8DAE_4C15_9C31_73D1B52EF054
+      relatienaam: heeft deel
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_1A979E6B_841E_392B_952F_29311D13BF9F:
     naam: Vorderingscomponent
     soort: melden
@@ -3452,6 +3534,11 @@ vervangingen:
       naam: Dienst
     - bo: EAID_DAF09055_A5A6_4ff4_A158_21B20567B296
       naam: Client
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_8417459E_2193_44a2_A1AC_38C39EA93CBF:
     naam: Vulling
     soort: melden
@@ -3462,14 +3549,13 @@ vervangingen:
       relatie: EAID_9E33A846_9576_4387_8887_CF26687CAA07
       relatienaam: heeft
     verder:
-    - bo: EAID_2C230EE7_036D_48be_B82A_FF45598170F7
-      naam: Artefact
-    - bo: EAID_5641C50A_C0FA_4e71_B07B_26C7B1CE94ED
-      naam: Document
-    - bo: EAID_836E51BF_65E9_4482_B555_C9AB737D264D
-      naam: Archeologiebesluit
-    - bo: EAID_84DED9A9_2D33_4a77_94F2_29657024590F
-      naam: Vindplaats
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt
   EAID_211F3540_F14B_46ed_ACFB_15592BD40071:
     naam: Wandarm
     soort: kies
@@ -3482,72 +3568,11 @@ vervangingen:
       naam: Bord
       relatie: EAID_BC11C655_9F98_4960_AA4E_A44C51A2F66A
       relatienaam: is verbonden met
-  EAID_5AC7CC0E_CB3D_4c45_BC10_2283F0E43C18:
-    naam: Waterbeheergebied
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_4223240C_8786_4D44_889E_9F54BA39A830
-      naam: Leiding
-      relatie: EAID_370C829A_CE96_4538_9905_16825FA9E988
-      relatienaam: bevat
-    - bo: EAID_52F4949A_928F_4ded_BDF6_B1DC82EAF9FC
-      naam: Rioolstelsel
-      relatie: EAID_4EDAD402_0927_40BE_833C_790E19DED067
-      relatienaam: heeft deel
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-      relatie: EAID_7B8F77C0_CA75_5FE2_9D3C_354D31AF4AD0
-      relatienaam: bevat
-    - bo: EAID_71BCDE9D_88C2_4519_8105_028E40898AB0
-      naam: Kunstwerk
-      relatie: EAID_A68CCDC1_B9DE_551E_9313_946AE9D4BD71
-      relatienaam: heeft deel
-    - bo: EAID_FFA16BB2_FA5A_49F1_B3E8_794499B02780
-      naam: Bouwwerk
-      relatie: EAID_C5C5696F_41C9_4380_A068_4411662A809C
-      relatienaam: bevat
-  EAID_CA0030D8_693F_4f9f_A9D5_27E182FC4906:
-    naam: Weg
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-      relatie: EAID_2CA17101_B545_447B_AE30_8DF6F597C137
-      relatienaam: heeft deel
-    verder:
-    - bo: EAID_47F12418_C5F8_44E0_8EC6_3D0C59933720
-      naam: Verhardingsobject
-  EAID_9C2E2AFF_0FE4_476f_8C28_E264458A4F61:
-    naam: Wegvak
-    soort: melden
-    reden: lang pad via meer ongemarkeerde data-objecten
-    buren:
-    - bo: EAID_47F12418_C5F8_44E0_8EC6_3D0C59933720
-      naam: Verhardingsobject
-      relatie: EAID_DF67C074_6FBE_5997_846B_275CDC2140F6
-      relatienaam: is onderdeel van
-    verder:
-    - bo: EAID_35AF07E6_6732_4d50_8141_1E9277FBCB39
-      naam: Functionele zonering
-  EAID_2F759BC4_7E3C_4ce9_94FF_33A4106A6E5A:
-    naam: Wijk
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_6508657D_7C3F_4261_B647_5D3B077A20F9
-      naam: Binnenlocatie
-      relatie: EAID_C07B0FB7_C253_47a8_8D08_228AFC02EC08
-      relatienaam: bedient
-    - bo: EAID_9507EE24_6397_4a9c_B478_8C2899EC0BFB
-      naam: Areaal
-      relatie: EAID_C8DBA134_C94C_45ee_9E7E_0C16B4497679
-      relatienaam: valt binnen
-    - bo: EAID_24BDA4BA_CFCC_4e3f_8305_671F4ED7C502
-      naam: Woonplaats
-      relatie: EAID_CC829D43_4015_4659_A5E0_EE20F563EE88
-      relatienaam: ligt in
+    voorleggen:
+      vraag: Geen vervanger? Bord en Sensor hangen aan dezelfde wandarm, maar staan niet in verband met elkaar.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Bord is verbonden met Sensor'
   EAID_6850BC5E_444E_4d33_A8A7_9B345502E275:
     naam: Zaal
     soort: kies
@@ -3560,31 +3585,11 @@ vervangingen:
       naam: Reservering
       relatie: EAID_157B8400_A07C_4ee7_8B80_F980D82B1471
       relatienaam: betreft
-  EAID_8D52E9F1_9CC9_42c6_A347_E68E29718E55:
-    naam: Zakelijk Recht
-    soort: melden
-    reden: meer dan twee BO-buren
-    buren:
-    - bo: EAID_B75EE7EF_DC1F_47da_A95C_B9662075684D
-      naam: Huurder
-      relatie: EAID_02F47C2D_6990_48f3_A445_0A1010D4A818
-      relatienaam: heeft huurrecht
-    - bo: EAID_D90E822D_7EF8_4ea6_AF5C_4A4362577941
-      naam: Kostenplaats
-      relatie: EAID_A0BCF57E_3731_49c0_AC99_256F66DD032D
-      relatienaam: heeft
-    - bo: EAID_EDC8B01F_4802_4562_BC41_C2CAD76880B6
-      naam: Pachter
-      relatie: EAID_C15F1759_2467_477e_8A57_60AD1EA11BD5
-      relatienaam: pacht
-    - bo: EAID_5E06339C_13EE_44ca_BC40_0FC4B9DC8349
-      naam: Eigenaar
-      relatie: EAID_CB8AA91B_F488_4c76_A385_6989E086960E
-      relatienaam: heeft eigenaar
-    - bo: EAID_28A6F2AC_5AB1_4f25_8876_931152CA28E0
-      naam: Vastgoedobject
-      relatie: EAID_EB8D23E8_02B3_4898_831A_B2BE79831E38
-      relatienaam: betreft
+    voorleggen:
+      vraag: Geen vervanger? Een reservering van een zaal is geen reservering van een tentoonstelling.
+      opties:
+      - geen relatie (advies)
+      - 'toch een vervanger: Tentoonstelling – Reservering'
   EAID_AEF1825F_C554_4490_975D_93AEA24991A9:
     naam: Zorgelijke Situatie
     soort: kies
@@ -3597,3 +3602,22 @@ vervangingen:
       naam: Incident
       relatie: EAID_73D8FF62_985C_497f_8196_D8FE3DACCB78
       relatienaam: berust op
+    keuze: EAID_73D8FF62_985C_497f_8196_D8FE3DACCB78
+    grond: oordeel
+  EAID_F25EE5A8_2CF4_498b_8DAD_8EEE48FAF3A5:
+    naam: locatie
+    soort: melden
+    reden: lang pad via meer ongemarkeerde data-objecten
+    buren:
+    - bo: EAID_7087D528_7024_4569_876A_C4605A00546D
+      naam: Project
+      relatie: EAID_7C1BBED5_4316_433a_A13D_CB353DB9B13C
+      relatienaam: wordt begrensd door
+    verder:
+    - bo: EAID_F8283401_70F8_41b8_A97C_32A9074AD4B1
+      naam: Vondst
+    voorleggen:
+      vraag: Welke relaties blijven over?
+      opties:
+      - geen relatie (advies)
+      - een relatie die de redacteur noemt

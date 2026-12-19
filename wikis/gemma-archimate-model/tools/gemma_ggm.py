@@ -418,12 +418,72 @@ def buren(ggm: Ggm) -> dict[str, list[dict]]:
     return uit
 
 
-def direct_verbonden(ggm: Ggm, a: str, b: str) -> bool:
-    return any({r["source_id"], r["target_id"]} == {a, b} for r in ggm.relations.values())
+def vertegenwoordigd(ggm: Ggm, markering: dict) -> dict[str, str]:
+    """Per data-object dat geen BO is maar voor een BO staat, dat BO: een specialisatie (`specialisatie_van`), een
+    duplicaat of archiefkopie (het BO dat haar overneemt via `neemt_over_van`, anders het enige BO met dezelfde naam), of
+    een IMBOR-subtype onder precies één hoofdgroep die (of wier vertegenwoordiger) BO is."""
+    ent = markering.get("entiteiten") or {}
+    bos = bo_set(markering)
+    neemt = {x["neemt_over_van"]: g for g, x in ent.items() if x.get("neemt_over_van") and g in bos}
+    op_naam = defaultdict(list)
+    for b in bos & ggm.entities.keys():
+        op_naam[ggm.entities[b]["name"].lower()].append(b)
+    uit = {}
+    for g, x in ent.items():
+        if x.get("bo") != "nee":
+            continue
+        regel = x.get("regel", "")
+        if x.get("specialisatie_van") in bos:
+            uit[g] = x["specialisatie_van"]
+        elif regel in ("zelfstandig: duplicaat", "zelfstandig: archiefkopie"):
+            doel = [neemt[g]] if g in neemt else [b for b in op_naam.get(x["naam"].lower(), []) if b != g]
+            if len(doel) == 1:
+                uit[g] = doel[0]
+    for g, x in ent.items():
+        if x.get("bo") == "nee" and x.get("regel") == "imbor-subtype" and g in ggm.entities:
+            doel = {uit.get(h, h) for h in ggm.imbor_hoofdgroepen_boven(g)} & bos
+            if len(doel) == 1:
+                uit[g] = doel.pop()
+    return uit
 
 
-def bereikbare_bos(ggm: Ggm, nb: dict, start: str, bos: set[str], via_niet: str) -> set[str]:
+def _eff(x: str, bos: set[str], rep: dict[str, str]) -> str | None:
+    """Het BO waarvoor een entiteit in de afleiding staat: zichzelf als BO, het vertegenwoordigde BO, anders niets."""
+    return x if x in bos else rep.get(x)
+
+
+def verbonden_paren(ggm: Ggm, bos: set[str], rep: dict[str, str]) -> set[frozenset]:
+    """De paren BO's die al een relatie hebben, rechtstreeks of doorgegeven (elk type relatie)."""
+    uit = set()
+    for r in ggm.relations.values():
+        a, b = _eff(r["source_id"], bos, rep), _eff(r["target_id"], bos, rep)
+        if a and b and a != b:
+            uit.add(frozenset((a, b)))
+    return uit
+
+
+def doorgegeven(ggm: Ggm, bos: set[str], rep: dict[str, str]) -> list[dict]:
+    """De relaties van een vertegenwoordigd data-object, doorgegeven aan het BO waarvoor het staat: {relatie, bron, doel}
+    met de GGM-guid van de relatie. Een relatie met het BO zelf, of tussen BO's die al rechtstreeks verbonden zijn, vervalt;
+    van meer relaties tussen hetzelfde paar blijft de eerste."""
+    direct = {frozenset((r["source_id"], r["target_id"])) for r in ggm.relations.values()
+              if r["source_id"] in bos and r["target_id"] in bos}
+    uit, gezien = [], set(direct)
+    for r in sorted(ggm.relations.values(), key=lambda r: r["id"]):
+        if r["uml_type"] not in ASSOCIATIEF or not ({r["source_id"], r["target_id"]} & rep.keys()):
+            continue
+        a, b = _eff(r["source_id"], bos, rep), _eff(r["target_id"], bos, rep)
+        if not a or not b or a == b or frozenset((a, b)) in gezien:
+            continue
+        gezien.add(frozenset((a, b)))
+        uit.append({"relatie": r["id"], "bron": a, "doel": b})
+    return uit
+
+
+def bereikbare_bos(ggm: Ggm, nb: dict, start: str, bos: set[str], via_niet: str,
+                   rep: dict[str, str] | None = None) -> set[str]:
     """De BO's die vanaf een ongemarkeerde class bereikbaar zijn via alleen ongemarkeerde classes (niet via `via_niet`)."""
+    rep = rep or {}
     gevonden, stapel, gezien = set(), [start], {start, via_niet}
     while stapel:
         x = stapel.pop()
@@ -432,33 +492,36 @@ def bereikbare_bos(ggm: Ggm, nb: dict, start: str, bos: set[str], via_niet: str)
             if b in gezien or b not in ggm.entities:
                 continue
             gezien.add(b)
-            if b in bos:
-                gevonden.add(b)
+            if _eff(b, bos, rep):
+                gevonden.add(_eff(b, bos, rep))
             elif ggm.entities[b]["uml_type"] == "Class":
                 stapel.append(b)
     return gevonden
 
 
-def vervangingen(ggm: Ggm, bos: set[str]) -> dict[str, dict]:
-    """Per ongemarkeerde class tussen BO's: `kies` (precies twee BO-buren, nog niet direct verbonden) of `melden`
-    (meer BO-buren, of één BO-buur en een pad via meer ongemarkeerde classes naar een ander BO)."""
+def vervangingen(ggm: Ggm, bos: set[str], rep: dict[str, str] | None = None) -> dict[str, dict]:
+    """Per ongemarkeerde class tussen BO's: `kies` (precies twee BO-buren, nog niet verbonden) of `melden`
+    (meer BO-buren, of één BO-buur en een pad via meer ongemarkeerde classes naar een ander BO). Een vertegenwoordigd
+    data-object (`rep`) is geen tussenobject: het telt als het BO waarvoor het staat."""
+    rep = rep or {}
     nb, uit = buren(ggm), {}
+    verbonden = verbonden_paren(ggm, bos, rep)
     for x, e in ggm.entities.items():
-        if x in bos or e["uml_type"] != "Class":
+        if x in bos or x in rep or e["uml_type"] != "Class":
             continue
-        bo_buren = [n for n in nb[x] if n["buur"] in bos]
+        bo_buren = [{**n, "buur": _eff(n["buur"], bos, rep)} for n in nb[x] if _eff(n["buur"], bos, rep)]
         paren = {n["buur"] for n in bo_buren}
         if len(paren) == 2:
-            a, b = sorted(paren)
-            if not direct_verbonden(ggm, a, b):
+            if frozenset(paren) not in verbonden:
                 uit[x] = {"soort": "kies", "buren": bo_buren}
         elif len(paren) > 2:
             uit[x] = {"soort": "melden", "reden": "meer dan twee BO-buren", "buren": bo_buren}
         elif len(paren) == 1:
             verder = set()
             for n in nb[x]:
-                if n["buur"] not in bos and n["buur"] in ggm.entities and ggm.entities[n["buur"]]["uml_type"] == "Class":
-                    verder |= bereikbare_bos(ggm, nb, n["buur"], bos, x)
+                b = n["buur"]
+                if not _eff(b, bos, rep) and b in ggm.entities and ggm.entities[b]["uml_type"] == "Class":
+                    verder |= bereikbare_bos(ggm, nb, b, bos, x, rep)
             verder -= paren
             if verder:
                 uit[x] = {"soort": "melden", "reden": "lang pad via meer ongemarkeerde data-objecten",
@@ -485,11 +548,12 @@ def afleiden(wiki_root: Path = WIKI_ROOT) -> dict:
     if not markering:
         raise SystemExit(f"Eerst: uv run python {TOOL} markeer")
     bos = bo_set(markering)
+    rep = vertegenwoordigd(ggm, markering)
     oud = oude_afgeleide(oud_model(wiki_root, cfg))
     vorige = lees(wiki_root / RELATIES).get("vervangingen") or {}
     op_hoofd = {k.upper(): k for k in ggm.entities}
     uit = {}
-    for x, v in sorted(vervangingen(ggm, bos).items(), key=lambda kv: ggm.entities[kv[0]]["name"]):
+    for x, v in sorted(vervangingen(ggm, bos, rep).items(), key=lambda kv: ggm.entities[kv[0]]["name"]):
         item = {"naam": ggm.entities[x]["name"], "soort": v["soort"]}
         if v.get("reden"):
             item["reden"] = v["reden"]
@@ -508,12 +572,13 @@ def afleiden(wiki_root: Path = WIKI_ROOT) -> dict:
         uit[x] = item
     data = {"release": gam_gemeen.wiki_yaml(wiki_root)["ggm"]["bron"], "vervangingen": uit}
     schrijf(wiki_root / RELATIES, data, KOP_RELATIES)
-    schrijf_pagina(wiki_root / RELATIES.with_suffix(".md"), relaties_md(data, ggm, bos))
+    door = doorgegeven(ggm, bos, rep)
+    schrijf_pagina(wiki_root / RELATIES.with_suffix(".md"), relaties_md(data, ggm, bos, door))
     tel = defaultdict(int)
     for x in uit.values():
         tel[x["soort"] + ("/gekozen" if x.get("keuze") else "/open")] += 1
     overgenomen = sum(1 for r in ggm.relations.values() if r["source_id"] in bos and r["target_id"] in bos)
-    return {"overgenomen": overgenomen, "vervangingen": dict(tel)}
+    return {"overgenomen": overgenomen, "doorgegeven": len(door), "vervangingen": dict(tel)}
 
 
 # --- Werklijst voor de AI ---
@@ -561,7 +626,9 @@ KOP_GROEPEN = (
 KOP_RELATIES = (
     "# Register: vervangende BO-relaties waar een ongemarkeerd data-object tussen bedrijfsobjecten staat.\n"
     "# Het script (tools/gemma_ggm.py afleiden) schrijft naam, soort, buren en verder. De AI schrijft bij soort 'kies':\n"
-    "# keuze (de GGM-guid van de relatie die vervanger wordt) en zo nodig label; bij 'melden' legt zij het voor.\n")
+    "# keuze (de GGM-guid van de relatie die vervanger wordt) en zo nodig label; bij 'melden' en bij twijfel legt zij het voor.\n"
+    "# Het besluit van de redacteur staat in besluit: {datum, geen} of {datum, relaties: [{keuze, naar, label}]}, waarin naar het\n"
+    "# BO is dat het data-object in die relatie vervangt.\n")
 
 
 def lees(pad: Path) -> dict:
@@ -595,7 +662,7 @@ def check(wiki_root: Path = WIKI_ROOT, export: bool = False) -> list[str]:
         meldingen += [f"{MARKERING}: {g} ({x['naam']}) is nog open" for g, x in m.items() if x["bo"] == "open"]
         r = lees(wiki_root / RELATIES).get("vervangingen") or {}
         meldingen += [f"{RELATIES}: {g} ({x['naam']}) heeft nog geen keuze" for g, x in r.items()
-                      if x["soort"] == "kies" and not x.get("keuze")]
+                      if x["soort"] == "kies" and not x.get("keuze") and not x.get("besluit")]
         meldingen += [f"{RELATIES}: {g} ({x['naam']}) is gemeld en nog niet besloten" for g, x in r.items()
                       if x["soort"] == "melden" and not x.get("besluit")]
         o = lees(wiki_root / GROEPEN).get("oude_groepen") or {}
@@ -686,13 +753,35 @@ def groepen_md(data: dict, oud: dict) -> str:
     return _pagina({"id": "gemma-ggm-groepen", "type": "lijst", "titel": "Groepen GEMMA-GGM"}, r)
 
 
-def relaties_md(data: dict, ggm: Ggm, bos: set[str]) -> str:
+def _keuze_tekst(x: dict, ggm: Ggm) -> str:
+    """De keuze bij een vervanging of melding: het besluit van de redacteur, anders die van de AI, anders de reden."""
+    naam = lambda r, label=None: label or ggm.relations.get(r, {}).get("name") or "–"  # noqa: E731
+    b = x.get("besluit") or {}
+    if b.get("geen"):
+        return "geen relatie"
+    if b.get("relaties"):
+        return "; ".join(f"{naam(k['keuze'], k.get('label'))} → {ggm.entities.get(k['naar'], {}).get('name', k['naar'])}"
+                         for k in b["relaties"])
+    if b.get("keuze") or x.get("keuze"):
+        return naam(b.get("keuze") or x["keuze"], b.get("label") or x.get("label"))
+    return x.get("reden", "open")
+
+
+def relaties_md(data: dict, ggm: Ggm, bos: set[str], door: list[dict] = ()) -> str:
     v = data["vervangingen"]
     overgenomen = sum(1 for r in ggm.relations.values() if r["source_id"] in bos and r["target_id"] in bos)
+    naam = lambda g: ggm.entities.get(g, {}).get("name", g)  # noqa: E731
     r = ["# Vervangende BO-relaties", "", _gegenereerd(RELATIES), "",
-         f"Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee ({overgenomen} relaties). Staat er een "
-         "ongemarkeerd data-object tussen twee bedrijfsobjecten, dan wordt één van de twee relaties de vervanger; "
-         "niets of meer dan één vervanger wordt gemeld.", ""]
+         f"Een GGM-relatie tussen twee bedrijfsobjecten gaat ongewijzigd mee ({overgenomen} relaties). Een data-object "
+         "dat een specialisatie, duplicaat of archiefkopie van een bedrijfsobject is, geeft zijn relaties door aan dat "
+         f"bedrijfsobject ({len(door)} relaties). Staat er een ander data-object tussen twee bedrijfsobjecten, dan wordt "
+         "één van de twee relaties de vervanger; niets of meer dan één vervanger wordt gemeld.", ""]
+    voor = [x for x in v.values() if x.get("voorleggen") and not x.get("besluit")]
+    if voor:
+        r += ["## Voorgelegd", "", "| Data-object | Vraag | Opties |", "|---|---|---|"]
+        r += [f"| {_cel(x['naam'])} | {_cel(x['voorleggen']['vraag'])} | {_cel(' · '.join(x['voorleggen']['opties']))} |"
+              for x in voor]
+        r.append("")
     for soort, kop in (("kies", "Te kiezen"), ("melden", "Gemeld")):
         rijen = [x for x in v.values() if x["soort"] == soort]
         if not rijen:
@@ -702,9 +791,16 @@ def relaties_md(data: dict, ggm: Ggm, bos: set[str]) -> str:
             bos_ = " · ".join(f"{b['naam']} ({b['relatienaam'] or '–'})" for b in x["buren"])
             if x.get("verder"):
                 bos_ += " → " + ", ".join(b["naam"] for b in x["verder"])
-            keuze = x.get("label") or (ggm.relations.get(x.get("keuze"), {}).get("name") if x.get("keuze") else "") \
-                or x.get("reden", "open")
+            keuze = _keuze_tekst(x, ggm)
             r.append(f"| {_cel(x['naam'])} | {_cel(bos_)} | {_cel(keuze)} |")
+        r.append("")
+    if door:
+        r += ["## Doorgegeven", "", "| Bron | Relatie | Doel | Via data-object |", "|---|---|---|---|"]
+        for d in sorted(door, key=lambda d: (naam(d["bron"]), naam(d["doel"]))):
+            rel = ggm.relations[d["relatie"]]
+            via = next(x for x in (rel["source_id"], rel["target_id"]) if x not in bos)
+            r.append(f"| {_cel(naam(d['bron']))} | {_cel(rel.get('name') or '–')} | {_cel(naam(d['doel']))} | "
+                     f"{_cel(naam(via))} ({_cel(ggm.beleidsdomein(ggm.entities[via]))}) |")
         r.append("")
     return _pagina({"id": "gemma-ggm-relatienamen", "type": "lijst", "titel": "Vervangende BO-relaties"}, r)
 

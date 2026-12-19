@@ -180,3 +180,38 @@ def test_schema_oordeel_vraagt_reden():
     fout = {"release": "r", "entiteiten": {"EAID_A": {"naam": "A", "beleidsdomein": "", "bo": "nee", "grond": "oordeel"}}}
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(fout, s)
+
+
+def test_vertegenwoordigd_en_doorgegeven():
+    """S is een specialisatie van BO P, K een archiefkopie van BO Q: hun relaties gaan naar P en Q."""
+    ents = [_e(f"EAID_{n}", n) for n in "P S A B".split()] + [_e("EAID_Q", "Gemeente"), _e("EAID_K", "Gemeente", "GA")]
+    rel = [_r("G1", "EAID_S", "EAID_P", "Generalization"), _r("R1", "EAID_A", "EAID_S", naam="heeft"),
+           _r("R2", "EAID_S", "EAID_P"), _r("R3", "EAID_B", "EAID_K", naam="valt onder"), _r("R4", "EAID_A", "EAID_K")]
+    ggm = _ggm(ents, rel)
+    markering = {"entiteiten": {
+        "EAID_P": {"naam": "P", "bo": "ja"}, "EAID_A": {"naam": "A", "bo": "ja"}, "EAID_B": {"naam": "B", "bo": "ja"},
+        "EAID_Q": {"naam": "Gemeente", "bo": "ja"},
+        "EAID_S": {"naam": "S", "bo": "nee", "regel": "zelfstandig: specialisatie", "specialisatie_van": "EAID_P"},
+        "EAID_K": {"naam": "Gemeente", "bo": "nee", "regel": "zelfstandig: archiefkopie"}}}
+    bos = g.bo_set(markering)
+    rep = g.vertegenwoordigd(ggm, markering)
+    assert rep == {"EAID_S": "EAID_P", "EAID_K": "EAID_Q"}
+    door = {(d["bron"], d["doel"]): d["relatie"] for d in g.doorgegeven(ggm, bos, rep)}
+    assert door == {("EAID_A", "EAID_P"): "R1", ("EAID_B", "EAID_Q"): "R3", ("EAID_A", "EAID_Q"): "R4"}  # R2 is met P zelf
+    assert g.vervangingen(ggm, bos, rep) == {}  # zonder rep was K een tussenobject tussen A en B
+
+
+def test_check_export_vervanging_met_besluit(tmp_path):
+    wiki = tmp_path / "wiki"
+    (wiki / "schemas").mkdir(parents=True)
+    for naam in g.SCHEMA.values():
+        (wiki / "schemas" / f"{naam}.schema.json").write_text(
+            (WIKI / "schemas" / f"{naam}.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
+    g.schrijf(wiki / g.MARKERING, {"release": "r", "entiteiten": {}}, "")
+    g.schrijf(wiki / g.GROEPEN, {"release": "r", "packages": {}, "oude_groepen": {}}, "")
+    buren = [{"bo": "EAID_A", "naam": "A", "relatie": "R1"}, {"bo": "EAID_B", "naam": "B", "relatie": "R2"}]
+    g.schrijf(wiki / g.RELATIES, {"release": "r", "vervangingen": {
+        "EAID_X": {"naam": "X", "soort": "kies", "buren": buren, "besluit": {"datum": "2026-12-19", "geen": True}},
+        "EAID_Y": {"naam": "Y", "soort": "melden", "buren": buren, "besluit": {"datum": "2026-12-19", "relaties": [
+            {"keuze": "EAID_R1", "naar": "EAID_B", "label": "heeft"}]}}}}, "")
+    assert g.check(wiki, export=True) == []

@@ -42,20 +42,50 @@ De oude methodiek staat op de GEMMA Online-pagina's *Modelleren bedrijfsobjecten
 - **Object ID**: `Scripts/GEMMA/setObjectID.ajs` zet het `Object ID` van nieuwe objecten.
 - **Gedeelde export-skill** `~/ai/skills/archimate/archimate-export` (conventie versie 1): de herkomst `new` krijgt een id dat uit een sleutel wordt afgeleid, en `linked` wordt nooit verwijderd.
 
-## Besluiten van de redacteur (2026-12-18)
+## Besluiten van de redacteur (2026-12-18, herzien 2026-12-19)
 
-1. **Afleiding BO-BO.**
-   - Een relatie tussen twee gemarkeerde objecten gaat ongewijzigd mee.
-   - Is een keten DO–DO–DO onderbroken omdat het middelste data-object geen BO is, dan wordt één van de twee relaties die nu los hangen de vervangende relatie tussen de twee BO's. Die relatie houdt haar naam.
-   - Vindt het script niets of meer dan één vervanger, dan meldt het dat. Dat gebeurt alleen als een lang pad door meer ongemarkeerde data-objecten is onderbroken.
-   - Een relatie krijgt geen toelichting over het pad, want het BO-model moet juist losser van het GGM komen. Een nieuw label is een term die gemeenten herkennen.
-2. **Markeren**: met een vast filter op entiteittypen. Daarna beslist de AI waar de zekerheid groot is, en legt alleen twijfel voor, met context en meerkeuzeopties. Bronnen zijn de omgekeerde match uit deze wiki en de Bedrijfsarchitectuur-wiki. Een oude markering die de Bedrijfsarchitectuur-wiki niet bevestigt, controleert de AI. De analyse blijft licht.
-3. **Tekst**: de wiki gaat voor GEMMA-GGM, en GEMMA-GGM gaat voor het GGM. `GGM-naam` en `GGM-definitie` staan er als ze afwijken.
-4. **Data-objecten**: de export bevat een volledige kopie van het GGM als data-objecten, met hun relaties en een realisatie van data-object naar BO.
-5. **Views**: geen. Groepen dragen de indeling. Naar GEMMA gaat de BO-kant als tweede export uit de wiki; `createProjectModel` vervalt.
-6. **CSV aan het GGM**: blijft Archi-script 5. De export houdt de mappen en eigenschapsnamen die het script leest.
-7. **Nieuwe objecten**: de export maakt geen `Object ID`. Dat doet de redacteur met `setObjectID.ajs`. Het Archi-id is dat van het object in Archi; zie Id's hieronder.
-8. **Duplicaten** (2026-12-19): een GGM-entiteit met de naam van een BO in een ander beleidsdomein wordt getoetst op definitie en toelichting. Een echt duplicaat wordt geen eigen BO; dat het de hiërarchie van packages doorbreekt, is geen probleem. Is het een ander begrip, dan wordt het een BO met een specifiekere naam (`bo_naam` in het register), en de GGM-guid blijft.
+1. **BO-relaties afleiden** (herzien 2026-12-19; neemt het eerdere besluit Doorgeven op). Elk data-object dat geen BO is, krijgt één type. De typen gelden in deze volgorde:
+
+   | Type | Wanneer | Uitkomst |
+   |---|---|---|
+   | Rechtstreeks | GGM-relatie tussen twee BO's, ook een self loop of generalisatie | gaat mee |
+   | Variant | specialisatie, duplicaat of archiefkopie van één BO (volgens de markering); ook een IMBOR-subtype onder precies één hoofdgroep die BO is | de relaties gaan naar dat BO; een self loop wordt een self loop op dat BO; een relatie met het eigen BO vervalt |
+   | Overerving | supertype dat geen BO is, met BO's als subtype | de relaties gaan naar de dichtstbijzijnde BO-subtypen |
+   | Opgaan | regel, onderdeel, fase of eigenschap van één BO, of een verzoek dat tot dat BO leidt; ook via een keten van data-objecten die opgaan | dat BO neemt de relaties over; een self loop vervalt |
+   | Schakel | per paar BO-buren A en B (ook A–A) dat de toets doorstaat: volgt uit A–X–B iets over dít A en dít B? | één relatie per paar: één van de twee relaties wordt A–B; bij A–A een self loop op A |
+   | Gedeeld | twee of meer BO-buren, geen enkel paar doorstaat de toets (gedeeld onderdeel, kenmerk of indeling) | vervalt met zijn relaties |
+   | Uiteinde | één BO-buur, ook als een pad via andere data-objecten verder loopt | vervalt met zijn relaties |
+   | Twijfel | geen type is zeker | naar de redacteur |
+
+   - Wie beslist: Variant, Overerving en Uiteinde het script, uit de markering en de generalisaties; Opgaan, Schakel en Gedeeld de AI per geval in het register; Twijfel de redacteur.
+   - Alleen directe buren tellen, nadat Variant, Overerving en Opgaan zijn toegepast.
+   - Naam: een afgeleide relatie houdt de GGM-naam, of krijgt een label (een term die gemeenten herkennen) als de naam het weggevallen object noemt of niet leest. Geen toelichting over het pad: het BO-model komt losser van het GGM.
+   - Type: bij Variant en Overerving blijft het type van de relatie; bij Opgaan en Schakel wordt het een associatie.
+   - Geen beperking per paar: alle rechtstreekse en afgeleide relaties blijven, ook meer tussen hetzelfde paar en meer self loops op één BO. Alleen een echt dubbele relatie (hetzelfde paar, dezelfde richting en dezelfde naam of hetzelfde label) vervalt.
+2. **Markeren** (herzien 2026-12-19). Een GEMMA-markering is geen besluit, maar een reden om te valideren. De stappen gelden in volgorde; de eerste die een uitkomst geeft, beslist:
+
+   | Stap | Wie | Type | Uitkomst |
+   |---|---|---|---|
+   | 1 | redacteur | Besluit van de redacteur (`besluit:` in het register) | dat besluit |
+   | 2 | script | Filter: Waardelijst (enumeratie), Techniek (geen Objecttype, technisch package, extern), Archiefkopie (package archief), IMBOR-bovenlaag, IMBOR-subtype | geen BO; een archiefkopie die een bron BO noemt, gaat naar stap 4 om de levende kopie te vinden |
+   | 3 | script | Wiki-match (goedgekeurd element in deze wiki) | BO |
+   | 4 | AI | Validatie van alles wat overblijft met de vier criteria (herkenbaar, zelfstandig, wordt bewerkt, levenscyclus); de oude markering en de Bedrijfsarchitectuur-wiki wegen mee als argument | BO, of geen BO met een type |
+   | 5 | redacteur | Twijfel | voorleggen |
+
+   - Weging: een oud BO valt alleen af als een criterium duidelijk faalt of als de Bedrijfsarchitectuur-wiki het ook geen BO noemt; anders is het twijfel. Wat met de bronnen overeenstemt, handelt de AI licht af (één regel reden).
+   - De 146 oude BO's die in blok 2 afvielen en die de Bedrijfsarchitectuur-wiki ook geen BO noemt, blijven zo (besluit 2026-12-19).
+   - Typen voor geen BO, met het relatietype dat ze in besluit 1 als startpunt krijgen: Variant (specialisatie, duplicaat, archiefkopie, kopie; `variant_van` verplicht) → Variant; Deel (onderdeel, fase, regel) → Opgaan; Eigenschap (eigenschap, status, gegevensgroep) → Opgaan; Koppeling (relatieklasse, rol) → Schakel; Gebeurtenis → Opgaan of Schakel; Indeling (classificatie, typering; de naam op -type of -soort is een signaal) → Gedeeld; Referentie (referentiegegeven, statistiek, geen gebruik) → Gedeeld of Uiteinde; Verzamelbegrip (modelleursbegrip, IMBOR-detail) → Overerving of Gedeeld; Hulpmiddel (drager, hulpmiddel, bedrijfsmiddel, technisch, modelleursnaam) → Gedeeld of Uiteinde.
+   - Specialisatie: een subtype is alleen een eigen BO als gemeenten het als eigen begrip met een eigen werkwijze kennen (zoals Uitkering of Omgevingsvergunning).
+3. **Label- en definitievoorrang** (herzien 2026-12-19; neemt het eerdere besluit Duplicaten op).
+   - Naam en definitie van een BO: (1) een goedgekeurd element in deze wiki, (2) de GEMMA-tekst uit het GEMMA-GGM-model, (3) een verbetering door de AI van de GGM-tekst, (4) de GGM-tekst.
+   - De AI verbetert alleen als de naam niet klopt (een modelleursnaam of een homoniem) of de definitie ontbreekt, onvolledig is of tekstuele fouten heeft, en blijft bij de geest van het GGM. Bij twijfel, en als het GGM inhoudelijk fout is, legt zij het voor.
+   - Een GEMMA-tekst die gelijk is aan de GGM-tekst, of alleen een spelfout heeft, verbetert de AI zoals een GGM-tekst. Een GEMMA-tekst die inhoudelijk afwijkt, blijft; is hij fout of onvolledig, dan wordt dat een GEMMA-terugmelding.
+   - De verbetering staat in de GEMMA-velden (naam, definitie) en in het register (`bo_naam`, `bo_definitie`, met een reden). `GGM-naam` en `GGM-definitie` houden de GGM-tekst als die afwijkt.
+   - Duplicaten: een GGM-entiteit met de naam van een BO in een ander beleidsdomein wordt getoetst op definitie en toelichting. Een echt duplicaat is een Variant (besluit 1). Een ander begrip wordt een BO met een specifiekere naam (`bo_naam`); de GGM-guid blijft.
+4. **Volledige GGM-kopie**: de export bevat een volledige kopie van het GGM als data-objecten, met hun relaties en een realisatie van data-object naar BO.
+5. **Export zonder views**: groepen dragen de indeling. Naar GEMMA gaat de BO-kant als tweede export uit de wiki; `createProjectModel` vervalt.
+6. **CSV via script 5**: de CSV aan het GGM blijft Archi-script 5. De export houdt de mappen en eigenschapsnamen die het script leest.
+7. **Object ID door de redacteur**: de export maakt geen `Object ID`. Dat doet de redacteur met `setObjectID.ajs`. Het Archi-id is dat van het object in Archi; zie Id's hieronder.
 
 ## Aanpak
 
@@ -210,7 +240,9 @@ De aantallen zijn geschat met de oude markeringen; ze veranderen met de nieuwe.
 |---|---|---|---|---|
 | 1 | Plan in `plannen/`; bronnen inlezen; parser (de map van een diagram, het isAbstract-kenmerk); `tools/gemma_ggm.py` (inlezen, `filter`, `markeer`, `afleiden`); schema's van de registers; tests | middel | — | commit `tools`/`add`; handoff |
 | 2 | `groepen.yaml`; `markering.yaml` invullen; twijfel in één bundel voorleggen | hoog | twijfelgevallen; AKKOORD op de registers | commit `add`; nieuwe Sessie |
-| 3 | `afleiden`, vervangers kiezen, meldingen voorleggen | hoog | meldingen; AKKOORD | commit `add` |
+| 3a | Markering herzien volgens besluit 2 (herzien): het script (filter zonder typering, typen, `variant_van`), de validatie door de AI, twijfel in één bundel | hoog | twijfel; AKKOORD | commit `add`; nieuwe Sessie |
+| 3b | Relaties volgens besluit 1 (herzien): het script (Overerving, Opgaan via een keten, type, geen beperking per paar, self loops, relatietype per data-object), het oordeel van de AI per data-object, twijfel in één bundel | hoog | twijfel; AKKOORD | commit `add`; nieuwe Sessie |
+| 3c | Teksten volgens besluit 3 (herzien): `bo_definitie`, verbeteringen van de AI, GEMMA-terugmeldingen bij een afwijkende foute GEMMA-tekst | hoog | twijfel; AKKOORD | commit `add` |
 | 4 | Conventie versie 2; `tools/gemma_ggm_export.py`; referentieregel in `archimate_export.py`; skill `gemma-archimate-model-ggm-release` uitbreiden; ARCHITECTURE.md §6.5 | middel | akkoord op de export | commit `rules`/`tools`/`export`; nieuwe Sessie |
 | 5 | GEMMA Online-pagina's herschrijven, valideren, publicatievoorstel | middel | AKKOORD op publiceren | commit; publish |
 | 6 | Import, met stappen voor de redacteur; de AI controleert | laag | één stap per keer, zie hieronder | handoff |
@@ -260,3 +292,11 @@ Bijstellingen tegenover de aanpak hierboven:
 - IMBOR alleen op het niveau van de hoofdgroep. Een dieper subtype is geen BO: zo krijgt GEMMA ongeveer 40 IMBOR-BO's in plaats van 560.
 - De technische diagrammen gaan niet mee als groep (zie Indeling).
 - De oude views in GEMMA blijven staan tot het GEMMA-team besluit (GEMMA Online toont ze). Het rapport noemt ze.
+
+## Stand in blok 3 (2026-12-19)
+
+- **Besluiten herzien**: 1 (BO-relaties afleiden, met de typen), 2 (Markeren, met de stappen en typen), 3 (Label- en definitievoorrang). Duplicaten en Doorgeven zijn daarin opgegaan; blok 3 is gesplitst in 3a, 3b en 3c.
+- **Script** (`tools/gemma_ggm.py`): de Variant werkt (`vertegenwoordigd`, `doorgegeven`: 90 relaties), ook voor een IMBOR-subtype; een besluit kan meer relaties hebben (`besluit.relaties` met `keuze`, `naar`, `label`), en `check --export` accepteert een besluit bij een vervanging. Nog niet volgens het herziene besluit 1: Overerving, Opgaan via een keten, het type van de relatie, geen beperking per paar (het script slaat een paar dat al verbonden is nog over) en self loops bij een Variant.
+- **Register** `relatienamen.yaml`: de keuzes en voorleggen zijn nog volgens de oude regels; blok 3b doet ze opnieuw. De relatie in een vervanging kan aan de andere kant een Variant hebben; de export in blok 4 zet beide uiteinden om.
+- **Teksten**: 247 BO's hebben een GEMMA-tekst; 4 namen (waaronder de tikfouten Nertwerkcomponent en Perkeerzone) en 33 definities wijken af van het GGM.
+
