@@ -123,6 +123,29 @@ def test_gekoppeld_element_houdt_gemma_id_map_en_eigenschappen(tmp_path):
     assert bo.findtext("documentation") == "Map van GEMMA"
 
 
+def test_bo_uit_de_export_van_het_gemma_ggm_model_gaat_alleen_mee_als_verwijzing(tmp_path):
+    ggm_gemma = GEMMA.replace('<property key="wiki-gemma-model exportdatum" value="2026-01-01T00:00:00"/>',
+                              '<property key="wiki-gemma-ggm origin" value="new"/>\n        '
+                              '<property key="wiki-gemma-ggm GGM-release" value="3.0.0"/>'
+                              '<property key="wiki-gemma-model exportdatum" value="2026-01-01T00:00:00"/>')
+    pad = tmp_path / "gemma.archimate"
+    pad.write_text(ggm_gemma, encoding="utf-8")
+    begrippen = _begrippen()
+    uit = ae.bouw(gemma.parse(pad), begrippen, "2026-vng-gemma", "2026-10-02T12:00:00", False, _log(begrippen), WIKI_YAML)
+    root = ET.fromstring(uit.xml)
+    assert not uit.fouten
+    el = _el(root, "id-beschikking")
+    assert el.findtext("documentation") == "Oude definitie."  # de tekst van GEMMA, niet van de wiki
+    assert el.get("name") == "Beschikking"
+    props = _props(el)
+    assert props["Object ID"] == "c481e8b8" and props["wiki-gemma-ggm origin"] == "new"
+    assert not any(k.startswith("wiki-gemma-model") for k in props)  # geen sync-eigenschappen: de sync raakt het niet
+    assert [e["naam"] for e in uit.referenties] == ["Beschikking"] and not any(e["id"] == "beschikking" for e in uit.gekoppeld)
+    relaties = [e for e in root.iter("element") if e.get("target") == "id-beschikking"]
+    assert relaties  # de relaties van de wiki verwijzen ernaar
+    assert "## Alleen een verwijzing" in ae.rapport_md(uit, "2026-10-02T12:00:00", "2026-vng-gemma", False)
+
+
 def test_nieuw_element_krijgt_vast_id_in_eigen_map(tmp_path):
     _, root = _export(tmp_path)
     eid = ae.vast_id("element", "urn")

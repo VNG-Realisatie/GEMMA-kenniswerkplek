@@ -10,6 +10,10 @@ Het bestand is bedoeld om in Archi te bekijken (File › Open) en om in het GEMM
 - een relatie krijgt het id van de GEMMA-relatie van hetzelfde type tussen dezelfde elementen, anders een vast id;
 - per paar elementen één toegangsrelatie: de toegangsrelaties van een beoordeling naar hetzelfde doel worden één, met de
   vereniging van de toegangstypen; het rapport noemt ze;
+- een element waarvan de GEMMA-match een bedrijfsobject uit de export van het GEMMA-GGM-model is (het draagt de
+  eigenschap `wiki-gemma-ggm origin`) gaat alleen mee als referentie: het GEMMA-element letterlijk, zonder wiki-
+  eigenschappen. Naam en definitie komen via die export (tools/gemma_ggm_export.py); relaties en indelingen van het
+  wiki-element verwijzen ernaar;
 - elk element en elke relatie krijgt `wiki-gemma-model exportdatum`: na de import verwijdert het jArchi-script van de
   skill wat een oudere datum heeft (volledige sync).
 
@@ -84,6 +88,7 @@ from llmwiki import beoordeling, paths  # noqa: E402
 WIKI_ROOT = gam_gemeen.WIKI_ROOT
 TOOL = "tools/archimate_export.py"
 PREFIX = "wiki-gemma-model"
+GGM_EXPORT_HERKOMST = "wiki-gemma-ggm origin"  # eigenschap van een BO uit de export van het GEMMA-GGM-model
 EXPORT = Path("export") / "gemma-archimate-model.archimate"
 RAPPORT = Path("export") / "rapport.md"
 CONCEPT = Path(".work") / "export" / "gemma-archimate-model-concept.archimate"
@@ -167,6 +172,7 @@ class Uitkomst:
     xml: bytes = b""
     fouten: list[str] = field(default_factory=list)
     gekoppeld: list[dict] = field(default_factory=list)
+    referenties: list[dict] = field(default_factory=list)  # BO's uit de export van het GEMMA-GGM-model: alleen een verwijzing
     nieuw: list[dict] = field(default_factory=list)
     relaties_gekoppeld: int = 0
     relaties_nieuw: int = 0
@@ -386,6 +392,11 @@ def bouw(gemma_data: dict, begrippen: dict[str, dict], gemma_bron: str, tijdstem
         if g is not None and g["type"] != atype:
             uit.fouten.append(f"{bid}: type {atype} wijkt af van GEMMA ({g['type']}, {gemma_id}); Archi kan het type "
                               "van een bestaand element niet wijzigen bij een import. Leg dit voor aan de redacteur.")
+            continue
+        if g is not None and GGM_EXPORT_HERKOMST in g["eigenschappen"]:
+            ids[bid] = gemma_id
+            _stub(b, g)
+            uit.referenties.append({"id": bid, "naam": data["begrip"], "gemma_naam": g["naam"]})
             continue
         eid = gemma_id or vast_id("element", sleutel(bid))
         if eid in (vorige or {}) and vorige[eid] != xsi_type(atype):
@@ -1074,7 +1085,7 @@ def _serialiseer(b: Bouwer, gemma_bron: str) -> bytes:
 def rapport_md(uit: Uitkomst, tijdstempel: str, gemma_bron: str, concept: bool) -> str:
     regels = [f"# Export naar Archi ({'concept' if concept else 'definitief'})", "",
               f"Exportdatum: {tijdstempel}. GEMMA-bron: {gemma_bron}. Elementen: {len(uit.gekoppeld)} gekoppeld aan GEMMA, "
-              f"{len(uit.nieuw)} nieuw. Relaties: {uit.relaties_gekoppeld} gekoppeld, {uit.relaties_nieuw} nieuw, "
+              f"{len(uit.referenties)} alleen een verwijzing, {len(uit.nieuw)} nieuw. Relaties: {uit.relaties_gekoppeld} gekoppeld, {uit.relaties_nieuw} nieuw, "
               f"{len(uit.overgeslagen)} overgeslagen. Indelingen: {uit.indelingen} aggregaties vanuit een groepering, "
               f"{len(uit.specialisaties)} specialisaties naar een GEMMA-element.", ""]
     if uit.functiehierarchie[0]:
@@ -1106,6 +1117,12 @@ def rapport_md(uit: Uitkomst, tijdstempel: str, gemma_bron: str, concept: bool) 
                    "Per paar elementen één toegangsrelatie: de handelingen of verantwoordelijkheden uit de beoordeling, en het "
                    "toegangstype van de relatie in de export.", ""]
         regels += [f"- {x}" for x in uit.samengevoegd] + [""]
+    if uit.referenties:
+        regels += ["## Alleen een verwijzing: BO's uit de export van het GEMMA-GGM-model", "",
+                   "De GEMMA-match van deze wiki-elementen is een bedrijfsobject uit de export van het GEMMA-GGM-model "
+                   "(tools/gemma_ggm_export.py). Het GEMMA-element gaat letterlijk mee; naam en definitie van de wiki "
+                   "gaan niet mee. Relaties en indelingen verwijzen ernaar.", ""]
+        regels += [f"- {e['naam']} ({e['gemma_naam']})" for e in sorted(uit.referenties, key=lambda e: e["naam"].lower())] + [""]
     gewijzigd = [e for e in uit.gekoppeld if e["naam"] != e["gemma_naam"] or e["definitie_gewijzigd"]]
     if gewijzigd:
         regels += ["## Wijzigt een GEMMA-element", "", "| Begrip | Naam in GEMMA | Definitie gewijzigd |", "|---|---|---|"]

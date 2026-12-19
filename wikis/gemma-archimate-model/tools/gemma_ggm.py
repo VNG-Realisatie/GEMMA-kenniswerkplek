@@ -409,6 +409,8 @@ def groepen(wiki_root: Path = WIKI_ROOT) -> dict:
             item.update({"oud": kandidaten[0], "grond": "naam"})
         else:
             item["grond"] = "nieuw"
+        if v.get("beschrijving"):
+            item["beschrijving"] = v["beschrijving"]
         packages[pid] = item
 
     gekoppeld = {x["oud"] for x in packages.values() if x.get("oud")}
@@ -759,7 +761,11 @@ KOP_GROEPEN = (
     "# Register: de groepen van het GEMMA-GGM-model per Domein-package van de release.\n"
     "# Het script (tools/gemma_ggm.py groepen) koppelt een oude groep met dezelfde naam (grond: naam). De AI legt een\n"
     "# andere koppeling vast met oud, grond: oordeel en reden (de oude groep wordt dan voortgezet); een oude groep die\n"
-    "# nergens wordt voortgezet krijgt uitkomst: vervalt met reden.\n")
+    "# nergens wordt voortgezet krijgt uitkomst: vervalt met reden.\n"
+    "# beschrijving is de tekst van de groep: de definitie van het package in het GGM (wijzigingenlijst van de release,\n"
+    "# volledig uit de GGM-website als de lijst afkapt). Heeft het GGM er geen, dan blijft de tekst van de oude groep staan en\n"
+    "# krijgt een nieuwe groep van de AI een korte zin, \"Het informatiedomein dat gegevens omvat over ...\", zonder\n"
+    "# voorbeelden. Een definitie die evident bij een ander package hoort (Sport, Model Inkomen) wordt niet overgenomen.\n")
 KOP_RELATIES = (
     "# Register: het type van elk data-object dat geen BO is en een BO-buur heeft, voor de BO-relaties (plan\n"
     "# 2026-12-18-ggm-3-als-gemma-ggm-model, besluit 1). Het script (tools/gemma_ggm.py afleiden) schrijft naam, beleidsdomein,\n"
@@ -950,10 +956,11 @@ def groepen_md(data: dict, oud: dict) -> str:
     pk = data["packages"]
     r = ["# Groepen GEMMA-GGM", "", _gegenereerd(GROEPEN), "",
          f"De Iv3-groepen en beleidsdomeinen van het GEMMA-GGM-model zijn de Domein-packages van het GGM ({data['release']}). "
-         "Een groep die het huidige GEMMA-GGM-model al heeft, wordt voortgezet: zij houdt haar id en beschrijving.", "",
-         "## Packages", "", "| Package | Niveau | Onder | Oude groep | Grond |", "|---|---|---|---|---|"]
+         "Een groep die het huidige GEMMA-GGM-model al heeft, wordt voortgezet: zij houdt haar id. Haar tekst is de "
+         "beschrijving uit het register (de GGM-definitie van het package), anders de tekst van de oude groep.", "",
+         "## Packages", "", "| Package | Niveau | Onder | Oude groep | Grond | Beschrijving |", "|---|---|---|---|---|---|"]
     r += [f"| {_cel(x['naam'])} | {x['niveau']} | {_cel(pk.get(x.get('ouder'), {}).get('naam', ''))} | "
-          f"{_cel(namen.get(x.get('oud'), ''))} | {x['grond']} |" for x in pk.values()]
+          f"{_cel(namen.get(x.get('oud'), ''))} | {x['grond']} | {_cel(x.get('beschrijving', ''))} |" for x in pk.values()]
     r += ["", "## Oude groepen zonder package", "", "| Groep | Map | Uitkomst | Reden |", "|---|---|---|---|"]
     r += [f"| {_cel(x['naam'])} | {_cel(x['map'])} | {x['uitkomst']} | {_cel(x.get('reden', ''))} |"
           for x in data["oude_groepen"].values()]

@@ -50,6 +50,10 @@
           },
           "reden": {
             "type": "string"
+          },
+          "beschrijving": {
+            "type": "string",
+            "description": "Beschrijving van een groep zonder oude groep; de export schrijft haar als documentatie."
           }
         },
         "allOf": [
