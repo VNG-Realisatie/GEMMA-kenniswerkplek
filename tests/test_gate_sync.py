@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from llmwiki import gate, paths, runs
+from llmwiki import sync as sync_module
 
 
 class FakePage:
@@ -52,7 +53,8 @@ class FakeSite:
 
 
 @pytest.fixture
-def fake_pywikibot(monkeypatch):
+def fake_pywikibot(monkeypatch, tmp_path):
+    monkeypatch.setattr(sync_module, "REPO_ROOT", tmp_path)
     site_registry: dict[tuple[str, str], FakeSite] = {}
 
     def _site_factory(code, family):
@@ -80,8 +82,8 @@ def sync_repo(tmp_path):
     wiki_yaml = {
         "key": "template",
         "type": "sync",
-        "site": {"family": "gemmaonline", "code": "en"},
-        "test_targets": {"staging": {"family": "gemmaonline", "code": "staging"}},
+        "hoofddoel": "redactie",
+        "doelen": {"redactie": {"server": "https://redactie.example.org"}, "staging": {"server": "https://staging.example.org"}},
         "publish": {"approval": "chat"},
     }
     (wiki_root / "wiki.yaml").write_text(yaml.safe_dump(wiki_yaml), encoding="utf-8")
@@ -125,7 +127,7 @@ def test_plan_and_apply_publishes_new_page(sync_repo, fake_pywikibot):
     gate.plan(wiki_root, wiki_yaml, run_id, paths=["content/main/Contact.wiki"], titel_overrides={"content/main/Contact.wiki": "Contact"})
     gate.apply(wiki_root, wiki_yaml, run_id, akkoord_woord="AKKOORD")
 
-    site = fake_pywikibot[("en", "gemmaonline")]
+    site = fake_pywikibot[("redactie", "template")]
     assert site.pages["Contact"]["text"].rstrip("\n") == "Nieuwe inhoud."
 
     revisies = json.loads((wiki_root / "revisies.json").read_text())
@@ -141,9 +143,9 @@ def test_plan_shows_real_diff_against_live_page(sync_repo, fake_pywikibot):
     wiki_yaml = paths.load_wiki_yaml(wiki_root)
     run_id = _start_run_through_validate(wiki_root, wiki_yaml)
 
-    site = FakeSite("en", "gemmaonline")
+    site = FakeSite("redactie", "template")
     site.pages["Contact"] = {"text": "Oude inhoud.\n", "revid": 5}
-    fake_pywikibot[("en", "gemmaonline")] = site
+    fake_pywikibot[("redactie", "template")] = site
 
     content_path = wiki_root / "content" / "main" / "Contact.wiki"
     content_path.write_text("Nieuwe inhoud.\n", encoding="utf-8")
@@ -181,8 +183,8 @@ def test_apply_detects_conflict_when_live_page_changed_since_plan(sync_repo, fak
     wiki_yaml = paths.load_wiki_yaml(wiki_root)
     run_id = _start_run_through_validate(wiki_root, wiki_yaml)
 
-    fake_pywikibot[("en", "gemmaonline")] = FakeSite("en", "gemmaonline")
-    site = fake_pywikibot[("en", "gemmaonline")]
+    fake_pywikibot[("redactie", "template")] = FakeSite("redactie", "template")
+    site = fake_pywikibot[("redactie", "template")]
     site.pages["Contact"] = {"text": "bestaand", "revid": 1}
     (wiki_root / "revisies.json").write_text(
         json.dumps({"content/main/Contact.wiki": {"titel": "Contact", "revid": 1}}), encoding="utf-8"
@@ -237,5 +239,5 @@ def test_apply_document_mode_for_sync(sync_repo, fake_pywikibot):
     frontmatter.write(voorstel_path, page)
 
     gate.apply(wiki_root, wiki_yaml, run_id)
-    site = fake_pywikibot[("en", "gemmaonline")]
+    site = fake_pywikibot[("redactie", "template")]
     assert site.pages["Contact"]["text"].rstrip("\n") == "Inhoud."

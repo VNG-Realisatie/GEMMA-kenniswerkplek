@@ -10,13 +10,26 @@
       "Bash(uv run python -m llmwiki promote plan*)",
       "Bash(uv run python -m llmwiki publish plan*)",
       "Bash(uv run python -m llmwiki voortgang*)",
+      "Bash(uv run python -m llmwiki log-mcp *)",
       "Bash(uv run python tools/beslissen.py*)",
       "Bash(uv run python tools/render.py*)"
     ],
     "ask": [
       "Bash(uv run python -m llmwiki pull* --doel *)",
       "Bash(uv run python -m llmwiki promote apply*)",
-      "Bash(uv run python -m llmwiki publish apply*)"
+      "Bash(uv run python -m llmwiki publish apply*)",
+      "mcp__mediawiki__create-page",
+      "mcp__mediawiki__update-page",
+      "mcp__mediawiki__move-page",
+      "mcp__mediawiki__delete-page",
+      "mcp__mediawiki__undelete-page",
+      "mcp__mediawiki__protect-page",
+      "mcp__mediawiki__upload-file",
+      "mcp__mediawiki__upload-file-from-url",
+      "mcp__mediawiki__update-file",
+      "mcp__mediawiki__update-file-from-url",
+      "mcp__mediawiki__add-wiki",
+      "mcp__mediawiki__remove-wiki"
     ],
     "deny": [
       "Bash(*pywikibot*)",

@@ -21,7 +21,7 @@ Werkmap: de wiki-directory (bevat `wiki.yaml`).
 
 ## Stappen
 
-1. **PULL** (optioneel — de pagina kan al lokaal staan): `llmwiki pull --titel "<titel>"`. Gebruik MCP (`mcp__mediawiki__*`) om eerst te verkennen of te zoeken welke pagina relevant is; MCP is alleen-lezen en wijst altijd naar het hoofddoel (nooit een testomgeving).
+1. **PULL** (optioneel — de pagina kan al lokaal staan): `llmwiki pull --titel "<titel>"`. Gebruik MCP (`mcp__mediawiki__*`) om eerst te verkennen of te zoeken welke pagina relevant is; MCP wijst naar het hoofddoel (nooit een testomgeving). Gebruik MCP om te lezen. Schrijven via MCP alleen als de `AGENTS.md` van de wiki daar regels voor geeft (wanneer, en met AKKOORD); zonder die regels publiceer je via deze workflow.
 2. **BEWERK**: pas het bestand onder `content/` direct aan. Raadpleeg relevante `sources/` of een eerder geëxporteerde `knowledge-base`-bron als achtergrond; dat is geen aparte fase, gewoon leeswerk vooraf.
 3. **VALIDATE**: `llmwiki validate --schema page <bestand>` per gewijzigd bestand; verzamel het resultaat in `validation-report.json` (schema `validation-report`) en rond af met `llmwiki run complete validate --run
    <run-id> --data validation-report.json`.
@@ -31,7 +31,7 @@ Werkmap: de wiki-directory (bevat `wiki.yaml`).
 
 ## Testdoel (staging)
 
-`--doel <naam-uit-wiki.yaml-test_targets>` bij `pull`/`publish plan`/`publish apply` stuurt naar een testomgeving in plaats van het hoofddoel. Nooit routinematig: de harness vraagt hier altijd om een klik ('ask'), en een testomgeving kan afwijken van productie (bijvoorbeeld periodiek ververst). Een `pull --doel` naar een testomgeving schrijft naar `.work/sync/<doel>/`, nooit naar de werkkopie `content/`: bewerk altijd in `content/` en publiceer die naar de testomgeving.
+`--doel <naam-uit-wiki.yaml-doelen>` bij `pull`/`publish plan`/`publish apply` stuurt naar een testomgeving in plaats van het hoofddoel. Nooit routinematig: de harness vraagt hier altijd om een klik ('ask'), en een testomgeving kan afwijken van productie (bijvoorbeeld periodiek ververst). Een `pull --doel` naar een testomgeving schrijft naar `.work/sync/<doel>/`, nooit naar de werkkopie `content/`: bewerk altijd in `content/` en publiceer die naar de testomgeving.
 
 ## Conflicten
 

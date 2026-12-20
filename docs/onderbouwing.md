@@ -682,6 +682,15 @@ Het `CONFIG`-pad is **relatief aan de wiki-map**, zodat het bestand machine-onaf
 
 [Verified] Claude Code vraagt goedkeuring voor project-servers uit `.mcp.json`; [Verified] een gekloonde repository kan die goedkeuring niet zelf geven. Dit is een gewenste eigenschap en geen probleem voor de architectuur.
 
+#### 5.10b Doelen, KeePassXC en `llmwiki mcp` (2026-12-20)
+
+Vervangt van 5.10 en 5.10a: `site`/`test_targets`, `inlog`-blokken, het gecommitte family-bestand, de gecommitte `mediawiki-mcp.config.json` en de alleen-lezen MCP-server. Redenen en opzet: `docs/plannen/2026-12-20-aanpak-c-met-keepassxc-op-linux-en-windows-inrichting.md`.
+
+- `wiki.yaml` noemt `hoofddoel` en `doelen` (server, paden, `http_toegang`, `mcp: uit | lezen | schrijven`); geen geheimen en geen namen van geheimen.
+- Inloggegevens: KeePassXC via `git-credential-keepassxc`, anders `<voorvoegsel>_<DOEL>_BOTUSER` enzovoort (`tools/llmwiki/geheimen.py`).
+- `llmwiki mcp` maakt de serverconfiguratie in `.work/mcp/` en geeft de waarden alleen aan het serverproces.
+- MCP mag op redactie schrijven, met dezelfde eis als publiceren: eerst tonen, dan AKKOORD, dan vastleggen in `log.md` (`llmwiki log-mcp`). Wanneer welke weg: `wikis/gemma-online/AGENTS.md`. In Claude Code vraagt elke schrijftool daarnaast om een klik. Anders dan bij `publish apply` dwingt geen code het AKKOORD af vóór de MCP-aanroep.
+
 #### 5.10a Inloggegevens voor GEMMA Online (2026-09-29)
 
 **Aanleiding.** De eerdere keuze vroeg van elke redacteur een eigen pywikibot-configuratie buiten de repository: een family-bestand, een `user-config.py`, een `password_file` en een `authenticate`-regel voor de extra toegangslaag van staging. Niemand had dat ingericht, de README beschreef het niet (workspace-check verwees er wel naar), en het wachtwoordbestand staat als platte tekst op schijf, op Windows vaak in een met OneDrive gesynchroniseerde map. Tegelijk zegt de repository-regel: credentials alleen in omgevingsvariabelen, genoemd bij naam in `wiki.yaml`. Het ontwerp volgde die regel niet.

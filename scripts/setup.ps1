@@ -69,6 +69,16 @@ $inlog = @(
     @{ Naam = "GEMMA_STAGING_HTTPAUTH_USER";     Inhoud = "gebruikersnaam van de extra toegangslaag van staging" },
     @{ Naam = "GEMMA_STAGING_HTTPAUTH_PASS"; Inhoud = "wachtwoord van de extra toegangslaag van staging" }
 )
+# Vraagt naar KeePassXC en installeert zo nodig het hulpprogramma; lukt dat niet of gebruik je het niet,
+# dan volgen de omgevingsvariabelen.
+uv run python -m llmwiki keepass-instellen
+if ($LASTEXITCODE -eq 0) {
+    Write-Host ""
+    Write-Host "Klaar. Open deze map nu in je AI-assistent (bijvoorbeeld Claude Code) en stel"
+    Write-Host "een inhoudelijke vraag. De assistent legt de vervolgstappen zelf uit."
+    exit 0
+}
+Write-Host ""
 Write-Host "Inloggegevens voor GEMMA Online (redactie en staging):"
 $ontbreekt = $false
 foreach ($v in $inlog) {

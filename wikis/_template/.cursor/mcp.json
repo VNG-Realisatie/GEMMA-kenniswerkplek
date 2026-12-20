@@ -1,14 +1,14 @@
 {
   "mcpServers": {
     "mediawiki": {
-      "command": "npx",
+      "command": "uv",
       "args": [
-        "-y",
-        "@professional-wiki/mediawiki-mcp-server@latest"
-      ],
-      "env": {
-        "CONFIG": "mediawiki-mcp.config.json"
-      }
+        "run",
+        "python",
+        "-m",
+        "llmwiki",
+        "mcp"
+      ]
     }
   }
 }

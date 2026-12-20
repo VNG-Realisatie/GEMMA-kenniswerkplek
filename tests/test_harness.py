@@ -22,7 +22,8 @@ def harness_repo(tmp_path):
     wiki_yaml = {
         "key": "template",
         "type": "sync",
-        "site": {"family": "gemmaonline", "code": "en", "server": "redactie.gemmaonline.nl", "articlepath": "/wiki", "scriptpath": ""},
+        "hoofddoel": "redactie",
+        "doelen": {"redactie": {"server": "https://redactie.gemmaonline.nl", "mcp": "lezen"}},
     }
     (wiki_root / "wiki.yaml").write_text(yaml.safe_dump(wiki_yaml), encoding="utf-8")
 
@@ -72,15 +73,12 @@ def test_remove_existing_uses_rmdir_for_legacy_junction_shape(tmp_path, monkeypa
     assert not bridge.exists()
 
 
-def test_mcp_config_generated_for_sync_wiki(harness_repo):
+def test_mcp_clientbestanden_starten_llmwiki(harness_repo):
     root, wiki_root = harness_repo
     harness.sync(root)
-    config = json.loads((wiki_root / "mediawiki-mcp.config.json").read_text())
-    assert config["wikis"]["template"]["server"] == "https://redactie.gemmaonline.nl"
-    assert config["readOnly"] is True
-
+    assert not (wiki_root / "mediawiki-mcp.config.json").exists()
     mcp_json = json.loads((wiki_root / ".mcp.json").read_text())
-    assert mcp_json["mcpServers"]["mediawiki"]["env"]["CONFIG"] == "mediawiki-mcp.config.json"
+    assert mcp_json["mcpServers"]["mediawiki"] == {"command": "uv", "args": ["run", "python", "-m", "llmwiki", "mcp"]}
 
 
 def test_check_detects_manual_drift(harness_repo):

@@ -89,7 +89,8 @@ def wiki_root(tmp_path):
     wiki_yaml = {
         "key": "gemma",
         "type": "sync",
-        "site": {"family": "gemmaonline", "code": "en"},
+        "hoofddoel": "redactie",
+        "doelen": {"redactie": {"server": "https://redactie.example.org"}},
         "content": {"layout": "category", "namespaces": [0, 8]},
     }
     wiki_dir = root / "wikis" / "gemma"

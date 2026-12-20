@@ -6,11 +6,10 @@ uitschakeling, pywikibot-/MCP-gereedheid voor sync-wiki's, en onafgeronde runs.
 from __future__ import annotations
 
 import importlib.util
-import os
 import shutil
 from pathlib import Path
 
-from . import harness, paths, runs
+from . import doelen, geheimen, harness, paths, runs
 
 
 def _find_wiki_roots(repo_root: Path) -> list[Path]:
@@ -44,36 +43,43 @@ def _check_mediawiki_extra(repo_root: Path) -> list[str]:
     return []
 
 
-def _doelen(wiki_yaml: dict) -> dict[str, dict]:
-    return {"site": wiki_yaml.get("site", {}), **(wiki_yaml.get("test_targets") or {})}
-
-
-def _check_family_bestanden(repo_root: Path) -> list[str]:
-    """Elke family uit wiki.yaml moet als bestand in de wiki-map staan (llmwiki meldt het aan bij pywikibot)."""
+def _check_doelen(repo_root: Path) -> list[str]:
+    """Een wiki met doelen heeft een hoofddoel daaruit en per doel een volledig serveradres."""
     findings = []
     for wiki_root in _find_wiki_roots(repo_root):
         wiki_yaml = paths.load_wiki_yaml(wiki_root)
-        for naam in sorted({d["family"] for d in _doelen(wiki_yaml).values() if d.get("family")}):
-            if not (wiki_root / "families" / f"{naam}_family.py").exists():
-                findings.append(f"{wiki_root.name}: families/{naam}_family.py ontbreekt (servers van family '{naam}').")
+        wiki_doelen = doelen.alle(wiki_yaml)
+        if wiki_yaml.get("type") != "sync" and not wiki_doelen:
+            continue
+        if wiki_yaml.get("hoofddoel") not in wiki_doelen:
+            findings.append(f"{wiki_root.name}: 'hoofddoel' in wiki.yaml moet een naam uit 'doelen' zijn.")
+        for doel, target in wiki_doelen.items():
+            if not str(target.get("server", "")).startswith(("https://", "http://")):
+                findings.append(f"{wiki_root.name}, doel '{doel}': 'server' moet een volledig adres zijn (https://...).")
     return findings
 
 
 def _inlog_notes(repo_root: Path) -> list[str]:
-    """Opmerking per doel waarvoor inloggegevens ontbreken; alleen pull/publish naar dat doel heeft ze nodig."""
+    """Opmerking per doel waarvoor inloggegevens ontbreken. KeePassXC wordt hier niet bevraagd: dat kan een
+    venster of ontgrendelvraag geven."""
     notes = []
+    if geheimen.keepass_beschikbaar() and geheimen.bron() != "omgeving":
+        return notes
     for wiki_root in _find_wiki_roots(repo_root):
         wiki_yaml = paths.load_wiki_yaml(wiki_root)
-        if wiki_yaml.get("type") != "sync" or wiki_root.name.startswith("_"):
+        voorvoegsel = wiki_yaml.get("geheimen_voorvoegsel")
+        if wiki_yaml.get("type") != "sync" or wiki_root.name.startswith("_") or not voorvoegsel:
             continue
-        for doel, target in _doelen(wiki_yaml).items():
-            namen = [n for blok in ("inlog", "http_toegang") for n in (target.get(blok) or {}).values()]
-            ontbrekend = [n for n in namen if not os.environ.get(n, "").strip()]
-            if ontbrekend:
+        if geheimen.bron() == "keepass":
+            notes.append(f"{wiki_root.name}: {geheimen.BRON_VARIABELE}=keepass, maar {geheimen.HELPER} is niet gevonden.")
+            continue
+        for doel, target in doelen.alle(wiki_yaml).items():
+            mist = geheimen.ontbrekend(voorvoegsel, doel, bool(target.get("http_toegang")))
+            if mist:
                 notes.append(
-                    f"{wiki_root.name}, doel '{doel}': omgevingsvariabele(n) {', '.join(ontbrekend)} niet gezet; "
-                    f"alleen nodig als je met wikis/{wiki_root.name} werkt (pull/publish naar dit doel). "
-                    "Zie README, 'Inloggen op GEMMA Online'."
+                    f"{wiki_root.name}, doel '{doel}': omgevingsvariabele(n) {', '.join(mist)} niet gezet en "
+                    f"{geheimen.HELPER} niet gevonden; alleen nodig als je met wikis/{wiki_root.name} werkt "
+                    "(pull/publish/MCP naar dit doel). Zie README, 'Inloggen op GEMMA Online'."
                 )
     return notes
 
@@ -95,14 +101,10 @@ def _mcp_registration_notes(repo_root: Path) -> list[str]:
         wiki_yaml = paths.load_wiki_yaml(wiki_root)
         if wiki_yaml.get("type") != "sync" or wiki_root.name.startswith("_"):
             continue
-        config_path = wiki_root / "mediawiki-mcp.config.json"
-        if not config_path.exists():
-            notes.append(f"{wiki_root.name}: mediawiki-mcp.config.json ontbreekt, draai 'llmwiki harness sync'.")
-            continue
-        rel = config_path.relative_to(wiki_root)
         notes.append(
-            f"{wiki_root.name}: als je met wikis/{wiki_root.name} werkt, registreer de MCP-server eenmalig per machine (indien nog niet gedaan): "
-            f"claude mcp add mediawiki -e CONFIG={rel} -- npx -y {harness.MCP_PACKAGE}"
+            f"{wiki_root.name}: als je met wikis/{wiki_root.name} werkt, keur de MCP-server uit .mcp.json goed of "
+            "registreer hem eenmalig per machine (indien nog niet gedaan): "
+            "claude mcp add mediawiki -- uv run python -m llmwiki mcp"
         )
     return notes
 
@@ -134,7 +136,7 @@ def check(repo_root: Path, fix: bool = False) -> dict:
         "harness_bindingen": harness_bindingen,
         "claude_md": claude_md,
         "mediawiki_extra": _check_mediawiki_extra(repo_root),
-        "family_bestanden": _check_family_bestanden(repo_root),
+        "wiki_doelen": _check_doelen(repo_root),
         "onafgeronde_runs": _check_unfinished_runs(repo_root),
         "opgeschoond": [],
         "opmerkingen": _inlog_notes(repo_root) + _npx_notes(repo_root) + _mcp_registration_notes(repo_root),
@@ -151,7 +153,7 @@ def check(repo_root: Path, fix: bool = False) -> dict:
 
     herstelbaar = bool(result["python_omgeving"] or result["harness_bindingen"])
     actie_gebruiker = bool(
-        result["claude_md"] or result["mediawiki_extra"] or result["family_bestanden"]
+        result["claude_md"] or result["mediawiki_extra"] or result["wiki_doelen"]
     )
     if actie_gebruiker:
         result["status"] = "actie gebruiker"
@@ -169,7 +171,7 @@ def format_text(result: dict) -> str:
         ("harness_bindingen", "Harness-bindingen"),
         ("claude_md", "CLAUDE.md"),
         ("mediawiki_extra", "pywikibot"),
-        ("family_bestanden", "Family-bestand"),
+        ("wiki_doelen", "wiki.yaml"),
         ("onafgeronde_runs", "Onafgeronde runs"),
         ("opgeschoond", "Opgeschoond"),
     ):

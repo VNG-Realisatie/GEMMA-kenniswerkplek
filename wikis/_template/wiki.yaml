@@ -1,28 +1,21 @@
 key: template
 type: sync                           # sync | curation | knowledge-base
 
-site:
-  family: gemmaonline                # pywikibot-family: families/gemmaonline_family.py (servers, geen geheimen)
-  code: en                           # hoofddoel = bron van waarheid
-  server: redactie.gemmaonline.nl    # domein voor MCP-config (los van family/code, want
-                                      # die vereisen pywikibot om het domein op te zoeken)
-  articlepath: /wiki                 # voor MCP-config en links; niet voor pywikibot zelf
-  scriptpath: ""                     # idem; bevestigd via .claude/rules/redactie-gemmaonline.md RED9
-  inlog:                             # namen van omgevingsvariabelen, nooit de waarden (README: Inloggen op GEMMA Online)
-    gebruiker: GEMMA_REDACTIE_BOTUSER          # botwachtwoord-gebruikersnaam: Hoofdaccount@botnaam
-    wachtwoord: GEMMA_REDACTIE_BOTPASS
+geheimen_voorvoegsel: GEMMA         # inloggegevens uit KeePassXC, anders uit GEMMA_<DOEL>_BOTUSER enz. (README: Inloggen op GEMMA Online)
+hoofddoel: redactie                 # bron van waarheid; publiceren zonder --doel gaat hierheen
 
-test_targets:
+doelen:
+  redactie:
+    server: https://redactie.gemmaonline.nl
+    articlepath: /wiki               # voor links en MCP
+    scriptpath: ""
+    mcp: lezen                       # uit | lezen | schrijven (schrijven: eerst regels in AGENTS.md, zie wikis/gemma-online)
   staging:
-    family: gemmaonline
-    code: staging
-    server: gemma2-redactie.staging.wikixl.nl
-    inlog:
-      gebruiker: GEMMA_STAGING_BOTUSER
-      wachtwoord: GEMMA_STAGING_BOTPASS
-    http_toegang:                    # extra HTTP-toegangslaag vóór de staging-wiki
-      gebruiker: GEMMA_STAGING_HTTPAUTH_USER
-      wachtwoord: GEMMA_STAGING_HTTPAUTH_PASS
+    server: https://gemma2-redactie.staging.wikixl.nl
+    articlepath: /wiki
+    scriptpath: ""
+    http_toegang: true               # extra inlogvraag vóór de wiki
+    mcp: uit
 
 content:
   layout: namespace                  # namespace (default) | category (nest categorie onder naamruimte, zie 'llmwiki pull --help')
@@ -30,9 +23,6 @@ content:
 
 publish:
   approval: document                 # document (smaak A) | chat (smaak B)
-
-mcp:
-  target: site                       # altijd het hoofddoel, nooit een testdoel
 
 work:
   retention_days: 30

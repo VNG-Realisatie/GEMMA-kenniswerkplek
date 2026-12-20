@@ -62,6 +62,16 @@ if [ "$met_gemma" = nee ]; then
     exit 0
 fi
 
+# Vraagt naar KeePassXC en installeert zo nodig het hulpprogramma; lukt dat niet of gebruik je het niet,
+# dan volgen de omgevingsvariabelen.
+if uv run python -m llmwiki keepass-instellen; then
+    echo
+    echo "Klaar. Open deze map nu in je AI-assistent (bijvoorbeeld Claude Code) en stel"
+    echo "een inhoudelijke vraag. De assistent legt de vervolgstappen zelf uit."
+    exit 0
+fi
+echo
+
 echo "Inloggegevens voor GEMMA Online (redactie en staging):"
 ontbreekt=0
 for naam in GEMMA_REDACTIE_BOTUSER GEMMA_REDACTIE_BOTPASS GEMMA_STAGING_BOTUSER GEMMA_STAGING_BOTPASS \

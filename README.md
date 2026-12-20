@@ -46,7 +46,7 @@ Loopt er iets vast? Het script stopt met een duidelijke melding in gewone taal o
 
 ## Inloggen op GEMMA Online
 
-Alleen nodig voor de sync-wiki `wikis/gemma-online`, om pagina's op te halen van en te publiceren naar GEMMA Online. Voor `gemma-archimate-model` en de andere wiki's kun je zonder; dan heb je ook Node.js (`npx`, voor de MCP-server van GEMMA Online) niet nodig. Je inloggegevens staan **nooit** in een bestand in deze map: je zet ze als omgevingsvariabelen van je eigen gebruikersaccount. `wikis/gemma-online/wiki.yaml` noemt alleen de namen.
+Alleen nodig voor de sync-wiki `wikis/gemma-online`, om pagina's op te halen van en te publiceren naar GEMMA Online. Voor `gemma-archimate-model` en de andere wiki's kun je zonder; dan heb je ook Node.js (`npx`, voor de MCP-server van GEMMA Online) niet nodig. Je inloggegevens staan **nooit** in een bestand in deze map. Gebruik je KeePassXC, dan staan ze daar; anders zet je ze als omgevingsvariabelen van je eigen gebruikersaccount. `wikis/gemma-online/wiki.yaml` noemt alleen de servers.
 
 ### 1. Maak botwachtwoorden aan
 
@@ -58,7 +58,21 @@ Gebruik niet je gewone wachtwoord, maar per omgeving een **botwachtwoord**. Dat 
 
 Voor staging heb je daarnaast de gebruikersnaam en het wachtwoord van de extra toegangslaag (de inlogvraag van je browser vóór de wiki); die krijg je van de beheerder van staging.
 
-### 2. Zet de omgevingsvariabelen
+### 2a. Met KeePassXC (Linux en Windows)
+
+1. Zet in KeePassXC *Settings → Browser Integration → Enable browser integration* aan. Een browser is niet nodig.
+2. Draai `uv run python -m llmwiki keepass-instellen` (het setup-script doet dit ook). Het vraagt of je KeePassXC gebruikt, installeert na je akkoord [`git-credential-keepassxc`](https://github.com/Frederick888/git-credential-keepassxc) in een vaste, gecontroleerde versie en koppelt het; geef de koppeling in KeePassXC een naam en keur haar goed. Op macOS: `cargo install --locked git-credential-keepassxc`, daarna `git-credential-keepassxc configure`.
+3. Maak de items aan. llmwiki zoekt op de URL:
+
+| Titel | URL | Gebruikersnaam en wachtwoord |
+|---|---|---|
+| GEMMA redactie bot | `https://redactie.gemmaonline.nl` | botgebruiker (`Jouwnaam@llmwiki`) en botwachtwoord |
+| GEMMA staging bot | `https://gemma2-redactie.staging.wikixl.nl` | botgebruiker en botwachtwoord |
+| GEMMA staging toegang server | `https://gemma2-redactie.staging.wikixl.nl` | toegang tot de server |
+
+Het botaccount is het item met `@` in de gebruikersnaam; de toegang tot de server is het item met "toegang server" in de titel. Zet bij dat laatste niet aan dat het alleen voor HTTP Basic Auth geldt, anders krijgt llmwiki het niet. `LLMWIKI_GEHEIMEN=keepass` of `=omgeving` dwingt een bron af. KeePassXC op slot: llmwiki wacht op ontgrendelen.
+
+### 2b. Zonder KeePassXC: omgevingsvariabelen
 
 | Variabele | Inhoud |
 |---|---|
@@ -91,7 +105,7 @@ Het script vraagt per variabele de waarde en slaat die blijvend op voor je eigen
 
 Draai `uv run python -m llmwiki workspace-check` (of het setup-script opnieuw). Staan er geen opmerkingen meer over `GEMMA_…`-variabelen, dan zijn ze gezet. Of het inloggen zelf lukt, zie je bij de eerste `pull`, bijvoorbeeld `uv run python -m llmwiki pull --wiki wikis/gemma-online --titel "Wat is GEMMA" --doel staging`.
 
-Omgevingsvariabelen zijn leesbaar voor elk programma dat onder je eigen account draait; daarom een botwachtwoord met beperkte rechten. Vermoed je dat het gelekt is: trek het in op *Speciaal:BotWachtwoorden* en maak een nieuw aan. De afweging staat in `docs/onderbouwing.md` 5.10a.
+Omgevingsvariabelen zijn leesbaar voor elk programma dat onder je eigen account draait; daarom een botwachtwoord met beperkte rechten. De koppelsleutel van `git-credential-keepassxc` staat onversleuteld in je gebruikersmap; de koppeling verwijder je in KeePassXC. Vermoed je dat het gelekt is: trek het in op *Speciaal:BotWachtwoorden* en maak een nieuw aan. De afweging staat in `docs/onderbouwing.md` 5.10a en 5.10b.
 
 ## Installatie: technische achtergrond
 

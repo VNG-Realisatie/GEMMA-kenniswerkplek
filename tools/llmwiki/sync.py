@@ -1,10 +1,8 @@
 """Pywikibot-laag voor sync-wiki's. Zie docs/onderbouwing.md 5.10a.
 
-- De servers van een wiki staan in een pywikibot-family-bestand in de wiki-map
-  (`wikis/<wiki>/families/<naam>_family.py`, zonder geheimen); llmwiki meldt die
-  bestanden zelf aan bij pywikibot.
-- Inloggegevens komen uit omgevingsvariabelen; `wiki.yaml` noemt per doel alleen
-  hun namen (`inlog`, en `http_toegang` voor een extra Basic-Auth-laag). Ze gaan
+- De servers staan in `wiki.yaml` onder `doelen`; llmwiki maakt daar bij het starten
+  een pywikibot-family van in `.work/pywikibot/families/`.
+- Inloggegevens komen uit KeePassXC of uit omgevingsvariabelen (`geheimen.py`). Ze gaan
   in het geheugen naar pywikibot; llmwiki schrijft ze nergens weg.
 - Pywikibots werkmap (sessiecookie, throttle) is `.work/pywikibot/`, zonder
   user-config.py. Wie zelf PYWIKIBOT_DIR heeft gezet, houdt de eigen configuratie.
@@ -12,9 +10,13 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlsplit
+
+from . import doelen, geheimen
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -43,23 +45,7 @@ def _import_pywikibot():
         import pywikibot
     except ImportError as exc:
         raise SyncError("pywikibot ontbreekt. Draai 'uv sync'.") from exc
-    config = getattr(pywikibot, "config", None)
-    if config is not None:
-        for map_ in sorted((REPO_ROOT / "wikis").glob("*/families")):
-            config.register_families_folder(str(map_))
     return pywikibot
-
-
-def ontbrekende_variabelen(target: dict) -> list[str]:
-    """Namen van de omgevingsvariabelen uit `inlog`/`http_toegang` die niet (of leeg) gezet zijn."""
-    namen = [naam for blok in ("inlog", "http_toegang") for naam in (target.get(blok) or {}).values()]
-    return [naam for naam in namen if not os.environ.get(naam, "").strip()]
-
-
-def _uit_omgeving(blok: dict | None) -> tuple[str, str] | None:
-    if not blok:
-        return None
-    return os.environ[blok["gebruiker"]].strip(), os.environ[blok["wachtwoord"]].strip()
 
 
 @dataclass
@@ -71,51 +57,79 @@ class PageResult:
     contentmodel: str = "wikitext"
 
 
-def _target(wiki_yaml: dict, doel: str) -> dict:
-    if doel == "site":
-        return wiki_yaml["site"]
-    try:
-        return wiki_yaml["test_targets"][doel]
-    except KeyError as exc:
-        raise SyncError(f"Onbekend doel '{doel}' (niet in wiki.yaml test_targets)") from exc
+def _family_naam(wiki_yaml: dict) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(wiki_yaml.get("key", "")).lower()) or "llmwiki"
+
+
+def _family_tekst(naam: str, wiki_doelen: dict[str, dict]) -> str:
+    """Pywikibot-family met elk doel als 'code'; alleen servers en paden."""
+    servers = {d: urlsplit(t["server"]) for d, t in wiki_doelen.items()}
+    langs = {d: u.netloc for d, u in servers.items()}
+    paden = {d: t.get("scriptpath", "") for d, t in wiki_doelen.items()}
+    protocollen = {d: u.scheme for d, u in servers.items()}
+    return (
+        "# Gemaakt door llmwiki uit wiki.yaml (doelen); niet bewerken.\n"
+        "from pywikibot import family\n\n\n"
+        "class Family(family.Family):\n"
+        f"    name = {naam!r}\n"
+        f"    langs = {langs!r}\n\n"
+        "    def scriptpath(self, code):\n"
+        f"        return {paden!r}[code]\n\n"
+        "    def protocol(self, code):\n"
+        f"        return {protocollen!r}[code]\n"
+    )
+
+
+def _registreer_family(pywikibot, wiki_yaml: dict) -> str:
+    naam = _family_naam(wiki_yaml)
+    config = getattr(pywikibot, "config", None)
+    if config is not None:
+        map_ = REPO_ROOT / ".work" / "pywikibot" / "families"
+        map_.mkdir(parents=True, exist_ok=True)
+        (map_ / f"{naam}_family.py").write_text(
+            _family_tekst(naam, doelen.alle(wiki_yaml)), encoding="utf-8", newline="\n"
+        )
+        config.register_families_folder(str(map_))
+    return naam
 
 
 def get_site(wiki_yaml: dict, doel: str = "site"):
-    """Site voor 'site' (hoofddoel) of een naam uit test_targets, ingelogd.
+    """Site voor 'site' (hoofddoel) of een andere naam uit `doelen`, ingelogd.
 
-    Family/code komen uit wiki.yaml. Heeft het doel een `inlog`-blok, dan komen gebruiker en botwachtwoord uit
-    de genoemde omgevingsvariabelen (gebruiker in de vorm `Hoofdaccount@botnaam`); `http_toegang` zet een extra
-    HTTP-Basic-Auth-laag (staging). Zonder `inlog`-blok logt pywikibot in volgens de eigen configuratie."""
-    target = _target(wiki_yaml, doel)
-    ontbrekend = ontbrekende_variabelen(target)
-    if ontbrekend:
-        raise SyncError(
-            f"Inloggegevens voor doel '{doel}' ontbreken: omgevingsvariabele(n) {', '.join(ontbrekend)} niet gezet. "
-            "Zie README, 'Inloggen op GEMMA Online'."
-        )
+    Met `geheimen_voorvoegsel` komen botgebruiker (`Hoofdaccount@botnaam`), botwachtwoord en bij `http_toegang` de
+    Basic-Auth-gegevens uit `geheimen.haal`; zonder dat veld logt pywikibot in volgens de eigen configuratie."""
+    naam = doelen.naam_van(wiki_yaml, doel)
+    target = doelen.alle(wiki_yaml).get(naam)
+    if target is None:
+        raise SyncError(f"Onbekend doel '{doel}' (niet in wiki.yaml 'doelen'; controleer ook 'hoofddoel')")
+    inlog = None
+    if voorvoegsel := wiki_yaml.get("geheimen_voorvoegsel"):
+        try:
+            inlog = geheimen.haal(voorvoegsel, naam, target["server"], http=bool(target.get("http_toegang")))
+        except geheimen.GeheimenError as exc:
+            raise SyncError(
+                f"Inloggegevens voor doel '{naam}' ontbreken: {exc}. Zie README, 'Inloggen op GEMMA Online'."
+            ) from exc
+        print(f"Inloggegevens voor doel '{naam}' uit {inlog.bron}.", file=sys.stderr)
     pywikibot = _import_pywikibot()
-    inlog = _uit_omgeving(target.get("inlog"))
-    http = _uit_omgeving(target.get("http_toegang"))
-    if http and target.get("server"):
-        pywikibot.config.authenticate[target["server"]] = http
-    hoofdnaam = inlog[0].partition("@")[0] if inlog else None
+    family = _registreer_family(pywikibot, wiki_yaml)
+    if inlog and inlog.http:
+        pywikibot.config.authenticate[urlsplit(target["server"]).netloc] = inlog.http
+    hoofdnaam = inlog.bot[0].partition("@")[0] if inlog else None
     try:
-        site = pywikibot.Site(target["code"], target["family"], **({"user": hoofdnaam} if hoofdnaam else {}))
+        site = pywikibot.Site(naam, family, **({"user": hoofdnaam} if hoofdnaam else {}))
     except Exception as exc:  # o.a. pywikibot.exceptions.UnknownFamilyError
-        raise SyncError(
-            f"Site '{target['family']}' (code '{target['code']}') onbekend: "
-            f"ontbreekt wikis/<wiki>/families/{target['family']}_family.py?"
-        ) from exc
+        raise SyncError(f"Site '{family}' (code '{naam}') onbekend: {exc}") from exc
     if inlog:
         # Eerst de sessiecookie van een eerdere login proberen: binnen een botwachtwoord-sessie weigert
         # MediaWiki een nieuwe login ("Cannot log in when using BotPasswordSessionProvider sessions").
         site.login(cookie_only=True)
         if site.logged_in():
             return site
-        manager = pywikibot.login.ClientLoginManager(site=site, user=hoofdnaam, password=inlog[1])
-        manager.login_name = inlog[0]  # botwachtwoord: 'Hoofdaccount@botnaam'
+        manager = pywikibot.login.ClientLoginManager(site=site, user=hoofdnaam, password=inlog.bot[1])
+        manager.login_name = inlog.bot[0]  # botwachtwoord: 'Hoofdaccount@botnaam'
         if not manager.login():
-            raise SyncError(f"Inloggen op doel '{doel}' als '{inlog[0]}' mislukt; controleer de inloggegevens.")
+            raise SyncError(f"Inloggen op doel '{naam}' als '{inlog.bot[0]}' mislukt; controleer de inloggegevens.")
     site.login()
     return site
 

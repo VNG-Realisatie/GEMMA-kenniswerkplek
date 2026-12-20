@@ -15,7 +15,7 @@ import shutil
 import stat
 from pathlib import Path
 
-from . import hashing, paths
+from . import doelen, hashing, paths
 
 MCP_PACKAGE = "@professional-wiki/mediawiki-mcp-server@latest"
 
@@ -137,13 +137,19 @@ _CLAUDE_SETTINGS = {
     "permissions": {
         "allow": _llmwiki_regels(
             "workspace-check*", "run *", "validate *", "source *", "lint*", "pull*", "promote plan*", "publish plan*",
-            "voortgang*",
+            "voortgang*", "log-mcp *",
         ) + [
             # Curatie-wiki met beoordelingen (curation.beslissen/render): beslissen en renderen schrijven alleen in de werkboom
             "Bash(uv run python tools/beslissen.py*)",
             "Bash(uv run python tools/render.py*)",
         ],
-        "ask": _llmwiki_regels("pull* --doel *", "promote apply*", "publish apply*"),
+        # Schrijven via MCP vraagt AKKOORD (AGENTS.md van de wiki); de klik is het vangnet.
+        "ask": _llmwiki_regels("pull* --doel *", "promote apply*", "publish apply*") + [
+            f"mcp__mediawiki__{naam}" for naam in (
+                "create-page", "update-page", "move-page", "delete-page", "undelete-page", "protect-page",
+                "upload-file", "upload-file-from-url", "update-file", "update-file-from-url", "add-wiki", "remove-wiki",
+            )
+        ],
         "deny": [
             "Bash(*pywikibot*)",
             "Edit(voorstellen/**)",
@@ -182,34 +188,18 @@ def _opencode_settings(is_wiki: bool) -> dict:
 # --- MCP (alleen sync-wiki's) ---
 
 
-def _mcp_config(wiki_yaml: dict) -> dict:
-    site = wiki_yaml["site"]
-    server = site["server"]
-    if not server.startswith("http"):
-        server = f"https://{server}"
-    return {
-        "readOnly": True,
-        "wikis": {
-            wiki_yaml["key"]: {
-                "sitename": wiki_yaml["key"],
-                "server": server,
-                "articlepath": site.get("articlepath", "/wiki"),
-                "scriptpath": site.get("scriptpath", ""),
-                "readOnly": True,
-            }
-        },
-    }
-
-
 def _needs_mcp(wiki_yaml: dict) -> bool:
-    return wiki_yaml.get("type") == "sync" or bool(wiki_yaml.get("exports", {}).get("mediawiki"))
+    return any(d.get("mcp", "uit") != "uit" for d in doelen.alle(wiki_yaml).values())
 
 
-def _mcp_client_blocks(config_rel_path: str) -> dict[str, dict]:
-    claude = {"mcpServers": {"mediawiki": {"command": "npx", "args": ["-y", MCP_PACKAGE], "env": {"CONFIG": config_rel_path}}}}
-    vscode = {"servers": {"mediawiki": {"type": "stdio", "command": "npx", "args": ["-y", MCP_PACKAGE], "env": {"CONFIG": config_rel_path}}}}
-    cursor = {"mcpServers": {"mediawiki": {"command": "npx", "args": ["-y", MCP_PACKAGE], "env": {"CONFIG": config_rel_path}}}}
-    return {".mcp.json": claude, ".vscode/mcp.json": vscode, ".cursor/mcp.json": cursor}
+def _mcp_client_blocks() -> dict[str, dict]:
+    """Alleen het startcommando; `llmwiki mcp` leest de instellingen zelf uit wiki.yaml."""
+    server = {"command": "uv", "args": ["run", "python", "-m", "llmwiki", "mcp"]}
+    return {
+        ".mcp.json": {"mcpServers": {"mediawiki": server}},
+        ".vscode/mcp.json": {"servers": {"mediawiki": {"type": "stdio", **server}}},
+        ".cursor/mcp.json": {"mcpServers": {"mediawiki": server}},
+    }
 
 
 # --- Generatie ---
@@ -234,9 +224,7 @@ def _generate_all(repo_root: Path) -> dict[Path, dict]:
         out[wiki_root / "opencode.json"] = _opencode_settings(is_wiki=True)
 
         if _needs_mcp(wiki_yaml):
-            config_name = "mediawiki-mcp.config.json"
-            out[wiki_root / config_name] = _mcp_config(wiki_yaml)
-            for rel_path, content in _mcp_client_blocks(config_name).items():
+            for rel_path, content in _mcp_client_blocks().items():
                 out[wiki_root / rel_path] = content
 
     return out

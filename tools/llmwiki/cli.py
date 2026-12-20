@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import akkoord, __version__, gate, harness, lint, logbook, paths, runs, sources, sync as sync_module, validate, workspace_check
+from . import akkoord, __version__, doelen, gate, geheimen, harness, keepass, lint, logbook, mcp, paths, runs, sources, sync as sync_module, validate, workspace_check
 
 
 def _wiki_root(args) -> Path:
@@ -277,7 +277,7 @@ def _gate_command(args, action: str) -> int:
     if not getattr(args, "run", None):
         print("GEWEIGERD: --run <run-id> is verplicht", file=sys.stderr)
         return 1
-    doel = getattr(args, "doel", None) or "site"
+    doel = doelen.normaliseer(wiki_yaml, getattr(args, "doel", None))
     try:
         if action == "plan":
             path = gate.plan(
@@ -390,7 +390,7 @@ def _resolve_categorie_pad(
 def cmd_pull(args) -> int:
     wiki_root = _wiki_root(args)
     wiki_yaml = paths.load_wiki_yaml(wiki_root)
-    doel = args.doel or "site"
+    doel = doelen.normaliseer(wiki_yaml, args.doel)
     try:
         site = sync_module.get_site(wiki_yaml, doel)
     except sync_module.SyncError as exc:
@@ -525,6 +525,26 @@ def _pull_categorieboom(wiki_root: Path, wiki_yaml: dict, site, doel: str, args)
         f"{len(overgeslagen_status) + len(overgeslagen_elders) + len(overgeslagen_lokaal)} overgeslagen, {len(mislukt)} mislukt"
     )
     return 1 if mislukt else 0
+
+
+def cmd_mcp(args) -> int:
+    try:
+        return mcp.start(_wiki_root(args))
+    except (mcp.McpError, geheimen.GeheimenError) as exc:
+        print(f"FOUT: {exc}", file=sys.stderr)
+        return 1
+
+
+def cmd_log_mcp(args) -> int:
+    """Legt een schrijfactie via MCP vast in log.md, zoals `publish apply` dat voor de publicatiestap doet."""
+    if args.akkoord_woord != "AKKOORD":
+        print("GEWEIGERD: het letterlijke woord AKKOORD van de redacteur is vereist (--akkoord-woord AKKOORD)",
+              file=sys.stderr)
+        return 1
+    logbook.append_log(_wiki_root(args), f"mcp-{args.actie}", args.titel.replace("|", "/"), "chat",
+                       args.revisie, doel="site")
+    print("Vastgelegd in log.md.")
+    return 0
 
 
 def cmd_harness_sync(args) -> int:
@@ -787,7 +807,7 @@ def build_parser() -> argparse.ArgumentParser:
         "(bv. een wiki-specifiek archiefstatusveld); subpagina's worden nooit op basis hiervan overgeslagen",
     )
     p_pull.add_argument("--dry-run", action="store_true", help="Alleen bij --categorieboom: toon wat er zou gebeuren")
-    p_pull.add_argument("--doel", help="Naam uit wiki.yaml test_targets, standaard het hoofddoel; "
+    p_pull.add_argument("--doel", help="Naam uit wiki.yaml doelen, standaard het hoofddoel; "
                         "een testdoel schrijft naar .work/sync/<doel>/, niet naar de werkkopie content/")
     p_pull.add_argument("--force", action="store_true")
     p_pull.set_defaults(func=cmd_pull)
@@ -800,7 +820,7 @@ def build_parser() -> argparse.ArgumentParser:
         add_wiki_arg(p_plan)
         p_plan.add_argument("--run", help="Run-id; niet bij een curatie-wiki met beoordelingen")
         p_plan.add_argument("--onderwerp", help="(curatie met beoordelingen) alleen de beoordelingen van dit onderwerp")
-        p_plan.add_argument("--doel", help="(sync) naam uit wiki.yaml test_targets, standaard het hoofddoel")
+        p_plan.add_argument("--doel", help="(sync) naam uit wiki.yaml doelen, standaard het hoofddoel")
         p_plan.add_argument("--pad", action="append", help="(sync) expliciet content-pad i.p.v. git-detectie; herhaalbaar")
         p_plan.add_argument("--titel", action="append", metavar="pad=Titel", help="(sync) titel-override voor een nieuw pad; herhaalbaar")
         p_plan.set_defaults(func=lambda args: _gate_command(args, "plan"), command=name)
@@ -809,7 +829,7 @@ def build_parser() -> argparse.ArgumentParser:
         add_wiki_arg(p_apply)
         p_apply.add_argument("--run", help="Run-id; niet bij een curatie-wiki met beoordelingen")
         p_apply.add_argument("--akkoord-woord", dest="akkoord_woord")
-        p_apply.add_argument("--doel", help="(sync) naam uit wiki.yaml test_targets, standaard het hoofddoel")
+        p_apply.add_argument("--doel", help="(sync) naam uit wiki.yaml doelen, standaard het hoofddoel")
         p_apply.set_defaults(func=lambda args: _gate_command(args, "apply"), command=name)
 
     p_harness = sub.add_parser("harness", help="Harness-bindingen genereren/controleren")
@@ -822,6 +842,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Sla de controle van de skillbruggen in .claude/skills/ over (gitignored; voor CI)",
     )
     p_harness_check.set_defaults(func=cmd_harness_check)
+
+    p_mcp = sub.add_parser("mcp", help="Start de MediaWiki-MCP-server voor deze wiki (stdio)")
+    add_wiki_arg(p_mcp)
+    p_mcp.set_defaults(func=cmd_mcp)
+
+    p_keepass = sub.add_parser("keepass-instellen", help="Vraag naar KeePassXC en installeer git-credential-keepassxc")
+    p_keepass.set_defaults(func=lambda args: keepass.instellen())
+
+    p_log_mcp = sub.add_parser("log-mcp", help="Leg een schrijfactie via MCP vast in log.md (na AKKOORD)")
+    add_wiki_arg(p_log_mcp)
+    p_log_mcp.add_argument("--titel", required=True)
+    p_log_mcp.add_argument("--actie", required=True, choices=[
+        "wijzigen", "maken", "verplaatsen", "verwijderen", "terugzetten", "beveiligen", "uploaden"])
+    p_log_mcp.add_argument("--revisie", default="-", help="revisie-id na de actie")
+    p_log_mcp.add_argument("--akkoord-woord", dest="akkoord_woord")
+    p_log_mcp.set_defaults(func=cmd_log_mcp)
 
     p_workspace_check = sub.add_parser("workspace-check", help="Werkplekcontrole")
     p_workspace_check.add_argument("--json", action="store_true")
