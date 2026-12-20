@@ -2,12 +2,12 @@
 
 Status (20 december 2026): blok 1 en 2 gebouwd en gecommit. `git-credential-keepassxc` is op de desktop gekoppeld; inloggen op redactie vanuit KeePassXC werkt, en `llmwiki mcp` haalt de inloggegevens daar vandaan.
 
-Nog te doen:
+Afgerond:
 
 1. Gedaan: de items in KeePassXC kloppen; inloggen op staging werkt.
 2. Gedaan: `whoami`, en een testpagina op redactie gemaakt en verwijderd via `llmwiki mcp`, met AKKOORD en `log-mcp`. Nog: de MCP-server eenmalig goedkeuren in een sessie in `wikis/gemma-online`.
 3. Gedaan: gecommit op `development`, niet gepusht.
-4. Blok 3 (Windows-laptop) en blok 4 (opruimen, nieuwe botwachtwoorden).
+4. Gedaan: blok 3 (Windows-laptop) en blok 4 (opruimen op de desktop). De botwachtwoorden blijven ongewijzigd (besluit van de gebruiker, 20 december 2026).
 
 ## Doel
 
@@ -118,14 +118,14 @@ Na het opruimen staan de instellingen in `wiki.yaml` en de wachtwoorden in KeePa
 
 | Wat | Stand op 20 december 2026 | Actie |
 |---|---|---|
-| MCP-registratie voor `~/Documents/GitHub/GEMMA-sjablonen` in `~/.claude.json` | map bestaat niet meer | registratie verwijderen |
-| MCP-registratie voor `~/Sync/AI-context` in `~/.claude.json` | map bestaat niet meer | registratie verwijderen |
-| `~/.config/mediawiki-mcp/config.json` | gebruikt door die twee registraties en door `GEMMA-wiki beheren` | verwijderen |
-| `~/.pywikibot/` (`user-config.py`, `pywikibot.pwd`, sessiecookie) | llmwiki gebruikt het niet | verwijderen |
-| Exports `GEMMA_*` in `~/.bashrc` | gewone tekst, in elk proces zichtbaar | verwijderen |
+| MCP-registratie voor `~/Documents/GitHub/GEMMA-sjablonen` in `~/.claude.json` | map bestaat niet meer | gedaan |
+| MCP-registratie voor `~/Sync/AI-context` in `~/.claude.json` | map bestaat niet meer | gedaan |
+| `~/.config/mediawiki-mcp/config.json` | gebruikt door die twee registraties en door `GEMMA-wiki beheren` | gedaan |
+| `~/.pywikibot/` (`user-config.py`, `pywikibot.pwd`, sessiecookie) | llmwiki gebruikt het niet | gedaan |
+| Exports `GEMMA_*` in `~/.bashrc` | gewone tekst, in elk proces zichtbaar | gedaan |
 | MCP-registratie `mediawiki` voor `second-brain` in `~/.claude.json` | vervangen door `llmwiki mcp` | gedaan |
 | Windows-laptop: `GEMMA_*` als omgevingsvariabelen van het account, `.pywikibot` en `.config\mediawiki-mcp` in de gebruikersmap | niet gecontroleerd | controleren en verwijderen |
-| De huidige botwachtwoorden | stonden als gewone tekst op schijf | intrekken en nieuwe aanmaken; alleen die gaan in KeePassXC |
+| De huidige botwachtwoorden | stonden als gewone tekst op schijf | niet: besluit van de gebruiker, 20 december 2026 |
 
 `GEMMA-wiki beheren` is de voorganger van `second-brain` (laatste commit 21 september 2026). De MCP- en pywikibot-scripts daarin werken na het opruimen niet meer. Dat is akkoord. Een deel van die map wordt later in `second-brain` samengevoegd; dat is een aparte klus, buiten dit plan. Overgenomen scripts gebruiken dan de toegang uit dit plan. Het opruimen raakt de map zelf niet.
 
